@@ -173,6 +173,125 @@ def step_path_idx(geo_pts: list[tuple[float, float]], s: float, scr_fn,
     return s, (float(xy[0]), float(xy[1]))
 
 
+def route_draw_u(t: float, t0: float, t1: float) -> float:
+    """Fraction of a route polyline to ink. Ident lives on GeoPathTraveler."""
+    return max(0.02, min(1.0, (t - t0) / max(0.1, t1 - t0)))
+
+
+def ident_hold_visible(age: float, tokens: dict, in_live_slot: bool = False,
+                       appear_delay_s: float = 0.12) -> bool:
+    """Keep a short-lived unit on screen for the ident window.
+
+    Live-slot lists (e.g. last-N strikes) may drop an asset before the
+    ident hold finishes; this extends visibility through hold + appear_delay.
+    """
+    hold = float(tokens["motion"]["ident_hold_s"])
+    return bool(in_live_slot) or (0 <= age <= hold + appear_delay_s)
+
+
+def parked_motion_trace(t: float, sid: str, x: float, y: float,
+                        intrinsic: float = 0.0, phase: str = "ident") -> dict:
+    return {
+        "t": round(float(t), 4), "id": sid, "x": x, "y": y,
+        "speed_px_s": round(float(intrinsic), 2),
+        "intrinsic_px_s": round(float(intrinsic), 2),
+        "phase": phase, "visible": on_screen(x, y),
+    }
+
+
+@dataclass
+class TravelFrame:
+    xy: tuple[float, float]
+    angle: float
+    cap: float
+    phase: str
+    visible: bool
+    s: float
+    t_on: float | None
+
+    def motion_trace(self, t: float, sid: str) -> dict:
+        return {
+            "t": round(float(t), 4), "id": sid,
+            "x": self.xy[0], "y": self.xy[1],
+            "speed_px_s": round(self.cap, 2),
+            "intrinsic_px_s": round(self.cap, 2),
+            "phase": self.phase, "visible": bool(self.visible),
+        }
+
+
+class GeoPathTraveler:
+    """Travel an asset along a *geographic* polyline with ident hold.
+
+    Path identity is the geo index, re-projected with the current camera
+    each frame, so a pan/zoom cannot snap the hull onto the route tip.
+    Ident starts on the first on-screen frame of the hull itself.
+    """
+
+    def __init__(self, tokens: dict, fps: float = 30.0):
+        self.ident = IdentMotion(tokens)
+        self.fps = float(fps)
+        self.s: dict[str, float] = {}
+        self.xy: dict[str, tuple[float, float]] = {}
+        self.ang: dict[str, float] = {}
+
+    def step(self, sid: str, geo_pts: list[tuple[float, float]], scr_fn,
+             t: float, s_max: float, vis_margin: float = 8.0) -> TravelFrame:
+        s = self.s.get(sid, 0.0)
+        xy0 = scr_fn(interp_idx(geo_pts, s))
+        vis0 = on_screen(xy0[0], xy0[1], margin=vis_margin)
+        cap, phase = self.ident.cap_for(sid, t, vis0)
+        s, xy = step_path_idx(geo_pts, s, scr_fn, cap / self.fps, float(s_max))
+        self.s[sid] = s
+        self.xy[sid] = xy
+        vis = on_screen(xy[0], xy[1], margin=vis_margin)
+        if vis and phase == "approach":
+            # Hull crossed the frame this step: start ident on this frame.
+            cap, phase = self.ident.cap_for(sid, t, True)
+        s_tan = min(s + 0.4, float(s_max))
+        p0 = scr_fn(interp_idx(geo_pts, max(0.0, s - 0.2)))
+        p1 = scr_fn(interp_idx(geo_pts, s_tan))
+        if math.hypot(p1[0] - p0[0], p1[1] - p0[1]) > 1e-3:
+            ang = math.atan2(p1[1] - p0[1], p1[0] - p0[0])
+        else:
+            ang = self.ang.get(sid, 0.0)
+        self.ang[sid] = ang
+        t_on = self.ident.state.get(sid, {}).get("t_on")
+        return TravelFrame(xy=xy, angle=ang, cap=cap, phase=phase,
+                           visible=bool(vis), s=s, t_on=t_on)
+
+
+class IdentCallouts:
+    """First-appearance typography: one key per asset, hold + fade, on-screen only."""
+
+    def __init__(self, tokens: dict):
+        self.tokens = tokens
+        self.done: dict[str, float] = {}
+
+    def scale_mul(self, kind: str, first_t: float) -> float:
+        # GGT: no sprite scale-pop; the camera zoom does the work.
+        return 1.0 if self.tokens["motion"].get("no_sprite_scale_pop", True) else 1.0
+
+    def request(self, kind: str, x: float, y: float, tag: str,
+                first_t: float, t: float, follow_id: str | None = None) -> dict | None:
+        typ = self.tokens["typography"]
+        key = follow_id or kind
+        self.done.setdefault(key, first_t)
+        first_t = self.done[key]
+        age = t - first_t
+        hold = float(self.tokens["motion"]["ident_hold_s"]) + 0.2
+        fade = float(typ["exit_fade_s"])
+        margin = float(typ.get("callout_on_screen_margin", 24.0))
+        dy = float(typ.get("callout_dy", -60.0))
+        if 0 <= age <= hold + fade and on_screen(x, y, margin=margin):
+            return {
+                "id": follow_id or f"callout:{kind}",
+                "text": tag, "ax": float(x), "ay": float(y),
+                "pref_dx": 0.0, "pref_dy": dy,
+                "kind": "callout", "follow": True,
+            }
+        return None
+
+
 # ---------------------------------------------------------------------------
 # Typography: same-frame follow + eased collision hops
 # ---------------------------------------------------------------------------

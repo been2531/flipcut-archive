@@ -124,3 +124,57 @@ def test_min_jerk_hop_first_step_is_small():
     offs = [(r["ox"], r["oy"]) for r in recs]
     steps = [((offs[i][0]-offs[i-1][0])**2+(offs[i][1]-offs[i-1][1])**2)**0.5 for i in range(1, len(offs))]
     assert max(steps) < 32.0
+
+
+
+def test_geo_path_traveler_ident_on_hull():
+    tok = SS.load()
+    tr = M.GeoPathTraveler(tok, fps=30.0)
+    geo = [(i * 0.5, 0.0) for i in range(40)]  # long path
+
+    def scr(p):
+        # path starts off the right edge and walks left into frame
+        return (1400.0 - p[0] * 200.0, 900.0)
+
+    # first steps: still off-screen at s~0 -> x=1400
+    fr = tr.step("ship", geo, scr, 1.0, s_max=39)
+    assert fr.phase == "approach"
+    assert fr.visible is False
+    # walk until visible
+    t = 1.0
+    seen = None
+    for _ in range(200):
+        t += 1 / 30
+        fr = tr.step("ship", geo, scr, t, s_max=39)
+        if fr.visible:
+            seen = (t, fr)
+            break
+    assert seen is not None
+    assert seen[1].phase == "ident"
+    assert seen[1].cap == tok["motion"]["ident_speed_max_px_s"]
+    # still ident just before hold ends
+    fr2 = tr.step("ship", geo, scr, seen[0] + tok["motion"]["ident_hold_s"] - 0.05, s_max=39)
+    assert fr2.phase == "ident"
+    fr3 = tr.step("ship", geo, scr, seen[0] + tok["motion"]["ident_hold_s"] + 0.05, s_max=39)
+    assert fr3.phase == "cruise"
+
+
+def test_ident_callout_skips_offscreen_and_keys_per_asset():
+    tok = SS.load()
+    c = M.IdentCallouts(tok)
+    assert c.request("missile", 2000, 900, "MISSILE", 1.0, 1.1, follow_id="missile_0") is None
+    req = c.request("missile", 500, 900, "MISSILE", 1.0, 1.1, follow_id="missile_0")
+    assert req is not None and req["id"] == "missile_0"
+    assert req["pref_dy"] == tok["typography"]["callout_dy"]
+    # a second missile gets its own hold
+    req2 = c.request("missile", 600, 900, "MISSILE", 2.0, 2.1, follow_id="missile_1")
+    assert req2 is not None and req2["id"] == "missile_1"
+
+
+def test_ident_hold_visible_extends_past_live_slot():
+    tok = SS.load()
+    hold = tok["motion"]["ident_hold_s"]
+    assert M.ident_hold_visible(0.73, tok, in_live_slot=False) is True
+    assert M.ident_hold_visible(hold + 0.12, tok, in_live_slot=False) is True
+    assert M.ident_hold_visible(hold + 0.13, tok, in_live_slot=False) is False
+    assert M.ident_hold_visible(hold + 0.13, tok, in_live_slot=True) is True

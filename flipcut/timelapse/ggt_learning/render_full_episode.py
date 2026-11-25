@@ -656,10 +656,9 @@ def main():
     stack.add_tint("egypt", egypt_rings, (56, 134, 162), float(tokens["region"]["wash_alpha"]) + 0.06, feather_px=14)
     country_rings = {"Yemen": yemen_rings, "Egypt": egypt_rings}
     label_smoother = MOD.LabelSmoother(tokens)
-    ident_motion = MOD.IdentMotion(tokens)
+    traveler = MOD.GeoPathTraveler(tokens, FPS)
+    callouts = MOD.IdentCallouts(tokens)
     motion_traces: list[dict] = []
-    last_asset_xy: dict[str, tuple[float, float]] = {}
-    path_idx: dict[str, float] = {}
     yemen_t0 = None
     egypt_t0 = None
 
@@ -682,7 +681,6 @@ def main():
     wake_tracker = WakeTracker(FPS)
     wake_samples: list[dict] = []
     occ_frames: list[dict] = []
-    callout_done: dict[str, float] = {}
     n_frames = int(round(total * FPS))
     print(f"[5/5] rendering {n_frames} frames -> {args.out_mp4}", flush=True)
     ff = [GE.ffmpeg(), "-y", "-nostdin", "-v", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS),
@@ -732,9 +730,6 @@ def main():
         def scr(p):
             return MP_screen(p, lon, lat, span)
 
-        def hypot_ok(a, b):
-            return math.hypot(b[0] - a[0], b[1] - a[1]) > 1e-3
-
         def dot(p, col=(255, 201, 60, 235), r=11):
             x, y = scr(p)
             d.ellipse((x - r, y - r, x + r, y + r), fill=col, outline=(12, 16, 20, 255), width=3)
@@ -769,20 +764,11 @@ def main():
                 "follow": follow, "extra": {"secondary": b, "fill_p": fill_p, "fill_s": fill_s},
             })
 
-        def first_seen_mul(kind: str, first_t: float) -> float:
-            # Japan ep (RFJhzBwVFSs) never scale-pops sprites; the camera zoom does the work.
-            return 1.0
-
-        def first_seen_tag(kind: str, x: float, y: float, tag: str, first_t: float, follow_id=None):
-            key = follow_id or kind
-            callout_done.setdefault(key, first_t)
-            first_t = callout_done[key]
-            age = tt - first_t
-            hold = float(tokens["motion"]["ident_hold_s"]) + 0.2  # 1.0s hold + short fade
-            fade = float(tokens["typography"]["exit_fade_s"])
-            if 0 <= age <= hold + fade and MOD.on_screen(x, y, margin=24):
-                queue_place(x, y, tag, dy=-60, kind="callout", follow=True,
-                            rid=follow_id or f"callout:{kind}")
+        def queue_callout(kind, x, y, tag, first_t, follow_id=None):
+            req = callouts.request(kind, x, y, tag, first_t, tt, follow_id=follow_id)
+            if req:
+                queue_place(req["ax"], req["ay"], req["text"], dx=req["pref_dx"],
+                            dy=req["pref_dy"], kind=req["kind"], follow=True, rid=req["id"])
 
         def box_around(x, y, hw, hh):
             asset_boxes.append((int(x - hw), int(y - hh), int(x + hw), int(y + hh)))
@@ -803,7 +789,7 @@ def main():
             if bid != "b02_route":
                 u = 1.0
             else:
-                u = max(0.02, min(1.0, (tt - ev["t0"]) / max(0.1, ev["t1"] - ev["t0"])))
+                u = MOD.route_draw_u(tt, ev["t0"], ev["t1"])
             n = max(2, int(round(u * len(asia_dense))))
             pts = [scr(p) for p in asia_dense[:n]]
             red = bid == "b07_pullout_lines" and tt >= num_t[bid] - 0.4
@@ -812,32 +798,18 @@ def main():
             d.line(pts, fill=(10, 14, 18, int(215 * fade)), width=12, joint="curve")
             d.line(pts, fill=col_core, width=6, joint="curve")
             if len(pts) >= 2:
-                ang_tip = math.atan2(pts[-1][1] - pts[-2][1], pts[-1][0] - pts[-2][0])
                 if bid == "b02_route":
                     draw_arrowhead(d, pts, col_core, (10, 14, 18, 225), size=14.0)
                 ev = route_ev["b02_route"]
-                s = path_idx.get("asia_container", 0.0)
-                xy0 = scr(MOD.interp_idx(asia_dense, s))
-                vis = MOD.on_screen(xy0[0], xy0[1], margin=8)
-                cap, phase = ident_motion.cap_for("asia_container", tt, vis)
-                s, xy = MOD.step_path_idx(asia_dense, s, scr, cap / FPS, float(n - 1))
-                path_idx["asia_container"] = s
-                last_asset_xy["asia_container"] = xy
-                vis = MOD.on_screen(xy[0], xy[1], margin=8)
-                s_tan = min(s + 0.4, float(n - 1))
-                p0 = scr(MOD.interp_idx(asia_dense, max(0.0, s - 0.2)))
-                p1 = scr(MOD.interp_idx(asia_dense, s_tan))
-                ang = math.atan2(p1[1] - p0[1], p1[0] - p0[0]) if hypot_ok(p0, p1) else ang_tip
-                mul = first_seen_mul("container", ev["t0"])
-                t_ident = ident_motion.state["asia_container"].get("t_on") or tt
-                first_seen_tag("container", xy[0], xy[1], "CONTAINER SHIP", t_ident, follow_id="asia_container")
+                fr = traveler.step("asia_container", asia_dense, scr, tt, float(n - 1))
+                mul = callouts.scale_mul("container", ev["t0"])
+                queue_callout("container", fr.xy[0], fr.xy[1], "CONTAINER SHIP",
+                              fr.t_on or tt, follow_id="asia_container")
                 asset_boxes.extend(paste_ship_with_wake(
-                    ov, xy[0], xy[1], ang, 108.0, sprites["container"], sprites["wake"],
-                    with_wake=True, sid="asia_container", inst_speed_px_s=cap,
+                    ov, fr.xy[0], fr.xy[1], fr.angle, 108.0, sprites["container"], sprites["wake"],
+                    with_wake=True, sid="asia_container", inst_speed_px_s=fr.cap,
                     tracker=wake_tracker, t_s=tt, samples=wake_samples, scale_mul=mul))
-                motion_traces.append({"t": round(tt, 4), "id": "asia_container", "x": xy[0], "y": xy[1],
-                                      "speed_px_s": round(cap, 2), "intrinsic_px_s": round(cap, 2),
-                                      "phase": phase, "visible": bool(vis)})
+                motion_traces.append(fr.motion_trace(tt, "asia_container"))
 
         if bi >= I("b08_cape"):
             ev = route_ev["b08_cape"]
@@ -845,36 +817,22 @@ def main():
                 u = 1.0
             else:
                 t0c, t1c = bs[bi] + 0.12, bs[bi] + (be[bi] - bs[bi]) * 0.78
-                u = max(0.02, min(1.0, (tt - t0c) / max(0.1, t1c - t0c)))
+                u = MOD.route_draw_u(tt, t0c, t1c)
             n = max(2, int(round(u * len(cape_dense))))
             pts = [scr(p) for p in cape_dense[:n]]
             dashed(d, pts, on=24.0, off=15.0, fill=(10, 14, 18, 175), width=11)
             dashed(d, pts, on=24.0, off=15.0, fill=(255, 201, 60, 238), width=6)
             if len(pts) >= 2:
-                ang_tip = math.atan2(pts[-1][1] - pts[-2][1], pts[-1][0] - pts[-2][0])
                 if bid == "b08_cape":
                     draw_arrowhead(d, pts, (255, 201, 60, 238), (10, 14, 18, 225), size=15.0)
-                s = path_idx.get("cape_container", 0.0)
-                xy0 = scr(MOD.interp_idx(cape_dense, s))
-                vis = MOD.on_screen(xy0[0], xy0[1], margin=8)
-                cap, phase = ident_motion.cap_for("cape_container", tt, vis)
-                s, xy = MOD.step_path_idx(cape_dense, s, scr, cap / FPS, float(n - 1))
-                path_idx["cape_container"] = s
-                last_asset_xy["cape_container"] = xy
-                vis = MOD.on_screen(xy[0], xy[1], margin=8)
-                s_tan = min(s + 0.4, float(n - 1))
-                p0 = scr(MOD.interp_idx(cape_dense, max(0.0, s - 0.2)))
-                p1 = scr(MOD.interp_idx(cape_dense, s_tan))
-                ang = math.atan2(p1[1] - p0[1], p1[0] - p0[0]) if hypot_ok(p0, p1) else ang_tip
-                t_ident = ident_motion.state["cape_container"].get("t_on") or tt
-                first_seen_tag("cape_container", xy[0], xy[1], "CONTAINER SHIP", t_ident, follow_id="cape_container")
+                fr = traveler.step("cape_container", cape_dense, scr, tt, float(n - 1))
+                queue_callout("cape_container", fr.xy[0], fr.xy[1], "CONTAINER SHIP",
+                              fr.t_on or tt, follow_id="cape_container")
                 asset_boxes.extend(paste_ship_with_wake(
-                    ov, xy[0], xy[1], ang, 98.0, sprites["container"], sprites["wake"],
-                    with_wake=True, sid="cape_container", inst_speed_px_s=cap,
+                    ov, fr.xy[0], fr.xy[1], fr.angle, 98.0, sprites["container"], sprites["wake"],
+                    with_wake=True, sid="cape_container", inst_speed_px_s=fr.cap,
                     tracker=wake_tracker, t_s=tt, samples=wake_samples, scale_mul=1.0))
-                motion_traces.append({"t": round(tt, 4), "id": "cape_container", "x": xy[0], "y": xy[1],
-                                      "speed_px_s": round(cap, 2), "intrinsic_px_s": round(cap, 2),
-                                      "phase": phase, "visible": bool(vis)})
+                motion_traces.append(fr.motion_trace(tt, "cape_container"))
             if bi >= I("b09_detour"):
                 d.line([scr(p) for p in asia_dense], fill=(228, 68, 52, 130), width=5, joint="curve")
 
@@ -941,27 +899,17 @@ def main():
                 ax, ay = scr(a)
                 age = t_loc - ta
                 fade = min(1.0, age / 0.22)
-                hold = float(tokens["motion"]["ident_hold_s"])
-                # Keep each missile/drone on screen for the ident window even
-                # after a newer strike takes the "live" slot (0.45s spacing
-                # used to cut drones off at 0.73s).
-                show_units = i in strike_ids or age <= hold + 0.12
-                if show_units:
+                if MOD.ident_hold_visible(age, tokens, in_live_slot=(i in strike_ids)):
                     bank.paste(ov, "unit_flying_missile_docu", ax - 8, ay + 6, canvas_px=188, alpha=fade, lift_px=28)
                     box_around(ax - 8, ay + 6, 50, 40)
-                    first_seen_tag("missile", ax - 8, ay + 6, "MISSILE", bs[bi] + ta, follow_id=f"missile_{i}")
-                    first_seen_mul("missile", bs[bi] + ta)
-                    motion_traces.append({"t": round(tt, 4), "id": f"missile_{i}", "x": ax - 8, "y": ay + 6,
-                                          "speed_px_s": 0.0, "intrinsic_px_s": 0.0, "phase": "ident",
-                                          "visible": MOD.on_screen(ax, ay)})
+                    queue_callout("missile", ax - 8, ay + 6, "MISSILE", bs[bi] + ta, follow_id=f"missile_{i}")
+                    motion_traces.append(MOD.parked_motion_trace(tt, f"missile_{i}", ax - 8, ay + 6))
                     if age >= 0.12:
                         bank.paste(ov, "unit_fpv_drone_docu", ax + 36, ay - 18, canvas_px=156,
                                    alpha=min(1.0, (age - 0.12) / 0.22), lift_px=48)
                         box_around(ax + 36, ay - 18, 44, 40)
-                        first_seen_tag("drone", ax + 36, ay - 18, "DRONE", bs[bi] + ta + 0.12, follow_id=f"drone_{i}")
-                        motion_traces.append({"t": round(tt, 4), "id": f"drone_{i}", "x": ax + 36, "y": ay - 18,
-                                              "speed_px_s": 0.0, "intrinsic_px_s": 0.0, "phase": "ident",
-                                              "visible": MOD.on_screen(ax + 36, ay - 18)})
+                        queue_callout("drone", ax + 36, ay - 18, "DRONE", bs[bi] + ta + 0.12, follow_id=f"drone_{i}")
+                        motion_traces.append(MOD.parked_motion_trace(tt, f"drone_{i}", ax + 36, ay - 18))
                     if age >= 0.35:
                         fx_id = "fx_explosion_medium_docu" if i in (0, 4) else "fx_explosion_small_docu"
                         bank.paste_fx(ov, fx_id, ax, ay, t_s=age - 0.35,
@@ -984,16 +932,14 @@ def main():
             rr = 28 + 12 * abs(math.sin(t_loc * 5))
             d.ellipse((x - rr, y - rr, x + rr, y + rr), outline=(235, 64, 48, 220), width=4)
             # Tanker is nearly stationary (turning in place): wake must fade, not stay long.
-            mul = first_seen_mul("tanker", bs[bi])
+            mul = callouts.scale_mul("tanker", bs[bi])
             asset_boxes.extend(paste_ship_with_wake(
                 ov, x, y, math.radians(-60 + min(1.0, t_loc / 3.0) * 70), 124.0,
                 sprites["tanker"], sprites["wake"], with_wake=True, wake_alpha=0.45,
                 sid="galaxy_tanker", inst_speed_px_s=0.0,
                 tracker=wake_tracker, t_s=tt, samples=wake_samples, scale_mul=mul))
-            motion_traces.append({"t": round(tt, 4), "id": "galaxy_tanker", "x": x, "y": y,
-                                  "speed_px_s": 0.0, "phase": "ident", "visible": MOD.on_screen(x, y),
-                                  "intrinsic_px_s": 0.0})
-            first_seen_tag("tanker", x, y, "TANKER", bs[bi], follow_id="galaxy_tanker_tag")
+            motion_traces.append(MOD.parked_motion_trace(tt, "galaxy_tanker", x, y))
+            queue_callout("tanker", x, y, "TANKER", bs[bi], follow_id="galaxy_tanker_tag")
             wx, wy = scr((41.9, 15.35))
             bank.paste(ov, "unit_carrier_docu", wx, wy, canvas_px=220)
             box_around(wx, wy, 76, 66)

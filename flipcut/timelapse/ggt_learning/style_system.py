@@ -67,8 +67,10 @@ def load(root: Path | None = None) -> dict:
             "stroke_px_number": 3,
             "appear_fade_s": 0.20,          # GGT: cut-sync or fade <=0.25s, no slide-on
             "exit_fade_s": 0.20,
-            "collision_hop_s": 0.35,        # eased reposition; exp_out
+            "collision_hop_s": 0.35,        # eased reposition; min_jerk
             "collision_hysteresis_px": 10.0,
+            "callout_dy": -60.0,            # ident tag preferred offset (px)
+            "callout_on_screen_margin": 24.0,
             "follow_offset_p95_max_px": 2.0,
             "jerk_fail_px_s3": 18000.0,     # camera-compensated bbox jerk @1080
         },
