@@ -28,6 +28,7 @@
   "civilian",
   "cutout",
   "figure",
+  "flag",
   "fx",
   "landmark",
   "marker",
@@ -6162,7 +6163,166 @@
      "halo_ok": true
     }
    ]
+  },
+  {
+   "id": "flag_yemen_docu",
+   "era": "any",
+   "category": "flag",
+   "ko": "예멘 국기",
+   "style": "docu",
+   "file": "assets_docu/flag_yemen_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    66,
+    236,
+    446,
+    489
+   ],
+   "size": [
+    380,
+    253
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    488
+   ],
+   "figure_h": 253,
+   "base": 0,
+   "view": "front-facing flag plate (official colours, foot on cloth bottom)",
+   "view_deg": null,
+   "use": "지도 지명 옆 국가 식별 플래그",
+   "raw": "assets_docu/raw/flag_yemen.svg",
+   "source": "Wikimedia Commons public-domain SVG https://upload.wikimedia.org/wikipedia/commons/8/89/Flag_of_Yemen.svg (page https://commons.wikimedia.org/wiki/File:Flag_of_Yemen.svg); placed on a 512×512 RGBA canvas by make_docu_flags.py",
+   "license": "Public domain (Wikimedia Commons: File:Flag_of_Yemen.svg; Copyrighted=False, AttributionRequired=False)",
+   "qc": {
+    "edge_pink": 0.0,
+    "halo_ratio": 0.0,
+    "corner_alpha": 0.0,
+    "key_max": 0.0824,
+    "cover": 0.3667,
+    "bbox": [
+     66,
+     236,
+     446,
+     489
+    ],
+    "measured_foot_y": 488,
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "flag_iran_docu",
+   "era": "any",
+   "category": "flag",
+   "ko": "이란 국기",
+   "style": "docu",
+   "file": "assets_docu/flag_iran_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    66,
+    272,
+    446,
+    489
+   ],
+   "size": [
+    380,
+    217
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    488
+   ],
+   "figure_h": 217,
+   "base": 0,
+   "view": "front-facing flag plate (official colours, foot on cloth bottom)",
+   "view_deg": null,
+   "use": "지도 지명 옆 국가 식별 플래그",
+   "raw": "assets_docu/raw/flag_iran.svg",
+   "source": "Wikimedia Commons public-domain SVG https://upload.wikimedia.org/wikipedia/commons/c/ca/Flag_of_Iran.svg (page https://commons.wikimedia.org/wiki/File:Flag_of_Iran.svg); placed on a 512×512 RGBA canvas by make_docu_flags.py",
+   "license": "Public domain (Wikimedia Commons: File:Flag_of_Iran.svg; Copyrighted=False, AttributionRequired=False)",
+   "qc": {
+    "edge_pink": 0.0,
+    "halo_ratio": 0.0,
+    "corner_alpha": 0.0,
+    "key_max": 0.0,
+    "cover": 0.3146,
+    "bbox": [
+     66,
+     272,
+     446,
+     489
+    ],
+    "measured_foot_y": 488,
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "flag_israel_docu",
+   "era": "any",
+   "category": "flag",
+   "ko": "이스라엘 국기",
+   "style": "docu",
+   "file": "assets_docu/flag_israel_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    66,
+    213,
+    446,
+    489
+   ],
+   "size": [
+    380,
+    276
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    488
+   ],
+   "figure_h": 276,
+   "base": 0,
+   "view": "front-facing flag plate (official colours, foot on cloth bottom)",
+   "view_deg": null,
+   "use": "지도 지명 옆 국가 식별 플래그",
+   "raw": "assets_docu/raw/flag_israel.svg",
+   "source": "Wikimedia Commons public-domain SVG https://upload.wikimedia.org/wikipedia/commons/d/d4/Flag_of_Israel.svg (page https://commons.wikimedia.org/wiki/File:Flag_of_Israel.svg); placed on a 512×512 RGBA canvas by make_docu_flags.py",
+   "license": "Public domain (Wikimedia Commons: File:Flag_of_Israel.svg; Copyrighted=False, AttributionRequired=False)",
+   "qc": {
+    "edge_pink": 0.0,
+    "halo_ratio": 0.0,
+    "corner_alpha": 0.0,
+    "key_max": 0.0,
+    "cover": 0.4001,
+    "bbox": [
+     66,
+     213,
+     446,
+     489
+    ],
+    "measured_foot_y": 488,
+    "halo_ok": true
+   }
   }
  ],
- "count": 96
+ "count": 99
 }

@@ -57,6 +57,12 @@ HOUTHI_ZONE = Polygon([
 ])
 STRAIT_LINE = [(43.33, 12.47), (43.47, 12.70)]   # Ras Siyyan (Djibouti) -> Ras Menheli (Yemen), ~29 km
 ATTACKS = [(42.0, 14.9), (42.9, 13.4), (43.6, 12.35), (44.6, 12.15), (41.4, 15.9)]
+# Inland Yemen / Houthi launch points paired with ATTACKS (east of the shipping lane)
+ARROW_ORIGINS = [(44.3, 15.5), (44.6, 14.0), (44.8, 13.0), (45.2, 12.6), (43.8, 16.2)]
+YEMEN_FLAG = (46.8, 15.5)
+ISRAEL_FLAG = (35.0, 31.4)
+IRAN_FLAG = (53.0, 28.8)
+HOUTHI_PIN = (44.0, 15.6)
 
 LINES = [
     ("hook_3step_pullout", "Twelve percent of all world trade squeezes through one narrow gap at the bottom of the Red Sea."),
@@ -403,7 +409,7 @@ def ease(u):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--plates-dir", type=Path, default=GE.work_dir("flipcut_full_ep") / "dem_plate_v2")
-    ap.add_argument("--out-mp4", type=Path, default=GE.out_dir() / "full_redsea_bab_el_mandeb_v3.mp4")
+    ap.add_argument("--out-mp4", type=Path, default=GE.out_dir() / "full_redsea_bab_el_mandeb_v4.mp4")
     ap.add_argument("--work-dir", type=Path, default=GE.work_dir("flipcut_full_ep"))
     ap.add_argument("--dry-run", action="store_true", help="narration + camera/border QC only, no frames")
     ap.add_argument("--voice", default="en-US-BrianNeural")
@@ -579,6 +585,16 @@ def main():
         def shown(k):
             return num_t.get(k) is not None and tt >= num_t[k]
 
+        def pin_at(p, kind="white", canvas_px=96):
+            x, y = scr(p)
+            aid = {"white": "marker_pin_white_docu", "red": "marker_pin_red_docu",
+                   "dot": "marker_dot_docu"}[kind]
+            bank.paste(ov, aid, x, y, canvas_px=canvas_px)
+
+        def flag_at(p, aid, canvas_px=120):
+            x, y = scr(p)
+            bank.paste(ov, aid, x, y, canvas_px=canvas_px)
+
         # Subtle Houthi perimeter line on top of feathered tint
         if tint == "houthi" and tw > 0.1:
             al_h = int(165 * tw)
@@ -630,9 +646,14 @@ def main():
             label((38.2, 21.0), "RED SEA")
             label((33.6, 30.6), "SUEZ CANAL", 60)
             label((16.0, 45.0), "EUROPE")
+            flag_at(ISRAEL_FLAG, "flag_israel_docu", canvas_px=100)
+            flag_at(IRAN_FLAG, "flag_iran_docu", canvas_px=100)
+            pin_at(BAB, "white", canvas_px=88)
         elif bid in ("b03_record", "b10_collapse"):
             x, y = dot(SUEZ, (255, 201, 60, 235) if bid == "b03_record" else (228, 68, 52, 235))
             R.draw_map_label(ov, x + 10, y + 60, "SUEZ CANAL", f_lbl)
+            pin_at(ISRAEL_FLAG, "white", canvas_px=80)
+            flag_at((34.35, 31.55), "flag_israel_docu", canvas_px=110)
             if shown(bid):
                 a, b2 = ("26,434", "SHIPS IN 2023") if bid == "b03_record" else ("-50%", "13,213 SHIPS")
                 R.draw_map_number(ov, x, y - 150, a, b2, f_num=f_num, f_unit=f_unit)
@@ -644,11 +665,25 @@ def main():
         elif bid == "b04_houthis":
             label((47.5, 15.6), "YEMEN")
             label(BAB, "BAB EL-MANDEB", -90, 95)
+            flag_at(YEMEN_FLAG, "flag_yemen_docu", canvas_px=130)
+            pin_at(HOUTHI_PIN, "red", canvas_px=108)
+            pin_at(BAB, "white", canvas_px=92)
             if shown(bid):
                 x, y = scr((44.0, 15.6))
                 R.draw_map_number(ov, x, y, "HOUTHIS", None, fill_primary=WHITE, f_num=f_unit, f_unit=f_unit)
         elif bid == "b05_attacks":
             t_loc = tt - bs[bi]
+            flag_at(YEMEN_FLAG, "flag_yemen_docu", canvas_px=120)
+            pin_at(HOUTHI_PIN, "red", canvas_px=100)
+            pin_at(BAB, "white", canvas_px=88)
+            # Textured attack arrows from the Yemen coast toward each strike
+            for i, a in enumerate(ATTACKS):
+                ta = 1.0 + i * 0.45
+                if t_loc >= ta - 0.28:
+                    p0, p1 = scr(ARROW_ORIGINS[i]), scr(a)
+                    fade = min(1.0, (t_loc - (ta - 0.28)) / 0.20)
+                    bank.paste_arrow(ov, "red", p0[0], p0[1], p1[0], p1[1],
+                                     shaft_px=14, alpha=fade, shorten=22)
             # Coalition warship west of the strait (foot on the waterline)
             wx, wy = scr((41.9, 15.35))
             bank.paste(ov, "unit_carrier_docu", wx, wy, canvas_px=236)
@@ -663,6 +698,14 @@ def main():
                     if age >= 0.12:
                         bank.paste(ov, "unit_fpv_drone_docu", ax + 36, ay - 18, canvas_px=156,
                                    alpha=min(1.0, (age - 0.12) / 0.22), lift_px=48)
+                    # Centre-pivoted explosion, then oil smoke (hold last + short fade)
+                    if age >= 0.35:
+                        fx_id = "fx_explosion_medium_docu" if i in (0, 4) else "fx_explosion_small_docu"
+                        bank.paste_fx(ov, fx_id, ax, ay, t_s=age - 0.35,
+                                      canvas_px=200 if i in (0, 4) else 150, hold_last=True)
+                    if age >= 0.62:
+                        bank.paste_fx(ov, "fx_smoke_oil_docu", ax, ay, t_s=age - 0.62,
+                                      canvas_px=210, alpha=0.88, hold_last=True)
             if shown(bid):
                 x, y = scr((41.0, 16.4))
                 R.draw_map_number(ov, x, y, "NOV 2023", None, fill_primary=WHITE, f_num=f_unit, f_unit=f_unit)
@@ -675,6 +718,11 @@ def main():
                                  sprites["tanker"], sprites["wake"], with_wake=True, wake_alpha=0.45)
             wx, wy = scr((41.9, 15.35))
             bank.paste(ov, "unit_carrier_docu", wx, wy, canvas_px=220)
+            flag_at(YEMEN_FLAG, "flag_yemen_docu", canvas_px=110)
+            pin_at(HOUTHI_PIN, "red", canvas_px=92)
+            if t_loc >= 0.4:
+                bank.paste_fx(ov, "fx_smoke_dust_docu", x, y, t_s=t_loc - 0.4,
+                              canvas_px=180, alpha=0.75, hold_last=True)
             if shown(bid):
                 R.draw_map_number(ov, x - 40, y - 140, "GALAXY LEADER", "HIJACKED", fill_primary=WHITE, fill_secondary=(255, 201, 60, 255),
                                   f_num=f_unit, f_unit=R.load_font(50, family="anton"))
@@ -688,6 +736,9 @@ def main():
                 d.ellipse((q[0] - 7, q[1] - 7, q[0] + 7, q[1] + 7), fill=(255, 255, 255, 240), outline=(12, 16, 20, 255), width=2)
             label((42.6, 11.4), "DJIBOUTI")
             label((45.4, 14.4), "YEMEN")
+            pin_at((42.6, 11.4), "white", canvas_px=88)
+            pin_at((45.4, 14.4), "white", canvas_px=88)
+            flag_at((46.3, 14.9), "flag_yemen_docu", canvas_px=110)
             if shown(bid):
                 R.draw_map_number(ov, (a[0] + b2[0]) / 2 - 150, (a[1] + b2[1]) / 2 - 190, "30 km", "19 mi", f_num=f_num, f_unit=f_unit)
         elif bid == "b07_pullout_lines":
@@ -708,6 +759,8 @@ def main():
         elif bid == "b11_egypt":
             x, y = scr((29.5, 26.5))
             R.draw_map_label(ov, x, y + 80, "EGYPT", f_lbl)
+            pin_at(ISRAEL_FLAG, "white", canvas_px=76)
+            flag_at((34.35, 31.55), "flag_israel_docu", canvas_px=100)
             if shown(bid):
                 R.draw_map_number(ov, x, y - 60, "$4.0B", "FROM $10.2B", f_num=f_num, f_unit=f_unit)
         elif bid == "b12_ending":
