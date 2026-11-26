@@ -1,6 +1,11 @@
 # 폭발·연기 FX CC0 소스 (Unity Labs Paris)
 
-FlipCut 다큐 뱅크의 폭발 v7 은 **실사 VFX 판(plate)** 위에 실측 시간축만 얹는다.
+FlipCut 다큐 뱅크의 폭발 v7·v8 은 **실사 VFX 판(plate)** 을 원료로 쓴다.
+
+v8 (2026-11-26)에서 추가한 CC0 소스는 **없다** — 고리는 원판에서 잰 반경 프로파일을 직접
+그리는 방식으로 바뀌었고, 화구는 아래 Explosion02HD 판의 덩이를 방위 블러로 다듬어 쓰기
+때문에 새 원료가 필요하지 않았다. (검토 후보였던 Sinestesia 2D Explosion Animations ·
+CodeManu · Kenney Smoke Particles 는 탑다운 거친 결에 이점이 없어 채택하지 않았다.)
 판은 아래 한 곳에서만 받았고, 라이선스는 **CC0 1.0 (퍼블릭 도메인 헌정)** 이다 —
 상업 이용·수정·재배포 모두 허용되고 저작자 표시도 요구되지 않는다. 그래서
 `been2531/flipcut-archive` 에 올려도 되고 유튜브 수익화 영상에도 그대로 쓸 수 있다.
