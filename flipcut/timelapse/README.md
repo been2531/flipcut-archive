@@ -1,14 +1,18 @@
 # FlipCut — 고정 카메라 · 폴란드 국경 타임랩스 (4컷 시안)
 
-산출물: `/workspace/downloads/flipcut_timelapse_concepts.png` (2278×4304, 각 칸 1080×1920 실프레임)
+산출물: `$FLIPCUT_ROOT/downloads/flipcut_timelapse_concepts.png` (2278×4304, 각 칸 1080×1920 실프레임)
 개별 프레임: `out/cut_0_1795.png` · `cut_1_1918.png` · `cut_2_1939.png` · `cut_3_1945.png`
 
 `flipcut-archive` 저장소 코드·PR은 건드리지 않았다. 이 폴더는 시안 전용 작업장이다.
 
 ## 재현
 
+이 문서의 경로는 워크스페이스 루트를 `FLIPCUT_ROOT` 로 표기한다(기본값 `$FLIPCUT_ROOT=/workspace`).
+다른 환경에서는 그 한 줄만 바꾸면 아래 명령이 그대로 돈다.
+
 ```bash
-cd /workspace/work/timelapse
+export FLIPCUT_ROOT=${FLIPCUT_ROOT:-$HOME/flipcut}   # 이 워크스페이스에서는 /workspace
+cd "$FLIPCUT_ROOT/work/timelapse"
 python3 render.py all     # 4컷 + 시트
 python3 qc.py             # 판 동일성 · 텍스트 겹침 · 라벨 픽셀 고정 · 영토 면적
 ```
@@ -36,7 +40,7 @@ python3 qc.py             # 판 동일성 · 텍스트 겹침 · 라벨 픽셀 �
 
 ## 시범 영상 (29.4초, 2026-11-20)
 
-산출물: `/workspace/downloads/flipcut_timelapse_proto.mp4` · `_sheet.png`(21컷) · `_strip.png`(2초 간격 15컷)
+산출물: `$FLIPCUT_ROOT/downloads/flipcut_timelapse_proto.mp4` · `_sheet.png`(21컷) · `_strip.png`(2초 간격 15컷)
 
 ```bash
 python3 anim_build.py 1795 ; python3 anim_build.py 1918   # 시대별 판을 한 프로세스씩 굽는다
@@ -73,7 +77,7 @@ python3 anim_qc.py ; python3 anim_sheet.py
 
 ## 국기채움 · 위성 베이스맵 4컷 (2026-11-21)
 
-산출물: `/workspace/downloads/flipcut_flag_timelapse_concepts.png` (2278×4336, 각 칸 1080×1920 실프레임)
+산출물: `$FLIPCUT_ROOT/downloads/flipcut_flag_timelapse_concepts.png` (2278×4336, 각 칸 1080×1920 실프레임)
 개별 프레임: `out_flag/cut_{0..3}_{1795,1918,1939,1945}.png` · 마스크: `out_flag/masks/{연도}_{국가}.png`
 
 ```bash
@@ -112,11 +116,11 @@ python3 render_flag.py sheet               # 디스크의 4컷으로 시트만 �
 python3 anim_flag.py build                     # 판 4장 + 라벨 배치 + timeline.json (약 2분)
 python3 anim_flag.py mp4 0 14 anim_flag/seg_00.mp4
 python3 anim_flag.py mp4 14 28 anim_flag/seg_01.mp4
-/workspace/bin/ffmpeg -f concat -safe 0 -i anim_flag/concat.txt -c copy anim_flag/video_silent.mp4
+$FLIPCUT_ROOT/bin/ffmpeg -f concat -safe 0 -i anim_flag/concat.txt -c copy anim_flag/video_silent.mp4
 python3 flag_audio.py                          # edge-tts + whoosh/impact/swell/bed → mix.wav
-/workspace/bin/ffmpeg -i anim_flag/video_silent.mp4 -i anim_flag/audio/mix.wav \
+$FLIPCUT_ROOT/bin/ffmpeg -i anim_flag/video_silent.mp4 -i anim_flag/audio/mix.wav \
   -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart \
-  /workspace/downloads/flipcut_flag_timelapse_proto.mp4
+  $FLIPCUT_ROOT/downloads/flipcut_flag_timelapse_proto.mp4
 python3 flag_qc.py                             # 실측 → anim_flag/qc/report.json (+ 시트·스트립)
 ```
 
@@ -143,7 +147,7 @@ python3 flag_qc.py                             # 실측 → anim_flag/qc/report.
 
 ## @histomex 실측 규격 재제작 — 폴란드 17시대 (2026-11-22)
 
-산출물: `/workspace/downloads/flipcut_poland_histomex_sheet.png` (2014×4827, 20칸 정지 시트)
+산출물: `$FLIPCUT_ROOT/downloads/flipcut_poland_histomex_sheet.png` (2014×4827, 20칸 정지 시트)
 개별 프레임: `out_hist/beats/{01..20}_{key}.png` (1080×1920) · 실측: `out_hist/sheet_qc.json`, `out_hist/eras.json`
 
 ```bash
@@ -168,7 +172,7 @@ python3 -c "import hist_poland as HP; HP.era_still('1939')[0].save('x.png')"
 
 ## v2 — 재미요소 3종 (2026-11-22, 정지 시트만)
 
-산출물: `/workspace/downloads/flipcut_poland_v2_sheet.png` (2014×6663, 20칸 + 확대 검수 6컷)
+산출물: `$FLIPCUT_ROOT/downloads/flipcut_poland_v2_sheet.png` (2014×6663, 20칸 + 확대 검수 6컷)
 실측: `out_hist/sheet_qc_v2.json` · 개별 프레임 `out_hist/v2_<era>.png`
 
 ```bash
@@ -192,7 +196,7 @@ python3 hist_poland.py still 1025    # v1 경로(회귀 확인)
 
 ## 성경 속 5대 제국 교체기 — 정지 시트 (2026-11-22)
 
-산출물: `/workspace/downloads/flipcut_bible_5empires_sheet.png` (2056×4051, 6.4 MB)
+산출물: `$FLIPCUT_ROOT/downloads/flipcut_bible_5empires_sheet.png` (2056×4051, 6.4 MB)
 개별 컷: `out_bible/{01_intro,02_egypt,03_israel,04_assyria,05_babylon,06_persia,07_rome}.png` (1080×1920 @1.5x)
 검수 기록: `out_bible/sheet_qc.json` · 시트에는 7컷 + 카메라 규칙 패널 + 범례 = 9칸
 
@@ -314,3 +318,37 @@ QC 게이트(신규·개정): `자막 동시 2구문 0프레임`, `유닛 발밑
 `컷 진입 자막 ≤0.20s · 유닛 ≤0.25s`, `유닛·라벨 교차 0(전 프레임·10px 여유)`,
 `P1① 경로 라벨 판독(크림÷먹테두리 ≥4.5:1)`.
 `--max-seconds` 프리뷰 스트립 간격은 `STRIP_STEP=0.5s`.
+
+## 2026-11-26 (7차) — docu FX v4.1: 솜다발 실오라기 · 화구 크러스트 균열
+
+문서형(다큐) 폭발 스프라이트의 남은 두 갭을 닫았다. 레퍼런스는 Coggnize
+「Japan Surrendered For Something Far More Terrifying Than Nukes!」 0:58~1:04의
+히로시마·나가사키 폭발 컷(공개 영상, 프레임 스텝으로 실측만 수행 — 이미지·영상 파일은
+저장소에 넣지 않는다). 모든 픽셀은 `docu_fx2.py`의 NumPy/Pillow 절차 생성이다.
+
+| 갭 | v4.0 | v4.1 |
+|---|---|---|
+| 솜다발 | spoke 위에 원을 이어 찍은 **둥근 솜뭉치**(`_puff_mask`) — 경계가 일정해 '도장 덩어리'로 읽힘 | 0.1 R 안팎의 **짧은 실오라기를 4겹**으로 쌓음(`_shingle_mask`: 극좌표 각도 bin = 가닥 하나). 가닥마다 시작·끝 반경·밝기가 달라 바깥이 길이가 제각각인 털 끝으로 풀린다 |
+| 솜 색 | 균일한 아이보리 → 도넛처럼 평평 | **가닥별 회색/아이보리 톤**(`sprof`·`samp`) + 위-왼쪽 방향광 → 회색 음영 그라데이션 |
+| 화구 균열 | 큰 꽃잎 골만 얕게 | **보로노이 덩이 이음새**(`_voronoi_seam`, 44셀) → 촘촘한 호박색 균열 + 크러스트 근처 근흑 균열 |
+| 크러스트 | 두꺼운 적갈색 띠 | 얇고 들쭉날쭉한 **근흑 테두리** + 내부 고주파 검은 홈 |
+| 화구–솜 경계 | 갈색 그을음만 | 화구 **위에** 반투명 회색 베일(`layer_spray_veil`) |
+
+재생성·검증(전부 통과):
+
+```
+python3 docu_fx2.py            # FX 11종 재생성 → manifest 124 assets (11 replaced)
+python3 docu_fx2.py --check    # 11 sets · failures []
+python3 docu_bank_qc.py        # assets 124 · failures 0 · warnings 0
+python3 assets_docu/docu_selector.py --test   # 124 assets · events 12 · prop rules 19 · failures 0
+```
+
+영향 범위: `fx_explosion_{small,medium,large,cinematic}_docu` 4종 + 같은 레이어를 쓰는
+`fx_fireball_docu`(총 106프레임 + `manifest.json`). 대조 시트·FX 시트·8초 테스트 MP4는
+`downloads/assets_docu_coggnize_compare_sheet.png` · `_v4_fx_sheet.png` ·
+`_v4_fx_test.mp4` · `_v4_fx_strip.png`로 재생성했다.
+
+경로 상수(`ROOT`·`DOWN`·`FFMPEG`·폰트)는 `FLIPCUT_ROOT` / `FLIPCUT_DOWNLOADS` /
+`FLIPCUT_TMP` / `FLIPCUT_FFMPEG` / `FLIPCUT_FONTDIR` 환경변수로 덮어쓸 수 있고,
+기본값만 워크스페이스 규약을 따른다. 남은 차이는 원본 720p 영상 압축으로 가닥이
+뭉개진 정도 — 확대하면 우리 스프라이트가 더 선명하고 화구 덩이가 조금 옅다.
