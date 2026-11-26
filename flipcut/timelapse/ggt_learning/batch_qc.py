@@ -50,6 +50,8 @@ import vector_borders as VB          # noqa: E402
 import spline_polygon as SP          # noqa: E402
 
 W, H = R.W, R.H
+PLATE_PX_BUDGET = 9_000_000      # max plate pixels: the z8 plates (1966x4369 = 8.6 Mpx) are
+                                 # the largest this host shades without an ArrayMemoryError
 
 REGIONS = [
     {"name": "redsea", "bbox": [32.0, 12.0, 50.0, 31.0], "palette": "modern_geo",
@@ -152,10 +154,28 @@ def ensure_plate(region: dict, z: int, out_dir: Path) -> Path | None:
     else:
         # The frame is portrait: a view of S degrees across is also S/(1080/1920) = 1.78 S tall,
         # so a landscape region bbox can never cover it (that is what forced a 9.5x world
-        # upscale). Build a portrait plate: 1.24x the region width, 1.78x that in latitude.
+        # upscale). Build a portrait plate: 1.44x the region width (0.72 half-width), 1.78x that
+        # in latitude - wide shots reach 19 deg across, and at 0.62 the widest shot dropped to
+        # the global z4 plate at 5x, which is where the ocean banding came from.
         lon0, lat0, lon1, lat1 = region["bbox"]
         cx, cy = (lon0 + lon1) / 2.0, (lat0 + lat1) / 2.0
-        half_w = (lon1 - lon0) * 0.62
+        if (lon1 - lon0) >= 300.0:
+            # global fallback plate: z4 over the whole globe is a 40 Mpx raster this host cannot
+            # shade, and it is only ever the last resort behind a regional plate, so build it at z3
+            z = 3
+        # A wide shot reaches ~19 deg across and the camera may sit at the region edge, so the
+        # plate has to hold the whole region *plus* a full view: region half-width + 10 deg.
+        # (0.72 x region width left the widest Andes shots 28 samples outside coverage, which
+        # then fell back to the 5x global plate - the ocean banding - and smeared the edge.)
+        half_w = (lon1 - lon0) / 2.0 + 10.0
+        # a 20 deg region at z7 would be a 230 Mpx plate; shrink to the pixel budget the host
+        # can actually shade, and let the LOD ladder fall back to the next coarser plate
+        def _plate_px(hw):
+            return (2 * hw * MP.px_per_deg(z)) * (4 * hw * MP.px_per_deg(z))
+        while _plate_px(half_w) > PLATE_PX_BUDGET and half_w > (lon1 - lon0) * 0.45:
+            half_w *= 0.92
+        if _plate_px(half_w) > PLATE_PX_BUDGET * 1.15:
+            return None
         half_my = (half_w / 360.0) / (1080.0 / 1920.0) * 1.12
         my_top, my_bot = MP.lat_to_merc_y(cy) - half_my, MP.lat_to_merc_y(cy) + half_my
         lat_top = math.degrees(math.atan(math.sinh(math.pi * (1.0 - 2.0 * my_top))))
@@ -421,6 +441,17 @@ def run_case(region, variant, plates_dir: Path, policy, presets, rules, index) -
     spk = meta.get("speckles") or {}
     items["B3"] = {"status": "PASS" if spk else "SKIP", "value": spk.get("islands_removed"),
                    "detail": f"islands_removed={spk.get('islands_removed')} sea_holes={spk.get('sea_holes_filled')}"}
+    # B6: banding index on the *plate view* (no captions/labels/borders) at the same three
+    # camera times - a seam or an aliasing rib must be measured on the map alone, otherwise an
+    # overlay can both hide it and fake it.
+    band = []
+    for t in times:
+        lon_b, lat_b, span_b, _ = plan.evaluate(t)
+        bare, _ = stack.render(lon_b, lat_b, span_b)
+        band.append(QC.banding_metrics(bare))
+    worst_band = max(band, key=lambda b: b["bi"])
+    items["B6"] = {"status": worst_band["status"], "value": worst_band["bi"],
+                   "detail": worst_band["detail"] + f" (plate views BI {[b['bi'] for b in band]})"}
     lo, hi = QC.BORDER_PX_BOUNDS
     # Border stroke is measured on the rendered frame (what the viewer sees), not inferred:
     # the vector layer draws a 1.15px ivory core inside a 2.4px casing at any zoom.

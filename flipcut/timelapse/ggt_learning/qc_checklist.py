@@ -76,6 +76,9 @@ CHECKLIST: list[dict] = [
     {"id": "B4", "cat": "B_terrain", "title": "판 업스케일 한계·국경 두께",
      "criterion": "업스케일 ≤1.6배, 화면 국경 두께 0.8~4.5px",
      "source": "multi_plate.UPSCALE_CAP / BORDER_PX_BOUNDS_1080"},
+    {"id": "B6", "cat": "B_terrain", "title": "가로/세로 주기성 밴딩 없음 (Banding Index)",
+     "criterion": "BI = max(전폭 행/열 단차/2.0 luma, 주기성 단차 진폭/0.10 × 가시성(밝기 진폭/1.2)) ≤0.6 PASS, ≤1.0 WARN, >1.0 FAIL",
+     "source": "qc_checklist.banding_metrics — 합성 주입 캘리브레이션(2 luma 주기 밴딩 → BI 1.1, 2 luma 타일 단차 → BI 1.0), 현재 판 바닥값 BI≤0.46"},
     # ---------------- C. assets / linework ----------------
     {"id": "C1", "cat": "C_assets_linework", "title": "측정선이 얇은 GGT 클래스",
      "criterion": "측정선 전체 두께 ≤5.0px (코어 2.2±0.8), 기존 10px 케이싱 대체",
@@ -244,6 +247,143 @@ def plate_coverage(stack, plan_eval, duration: float, dt: float = 0.25, margin_p
             "worst_margin_px": round(worst, 1) if worst is not None else None,
             "worst_at_s": worst_t,
             "status": "PASS" if not uncovered else "FAIL"}
+
+
+BAND_STRIPS = 8                 # vertical/horizontal blocks used to tell a seam from terrain
+BAND_LEVEL_WIN = 301            # px; detrend window that keeps bands up to 384px
+BAND_LEVEL_RANGE = (12, 384)    # px; band periods reported as "level" amplitude (terrain scale)
+BAND_RIB_RANGE = (3, 128)       # px; periodic *step* periods = stitching ribs / aliasing
+BAND_STEP_FAIL = 2.0            # luma; a full-width one-row step this large is a visible seam
+BAND_STEP_WARN = 1.2
+BAND_RIB_FAIL = 0.10            # luma; periodic step amplitude (2 luma @100px band measures 0.11)
+BAND_RIB_WARN = 0.06
+BAND_RIB_VISIBLE_LEVEL = 1.2    # luma; a periodic step only counts if it also moves the level
+                                # this much - JPEG 8px block edges give rib 0.07-0.12 with level
+                                # 0.6 (invisible), a visible 2 luma band gives rib 0.11 with level 1.8
+
+
+def _box_mean_1d(a: np.ndarray, win: int, axis: int) -> np.ndarray:
+    """Centred moving average along one axis (edge-replicated), numpy only."""
+    win = max(1, int(win) | 1)
+    half = win // 2
+    a = np.moveaxis(a.astype(np.float32), axis, 0)
+    pad = np.pad(a, ((half, half), (0, 0)), mode="edge")
+    csum = np.cumsum(pad, axis=0, dtype=np.float64)
+    csum = np.vstack([np.zeros((1, a.shape[1])), csum])
+    out = (csum[win:] - csum[:-win]) / win
+    return np.moveaxis(out.astype(np.float32), 0, axis)
+
+
+def _coherent_profiles(luma: np.ndarray, axis: int, strips: int = BAND_STRIPS,
+                       win: int = BAND_LEVEL_WIN) -> tuple[np.ndarray, np.ndarray]:
+    """Level residual and step profiles that are common to every strip.
+
+    A tile seam, a duplicated frame row or an aliasing rib moves every strip at once, while
+    terrain shading, a coastline or the edge of a label only moves some of them: the median
+    across strips keeps the first and drops the second.
+    """
+    n_len = luma.shape[0] if axis == 0 else luma.shape[1]
+    win = int(min(win, max(31, n_len // 3)))          # keep the detrend window well under the frame
+    if axis == 0:
+        resid = luma - _box_mean_1d(luma, win, 0)
+        step = np.diff(luma, axis=0)
+        n = luma.shape[1]
+        cuts = np.linspace(0, n, strips + 1).astype(int)
+        lvl = np.median(np.array([resid[:, cuts[i]:cuts[i + 1]].mean(axis=1) for i in range(strips)]), axis=0)
+        stp = np.median(np.array([step[:, cuts[i]:cuts[i + 1]].mean(axis=1) for i in range(strips)]), axis=0)
+        return lvl, stp
+    resid = luma - _box_mean_1d(luma, win, 1)
+    step = np.diff(luma, axis=1)
+    n = luma.shape[0]
+    cuts = np.linspace(0, n, strips + 1).astype(int)
+    lvl = np.median(np.array([resid[cuts[i]:cuts[i + 1], :].mean(axis=0) for i in range(strips)]), axis=0)
+    stp = np.median(np.array([step[cuts[i]:cuts[i + 1], :].mean(axis=0) for i in range(strips)]), axis=0)
+    return lvl, stp
+
+
+def _band_amp(profile: np.ndarray, per_lo: float, per_hi: float) -> tuple[float, float]:
+    n = len(profile)
+    if n < 8:
+        return 0.0, 0.0
+    spec = np.abs(np.fft.rfft((profile - profile.mean()) * np.hanning(n))) / n * 4.0
+    freq = np.fft.rfftfreq(n)
+    band = (freq >= 1.0 / per_hi) & (freq <= 1.0 / per_lo)
+    if not band.any():
+        return 0.0, 0.0
+    k = int(np.argmax(spec[band]))
+    return float(spec[band][k]), float(1.0 / freq[band][k])
+
+
+def _periodic_steps(profile: np.ndarray, min_abs: float = 1.2, cv_max: float = 0.3) -> dict:
+    """Lone coherent steps vs a repeating step grid.
+
+    A coastline or a country border is one hard edge across many rows/columns; a stitching
+    seam or a codec grid repeats at a regular spacing. Groups of adjacent indices count once.
+    """
+    idx = np.where(np.abs(profile) >= min_abs)[0]
+    groups: list[list[int]] = []
+    for i in idx:
+        if groups and i - groups[-1][-1] <= 2:
+            groups[-1].append(int(i))
+        else:
+            groups.append([int(i)])
+    centres = [int(np.mean(g)) for g in groups]
+    amps = [float(np.abs(profile[g]).max()) for g in groups]
+    out = {"count": len(groups), "max_abs": max(amps) if amps else 0.0, "periodic": False, "period": 0.0}
+    if len(centres) >= 3:
+        gaps = np.diff(centres).astype(np.float64)
+        cv = float(np.std(gaps) / max(1e-9, np.mean(gaps)))
+        if cv <= cv_max:
+            out["periodic"] = True
+            out["period"] = round(float(np.mean(gaps)), 1)
+            out["max_abs"] = float(np.mean(amps))
+    return out
+
+
+def banding_metrics(img) -> dict:
+    """Banding Index: tile stitches, duplicated rows and periodic ribs on a plate or frame.
+
+    Measured on bare plate/DEM frames (no captions or labels): the checklist item B6 runs it
+    on the plate view of every case so an overlay can never mask or fake a band.
+    """
+    arr = np.asarray(img)
+    luma = arr.astype(np.float32)
+    if luma.ndim == 3:
+        luma = luma[..., :3].mean(axis=2)
+    out = {"bi": 0.0}
+    for axis, name in ((0, "row"), (1, "col")):
+        lvl, stp = _coherent_profiles(luma, axis)
+        level_amp, level_period = _band_amp(lvl, *BAND_LEVEL_RANGE)
+        rib_amp, rib_period = _band_amp(stp, *BAND_RIB_RANGE)
+        step_max = float(np.abs(stp).max()) if stp.size else 0.0
+        per_step = _periodic_steps(stp)
+        # a stitching seam is a 1px line: the value steps up and straight back down, so the
+        # profile shows two opposite spikes side by side. A coastline only steps once (a level
+        # shift), so a lone one-sided edge is terrain, not a band.
+        seam = 0.0
+        if len(stp) > 2:
+            pair = np.minimum(np.abs(stp[:-1]), np.abs(stp[1:])) * (np.sign(stp[:-1]) * np.sign(stp[1:]) < 0)
+            if pair.size:
+                seam = float(pair.max())
+        single = seam if seam >= 3.0 else 0.0
+        step_term = max(per_step["max_abs"] if per_step["periodic"] else 0.0, single)
+        visibility = min(1.0, level_amp / BAND_RIB_VISIBLE_LEVEL)
+        out[name] = {"level_amp": round(level_amp, 2), "level_period": round(level_period),
+                     "rib_amp": round(rib_amp, 3), "rib_period": round(rib_period, 1),
+                     "step_max": round(step_max, 2), "steps": per_step["count"],
+                     "periodic_step": round(step_term, 2), "periodic_period": per_step["period"],
+                     "rib_visibility": round(visibility, 2)}
+        out["bi"] = max(out["bi"], step_term / BAND_STEP_FAIL,
+                        rib_amp / BAND_RIB_FAIL * visibility)
+    out["bi"] = round(float(out["bi"]), 2)
+    out["status"] = "PASS" if out["bi"] <= 0.6 else ("WARN" if out["bi"] <= 1.0 else "FAIL")
+    worst = max((out["row"], out["col"]), key=lambda d: max(d["periodic_step"] / BAND_STEP_FAIL,
+                                                                 d["rib_amp"] / BAND_RIB_FAIL * d["rib_visibility"]))
+    out["detail"] = (f"BI {out['bi']} (주기 단차 {worst['periodic_step']} luma / limit {BAND_STEP_FAIL}"
+                     f"{' @ ' + str(worst['periodic_period']) + 'px' if worst['periodic_period'] else ''}, "
+                     f"주기성 진폭 {worst['rib_amp']} @ {worst['rib_period']}px / limit {BAND_RIB_FAIL}, "
+                     f"단차 후보 {worst['steps']}개·최대 {worst['step_max']} luma)")
+    return out
 
 
 def relief_lap_std(img) -> float:

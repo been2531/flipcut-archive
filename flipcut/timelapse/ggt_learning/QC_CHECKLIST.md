@@ -22,6 +22,7 @@
 | B3 | DEM 바다 잡티 정리 | 판 메타에 speckle 정리 기록이 있고, 남은 소형 성분 ≤20개 | prep_terrain_borders.clean_speckles (PR #16 검수 462개 지적) |
 | B5 | 엣지 늘어짐(스미어) 없음 | 프레임 외곽 5%에서 16px 이상 동일값 반복 픽셀 비율 ≤2% | rules.yaml motion_strip_qc.edge_smear_px_warn (판 미커버 시 BORDER_REPLICATE 스미어) |
 | B4 | 판 업스케일 한계·국경 두께 | 업스케일 ≤1.6배, 화면 국경 두께 0.8~4.5px | multi_plate.UPSCALE_CAP / BORDER_PX_BOUNDS_1080 |
+| B6 | 가로/세로 주기성 밴딩 없음 (Banding Index) | BI = max(전폭 행/열 단차/2.0 luma, 주기성 단차 진폭/0.10 × 가시성(밝기 진폭/1.2)) ≤0.6 PASS, ≤1.0 WARN, >1.0 FAIL | qc_checklist.banding_metrics — 합성 주입 캘리브레이션(2 luma 주기 밴딩 → BI 1.1, 2 luma 타일 단차 → BI 1.0), 현재 판 바닥값 BI≤0.46 |
 
 ## C_assets_linework
 
