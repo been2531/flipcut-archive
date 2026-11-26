@@ -148,8 +148,8 @@ def fx_sheet():
     d.text((M, 34), "FlipCut 다큐 에셋 v6 — 폭발·연기 FX 11종 (실사 키프레임 합성)", font=font(46, KRB), fill=CREAM)
     d.text((M, 96), "전 프레임 1:1 · 512×512 RGBA · pivot[256,256] · halo 0 · 지형 플레이트 위 합성 · 색/투명도 실측 보정",
            font=font(22), fill=MUTED)
-    d.text((M, 128), "실측: Coggnize 0:58~1:04 폭발을 30fps 프레임 스텝 → 점화 섬광 0프레임 · "
-                     "0.80 s 에 최대 반경 · 2.2 s 까지 냉각 유지 · 연기 없음 · 알파 페이드 없음(컷)",
+    d.text((M, 128), "실측(0.15 s 격자): Coggnize 0:58~1:04 폭발 · 점화 섬광 0프레임 · 1.05 s 에 반경 97.5% · "
+                     "1.65 s 최대 · 2.25 s 컷 (연기 없음 · 알파 페이드 없음)",
            font=font(19), fill=DIM)
     d.line([M, head - 24, W - M, head - 24], fill=(58, 60, 64), width=2)
 

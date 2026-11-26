@@ -1452,8 +1452,8 @@ def build_mushroom(spec):
 #   +0.00 s 반경 0.31 · +0.38 s 0.79 · +0.80 s 1.00 (최대)
 #   +0.80~2.20 s 유지·냉각(크림 → 짙은 주황), 연기 전환 없음, 알파 페이드 없음
 #   +2.05 s 컷(카메라 줌아웃과 함께 사라진다)
-_MEASURED = dict(pop_s=0.0, flash_frames=0, expand_s=0.80, peak_s=0.80,
-                 hold_from_s=0.85, smoke_s=None, fade_s=None, fades=False)
+_MEASURED = dict(pop_s=0.0, flash_frames=0, expand_s=1.05, peak_s=1.05,
+                 hold_from_s=1.10, smoke_s=None, fade_s=None, fades=False)
 SPECS = [
     dict(id="fx_explosion_small_docu", folder="explosion_small", kind="blast", n=16, fps=12,
          ko="소형 피격 폭발 (16프레임 · 1.33 s)", R=132, seed=1201, spurs=9,
