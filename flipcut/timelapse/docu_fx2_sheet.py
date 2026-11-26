@@ -30,7 +30,7 @@ sys.path.insert(0, str(HERE))
 
 SPR = HERE / "assets_docu"
 # 경로는 환경변수로 덮어쓸 수 있다 (기본값은 이 워크스페이스 규약).
-ROOT = Path(os.environ.get("FLIPCUT_ROOT", "/workspace"))
+ROOT = Path(os.environ.get("FLIPCUT_ROOT") or HERE.parent.parent)
 DOWN = Path(os.environ.get("FLIPCUT_DOWNLOADS", ROOT / "downloads"))
 FONTDIR = Path(os.environ.get("FLIPCUT_FONTDIR", ROOT / ".local" / "share" / "fonts"))
 
@@ -145,7 +145,7 @@ def fx_sheet():
     H = head + sum(cell * (1 + (n - 1) // per) + rowgap + 40 for _, _, _, _, n in rows) + 90
     sheet = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(sheet)
-    d.text((M, 34), "FlipCut 다큐 에셋 v4.1 — 폭발·연기 FX 11종", font=font(46, KRB), fill=CREAM)
+    d.text((M, 34), "FlipCut 다큐 에셋 v5 — 폭발·연기 FX 11종 (실사 마스터 합성)", font=font(46, KRB), fill=CREAM)
     d.text((M, 96), "전 프레임 1:1 · 512×512 RGBA · pivot[256,256] · halo 0 · 지형 플레이트 위 합성",
            font=font(22), fill=MUTED)
     d.text((M, 128), "실측: Coggnize 0:58~1:04 폭발을 30fps 프레임 스텝 → 점화 섬광 0프레임 · "
@@ -274,7 +274,7 @@ def compare_sheet():
     M = 56
     sheet = Image.new("RGB", (W, 4400), BG)
     d = ImageDraw.Draw(sheet)
-    d.text((M, 28), "Coggnize 시간축 1:1 대조 — 실제 영상 0.15 s 스트립 ↔ FlipCut v4.1 동일 시간축",
+    d.text((M, 28), "Coggnize 시간축 1:1 대조 — 실제 영상 0.15 s 스트립 ↔ FlipCut v5 동일 시간축",
            font=font(42, KRB), fill=CREAM)
     d.text((M, 86), "레퍼런스: @coggnize 「Japan Surrendered For Something Far More Terrifying Than Nukes!」 "
                     "0:58~1:04 히로시마·나가사키 폭발 · 30 fps · 720×1280 원본에서 직접 프레임 스텝",
@@ -296,7 +296,7 @@ def compare_sheet():
     y += 40
 
     # ---------- ② 우리 v4 동일 시간축
-    d.text((M, y), "② FlipCut v4.1 medium — 같은 0.15 s 간격 (프레임 = round(t·12 fps))", font=font(27, KRB), fill=CREAM)
+    d.text((M, y), "② FlipCut v5 medium — 같은 0.15 s 간격 (프레임 = round(t·12 fps))", font=font(27, KRB), fill=CREAM)
     y += 40
     cell = sw // 7 - 4
     for k in range(14):
@@ -316,7 +316,7 @@ def compare_sheet():
     # ---------- ③ 구조 대조
     d.line([M, y, W - M, y], fill=(52, 54, 58), width=1)
     y += 22
-    d.text((M, y), "③ 구조 — Coggnize 프레임 ↔ v4 (같은 배율)", font=font(27, KRB), fill=CREAM)
+    d.text((M, y), "③ 구조 — Coggnize 프레임 ↔ v5 (같은 배율)", font=font(27, KRB), fill=CREAM)
     y += 44
     ref = Image.open(HERE / "tmp" / "cog_ref_strip_015.png").convert("RGB")
     picks = [(5, "61.05 s 화구 최대"), (7, "61.35 s 크러스트 생성"), (9, "61.65 s 냉각"),
@@ -337,7 +337,7 @@ def compare_sheet():
     y += 680
 
     # ---------- ③-b 제공 레퍼런스 컷 t60 / t61
-    d.text((M, y), "③-b 제공 레퍼런스 컷 — coggnize_ref_blast_t60 / t61 ↔ v4 동일 시점", font=font(24, KRB), fill=CREAM)
+    d.text((M, y), "③-b 제공 레퍼런스 컷 — coggnize_ref_blast_t60 / t61 ↔ v5 동일 시점", font=font(24, KRB), fill=CREAM)
     y += 36
     for j, (fn, cap, pt, pcap) in enumerate((
             ("coggnize_ref_blast_t60.png", "t60 (팝+0.4 s, 최대 반경)", 0.45, "v4 t=0.45 s"),
@@ -358,7 +358,7 @@ def compare_sheet():
     # ---------- ④ 남은 갭
     d.line([M, y, W - M, y], fill=(52, 54, 58), width=1)
     y += 22
-    d.text((M, y), "④ v4.1 이 맞춘 것 / 남은 갭", font=font(27, KRB), fill=CREAM)
+    d.text((M, y), "④ v5 가 맞춘 것 / 남은 갭", font=font(27, KRB), fill=CREAM)
     y += 44
     notes = [
         ("시간축", "점화 섬광 0프레임 · 0.80 s 팽창(실측 8점 보간) · 2.0~2.2 s 냉각 유지 · "
@@ -366,14 +366,17 @@ def compare_sheet():
         ("색", "화구 중심 (253,188,123) → 냉각 (212,106,30). 실측 중심값 (253,196,131)→(223,119,33) 와 "
                 "중심·중간 밴드에서 6 이내."),
         ("구조", "화구 0.42 R · 얇은 근흑 크러스트 0.95~1.05 rc · 솜 링 0.40~0.90 R — 16× 확대 실측 비율."),
-        ("v4.1 보강", "솜 = 0.1 R 안팎의 짧은 실오라기를 네 겹으로 쌓고(`_shingle_mask`) 가닥마다 회색/아이보리 "
-                      "톤을 달리해 실오라기 결을 살렸다. 원형 도장 덩어리 경계는 제거. 화구는 보로노이 덩이 이음새"
-                      "(`_voronoi_seam`)로 촘촘한 호박색 균열 + 크러스트 근처 근흑 균열을 세웠고, 크러스트를 "
-                      "두꺼운 띠에서 얇고 들쭉날쭉한 테두리로 바꿨다. 화구와 솜 사이에 반투명 회색 베일 추가."),
-        ("남은 갭", "원본은 720p 영상 압축으로 가닥이 뭉개져 링이 더 부드럽고 두껍게 읽힌다. 우리 스프라이트는 "
-                    "가닥이 살아 있어 확대하면 더 선명하고, 화구 덩이는 원본보다 조금 옅고 매끄럽다. "
-                    "실루엣·색·시간축·구조는 맞았고, 남은 차이는 이 정도의 질감/해상도 차이다."),
-        ("연기", "원본에는 폭발 뒤 연기가 전혀 없다 → v4 폭발 세트는 smoke_dens=0, scorch=0 기본. "
+        ("v5 전환", "수학 도장/가닥을 버리고 90° 탑다운 **실사 마스터 텍스처**(`assets_docu/fx/masters/`)를 "
+                    "베이스로 바꿨다. 마스터는 음영 필드로만 쓰고, 색은 Coggnize 실측 화구 분위 색표"
+                    "(`FIRE_QS`/`FIRE_COLS`)로 다시 입힌다 — 화구 색 분포가 원본과 같아진다."),
+        ("연기 고리", "쿠뮬러스 덩어리(master_smoke) × 방사 섬유(master_fur)를 1.0~2.1 Rf 로 재배치하고, "
+                     "바깥으로 갈수록 섬유 틈으로 끊기게 했다. 민들레 털(균일한 방사 실오라기)은 사라졌다."),
+        ("화구 테두리", "실루엣 바깥 2~5 px 에 들쭉날쭉한 近黑 크러스트 테를 따로 그린다 — 흰 연기와 화구가 "
+                        "칼로 자른 듯 맞닿던 경계가 '눌러앉은 탄 자국'이 된다."),
+        ("남은 갭", "원본은 720p 영상 압축이라 고리가 더 뭉개지고, 화구 덩이는 원본 쪽이 조금 더 크고 평평하다. "
+                    "우리는 섬유 결이 살아 있어 확대하면 더 선명하고, 화구 중심 판이 조금 작다. "
+                    "실루엣·색 분포·시간축·구조는 맞췄고 남은 차이는 질감/해상도 차이다."),
+        ("연기", "원본에는 폭발 뒤 연기가 전혀 없다 → v5 폭발 세트도 smoke_dens=0 기본. "
                  "연기가 필요한 컷은 fx_smoke_oil / fx_smoke_dust 를 따로 얹는다."),
     ]
     for head, body in notes:

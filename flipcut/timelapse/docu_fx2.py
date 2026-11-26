@@ -106,7 +106,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 # 작업 경로는 환경변수로 덮어쓸 수 있다 (기본값은 이 워크스페이스 규약).
-ROOT = Path(os.environ.get("FLIPCUT_ROOT", "/workspace"))
+ROOT = Path(os.environ.get("FLIPCUT_ROOT") or HERE.parent.parent)
 TMPDIR = Path(os.environ.get("FLIPCUT_TMP", ROOT / "tmp"))
 
 from docu_bank import merge_entries          # noqa: E402
@@ -118,6 +118,8 @@ CENTRE = [256, 256]
 CX = CY = 256.0
 
 LIC = "Procedurally drawn for this workspace (NumPy/Pillow) — no third-party asset licence"
+LIC_MASTER = ("Generated master textures (image model, this workspace, 2026-11-26) + NumPy/Pillow "
+              "compositing — no third-party asset licence; masters kept in assets_docu/fx/masters/")
 
 # ------------------------------------------------------------------ noise kit
 
@@ -851,7 +853,234 @@ def layer_flash_star(p, R, seed, rays=5):
     return rgb, a
 
 
-# --------------------------------------------------------------- composition
+# ------------------------------------------------------------- v5 master kit
+# 폭발 v5 — 순수 수학 도장/가닥을 버리고, 90° 탑다운 실사 마스터 텍스처를 베이스로
+# Coggnize 실측 시간축·팔레트를 합성한다.
+#
+#   masters/master_fire.png    90° 탑다운 화구 (생성 원판, 생성 프롬프트는 README 참고)
+#   masters/master_smoke.png   연기 고리 덩어리(쿠뮬러스) — 부피와 불규칙 외곽
+#   masters/master_fur.png     방사 섬유 결 — 고리 안쪽의 털/실오라기 질감
+#
+# 마스터는 **음영 필드**로만 쓴다. 색은 Coggnize 실측 팔레트로 다시 입히므로
+# 어떤 마스터를 쓰든 톤은 원본과 같아진다(`FIRE_QS`/`FIRE_COLS` = t60.90 실측
+# 화구의 휘도 분위별 색). 마스터 원판은 저장소에 함께 보관하므로 0원/무료
+# 환경에서도 그대로 재실행된다.
+MASTER_DIR = FXDIR / "masters"
+_MASTER_CACHE: dict = {}
+_MASTER_INFO: dict = {}
+
+# Coggnize 폭발(t60.90) 화구 중심 r<1.05R 실측 — 휘도 분위수별 평균색.
+FIRE_QS = (0.00, 0.06, 0.12, 0.19, 0.25, 0.31, 0.38, 0.44,
+           0.50, 0.56, 0.62, 0.69, 0.75, 0.81, 0.88, 0.94, 1.00)
+FIRE_COLS = ((131, 56, 49), (146, 84, 78), (168, 104, 79), (186, 123, 88),
+             (211, 140, 87), (230, 152, 86), (238, 161, 93), (242, 169, 103),
+             (247, 175, 108), (245, 181, 123), (250, 184, 124), (251, 187, 127),
+             (253, 190, 129), (253, 193, 135), (253, 196, 141), (251, 201, 154),
+             (251, 205, 160))
+FIRE_RANK = (0.00, 0.08, 0.14, 0.20, 0.27, 0.33, 0.39, 0.45,
+             0.50, 0.56, 0.62, 0.69, 0.75, 0.81, 0.88, 0.94, 1.00)
+
+# 연기 실측: 화구 반경 Rf 기준 1.0~2.0 Rf 가 흰 고리, 2.2 Rf 밖은 옅은 잔연.
+PLUME_IN = 0.34          # 화구 반경 × 2.2 = 연기 외곽 → R 대비 시작점
+PLUME_OUT = 1.05
+
+
+def _master(name: str):
+    """마스터 PNG → float RGB. 없으면 None (모듈은 폴백 없이 명확히 실패한다)."""
+    if name in _MASTER_CACHE:
+        return _MASTER_CACHE[name]
+    p = MASTER_DIR / f"master_{name}.png"
+    if not p.exists():
+        raise FileNotFoundError(f"master texture missing: {p}")
+    arr = np.asarray(Image.open(p).convert("RGB")).astype(np.float32)
+    _MASTER_CACHE[name] = arr
+    return arr
+
+
+def _master_body(name: str):
+    """마스터의 잉크 실루엣·반경·음영 분포 — 마스터당 1회만 계산한다."""
+    if name in _MASTER_INFO:
+        return _MASTER_INFO[name]
+    rgb = _master(name)
+    lum = rgb.mean(2)
+    body = ndimage.binary_fill_holes(lum > 45)
+    body = ndimage.binary_opening(body, iterations=1)
+    ys, xs = np.nonzero(body)
+    r93 = float(np.percentile(np.hypot(xs - xs.mean(), ys - ys.mean()), 93))
+    lo, hi = np.percentile(lum[body], 3), np.percentile(lum[body], 99.4)
+    info = dict(lum=lum, body=body, r93=r93, lo=lo, hi=hi,
+                soft=ndimage.gaussian_filter(body.astype(np.float32), 1.0))
+    _MASTER_INFO[name] = info
+    return info
+
+
+def _ms_place(arr, size: int, angle: float = 0.0, flip: bool = False):
+    """마스터를 canvas 중앙에 붙인다 (size = 마스터 원판 한 변의 픽셀 크기)."""
+    size = max(8, int(size))
+    im = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8)).resize((size, size), Image.LANCZOS)
+    if flip:
+        im = im.transpose(Image.FLIP_LEFT_RIGHT)
+    if angle:
+        im = im.rotate(angle, resample=Image.BICUBIC, expand=False)
+    out = Image.new("RGB", (CANVAS, CANVAS), (0, 0, 0))
+    out.paste(im, (int(round(CX - size / 2)), int(round(CY - size / 2))))
+    return np.asarray(out).astype(np.float32)
+
+
+def _ms_warp(arr, amp: float, seed: int):
+    """저주파 방사 왜곡 — 마스터의 둥근 실루엣을 뭉개진 별 모양으로 늘린다."""
+    rng = np.random.default_rng(seed)
+    ph = rng.uniform(0, 2 * np.pi, 3)
+    wob = amp * (0.50 * np.cos(4 * TH + ph[0]) + 0.34 * np.cos(7 * TH + ph[1])
+                 + 0.26 * np.cos(3 * TH + ph[2]))
+    wob = wob + amp * 1.6 * (fbm(CANVAS, CANVAS, seed + 1, scales=(26, 9), weights=(0.6, 0.4)) - 0.5)
+    src = np.maximum(RR, 1e-3) * (1.0 + wob)
+    sx = CX + np.cos(TH) * src
+    sy = CY + np.sin(TH) * src
+    out = np.zeros((CANVAS, CANVAS, 3), np.float32)
+    for c in range(3):
+        out[..., c] = ndimage.map_coordinates(arr[..., c], np.stack([sy, sx]),
+                                              order=1, mode="constant", cval=0.0)
+    return out
+
+
+def _ms_remap(img, r_in: float, r_out: float, s_in: float, s_out: float):
+    """반경 방향 재배치 — 마스터 고리의 [s_in,s_out] 을 [r_in,r_out] 에 맞춘다."""
+    src = (np.maximum(RR, 1e-3) - r_in) * (s_out - s_in) / max(r_out - r_in, 1e-6) + s_in
+    sx = CX + np.cos(TH) * src
+    sy = CY + np.sin(TH) * src
+    out = np.zeros((CANVAS, CANVAS, 3), np.float32)
+    for c in range(3):
+        out[..., c] = ndimage.map_coordinates(img[..., c], np.stack([sy, sx]),
+                                              order=1, mode="constant", cval=0.0)
+    return out
+
+
+def _fire_ramp(rank):
+    """실측 분위 색표를 잇는다 (rank 0..1 → 화구 색)."""
+    out = np.zeros(rank.shape + (3,), np.float32)
+    out[:] = FIRE_COLS[0]
+    prev = FIRE_RANK[0]
+    for pos, col in zip(FIRE_RANK[1:], FIRE_COLS[1:]):
+        t = ss(prev, pos, rank)[..., None]
+        out = out + (np.array(col, np.float32) - out) * t
+        prev = pos
+    # 실측 대조 미세 보정 — 분위 색표를 그대로 쓰면 G/B 가 2~6 높게 나온다
+    out[..., 1] *= 0.97
+    out[..., 2] *= 0.90
+    return np.clip(out, 0, 255)
+
+
+def layer_fire_master(Rf, seed, angle, amp, soft, cool):
+    """실사 마스터 화구 — 음영만 받고 색은 실측 팔레트로 다시 입힌다.
+
+    * 음영 → 실측 분위 색표(quantile transfer): 화구 색 분포가 원본과 같아진다.
+    * 냉각(cool): 전체를 짙은 주황으로 끌어내리고 골을 더 어둡게.
+    * 크러스트: 실루엣 안쪽 1~2px 의 짙은 테두리 + 그 안의 밝은 용융 테.
+    """
+    info = _master_body("fire")
+    shade = np.clip((info["lum"] - info["lo"]) / max(info["hi"] - info["lo"], 1e-6), 0, 1)
+    shade = shade * info["soft"]
+    sq = np.dstack([shade * 255, shade * 255, info["soft"] * 255])
+    sq = _ms_place(sq, info["lum"].shape[0] * Rf / info["r93"], angle)
+    sh = _ms_warp(sq, amp, seed + 5)
+    shade_c = np.clip(sh[..., 0] / 255.0, 0, 1)
+    alpha = np.clip(sh[..., 2] / 255.0, 0, 1)
+
+    blur = ndimage.gaussian_filter(shade_c, soft)
+    shade_c = np.clip(0.5 + (shade_c * 0.34 + blur * 0.66 - 0.5) * 1.16, 0, 1)
+    # 실측: 화구 중심이 가장 밝다(크림 판). 마스터 중심 골을 밝은 판으로 눌러준다.
+    shade_c = np.clip(shade_c + 0.22 * (1.0 - ss(0.0, 0.62, RR / max(Rf, 1e-3))), 0, 1)
+    body = shade_c[alpha > 0.5]
+    if body.size > 64:
+        q = np.linspace(0, 1, 65)
+        rank = np.interp(shade_c, np.quantile(body, q), q)
+    else:
+        rank = shade_c
+    rank = ndimage.gaussian_filter(np.clip(0.5 + (rank - 0.5) * 0.88, 0, 1), 1.2)
+    col = _fire_ramp(rank)
+
+    ae = ndimage.gaussian_filter(alpha, 1.2)
+    edge = ss(0.55, 0.92, ae) * (1.0 - ss(0.86, 1.0, ae))
+    col = col + (np.array([246, 158, 88], np.float32) - col) * np.clip(edge * 0.30, 0, 1)[..., None]
+    rim = ss(0.72, 0.99, ndimage.gaussian_filter(alpha, 1.5)) * (1.0 - ss(0.06, 0.5, alpha))
+    col = col * (1.0 - 0.48 * rim[..., None])
+    # 크러스트: 실루엣 테두리의 들쭉날쭉한 近黑 띠. 연기 틈의 흰 점을 덮고
+    # 지도에 '눌러앉은' 경계를 만든다 (실측 t60.90 에서 화구를 감싸는 갈색 테).
+    outer = ndimage.gaussian_filter(alpha, 1.0)
+    band = ss(0.22, 0.80, outer) * (1.0 - ss(0.60, 0.96, alpha))
+    band = np.clip(band * 0.95, 0, 0.95)
+    col = col + (np.array([40, 17, 11], np.float32) - col) * band[..., None]
+    alpha = np.maximum(alpha, band * 0.92)
+
+    rn = RR / max(Rf, 1e-3)
+    # 실측: 화구 외곽 1/3 은 중심보다 짙은 주황(231,142,70)이다
+    rimw = ss(0.42, 0.95, rn) * (0.65 + 0.35 * (1.0 - rank))
+    col = col + (np.array(FIRE_EDGE, np.float32)[None, None, :] - col) * np.clip(rimw * 0.45, 0, 1)[..., None]
+    hot = ss(0.62, 0.05, rn) * 0.30 * (1.0 - 0.8 * cool)
+    col = col + (np.array([255, 205, 156], np.float32) - col) * np.clip(hot, 0, 0.5)[..., None]
+    if cool > 0:
+        warm = np.array(FIRE_COOL, np.float32)
+        col = col + (warm - col) * (cool * 0.52 * (0.30 + 0.70 * (1.0 - rank)))[..., None]
+        col = col * (1.0 - 0.07 * cool)
+    return np.clip(col, 0, 255), np.clip(alpha, 0, 1)
+
+
+def layer_plume_master(R, Rf, seed, angle, p_op, band_in=PLUME_IN, band_out=PLUME_OUT,
+                       gain=1.65, fall=0.85):
+    """실사 연기 고리 — 쿠뮬러스 덩어리 × 방사 섬유 결.
+
+    실측 구조: 흰 고리는 화구에 붙어 시작해 2.0 Rf 에서 풀리고, 그 안쪽은
+    짙은 적갈색 그늘(연기 그늘 + 그을린 지도)이 비친다. 그래서 고리는
+    '고른 원판'이 아니라 **덩어리 + 성긴 섬유 + 바깥으로 갈수록 옅어짐**이다.
+    """
+    mass = _master("smoke")
+    fur = _master("fur")
+    ml = mass.mean(2)
+    fl = fur.mean(2)
+
+    def rad(lum, pct=99.5):
+        m = lum > 18
+        ys, xs = np.nonzero(m)
+        return float(np.percentile(np.hypot(xs - xs.mean(), ys - ys.mean()), pct))
+
+    r_m = rad(ml)
+    size = mass.shape[0] * R / r_m
+    mass_l = _ms_place(np.dstack([ml, ml, ml]), size, angle)[..., 0]
+    fur_l = _ms_place(np.dstack([fl, fl, fl]), size * rad(ml) / rad(fl) * 0.98,
+                      angle * 0.5 + 7, flip=True)[..., 0]
+    r_in, r_out = band_in * R, band_out * R
+    mass_l = _ms_remap(np.dstack([mass_l] * 3), r_in, r_out, 0.285 * R, 1.0 * R)[..., 0]
+    fur_l = _ms_remap(np.dstack([fur_l] * 3), r_in, r_out, 0.285 * R * 1.45, 0.95 * R)[..., 0]
+
+    lo_m, hi_m = np.percentile(mass_l[mass_l > 8], [10, 96])
+    mnorm = np.clip((mass_l - lo_m) / max(hi_m - lo_m, 1e-6), 0, 1)
+    fn = fur_l[fur_l > 6]
+    lo_f, hi_f = (np.percentile(fn, [15, 92]) if fn.size else (0.0, 255.0))
+    fneed = np.clip((fur_l - lo_f) / max(hi_f - lo_f, 1e-6), 0, 1)
+
+    comb0 = ss(0.20, 0.80, ang_noise(TH, seed + 903, cycles=(23, 41, 67), weights=(0.42, 0.34, 0.24)))
+    comb = ss(0.26, 0.80, ang_noise(TH, seed + 901, cycles=(71, 127, 199), weights=(0.40, 0.34, 0.26)))
+    dens = ss(0.05, 0.46, mnorm) ** 0.92 * (0.94 + 0.10 * comb0)
+    tur = ang_noise(TH, seed + 417, cycles=(3, 7, 13), weights=(0.5, 0.3, 0.2))
+    dens = dens * (0.78 + 0.40 * tur)
+    rf = RR / max(Rf, 1e-3)
+    # 안쪽은 이어지고, 바깥으로 갈수록 섬유 틈으로 끊긴다 (실측 고리의 성김)
+    dens = dens * (1.0 - ss(1.00, 1.92, rf) * 0.60 * (1.0 - comb0) ** 1.4
+                   * (0.55 + 0.45 * comb))
+    dens = dens * (1.0 - fall * ss(1.15, 2.25, rf))
+    rn = RR / max(R, 1e-3)
+    dens = dens * (1.0 - 0.95 * ss(band_out - 0.06, band_out + 0.06, rn))
+    dens = ndimage.gaussian_filter(dens, 2.2)
+    dens = np.clip(dens * gain * p_op, 0, 0.96)
+
+    tone = np.clip(mnorm ** 0.45 * 0.95 + 0.14 * (fneed - 0.4), 0, 1)
+    grey = np.array([152, 146, 150], np.float32)
+    ivory = np.array([242, 237, 230], np.float32)
+    col = grey + (ivory - grey) * tone[..., None]
+    return np.clip(col, 0, 255), dens
+
+
 def _finish(rgb, a):
     """Mask the canvas edge, fill transparent RGB, return an RGBA image."""
     a = np.clip(a, 0, 1) * (1.0 - ss(240.0, 252.0, RR))
@@ -870,56 +1099,78 @@ def compose_blast(p, R, seed, *, fire=True, fire_heat=1.0, smoke_tone=(120, 112,
                   scorch_strength=0.0, scorch_spread=1.55, glow_strength=1.0,
                   ember=False, drift=(0.0, 0.0), fire_R=1.0, spurs=10, spray_op=1.0,
                   dur=1.0, soot=0.50, dissipate=1.0, cool=0.58):
-    """폭발 1프레임 — Coggnize 순서: 바닥 그을음 → 솜다발 → 화구 → (옅은 빛).
+    """폭발 1프레임 (v5) — 실사 마스터 연기 고리 → 그늘 → 화구 → 발광.
 
-    소스 영상에서 폭발 주변에는 연기·먼지가 끼지 않는다. 그래서 기본값은
-    `smoke_dens=0`, `scorch_strength=0`, `ember=False` — 넓게 번지는 갈색 구름은
-    끄고, 화구에 밀착한 그을음 고리만 칠한다.
+    순서는 Coggnize 실측 그대로다: 지도 그늘 → 짙은 적갈색 고리 → 흰 연기
+    고리 → 화구 → 화구 빛이 연기로 번지는 블룸. 화구 반경·냉각은 실측 시간축
+    (`expand_curve`/`cool_curve`)에서 오고, 알파 페이드는 0(잘려서 사라진다).
     """
     t = p * max(dur, 1e-6)
+    grow = max(0.30, expand_curve(t))
+    c = float(cool_curve(t)) * float(cool) / 0.58
+
+    Rg = R * grow                      # 실측 팽창 곡선(0.31 → 1.00)을 전체 반경에 적용
+    Rf = Rg * 0.50 * fire_R
+    angle = float((seed * 37) % 360)
+    amp = min(0.22, 0.006 * (spurs - 4) + 0.05)
+
     rgb, a = _blank()
 
-    # 1) 바닥 그을음 — 화구 바로 바깥의 짙은 고리(먼 구름 아님)
-    srr, sa = layer_soot_ring(p, R, seed, strength=soot * 0.66)
+    # 1) 지도 그늘 — 화구 바깥 좁은 고리 (넓게 번지는 갈색 구름은 쓰지 않는다)
+    srr, sa = layer_soot_ring(p, Rf * 1.05, seed, strength=soot * 0.46)
     rgb, a = over(rgb, a, srr, sa)
-    if scorch_strength > 0.01:
-        srgb, sa2 = layer_scorch(p, R, seed, strength=scorch_strength, spread=scorch_spread)
-        rgb, a = over(rgb, a, srgb, sa2)
 
-    # 2) 솜다발: 실측 성장곡선(0.80 s 에 최대) 그대로, 냉각되면 조금씩 풀린다
-    gr = max(0.30, expand_curve(t))
-    spop = spray_op * (0.72 + 0.28 * ss(0.0, 0.10, p))
-    prgb, pa = layer_spray(p, R, seed + 5, grow=gr, opacity=spop,
-                           dissipate=dissipate * float(ss(0.55, 1.65, t)) * 0.75)
+    # 2) 옅은 바깥 안개 — 고리 밖으로 풀리는 잔연
+    vn = fbm(CANVAS, CANVAS, seed + 33, scales=(22, 9), weights=(0.6, 0.4))
+    hr = RR / max(Rg * 1.50, 1.0)
+    haze = np.clip((1.0 - ss(0.40, 1.10, hr)) * (0.06 + 0.07 * vn), 0, 0.16)
+    rgb, a = over(rgb, a, np.array([118, 112, 116], np.float32) * (0.8 + 0.4 * vn[..., None]), haze)
+
+    # 3) 짙은 적갈색 그늘 고리 — 화구 둘레의 '눌러앉은' 명암 (연기 틈으로 비친다)
+    vr = RR / max(Rf * 1.10, 1.0)
+    veil = ss(0.86, 1.02, vr) * (1.0 - ss(1.55, 2.30, vr)) * (0.55 + 0.35 * vn)
+    rgb, a = over(rgb, a, np.array([88, 36, 34], np.float32) * (0.75 + 0.5 * vn[..., None]),
+                  np.clip(veil * (0.42 + 0.40 * soot), 0, 0.72))
+
+    # 4) 흰 연기 고리 — 쿠뮬러스 덩어리 + 방사 섬유 + 바깥으로 옅어짐
+    p_op = float(spray_op) * (0.55 + 0.45 * ss(0.0, 0.12, p))
+    prgb, pa = layer_plume_master(Rg, Rf, seed + 5, angle, p_op,
+                                  gain=1.10, fall=0.30 + 0.15 * float(dissipate),
+                                  band_out=1.00)
     rgb, a = over(rgb, a, prgb, pa)
 
-    fire_a = np.zeros((CANVAS, CANVAS), np.float32)
+    # 5) 실사 화구
+    fa = np.zeros((CANVAS, CANVAS), np.float32)
     if fire:
-        frgb, fa = layer_fire(p, R * fire_R, seed + 2, heat=fire_heat, spurs=spurs,
-                              dur=dur, cool=cool, rf_scale=1.0)
+        frgb, fa = layer_fire_master(Rf, seed + 2, angle, amp, 11.0, c)
+        if fire_heat > 1.0:
+            frgb = np.clip(frgb * (1.0 + 0.05 * (fire_heat - 1.0)), 0, 255)
         rgb, a = over(rgb, a, frgb, fa)
-        fire_a = fa
+        # 5-b) 크러스트 테 — 화구 실루엣 바깥 2~5 px 의 들쭉날쭉한 近黑 띠.
+        #      흰 연기와 화구가 칼로 자른 듯 맞닿지 않게 하는 실측 경계다.
+        core = (fa > 0.5).astype(np.float32)
+        dil = ndimage.binary_dilation(core > 0.5, iterations=max(1, int(round(Rf * 0.06)))).astype(np.float32)
+        jag = 0.55 + 0.55 * fbm(CANVAS, CANVAS, seed + 71, scales=(17, 6), weights=(0.6, 0.4))
+        ring = np.clip(ndimage.gaussian_filter(dil, 1.3) - ndimage.gaussian_filter(core, 1.1), 0, 1) * jag
+        ring = np.clip(ring * 1.15, 0, 0.92)
+        rgb, a = over(rgb, a, np.array([46, 20, 13], np.float32)[None, None, :]
+                      * (0.8 + 0.4 * (1.0 - ring))[..., None], ring)
 
-    # 2-b) 안쪽 반투명 회색 베일 — 크러스트와 흰 다발 사이의 음영 그라데이션.
-    #      불 **위에** 얹어야 크러스트에 반투명으로 걸치는 실측 결이 난다.
-    if fire and spray_op > 0.02:
-        vrgb, va = layer_spray_veil(p, R, seed + 5, grow=gr, strength=1.15 * spray_op)
-        rgb, a = over(rgb, a, vrgb, va * (1.0 - np.clip(fire_a, 0, 1) * 0.30))
+    # 6) 화구 빛이 연기로 번지는 블룸 — 화구 픽셀은 건드리지 않는다
+    g = np.exp(-(RR / max(Rf * 1.25, 1.0)) ** 2 * 1.3) * (0.14 * glow_strength)
+    g = g * np.clip(a * 1.8, 0, 1) * (1.0 - np.clip(fa * 1.5, 0, 1))
+    rgb = np.clip(rgb + np.array([255, 176, 104], np.float32) * g[..., None], 0, 255)
 
-    # 3) 연기: 폭발 세트는 0 — 연기 전용 세트만 쓴다
+    # 7) 연기 전용 세트가 쓰는 넓은 연기 (폭발 세트는 0)
     if smoke_dens > 0.02:
-        s2, a2 = layer_smoke(p, R, seed + 9, tone=smoke_tone, grow=smoke_grow,
+        s2, a2 = layer_smoke(p, Rg, seed + 9, tone=smoke_tone, grow=smoke_grow,
                              dens=smoke_dens, drift=drift, start=smoke_start)
         if s2 is not None:
-            rgb, a = over(rgb, a, s2, a2 * (1.0 - 0.85 * fire_a))
-
-    # 4) 지도 발광: 폭발이 지도를 밝히는 빛. 화구 안쪽만 은은하게(실측: 외곽 번짐 없음)
-    grgb, ga = layer_glow(p, R, seed + 13, strength=glow_strength * 0.30, sigma=0.58)
-    rgb, a = add_light(rgb, a, grgb, ga * (1.0 - np.clip(a, 0, 1) * 0.90))
+            rgb, a = over(rgb, a, s2, a2 * (1.0 - 0.85 * fa))
 
     if ember and fire:
-        ergb, ea = layer_embers(p, R, seed + 17)
-        rgb, a = add_light(rgb, a, ergb, ea * 0.55)
+        ergb, ea = layer_embers(p, Rf, seed + 17)
+        rgb, a = add_light(rgb, a, ergb, ea * 0.35)
 
     a = ndimage.gaussian_filter(a, 0.35)
     return _finish(rgb, a)
@@ -1037,25 +1288,28 @@ def build_ring(spec):
 
 
 def build_fireball(spec):
-    """근접 화구 — 화구가 화면의 주인공, 섬유는 뒤에서만."""
+    """근접 화구 — 화구가 화면의 주인공, 연기 고리는 뒤에서만.
+
+    v5: 같은 실사 마스터 엔진을 쓰되 화구 배율만 키운다(fire_R 1.26). 화구 빛이
+    연기로 번지는 블룸과 짙은 크러스트는 폭발 세트와 같은 셰이더에서 나온다.
+    """
     n = spec["n"]
-    R = spec["R"]
-    seed = spec["seed"]
+    dur = n / spec["fps"]
     out = []
     for i in range(n):
         p = i / (n - 1)
-        rgb, a = _blank()
-        srgb, sa = layer_scorch(p, R, seed + 1, strength=0.40, spread=1.45)
-        rgb, a = over(rgb, a, srgb, sa)
-        prgb, pa = layer_spray(p, R, seed + 6, grow=0.62 + 0.30 * ease_out(min(1.0, p * 3)), opacity=0.95)
-        rgb, a = over(rgb, a, prgb, pa)
-        frgb, fa = layer_fire(p, R, seed + 2, heat=1.05, cool=0.72, spurs=14, rf_scale=1.28)
-        rgb, a = over(rgb, a, frgb, fa)
-        grgb, ga = layer_glow(p, R, seed + 3, strength=1.15)
-        rgb, a = add_light(rgb, a, grgb, ga)
-        ergb, ea = layer_embers(p, R, seed + 4, count=40)
-        rgb, a = add_light(rgb, a, ergb, ea * 0.8)
-        out.append(_finish(rgb, a))
+        out.append(compose_blast(
+            p, spec["R"], spec["seed"],
+            fire_R=spec.get("fire_R", 1.26),
+            fire_heat=spec.get("heat", 1.05),
+            glow_strength=spec.get("glow", 1.15),
+            soot=spec.get("soot", 0.80),
+            spray_op=spec.get("spray", 1.0),
+            spurs=spec.get("spurs", 14),
+            dur=dur,
+            cool=spec.get("cool", 0.72),
+            dissipate=spec.get("dissipate", 1.0),
+        ))
     return out
 
 
@@ -1329,6 +1583,8 @@ def set_entry(spec, qcs):
     bb = qcs[peak]["bbox"]
     oblig = spec["kind"] == "mushroom"
     tl = spec.get("timeline") or {}
+    v5src = v5_source(spec)
+    src = v5src or PROC_SOURCE
     return dict(
         id=spec["id"], ko=spec["ko"], era="any", category="fx", style="docu",
         style_variant="coggnize_1to1" if spec["kind"] == "blast" else "procedural_docu",
@@ -1347,11 +1603,7 @@ def set_entry(spec, qcs):
         timeline=tl or None,
         hold_from_frame=(int(round(tl.get("hold_from_s", 0) * spec["fps"])) if tl else None),
         prompt=None, raw=None,
-        source="docu_fx2.py v4 — procedural (NumPy/Pillow field synthesis: scorch, tapered fibre "
-               "plumes, flat cream mass fire with spurs/crevices/soot shell, add-light bloom). "
-               "Timeline (pop 0.10 s / peak 0.40 s / cooled hold / cut ~2.0 s) measured from "
-               "the Coggnize reference by frame-stepping the paused player.",
-        license=LIC,
+        source=src, license=LIC_MASTER if v5src else LIC,
         qc=dict(frames_ok=all(q["halo_ok"] for q in qcs),
                 halo_max=round(max(q["halo_ratio"] for q in qcs), 4),
                 key_max=round(max(q["key_max"] for q in qcs), 4),
@@ -1361,6 +1613,25 @@ def set_entry(spec, qcs):
                 cover_last=round(qcs[-1]["cover"], 4)),
         frames_qc=qcs,
     )
+
+
+PROC_SOURCE = ("docu_fx2.py v5 — procedural (NumPy/Pillow field synthesis: scorch band, dust "
+               "billow, spark streaks, pressure band, mushroom column). Timeline measured from "
+               "the Coggnize reference by frame-stepping the paused player.")
+V5_KINDS = ("blast", "fire")
+
+
+def v5_source(spec) -> str:
+    """v5(마스터 합성) 세트의 출처 문구. 절차 전용 세트는 빈 문자열."""
+    if spec["kind"] not in V5_KINDS:
+        return ""
+    return ("docu_fx2.py v5 — real 90° top-down explosion masters (assets_docu/fx/masters/: "
+            "master_fire / master_smoke / master_fur, image-model generated for this workspace) "
+            "composited in-module: master shading re-coloured with the Coggnize measured fire "
+            "palette (luma-quantile transfer), plume ring remapped to 1.0-2.1 Rf, scorched-map "
+            "shadow band, add-light bloom. Timeline (pop 0.00 s / peak 0.80 s / cooled hold / "
+            "cut ~2.05 s, no alpha fade) measured from the reference by frame-stepping the "
+            "paused player.")
 
 
 def build_one(spec, write=True):

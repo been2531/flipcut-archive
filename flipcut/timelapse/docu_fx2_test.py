@@ -34,7 +34,7 @@ sys.path.insert(0, str(HERE))
 
 SPR = HERE / "assets_docu"
 # 경로는 환경변수로 덮어쓸 수 있다 (기본값은 이 워크스페이스 규약).
-ROOT = Path(os.environ.get("FLIPCUT_ROOT", "/workspace"))
+ROOT = Path(os.environ.get("FLIPCUT_ROOT") or HERE.parent.parent)
 DOWN = Path(os.environ.get("FLIPCUT_DOWNLOADS", ROOT / "downloads"))
 FFMPEG = os.environ.get("FLIPCUT_FFMPEG", str(ROOT / "bin" / "ffmpeg"))
 PLATE = HERE / "data" / "bible_mid_z8.jpg"
