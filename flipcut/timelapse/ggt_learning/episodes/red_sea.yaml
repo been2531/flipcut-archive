@@ -1,0 +1,275 @@
+# Red Sea / Bab el-Mandeb — one episode expressed as data.
+#
+# The ship, wake, strike, camera and typography staging that used to be hard-coded in
+# render_full_episode.py lives here now: `make episode SPEC=episodes/red_sea.yaml` renders it,
+# and the same runner renders any other region from episodes/<id>.yaml with no code change.
+#
+# Timing: `timing` points at the committed word-timed narration, so the render never calls TTS
+# and the same spec always produces the same frames (audio is mixed from the same wav cache).
+schema: flipcut.episode/1.0
+id: red_sea
+title: "Bab el-Mandeb: the strait that pushed world trade around Africa"
+playlist: modern_geo
+timing: red_sea.timing.json
+voice: {name: en-US-BrianNeural, rate: "+0%"}
+
+region:
+  name: redsea
+  bbox: [32.0, 12.0, 50.0, 31.0]
+  palette: modern_geo
+  countries: [Yemen, Egypt]
+  borders_from: finest_covering      # plate whose bbox holds the whole camera path
+
+geo:
+  points:
+    BAB: [43.40, 12.58]
+    SUEZ: [32.55, 30.00]
+    GALAXY: [42.20, 15.00]
+    CARRIER: [41.90, 15.35]
+    YEMEN_LBL: [47.50, 15.60]
+    EGYPT_LBL: [29.50, 26.50]
+    REDSEA_LBL: [38.20, 21.00]
+    SUEZ_LBL: [33.60, 30.60]
+    DJIBOUTI_LBL: [42.60, 11.40]
+    YEMEN_COAST_LBL: [45.40, 14.40]
+    AFRICA_LBL: [20.00, 5.00]
+    CAPE_LBL: [20.50, -36.60]
+    EUROPE_LBL: [16.00, 45.00]
+    TRADE_12: [37.50, 22.50]
+    DETOUR_KM: [10.00, -12.00]
+    RATES: [35.00, 30.00]
+  strait: [[43.33, 12.47], [43.47, 12.70]]          # Ras Siyyan -> Ras Menheli, ~29-30 km
+  routes:
+    asia:
+      style: solid
+      waypoints: [[72.0, 9.0], [60.0, 12.5], [51.0, 12.6], [45.0, 12.0], [43.4, 12.58],
+                  [41.5, 15.8], [39.0, 20.0], [36.5, 24.0], [33.8, 27.6], [32.55, 30.0],
+                  [31.6, 31.9], [26.0, 34.2], [16.0, 36.6], [6.0, 37.6]]
+    cape:
+      style: dashed
+      waypoints: [[60.0, 12.5], [55.5, 9.2], [50.0, 2.0], [44.2, -7.5], [42.0, -18.0],
+                  [36.5, -30.5], [27.0, -36.2], [18.4, -35.6], [12.0, -28.0], [5.0, -10.0],
+                  [-12.0, 6.0], [-19.0, 20.0], [-14.5, 33.0], [-10.5, 39.0], [-6.0, 36.2]]
+  zones:
+    houthi:
+      kind: inner_wash
+      polygon: [[42.3, 17.5], [43.8, 17.6], [44.8, 17.3], [45.2, 16.4], [45.3, 15.4],
+                [44.9, 14.5], [44.5, 13.8], [43.9, 13.2], [43.35, 12.75], [43.1, 13.3],
+                [42.85, 14.4], [42.65, 15.5], [42.5, 16.6]]
+  strikes:
+    targets: [[42.0, 14.9], [42.9, 13.4], [43.6, 12.35], [44.6, 12.15], [41.4, 15.9]]
+    origins: [[44.3, 15.5], [44.6, 14.0], [44.8, 13.0], [45.2, 12.6], [43.8, 16.2]]
+
+assets:
+  - id: asia_container
+    sprite: container
+    design_px: 108
+    lonlat: [43.40, 12.58]
+    motion: parked                  # ident hold at the strait, not a full route traversal
+    keys: [ship, ships, vessel, vessels]
+  - id: cape_container
+    sprite: container
+    design_px: 98
+    lonlat: [36.5, -30.5]
+    motion: route
+    route: cape
+    keys: [ship, ships, vessel]
+  - id: galaxy_tanker
+    sprite: tanker
+    design_px: 124
+    lonlat: [42.20, 15.00]
+    motion: turn                    # turning in place: wake must fade out
+    proper_name: GALAXY LEADER
+    keys: [galaxy leader, car carrier, tanker]
+  - id: missile
+    sprite: docu:unit_flying_missile_docu
+    design_px: 96
+    lonlat: [42.0, 14.9]
+    keys: [missile, missiles]
+  - id: drone
+    sprite: docu:unit_fpv_drone_docu
+    design_px: 72
+    lonlat: [42.0, 14.9]
+    keys: [drone, drones]
+
+gaps: [0.30, 0.28, 0.30, 0.28, 0.28, 0.30, 0.28, 0.30, 0.28, 0.30, 0.28, 0.30, 0.28, 0.32, 0.40]
+
+beats:
+  - id: b01_hook
+    type: hook_3step_pullout
+    tags: [hook]
+    narration: "Twelve percent of all world trade squeezes through one narrow gap at the bottom of the Red Sea."
+    focus: [40.2, 9.4, 46.6, 15.8]
+    start_pad: 0.30
+    settle: [21.5, 1.5, 54.5, 36.5]
+    settle_pad: 0.15
+    camera:
+      - {at: [0.20, 0.95], bbox: [36.0, 8.0, 47.0, 21.0], pad: 0.25, min_span: 13}
+      - {at: [0.95, 1.75], bbox: [29.0, 5.0, 51.0, 29.0], pad: 0.20, min_span: 24}
+      - {at: [1.75, 2.75], bbox: [19.0, -1.0, 57.0, 39.0], pad: 0.15, min_span: 40}
+    ops:
+      - {op: ring, at: BAB, pulse: true, label: {text: "BAB EL-MANDEB", until: 1.2, dy: 70}}
+      - {op: number, at: BAB, text: "12%", sub: "OF WORLD TRADE", dy: -150, at_frac: 0.55}
+  - id: b02_route
+    type: route_or_corridor
+    tags: [modern_geo_route, moving_asset, ident_asset]
+    narration: "Ships coming from Asia sail north through the Red Sea, then the Suez Canal, and on into the Mediterranean toward Europe."
+    camera:
+      - {kind: route_follow, route: asia, at: [0.15, null], to_frac: 0.56, span: [24, 26], from_idx: 3, to_idx: 11}
+      - {at: [0.58, 0.97], bbox: [8.0, 26.0, 36.0, 42.0], pad: 0.20, min_span: 30, after_hold: {text: "suez", frac: 0.58, hold: 0.6}}
+    ops:
+      - {op: route, route: asia, draw: [0.15, 0.56], ship: asia_container, arrow: true}
+      - {op: label, at: REDSEA_LBL, text: "RED SEA"}
+      - {op: label, at: SUEZ_LBL, text: "SUEZ CANAL"}
+      - {op: label, at: EUROPE_LBL, text: "EUROPE"}
+      - {op: dot, at: BAB}
+  - id: b03_record
+    type: comparison_or_reveal
+    tags: [modern_geo_route]
+    narration: "In 2023, a record 26,434 ships made that crossing."
+    settle: [30.0, 27.4, 35.1, 32.6]
+    camera:
+      - {kind: chokepoint_focus, at: [0.0, 0.42], bbox: [29.55, 27.0, 35.55, 33.0], pad: 0.30, min_span: 9}
+    ops:
+      - {op: route, route: asia, ship: asia_container}
+      - {op: dot, at: SUEZ, color: accent, label: {text: "SUEZ CANAL", dx: 10, dy: 60}}
+      - {op: number, at: SUEZ, text: "26,434", sub: "SHIPS IN 2023", dy: -150, at_frac: 0.45}
+  - id: b03b_share
+    type: comparison_or_reveal
+    tags: [modern_geo_route]
+    narration: "Around thirty percent of all the world's container traffic passes through this one corridor."
+    settle: [29.4, 11.4, 50.6, 32.6]
+    settle_pad: 0.15
+    camera:
+      - {at: [0.0, 0.40], bbox: [28.0, 10.0, 52.0, 34.0], pad: 0.15, min_span: 24}
+    ops:
+      - {op: route, route: asia, ship: asia_container}
+      - {op: label, at: REDSEA_LBL, text: "RED SEA"}
+      - {op: number, at: TRADE_12, text: "30%", sub: "OF CONTAINER TRAFFIC", dy: -40, at_frac: 0.45}
+  - id: b04_houthis
+    type: territory_shift
+    tags: [territory_focus]
+    narration: "But the southern gate, Bab el-Mandeb, sits right next to Yemen, and Yemen's northwest is controlled by the Houthis."
+    settle: [41.6, 12.0, 48.4, 18.0]
+    camera:
+      - {at: [0.0, 0.40], bbox: [41.0, 11.5, 49.0, 18.5], pad: 0.25, min_span: 12}
+    ops:
+      - {op: route, route: asia, ship: asia_container}
+      - {op: label, at: YEMEN_LBL, text: "YEMEN"}
+      - {op: label, at: BAB, text: "BAB EL-MANDEB"}
+      - {op: dot, at: BAB}
+      - {op: wash, country: Yemen}          # houthi zone is drawn by the zone tint
+      - {op: number, at: [44.0, 15.6], text: "HOUTHIS", white: true, at_frac: 0.62}
+  - id: b05_attacks
+    type: battle_or_chokepoint_flash
+    tags: [explosion, moving_asset, ident_asset, missile, drone]
+    narration: "In November 2023, the Houthis began firing missiles and drones at merchant ships passing through the strait."
+    settle: [40.4, 11.4, 45.6, 16.6]
+    camera:
+      - {kind: chokepoint_focus, at: [0.0, 0.30], bbox: [40.0, 11.0, 46.0, 17.0], pad: 0.30, min_span: 11}
+    ops:
+      - {op: route, route: asia, ship: asia_container}
+      - {op: dot, at: BAB}
+      - {op: strikes, from: 1.0, step: 0.45, assets: [missile, drone], unit: {asset: unit_carrier_docu, at: CARRIER, px: 236}}
+      - {op: number, at: [41.0, 16.4], text: "NOV 2023", white: true, at_frac: 0.33}
+  - id: b05b_galaxy
+    type: battle_or_chokepoint_flash
+    tags: [ident_asset, moving_asset]
+    narration: "One car carrier, the Galaxy Leader, was even hijacked by helicopter and taken to the Yemeni coast."
+    settle: [39.6, 12.4, 44.8, 17.6]
+    camera:
+      - {kind: chokepoint_focus, at: [0.0, 0.35], bbox: [39.2, 12.0, 45.2, 18.0], pad: 0.30, min_span: 9.5}
+    ops:
+      - {op: route, route: asia, ship: asia_container}
+      - {op: ring, at: GALAXY, pulse: true}
+      - {op: ship, asset: galaxy_tanker, at: GALAXY, turn: [3.0, -60, 10]}
+      - {op: unit, asset: unit_carrier_docu, at: CARRIER, px: 220}
+      - {op: fx, asset: fx_smoke_dust_docu, at: GALAXY, after: 0.4, px: 180, alpha: 0.75}
+      - {op: number, at: GALAXY, text: "GALAXY LEADER", sub: "HIJACKED", follow: true, dy: -140, at_frac: 0.40, white: true}
+  - id: b06_30km
+    type: comparison_or_reveal
+    tags: [modern_geo, territory_focus]
+    narration: "At its narrowest, Bab el-Mandeb is only about 30 kilometers wide, so there was nowhere to hide."
+    settle: [41.8, 11.0, 45.2, 14.4]
+    camera:
+      - {kind: chokepoint_focus, at: [0.0, 0.38], bbox: [41.5, 10.7, 45.5, 14.7], pad: 0.30, min_span: 8.5}
+    ops:
+      - {op: route, route: asia, ship: asia_container}
+      - {op: measure, line: strait, draw: [0.0, 1.2], label: "30 KM", at_frac: 0.42}
+      - {op: label, at: DJIBOUTI_LBL, text: "DJIBOUTI"}
+      - {op: label, at: YEMEN_COAST_LBL, text: "YEMEN"}
+      - {op: number, at_mid_of: strait, text: "30 km", sub: "19 mi", dx: -150, dy: -190, at_frac: 0.42}
+  - id: b07_pullout_lines
+    type: route_or_corridor
+    tags: [modern_geo_route]
+    narration: "Insurers raised their prices, and the biggest shipping lines pulled their vessels out of the Red Sea."
+    settle: [31.0, 11.3, 46.0, 30.7]
+    camera:
+      - {at: [0.0, 0.42], bbox: [30.0, 10.0, 47.0, 32.0], pad: 0.20, min_span: 24}
+    ops:
+      - {op: label, at: REDSEA_LBL, text: "RED SEA"}
+      - {op: route, route: asia, draw: [0.0, 0.0], red_after: 0.30}
+  - id: b08_cape
+    type: route_or_corridor
+    tags: [modern_geo_route, moving_asset]
+    narration: "Instead, they sailed all the way around Africa, past the Cape of Good Hope."
+    camera:
+      - {kind: route_follow, route: cape, at: [0.12, null], to_frac: 0.44, span: [44, 48], from_idx: 0, to_idx: 5}
+      - {kind: route_follow, route: cape, at: [0.44, null], to_frac: 0.85, span: [48, 50], from_idx: 4, to_idx: 9, after_hold: {text: "africa_mid", frac: 0.40, hold: 0.65}}
+      - {hold: {text: "cape", frac: 0.85, hold: 0.55}}
+    ops:
+      - {op: route, route: cape, draw: [0.12, 0.85], ship: cape_container, arrow: true, dashed: true}
+      - {op: label, at: AFRICA_LBL, text: "AFRICA"}
+      - {op: label, at: CAPE_LBL, text: "CAPE OF GOOD HOPE", after_frac: 0.5}
+  - id: b09_detour
+    type: comparison_or_reveal
+    tags: [modern_geo]
+    narration: "That detour adds roughly 6,000 kilometers and up to two weeks to every single voyage."
+    settle: [-19.6, -33.9, 59.6, 39.9]
+    settle_pad: 0.05
+    camera:
+      - {at: [0.0, 0.40], bbox: [-24.0, -38.0, 64.0, 44.0], pad: 0.05, min_span: 84}
+    ops:
+      - {op: route, route: asia, draw: [0.0, 0.0], red_after: 0.0}
+      - {op: number, at: DETOUR_KM, text: "+6,000 km", sub: "3,700 mi", at_frac: 0.42}
+  - id: b09b_rates
+    type: comparison_or_reveal
+    tags: [modern_geo]
+    narration: "Container rates from Asia to Europe more than tripled in just a few weeks."
+    settle: [-6.7, -2.5, 70.7, 48.5]
+    settle_pad: 0.05
+    camera:
+      - {at: [0.0, 0.40], bbox: [-12.0, -6.0, 76.0, 52.0], pad: 0.05, min_span: 80}
+    ops:
+      - {op: label, at: EUROPE_LBL, text: "EUROPE"}
+      - {op: number, at: RATES, text: "x3", sub: "SHIPPING RATES", at_frac: 0.45}
+  - id: b10_collapse
+    type: comparison_or_reveal
+    tags: [modern_geo]
+    narration: "By 2024, Suez Canal traffic had collapsed by half, to just 13,213 ships."
+    settle: [29.8, 27.2, 35.3, 32.8]
+    camera:
+      - {kind: chokepoint_focus, at: [0.0, 0.45], bbox: [29.35, 26.8, 35.75, 33.2], pad: 0.30, min_span: 9.5}
+    ops:
+      - {op: dot, at: SUEZ, color: red, label: {text: "SUEZ CANAL", dx: 10, dy: 60}}
+      - {op: number, at: SUEZ, text: "-50%", sub: "13,213 SHIPS", dy: -150, at_frac: 0.50}
+  - id: b11_egypt
+    type: territory_shift
+    tags: [territory_focus]
+    narration: "For Egypt, it was a disaster. Canal revenue fell from over ten billion dollars to about four billion."
+    settle: [25.3, 22.2, 35.7, 31.3]
+    camera:
+      - {at: [0.0, 0.35], bbox: [24.5, 21.5, 36.5, 32.0], pad: 0.25, min_span: 15}
+    ops:
+      - {op: wash, country: Egypt}
+      - {op: label, at: EGYPT_LBL, text: "EGYPT", dy: 80}
+      - {op: number, at: EGYPT_LBL, text: "$4.0B", sub: "FROM $10.2B", dy: -60, at_frac: 0.55}
+  - id: b12_ending
+    type: ending_payoff
+    tags: [modern_geo]
+    narration: "One strait, thirty kilometers wide, managed to push a huge share of world trade all the way around a continent."
+    camera:
+      - {at: [0.0, 0.28], bbox: [36.0, 9.0, 48.0, 22.0], pad: 0.25, min_span: 16}
+      - {at: [0.43, 0.97], bbox: [-20.0, -38.0, 64.0, 44.0], pad: 0.05, min_span: 84, after_hold: {text: "bab", frac: 0.28, hold: 0.6}}
+    ops:
+      - {op: ring, at: BAB, pulse: true, until: 2.2, label: {text: "BAB EL-MANDEB", until: 2.2, dy: 64}}

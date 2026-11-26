@@ -38,3 +38,33 @@ PO-token provider and `--remote-components ejs:github`, `-f "bv*[height<=640]+ba
 baseline/width, glide bound, border stroke / LOD crossfade, presets reproducibility, env/font
 portability, rules sync, territory spline (area/shared border/clamp), thin linework policy and
 stroke measurement, checklist sync, and a 2-case batch smoke run.
+
+## Episodes from a spec (one script -> one mp4) and the plate ladder
+
+```
+make episode SPEC=episodes/red_sea.yaml          # Red Sea / Bab el-Mandeb, 86 s
+make episode SPEC=episodes/panama_canal.yaml     # Panama Canal, 43 s (same code, new spec)
+make check-episode SPEC=episodes/red_sea.yaml    # schema/op validation only
+python3 episode_render.py --spec episodes/<id>.yaml --out-mp4 out/<id>.mp4 \
+    --plates-dir batch_out/plates --work-dir out/work/<id>
+```
+
+* `episodes/<id>.yaml` holds the whole piece: narration lines, beats, region, geo points/routes/
+  zones, objects and the ordered staging ops of each beat (`dot ring label number measure route
+  ship strikes unit fx wash`). The runner knows nothing about the Red Sea; `render_full_episode.py`
+  is now a thin wrapper over `episodes/red_sea.yaml`.
+* Which module may run on a beat is decided by `selector.select()` over
+  `learned_usage_rules.json` (from `learn_usage_rules.py`), not by the spec. IdentZoom is
+  size-driven (target on-screen px), and no generic English type tag is ever drawn
+  (`qc_generic_tags`).
+* Narration timing ships with the spec (`episodes/<id>.timing.json` + `episodes/tts/<id>/*.mp3`);
+  a render never calls TTS and the same spec produces the same frames.
+* QC sidecars per render: `.episode_qc.json` (camera/border/banding/generic tags/occlusion/
+  audio), `.camera_qc.json`, `.border_qc.json`, `.ident_zoom.json`, `.label_traces.json`,
+  `.motion_traces.json`, plus `qc_audio_pace.py` and `qc_motion_strip.py` on the mp4.
+
+Plates come from `region_plates.py`, the same ladder the batch QC measures: one z6 plate over the
+region, one z7 plate over region + mid-view margin, and z8 tiles over the tight views a case or an
+episode actually visits (tile spacing smaller than the tight view, pixel budget 9.5 Mpx per plate).
+Every plate is cached by a hash of its box, so changing a margin or the budget never reuses a stale
+plate for a new box.

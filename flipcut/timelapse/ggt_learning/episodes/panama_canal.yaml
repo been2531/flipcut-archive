@@ -1,0 +1,123 @@
+# Panama Canal — the second region, written as data only.
+#
+# Nothing in the runner knows about Panama: same ops, same modules, same selector. If this file
+# renders, the episode runner is decoupled from the Red Sea episode.
+schema: flipcut.episode/1.0
+id: panama_canal
+title: "Panama Canal: five percent of world trade through one dry lake"
+playlist: modern_geo
+timing: panama_canal.timing.json
+voice: {name: en-US-BrianNeural, rate: "+0%"}
+
+region:
+  name: panama
+  bbox: [-85.0, 3.0, -68.0, 16.0]
+  palette: modern_geo
+  countries: [Panama]
+
+geo:
+  points:
+    CANAL: [-79.55, 8.98]
+    GATUN: [-79.92, 9.27]
+    MIRAFLORES: [-79.59, 8.99]
+    COLON: [-79.90, 9.36]
+    PANAMA_CITY: [-79.52, 8.98]
+    PACIFIC: [-79.9, 7.2]
+    ATLANTIC: [-79.2, 10.9]
+    PANAMA_LBL: [-80.9, 8.4]
+    COLOMBIA_LBL: [-75.5, 6.2]
+    COSTA_RICA_LBL: [-84.0, 10.0]
+    LAKE: [-79.7, 9.15]
+  routes:
+    canal:
+      style: solid
+      waypoints: [[-79.90, 9.36], [-79.92, 9.27], [-79.70, 9.15], [-79.59, 8.99], [-79.55, 8.98], [-79.9, 7.2]]
+  strait: [[-79.62, 8.95], [-79.52, 9.02]]
+  locks:
+    - [-79.92, 9.27]
+    - [-79.59, 8.99]
+
+assets:
+  - id: canal_ship
+    sprite: container
+    design_px: 104
+    lonlat: [-79.70, 9.15]
+    motion: route
+    route: canal
+    keys: [ship, ships, vessel, lock]
+
+gaps: [0.30, 0.28, 0.30, 0.28, 0.32]
+
+beats:
+  - id: p01_hook
+    type: hook_3step_pullout
+    tags: [hook]
+    narration: "This channel carries five percent of world sea trade through a single stretch of lock gates. Every container from Asia to the American east coast is routed through them."
+    focus: [-81.0, 7.4, -78.0, 10.4]
+    start_pad: 0.30
+    settle: [-84.0, 3.0, -68.0, 16.0]
+    settle_pad: 0.15
+    camera:
+      - {at: [0.20, 0.95], bbox: [-80.6, 7.6, -78.4, 10.2], pad: 0.25, min_span: 9}
+      - {at: [0.95, 1.75], bbox: [-82.5, 5.5, -76.5, 12.5], pad: 0.20, min_span: 18}
+      - {at: [1.75, 2.75], bbox: [-85.0, 3.0, -68.0, 16.0], pad: 0.10, min_span: 26}
+    ops:
+      - {op: ring, at: CANAL, pulse: true, label: {text: "PANAMA CANAL", until: 1.4, dy: 70}}
+      - {op: number, at: CANAL, text: "5%", sub: "OF SEA TRADE", dy: -150, at_frac: 0.55}
+
+  - id: p02_isthmus
+    type: territory_shift
+    tags: [territory_focus]
+    narration: "Panama is a thin country, and the canal cuts it at its narrowest point between two oceans. The distance from the Atlantic to the Pacific is only about eighty kilometres."
+    settle: [-81.5, 7.0, -77.5, 11.5]
+    camera:
+      - {at: [0.0, 0.40], bbox: [-81.5, 7.0, -77.5, 11.5], pad: 0.22, min_span: 7}
+    ops:
+      - {op: wash, country: Panama}
+      - {op: label, at: PANAMA_LBL, text: "PANAMA"}
+      - {op: label, at: ATLANTIC, text: "ATLANTIC"}
+      - {op: label, at: PACIFIC, text: "PACIFIC"}
+      - {op: measure, line: strait, draw: [0.0, 1.2], label: "80 KM", at_frac: 0.45}
+      - {op: number, at_mid_of: strait, text: "80 km", sub: "50 mi", dx: -140, dy: -180, at_frac: 0.45}
+
+  - id: p03_locks
+    type: route_or_corridor
+    tags: [modern_geo_route, moving_asset, ident_asset]
+    narration: "Ships are lifted eighty five feet by fresh water, lock by lock, from the Atlantic to the Pacific. Every lift drains a lake that a single bad season can empty."
+    camera:
+      - {kind: route_follow, route: canal, at: [0.10, 0.62], span: [9, 7], from_idx: 0, to_idx: 4}
+      - {at: [0.62, 0.97], bbox: [-80.2, 8.4, -78.9, 9.9], pad: 0.25, min_span: 5}
+    ops:
+      - {op: route, route: canal, draw: [0.10, 0.62], ship: canal_ship, arrow: true}
+      - {op: label, at: COSTA_RICA_LBL, text: "COSTA RICA"}
+      - {op: label, at: COLOMBIA_LBL, text: "COLOMBIA"}
+      - {op: dot, at: GATUN, label: {text: "GATUN", dx: 10, dy: 50}}
+      - {op: number, at: LAKE, text: "85 ft", sub: "PER LIFT", dy: -140, at_frac: 0.55}
+
+  - id: p04_drought
+    type: comparison_or_reveal
+    tags: [modern_geo]
+    narration: "In a bad drought the lake feeding the locks falls, and daily crossings drop from thirty six to fourteen. That is a third of the traffic, gone for a year."
+    settle: [-81.5, 6.5, -77.0, 11.8]
+    camera:
+      - {at: [0.0, 0.45], bbox: [-81.5, 6.5, -77.0, 11.8], pad: 0.20, min_span: 8}
+      # second figure gets its own camera move: two numbers 1.5 s apart with no move between
+      # them parked the frame for 4.4 s (camera QC holds cap 2.5 s)
+      - {at: [0.58, 0.70], bbox: [-80.6, 8.2, -78.6, 9.9], pad: 0.22, min_span: 5}
+    ops:
+      - {op: dot, at: MIRAFLORES, color: red, label: {text: "MIRAFLORES", dx: 10, dy: 54}}
+      - {op: number, at: MIRAFLORES, text: "36 -> 14", sub: "SHIPS A DAY", dy: -150, at_frac: 0.42}
+      - {op: number, at: [-80.9, 7.6], text: "-60%", sub: "THROUGHPUT", dy: 0, at_frac: 0.72}
+
+  - id: p05_queue
+    type: ending_payoff
+    tags: [modern_geo]
+    narration: "So the queues grow offshore, and shippers pay millions for the few remaining slots. Some hulls wait weeks for a single crossing date."
+    settle: [-85.0, 3.0, -68.0, 16.0]
+    settle_pad: 0.10
+    camera:
+      - {at: [0.0, 0.35], bbox: [-83.0, 4.5, -72.0, 14.0], pad: 0.12, min_span: 16}
+      - {at: [0.55, 0.97], bbox: [-85.0, 3.0, -68.0, 16.0], pad: 0.08, min_span: 24}
+    ops:
+      - {op: label, at: PANAMA_LBL, text: "PANAMA", dy: 40}
+      - {op: number, at: [-80.6, 6.6], text: "3 WEEKS", sub: "AVERAGE WAIT", dy: -30, at_frac: 0.55}
