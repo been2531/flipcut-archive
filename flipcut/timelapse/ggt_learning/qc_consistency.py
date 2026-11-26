@@ -10,11 +10,12 @@ from pathlib import Path
 
 import cv2
 import numpy as np
+import ggt_env as GE  # noqa: E402  (portable font/ffmpeg resolution)
 
 
 def grab(mp4: str, t: float, w=540, h=960) -> np.ndarray:
     raw = subprocess.check_output([
-        "ffmpeg", "-v", "error", "-ss", f"{t:.3f}", "-i", mp4, "-frames:v", "1",
+        GE.ffmpeg(), "-v", "error", "-ss", f"{t:.3f}", "-i", mp4, "-frames:v", "1",
         "-vf", f"scale={w}:{h}:force_original_aspect_ratio=decrease,pad={w}:{h}:(ow-iw)/2:(oh-ih)/2",
         "-f", "rawvideo", "-pix_fmt", "bgr24", "-",
     ])
@@ -84,7 +85,7 @@ def main() -> int:
     args = ap.parse_args()
     # probe duration, sample ~12 points
     dur = float(subprocess.check_output([
-        "ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(args.mp4)
+        GE.ffprobe(), "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(args.mp4)
     ], text=True).strip())
     times = [round(dur * f, 2) for f in (0.08, 0.16, 0.24, 0.33, 0.42, 0.50, 0.58, 0.66, 0.75, 0.84, 0.92)]
     stats = sample(str(args.mp4), times)

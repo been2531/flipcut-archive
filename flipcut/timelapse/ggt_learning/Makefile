@@ -6,7 +6,7 @@ GGT_REF_DIR ?= $(or $(FLIPCUT_GGT_REF_DIR),/workspace/research/ggt_refs)
 GGT_EXTRA_DIRS ?= /workspace/research/ggt_batch2
 EXTRA_ARGS = $(foreach d,$(GGT_EXTRA_DIRS),--extra-mp4-dir $(d))
 
-.PHONY: presets-measure presets check-presets rules test deps
+.PHONY: presets-measure presets check-presets rules test deps linework check-linework checklist batch
 
 deps:
 	$(PY) -m pip install -r requirements.txt
@@ -25,6 +25,21 @@ check-presets:
 
 rules:
 	$(PY) build_rules_ranges.py
+
+# Thin-line policy (measurement lines) + its reproducibility gate
+linework:
+	$(PY) measure_linework.py $(if $(GGT_REF_DIR),--mp4-dir $(GGT_REF_DIR),)
+
+check-linework:
+	$(PY) measure_linework.py --check
+
+# QC checklist doc + machine-readable criteria
+checklist:
+	$(PY) qc_checklist.py
+
+# 30-case batch quality battery -> BATCH_QC_REPORT.md + batch_qc_sheet.png
+batch:
+	$(PY) batch_qc.py --out-dir $(PWD)/batch_out
 
 test:
 	$(PY) -m pytest -q tests

@@ -44,7 +44,7 @@ WAKE_CROPS = {
 
 def grab(mp4: Path, t: float) -> np.ndarray:
     raw = subprocess.check_output([
-        "ffmpeg", "-v", "error", "-ss", f"{t:.3f}", "-i", str(mp4),
+        GE.ffmpeg(), "-v", "error", "-ss", f"{t:.3f}", "-i", str(mp4),
         "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "bgr24", "-",
     ])
     arr = np.frombuffer(raw, dtype=np.uint8)
@@ -53,7 +53,7 @@ def grab(mp4: Path, t: float) -> np.ndarray:
 
 
 def font(size: int, bold: bool = True):
-    path = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf" if bold else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+    path = GE.font_path("sans_bold") if bold else GE.font_path("sans")
     return ImageFont.truetype(path, size)
 
 

@@ -70,7 +70,7 @@ def sample_frames_interval(mp4: Path, interval_s: float = 0.4) -> list[tuple[flo
         GE.ffmpeg(), "-nostdin", "-v", "error",
         "-i", str(mp4),
         "-vf", f"select='not(mod(n\\,{step}))',scale={ANALYZE_W}:{ANALYZE_H}",
-        "-vsync", "0",
+        "-fps_mode", "passthrough",   # -vsync is gone in ffmpeg 7 (this build); passthrough == -vsync 0
         "-f", "rawvideo", "-pix_fmt", "rgb24", "-",
     ]
     raw = subprocess.check_output(cmd, timeout=60)
@@ -418,7 +418,7 @@ def measure_temporal_border_flicker(video_path: Path, dur_s: float) -> dict:
         cmd = [
             GE.ffmpeg(), "-nostdin", "-v", "error",
             "-ss", f"{t0:.2f}", "-t", "1.0", "-i", str(video_path),
-            "-vf", r"select='not(mod(n\,2))'" , "-vsync", "0",
+            "-vf", r"select='not(mod(n\,2))'", "-fps_mode", "passthrough",
             "-f", "rawvideo", "-pix_fmt", "rgb24", "-",
         ]
         raw = subprocess.check_output(cmd, timeout=30)
