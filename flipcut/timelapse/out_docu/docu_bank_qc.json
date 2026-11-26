@@ -1,0 +1,1374 @@
+{
+ "count": 124,
+ "categories": {
+  "figure": 12,
+  "landmark": 15,
+  "marker": 9,
+  "naval": 8,
+  "military": 27,
+  "civilian": 5,
+  "naval_trade": 12,
+  "air": 7,
+  "tech": 3,
+  "arrow": 4,
+  "cutout": 8,
+  "flag": 3,
+  "fx": 11
+ },
+ "failures": {},
+ "warnings": {},
+ "rows": [
+  {
+   "id": "char_envoy_general_docu",
+   "category": "figure",
+   "size": [
+    363,
+    452
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "char_king_ancient_docu",
+   "category": "figure",
+   "size": [
+    172,
+    452
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "char_prophet_priest_docu",
+   "category": "figure",
+   "size": [
+    165,
+    452
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "char_scholar_scribe_docu",
+   "category": "figure",
+   "size": [
+    168,
+    452
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "landmark_ancient_port_docu",
+   "category": "landmark",
+   "size": [
+    460,
+    375
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "landmark_babylon_gate_docu",
+   "category": "landmark",
+   "size": [
+    460,
+    449
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "landmark_early_church_docu",
+   "category": "landmark",
+   "size": [
+    460,
+    312
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "landmark_nineveh_citadel_docu",
+   "category": "landmark",
+   "size": [
+    460,
+    245
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "landmark_roman_forum_docu",
+   "category": "landmark",
+   "size": [
+    460,
+    300
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "landmark_tabernacle_docu",
+   "category": "landmark",
+   "size": [
+    457,
+    272
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "landmark_temple_docu",
+   "category": "landmark",
+   "size": [
+    460,
+    275
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "landmark_walled_city_docu",
+   "category": "landmark",
+   "size": [
+    470,
+    262
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "landmark_wilderness_camp_docu",
+   "category": "landmark",
+   "size": [
+    460,
+    263
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "marker_epistle_scroll_docu",
+   "category": "marker",
+   "size": [
+    452,
+    322
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "ship_horizon_galley_docu",
+   "category": "naval",
+   "size": [
+    470,
+    211
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "unit_apostle_docu",
+   "category": "figure",
+   "size": [
+    336,
+    452
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "unit_ark_covenant_docu",
+   "category": "figure",
+   "size": [
+    452,
+    280
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "unit_assyria_docu",
+   "category": "military",
+   "size": [
+    391,
+    452
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "unit_babylon_docu",
+   "category": "military",
+   "size": [
+    452,
+    384
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "unit_builders_docu",
+   "category": "civilian",
+   "size": [
+    452,
+    369
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "unit_camel_caravan_docu",
+   "category": "naval_trade",
+   "size": [
+    470,
+    293
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "unit_carthage_docu",
+   "category": "military",
+   "size": [
+    378,
+    452
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "unit_disciples_docu",
+   "category": "figure",
+   "size": [
+    452,
+    362
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "unit_egypt_chariot_docu",
+   "category": "military",
+   "size": [
+    470,
+    291
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "unit_exodus_docu",
+   "category": "civilian",
+   "size": [
+    412,
+    452
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "unit_fishing_boat_docu",
+   "category": "naval_trade",
+   "size": [
+    470,
+    395
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "unit_galley_docu",
+   "category": "naval_trade",
+   "size": [
+    470,
+    339
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "unit_harvest_docu",
+   "category": "civilian",
+   "size": [
+    452,
+    361
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "unit_israelite_army_docu",
+   "category": "military",
+   "size": [
+    452,
+    451
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "unit_macedon_docu",
+   "category": "military",
+   "size": [
+    265,
+    452
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "unit_merchant_ship_docu",
+   "category": "naval_trade",
+   "size": [
+    470,
+    414
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "unit_patriarch_shepherd_docu",
+   "category": "civilian",
+   "size": [
+    452,
+    422
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "unit_persia_docu",
+   "category": "military",
+   "size": [
+    394,
+    452
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "unit_prophet_docu",
+   "category": "figure",
+   "size": [
+    302,
+    452
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "unit_roman_siege_docu",
+   "category": "military",
+   "size": [
+    470,
+    365
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "unit_rome_legion_docu",
+   "category": "military",
+   "size": [
+    405,
+    452
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "landmark_medieval_keep_docu",
+   "category": "landmark",
+   "size": [
+    460,
+    374
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "unit_caravel_docu",
+   "category": "naval_trade",
+   "size": [
+    470,
+    439
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "unit_hussar_docu",
+   "category": "military",
+   "size": [
+    470,
+    429
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "unit_knights_docu",
+   "category": "military",
+   "size": [
+    310,
+    470
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "unit_field_cannon_docu",
+   "category": "military",
+   "size": [
+    470,
+    278
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "unit_man_of_war_docu",
+   "category": "naval",
+   "size": [
+    470,
+    385
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "unit_musketeer_line_docu",
+   "category": "military",
+   "size": [
+    452,
+    333
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "unit_battleship_ww2_docu",
+   "category": "naval",
+   "size": [
+    470,
+    312
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "unit_landing_craft_docu",
+   "category": "naval",
+   "size": [
+    470,
+    327
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "unit_submarine_docu",
+   "category": "naval",
+   "size": [
+    470,
+    263
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "unit_ww1_infantry_docu",
+   "category": "military",
+   "size": [
+    452,
+    237
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "unit_ww2_bomber_docu",
+   "category": "air",
+   "size": [
+    470,
+    271
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "unit_ww2_carrier_docu",
+   "category": "naval",
+   "size": [
+    470,
+    260
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "unit_ww2_infantry_docu",
+   "category": "military",
+   "size": [
+    452,
+    305
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "unit_ww2_tank_docu",
+   "category": "military",
+   "size": [
+    470,
+    370
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "char_engineer_analyst_docu",
+   "category": "figure",
+   "size": [
+    267,
+    452
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "char_leader_modern_docu",
+   "category": "figure",
+   "size": [
+    259,
+    452
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "landmark_industrial_hub_docu",
+   "category": "landmark",
+   "size": [
+    460,
+    278
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "landmark_modern_capitol_docu",
+   "category": "landmark",
+   "size": [
+    460,
+    218
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "marker_bunker_base_docu",
+   "category": "marker",
+   "size": [
+    460,
+    344
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "marker_radar_docu",
+   "category": "marker",
+   "size": [
+    460,
+    310
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "ship_horizon_tanker_docu",
+   "category": "naval_trade",
+   "size": [
+    492,
+    75
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "ship_horizon_warship_docu",
+   "category": "naval",
+   "size": [
+    492,
+    127
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "unit_amphibious_landing_docu",
+   "category": "naval",
+   "size": [
+    470,
+    351
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "unit_armor_docu",
+   "category": "military",
+   "size": [
+    470,
+    359
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "unit_artillery_mlrs_docu",
+   "category": "military",
+   "size": [
+    470,
+    282
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "unit_carrier_docu",
+   "category": "naval_trade",
+   "size": [
+    470,
+    278
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "unit_container_ship_docu",
+   "category": "naval_trade",
+   "size": [
+    470,
+    330
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "unit_cyber_server_docu",
+   "category": "tech",
+   "size": [
+    279,
+    470
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "unit_euv_lithography_docu",
+   "category": "tech",
+   "size": [
+    470,
+    331
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "unit_fighter_docu",
+   "category": "military",
+   "size": [
+    470,
+    260
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "unit_flying_missile_docu",
+   "category": "air",
+   "size": [
+    470,
+    273
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "unit_fpv_drone_docu",
+   "category": "air",
+   "size": [
+    470,
+    397
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "unit_helicopter_docu",
+   "category": "military",
+   "size": [
+    470,
+    267
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "unit_infantry_docu",
+   "category": "military",
+   "size": [
+    452,
+    448
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "unit_lng_carrier_docu",
+   "category": "naval_trade",
+   "size": [
+    470,
+    258
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "unit_missile_tel_docu",
+   "category": "military",
+   "size": [
+    407,
+    470
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "unit_oil_tanker_docu",
+   "category": "naval_trade",
+   "size": [
+    470,
+    286
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "unit_refugee_docu",
+   "category": "civilian",
+   "size": [
+    452,
+    329
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "unit_sam_battery_docu",
+   "category": "military",
+   "size": [
+    470,
+    258
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "unit_semiconductor_fab_docu",
+   "category": "tech",
+   "size": [
+    470,
+    276
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "marker_spaceport_docu",
+   "category": "marker",
+   "size": [
+    460,
+    434
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "unit_drone_docu",
+   "category": "military",
+   "size": [
+    470,
+    215
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "unit_satellite_docu",
+   "category": "military",
+   "size": [
+    460,
+    246
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "arrow_shaft_tile_red_docu",
+   "category": "arrow",
+   "size": null,
+   "foot": 296,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "arrow_head_red_docu",
+   "category": "arrow",
+   "size": null,
+   "foot": 331,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "arrow_shaft_tile_blue_docu",
+   "category": "arrow",
+   "size": null,
+   "foot": 296,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "arrow_head_blue_docu",
+   "category": "arrow",
+   "size": null,
+   "foot": 324,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "cutout_burj_khalifa_docu",
+   "category": "cutout",
+   "size": [
+    76,
+    470
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "cutout_eiffel_tower_docu",
+   "category": "cutout",
+   "size": [
+    198,
+    470
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "cutout_statue_liberty_docu",
+   "category": "cutout",
+   "size": [
+    193,
+    470
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "cutout_football_pitch_docu",
+   "category": "cutout",
+   "size": [
+    452,
+    121
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "flag_yemen_docu",
+   "category": "flag",
+   "size": [
+    380,
+    253
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "flag_iran_docu",
+   "category": "flag",
+   "size": [
+    380,
+    217
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "flag_israel_docu",
+   "category": "flag",
+   "size": [
+    380,
+    276
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "marker_pin_red_docu",
+   "category": "marker",
+   "size": [
+    301,
+    301
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "marker_pin_white_docu",
+   "category": "marker",
+   "size": [
+    301,
+    301
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "marker_dot_docu",
+   "category": "marker",
+   "size": [
+    105,
+    105
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "medallion_plate_red_docu",
+   "category": "figure",
+   "size": [
+    329,
+    443
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "medallion_plate_blue_docu",
+   "category": "figure",
+   "size": [
+    329,
+    443
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "unit_fighter_jet_docu",
+   "category": "air",
+   "size": [
+    470,
+    332
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "unit_tu95_bomber_docu",
+   "category": "air",
+   "size": [
+    464,
+    470
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "unit_flying_missile_single_docu",
+   "category": "air",
+   "size": [
+    420,
+    212
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "unit_fpv_drone_single_docu",
+   "category": "air",
+   "size": [
+    233,
+    260
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "landmark_bab_el_mandeb_port_docu",
+   "category": "landmark",
+   "size": [
+    470,
+    319
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "landmark_pentagon_building_docu",
+   "category": "landmark",
+   "size": [
+    470,
+    463
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "landmark_kijongdong_village_docu",
+   "category": "landmark",
+   "size": [
+    470,
+    409
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "cutout_burj_khalifa_topdown_docu",
+   "category": "cutout",
+   "size": [
+    470,
+    416
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "cutout_eiffel_tower_topdown_docu",
+   "category": "cutout",
+   "size": [
+    470,
+    466
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "cutout_statue_liberty_topdown_docu",
+   "category": "cutout",
+   "size": [
+    460,
+    470
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "cutout_football_pitch_topdown_docu",
+   "category": "cutout",
+   "size": [
+    470,
+    304
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "unit_oil_tanker_topdown_docu",
+   "category": "naval_trade",
+   "size": [
+    474,
+    108
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "unit_container_ship_topdown_docu",
+   "category": "naval_trade",
+   "size": [
+    474,
+    100
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "unit_sam_battery_topdown_docu",
+   "category": "military",
+   "size": [
+    452,
+    356
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "unit_radar_site_topdown_docu",
+   "category": "military",
+   "size": [
+    413,
+    430
+   ],
+   "foot": 488,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "badge_warning_ring_docu",
+   "category": "marker",
+   "size": [
+    465,
+    465
+   ],
+   "foot": 489,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "marker_target_ring_docu",
+   "category": "marker",
+   "size": [
+    470,
+    470
+   ],
+   "foot": 491,
+   "halo": 0.0,
+   "ok": true
+  },
+  {
+   "id": "fx_explosion_small_docu",
+   "category": "fx",
+   "size": [
+    242,
+    223
+   ],
+   "foot": null,
+   "halo": null,
+   "ok": true
+  },
+  {
+   "id": "fx_explosion_medium_docu",
+   "category": "fx",
+   "size": [
+    281,
+    268
+   ],
+   "foot": null,
+   "halo": null,
+   "ok": true
+  },
+  {
+   "id": "fx_explosion_large_docu",
+   "category": "fx",
+   "size": [
+    360,
+    371
+   ],
+   "foot": null,
+   "halo": null,
+   "ok": true
+  },
+  {
+   "id": "fx_explosion_cinematic_docu",
+   "category": "fx",
+   "size": [
+    298,
+    311
+   ],
+   "foot": null,
+   "halo": null,
+   "ok": true
+  },
+  {
+   "id": "fx_debris_spark_docu",
+   "category": "fx",
+   "size": [
+    296,
+    337
+   ],
+   "foot": null,
+   "halo": null,
+   "ok": true
+  },
+  {
+   "id": "fx_smoke_oil_docu",
+   "category": "fx",
+   "size": [
+    486,
+    439
+   ],
+   "foot": null,
+   "halo": null,
+   "ok": true
+  },
+  {
+   "id": "fx_smoke_dust_docu",
+   "category": "fx",
+   "size": [
+    487,
+    483
+   ],
+   "foot": null,
+   "halo": null,
+   "ok": true
+  },
+  {
+   "id": "fx_flash_core_docu",
+   "category": "fx",
+   "size": [
+    291,
+    247
+   ],
+   "foot": null,
+   "halo": null,
+   "ok": true
+  },
+  {
+   "id": "fx_shock_ring_docu",
+   "category": "fx",
+   "size": [
+    482,
+    477
+   ],
+   "foot": null,
+   "halo": null,
+   "ok": true
+  },
+  {
+   "id": "fx_fireball_docu",
+   "category": "fx",
+   "size": [
+    430,
+    397
+   ],
+   "foot": null,
+   "halo": null,
+   "ok": true
+  },
+  {
+   "id": "fx_mushroom_small_docu",
+   "category": "fx",
+   "size": [
+    441,
+    358
+   ],
+   "foot": null,
+   "halo": null,
+   "ok": true
+  }
+ ]
+}

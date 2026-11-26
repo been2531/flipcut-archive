@@ -145,7 +145,7 @@ def fx_sheet():
     H = head + sum(cell * (1 + (n - 1) // per) + rowgap + 40 for _, _, _, _, n in rows) + 90
     sheet = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(sheet)
-    d.text((M, 34), "FlipCut 다큐 에셋 v6 — 폭발·연기 FX 11종 (실사 키프레임 합성)", font=font(46, KRB), fill=CREAM)
+    d.text((M, 34), "FlipCut 다큐 에셋 v7 — 폭발·연기 FX 11종 (CC0 실사 VFX 판 + 실측 시간축)", font=font(46, KRB), fill=CREAM)
     d.text((M, 96), "전 프레임 1:1 · 512×512 RGBA · pivot[256,256] · halo 0 · 지형 플레이트 위 합성 · 색/투명도 실측 보정",
            font=font(22), fill=MUTED)
     d.text((M, 128), "실측(0.15 s 격자): Coggnize 0:58~1:04 폭발 · 점화 섬광 0프레임 · 1.05 s 에 반경 97.5% · "
@@ -276,18 +276,22 @@ def ours_sprite(aid: str, t: float):
     return fr[idx], Rf, Rog
 
 
-def ours_cell(aid: str, t: float, ro_ref: float, cell: int = 240) -> Image.Image:
-    """우리 세트를 '같은 고리 외곽 반경'으로 맞춰 같은 240 px 창에 앉힌다 (1:1 크기 대조)."""
+def ours_cell(aid: str, t: float, ro_ref: float, cell: int = 240, rf_ref: float = 0.0) -> Image.Image:
+    """우리 세트를 '화구 반경'(rf_ref)에 맞춰 같은 240 px 창에 앉힌다 (1:1 크기 대조).
+
+    고리 외곽은 반투명 헤이즈까지 포함돼 측정이 흔들리므로, 두 영상 모두 확실한
+    기준점인 **화구 반경**으로 크기를 맞춘다.
+    """
     spr, Rf, Rog = ours_sprite(aid, t)
-    # 화면에 실제로 보이는 고리 외곽 반경 (알파 방사 프로파일이 0.12 아래로 떨어지는 곳)
     arr = np.asarray(spr).astype(np.float32)
     yy, xx = np.mgrid[0:arr.shape[0], 0:arr.shape[1]]
     rr = np.hypot(xx - 256, yy - 256)
-    prof = [arr[..., 3][(rr >= r) & (rr < r + 4)].mean() / 255.0 for r in range(0, 250, 4)]
-    r_out = 8.0
-    for i, v in enumerate(prof):
-        if v >= 0.12:
-            r_out = i * 4 + 4
+    rgb = arr[..., :3]
+    al = arr[..., 3] / 255.0
+    warm = (rgb[..., 0] - rgb[..., 2] > 35) & (rgb[..., 1] > 60) & (al > 0.40)
+    r_fire = float(np.percentile(rr[warm], 92)) if warm.sum() > 50 else Rf
+    ro_ref = rf_ref if rf_ref > 0 else ro_ref
+    r_out = r_fire
     base = red_plate(768)          # 여유 캔버스에 먼저 앉혀 창 밖이 잘리지 않게
     base.alpha_composite(spr, (128, 128))
     k = ro_ref / max(r_out, 1e-6)
@@ -315,10 +319,10 @@ def compare_sheet():
     sheet_h = head + 300 + 60 + len(rows) * (cell + 46) + 700
     sheet = Image.new("RGB", (W, sheet_h), BG)
     d = ImageDraw.Draw(sheet)
-    d.text((M, 28), "Coggnize 시간축 1:1 대조 — 실제 영상 0.15 s 격자 ↔ FlipCut v6 같은 시점", font=font(40, KRB), fill=CREAM)
+    d.text((M, 28), "Coggnize 시간축 1:1 대조 — 실제 영상 0.15 s 격자 ↔ FlipCut v7 같은 시점", font=font(40, KRB), fill=CREAM)
     d.text((M, 84), "레퍼런스: @coggnize 「Japan Surrendered For Something Far More Terrifying Than Nukes!」 0:58~1:04 히로시마 폭발 · 30 fps 원본 프레임 스텝",
            font=font(18), fill=MUTED)
-    d.text((M, 112), "같은 240 px 창 · 고리 외곽 반경을 원본과 같게 맞춰 붙였다 (크기·색·투명도 동시 대조). 왼쪽 COGGNIZE / 오른쪽 FLIPCUT v6",
+    d.text((M, 112), "같은 240 px 창 · **화구 반경**을 원본과 같게 맞춰 붙였다 (크기·색·투명도 동시 대조). 왼쪽 COGGNIZE / 오른쪽 FLIPCUT v7 (CC0 실사 판)",
            font=font(18), fill=ACCENT)
     d.line([M, head - 24, W - M, head - 24], fill=(58, 60, 64), width=2)
 
@@ -328,8 +332,8 @@ def compare_sheet():
         r_, c_ = divmod(k, 6)
         ref = strip.crop((c_ * 240, r_ * 240, c_ * 240 + 240, r_ * 240 + 240)).resize((cell, cell), Image.LANCZOS)
         t = round(60.30 + 0.15 * k - 60.45, 2)     # 팝 후 경과 초
-        ro_ref = REF_RO[k - 2]
-        ours = ours_cell("fx_explosion_medium_docu", max(0.15, t), ro_ref, cell)
+        ours = ours_cell("fx_explosion_medium_docu", max(0.15, t), REF_RO[k - 2], cell,
+                         rf_ref=REF_RF[k - 2])
         d.text((M, y + 4), f"{REF_T[k]:.2f}s", font=font(24, KRS), fill=CREAM)
         d.text((M, y + 36), f"팝+{t:.2f}s", font=font(18), fill=MUTED)
         d.text((M, y + 62), f"rf {REF_RF[k-2]:.0f}px · ro {REF_RO[k-2]:.0f}px", font=font(16), fill=DIM)
@@ -340,30 +344,44 @@ def compare_sheet():
         x2 = x + cell + gap
         sheet.paste(ours, (x2, y))
         d.rectangle([x2, y, x2 + cell, y + cell], outline=(92, 94, 98), width=2)
-        d.text((x2, y + cell + 4), "FLIPCUT v6", font=font(16), fill=ACCENT)
+        d.text((x2, y + cell + 4), "FLIPCUT v7", font=font(16), fill=ACCENT)
         y += cell + 46
 
     # ④ 남은 갭 / v6 에서 한 일
     d.line([M, y, W - M, y], fill=(52, 54, 58), width=1)
     y += 24
-    d.text((M, y), "④ v6 가 바꾼 것 / 남은 차이", font=font(27, KRB), fill=CREAM)
+    d.text((M, y), "④ v7 이 바꾼 것 / 남은 차이 (정직한 기록)", font=font(27, KRB), fill=CREAM)
     y += 44
     notes = [
-        ("색", "화구 중심색을 0.15 s 격자 실측표(V6_CORE)로 프레임마다 보정 — 60.60 s (254,193,133) → 62.25 s (234,128,41). "
-                "마스터 음영은 그대로 두고 휘도 분위 8/30/55/80/95 색만 실측 램프로 앉힌다."),
-        ("투명도", "흰 고리의 평균 불투명도를 밴드(1.15~1.45 rf)에서 실측값(V6_RING: 0.87 → 0.38)으로 스케일 — "
-                  "후반으로 갈수록 옅어지며 지도가 비치는 정도가 원본과 같아진다."),
-        ("크기", "화구 반경(V6_RF)과 고리 외곽비(V6_RO)를 0.15 s 격자로 실측해 그대로 적용. "
-                "이 시트는 고리 외곽을 원본과 같은 픽셀로 맞춰 놓았으므로 남는 차이는 질감뿐이다."),
-        ("구조", "v5 의 검은 크러스트 테·강제 분위 색표·불투명 도넛 링을 전부 제거. 화구는 큰 덩이 10여 개의 실사 키프레임, "
-                "고리는 쿠뮬러스 덩이 안쪽 24 + 바깥 18 + 방사 가닥 결 + 잔깃 16 을 방사 배치. 화구-고리 경계에는 짙은 적갈색 연기 그늘만 남겼다."),
-        ("남은 차이", "원본 화구는 표면이 더 평평하고 균열선이 거칠다. 우리 화구는 실사 렌더라 덩이 음영이 조금 더 입체적이고, "
-                    "고리 끝단의 잔깃도 원본보다 조금 더 규칙적이다. 색·불투명도·크기·시간축은 실측으로 맞췄다."),
+        ("원료", "손으로 그린 난류·털·구멍(v4~v6)을 버리고 **CC0 실사 VFX 판**을 원료로 바꿨다 — "
+                "Unity Labs Paris(Houdini) 플립북 Explosion02HD(409 px) · Explosion01-nofire(204 px), CC0 1.0. "
+                "상업 이용·수정·재배포 허용(출처 assets_docu/fx/cc0/SOURCE.md)."),
+        ("구조", "화구 알파·찢긴 테는 판 그대로. 고리는 판을 **방사 줌 블러**로 늘려 고리로 자른 것이라 "
+                "구멍·덩이가 코드가 아니라 실제 연기에서 온다. 고리 뒤에는 같은 판의 그을음 몸통을 깔아 "
+                "덩이 사이 골이 지도가 아니라 어두운 연기로 보이게 했다."),
+        ("수치", "프레임마다 픽셀에서 다시 재서 보정한다 — 화구 반경(V6_RF)·고리 외곽(V6_RO)·고리 밴드 "
+                "불투명도(V6_RING)·코어색(V6_CORE)을 5회 감쇠 보정으로 목표에 앉히고, 마지막에 "
+                "`V7_GATE` 로 자체 판정한다(11세트 전 프레임 통과)."),
+        ("남은 차이", "원본 고리는 우리보다 더 두껍고 방사 결이 더 촘촘하며, 화구 표면의 미세 균열도 더 거칠다. "
+                    "우리는 판을 고리로 재구성하는 과정에서 결이 조금 부드러워지고, 회보라 그늘과 흰 덩이의 "
+                    "경계가 원본보다 단순하다. 색·불투명도·크기·시간축은 실측으로 맞췄고, 질감 계열은 "
+                    "실사 VFX 판이라 'AI 티 나는 매끈함'은 벗었다."),
     ]
     for head_, body in notes:
         d.text((M, y), head_, font=font(19, KRS), fill=ACCENT)
-        d.text((M + 180, y), body, font=font(18), fill=(206, 202, 194))
-        y += 34
+        # 긴 문장은 폭에 맞춰 접는다
+        line, lines = "", []
+        for word in body.split(" "):
+            cand = (line + " " + word).strip()
+            if d.textlength(cand, font=font(18)) > W - M * 2 - 200:
+                lines.append(line)
+                line = word
+            else:
+                line = cand
+        lines.append(line)
+        for k, ln in enumerate(lines):
+            d.text((M + 180, y + k * 26), ln, font=font(18), fill=(206, 202, 194))
+        y += max(34, 26 * len(lines) + 8)
 
     out = DOWN / "assets_docu_coggnize_compare_sheet.png"
     sheet.crop((0, 0, W, min(sheet.height, y + 30))).save(out)
