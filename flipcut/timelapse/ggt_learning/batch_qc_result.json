@@ -3,8 +3,8 @@
   "cases": 30,
   "errors": 0,
   "totals": {
-   "PASS": 1066,
-   "WARN": 14,
+   "PASS": 1110,
+   "WARN": 0,
    "FAIL": 0,
    "SKIP": 60
   }
@@ -14,9 +14,9 @@
    "case": "redsea/wide_territory",
    "region": "redsea",
    "variant": "wide_territory",
-   "still": "/workspace/tmp_ggt/batch/stills/redsea_wide_territory.png",
+   "still": "/workspace/work/batch_out/stills/redsea_wide_territory.png",
    "span_deg": 7.0,
-   "plate_z": 8,
+   "plate_z": 6,
    "items": [
     {
      "id": "A1",
@@ -65,8 +65,8 @@
      "criterion": "면적 보존 0.985~1.015, 스무딩으로 늘어난 겹침 ≤40px²/1kpx, 최대 편차 ≤2.5px",
      "source": "spline_polygon.spline_qc (Chaikin 3.9% 수축·10.5px² 겹침 대체)",
      "status": "PASS",
-     "value": 1.0,
-     "detail": "area 1.0-1.0, overlap+0.0px2/kpx, dev 1.23px"
+     "value": 0.99855,
+     "detail": "area 0.99855-1.00632, overlap+2.89px2/kpx, dev 1.39px"
     },
     {
      "id": "B2",
@@ -75,8 +75,8 @@
      "criterion": "지도 영역 Laplacian std ≥ 8.0 (납작 2D 판정선)",
      "source": "qc_side_by_side.compare_pair flat_2d_map(<8 vs ref ≥12)",
      "status": "PASS",
-     "value": 24.54,
-     "detail": "lap_std [24.54, 27.45, 26.8] (min 8.0)"
+     "value": 23.82,
+     "detail": "lap_std [23.82, 25.23, 25.88] (min 8.0)"
     },
     {
      "id": "B3",
@@ -85,8 +85,8 @@
      "criterion": "판 메타에 speckle 정리 기록이 있고, 남은 소형 성분 ≤20개",
      "source": "prep_terrain_borders.clean_speckles (PR #16 검수 462개 지적)",
      "status": "PASS",
-     "value": 845,
-     "detail": "islands_removed=845 sea_holes=434"
+     "value": 683,
+     "detail": "islands_removed=683 sea_holes=451"
     },
     {
      "id": "B5",
@@ -106,7 +106,17 @@
      "source": "multi_plate.UPSCALE_CAP / BORDER_PX_BOUNDS_1080",
      "status": "PASS",
      "value": 2.0,
-     "detail": "measured border stroke 2.0px (bounds 0.8-4.5); plate upscale max 4.49x (cap 1.6)"
+     "detail": "measured border stroke 2.0px (bounds 0.8-4.5); plate upscale max 1.57x (cap 1.6)"
+    },
+    {
+     "id": "B6",
+     "cat": "B_terrain",
+     "title": "가로/세로 주기성 밴딩 없음 (Banding Index)",
+     "criterion": "BI = max(전폭 행/열 단차/2.0 luma, 주기성 단차 진폭/0.10 × 가시성(밝기 진폭/1.2)) ≤0.6 PASS, ≤1.0 WARN, >1.0 FAIL",
+     "source": "qc_checklist.banding_metrics — 합성 주입 캘리브레이션(2 luma 주기 밴딩 → BI 1.1, 2 luma 타일 단차 → BI 1.0), 30케이스 실측 0.03~0.78",
+     "status": "PASS",
+     "value": 0.04,
+     "detail": "BI 0.04 (주기 단차 0.0 luma / limit 2.0, 주기성 진폭 0.004 @ 89.9px / limit 0.1, 단차 후보 0개·최대 0.36 luma) (plate views BI [0.0, 0.01, 0.04])"
     },
     {
      "id": "C1",
@@ -252,10 +262,10 @@
      "source": "QC 게이트(고장 판정)",
      "status": "PASS",
      "value": [
-      112.4,
-      112.9,
-      110.8,
-      111.4
+      113.4,
+      113.8,
+      111.7,
+      112.4
      ],
      "detail": "mean luma per sample"
     },
@@ -305,9 +315,9 @@
      "title": "줌 중 해상도·블러",
      "criterion": "모든 샘플에서 판 업스케일 ≤1.6배(캡), INTER_AREA 다운스케일만",
      "source": "multi_plate.plate_cap",
-     "status": "WARN",
-     "value": 4.49,
-     "detail": "plate upscale max 4.49x (cap 1.6)"
+     "status": "PASS",
+     "value": 1.57,
+     "detail": "plate upscale max 1.57x (cap 1.6)"
     },
     {
      "id": "H1",
@@ -429,15 +439,15 @@
      0.7
     ]
    },
-   "render_s": 4.42
+   "render_s": 5.01
   },
   {
    "case": "redsea/mid_route",
    "region": "redsea",
    "variant": "mid_route",
-   "still": "/workspace/tmp_ggt/batch/stills/redsea_mid_route.png",
+   "still": "/workspace/work/batch_out/stills/redsea_mid_route.png",
    "span_deg": 6.5,
-   "plate_z": 8,
+   "plate_z": 7,
    "items": [
     {
      "id": "A1",
@@ -486,8 +496,8 @@
      "criterion": "면적 보존 0.985~1.015, 스무딩으로 늘어난 겹침 ≤40px²/1kpx, 최대 편차 ≤2.5px",
      "source": "spline_polygon.spline_qc (Chaikin 3.9% 수축·10.5px² 겹침 대체)",
      "status": "PASS",
-     "value": 1.0,
-     "detail": "area 1.0-1.0, overlap+0.0px2/kpx, dev 1.23px"
+     "value": 0.99796,
+     "detail": "area 0.99796-1.00278, overlap+0.64px2/kpx, dev 1.07px"
     },
     {
      "id": "B2",
@@ -496,8 +506,8 @@
      "criterion": "지도 영역 Laplacian std ≥ 8.0 (납작 2D 판정선)",
      "source": "qc_side_by_side.compare_pair flat_2d_map(<8 vs ref ≥12)",
      "status": "PASS",
-     "value": 22.76,
-     "detail": "lap_std [22.76, 24.31, 24.53] (min 8.0)"
+     "value": 22.44,
+     "detail": "lap_std [22.44, 23.81, 23.91] (min 8.0)"
     },
     {
      "id": "B3",
@@ -506,8 +516,8 @@
      "criterion": "판 메타에 speckle 정리 기록이 있고, 남은 소형 성분 ≤20개",
      "source": "prep_terrain_borders.clean_speckles (PR #16 검수 462개 지적)",
      "status": "PASS",
-     "value": 845,
-     "detail": "islands_removed=845 sea_holes=434"
+     "value": 676,
+     "detail": "islands_removed=676 sea_holes=478"
     },
     {
      "id": "B5",
@@ -528,6 +538,16 @@
      "status": "PASS",
      "value": 2.0,
      "detail": "measured border stroke 2.0px (bounds 0.8-4.5); plate upscale max 1.59x (cap 1.6)"
+    },
+    {
+     "id": "B6",
+     "cat": "B_terrain",
+     "title": "가로/세로 주기성 밴딩 없음 (Banding Index)",
+     "criterion": "BI = max(전폭 행/열 단차/2.0 luma, 주기성 단차 진폭/0.10 × 가시성(밝기 진폭/1.2)) ≤0.6 PASS, ≤1.0 WARN, >1.0 FAIL",
+     "source": "qc_checklist.banding_metrics — 합성 주입 캘리브레이션(2 luma 주기 밴딩 → BI 1.1, 2 luma 타일 단차 → BI 1.0), 30케이스 실측 0.03~0.78",
+     "status": "PASS",
+     "value": 0.01,
+     "detail": "BI 0.01 (주기 단차 0.0 luma / limit 2.0, 주기성 진폭 0.001 @ 107.9px / limit 0.1, 단차 후보 0개·최대 0.33 luma) (plate views BI [0.0, 0.01, 0.01])"
     },
     {
      "id": "C1",
@@ -673,10 +693,10 @@
      "source": "QC 게이트(고장 판정)",
      "status": "PASS",
      "value": [
-      111.6,
-      111.5,
-      112.7,
-      112.3
+      112.9,
+      112.8,
+      113.8,
+      113.5
      ],
      "detail": "mean luma per sample"
     },
@@ -687,8 +707,8 @@
      "criterion": "연속 샘플 luma 차 ≤40, 국경 플리커 ≤0.20",
      "source": "rules.yaml border_flicker_rel_warn",
      "status": "PASS",
-     "value": 1.2,
-     "detail": "max luma delta 1.2 (<= 40.0)"
+     "value": 1.0,
+     "detail": "max luma delta 1.0 (<= 40.0)"
     },
     {
      "id": "E6",
@@ -852,15 +872,15 @@
      0.7
     ]
    },
-   "render_s": 3.08
+   "render_s": 3.78
   },
   {
    "case": "redsea/tight_chokepoint",
    "region": "redsea",
    "variant": "tight_chokepoint",
-   "still": "/workspace/tmp_ggt/batch/stills/redsea_tight_chokepoint.png",
+   "still": "/workspace/work/batch_out/stills/redsea_tight_chokepoint.png",
    "span_deg": 5.5,
-   "plate_z": 8,
+   "plate_z": 7,
    "items": [
     {
      "id": "A1",
@@ -909,8 +929,8 @@
      "criterion": "면적 보존 0.985~1.015, 스무딩으로 늘어난 겹침 ≤40px²/1kpx, 최대 편차 ≤2.5px",
      "source": "spline_polygon.spline_qc (Chaikin 3.9% 수축·10.5px² 겹침 대체)",
      "status": "PASS",
-     "value": 1.0,
-     "detail": "area 1.0-1.0, overlap+0.0px2/kpx, dev 1.23px"
+     "value": 0.99796,
+     "detail": "area 0.99796-1.00278, overlap+0.64px2/kpx, dev 1.07px"
     },
     {
      "id": "B2",
@@ -919,8 +939,8 @@
      "criterion": "지도 영역 Laplacian std ≥ 8.0 (납작 2D 판정선)",
      "source": "qc_side_by_side.compare_pair flat_2d_map(<8 vs ref ≥12)",
      "status": "PASS",
-     "value": 22.46,
-     "detail": "lap_std [22.55, 23.15, 22.46] (min 8.0)"
+     "value": 21.39,
+     "detail": "lap_std [21.39, 22.34, 22.2] (min 8.0)"
     },
     {
      "id": "B3",
@@ -929,8 +949,8 @@
      "criterion": "판 메타에 speckle 정리 기록이 있고, 남은 소형 성분 ≤20개",
      "source": "prep_terrain_borders.clean_speckles (PR #16 검수 462개 지적)",
      "status": "PASS",
-     "value": 845,
-     "detail": "islands_removed=845 sea_holes=434"
+     "value": 676,
+     "detail": "islands_removed=676 sea_holes=478"
     },
     {
      "id": "B5",
@@ -951,6 +971,16 @@
      "status": "PASS",
      "value": 2.0,
      "detail": "measured border stroke 2.0px (bounds 0.8-4.5); plate upscale max 1.58x (cap 1.6)"
+    },
+    {
+     "id": "B6",
+     "cat": "B_terrain",
+     "title": "가로/세로 주기성 밴딩 없음 (Banding Index)",
+     "criterion": "BI = max(전폭 행/열 단차/2.0 luma, 주기성 단차 진폭/0.10 × 가시성(밝기 진폭/1.2)) ≤0.6 PASS, ≤1.0 WARN, >1.0 FAIL",
+     "source": "qc_checklist.banding_metrics — 합성 주입 캘리브레이션(2 luma 주기 밴딩 → BI 1.1, 2 luma 타일 단차 → BI 1.0), 30케이스 실측 0.03~0.78",
+     "status": "PASS",
+     "value": 0.01,
+     "detail": "BI 0.01 (주기 단차 0.0 luma / limit 2.0, 주기성 진폭 0.001 @ 6.5px / limit 0.1, 단차 후보 0개·최대 0.32 luma) (plate views BI [0.0, 0.01, 0.0])"
     },
     {
      "id": "C1",
@@ -1096,10 +1126,10 @@
      "source": "QC 게이트(고장 판정)",
      "status": "PASS",
      "value": [
-      109.4,
-      109.0,
-      111.2,
-      110.5
+      110.6,
+      110.0,
+      112.7,
+      112.0
      ],
      "detail": "mean luma per sample"
     },
@@ -1110,8 +1140,8 @@
      "criterion": "연속 샘플 luma 차 ≤40, 국경 플리커 ≤0.20",
      "source": "rules.yaml border_flicker_rel_warn",
      "status": "PASS",
-     "value": 2.2,
-     "detail": "max luma delta 2.2 (<= 40.0)"
+     "value": 2.7,
+     "detail": "max luma delta 2.7 (<= 40.0)"
     },
     {
      "id": "E6",
@@ -1273,15 +1303,15 @@
      0.7
     ]
    },
-   "render_s": 3.19
+   "render_s": 4.0
   },
   {
    "case": "redsea/mid_number",
    "region": "redsea",
    "variant": "mid_number",
-   "still": "/workspace/tmp_ggt/batch/stills/redsea_mid_number.png",
+   "still": "/workspace/work/batch_out/stills/redsea_mid_number.png",
    "span_deg": 6.0,
-   "plate_z": 8,
+   "plate_z": 7,
    "items": [
     {
      "id": "A1",
@@ -1330,8 +1360,8 @@
      "criterion": "면적 보존 0.985~1.015, 스무딩으로 늘어난 겹침 ≤40px²/1kpx, 최대 편차 ≤2.5px",
      "source": "spline_polygon.spline_qc (Chaikin 3.9% 수축·10.5px² 겹침 대체)",
      "status": "PASS",
-     "value": 1.0,
-     "detail": "area 1.0-1.0, overlap+0.0px2/kpx, dev 1.23px"
+     "value": 0.99796,
+     "detail": "area 0.99796-1.00278, overlap+0.64px2/kpx, dev 1.07px"
     },
     {
      "id": "B2",
@@ -1340,8 +1370,8 @@
      "criterion": "지도 영역 Laplacian std ≥ 8.0 (납작 2D 판정선)",
      "source": "qc_side_by_side.compare_pair flat_2d_map(<8 vs ref ≥12)",
      "status": "PASS",
-     "value": 22.95,
-     "detail": "lap_std [22.95, 23.7, 24.21] (min 8.0)"
+     "value": 22.33,
+     "detail": "lap_std [22.33, 23.28, 23.69] (min 8.0)"
     },
     {
      "id": "B3",
@@ -1350,8 +1380,8 @@
      "criterion": "판 메타에 speckle 정리 기록이 있고, 남은 소형 성분 ≤20개",
      "source": "prep_terrain_borders.clean_speckles (PR #16 검수 462개 지적)",
      "status": "PASS",
-     "value": 845,
-     "detail": "islands_removed=845 sea_holes=434"
+     "value": 676,
+     "detail": "islands_removed=676 sea_holes=478"
     },
     {
      "id": "B5",
@@ -1372,6 +1402,16 @@
      "status": "PASS",
      "value": 2.0,
      "detail": "measured border stroke 2.0px (bounds 0.8-4.5); plate upscale max 1.58x (cap 1.6)"
+    },
+    {
+     "id": "B6",
+     "cat": "B_terrain",
+     "title": "가로/세로 주기성 밴딩 없음 (Banding Index)",
+     "criterion": "BI = max(전폭 행/열 단차/2.0 luma, 주기성 단차 진폭/0.10 × 가시성(밝기 진폭/1.2)) ≤0.6 PASS, ≤1.0 WARN, >1.0 FAIL",
+     "source": "qc_checklist.banding_metrics — 합성 주입 캘리브레이션(2 luma 주기 밴딩 → BI 1.1, 2 luma 타일 단차 → BI 1.0), 30케이스 실측 0.03~0.78",
+     "status": "PASS",
+     "value": 0.01,
+     "detail": "BI 0.01 (주기 단차 0.0 luma / limit 2.0, 주기성 진폭 0.001 @ 6.6px / limit 0.1, 단차 후보 0개·최대 0.35 luma) (plate views BI [0.01, 0.0, 0.01])"
     },
     {
      "id": "C1",
@@ -1517,10 +1557,10 @@
      "source": "QC 게이트(고장 판정)",
      "status": "PASS",
      "value": [
-      111.4,
-      111.4,
-      111.6,
-      111.4
+      112.9,
+      112.9,
+      112.9,
+      112.8
      ],
      "detail": "mean luma per sample"
     },
@@ -1695,15 +1735,15 @@
      0.7
     ]
    },
-   "render_s": 3.17
+   "render_s": 4.31
   },
   {
    "case": "redsea/hook_pullout",
    "region": "redsea",
    "variant": "hook_pullout",
-   "still": "/workspace/tmp_ggt/batch/stills/redsea_hook_pullout.png",
+   "still": "/workspace/work/batch_out/stills/redsea_hook_pullout.png",
    "span_deg": 6.5,
-   "plate_z": 8,
+   "plate_z": 6,
    "items": [
     {
      "id": "A1",
@@ -1752,8 +1792,8 @@
      "criterion": "면적 보존 0.985~1.015, 스무딩으로 늘어난 겹침 ≤40px²/1kpx, 최대 편차 ≤2.5px",
      "source": "spline_polygon.spline_qc (Chaikin 3.9% 수축·10.5px² 겹침 대체)",
      "status": "PASS",
-     "value": 1.0,
-     "detail": "area 1.0-1.0, overlap+0.0px2/kpx, dev 1.23px"
+     "value": 0.99855,
+     "detail": "area 0.99855-1.00632, overlap+2.89px2/kpx, dev 1.39px"
     },
     {
      "id": "B2",
@@ -1762,8 +1802,8 @@
      "criterion": "지도 영역 Laplacian std ≥ 8.0 (납작 2D 판정선)",
      "source": "qc_side_by_side.compare_pair flat_2d_map(<8 vs ref ≥12)",
      "status": "PASS",
-     "value": 24.08,
-     "detail": "lap_std [24.08, 24.96, 25.81] (min 8.0)"
+     "value": 23.47,
+     "detail": "lap_std [23.47, 24.17, 24.86] (min 8.0)"
     },
     {
      "id": "B3",
@@ -1772,8 +1812,8 @@
      "criterion": "판 메타에 speckle 정리 기록이 있고, 남은 소형 성분 ≤20개",
      "source": "prep_terrain_borders.clean_speckles (PR #16 검수 462개 지적)",
      "status": "PASS",
-     "value": 845,
-     "detail": "islands_removed=845 sea_holes=434"
+     "value": 683,
+     "detail": "islands_removed=683 sea_holes=451"
     },
     {
      "id": "B5",
@@ -1793,7 +1833,17 @@
      "source": "multi_plate.UPSCALE_CAP / BORDER_PX_BOUNDS_1080",
      "status": "PASS",
      "value": 2.0,
-     "detail": "measured border stroke 2.0px (bounds 0.8-4.5); plate upscale max 2.06x (cap 1.6)"
+     "detail": "measured border stroke 2.0px (bounds 0.8-4.5); plate upscale max 1.57x (cap 1.6)"
+    },
+    {
+     "id": "B6",
+     "cat": "B_terrain",
+     "title": "가로/세로 주기성 밴딩 없음 (Banding Index)",
+     "criterion": "BI = max(전폭 행/열 단차/2.0 luma, 주기성 단차 진폭/0.10 × 가시성(밝기 진폭/1.2)) ≤0.6 PASS, ≤1.0 WARN, >1.0 FAIL",
+     "source": "qc_checklist.banding_metrics — 합성 주입 캘리브레이션(2 luma 주기 밴딩 → BI 1.1, 2 luma 타일 단차 → BI 1.0), 30케이스 실측 0.03~0.78",
+     "status": "PASS",
+     "value": 0.02,
+     "detail": "BI 0.02 (주기 단차 0.0 luma / limit 2.0, 주기성 진폭 0.002 @ 107.9px / limit 0.1, 단차 후보 0개·최대 0.47 luma) (plate views BI [0.01, 0.01, 0.02])"
     },
     {
      "id": "C1",
@@ -1939,10 +1989,10 @@
      "source": "QC 게이트(고장 판정)",
      "status": "PASS",
      "value": [
-      112.9,
-      112.8,
-      112.3,
-      112.8
+      114.0,
+      113.9,
+      113.3,
+      113.8
      ],
      "detail": "mean luma per sample"
     },
@@ -1953,8 +2003,8 @@
      "criterion": "연속 샘플 luma 차 ≤40, 국경 플리커 ≤0.20",
      "source": "rules.yaml border_flicker_rel_warn",
      "status": "PASS",
-     "value": 0.5,
-     "detail": "max luma delta 0.5 (<= 40.0)"
+     "value": 0.6,
+     "detail": "max luma delta 0.6 (<= 40.0)"
     },
     {
      "id": "E6",
@@ -1992,9 +2042,9 @@
      "title": "줌 중 해상도·블러",
      "criterion": "모든 샘플에서 판 업스케일 ≤1.6배(캡), INTER_AREA 다운스케일만",
      "source": "multi_plate.plate_cap",
-     "status": "WARN",
-     "value": 2.06,
-     "detail": "plate upscale max 2.06x (cap 1.6)"
+     "status": "PASS",
+     "value": 1.57,
+     "detail": "plate upscale max 1.57x (cap 1.6)"
     },
     {
      "id": "H1",
@@ -2119,15 +2169,15 @@
      0.7
     ]
    },
-   "render_s": 3.03
+   "render_s": 3.96
   },
   {
    "case": "panama/wide_territory",
    "region": "panama",
    "variant": "wide_territory",
-   "still": "/workspace/tmp_ggt/batch/stills/panama_wide_territory.png",
+   "still": "/workspace/work/batch_out/stills/panama_wide_territory.png",
    "span_deg": 7.0,
-   "plate_z": 8,
+   "plate_z": 6,
    "items": [
     {
      "id": "A1",
@@ -2176,8 +2226,8 @@
      "criterion": "면적 보존 0.985~1.015, 스무딩으로 늘어난 겹침 ≤40px²/1kpx, 최대 편차 ≤2.5px",
      "source": "spline_polygon.spline_qc (Chaikin 3.9% 수축·10.5px² 겹침 대체)",
      "status": "PASS",
-     "value": 0.99749,
-     "detail": "area 0.99749-1.00089, overlap+0.0px2/kpx, dev 0.98px"
+     "value": 0.98724,
+     "detail": "area 0.98724-1.00231, overlap+0.07px2/kpx, dev 1.28px"
     },
     {
      "id": "B2",
@@ -2186,8 +2236,8 @@
      "criterion": "지도 영역 Laplacian std ≥ 8.0 (납작 2D 판정선)",
      "source": "qc_side_by_side.compare_pair flat_2d_map(<8 vs ref ≥12)",
      "status": "PASS",
-     "value": 26.45,
-     "detail": "lap_std [26.45, 27.72, 28.15] (min 8.0)"
+     "value": 25.32,
+     "detail": "lap_std [25.32, 26.17, 26.49] (min 8.0)"
     },
     {
      "id": "B3",
@@ -2196,8 +2246,8 @@
      "criterion": "판 메타에 speckle 정리 기록이 있고, 남은 소형 성분 ≤20개",
      "source": "prep_terrain_borders.clean_speckles (PR #16 검수 462개 지적)",
      "status": "PASS",
-     "value": 585,
-     "detail": "islands_removed=585 sea_holes=1139"
+     "value": 747,
+     "detail": "islands_removed=747 sea_holes=542"
     },
     {
      "id": "B5",
@@ -2218,6 +2268,16 @@
      "status": "PASS",
      "value": 2.0,
      "detail": "measured border stroke 2.0px (bounds 0.8-4.5); plate upscale max 1.56x (cap 1.6)"
+    },
+    {
+     "id": "B6",
+     "cat": "B_terrain",
+     "title": "가로/세로 주기성 밴딩 없음 (Banding Index)",
+     "criterion": "BI = max(전폭 행/열 단차/2.0 luma, 주기성 단차 진폭/0.10 × 가시성(밝기 진폭/1.2)) ≤0.6 PASS, ≤1.0 WARN, >1.0 FAIL",
+     "source": "qc_checklist.banding_metrics — 합성 주입 캘리브레이션(2 luma 주기 밴딩 → BI 1.1, 2 luma 타일 단차 → BI 1.0), 30케이스 실측 0.03~0.78",
+     "status": "PASS",
+     "value": 0.04,
+     "detail": "BI 0.04 (주기 단차 0.0 luma / limit 2.0, 주기성 진폭 0.004 @ 17.1px / limit 0.1, 단차 후보 0개·최대 0.62 luma) (plate views BI [0.04, 0.02, 0.01])"
     },
     {
      "id": "C1",
@@ -2266,8 +2326,8 @@
      "criterion": "고채도 픽셀 비율 ≤0.32 (네온 금지)",
      "source": "presets qc_thresholds.palette.sat_hi_frac_max",
      "status": "PASS",
-     "value": 0.008,
-     "detail": "sat_hi 0.008 (<=0.32)"
+     "value": 0.009,
+     "detail": "sat_hi 0.009 (<=0.32)"
     },
     {
      "id": "D1",
@@ -2363,10 +2423,10 @@
      "source": "QC 게이트(고장 판정)",
      "status": "PASS",
      "value": [
-      85.6,
-      85.7,
-      85.3,
-      85.3
+      88.2,
+      88.3,
+      87.8,
+      87.9
      ],
      "detail": "mean luma per sample"
     },
@@ -2377,8 +2437,8 @@
      "criterion": "연속 샘플 luma 차 ≤40, 국경 플리커 ≤0.20",
      "source": "rules.yaml border_flicker_rel_warn",
      "status": "PASS",
-     "value": 0.4,
-     "detail": "max luma delta 0.4 (<= 40.0)"
+     "value": 0.5,
+     "detail": "max luma delta 0.5 (<= 40.0)"
     },
     {
      "id": "E6",
@@ -2540,15 +2600,15 @@
      0.7
     ]
    },
-   "render_s": 3.16
+   "render_s": 3.96
   },
   {
    "case": "panama/mid_route",
    "region": "panama",
    "variant": "mid_route",
-   "still": "/workspace/tmp_ggt/batch/stills/panama_mid_route.png",
+   "still": "/workspace/work/batch_out/stills/panama_mid_route.png",
    "span_deg": 6.5,
-   "plate_z": 8,
+   "plate_z": 7,
    "items": [
     {
      "id": "A1",
@@ -2597,8 +2657,8 @@
      "criterion": "면적 보존 0.985~1.015, 스무딩으로 늘어난 겹침 ≤40px²/1kpx, 최대 편차 ≤2.5px",
      "source": "spline_polygon.spline_qc (Chaikin 3.9% 수축·10.5px² 겹침 대체)",
      "status": "PASS",
-     "value": 0.99749,
-     "detail": "area 0.99749-1.00089, overlap+0.0px2/kpx, dev 0.98px"
+     "value": 0.99912,
+     "detail": "area 0.99912-1.00128, overlap+-0.0px2/kpx, dev 1.21px"
     },
     {
      "id": "B2",
@@ -2607,8 +2667,8 @@
      "criterion": "지도 영역 Laplacian std ≥ 8.0 (납작 2D 판정선)",
      "source": "qc_side_by_side.compare_pair flat_2d_map(<8 vs ref ≥12)",
      "status": "PASS",
-     "value": 25.48,
-     "detail": "lap_std [27.03, 25.48, 26.29] (min 8.0)"
+     "value": 24.77,
+     "detail": "lap_std [25.17, 24.77, 25.29] (min 8.0)"
     },
     {
      "id": "B3",
@@ -2617,8 +2677,8 @@
      "criterion": "판 메타에 speckle 정리 기록이 있고, 남은 소형 성분 ≤20개",
      "source": "prep_terrain_borders.clean_speckles (PR #16 검수 462개 지적)",
      "status": "PASS",
-     "value": 585,
-     "detail": "islands_removed=585 sea_holes=1139"
+     "value": 843,
+     "detail": "islands_removed=843 sea_holes=556"
     },
     {
      "id": "B5",
@@ -2639,6 +2699,16 @@
      "status": "PASS",
      "value": 2.0,
      "detail": "measured border stroke 2.0px (bounds 0.8-4.5); plate upscale max 1.54x (cap 1.6)"
+    },
+    {
+     "id": "B6",
+     "cat": "B_terrain",
+     "title": "가로/세로 주기성 밴딩 없음 (Banding Index)",
+     "criterion": "BI = max(전폭 행/열 단차/2.0 luma, 주기성 단차 진폭/0.10 × 가시성(밝기 진폭/1.2)) ≤0.6 PASS, ≤1.0 WARN, >1.0 FAIL",
+     "source": "qc_checklist.banding_metrics — 합성 주입 캘리브레이션(2 luma 주기 밴딩 → BI 1.1, 2 luma 타일 단차 → BI 1.0), 30케이스 실측 0.03~0.78",
+     "status": "PASS",
+     "value": 0.04,
+     "detail": "BI 0.04 (주기 단차 0.0 luma / limit 2.0, 주기성 진폭 0.004 @ 9.9px / limit 0.1, 단차 후보 0개·최대 0.5 luma) (plate views BI [0.01, 0.02, 0.04])"
     },
     {
      "id": "C1",
@@ -2784,10 +2854,10 @@
      "source": "QC 게이트(고장 판정)",
      "status": "PASS",
      "value": [
-      85.9,
-      85.7,
-      86.1,
-      86.1
+      88.0,
+      87.8,
+      88.6,
+      88.6
      ],
      "detail": "mean luma per sample"
     },
@@ -2798,8 +2868,8 @@
      "criterion": "연속 샘플 luma 차 ≤40, 국경 플리커 ≤0.20",
      "source": "rules.yaml border_flicker_rel_warn",
      "status": "PASS",
-     "value": 0.4,
-     "detail": "max luma delta 0.4 (<= 40.0)"
+     "value": 0.8,
+     "detail": "max luma delta 0.8 (<= 40.0)"
     },
     {
      "id": "E6",
@@ -2963,15 +3033,15 @@
      0.7
     ]
    },
-   "render_s": 3.03
+   "render_s": 3.47
   },
   {
    "case": "panama/tight_chokepoint",
    "region": "panama",
    "variant": "tight_chokepoint",
-   "still": "/workspace/tmp_ggt/batch/stills/panama_tight_chokepoint.png",
+   "still": "/workspace/work/batch_out/stills/panama_tight_chokepoint.png",
    "span_deg": 5.5,
-   "plate_z": 8,
+   "plate_z": 7,
    "items": [
     {
      "id": "A1",
@@ -3020,8 +3090,8 @@
      "criterion": "면적 보존 0.985~1.015, 스무딩으로 늘어난 겹침 ≤40px²/1kpx, 최대 편차 ≤2.5px",
      "source": "spline_polygon.spline_qc (Chaikin 3.9% 수축·10.5px² 겹침 대체)",
      "status": "PASS",
-     "value": 0.99749,
-     "detail": "area 0.99749-1.00089, overlap+0.0px2/kpx, dev 0.98px"
+     "value": 0.99912,
+     "detail": "area 0.99912-1.00128, overlap+-0.0px2/kpx, dev 1.21px"
     },
     {
      "id": "B2",
@@ -3030,8 +3100,8 @@
      "criterion": "지도 영역 Laplacian std ≥ 8.0 (납작 2D 판정선)",
      "source": "qc_side_by_side.compare_pair flat_2d_map(<8 vs ref ≥12)",
      "status": "PASS",
-     "value": 25.56,
-     "detail": "lap_std [25.56, 25.78, 26.66] (min 8.0)"
+     "value": 24.52,
+     "detail": "lap_std [24.71, 24.52, 25.0] (min 8.0)"
     },
     {
      "id": "B3",
@@ -3040,8 +3110,8 @@
      "criterion": "판 메타에 speckle 정리 기록이 있고, 남은 소형 성분 ≤20개",
      "source": "prep_terrain_borders.clean_speckles (PR #16 검수 462개 지적)",
      "status": "PASS",
-     "value": 585,
-     "detail": "islands_removed=585 sea_holes=1139"
+     "value": 843,
+     "detail": "islands_removed=843 sea_holes=556"
     },
     {
      "id": "B5",
@@ -3062,6 +3132,16 @@
      "status": "PASS",
      "value": 2.0,
      "detail": "measured border stroke 2.0px (bounds 0.8-4.5); plate upscale max 1.57x (cap 1.6)"
+    },
+    {
+     "id": "B6",
+     "cat": "B_terrain",
+     "title": "가로/세로 주기성 밴딩 없음 (Banding Index)",
+     "criterion": "BI = max(전폭 행/열 단차/2.0 luma, 주기성 단차 진폭/0.10 × 가시성(밝기 진폭/1.2)) ≤0.6 PASS, ≤1.0 WARN, >1.0 FAIL",
+     "source": "qc_checklist.banding_metrics — 합성 주입 캘리브레이션(2 luma 주기 밴딩 → BI 1.1, 2 luma 타일 단차 → BI 1.0), 30케이스 실측 0.03~0.78",
+     "status": "PASS",
+     "value": 0.04,
+     "detail": "BI 0.04 (주기 단차 0.0 luma / limit 2.0, 주기성 진폭 0.004 @ 7.7px / limit 0.1, 단차 후보 0개·최대 0.4 luma) (plate views BI [0.04, 0.02, 0.01])"
     },
     {
      "id": "C1",
@@ -3207,10 +3287,10 @@
      "source": "QC 게이트(고장 판정)",
      "status": "PASS",
      "value": [
-      84.8,
-      84.8,
-      85.2,
-      85.1
+      86.0,
+      86.0,
+      86.5,
+      86.4
      ],
      "detail": "mean luma per sample"
     },
@@ -3384,15 +3464,15 @@
      0.7
     ]
    },
-   "render_s": 2.91
+   "render_s": 3.85
   },
   {
    "case": "panama/mid_number",
    "region": "panama",
    "variant": "mid_number",
-   "still": "/workspace/tmp_ggt/batch/stills/panama_mid_number.png",
+   "still": "/workspace/work/batch_out/stills/panama_mid_number.png",
    "span_deg": 6.0,
-   "plate_z": 8,
+   "plate_z": 7,
    "items": [
     {
      "id": "A1",
@@ -3441,8 +3521,8 @@
      "criterion": "면적 보존 0.985~1.015, 스무딩으로 늘어난 겹침 ≤40px²/1kpx, 최대 편차 ≤2.5px",
      "source": "spline_polygon.spline_qc (Chaikin 3.9% 수축·10.5px² 겹침 대체)",
      "status": "PASS",
-     "value": 0.99749,
-     "detail": "area 0.99749-1.00089, overlap+0.0px2/kpx, dev 0.98px"
+     "value": 0.99912,
+     "detail": "area 0.99912-1.00128, overlap+-0.0px2/kpx, dev 1.21px"
     },
     {
      "id": "B2",
@@ -3451,8 +3531,8 @@
      "criterion": "지도 영역 Laplacian std ≥ 8.0 (납작 2D 판정선)",
      "source": "qc_side_by_side.compare_pair flat_2d_map(<8 vs ref ≥12)",
      "status": "PASS",
-     "value": 25.62,
-     "detail": "lap_std [25.96, 28.42, 25.62] (min 8.0)"
+     "value": 24.64,
+     "detail": "lap_std [24.64, 26.12, 24.93] (min 8.0)"
     },
     {
      "id": "B3",
@@ -3461,8 +3541,8 @@
      "criterion": "판 메타에 speckle 정리 기록이 있고, 남은 소형 성분 ≤20개",
      "source": "prep_terrain_borders.clean_speckles (PR #16 검수 462개 지적)",
      "status": "PASS",
-     "value": 585,
-     "detail": "islands_removed=585 sea_holes=1139"
+     "value": 843,
+     "detail": "islands_removed=843 sea_holes=556"
     },
     {
      "id": "B5",
@@ -3483,6 +3563,16 @@
      "status": "PASS",
      "value": 2.0,
      "detail": "measured border stroke 2.0px (bounds 0.8-4.5); plate upscale max 1.58x (cap 1.6)"
+    },
+    {
+     "id": "B6",
+     "cat": "B_terrain",
+     "title": "가로/세로 주기성 밴딩 없음 (Banding Index)",
+     "criterion": "BI = max(전폭 행/열 단차/2.0 luma, 주기성 단차 진폭/0.10 × 가시성(밝기 진폭/1.2)) ≤0.6 PASS, ≤1.0 WARN, >1.0 FAIL",
+     "source": "qc_checklist.banding_metrics — 합성 주입 캘리브레이션(2 luma 주기 밴딩 → BI 1.1, 2 luma 타일 단차 → BI 1.0), 30케이스 실측 0.03~0.78",
+     "status": "PASS",
+     "value": 0.03,
+     "detail": "BI 0.03 (주기 단차 0.0 luma / limit 2.0, 주기성 진폭 0.003 @ 5.1px / limit 0.1, 단차 후보 0개·최대 0.63 luma) (plate views BI [0.01, 0.03, 0.03])"
     },
     {
      "id": "C1",
@@ -3628,10 +3718,10 @@
      "source": "QC 게이트(고장 판정)",
      "status": "PASS",
      "value": [
-      85.1,
-      85.2,
-      85.9,
-      85.8
+      86.5,
+      86.5,
+      88.1,
+      87.9
      ],
      "detail": "mean luma per sample"
     },
@@ -3642,8 +3732,8 @@
      "criterion": "연속 샘플 luma 차 ≤40, 국경 플리커 ≤0.20",
      "source": "rules.yaml border_flicker_rel_warn",
      "status": "PASS",
-     "value": 0.7,
-     "detail": "max luma delta 0.7 (<= 40.0)"
+     "value": 1.6,
+     "detail": "max luma delta 1.6 (<= 40.0)"
     },
     {
      "id": "E6",
@@ -3806,15 +3896,15 @@
      0.7
     ]
    },
-   "render_s": 3.0
+   "render_s": 3.62
   },
   {
    "case": "panama/hook_pullout",
    "region": "panama",
    "variant": "hook_pullout",
-   "still": "/workspace/tmp_ggt/batch/stills/panama_hook_pullout.png",
+   "still": "/workspace/work/batch_out/stills/panama_hook_pullout.png",
    "span_deg": 6.5,
-   "plate_z": 8,
+   "plate_z": 7,
    "items": [
     {
      "id": "A1",
@@ -3863,8 +3953,8 @@
      "criterion": "면적 보존 0.985~1.015, 스무딩으로 늘어난 겹침 ≤40px²/1kpx, 최대 편차 ≤2.5px",
      "source": "spline_polygon.spline_qc (Chaikin 3.9% 수축·10.5px² 겹침 대체)",
      "status": "PASS",
-     "value": 0.99749,
-     "detail": "area 0.99749-1.00089, overlap+0.0px2/kpx, dev 0.98px"
+     "value": 0.99912,
+     "detail": "area 0.99912-1.00128, overlap+-0.0px2/kpx, dev 1.21px"
     },
     {
      "id": "B2",
@@ -3873,8 +3963,8 @@
      "criterion": "지도 영역 Laplacian std ≥ 8.0 (납작 2D 판정선)",
      "source": "qc_side_by_side.compare_pair flat_2d_map(<8 vs ref ≥12)",
      "status": "PASS",
-     "value": 25.37,
-     "detail": "lap_std [25.37, 26.96, 27.5] (min 8.0)"
+     "value": 24.7,
+     "detail": "lap_std [24.7, 25.75, 26.08] (min 8.0)"
     },
     {
      "id": "B3",
@@ -3883,8 +3973,8 @@
      "criterion": "판 메타에 speckle 정리 기록이 있고, 남은 소형 성분 ≤20개",
      "source": "prep_terrain_borders.clean_speckles (PR #16 검수 462개 지적)",
      "status": "PASS",
-     "value": 585,
-     "detail": "islands_removed=585 sea_holes=1139"
+     "value": 843,
+     "detail": "islands_removed=843 sea_holes=556"
     },
     {
      "id": "B5",
@@ -3904,7 +3994,17 @@
      "source": "multi_plate.UPSCALE_CAP / BORDER_PX_BOUNDS_1080",
      "status": "PASS",
      "value": 2.0,
-     "detail": "measured border stroke 2.0px (bounds 0.8-4.5); plate upscale max 2.06x (cap 1.6)"
+     "detail": "measured border stroke 2.0px (bounds 0.8-4.5); plate upscale max 1.56x (cap 1.6)"
+    },
+    {
+     "id": "B6",
+     "cat": "B_terrain",
+     "title": "가로/세로 주기성 밴딩 없음 (Banding Index)",
+     "criterion": "BI = max(전폭 행/열 단차/2.0 luma, 주기성 단차 진폭/0.10 × 가시성(밝기 진폭/1.2)) ≤0.6 PASS, ≤1.0 WARN, >1.0 FAIL",
+     "source": "qc_checklist.banding_metrics — 합성 주입 캘리브레이션(2 luma 주기 밴딩 → BI 1.1, 2 luma 타일 단차 → BI 1.0), 30케이스 실측 0.03~0.78",
+     "status": "PASS",
+     "value": 0.02,
+     "detail": "BI 0.02 (주기 단차 0.0 luma / limit 2.0, 주기성 진폭 0.002 @ 27.4px / limit 0.1, 단차 후보 0개·최대 0.6 luma) (plate views BI [0.01, 0.02, 0.02])"
     },
     {
      "id": "C1",
@@ -4050,10 +4150,10 @@
      "source": "QC 게이트(고장 판정)",
      "status": "PASS",
      "value": [
-      86.0,
-      86.0,
-      85.7,
-      85.9
+      88.5,
+      88.5,
+      88.3,
+      88.4
      ],
      "detail": "mean luma per sample"
     },
@@ -4103,9 +4203,9 @@
      "title": "줌 중 해상도·블러",
      "criterion": "모든 샘플에서 판 업스케일 ≤1.6배(캡), INTER_AREA 다운스케일만",
      "source": "multi_plate.plate_cap",
-     "status": "WARN",
-     "value": 2.06,
-     "detail": "plate upscale max 2.06x (cap 1.6)"
+     "status": "PASS",
+     "value": 1.56,
+     "detail": "plate upscale max 1.56x (cap 1.6)"
     },
     {
      "id": "H1",
@@ -4230,13 +4330,13 @@
      0.7
     ]
    },
-   "render_s": 3.13
+   "render_s": 3.57
   },
   {
    "case": "baltic/wide_territory",
    "region": "baltic",
    "variant": "wide_territory",
-   "still": "/workspace/tmp_ggt/batch/stills/baltic_wide_territory.png",
+   "still": "/workspace/work/batch_out/stills/baltic_wide_territory.png",
    "span_deg": 7.0,
    "plate_z": 8,
    "items": [
@@ -4287,8 +4387,8 @@
      "criterion": "면적 보존 0.985~1.015, 스무딩으로 늘어난 겹침 ≤40px²/1kpx, 최대 편차 ≤2.5px",
      "source": "spline_polygon.spline_qc (Chaikin 3.9% 수축·10.5px² 겹침 대체)",
      "status": "PASS",
-     "value": 0.99986,
-     "detail": "area 0.99986-1.00001, overlap+0.0px2/kpx, dev 1.44px"
+     "value": 1.0,
+     "detail": "area 1.0-1.0, overlap+0.0px2/kpx, dev 1.44px"
     },
     {
      "id": "B2",
@@ -4297,8 +4397,8 @@
      "criterion": "지도 영역 Laplacian std ≥ 8.0 (납작 2D 판정선)",
      "source": "qc_side_by_side.compare_pair flat_2d_map(<8 vs ref ≥12)",
      "status": "PASS",
-     "value": 27.74,
-     "detail": "lap_std [28.38, 27.79, 27.74] (min 8.0)"
+     "value": 29.59,
+     "detail": "lap_std [29.63, 29.67, 29.59] (min 8.0)"
     },
     {
      "id": "B3",
@@ -4307,8 +4407,8 @@
      "criterion": "판 메타에 speckle 정리 기록이 있고, 남은 소형 성분 ≤20개",
      "source": "prep_terrain_borders.clean_speckles (PR #16 검수 462개 지적)",
      "status": "PASS",
-     "value": 1796,
-     "detail": "islands_removed=1796 sea_holes=1280"
+     "value": 1825,
+     "detail": "islands_removed=1825 sea_holes=1378"
     },
     {
      "id": "B5",
@@ -4328,7 +4428,17 @@
      "source": "multi_plate.UPSCALE_CAP / BORDER_PX_BOUNDS_1080",
      "status": "PASS",
      "value": 2.0,
-     "detail": "measured border stroke 2.0px (bounds 0.8-4.5); plate upscale max 3.60x (cap 1.6)"
+     "detail": "measured border stroke 2.0px (bounds 0.8-4.5); plate upscale max 1.59x (cap 1.6)"
+    },
+    {
+     "id": "B6",
+     "cat": "B_terrain",
+     "title": "가로/세로 주기성 밴딩 없음 (Banding Index)",
+     "criterion": "BI = max(전폭 행/열 단차/2.0 luma, 주기성 단차 진폭/0.10 × 가시성(밝기 진폭/1.2)) ≤0.6 PASS, ≤1.0 WARN, >1.0 FAIL",
+     "source": "qc_checklist.banding_metrics — 합성 주입 캘리브레이션(2 luma 주기 밴딩 → BI 1.1, 2 luma 타일 단차 → BI 1.0), 30케이스 실측 0.03~0.78",
+     "status": "PASS",
+     "value": 0.0,
+     "detail": "BI 0.0 (주기 단차 0.0 luma / limit 2.0, 주기성 진폭 0.001 @ 17.6px / limit 0.1, 단차 후보 0개·최대 0.18 luma) (plate views BI [0.0, 0.0, 0.0])"
     },
     {
      "id": "C1",
@@ -4474,10 +4584,10 @@
      "source": "QC 게이트(고장 판정)",
      "status": "PASS",
      "value": [
-      98.5,
-      98.2,
-      99.2,
-      99.2
+      100.0,
+      99.7,
+      100.6,
+      100.6
      ],
      "detail": "mean luma per sample"
     },
@@ -4488,8 +4598,8 @@
      "criterion": "연속 샘플 luma 차 ≤40, 국경 플리커 ≤0.20",
      "source": "rules.yaml border_flicker_rel_warn",
      "status": "PASS",
-     "value": 1.0,
-     "detail": "max luma delta 1.0 (<= 40.0)"
+     "value": 0.9,
+     "detail": "max luma delta 0.9 (<= 40.0)"
     },
     {
      "id": "E6",
@@ -4527,9 +4637,9 @@
      "title": "줌 중 해상도·블러",
      "criterion": "모든 샘플에서 판 업스케일 ≤1.6배(캡), INTER_AREA 다운스케일만",
      "source": "multi_plate.plate_cap",
-     "status": "WARN",
-     "value": 3.6,
-     "detail": "plate upscale max 3.60x (cap 1.6)"
+     "status": "PASS",
+     "value": 1.59,
+     "detail": "plate upscale max 1.59x (cap 1.6)"
     },
     {
      "id": "H1",
@@ -4651,13 +4761,13 @@
      0.7
     ]
    },
-   "render_s": 3.51
+   "render_s": 4.28
   },
   {
    "case": "baltic/mid_route",
    "region": "baltic",
    "variant": "mid_route",
-   "still": "/workspace/tmp_ggt/batch/stills/baltic_mid_route.png",
+   "still": "/workspace/work/batch_out/stills/baltic_mid_route.png",
    "span_deg": 6.5,
    "plate_z": 8,
    "items": [
@@ -4708,8 +4818,8 @@
      "criterion": "면적 보존 0.985~1.015, 스무딩으로 늘어난 겹침 ≤40px²/1kpx, 최대 편차 ≤2.5px",
      "source": "spline_polygon.spline_qc (Chaikin 3.9% 수축·10.5px² 겹침 대체)",
      "status": "PASS",
-     "value": 0.99986,
-     "detail": "area 0.99986-1.00001, overlap+0.0px2/kpx, dev 1.44px"
+     "value": 1.0,
+     "detail": "area 1.0-1.0, overlap+0.0px2/kpx, dev 1.44px"
     },
     {
      "id": "B2",
@@ -4718,8 +4828,8 @@
      "criterion": "지도 영역 Laplacian std ≥ 8.0 (납작 2D 판정선)",
      "source": "qc_side_by_side.compare_pair flat_2d_map(<8 vs ref ≥12)",
      "status": "PASS",
-     "value": 28.09,
-     "detail": "lap_std [28.09, 28.69, 28.31] (min 8.0)"
+     "value": 27.9,
+     "detail": "lap_std [28.01, 27.9, 29.77] (min 8.0)"
     },
     {
      "id": "B3",
@@ -4728,8 +4838,8 @@
      "criterion": "판 메타에 speckle 정리 기록이 있고, 남은 소형 성분 ≤20개",
      "source": "prep_terrain_borders.clean_speckles (PR #16 검수 462개 지적)",
      "status": "PASS",
-     "value": 1796,
-     "detail": "islands_removed=1796 sea_holes=1280"
+     "value": 1825,
+     "detail": "islands_removed=1825 sea_holes=1378"
     },
     {
      "id": "B5",
@@ -4749,7 +4859,17 @@
      "source": "multi_plate.UPSCALE_CAP / BORDER_PX_BOUNDS_1080",
      "status": "PASS",
      "value": 2.0,
-     "detail": "measured border stroke 2.0px (bounds 0.8-4.5); plate upscale max 2.06x (cap 1.6)"
+     "detail": "measured border stroke 2.0px (bounds 0.8-4.5); plate upscale max 1.57x (cap 1.6)"
+    },
+    {
+     "id": "B6",
+     "cat": "B_terrain",
+     "title": "가로/세로 주기성 밴딩 없음 (Banding Index)",
+     "criterion": "BI = max(전폭 행/열 단차/2.0 luma, 주기성 단차 진폭/0.10 × 가시성(밝기 진폭/1.2)) ≤0.6 PASS, ≤1.0 WARN, >1.0 FAIL",
+     "source": "qc_checklist.banding_metrics — 합성 주입 캘리브레이션(2 luma 주기 밴딩 → BI 1.1, 2 luma 타일 단차 → BI 1.0), 30케이스 실측 0.03~0.78",
+     "status": "PASS",
+     "value": 0.0,
+     "detail": "BI 0.0 (주기 단차 0.0 luma / limit 2.0, 주기성 진폭 0.0 @ 24.3px / limit 0.1, 단차 후보 0개·최대 0.25 luma) (plate views BI [0.0, 0.0, 0.0])"
     },
     {
      "id": "C1",
@@ -4895,10 +5015,10 @@
      "source": "QC 게이트(고장 판정)",
      "status": "PASS",
      "value": [
-      95.5,
-      95.5,
-      96.7,
-      96.3
+      97.0,
+      96.9,
+      98.2,
+      97.9
      ],
      "detail": "mean luma per sample"
     },
@@ -4909,8 +5029,8 @@
      "criterion": "연속 샘플 luma 차 ≤40, 국경 플리커 ≤0.20",
      "source": "rules.yaml border_flicker_rel_warn",
      "status": "PASS",
-     "value": 1.2,
-     "detail": "max luma delta 1.2 (<= 40.0)"
+     "value": 1.3,
+     "detail": "max luma delta 1.3 (<= 40.0)"
     },
     {
      "id": "E6",
@@ -4948,9 +5068,9 @@
      "title": "줌 중 해상도·블러",
      "criterion": "모든 샘플에서 판 업스케일 ≤1.6배(캡), INTER_AREA 다운스케일만",
      "source": "multi_plate.plate_cap",
-     "status": "WARN",
-     "value": 2.06,
-     "detail": "plate upscale max 2.06x (cap 1.6)"
+     "status": "PASS",
+     "value": 1.57,
+     "detail": "plate upscale max 1.57x (cap 1.6)"
     },
     {
      "id": "H1",
@@ -5074,15 +5194,15 @@
      0.7
     ]
    },
-   "render_s": 3.41
+   "render_s": 4.84
   },
   {
    "case": "baltic/tight_chokepoint",
    "region": "baltic",
    "variant": "tight_chokepoint",
-   "still": "/workspace/tmp_ggt/batch/stills/baltic_tight_chokepoint.png",
+   "still": "/workspace/work/batch_out/stills/baltic_tight_chokepoint.png",
    "span_deg": 5.5,
-   "plate_z": 8,
+   "plate_z": 6,
    "items": [
     {
      "id": "A1",
@@ -5131,8 +5251,8 @@
      "criterion": "면적 보존 0.985~1.015, 스무딩으로 늘어난 겹침 ≤40px²/1kpx, 최대 편차 ≤2.5px",
      "source": "spline_polygon.spline_qc (Chaikin 3.9% 수축·10.5px² 겹침 대체)",
      "status": "PASS",
-     "value": 0.99986,
-     "detail": "area 0.99986-1.00001, overlap+0.0px2/kpx, dev 1.44px"
+     "value": 0.99877,
+     "detail": "area 0.99877-1.00632, overlap+3.0px2/kpx, dev 1.4px"
     },
     {
      "id": "B2",
@@ -5141,8 +5261,8 @@
      "criterion": "지도 영역 Laplacian std ≥ 8.0 (납작 2D 판정선)",
      "source": "qc_side_by_side.compare_pair flat_2d_map(<8 vs ref ≥12)",
      "status": "PASS",
-     "value": 28.07,
-     "detail": "lap_std [28.13, 28.08, 28.07] (min 8.0)"
+     "value": 27.84,
+     "detail": "lap_std [27.84, 27.86, 27.86] (min 8.0)"
     },
     {
      "id": "B3",
@@ -5151,8 +5271,8 @@
      "criterion": "판 메타에 speckle 정리 기록이 있고, 남은 소형 성분 ≤20개",
      "source": "prep_terrain_borders.clean_speckles (PR #16 검수 462개 지적)",
      "status": "PASS",
-     "value": 1796,
-     "detail": "islands_removed=1796 sea_holes=1280"
+     "value": 754,
+     "detail": "islands_removed=754 sea_holes=1338"
     },
     {
      "id": "B5",
@@ -5173,6 +5293,16 @@
      "status": "PASS",
      "value": 2.0,
      "detail": "measured border stroke 2.0px (bounds 0.8-4.5); plate upscale max 1.59x (cap 1.6)"
+    },
+    {
+     "id": "B6",
+     "cat": "B_terrain",
+     "title": "가로/세로 주기성 밴딩 없음 (Banding Index)",
+     "criterion": "BI = max(전폭 행/열 단차/2.0 luma, 주기성 단차 진폭/0.10 × 가시성(밝기 진폭/1.2)) ≤0.6 PASS, ≤1.0 WARN, >1.0 FAIL",
+     "source": "qc_checklist.banding_metrics — 합성 주입 캘리브레이션(2 luma 주기 밴딩 → BI 1.1, 2 luma 타일 단차 → BI 1.0), 30케이스 실측 0.03~0.78",
+     "status": "PASS",
+     "value": 0.0,
+     "detail": "BI 0.0 (주기 단차 0.0 luma / limit 2.0, 주기성 진폭 0.0 @ 11.4px / limit 0.1, 단차 후보 0개·최대 0.23 luma) (plate views BI [0.0, 0.0, 0.0])"
     },
     {
      "id": "C1",
@@ -5318,10 +5448,10 @@
      "source": "QC 게이트(고장 판정)",
      "status": "PASS",
      "value": [
-      92.3,
-      91.9,
-      93.9,
-      93.4
+      94.6,
+      94.4,
+      95.7,
+      95.4
      ],
      "detail": "mean luma per sample"
     },
@@ -5332,8 +5462,8 @@
      "criterion": "연속 샘플 luma 차 ≤40, 국경 플리커 ≤0.20",
      "source": "rules.yaml border_flicker_rel_warn",
      "status": "PASS",
-     "value": 1.9,
-     "detail": "max luma delta 1.9 (<= 40.0)"
+     "value": 1.4,
+     "detail": "max luma delta 1.4 (<= 40.0)"
     },
     {
      "id": "E6",
@@ -5495,13 +5625,13 @@
      0.7
     ]
    },
-   "render_s": 3.13
+   "render_s": 4.03
   },
   {
    "case": "baltic/mid_number",
    "region": "baltic",
    "variant": "mid_number",
-   "still": "/workspace/tmp_ggt/batch/stills/baltic_mid_number.png",
+   "still": "/workspace/work/batch_out/stills/baltic_mid_number.png",
    "span_deg": 6.0,
    "plate_z": 8,
    "items": [
@@ -5552,8 +5682,8 @@
      "criterion": "면적 보존 0.985~1.015, 스무딩으로 늘어난 겹침 ≤40px²/1kpx, 최대 편차 ≤2.5px",
      "source": "spline_polygon.spline_qc (Chaikin 3.9% 수축·10.5px² 겹침 대체)",
      "status": "PASS",
-     "value": 0.99986,
-     "detail": "area 0.99986-1.00001, overlap+0.0px2/kpx, dev 1.44px"
+     "value": 1.0,
+     "detail": "area 1.0-1.0, overlap+0.0px2/kpx, dev 1.44px"
     },
     {
      "id": "B2",
@@ -5562,8 +5692,8 @@
      "criterion": "지도 영역 Laplacian std ≥ 8.0 (납작 2D 판정선)",
      "source": "qc_side_by_side.compare_pair flat_2d_map(<8 vs ref ≥12)",
      "status": "PASS",
-     "value": 27.9,
-     "detail": "lap_std [28.1, 28.12, 27.9] (min 8.0)"
+     "value": 27.78,
+     "detail": "lap_std [28.03, 28.02, 27.78] (min 8.0)"
     },
     {
      "id": "B3",
@@ -5572,8 +5702,8 @@
      "criterion": "판 메타에 speckle 정리 기록이 있고, 남은 소형 성분 ≤20개",
      "source": "prep_terrain_borders.clean_speckles (PR #16 검수 462개 지적)",
      "status": "PASS",
-     "value": 1796,
-     "detail": "islands_removed=1796 sea_holes=1280"
+     "value": 1825,
+     "detail": "islands_removed=1825 sea_holes=1378"
     },
     {
      "id": "B5",
@@ -5594,6 +5724,16 @@
      "status": "PASS",
      "value": 2.0,
      "detail": "measured border stroke 2.0px (bounds 0.8-4.5); plate upscale max 1.57x (cap 1.6)"
+    },
+    {
+     "id": "B6",
+     "cat": "B_terrain",
+     "title": "가로/세로 주기성 밴딩 없음 (Banding Index)",
+     "criterion": "BI = max(전폭 행/열 단차/2.0 luma, 주기성 단차 진폭/0.10 × 가시성(밝기 진폭/1.2)) ≤0.6 PASS, ≤1.0 WARN, >1.0 FAIL",
+     "source": "qc_checklist.banding_metrics — 합성 주입 캘리브레이션(2 luma 주기 밴딩 → BI 1.1, 2 luma 타일 단차 → BI 1.0), 30케이스 실측 0.03~0.78",
+     "status": "PASS",
+     "value": 0.0,
+     "detail": "BI 0.0 (주기 단차 0.0 luma / limit 2.0, 주기성 진폭 0.001 @ 7.2px / limit 0.1, 단차 후보 0개·최대 0.36 luma) (plate views BI [0.0, 0.0, 0.0])"
     },
     {
      "id": "C1",
@@ -5739,10 +5879,10 @@
      "source": "QC 게이트(고장 판정)",
      "status": "PASS",
      "value": [
-      94.7,
-      94.3,
-      95.7,
-      95.5
+      96.4,
+      96.1,
+      97.1,
+      97.0
      ],
      "detail": "mean luma per sample"
     },
@@ -5753,8 +5893,8 @@
      "criterion": "연속 샘플 luma 차 ≤40, 국경 플리커 ≤0.20",
      "source": "rules.yaml border_flicker_rel_warn",
      "status": "PASS",
-     "value": 1.3,
-     "detail": "max luma delta 1.3 (<= 40.0)"
+     "value": 1.0,
+     "detail": "max luma delta 1.0 (<= 40.0)"
     },
     {
      "id": "E6",
@@ -5917,13 +6057,13 @@
      0.7
     ]
    },
-   "render_s": 3.42
+   "render_s": 3.93
   },
   {
    "case": "baltic/hook_pullout",
    "region": "baltic",
    "variant": "hook_pullout",
-   "still": "/workspace/tmp_ggt/batch/stills/baltic_hook_pullout.png",
+   "still": "/workspace/work/batch_out/stills/baltic_hook_pullout.png",
    "span_deg": 6.5,
    "plate_z": 8,
    "items": [
@@ -5974,8 +6114,8 @@
      "criterion": "면적 보존 0.985~1.015, 스무딩으로 늘어난 겹침 ≤40px²/1kpx, 최대 편차 ≤2.5px",
      "source": "spline_polygon.spline_qc (Chaikin 3.9% 수축·10.5px² 겹침 대체)",
      "status": "PASS",
-     "value": 0.99986,
-     "detail": "area 0.99986-1.00001, overlap+0.0px2/kpx, dev 1.44px"
+     "value": 1.0,
+     "detail": "area 1.0-1.0, overlap+0.0px2/kpx, dev 1.44px"
     },
     {
      "id": "B2",
@@ -5985,7 +6125,7 @@
      "source": "qc_side_by_side.compare_pair flat_2d_map(<8 vs ref ≥12)",
      "status": "PASS",
      "value": 27.67,
-     "detail": "lap_std [28.66, 27.96, 27.67] (min 8.0)"
+     "detail": "lap_std [27.67, 29.83, 29.48] (min 8.0)"
     },
     {
      "id": "B3",
@@ -5994,8 +6134,8 @@
      "criterion": "판 메타에 speckle 정리 기록이 있고, 남은 소형 성분 ≤20개",
      "source": "prep_terrain_borders.clean_speckles (PR #16 검수 462개 지적)",
      "status": "PASS",
-     "value": 1796,
-     "detail": "islands_removed=1796 sea_holes=1280"
+     "value": 1825,
+     "detail": "islands_removed=1825 sea_holes=1378"
     },
     {
      "id": "B5",
@@ -6015,7 +6155,17 @@
      "source": "multi_plate.UPSCALE_CAP / BORDER_PX_BOUNDS_1080",
      "status": "PASS",
      "value": 2.0,
-     "detail": "measured border stroke 2.0px (bounds 0.8-4.5); plate upscale max 3.61x (cap 1.6)"
+     "detail": "measured border stroke 2.0px (bounds 0.8-4.5); plate upscale max 1.58x (cap 1.6)"
+    },
+    {
+     "id": "B6",
+     "cat": "B_terrain",
+     "title": "가로/세로 주기성 밴딩 없음 (Banding Index)",
+     "criterion": "BI = max(전폭 행/열 단차/2.0 luma, 주기성 단차 진폭/0.10 × 가시성(밝기 진폭/1.2)) ≤0.6 PASS, ≤1.0 WARN, >1.0 FAIL",
+     "source": "qc_checklist.banding_metrics — 합성 주입 캘리브레이션(2 luma 주기 밴딩 → BI 1.1, 2 luma 타일 단차 → BI 1.0), 30케이스 실측 0.03~0.78",
+     "status": "PASS",
+     "value": 0.0,
+     "detail": "BI 0.0 (주기 단차 0.0 luma / limit 2.0, 주기성 진폭 0.0 @ 19.8px / limit 0.1, 단차 후보 0개·최대 0.29 luma) (plate views BI [0.0, 0.0, 0.0])"
     },
     {
      "id": "C1",
@@ -6161,10 +6311,10 @@
      "source": "QC 게이트(고장 판정)",
      "status": "PASS",
      "value": [
-      97.6,
-      97.3,
-      98.7,
-      98.3
+      99.2,
+      99.0,
+      100.1,
+      99.8
      ],
      "detail": "mean luma per sample"
     },
@@ -6175,8 +6325,8 @@
      "criterion": "연속 샘플 luma 차 ≤40, 국경 플리커 ≤0.20",
      "source": "rules.yaml border_flicker_rel_warn",
      "status": "PASS",
-     "value": 1.4,
-     "detail": "max luma delta 1.4 (<= 40.0)"
+     "value": 1.2,
+     "detail": "max luma delta 1.2 (<= 40.0)"
     },
     {
      "id": "E6",
@@ -6214,9 +6364,9 @@
      "title": "줌 중 해상도·블러",
      "criterion": "모든 샘플에서 판 업스케일 ≤1.6배(캡), INTER_AREA 다운스케일만",
      "source": "multi_plate.plate_cap",
-     "status": "WARN",
-     "value": 3.61,
-     "detail": "plate upscale max 3.61x (cap 1.6)"
+     "status": "PASS",
+     "value": 1.58,
+     "detail": "plate upscale max 1.58x (cap 1.6)"
     },
     {
      "id": "H1",
@@ -6341,15 +6491,15 @@
      0.7
     ]
    },
-   "render_s": 3.47
+   "render_s": 3.91
   },
   {
    "case": "southchina/wide_territory",
    "region": "southchina",
    "variant": "wide_territory",
-   "still": "/workspace/tmp_ggt/batch/stills/southchina_wide_territory.png",
+   "still": "/workspace/work/batch_out/stills/southchina_wide_territory.png",
    "span_deg": 7.0,
-   "plate_z": 8,
+   "plate_z": 6,
    "items": [
     {
      "id": "A1",
@@ -6398,8 +6548,8 @@
      "criterion": "면적 보존 0.985~1.015, 스무딩으로 늘어난 겹침 ≤40px²/1kpx, 최대 편차 ≤2.5px",
      "source": "spline_polygon.spline_qc (Chaikin 3.9% 수축·10.5px² 겹침 대체)",
      "status": "PASS",
-     "value": 1.0,
-     "detail": "area 1.0-1.00013, overlap+0.0px2/kpx, dev 0.56px"
+     "value": 0.9964,
+     "detail": "area 0.9964-1.00722, overlap+1.51px2/kpx, dev 1.47px"
     },
     {
      "id": "B2",
@@ -6408,8 +6558,8 @@
      "criterion": "지도 영역 Laplacian std ≥ 8.0 (납작 2D 판정선)",
      "source": "qc_side_by_side.compare_pair flat_2d_map(<8 vs ref ≥12)",
      "status": "PASS",
-     "value": 24.8,
-     "detail": "lap_std [24.8, 25.61, 26.06] (min 8.0)"
+     "value": 24.51,
+     "detail": "lap_std [24.51, 28.44, 30.11] (min 8.0)"
     },
     {
      "id": "B3",
@@ -6418,8 +6568,8 @@
      "criterion": "판 메타에 speckle 정리 기록이 있고, 남은 소형 성분 ≤20개",
      "source": "prep_terrain_borders.clean_speckles (PR #16 검수 462개 지적)",
      "status": "PASS",
-     "value": 1003,
-     "detail": "islands_removed=1003 sea_holes=2555"
+     "value": 1500,
+     "detail": "islands_removed=1500 sea_holes=1816"
     },
     {
      "id": "B5",
@@ -6439,7 +6589,17 @@
      "source": "multi_plate.UPSCALE_CAP / BORDER_PX_BOUNDS_1080",
      "status": "PASS",
      "value": 2.0,
-     "detail": "measured border stroke 2.0px (bounds 0.8-4.5); plate upscale max 3.88x (cap 1.6)"
+     "detail": "measured border stroke 2.0px (bounds 0.8-4.5); plate upscale max 1.57x (cap 1.6)"
+    },
+    {
+     "id": "B6",
+     "cat": "B_terrain",
+     "title": "가로/세로 주기성 밴딩 없음 (Banding Index)",
+     "criterion": "BI = max(전폭 행/열 단차/2.0 luma, 주기성 단차 진폭/0.10 × 가시성(밝기 진폭/1.2)) ≤0.6 PASS, ≤1.0 WARN, >1.0 FAIL",
+     "source": "qc_checklist.banding_metrics — 합성 주입 캘리브레이션(2 luma 주기 밴딩 → BI 1.1, 2 luma 타일 단차 → BI 1.0), 30케이스 실측 0.03~0.78",
+     "status": "PASS",
+     "value": 0.02,
+     "detail": "BI 0.02 (주기 단차 0.0 luma / limit 2.0, 주기성 진폭 0.002 @ 30.8px / limit 0.1, 단차 후보 0개·최대 0.32 luma) (plate views BI [0.02, 0.02, 0.01])"
     },
     {
      "id": "C1",
@@ -6488,8 +6648,8 @@
      "criterion": "고채도 픽셀 비율 ≤0.32 (네온 금지)",
      "source": "presets qc_thresholds.palette.sat_hi_frac_max",
      "status": "PASS",
-     "value": 0.008,
-     "detail": "sat_hi 0.008 (<=0.32)"
+     "value": 0.01,
+     "detail": "sat_hi 0.010 (<=0.32)"
     },
     {
      "id": "D1",
@@ -6585,10 +6745,10 @@
      "source": "QC 게이트(고장 판정)",
      "status": "PASS",
      "value": [
-      82.5,
-      81.9,
-      83.7,
-      83.4
+      87.4,
+      86.4,
+      88.5,
+      88.3
      ],
      "detail": "mean luma per sample"
     },
@@ -6599,8 +6759,8 @@
      "criterion": "연속 샘플 luma 차 ≤40, 국경 플리커 ≤0.20",
      "source": "rules.yaml border_flicker_rel_warn",
      "status": "PASS",
-     "value": 1.8,
-     "detail": "max luma delta 1.8 (<= 40.0)"
+     "value": 2.2,
+     "detail": "max luma delta 2.2 (<= 40.0)"
     },
     {
      "id": "E6",
@@ -6638,9 +6798,9 @@
      "title": "줌 중 해상도·블러",
      "criterion": "모든 샘플에서 판 업스케일 ≤1.6배(캡), INTER_AREA 다운스케일만",
      "source": "multi_plate.plate_cap",
-     "status": "WARN",
-     "value": 3.88,
-     "detail": "plate upscale max 3.88x (cap 1.6)"
+     "status": "PASS",
+     "value": 1.57,
+     "detail": "plate upscale max 1.57x (cap 1.6)"
     },
     {
      "id": "H1",
@@ -6762,15 +6922,15 @@
      0.7
     ]
    },
-   "render_s": 3.28
+   "render_s": 3.7
   },
   {
    "case": "southchina/mid_route",
    "region": "southchina",
    "variant": "mid_route",
-   "still": "/workspace/tmp_ggt/batch/stills/southchina_mid_route.png",
+   "still": "/workspace/work/batch_out/stills/southchina_mid_route.png",
    "span_deg": 6.5,
-   "plate_z": 8,
+   "plate_z": 6,
    "items": [
     {
      "id": "A1",
@@ -6819,8 +6979,8 @@
      "criterion": "면적 보존 0.985~1.015, 스무딩으로 늘어난 겹침 ≤40px²/1kpx, 최대 편차 ≤2.5px",
      "source": "spline_polygon.spline_qc (Chaikin 3.9% 수축·10.5px² 겹침 대체)",
      "status": "PASS",
-     "value": 1.0,
-     "detail": "area 1.0-1.00013, overlap+0.0px2/kpx, dev 0.56px"
+     "value": 0.9964,
+     "detail": "area 0.9964-1.00722, overlap+1.51px2/kpx, dev 1.47px"
     },
     {
      "id": "B2",
@@ -6830,7 +6990,7 @@
      "source": "qc_side_by_side.compare_pair flat_2d_map(<8 vs ref ≥12)",
      "status": "PASS",
      "value": 20.23,
-     "detail": "lap_std [20.23, 22.63, 24.48] (min 8.0)"
+     "detail": "lap_std [20.23, 22.36, 24.21] (min 8.0)"
     },
     {
      "id": "B3",
@@ -6839,8 +6999,8 @@
      "criterion": "판 메타에 speckle 정리 기록이 있고, 남은 소형 성분 ≤20개",
      "source": "prep_terrain_borders.clean_speckles (PR #16 검수 462개 지적)",
      "status": "PASS",
-     "value": 1003,
-     "detail": "islands_removed=1003 sea_holes=2555"
+     "value": 1500,
+     "detail": "islands_removed=1500 sea_holes=1816"
     },
     {
      "id": "B5",
@@ -6860,7 +7020,17 @@
      "source": "multi_plate.UPSCALE_CAP / BORDER_PX_BOUNDS_1080",
      "status": "PASS",
      "value": 2.0,
-     "detail": "measured border stroke 2.0px (bounds 0.8-4.5); plate upscale max 2.06x (cap 1.6)"
+     "detail": "measured border stroke 2.0px (bounds 0.8-4.5); plate upscale max 1.58x (cap 1.6)"
+    },
+    {
+     "id": "B6",
+     "cat": "B_terrain",
+     "title": "가로/세로 주기성 밴딩 없음 (Banding Index)",
+     "criterion": "BI = max(전폭 행/열 단차/2.0 luma, 주기성 단차 진폭/0.10 × 가시성(밝기 진폭/1.2)) ≤0.6 PASS, ≤1.0 WARN, >1.0 FAIL",
+     "source": "qc_checklist.banding_metrics — 합성 주입 캘리브레이션(2 luma 주기 밴딩 → BI 1.1, 2 luma 타일 단차 → BI 1.0), 30케이스 실측 0.03~0.78",
+     "status": "PASS",
+     "value": 0.03,
+     "detail": "BI 0.03 (주기 단차 0.0 luma / limit 2.0, 주기성 진폭 0.004 @ 41.5px / limit 0.1, 단차 후보 0개·최대 0.22 luma) (plate views BI [0.03, 0.0, 0.03])"
     },
     {
      "id": "C1",
@@ -6909,8 +7079,8 @@
      "criterion": "고채도 픽셀 비율 ≤0.32 (네온 금지)",
      "source": "presets qc_thresholds.palette.sat_hi_frac_max",
      "status": "PASS",
-     "value": 0.008,
-     "detail": "sat_hi 0.008 (<=0.32)"
+     "value": 0.011,
+     "detail": "sat_hi 0.011 (<=0.32)"
     },
     {
      "id": "D1",
@@ -7006,10 +7176,10 @@
      "source": "QC 게이트(고장 판정)",
      "status": "PASS",
      "value": [
-      77.5,
-      77.1,
-      79.5,
-      78.7
+      81.3,
+      80.9,
+      83.2,
+      82.4
      ],
      "detail": "mean luma per sample"
     },
@@ -7020,8 +7190,8 @@
      "criterion": "연속 샘플 luma 차 ≤40, 국경 플리커 ≤0.20",
      "source": "rules.yaml border_flicker_rel_warn",
      "status": "PASS",
-     "value": 2.4,
-     "detail": "max luma delta 2.4 (<= 40.0)"
+     "value": 2.2,
+     "detail": "max luma delta 2.2 (<= 40.0)"
     },
     {
      "id": "E6",
@@ -7059,9 +7229,9 @@
      "title": "줌 중 해상도·블러",
      "criterion": "모든 샘플에서 판 업스케일 ≤1.6배(캡), INTER_AREA 다운스케일만",
      "source": "multi_plate.plate_cap",
-     "status": "WARN",
-     "value": 2.06,
-     "detail": "plate upscale max 2.06x (cap 1.6)"
+     "status": "PASS",
+     "value": 1.58,
+     "detail": "plate upscale max 1.58x (cap 1.6)"
     },
     {
      "id": "H1",
@@ -7185,15 +7355,15 @@
      0.7
     ]
    },
-   "render_s": 2.94
+   "render_s": 3.83
   },
   {
    "case": "southchina/tight_chokepoint",
    "region": "southchina",
    "variant": "tight_chokepoint",
-   "still": "/workspace/tmp_ggt/batch/stills/southchina_tight_chokepoint.png",
+   "still": "/workspace/work/batch_out/stills/southchina_tight_chokepoint.png",
    "span_deg": 5.5,
-   "plate_z": 8,
+   "plate_z": 7,
    "items": [
     {
      "id": "A1",
@@ -7243,7 +7413,7 @@
      "source": "spline_polygon.spline_qc (Chaikin 3.9% 수축·10.5px² 겹침 대체)",
      "status": "PASS",
      "value": 1.0,
-     "detail": "area 1.0-1.00013, overlap+0.0px2/kpx, dev 0.56px"
+     "detail": "area 1.0-1.00024, overlap+0.0px2/kpx, dev 0.65px"
     },
     {
      "id": "B2",
@@ -7252,8 +7422,8 @@
      "criterion": "지도 영역 Laplacian std ≥ 8.0 (납작 2D 판정선)",
      "source": "qc_side_by_side.compare_pair flat_2d_map(<8 vs ref ≥12)",
      "status": "PASS",
-     "value": 17.25,
-     "detail": "lap_std [17.25, 19.34, 20.02] (min 8.0)"
+     "value": 17.33,
+     "detail": "lap_std [17.33, 19.44, 20.06] (min 8.0)"
     },
     {
      "id": "B3",
@@ -7262,8 +7432,8 @@
      "criterion": "판 메타에 speckle 정리 기록이 있고, 남은 소형 성분 ≤20개",
      "source": "prep_terrain_borders.clean_speckles (PR #16 검수 462개 지적)",
      "status": "PASS",
-     "value": 1003,
-     "detail": "islands_removed=1003 sea_holes=2555"
+     "value": 1314,
+     "detail": "islands_removed=1314 sea_holes=1743"
     },
     {
      "id": "B5",
@@ -7284,6 +7454,16 @@
      "status": "PASS",
      "value": 2.0,
      "detail": "measured border stroke 2.0px (bounds 0.8-4.5); plate upscale max 1.53x (cap 1.6)"
+    },
+    {
+     "id": "B6",
+     "cat": "B_terrain",
+     "title": "가로/세로 주기성 밴딩 없음 (Banding Index)",
+     "criterion": "BI = max(전폭 행/열 단차/2.0 luma, 주기성 단차 진폭/0.10 × 가시성(밝기 진폭/1.2)) ≤0.6 PASS, ≤1.0 WARN, >1.0 FAIL",
+     "source": "qc_checklist.banding_metrics — 합성 주입 캘리브레이션(2 luma 주기 밴딩 → BI 1.1, 2 luma 타일 단차 → BI 1.0), 30케이스 실측 0.03~0.78",
+     "status": "PASS",
+     "value": 0.05,
+     "detail": "BI 0.05 (주기 단차 0.0 luma / limit 2.0, 주기성 진폭 0.005 @ 46.9px / limit 0.1, 단차 후보 0개·최대 0.16 luma) (plate views BI [0.04, 0.05, 0.03])"
     },
     {
      "id": "C1",
@@ -7429,10 +7609,10 @@
      "source": "QC 게이트(고장 판정)",
      "status": "PASS",
      "value": [
-      71.0,
-      70.3,
+      75.2,
       74.5,
-      73.5
+      78.4,
+      77.5
      ],
      "detail": "mean luma per sample"
     },
@@ -7443,8 +7623,8 @@
      "criterion": "연속 샘플 luma 차 ≤40, 국경 플리커 ≤0.20",
      "source": "rules.yaml border_flicker_rel_warn",
      "status": "PASS",
-     "value": 4.2,
-     "detail": "max luma delta 4.2 (<= 40.0)"
+     "value": 3.9,
+     "detail": "max luma delta 3.9 (<= 40.0)"
     },
     {
      "id": "E6",
@@ -7606,15 +7786,15 @@
      0.7
     ]
    },
-   "render_s": 2.96
+   "render_s": 3.7
   },
   {
    "case": "southchina/mid_number",
    "region": "southchina",
    "variant": "mid_number",
-   "still": "/workspace/tmp_ggt/batch/stills/southchina_mid_number.png",
+   "still": "/workspace/work/batch_out/stills/southchina_mid_number.png",
    "span_deg": 6.0,
-   "plate_z": 8,
+   "plate_z": 6,
    "items": [
     {
      "id": "A1",
@@ -7663,8 +7843,8 @@
      "criterion": "면적 보존 0.985~1.015, 스무딩으로 늘어난 겹침 ≤40px²/1kpx, 최대 편차 ≤2.5px",
      "source": "spline_polygon.spline_qc (Chaikin 3.9% 수축·10.5px² 겹침 대체)",
      "status": "PASS",
-     "value": 1.0,
-     "detail": "area 1.0-1.00013, overlap+0.0px2/kpx, dev 0.56px"
+     "value": 0.9964,
+     "detail": "area 0.9964-1.00722, overlap+1.51px2/kpx, dev 1.47px"
     },
     {
      "id": "B2",
@@ -7673,8 +7853,8 @@
      "criterion": "지도 영역 Laplacian std ≥ 8.0 (납작 2D 판정선)",
      "source": "qc_side_by_side.compare_pair flat_2d_map(<8 vs ref ≥12)",
      "status": "PASS",
-     "value": 19.53,
-     "detail": "lap_std [19.53, 20.76, 22.3] (min 8.0)"
+     "value": 19.62,
+     "detail": "lap_std [19.62, 20.66, 22.1] (min 8.0)"
     },
     {
      "id": "B3",
@@ -7683,8 +7863,8 @@
      "criterion": "판 메타에 speckle 정리 기록이 있고, 남은 소형 성분 ≤20개",
      "source": "prep_terrain_borders.clean_speckles (PR #16 검수 462개 지적)",
      "status": "PASS",
-     "value": 1003,
-     "detail": "islands_removed=1003 sea_holes=2555"
+     "value": 1500,
+     "detail": "islands_removed=1500 sea_holes=1816"
     },
     {
      "id": "B5",
@@ -7705,6 +7885,16 @@
      "status": "PASS",
      "value": 2.0,
      "detail": "measured border stroke 2.0px (bounds 0.8-4.5); plate upscale max 1.55x (cap 1.6)"
+    },
+    {
+     "id": "B6",
+     "cat": "B_terrain",
+     "title": "가로/세로 주기성 밴딩 없음 (Banding Index)",
+     "criterion": "BI = max(전폭 행/열 단차/2.0 luma, 주기성 단차 진폭/0.10 × 가시성(밝기 진폭/1.2)) ≤0.6 PASS, ≤1.0 WARN, >1.0 FAIL",
+     "source": "qc_checklist.banding_metrics — 합성 주입 캘리브레이션(2 luma 주기 밴딩 → BI 1.1, 2 luma 타일 단차 → BI 1.0), 30케이스 실측 0.03~0.78",
+     "status": "PASS",
+     "value": 0.05,
+     "detail": "BI 0.05 (주기 단차 0.0 luma / limit 2.0, 주기성 진폭 0.005 @ 46.9px / limit 0.1, 단차 후보 0개·최대 0.16 luma) (plate views BI [0.05, 0.02, 0.02])"
     },
     {
      "id": "C1",
@@ -7753,8 +7943,8 @@
      "criterion": "고채도 픽셀 비율 ≤0.32 (네온 금지)",
      "source": "presets qc_thresholds.palette.sat_hi_frac_max",
      "status": "PASS",
-     "value": 0.006,
-     "detail": "sat_hi 0.006 (<=0.32)"
+     "value": 0.009,
+     "detail": "sat_hi 0.009 (<=0.32)"
     },
     {
      "id": "D1",
@@ -7850,10 +8040,10 @@
      "source": "QC 게이트(고장 판정)",
      "status": "PASS",
      "value": [
-      76.1,
-      75.6,
-      77.7,
-      77.2
+      80.0,
+      79.5,
+      81.4,
+      81.0
      ],
      "detail": "mean luma per sample"
     },
@@ -7864,8 +8054,8 @@
      "criterion": "연속 샘플 luma 차 ≤40, 국경 플리커 ≤0.20",
      "source": "rules.yaml border_flicker_rel_warn",
      "status": "PASS",
-     "value": 2.1,
-     "detail": "max luma delta 2.1 (<= 40.0)"
+     "value": 1.9,
+     "detail": "max luma delta 1.9 (<= 40.0)"
     },
     {
      "id": "E6",
@@ -8028,15 +8218,15 @@
      0.7
     ]
    },
-   "render_s": 2.99
+   "render_s": 3.75
   },
   {
    "case": "southchina/hook_pullout",
    "region": "southchina",
    "variant": "hook_pullout",
-   "still": "/workspace/tmp_ggt/batch/stills/southchina_hook_pullout.png",
+   "still": "/workspace/work/batch_out/stills/southchina_hook_pullout.png",
    "span_deg": 6.5,
-   "plate_z": 8,
+   "plate_z": 6,
    "items": [
     {
      "id": "A1",
@@ -8085,8 +8275,8 @@
      "criterion": "면적 보존 0.985~1.015, 스무딩으로 늘어난 겹침 ≤40px²/1kpx, 최대 편차 ≤2.5px",
      "source": "spline_polygon.spline_qc (Chaikin 3.9% 수축·10.5px² 겹침 대체)",
      "status": "PASS",
-     "value": 1.0,
-     "detail": "area 1.0-1.00013, overlap+0.0px2/kpx, dev 0.56px"
+     "value": 0.9964,
+     "detail": "area 0.9964-1.00722, overlap+1.51px2/kpx, dev 1.47px"
     },
     {
      "id": "B2",
@@ -8095,8 +8285,8 @@
      "criterion": "지도 영역 Laplacian std ≥ 8.0 (납작 2D 판정선)",
      "source": "qc_side_by_side.compare_pair flat_2d_map(<8 vs ref ≥12)",
      "status": "PASS",
-     "value": 22.3,
-     "detail": "lap_std [22.3, 25.97, 25.51] (min 8.0)"
+     "value": 22.09,
+     "detail": "lap_std [22.09, 25.91, 27.4] (min 8.0)"
     },
     {
      "id": "B3",
@@ -8105,8 +8295,8 @@
      "criterion": "판 메타에 speckle 정리 기록이 있고, 남은 소형 성분 ≤20개",
      "source": "prep_terrain_borders.clean_speckles (PR #16 검수 462개 지적)",
      "status": "PASS",
-     "value": 1003,
-     "detail": "islands_removed=1003 sea_holes=2555"
+     "value": 1500,
+     "detail": "islands_removed=1500 sea_holes=1816"
     },
     {
      "id": "B5",
@@ -8126,7 +8316,17 @@
      "source": "multi_plate.UPSCALE_CAP / BORDER_PX_BOUNDS_1080",
      "status": "PASS",
      "value": 2.0,
-     "detail": "measured border stroke 2.0px (bounds 0.8-4.5); plate upscale max 2.06x (cap 1.6)"
+     "detail": "measured border stroke 2.0px (bounds 0.8-4.5); plate upscale max 1.59x (cap 1.6)"
+    },
+    {
+     "id": "B6",
+     "cat": "B_terrain",
+     "title": "가로/세로 주기성 밴딩 없음 (Banding Index)",
+     "criterion": "BI = max(전폭 행/열 단차/2.0 luma, 주기성 단차 진폭/0.10 × 가시성(밝기 진폭/1.2)) ≤0.6 PASS, ≤1.0 WARN, >1.0 FAIL",
+     "source": "qc_checklist.banding_metrics — 합성 주입 캘리브레이션(2 luma 주기 밴딩 → BI 1.1, 2 luma 타일 단차 → BI 1.0), 30케이스 실측 0.03~0.78",
+     "status": "PASS",
+     "value": 0.02,
+     "detail": "BI 0.02 (주기 단차 0.0 luma / limit 2.0, 주기성 진폭 0.002 @ 24.6px / limit 0.1, 단차 후보 0개·최대 0.49 luma) (plate views BI [0.01, 0.02, 0.01])"
     },
     {
      "id": "C1",
@@ -8175,8 +8375,8 @@
      "criterion": "고채도 픽셀 비율 ≤0.32 (네온 금지)",
      "source": "presets qc_thresholds.palette.sat_hi_frac_max",
      "status": "PASS",
-     "value": 0.008,
-     "detail": "sat_hi 0.008 (<=0.32)"
+     "value": 0.01,
+     "detail": "sat_hi 0.010 (<=0.32)"
     },
     {
      "id": "D1",
@@ -8272,10 +8472,10 @@
      "source": "QC 게이트(고장 판정)",
      "status": "PASS",
      "value": [
-      80.5,
-      80.0,
-      82.7,
-      82.0
+      84.3,
+      83.8,
+      87.6,
+      86.5
      ],
      "detail": "mean luma per sample"
     },
@@ -8286,8 +8486,8 @@
      "criterion": "연속 샘플 luma 차 ≤40, 국경 플리커 ≤0.20",
      "source": "rules.yaml border_flicker_rel_warn",
      "status": "PASS",
-     "value": 2.7,
-     "detail": "max luma delta 2.7 (<= 40.0)"
+     "value": 3.8,
+     "detail": "max luma delta 3.8 (<= 40.0)"
     },
     {
      "id": "E6",
@@ -8325,9 +8525,9 @@
      "title": "줌 중 해상도·블러",
      "criterion": "모든 샘플에서 판 업스케일 ≤1.6배(캡), INTER_AREA 다운스케일만",
      "source": "multi_plate.plate_cap",
-     "status": "WARN",
-     "value": 2.06,
-     "detail": "plate upscale max 2.06x (cap 1.6)"
+     "status": "PASS",
+     "value": 1.59,
+     "detail": "plate upscale max 1.59x (cap 1.6)"
     },
     {
      "id": "H1",
@@ -8452,15 +8652,15 @@
      0.7
     ]
    },
-   "render_s": 3.3
+   "render_s": 3.78
   },
   {
    "case": "nile/wide_territory",
    "region": "nile",
    "variant": "wide_territory",
-   "still": "/workspace/tmp_ggt/batch/stills/nile_wide_territory.png",
+   "still": "/workspace/work/batch_out/stills/nile_wide_territory.png",
    "span_deg": 7.0,
-   "plate_z": 8,
+   "plate_z": 6,
    "items": [
     {
      "id": "A1",
@@ -8509,8 +8709,8 @@
      "criterion": "면적 보존 0.985~1.015, 스무딩으로 늘어난 겹침 ≤40px²/1kpx, 최대 편차 ≤2.5px",
      "source": "spline_polygon.spline_qc (Chaikin 3.9% 수축·10.5px² 겹침 대체)",
      "status": "PASS",
-     "value": 1.0,
-     "detail": "area 1.0-1.0, overlap+0.0px2/kpx, dev 1.23px"
+     "value": 0.99855,
+     "detail": "area 0.99855-1.00632, overlap+2.64px2/kpx, dev 1.39px"
     },
     {
      "id": "B2",
@@ -8519,8 +8719,8 @@
      "criterion": "지도 영역 Laplacian std ≥ 8.0 (납작 2D 판정선)",
      "source": "qc_side_by_side.compare_pair flat_2d_map(<8 vs ref ≥12)",
      "status": "PASS",
-     "value": 25.38,
-     "detail": "lap_std [25.38, 28.33, 26.79] (min 8.0)"
+     "value": 24.2,
+     "detail": "lap_std [24.2, 25.9, 25.86] (min 8.0)"
     },
     {
      "id": "B3",
@@ -8529,8 +8729,8 @@
      "criterion": "판 메타에 speckle 정리 기록이 있고, 남은 소형 성분 ≤20개",
      "source": "prep_terrain_borders.clean_speckles (PR #16 검수 462개 지적)",
      "status": "PASS",
-     "value": 598,
-     "detail": "islands_removed=598 sea_holes=337"
+     "value": 620,
+     "detail": "islands_removed=620 sea_holes=385"
     },
     {
      "id": "B5",
@@ -8550,7 +8750,17 @@
      "source": "multi_plate.UPSCALE_CAP / BORDER_PX_BOUNDS_1080",
      "status": "PASS",
      "value": 2.0,
-     "detail": "measured border stroke 2.0px (bounds 0.8-4.5); plate upscale max 4.53x (cap 1.6)"
+     "detail": "measured border stroke 2.0px (bounds 0.8-4.5); plate upscale max 1.46x (cap 1.6)"
+    },
+    {
+     "id": "B6",
+     "cat": "B_terrain",
+     "title": "가로/세로 주기성 밴딩 없음 (Banding Index)",
+     "criterion": "BI = max(전폭 행/열 단차/2.0 luma, 주기성 단차 진폭/0.10 × 가시성(밝기 진폭/1.2)) ≤0.6 PASS, ≤1.0 WARN, >1.0 FAIL",
+     "source": "qc_checklist.banding_metrics — 합성 주입 캘리브레이션(2 luma 주기 밴딩 → BI 1.1, 2 luma 타일 단차 → BI 1.0), 30케이스 실측 0.03~0.78",
+     "status": "PASS",
+     "value": 0.02,
+     "detail": "BI 0.02 (주기 단차 0.0 luma / limit 2.0, 주기성 진폭 0.002 @ 7.8px / limit 0.1, 단차 후보 0개·최대 0.58 luma) (plate views BI [0.0, 0.02, 0.02])"
     },
     {
      "id": "C1",
@@ -8696,10 +8906,10 @@
      "source": "QC 게이트(고장 판정)",
      "status": "PASS",
      "value": [
-      160.7,
-      160.8,
-      160.8,
-      160.6
+      161.7,
+      161.8,
+      161.8,
+      161.7
      ],
      "detail": "mean luma per sample"
     },
@@ -8710,8 +8920,8 @@
      "criterion": "연속 샘플 luma 차 ≤40, 국경 플리커 ≤0.20",
      "source": "rules.yaml border_flicker_rel_warn",
      "status": "PASS",
-     "value": 0.2,
-     "detail": "max luma delta 0.2 (<= 40.0)"
+     "value": 0.1,
+     "detail": "max luma delta 0.1 (<= 40.0)"
     },
     {
      "id": "E6",
@@ -8749,9 +8959,9 @@
      "title": "줌 중 해상도·블러",
      "criterion": "모든 샘플에서 판 업스케일 ≤1.6배(캡), INTER_AREA 다운스케일만",
      "source": "multi_plate.plate_cap",
-     "status": "WARN",
-     "value": 4.53,
-     "detail": "plate upscale max 4.53x (cap 1.6)"
+     "status": "PASS",
+     "value": 1.46,
+     "detail": "plate upscale max 1.46x (cap 1.6)"
     },
     {
      "id": "H1",
@@ -8873,15 +9083,15 @@
      0.7
     ]
    },
-   "render_s": 3.32
+   "render_s": 3.62
   },
   {
    "case": "nile/mid_route",
    "region": "nile",
    "variant": "mid_route",
-   "still": "/workspace/tmp_ggt/batch/stills/nile_mid_route.png",
+   "still": "/workspace/work/batch_out/stills/nile_mid_route.png",
    "span_deg": 6.5,
-   "plate_z": 8,
+   "plate_z": 7,
    "items": [
     {
      "id": "A1",
@@ -8930,8 +9140,8 @@
      "criterion": "면적 보존 0.985~1.015, 스무딩으로 늘어난 겹침 ≤40px²/1kpx, 최대 편차 ≤2.5px",
      "source": "spline_polygon.spline_qc (Chaikin 3.9% 수축·10.5px² 겹침 대체)",
      "status": "PASS",
-     "value": 1.0,
-     "detail": "area 1.0-1.0, overlap+0.0px2/kpx, dev 1.23px"
+     "value": 0.99993,
+     "detail": "area 0.99993-1.0, overlap+0.1px2/kpx, dev 1.07px"
     },
     {
      "id": "B2",
@@ -8940,8 +9150,8 @@
      "criterion": "지도 영역 Laplacian std ≥ 8.0 (납작 2D 판정선)",
      "source": "qc_side_by_side.compare_pair flat_2d_map(<8 vs ref ≥12)",
      "status": "PASS",
-     "value": 22.08,
-     "detail": "lap_std [22.08, 24.29, 25.34] (min 8.0)"
+     "value": 21.63,
+     "detail": "lap_std [21.63, 23.41, 24.33] (min 8.0)"
     },
     {
      "id": "B3",
@@ -8950,8 +9160,8 @@
      "criterion": "판 메타에 speckle 정리 기록이 있고, 남은 소형 성분 ≤20개",
      "source": "prep_terrain_borders.clean_speckles (PR #16 검수 462개 지적)",
      "status": "PASS",
-     "value": 598,
-     "detail": "islands_removed=598 sea_holes=337"
+     "value": 668,
+     "detail": "islands_removed=668 sea_holes=167"
     },
     {
      "id": "B5",
@@ -8972,6 +9182,16 @@
      "status": "PASS",
      "value": 2.0,
      "detail": "measured border stroke 2.0px (bounds 0.8-4.5); plate upscale max 1.59x (cap 1.6)"
+    },
+    {
+     "id": "B6",
+     "cat": "B_terrain",
+     "title": "가로/세로 주기성 밴딩 없음 (Banding Index)",
+     "criterion": "BI = max(전폭 행/열 단차/2.0 luma, 주기성 단차 진폭/0.10 × 가시성(밝기 진폭/1.2)) ≤0.6 PASS, ≤1.0 WARN, >1.0 FAIL",
+     "source": "qc_checklist.banding_metrics — 합성 주입 캘리브레이션(2 luma 주기 밴딩 → BI 1.1, 2 luma 타일 단차 → BI 1.0), 30케이스 실측 0.03~0.78",
+     "status": "PASS",
+     "value": 0.01,
+     "detail": "BI 0.01 (주기 단차 0.0 luma / limit 2.0, 주기성 진폭 0.003 @ 9.5px / limit 0.1, 단차 후보 0개·최대 0.45 luma) (plate views BI [0.01, 0.01, 0.01])"
     },
     {
      "id": "C1",
@@ -9117,10 +9337,10 @@
      "source": "QC 게이트(고장 판정)",
      "status": "PASS",
      "value": [
-      160.9,
-      161.0,
-      160.8,
-      160.8
+      161.9,
+      162.0,
+      161.8,
+      161.9
      ],
      "detail": "mean luma per sample"
     },
@@ -9296,15 +9516,15 @@
      0.7
     ]
    },
-   "render_s": 3.39
+   "render_s": 4.14
   },
   {
    "case": "nile/tight_chokepoint",
    "region": "nile",
    "variant": "tight_chokepoint",
-   "still": "/workspace/tmp_ggt/batch/stills/nile_tight_chokepoint.png",
+   "still": "/workspace/work/batch_out/stills/nile_tight_chokepoint.png",
    "span_deg": 5.5,
-   "plate_z": 8,
+   "plate_z": 7,
    "items": [
     {
      "id": "A1",
@@ -9353,8 +9573,8 @@
      "criterion": "면적 보존 0.985~1.015, 스무딩으로 늘어난 겹침 ≤40px²/1kpx, 최대 편차 ≤2.5px",
      "source": "spline_polygon.spline_qc (Chaikin 3.9% 수축·10.5px² 겹침 대체)",
      "status": "PASS",
-     "value": 1.0,
-     "detail": "area 1.0-1.0, overlap+0.0px2/kpx, dev 1.23px"
+     "value": 0.99993,
+     "detail": "area 0.99993-1.0, overlap+0.1px2/kpx, dev 1.07px"
     },
     {
      "id": "B2",
@@ -9363,8 +9583,8 @@
      "criterion": "지도 영역 Laplacian std ≥ 8.0 (납작 2D 판정선)",
      "source": "qc_side_by_side.compare_pair flat_2d_map(<8 vs ref ≥12)",
      "status": "PASS",
-     "value": 21.63,
-     "detail": "lap_std [21.63, 23.79, 21.86] (min 8.0)"
+     "value": 20.16,
+     "detail": "lap_std [20.16, 21.95, 21.44] (min 8.0)"
     },
     {
      "id": "B3",
@@ -9373,8 +9593,8 @@
      "criterion": "판 메타에 speckle 정리 기록이 있고, 남은 소형 성분 ≤20개",
      "source": "prep_terrain_borders.clean_speckles (PR #16 검수 462개 지적)",
      "status": "PASS",
-     "value": 598,
-     "detail": "islands_removed=598 sea_holes=337"
+     "value": 668,
+     "detail": "islands_removed=668 sea_holes=167"
     },
     {
      "id": "B5",
@@ -9395,6 +9615,16 @@
      "status": "PASS",
      "value": 2.0,
      "detail": "measured border stroke 2.0px (bounds 0.8-4.5); plate upscale max 1.56x (cap 1.6)"
+    },
+    {
+     "id": "B6",
+     "cat": "B_terrain",
+     "title": "가로/세로 주기성 밴딩 없음 (Banding Index)",
+     "criterion": "BI = max(전폭 행/열 단차/2.0 luma, 주기성 단차 진폭/0.10 × 가시성(밝기 진폭/1.2)) ≤0.6 PASS, ≤1.0 WARN, >1.0 FAIL",
+     "source": "qc_checklist.banding_metrics — 합성 주입 캘리브레이션(2 luma 주기 밴딩 → BI 1.1, 2 luma 타일 단차 → BI 1.0), 30케이스 실측 0.03~0.78",
+     "status": "PASS",
+     "value": 0.01,
+     "detail": "BI 0.01 (주기 단차 0.0 luma / limit 2.0, 주기성 진폭 0.003 @ 10.0px / limit 0.1, 단차 후보 0개·최대 0.56 luma) (plate views BI [0.0, 0.0, 0.01])"
     },
     {
      "id": "C1",
@@ -9540,10 +9770,10 @@
      "source": "QC 게이트(고장 판정)",
      "status": "PASS",
      "value": [
-      163.1,
-      163.9,
-      161.8,
-      161.9
+      163.7,
+      164.5,
+      162.7,
+      162.7
      ],
      "detail": "mean luma per sample"
     },
@@ -9554,8 +9784,8 @@
      "criterion": "연속 샘플 luma 차 ≤40, 국경 플리커 ≤0.20",
      "source": "rules.yaml border_flicker_rel_warn",
      "status": "PASS",
-     "value": 2.2,
-     "detail": "max luma delta 2.2 (<= 40.0)"
+     "value": 1.8,
+     "detail": "max luma delta 1.8 (<= 40.0)"
     },
     {
      "id": "E6",
@@ -9717,15 +9947,15 @@
      0.7
     ]
    },
-   "render_s": 3.22
+   "render_s": 3.77
   },
   {
    "case": "nile/mid_number",
    "region": "nile",
    "variant": "mid_number",
-   "still": "/workspace/tmp_ggt/batch/stills/nile_mid_number.png",
+   "still": "/workspace/work/batch_out/stills/nile_mid_number.png",
    "span_deg": 6.0,
-   "plate_z": 8,
+   "plate_z": 7,
    "items": [
     {
      "id": "A1",
@@ -9774,8 +10004,8 @@
      "criterion": "면적 보존 0.985~1.015, 스무딩으로 늘어난 겹침 ≤40px²/1kpx, 최대 편차 ≤2.5px",
      "source": "spline_polygon.spline_qc (Chaikin 3.9% 수축·10.5px² 겹침 대체)",
      "status": "PASS",
-     "value": 1.0,
-     "detail": "area 1.0-1.0, overlap+0.0px2/kpx, dev 1.23px"
+     "value": 0.99993,
+     "detail": "area 0.99993-1.0, overlap+0.1px2/kpx, dev 1.07px"
     },
     {
      "id": "B2",
@@ -9784,8 +10014,8 @@
      "criterion": "지도 영역 Laplacian std ≥ 8.0 (납작 2D 판정선)",
      "source": "qc_side_by_side.compare_pair flat_2d_map(<8 vs ref ≥12)",
      "status": "PASS",
-     "value": 23.5,
-     "detail": "lap_std [23.52, 23.5, 24.22] (min 8.0)"
+     "value": 21.91,
+     "detail": "lap_std [21.91, 22.88, 23.39] (min 8.0)"
     },
     {
      "id": "B3",
@@ -9794,8 +10024,8 @@
      "criterion": "판 메타에 speckle 정리 기록이 있고, 남은 소형 성분 ≤20개",
      "source": "prep_terrain_borders.clean_speckles (PR #16 검수 462개 지적)",
      "status": "PASS",
-     "value": 598,
-     "detail": "islands_removed=598 sea_holes=337"
+     "value": 668,
+     "detail": "islands_removed=668 sea_holes=167"
     },
     {
      "id": "B5",
@@ -9816,6 +10046,16 @@
      "status": "PASS",
      "value": 2.0,
      "detail": "measured border stroke 2.0px (bounds 0.8-4.5); plate upscale max 1.53x (cap 1.6)"
+    },
+    {
+     "id": "B6",
+     "cat": "B_terrain",
+     "title": "가로/세로 주기성 밴딩 없음 (Banding Index)",
+     "criterion": "BI = max(전폭 행/열 단차/2.0 luma, 주기성 단차 진폭/0.10 × 가시성(밝기 진폭/1.2)) ≤0.6 PASS, ≤1.0 WARN, >1.0 FAIL",
+     "source": "qc_checklist.banding_metrics — 합성 주입 캘리브레이션(2 luma 주기 밴딩 → BI 1.1, 2 luma 타일 단차 → BI 1.0), 30케이스 실측 0.03~0.78",
+     "status": "PASS",
+     "value": 0.01,
+     "detail": "BI 0.01 (주기 단차 0.0 luma / limit 2.0, 주기성 진폭 0.002 @ 7.5px / limit 0.1, 단차 후보 0개·최대 0.74 luma) (plate views BI [0.01, 0.01, 0.01])"
     },
     {
      "id": "C1",
@@ -9961,10 +10201,10 @@
      "source": "QC 게이트(고장 판정)",
      "status": "PASS",
      "value": [
-      161.3,
-      161.5,
-      160.8,
-      160.9
+      162.2,
+      162.5,
+      161.8,
+      161.9
      ],
      "detail": "mean luma per sample"
     },
@@ -9975,8 +10215,8 @@
      "criterion": "연속 샘플 luma 차 ≤40, 국경 플리커 ≤0.20",
      "source": "rules.yaml border_flicker_rel_warn",
      "status": "PASS",
-     "value": 0.8,
-     "detail": "max luma delta 0.8 (<= 40.0)"
+     "value": 0.7,
+     "detail": "max luma delta 0.7 (<= 40.0)"
     },
     {
      "id": "E6",
@@ -10139,15 +10379,15 @@
      0.7
     ]
    },
-   "render_s": 2.98
+   "render_s": 3.92
   },
   {
    "case": "nile/hook_pullout",
    "region": "nile",
    "variant": "hook_pullout",
-   "still": "/workspace/tmp_ggt/batch/stills/nile_hook_pullout.png",
+   "still": "/workspace/work/batch_out/stills/nile_hook_pullout.png",
    "span_deg": 6.5,
-   "plate_z": 8,
+   "plate_z": 6,
    "items": [
     {
      "id": "A1",
@@ -10196,8 +10436,8 @@
      "criterion": "면적 보존 0.985~1.015, 스무딩으로 늘어난 겹침 ≤40px²/1kpx, 최대 편차 ≤2.5px",
      "source": "spline_polygon.spline_qc (Chaikin 3.9% 수축·10.5px² 겹침 대체)",
      "status": "PASS",
-     "value": 1.0,
-     "detail": "area 1.0-1.0, overlap+0.0px2/kpx, dev 1.23px"
+     "value": 0.99855,
+     "detail": "area 0.99855-1.00632, overlap+2.64px2/kpx, dev 1.39px"
     },
     {
      "id": "B2",
@@ -10206,8 +10446,8 @@
      "criterion": "지도 영역 Laplacian std ≥ 8.0 (납작 2D 판정선)",
      "source": "qc_side_by_side.compare_pair flat_2d_map(<8 vs ref ≥12)",
      "status": "PASS",
-     "value": 24.24,
-     "detail": "lap_std [24.24, 26.31, 26.95] (min 8.0)"
+     "value": 23.26,
+     "detail": "lap_std [23.26, 25.02, 25.48] (min 8.0)"
     },
     {
      "id": "B3",
@@ -10216,8 +10456,8 @@
      "criterion": "판 메타에 speckle 정리 기록이 있고, 남은 소형 성분 ≤20개",
      "source": "prep_terrain_borders.clean_speckles (PR #16 검수 462개 지적)",
      "status": "PASS",
-     "value": 598,
-     "detail": "islands_removed=598 sea_holes=337"
+     "value": 620,
+     "detail": "islands_removed=620 sea_holes=385"
     },
     {
      "id": "B5",
@@ -10237,7 +10477,17 @@
      "source": "multi_plate.UPSCALE_CAP / BORDER_PX_BOUNDS_1080",
      "status": "PASS",
      "value": 2.0,
-     "detail": "measured border stroke 2.0px (bounds 0.8-4.5); plate upscale max 2.06x (cap 1.6)"
+     "detail": "measured border stroke 2.0px (bounds 0.8-4.5); plate upscale max 1.55x (cap 1.6)"
+    },
+    {
+     "id": "B6",
+     "cat": "B_terrain",
+     "title": "가로/세로 주기성 밴딩 없음 (Banding Index)",
+     "criterion": "BI = max(전폭 행/열 단차/2.0 luma, 주기성 단차 진폭/0.10 × 가시성(밝기 진폭/1.2)) ≤0.6 PASS, ≤1.0 WARN, >1.0 FAIL",
+     "source": "qc_checklist.banding_metrics — 합성 주입 캘리브레이션(2 luma 주기 밴딩 → BI 1.1, 2 luma 타일 단차 → BI 1.0), 30케이스 실측 0.03~0.78",
+     "status": "PASS",
+     "value": 0.02,
+     "detail": "BI 0.02 (주기 단차 0.0 luma / limit 2.0, 주기성 진폭 0.003 @ 5.6px / limit 0.1, 단차 후보 0개·최대 0.86 luma) (plate views BI [0.01, 0.01, 0.02])"
     },
     {
      "id": "C1",
@@ -10383,10 +10633,10 @@
      "source": "QC 게이트(고장 판정)",
      "status": "PASS",
      "value": [
-      160.7,
-      160.7,
-      160.0,
-      160.6
+      161.7,
+      161.7,
+      161.2,
+      161.5
      ],
      "detail": "mean luma per sample"
     },
@@ -10397,8 +10647,8 @@
      "criterion": "연속 샘플 luma 차 ≤40, 국경 플리커 ≤0.20",
      "source": "rules.yaml border_flicker_rel_warn",
      "status": "PASS",
-     "value": 0.7,
-     "detail": "max luma delta 0.7 (<= 40.0)"
+     "value": 0.5,
+     "detail": "max luma delta 0.5 (<= 40.0)"
     },
     {
      "id": "E6",
@@ -10436,9 +10686,9 @@
      "title": "줌 중 해상도·블러",
      "criterion": "모든 샘플에서 판 업스케일 ≤1.6배(캡), INTER_AREA 다운스케일만",
      "source": "multi_plate.plate_cap",
-     "status": "WARN",
-     "value": 2.06,
-     "detail": "plate upscale max 2.06x (cap 1.6)"
+     "status": "PASS",
+     "value": 1.55,
+     "detail": "plate upscale max 1.55x (cap 1.6)"
     },
     {
      "id": "H1",
@@ -10563,13 +10813,13 @@
      0.7
     ]
    },
-   "render_s": 3.48
+   "render_s": 3.66
   },
   {
    "case": "andes/wide_territory",
    "region": "andes",
    "variant": "wide_territory",
-   "still": "/workspace/tmp_ggt/batch/stills/andes_wide_territory.png",
+   "still": "/workspace/work/batch_out/stills/andes_wide_territory.png",
    "span_deg": 7.0,
    "plate_z": 8,
    "items": [
@@ -10630,8 +10880,8 @@
      "criterion": "지도 영역 Laplacian std ≥ 8.0 (납작 2D 판정선)",
      "source": "qc_side_by_side.compare_pair flat_2d_map(<8 vs ref ≥12)",
      "status": "PASS",
-     "value": 21.75,
-     "detail": "lap_std [28.66, 22.75, 21.75] (min 8.0)"
+     "value": 21.87,
+     "detail": "lap_std [24.14, 21.87, 23.78] (min 8.0)"
     },
     {
      "id": "B3",
@@ -10640,8 +10890,8 @@
      "criterion": "판 메타에 speckle 정리 기록이 있고, 남은 소형 성분 ≤20개",
      "source": "prep_terrain_borders.clean_speckles (PR #16 검수 462개 지적)",
      "status": "PASS",
-     "value": 37,
-     "detail": "islands_removed=37 sea_holes=63"
+     "value": 33,
+     "detail": "islands_removed=33 sea_holes=75"
     },
     {
      "id": "B5",
@@ -10661,7 +10911,17 @@
      "source": "multi_plate.UPSCALE_CAP / BORDER_PX_BOUNDS_1080",
      "status": "PASS",
      "value": 2.0,
-     "detail": "measured border stroke 2.0px (bounds 0.8-4.5); plate upscale max 4.97x (cap 1.6)"
+     "detail": "measured border stroke 2.0px (bounds 0.8-4.5); plate upscale max 1.58x (cap 1.6)"
+    },
+    {
+     "id": "B6",
+     "cat": "B_terrain",
+     "title": "가로/세로 주기성 밴딩 없음 (Banding Index)",
+     "criterion": "BI = max(전폭 행/열 단차/2.0 luma, 주기성 단차 진폭/0.10 × 가시성(밝기 진폭/1.2)) ≤0.6 PASS, ≤1.0 WARN, >1.0 FAIL",
+     "source": "qc_checklist.banding_metrics — 합성 주입 캘리브레이션(2 luma 주기 밴딩 → BI 1.1, 2 luma 타일 단차 → BI 1.0), 30케이스 실측 0.03~0.78",
+     "status": "PASS",
+     "value": 0.1,
+     "detail": "BI 0.1 (주기 단차 0.0 luma / limit 2.0, 주기성 진폭 0.01 @ 107.9px / limit 0.1, 단차 후보 4개·최대 1.92 luma) (plate views BI [0.1, 0.0, 0.0])"
     },
     {
      "id": "C1",
@@ -10807,10 +11067,10 @@
      "source": "QC 게이트(고장 판정)",
      "status": "PASS",
      "value": [
-      100.2,
-      100.8,
-      59.8,
-      60.3
+      102.2,
+      103.0,
+      99.1,
+      100.2
      ],
      "detail": "mean luma per sample"
     },
@@ -10820,9 +11080,9 @@
      "title": "플리커·플래시 없음",
      "criterion": "연속 샘플 luma 차 ≤40, 국경 플리커 ≤0.20",
      "source": "rules.yaml border_flicker_rel_warn",
-     "status": "WARN",
-     "value": 41.0,
-     "detail": "max luma delta 41.0 (<= 40.0)"
+     "status": "PASS",
+     "value": 3.9,
+     "detail": "max luma delta 3.9 (<= 40.0)"
     },
     {
      "id": "E6",
@@ -10860,9 +11120,9 @@
      "title": "줌 중 해상도·블러",
      "criterion": "모든 샘플에서 판 업스케일 ≤1.6배(캡), INTER_AREA 다운스케일만",
      "source": "multi_plate.plate_cap",
-     "status": "WARN",
-     "value": 4.97,
-     "detail": "plate upscale max 4.97x (cap 1.6)"
+     "status": "PASS",
+     "value": 1.58,
+     "detail": "plate upscale max 1.58x (cap 1.6)"
     },
     {
      "id": "H1",
@@ -10984,15 +11244,15 @@
      0.7
     ]
    },
-   "render_s": 3.17
+   "render_s": 3.77
   },
   {
    "case": "andes/mid_route",
    "region": "andes",
    "variant": "mid_route",
-   "still": "/workspace/tmp_ggt/batch/stills/andes_mid_route.png",
+   "still": "/workspace/work/batch_out/stills/andes_mid_route.png",
    "span_deg": 6.5,
-   "plate_z": 8,
+   "plate_z": 6,
    "items": [
     {
      "id": "A1",
@@ -11041,8 +11301,8 @@
      "criterion": "면적 보존 0.985~1.015, 스무딩으로 늘어난 겹침 ≤40px²/1kpx, 최대 편차 ≤2.5px",
      "source": "spline_polygon.spline_qc (Chaikin 3.9% 수축·10.5px² 겹침 대체)",
      "status": "PASS",
-     "value": 1.0,
-     "detail": "area 1.0-1.0, overlap+0.0px2/kpx, dev 0.0px"
+     "value": 0.99605,
+     "detail": "area 0.99605-1.00132, overlap+0.47px2/kpx, dev 1.23px"
     },
     {
      "id": "B2",
@@ -11051,8 +11311,8 @@
      "criterion": "지도 영역 Laplacian std ≥ 8.0 (납작 2D 판정선)",
      "source": "qc_side_by_side.compare_pair flat_2d_map(<8 vs ref ≥12)",
      "status": "PASS",
-     "value": 24.16,
-     "detail": "lap_std [24.16, 27.04, 28.38] (min 8.0)"
+     "value": 22.01,
+     "detail": "lap_std [22.01, 23.2, 23.97] (min 8.0)"
     },
     {
      "id": "B3",
@@ -11061,8 +11321,8 @@
      "criterion": "판 메타에 speckle 정리 기록이 있고, 남은 소형 성분 ≤20개",
      "source": "prep_terrain_borders.clean_speckles (PR #16 검수 462개 지적)",
      "status": "PASS",
-     "value": 37,
-     "detail": "islands_removed=37 sea_holes=63"
+     "value": 122,
+     "detail": "islands_removed=122 sea_holes=501"
     },
     {
      "id": "B5",
@@ -11083,6 +11343,16 @@
      "status": "PASS",
      "value": 2.0,
      "detail": "measured border stroke 2.0px (bounds 0.8-4.5); plate upscale max 1.58x (cap 1.6)"
+    },
+    {
+     "id": "B6",
+     "cat": "B_terrain",
+     "title": "가로/세로 주기성 밴딩 없음 (Banding Index)",
+     "criterion": "BI = max(전폭 행/열 단차/2.0 luma, 주기성 단차 진폭/0.10 × 가시성(밝기 진폭/1.2)) ≤0.6 PASS, ≤1.0 WARN, >1.0 FAIL",
+     "source": "qc_checklist.banding_metrics — 합성 주입 캘리브레이션(2 luma 주기 밴딩 → BI 1.1, 2 luma 타일 단차 → BI 1.0), 30케이스 실측 0.03~0.78",
+     "status": "PASS",
+     "value": 0.22,
+     "detail": "BI 0.22 (주기 단차 0.0 luma / limit 2.0, 주기성 진폭 0.022 @ 6.2px / limit 0.1, 단차 후보 4개·최대 1.48 luma) (plate views BI [0.21, 0.13, 0.22])"
     },
     {
      "id": "C1",
@@ -11228,10 +11498,10 @@
      "source": "QC 게이트(고장 판정)",
      "status": "PASS",
      "value": [
-      109.7,
-      110.7,
-      105.4,
-      106.8
+      111.7,
+      112.7,
+      107.3,
+      108.8
      ],
      "detail": "mean luma per sample"
     },
@@ -11242,8 +11512,8 @@
      "criterion": "연속 샘플 luma 차 ≤40, 국경 플리커 ≤0.20",
      "source": "rules.yaml border_flicker_rel_warn",
      "status": "PASS",
-     "value": 5.3,
-     "detail": "max luma delta 5.3 (<= 40.0)"
+     "value": 5.4,
+     "detail": "max luma delta 5.4 (<= 40.0)"
     },
     {
      "id": "E6",
@@ -11407,15 +11677,15 @@
      0.7
     ]
    },
-   "render_s": 3.02
+   "render_s": 3.78
   },
   {
    "case": "andes/tight_chokepoint",
    "region": "andes",
    "variant": "tight_chokepoint",
-   "still": "/workspace/tmp_ggt/batch/stills/andes_tight_chokepoint.png",
+   "still": "/workspace/work/batch_out/stills/andes_tight_chokepoint.png",
    "span_deg": 5.5,
-   "plate_z": 8,
+   "plate_z": 7,
    "items": [
     {
      "id": "A1",
@@ -11474,8 +11744,8 @@
      "criterion": "지도 영역 Laplacian std ≥ 8.0 (납작 2D 판정선)",
      "source": "qc_side_by_side.compare_pair flat_2d_map(<8 vs ref ≥12)",
      "status": "PASS",
-     "value": 22.77,
-     "detail": "lap_std [25.91, 22.77, 23.75] (min 8.0)"
+     "value": 21.44,
+     "detail": "lap_std [22.75, 21.44, 21.89] (min 8.0)"
     },
     {
      "id": "B3",
@@ -11484,8 +11754,8 @@
      "criterion": "판 메타에 speckle 정리 기록이 있고, 남은 소형 성분 ≤20개",
      "source": "prep_terrain_borders.clean_speckles (PR #16 검수 462개 지적)",
      "status": "PASS",
-     "value": 37,
-     "detail": "islands_removed=37 sea_holes=63"
+     "value": 47,
+     "detail": "islands_removed=47 sea_holes=44"
     },
     {
      "id": "B5",
@@ -11506,6 +11776,16 @@
      "status": "PASS",
      "value": 2.0,
      "detail": "measured border stroke 2.0px (bounds 0.8-4.5); plate upscale max 1.54x (cap 1.6)"
+    },
+    {
+     "id": "B6",
+     "cat": "B_terrain",
+     "title": "가로/세로 주기성 밴딩 없음 (Banding Index)",
+     "criterion": "BI = max(전폭 행/열 단차/2.0 luma, 주기성 단차 진폭/0.10 × 가시성(밝기 진폭/1.2)) ≤0.6 PASS, ≤1.0 WARN, >1.0 FAIL",
+     "source": "qc_checklist.banding_metrics — 합성 주입 캘리브레이션(2 luma 주기 밴딩 → BI 1.1, 2 luma 타일 단차 → BI 1.0), 30케이스 실측 0.03~0.78",
+     "status": "PASS",
+     "value": 0.22,
+     "detail": "BI 0.22 (주기 단차 0.0 luma / limit 2.0, 주기성 진폭 0.022 @ 11.7px / limit 0.1, 단차 후보 2개·최대 1.43 luma) (plate views BI [0.02, 0.13, 0.22])"
     },
     {
      "id": "C1",
@@ -11651,10 +11931,10 @@
      "source": "QC 게이트(고장 판정)",
      "status": "PASS",
      "value": [
-      115.7,
-      115.1,
-      115.1,
-      115.6
+      117.7,
+      116.8,
+      117.2,
+      117.7
      ],
      "detail": "mean luma per sample"
     },
@@ -11665,8 +11945,8 @@
      "criterion": "연속 샘플 luma 차 ≤40, 국경 플리커 ≤0.20",
      "source": "rules.yaml border_flicker_rel_warn",
      "status": "PASS",
-     "value": 0.6,
-     "detail": "max luma delta 0.6 (<= 40.0)"
+     "value": 0.9,
+     "detail": "max luma delta 0.9 (<= 40.0)"
     },
     {
      "id": "E6",
@@ -11828,15 +12108,15 @@
      0.7
     ]
    },
-   "render_s": 2.99
+   "render_s": 3.81
   },
   {
    "case": "andes/mid_number",
    "region": "andes",
    "variant": "mid_number",
-   "still": "/workspace/tmp_ggt/batch/stills/andes_mid_number.png",
+   "still": "/workspace/work/batch_out/stills/andes_mid_number.png",
    "span_deg": 6.0,
-   "plate_z": 8,
+   "plate_z": 6,
    "items": [
     {
      "id": "A1",
@@ -11885,8 +12165,8 @@
      "criterion": "면적 보존 0.985~1.015, 스무딩으로 늘어난 겹침 ≤40px²/1kpx, 최대 편차 ≤2.5px",
      "source": "spline_polygon.spline_qc (Chaikin 3.9% 수축·10.5px² 겹침 대체)",
      "status": "PASS",
-     "value": 1.0,
-     "detail": "area 1.0-1.0, overlap+0.0px2/kpx, dev 0.0px"
+     "value": 0.99605,
+     "detail": "area 0.99605-1.00132, overlap+0.47px2/kpx, dev 1.23px"
     },
     {
      "id": "B2",
@@ -11895,8 +12175,8 @@
      "criterion": "지도 영역 Laplacian std ≥ 8.0 (납작 2D 판정선)",
      "source": "qc_side_by_side.compare_pair flat_2d_map(<8 vs ref ≥12)",
      "status": "PASS",
-     "value": 22.89,
-     "detail": "lap_std [22.89, 25.4, 26.62] (min 8.0)"
+     "value": 21.46,
+     "detail": "lap_std [21.46, 22.51, 23.1] (min 8.0)"
     },
     {
      "id": "B3",
@@ -11905,8 +12185,8 @@
      "criterion": "판 메타에 speckle 정리 기록이 있고, 남은 소형 성분 ≤20개",
      "source": "prep_terrain_borders.clean_speckles (PR #16 검수 462개 지적)",
      "status": "PASS",
-     "value": 37,
-     "detail": "islands_removed=37 sea_holes=63"
+     "value": 122,
+     "detail": "islands_removed=122 sea_holes=501"
     },
     {
      "id": "B5",
@@ -11927,6 +12207,16 @@
      "status": "PASS",
      "value": 2.0,
      "detail": "measured border stroke 2.0px (bounds 0.8-4.5); plate upscale max 1.56x (cap 1.6)"
+    },
+    {
+     "id": "B6",
+     "cat": "B_terrain",
+     "title": "가로/세로 주기성 밴딩 없음 (Banding Index)",
+     "criterion": "BI = max(전폭 행/열 단차/2.0 luma, 주기성 단차 진폭/0.10 × 가시성(밝기 진폭/1.2)) ≤0.6 PASS, ≤1.0 WARN, >1.0 FAIL",
+     "source": "qc_checklist.banding_metrics — 합성 주입 캘리브레이션(2 luma 주기 밴딩 → BI 1.1, 2 luma 타일 단차 → BI 1.0), 30케이스 실측 0.03~0.78",
+     "status": "PASS",
+     "value": 0.19,
+     "detail": "BI 0.19 (주기 단차 0.0 luma / limit 2.0, 주기성 진폭 0.019 @ 10.3px / limit 0.1, 단차 후보 2개·최대 1.56 luma) (plate views BI [0.18, 0.19, 0.12])"
     },
     {
      "id": "C1",
@@ -12072,10 +12362,10 @@
      "source": "QC 게이트(고장 판정)",
      "status": "PASS",
      "value": [
-      113.1,
-      113.9,
-      109.2,
-      110.5
+      115.1,
+      116.0,
+      111.2,
+      112.5
      ],
      "detail": "mean luma per sample"
     },
@@ -12086,8 +12376,8 @@
      "criterion": "연속 샘플 luma 차 ≤40, 국경 플리커 ≤0.20",
      "source": "rules.yaml border_flicker_rel_warn",
      "status": "PASS",
-     "value": 4.7,
-     "detail": "max luma delta 4.7 (<= 40.0)"
+     "value": 4.8,
+     "detail": "max luma delta 4.8 (<= 40.0)"
     },
     {
      "id": "E6",
@@ -12250,15 +12540,15 @@
      0.7
     ]
    },
-   "render_s": 3.09
+   "render_s": 3.84
   },
   {
    "case": "andes/hook_pullout",
    "region": "andes",
    "variant": "hook_pullout",
-   "still": "/workspace/tmp_ggt/batch/stills/andes_hook_pullout.png",
+   "still": "/workspace/work/batch_out/stills/andes_hook_pullout.png",
    "span_deg": 6.5,
-   "plate_z": 8,
+   "plate_z": 6,
    "items": [
     {
      "id": "A1",
@@ -12307,8 +12597,8 @@
      "criterion": "면적 보존 0.985~1.015, 스무딩으로 늘어난 겹침 ≤40px²/1kpx, 최대 편차 ≤2.5px",
      "source": "spline_polygon.spline_qc (Chaikin 3.9% 수축·10.5px² 겹침 대체)",
      "status": "PASS",
-     "value": 1.0,
-     "detail": "area 1.0-1.0, overlap+0.0px2/kpx, dev 0.0px"
+     "value": 0.99605,
+     "detail": "area 0.99605-1.00132, overlap+0.47px2/kpx, dev 1.23px"
     },
     {
      "id": "B2",
@@ -12317,8 +12607,8 @@
      "criterion": "지도 영역 Laplacian std ≥ 8.0 (납작 2D 판정선)",
      "source": "qc_side_by_side.compare_pair flat_2d_map(<8 vs ref ≥12)",
      "status": "PASS",
-     "value": 22.7,
-     "detail": "lap_std [26.74, 28.09, 22.7] (min 8.0)"
+     "value": 21.56,
+     "detail": "lap_std [23.06, 23.64, 21.56] (min 8.0)"
     },
     {
      "id": "B3",
@@ -12327,8 +12617,8 @@
      "criterion": "판 메타에 speckle 정리 기록이 있고, 남은 소형 성분 ≤20개",
      "source": "prep_terrain_borders.clean_speckles (PR #16 검수 462개 지적)",
      "status": "PASS",
-     "value": 37,
-     "detail": "islands_removed=37 sea_holes=63"
+     "value": 122,
+     "detail": "islands_removed=122 sea_holes=501"
     },
     {
      "id": "B5",
@@ -12348,7 +12638,17 @@
      "source": "multi_plate.UPSCALE_CAP / BORDER_PX_BOUNDS_1080",
      "status": "PASS",
      "value": 2.0,
-     "detail": "measured border stroke 2.0px (bounds 0.8-4.5); plate upscale max 5.10x (cap 1.6)"
+     "detail": "measured border stroke 2.0px (bounds 0.8-4.5); plate upscale max 1.60x (cap 1.6)"
+    },
+    {
+     "id": "B6",
+     "cat": "B_terrain",
+     "title": "가로/세로 주기성 밴딩 없음 (Banding Index)",
+     "criterion": "BI = max(전폭 행/열 단차/2.0 luma, 주기성 단차 진폭/0.10 × 가시성(밝기 진폭/1.2)) ≤0.6 PASS, ≤1.0 WARN, >1.0 FAIL",
+     "source": "qc_checklist.banding_metrics — 합성 주입 캘리브레이션(2 luma 주기 밴딩 → BI 1.1, 2 luma 타일 단차 → BI 1.0), 30케이스 실측 0.03~0.78",
+     "status": "PASS",
+     "value": 0.31,
+     "detail": "BI 0.31 (주기 단차 0.0 luma / limit 2.0, 주기성 진폭 0.031 @ 7.4px / limit 0.1, 단차 후보 4개·최대 1.72 luma) (plate views BI [0.16, 0.31, 0.08])"
     },
     {
      "id": "C1",
@@ -12494,10 +12794,10 @@
      "source": "QC 게이트(고장 판정)",
      "status": "PASS",
      "value": [
-      103.1,
-      104.0,
-      100.2,
-      101.0
+      105.0,
+      106.0,
+      102.5,
+      103.2
      ],
      "detail": "mean luma per sample"
     },
@@ -12508,8 +12808,8 @@
      "criterion": "연속 샘플 luma 차 ≤40, 국경 플리커 ≤0.20",
      "source": "rules.yaml border_flicker_rel_warn",
      "status": "PASS",
-     "value": 3.8,
-     "detail": "max luma delta 3.8 (<= 40.0)"
+     "value": 3.5,
+     "detail": "max luma delta 3.5 (<= 40.0)"
     },
     {
      "id": "E6",
@@ -12547,9 +12847,9 @@
      "title": "줌 중 해상도·블러",
      "criterion": "모든 샘플에서 판 업스케일 ≤1.6배(캡), INTER_AREA 다운스케일만",
      "source": "multi_plate.plate_cap",
-     "status": "WARN",
-     "value": 5.1,
-     "detail": "plate upscale max 5.10x (cap 1.6)"
+     "status": "PASS",
+     "value": 1.6,
+     "detail": "plate upscale max 1.60x (cap 1.6)"
     },
     {
      "id": "H1",
@@ -12674,7 +12974,7 @@
      0.7
     ]
    },
-   "render_s": 3.1
+   "render_s": 4.18
   }
  ]
 }

@@ -44,6 +44,7 @@ import ggt_env as GE                 # noqa: E402
 import label_layout as LL            # noqa: E402
 import linework as LW                # noqa: E402
 import multi_plate as MP             # noqa: E402
+import region_plates as RP           # noqa: E402
 import qc_checklist as QC            # noqa: E402
 import render_event_test as R        # noqa: E402
 import vector_borders as VB          # noqa: E402
@@ -135,6 +136,64 @@ def ensure_case_plate(region: dict, spec: dict, plan, plates_dir: Path) -> Path 
     if r.returncode != 0 or not js.is_file():
         return None
     return js
+
+
+_COVER: dict[str, list[float]] = {}
+
+
+def region_samples(region: dict, presets: dict) -> list[tuple[float, float, float]]:
+    key = region["name"] + ":samples"
+    if key in _COVER:
+        return _COVER[key]
+    samples = []
+    for v in VARIANTS:
+        spec = build_spec(region, v, v[1])
+        plan = CP.build_event_camera_plan(spec, presets)
+        for t in np.arange(0.0, float(spec["duration"]) + 1e-9, 0.5):
+            lon, lat, span, _ = plan.evaluate(float(t))
+            samples.append((lon, lat, span))
+    _COVER[key] = samples
+    return samples
+
+
+def region_mid_box(region: dict, presets: dict) -> list[float]:
+    """Views too wide for z8 and too tight for z6 (7.4-14.8 deg across): the z7 coverage."""
+    return RP.need_box(region_samples(region, presets), max_span=14.8)
+
+
+def region_fine_box(region: dict, presets: dict) -> list[float]:
+    """Union of the views that still need z8 across this region's five variants.
+
+    Tiling the whole region at z8 costs 16 plates per region at high latitude (mercator
+    stretch); tiling only the tight-view coverage costs 2-6 and covers every case.
+    """
+    key = region["name"]
+    if key in _COVER:
+        return _COVER[key]
+    samples = []
+    for v in VARIANTS:
+        spec = build_spec(region, v, v[1])
+        plan = CP.build_event_camera_plan(spec, presets)
+        for t in np.arange(0.0, float(spec["duration"]) + 1e-9, 0.5):
+            lon, lat, span, _ = plan.evaluate(float(t))
+            samples.append((lon, lat, span))
+    _COVER[key] = RP.need_box(samples)
+    return _COVER[key]
+
+
+def _plate_covers(js: Path, plan, spec: dict, pad: float = 1.06) -> bool:
+    """True when the plate bbox holds every view of the camera path (used to pick the
+    border/spline source that actually contains the case)."""
+    b = json.loads(Path(js).read_text())["bbox"]
+    for t in np.arange(0.0, float(spec["duration"]) + 1e-9, 0.5):
+        lon, lat, span, _ = plan.evaluate(float(t))
+        hw = span * 0.5 * pad
+        hh = hw / (1080.0 / 1920.0) * pad
+        if not (b[0] <= lon - hw and b[2] >= lon + hw):
+            return False
+        if not (b[1] <= lat - hh and b[3] >= lat + hh):
+            return False
+    return True
 
 
 def ensure_plate(region: dict, z: int, out_dir: Path) -> Path | None:
@@ -373,22 +432,22 @@ def run_case(region, variant, plates_dir: Path, policy, presets, rules, index) -
     spec = build_spec(region, variant, variant[1])
     plan = CP.build_event_camera_plan(spec, presets)
     cam_qc = CP.validate_plan(plan, spec, presets)
-    plate_js = ensure_plate(region, 8, plates_dir)
+    # Same LOD ladder the production renderer loads: world z3 fallback, then the region's
+    # z6 plate, its z7 plate and its z8 tiles (region_plates). One plate per region left every
+    # wide or tight view outside its box and fell back to a 2.06x z7 upscale - the seven G2
+    # warnings this ladder removes.
+    ladder = RP.ensure_ladder(region, plates_dir, region.get("palette", "modern_geo"),
+                              fine_box=region_fine_box(region, presets),
+                              mid_box=region_mid_box(region, presets))
+    plate_js = next((p for p in reversed(ladder) if _plate_covers(p, plan, spec)),
+                    ladder[-1] if ladder else None)
     if plate_js is None:
         return {"case": f"{region['name']}/{vid}", "error": "plate unavailable"}
-    spec["plate_z"] = 8
-    # Same LOD ladder the production renderer loads: world z4 fallback + the regional z6/z8/z9
-    # plates. A stack with only the finest plate makes the fallback a 100x world upscale, which
-    # paints row/column banding across the frame (that is what the first tight still showed).
+    spec["plate_z"] = int(json.loads(Path(plate_js).read_text())["z"])
     world_js = ensure_plate({"name": "world", "bbox": [-180.0, -82.0, 180.0, 82.0],
                              "palette": "modern_geo"}, 4, plates_dir)
-    ladder = [world_js]
-    for zz in (6, 7, 8):
-        js = ensure_plate(region, zz, plates_dir)
-        if js and js not in ladder:
-            ladder.append(js)
-    stack = MP.PlateStack([p for p in ladder if p])
-    gj = Path(json.loads(plate_js.read_text())["smoothed_borders_geojson"])
+    stack = MP.PlateStack([p for p in [world_js, *ladder] if p])
+    gj = Path(json.loads(Path(plate_js).read_text())["smoothed_borders_geojson"])
     border_layer = VB.VectorBorderLayer([gj])
 
     times = [spec["duration"] * f for f in (0.12, 0.46, 0.84)]

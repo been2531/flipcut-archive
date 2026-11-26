@@ -151,24 +151,38 @@ class PlateStack:
         self.tints: dict[str, dict[str, np.ndarray]] = {}
 
     def add_tint(self, key: str, rings_lonlat: list[np.ndarray], bgr: tuple[int, int, int], alpha: float, feather_px: int = 0):
-        """Pre-bake a tinted copy of every plate (country highlight), optionally feathered."""
-        self.tints[key] = {}
-        for p in self.plates:
-            ih, iw = p["img"].shape[:2]
-            mask = np.zeros((ih, iw), dtype=np.float32)
-            for ring in rings_lonlat:
-                pts = np.array([self.geo_to_px(lon, lat, p) for lon, lat in ring], dtype=np.int32)
-                if len(pts) >= 3:
-                    cv2.fillPoly(mask, [pts], 1.0)
-            if feather_px > 0:
-                k = max(3, int(round(feather_px * (2 ** (p["z"] - 6)))) | 1)
-                mask = cv2.GaussianBlur(mask, (k, k), 0)
-            w = (mask * float(alpha))[..., None]
-            tint_img = np.clip(
-                p["img"].astype(np.float32) * (1.0 - w) + np.array(bgr, dtype=np.float32) * w,
-                0, 255,
-            ).astype(np.uint8)
-            self.tints[key][p["name"]] = tint_img
+        """Register a country tint. Copies are baked per plate on first use, not up front.
+
+        Pre-baking every plate for every tint cost 3 tints x 6 plates x 28 MB on an episode
+        ladder and was OOM-killed mid-render; lazily, only the plates a beat actually draws
+        with that tint are duplicated.
+        """
+        self._tint_specs = getattr(self, "_tint_specs", {})
+        self._tint_specs[key] = {"rings": rings_lonlat, "bgr": bgr, "alpha": alpha,
+                                 "feather_px": feather_px}
+        self.tints.setdefault(key, {})
+
+    def _bake_tint(self, key: str, p: dict) -> np.ndarray:
+        spec = self._tint_specs[key]
+        rings_lonlat, bgr = spec["rings"], spec["bgr"]
+        alpha, feather_px = spec["alpha"], spec["feather_px"]
+        cache = self.tints[key]
+        if p["name"] in cache:
+            return cache[p["name"]]
+        ih, iw = p["img"].shape[:2]
+        mask = np.zeros((ih, iw), dtype=np.float32)
+        for ring in rings_lonlat:
+            pts = np.array([self.geo_to_px(lon, lat, p) for lon, lat in ring], dtype=np.int32)
+            if len(pts) >= 3:
+                cv2.fillPoly(mask, [pts], 1.0)
+        if feather_px > 0:
+            k = max(3, int(round(feather_px * (2 ** (p["z"] - 6)))) | 1)
+            mask = cv2.GaussianBlur(mask, (k, k), 0)
+        w = (mask * float(alpha))[..., None]
+        tint_img = np.clip(p["img"].astype(np.float32) * (1.0 - w)
+                           + np.array(bgr, dtype=np.float32) * w, 0, 255).astype(np.uint8)
+        cache[p["name"]] = tint_img
+        return tint_img
 
     @staticmethod
     def geo_to_px(lon: float, lat: float, p: dict) -> tuple[float, float]:
@@ -177,7 +191,7 @@ class PlateStack:
     def _source_img(self, p: dict, tint: str | None, tint_w: float) -> tuple[np.ndarray, int]:
         src = p["img"]
         if tint and tint_w > 0:
-            timg = self.tints[tint][p["name"]]
+            timg = self._bake_tint(tint, p)
             src = timg if tint_w >= 1.0 else cv2.addWeighted(p["img"], 1.0 - tint_w, timg, tint_w, 0.0)
         pad_x = p["wrap_pad_x"]
         if pad_x > 0:

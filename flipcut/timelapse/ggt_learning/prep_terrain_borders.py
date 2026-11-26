@@ -34,6 +34,10 @@ CACHE_DEM = DATA_DIR / "cache_dem"
 DEFAULT_SHP = DATA_DIR / "ne_admin0" / "ne_10m_admin_0_countries.shp"
 
 TERRARIUM_URL = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"
+# Rings smaller than this (px^2 at plate resolution) are drawn with the simplified outline
+# instead of a spline: their perimeter dominates their area, so smoothing them loses 2-3% of
+# the area - and at <=1500 px^2 the shape does not change on screen.
+SMALL_ISLET_PX2 = 1500.0
 
 PALETTES = {
     "modern_geo": {
@@ -443,6 +447,8 @@ def main():
                     help="gaussian sigma on land elevation before shading (removes 1m terraces)")
     ap.add_argument("--sea-smooth", type=float, default=2.0,
                     help="gaussian sigma on sea elevation before shading (removes ETOPO1 block edges)")
+    ap.add_argument("--sea-relief", type=float, default=None,
+                    help="override seabed hillshade strength (default: sea_relief_for_zoom(z))")
     ap.add_argument("--jpeg-quality", type=int, default=98,
                     help="plate JPEG quality; 95+ keeps 4:4:4 chroma (4:2:0 blocks show at 4x upscale)")
     args = ap.parse_args()
@@ -480,8 +486,8 @@ def main():
     mid_lat = 0.5 * (lat0 + lat1)
     pixel_res_m = 156543.03392 * math.cos(math.radians(mid_lat)) / (2 ** args.z)
     hs = multi_hillshade(elev_shade, pixel_res_m=pixel_res_m, z_exag=2.6)
-    hillshade_base = render_hypsometric_hillshade(elev_shade, hs, args.palette,
-                                                  sea_relief=sea_relief_for_zoom(args.z))
+    sea_relief = sea_relief_for_zoom(args.z) if args.sea_relief is None else float(args.sea_relief)
+    hillshade_base = render_hypsometric_hillshade(elev_shade, hs, args.palette, sea_relief=sea_relief)
 
     # Load and project polygons into plate pixel coordinates
     raw_geoms = load_geoms_in_bbox(args.polygons, tuple(args.bbox))
@@ -506,8 +512,16 @@ def main():
         if gp.is_empty:
             continue
         raw_px.append((nm, gp))
-        simp_px.append((nm, SP.simplify_geom(gp, args.simplify_px)))
-        gs = smooth_territory_px(gp, simplify_px=args.simplify_px, subdiv=args.chaikin_iters)
+        simp = SP.simplify_geom(gp, args.simplify_px)
+        simp_px.append((nm, simp))
+        # A ring under SMALL_ISLET_PX2 has more perimeter than area, so a spline through its
+        # vertices loses 2-3% of its area (panama side: a 744 px2 UK islet held at 0.974, below
+        # the 0.985 bound). Those rings keep the simplified outline instead of being splined -
+        # the shape is unchanged at that size and the area stays exact.
+        if gp.area < SMALL_ISLET_PX2:
+            gs = simp
+        else:
+            gs = smooth_territory_px(gp, simplify_px=args.simplify_px, subdiv=args.chaikin_iters)
         smooth_px.append((nm, gs))
         gs_ll = shp_transform(to_lonlat, gs)
         # emit border rings without the bbox cut lines (they are not real borders)
@@ -561,7 +575,7 @@ def main():
         "speckles": speck,
         "seam_stitch": seam,
         "dem_smooth_sigma": {"land": args.dem_smooth, "sea": args.sea_smooth},
-        "sea_relief_at_plate": round(sea_relief_for_zoom(args.z), 3),
+        "sea_relief_at_plate": round(sea_relief, 3),
         "jpeg_quality": args.jpeg_quality,
         # graded against the simplified ring: the spline's own area/deviation, not simplify's
         "spline_qc": SP.spline_qc(SP.compute_metrics(simp_px, smooth_px)),
