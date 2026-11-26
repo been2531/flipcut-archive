@@ -1,7 +1,29 @@
 # assets_docu — 다큐 실사 공용 에셋 뱅크
 
 2026-11-23. `안 1 지도 + 발판·기둥 없는 실사 비율 다큐 에셋` 확정 방향의 유닛 뱅크.
-MP4 렌더·GitHub 푸시 없음. **96종 · 512×512 RGBA · alpha halo 0.0000 (신규 16종 포함 전 항목)**.
+MP4 렌더·GitHub 푸시 없음. **116종 · 512×512 RGBA · alpha halo 0.0000 (116/116 전 항목)**.
+
+- **2026-11-26 v7 — CC0 실사 VFX 판 폭발 (현재)**: 폭발·화구 5세트를 **CC0 1.0 실사 VFX 플립북**
+  (Unity Labs Paris · Houdini 저작, `assets_docu/fx/cc0/`) 원료로 다시 만들었다. 손으로 그린
+  난류·털·구멍(v4~v6)을 폐기하고, 화구는 `Explosion02HD` 프레임의 알파·찢긴 테를 그대로 쓰고
+  흰 김 고리는 같은 판을 방사 줌 블러로 늘려 고리로 자른 것이다 — 구멍과 덩이가 코드가 아니라
+  실제 연기에서 온다. 원료 17종(폭발 6·화구 4·구름 4·잔깃 2·연기 기둥 1)을 모두 보관하며
+  출처 URL·라이선스는 [fx/cc0/SOURCE.md](fx/cc0/SOURCE.md) 와 `manifest.json` 의 `fx_v7_sources`
+  에 기록했다. 상업 이용·수정·재배포 허용, 저작자 표시 불필요(CC0).
+  합격선은 `docu_fx2.V7_GATE` (화구 반경 5 % · 고리 반경 6 % · 고리 불투명도 0.14 · 코어색 Δ12 ·
+  찢긴 구멍 · 불티 · 실루엣 변동계수) 이고 `python3 docu_fx2.py --check` 가 프레임마다 판정한다.
+- **2026-11-26 v5 — 실사 마스터 합성 폭발 (폐기)**:: 폭발·화구 6세트를 수학 도장 대신
+  **90° 탑다운 실사 마스터 텍스처** 베이스로 다시 만들었다. 마스터 원판 3장은
+  `assets_docu/fx/masters/` 에 함께 보관되어 0원 환경에서도 재실행된다. 아래
+  [v5](#v5--실사-마스터-합성-폭발-2026-11-26) 참고.
+- **2026-11-26 v3 — Coggnize 1:1 대조 업그레이드**: FX 9세트를 전부 **절차 생성**으로 다시 그렸고
+  (`docu_fx2.py`), 핀 투영·메달리온 테·소재 톤을 다듬었다. v2 의 'AI 키프레임 1장 확대' 방식은 폐기.
+  아래 [v3](#v3--coggnize-11-대조-업그레이드-2026-11-26) 참고.
+- **2026-11-26 v2 보강 6군 17종 + 핀·점 교체 3종** — 90° 핀 2·점 1(교체), 단기 항공기 4,
+  현대 랜드마크 3, Top-down 컷아웃 4, 메달리온 빈 판 2, FX 4세트(30프레임).
+  동시에 기존 96종의 `foot`·`pivot`·`view`·`use` 메타를 픽셀에서 재측정해 재기입했다.
+  아래 [v2 보강 6군](#v2-보강-6군-2026-11-26) 참고.
+- **국기 3종**(예멘·이란·이스라엘, PR #18) 포함.
 
 - **2026-11-25 FX·마커·화살표·크기 컷아웃 5팩 16종** 추가 — 폭발·연기 시퀀스 42프레임,
   지도 핀 3, 공격 화살표 2색(몸통 타일+화살촉), 크기 비교 컷아웃 4.
@@ -58,6 +80,9 @@ MP4 렌더·GitHub 푸시 없음. **96종 · 512×512 RGBA · alpha halo 0.0000 
 | `../docu_marker_cut.py` | 3D 핀 2 + 점 마커 + 크기 컷아웃 4 (실루엣 정리·실척 메타) |
 | `../docu_pack5_sheet.py` | `downloads/assets_docu_fx_pack_sheet.png` · `assets_docu_arrow_tile_test.png` |
 | `../docu_bank.py` | manifest id 병합 공용 헬퍼 (다른 팩 id 보존) |
+| `../docu_pack6.py` · `../docu_fx_blast.py` | v2 보강 6군 생성기 (핀·항공기·랜드마크·컷아웃·메달리온 / FX 4세트) |
+| `../docu_align.py` · `../docu_bank_qc.py` | foot·피벗 전수 정합 / 납품 계약 검증 게이트 |
+| `../docu_pack6_sheet.py` | `downloads/assets_docu_v2_props_sheet.png` · `assets_docu_v2_fx_sheet.png` |
 
 ## 재생성
 
@@ -298,6 +323,289 @@ AI 실루엣의 계단 픽셀을 외곽선 단순화 + 4× 슈퍼샘플로 다�
 | `downloads/assets_docu_fx_pack_sheet.png` | 5세트 프레임 스트립(지도색) + 체크보드 대표컷 + 핀·점·화살표 + 컷아웃 4 + 동일 배율 비교 + QC |
 | `downloads/assets_docu_arrow_tile_test.png` | 빨강·파랑 3×/6× 이어붙임 + 접합부·화살촉 1:1 확대 + 접합 오차 수치 |
 
+## v2 보강 6군 (2026-11-26)
+
+GGT 브리프(우선순위 1~6)를 한 번에 받아 만든 묶음. 생성 3모듈 + 검증 2모듈 + 시트 1모듈이고,
+핀·점·메달리온은 **AI 생성이 아니라 벡터로 직접 그렸다**(색·꼭짓점·슬롯을 픽셀 단위로 보장해야
+하는 물건이라 생성에 맡기면 규격이 흔들린다).
+
+| 군 | id | 구성 | view | 비고 |
+|---|---|---|---|---|
+| 핀 (교체) | `marker_pin_red_docu` · `marker_pin_white_docu` | 192×300 · 꼭짓점 = foot | 90° | 액센트 빨강 (228,68,52) / 크림 (248,244,230), 그림자 없음 |
+| 점 (교체) | `marker_dot_docu` | 105×105 원판 | 90° | 앵커 = 원판 하단, 베이크 그림자 제거 |
+| 단기 항공기 | `unit_fighter_jet_docu` · `unit_tu95_bomber_docu` · `unit_flying_missile_single_docu` · `unit_fpv_drone_single_docu` | 470×332 · 464×470 · 420×212 · 233×260 | 90° 정수리 | 기수 +X, 편대 아님 |
+| 현대 랜드마크 | `landmark_bab_el_mandeb_port_docu` · `landmark_pentagon_building_docu` · `landmark_kijongdong_village_docu` | 470×319 · 470×463 · 470×409 | 90° 정수리 | 항만·오각 관청·선전 마을 |
+| Top-down 컷아웃 | `cutout_{burj_khalifa,eiffel_tower,statue_liberty,football_pitch}_topdown_docu` | 470×416 · 470×466 · 460×470 · 470×304 | 90° 평면 | `scale_group=size_compare` |
+| 메달리온 빈 판 | `medallion_plate_red_docu` · `medallion_plate_blue_docu` | 329×443 | 정면(0°) | 팔각·헤어라인·이름 바·드롭섀도, 초상 슬롯 비움 |
+| FX | `fx_flash_core_docu`(6f) · `fx_shock_ring_docu`(8f) · `fx_fireball_docu`(8f) · `fx_mushroom_small_docu`(8f) | 30프레임 | 90° | pivot [256,256] · 셰이크 없음 |
+
+### 핀을 그린 이유
+
+생성에 맡기면 액센트 색이 (228,68,52)에서 벗어나고 꼭짓점이 한 픽셀에 오지 않는다.
+90° 지도 핀은 결국 평면 도형이므로 4× 슈퍼샘플 벡터로 그렸다 — 머리 원 + 접선 두 변의 물방울꼴,
+위-왼쪽 주광의 세로 그라데이션, 안쪽 원판, 림 안쪽 소프트 오클루전. 그림자는 베이크하지 않고
+(`base=0`) 지도 모듈이 타원 접지 그림자를 그린다.
+
+*(v3에서 핀 실루엣이 물방울 → 90° 원판으로 바뀌었다 — 아래 [v3](#v3--coggnize-11-대조-업그레이드-2026-11-26) 참고.)*
+
+점 마커는 원판 **하단**이 앵커다(브리프의 foot 규약). 원판을 좌표에 정확히 중심 두고 싶은 모듈은
+`visual_center`(= [256, 488 − fit/2])를 쓰면 된다.
+
+### 컷아웃의 px_per_m — 평면에서는 '발자국'이 기준이다
+
+정면 컷아웃의 `px_per_m`은 높이로 나눴지만, 위에서 본 스프라이트에서 탑의 높이는 보이지 않는다.
+그래서 v2 컷아웃은 **발자국(평면) 스팬**으로 나누고 `footprint_m`과 그 출처를 함께 적는다.
+
+| id | footprint_m | 출처 | px_per_m |
+|---|---|---|---|
+| `cutout_burj_khalifa_topdown_docu` | 158.3 × 147.5 | OSM way 446646206 (탑+포디엄 외곽, 실측) | 2.969 |
+| `cutout_eiffel_tower_topdown_docu` | 125 × 125 | toureiffel.paris — 기부 정사각 125 m | 3.760 |
+| `cutout_statue_liberty_topdown_docu` | 96.5 × 96.1 | OSM way 32965412 (11각 성채 Fort Wood, 실측) | 4.767 |
+| `cutout_football_pitch_topdown_docu` | 105 × 68 | FIFA 경기장 규격 | 4.476 |
+
+`real_height_m`(828 / 330 / 93 / —)은 참고용으로 남기지만 `px_per_m`의 분모가 아니다.
+부르즈 할리파는 **탑 자체의 기부 폭이 공식 자료에 수치로 공개돼 있지 않아**(SOM·공식 구조 기록은
+3.7 m 래프트 두께와 12,500 m³ 콘크리트만 준다) OSM 건물 폴리곤 외곽을 실측해 썼다 — 이 값에는
+포디엄이 포함된다. 탑만의 Y 평면 폭을 쓰려면 치수 도면이 필요하다.
+
+### 정직하게 남긴 것
+
+- **기존 96종은 여전히 3/4 부감 스프라이트다.** 이번 90° 작업은 신규 항목에만 적용했고,
+  기존 유닛·랜드마크의 `view_deg`는 45(명목값, `view_note`에 "생성 당시 각도 미기록")로 적었다.
+  90° 정수리로 다시 그리는 것은 별도 렌더 작업이다.
+- `landmark_pentagon_building_docu`는 실물 펜타곤의 복제가 아닌 **익명의 오각 관청 매스**다(상표·로고 없음).
+- `fx_mushroom_small_docu`는 v2까지 90° 평면 판독이었으나 **v3에서 3/4 원근(35°)으로 교체**했다(정직 메타).
+  90° 도넛은 버섯구름으로 읽히지 않는다는 판단이다.
+- `fx_shock_ring_docu`는 AI 프레임 없이 거리장으로 그렸다(반지름 ±2.2 % 극좌표 fBm 변조, 폭 10→2.4 px,
+  알파 (1−p³)). `fx_flash_core_docu`도 같은 이유로 그렸다 — 빛은 매팅된 물체가 아니다.
+
+### 모듈
+
+| 경로 | 역할 |
+|---|---|
+| `../docu_pack6.py` | 핀·점·메달리온 드로잉 + 항공기·랜드마크·컷아웃 생성·배치 (`--gen` / `--check` / `--id`) |
+| `../docu_fx_blast.py` | FX 4세트 (flash·ring 드로잉, fireball·mushroom 합성) |
+| `../docu_align.py` | 뱅크 전수 foot/피벗 정합 + 메타 재기입 + 고립 마젠타 잔점 제거 |
+| `../docu_bank_qc.py` | 납품 계약 검증 게이트 (픽셀에서 다시 측정) |
+| `../docu_pack6_sheet.py` | `downloads/assets_docu_v2_props_sheet.png` · `assets_docu_v2_fx_sheet.png` |
+
+```bash
+python3 docu_pack6.py --gen      # 결손 raw 만 생성
+python3 docu_pack6.py            # matte → 배치 → manifest 병합
+python3 docu_fx_blast.py         # FX 4세트 프레임 + manifest
+python3 docu_align.py            # foot/pivot/view/use 전수 정합
+python3 docu_bank_qc.py          # 계약 검증 (실패 시 exit 2)
+python3 docu_pack6_sheet.py      # 검수 시트 2장
+```
+
+### 정합 규약 (v2에서 확정)
+
+    foot = (잉크 bbox 중심 x, 마지막 잉크 행 + 1)  →  [256, 488]
+
+- 픽셀 인덱스 487 행이 마지막 잉크면 그 스프라이트는 y = 488 선에 서 있다.
+- 배치는 **정수 이동만** 한다(리샘플 없음) — 그래서 잉크 중심 x 오차는 최대 0.5 px이다.
+- `qc.measured_foot_y` / `measured_foot_x` / `center_err_px` / `ground_hint_y`(질량 기반 옛 접지선)를
+  함께 적는다. `pivot_mode`는 `foot`(기본) · `left-center`/`base-center`(화살표) · `center`(FX)뿐이다.
+- 2026-11-26 이전 매니페스트는 `docu_assets.build()`의 질량 기반 ground line과 알파 하단이 섞여 있었다
+  (예: `unit_persia_docu` foot=[256,425], 실제 알파 하단 487). 이제 정의는 하나다.
+
+
+## v3 — Coggnize 1:1 대조 업그레이드 (2026-11-26)
+
+레퍼런스: `@coggnize` 「Japan Surrendered For Something Far More Terrifying Than Nukes!」 실제 재생 프레임
+(1:00 히로시마·나가사키 지도 폭발, 0:16 항모, 0:31·0:41 메달리온·금지 표지) + `ggt_template/QA/refs/ref4_dive_t8.50.jpg`.
+캡처본은 `downloads/coggnize_ref_*.png` 에 남겼다.
+
+### 왜 다시 그렸나
+
+v2 FX 는 **AI 키프레임 1장을 극좌표로 늘린** 것이라, 프레임이 커져도 실루엣·내부 텍스처가 그대로였다
+(같은 콜리플라워 테두리가 확대될 뿐). Coggnize 프레임과 나란히 놓으면 구조가 다르다:
+
+| 층 | Coggnize | v2 | v3 |
+|---|---|---|---|
+| 바닥 그을음 | 폭발 아래 지도가 검붉게 죽는다 | 없음 (밝은 지도 위에 얹힘) | `scorch` 층 (alpha 0.36~0.46, 얼룩 윤곽) |
+| 방사 섬유 | 각도마다 길이가 다른 흰 연기 줄기 | 원 하나 / 흐린 원판 | `streak_profile` 340~760가닥 + 각도별 reach |
+| 화구 | 크림 심 + 호박 덩어리 + 짙은 균열 | 대칭 카툰 불꽃 스티커 | 6단 온도 램프 + domain warp + crack/plate |
+| 잔광 | 폭발이 지도를 밝힌다 | 없음 | `add_light` 글로우 (화구 위 마스킹) |
+| 연기 | 불이 죽은 뒤에도 계속 퍼진다 | 회색 덩어리가 사라짐 | billow smoke 2겹 + 풍하 드리프트 |
+
+### 무엇이 바뀌었나
+
+| id | 프레임 | view | 변경점 |
+|---|---|---|---|
+| `fx_explosion_small_docu` | 8 → **10f** 12fps | 90° | 절차 생성 (그을음·섬유·화구·연기) |
+| `fx_explosion_medium_docu` | 8 → **12f** | 90° | 동일, 잔연 longer |
+| `fx_explosion_large_docu` | 10 → **14f** | 90° | 넓은 그을음 + 가장 긴 잔연 |
+| `fx_fireball_docu` | 8f | 90° | 근접 화구 — 크림 패치 + 녹는 테두리 |
+| `fx_flash_core_docu` | 6f | 90° | 별 플레어 제거 → 부드러운 번짐 + 바닥 광 |
+| `fx_shock_ring_docu` | 8f | 90° | 가는 와이어 원 → 폭 있는 먼지 띠(gaussian band) |
+| `fx_smoke_oil_docu` | 8 → **12f** 10fps | 90° | 두 겹 billow + 풍하 드리프트 |
+| `fx_smoke_dust_docu` | 8 → **12f** | 90° | 옅은 회백 연기 |
+| `fx_mushroom_small_docu` | 8 → **12f** | **3/4 35°** | 90° 도넛 → 기둥·캡·지면 링·그림자 (`map_ok: false`) |
+
+프롭:
+- `marker_pin_*` — 물방울(옆모습) → **90° 원판 압정**: 돔 셰이딩, 금속 칼라 링, 가운데 바늘 점.
+  앵커 규약은 `marker_dot_docu` 와 같다(원판 **하단** = foot 488, `visual_center` = [256, 488−fit/2]).
+- `medallion_plate_*` — 2px 짙은 테 + 크림 명판 바 + 중성 리세스 슬롯(Coggnize 판 톤).
+- 항공기·랜드마크·컷아웃 — `_surface_finish`: 대비 +10 %, 상단광, 테두리 AO, 마젠타 잔여 정리,
+  옅은 잔여 알파(< 0.12) 0 처리(지도 위 사각 베일 제거).
+
+### 모듈
+
+| 경로 | 역할 |
+|---|---|
+| `../docu_fx2.py` | **FX v3 엔진 + 9세트 빌더** (`--id` / `--check`). 프레임의 유일한 소유자 |
+| `../docu_fx2_test.py` | 실제 지형 플레이트 위 모션 테스트 → `downloads/assets_docu_v3_fx_test.mp4` + 0.25 s 스트립 |
+| `../docu_fx2_sheet.py` | `assets_docu_v3_fx_sheet.png` · `assets_docu_v3_props_sheet.png` · `assets_docu_coggnize_compare_sheet.png` |
+| `../docu_fx.py` · `../docu_fx_blast.py` | v2 경로. **v3가 소유한 세트는 건너뛴다**(회귀 방지 가드) |
+
+```bash
+python3 docu_fx2.py                 # 9세트 전부 재생성 + manifest 병합
+python3 docu_fx2.py --id fx_explosion_medium_docu
+python3 docu_fx2.py --check
+python3 docu_fx2_test.py            # MP4 + 밀집 스트립
+python3 docu_fx2_sheet.py           # 시트 3종
+python3 docu_bank_qc.py --quiet     # 116종 0 실패
+```
+
+### 남은 갭 (정직하게)
+
+- Coggnize 의 흰 섬유 띠는 **더 불투명하고 날카롭다**. v3 는 반투명 층이라 붉은 영토 위에서
+  분홍빛으로 뜬다(비교 시트 ①의 3·4번 컷). 실사 클로즈업 컷에는 아직 한 단계 부족하다.
+- 화구 내부의 크림 패치·균열은 512 정지 프레임에서는 보이지만, 지도 위 300~500 px 로 줄면 뭉개진다.
+- `fx_mushroom_small_docu` 는 3/4 원근이라 **90° 순수 지도형 컷에는 쓰지 않는다**(`map_ok: false`).
+- v3 는 전부 드로잉이라 AI 키프레임이 없다 — `raw` 필드는 `null`, `source` 에 절차 생성이라고 적었다.
+
+
+## v4 — 시간축 실측 + 모듈화 + 필수 프롭 6종 (2026-11-26)
+
+v3 는 형태는 맞췄지만 **초 단위 시간축이 추정**이었고, Grok 봇이 어떤 세트를 쓸지 고르는
+규칙이 문서에만 있었다. v4 는 셋을 끝낸다: ① 실제 영상 프레임 스텝 실측 ② 선택 헬퍼 모듈화
+③ 홍해·현대 지정학에 실제로 빠져 있던 프롭.
+
+### ① 실측 — Coggnize 0:58~1:04 를 30 fps 로 한 프레임씩
+
+플레이어를 멈추고 `currentTime` 을 1/30 초씩 옮겨 **화구 마스크의 면적·반경·중심색**을
+매 프레임 쟀다(브라우저 캔버스 → 픽셀 통계). 소스는 30 fps(프레임 간격 0.0333 s)이고
+팝은 60.45 s, 최대 반경은 +0.80 s, 컷은 +2.05 s.
+
+| 시각(팝 후) | 화구 반경 / 최대 | 중심색 | 관찰 |
+|---|---|---|---|
+| +0.00 s | 0.31 | 254,196,139 | **섬광 프레임 없음** — 첫 프레임부터 이미 크림 덩어리 |
+| +0.07 s | 0.37 | 254,190,131 | 솜다발 링이 함께 나타난다 |
+| +0.18 s | 0.54 | 253,196,131 | |
+| +0.38 s | 0.79 | 251,182,118 | |
+| +0.52 s | 0.94 | 250,175,102 | |
+| +0.80 s | **1.00** | 249,162,79 | 최대 반경 |
+| +1.25 s | 0.98 | 247,157,71 | 크러스트가 짙어지고 균열이 벌어진다 |
+| +1.65 s | 0.95 | 245,148,56 | |
+| +2.05 s | — | 242,142,47 | 카메라 줌아웃과 함께 **컷** — 알파 페이드 없음 |
+
+- **연기 전환 없음**: 폭발이 죽어 연기가 되는 구간이 없다. 마지막까지 불덩어리이고 그대로 잘린다.
+- **그을음**: 화구를 감싸는 얇고 짙은 고리(0.40~0.60 R)만 남고, 넓은 갈색 구름은 없다.
+- 이 실측값이 `docu_fx2._EXPAND` · `_COOL` 표에 그대로 들어가고, 프레임 번호가 아니라
+  **팝 후 경과 초**로 성장·냉각을 계산한다(`expand_curve` / `cool_curve`).
+
+### ② 무엇이 바뀌었나
+
+| id | 프레임 | fps | duration | 변경 |
+|---|---|---|---|---|
+| `fx_explosion_small_docu` | 16f | 12 | 1330 ms | 꽃잎 화구 + 근흑 크러스트 + 솜뭉치 링, 연기 0 |
+| `fx_explosion_medium_docu` | 24f | 12 | **2000 ms** | 실측 0.80 s 팽창 · 2.0 s 냉각 유지 · 컷 |
+| `fx_explosion_large_docu` | 26f | 12 | 2170 ms | 가장 넓은 솜 반경 + 긴 냉각 |
+| `fx_explosion_cinematic_docu` | 24f | 12 | 2000 ms | **대안 변형** — 그을음·발광 강화(교체 아님) |
+| `fx_fireball_docu` | 16f | 12 | 1330 ms | 근접용 — 화구 1.14배 |
+| `fx_debris_spark_docu` | 10f | 15 | 667 ms | **대안 변형** — 섬광 + 방사 스파크 + 파편 |
+
+그리기 방식이 바뀐 곳:
+- `layer_fire` — 구형 셰이딩 폐기. **꽃잎(로브) 덩어리**를 각도 프로파일로 그리고 골은 비워
+  크러스트가 드러나게 했다(실측 3× 확대에서 보이던 짙은 균열). 화구 반경 0.40 R · 크러스트 0.40~0.60 R.
+- `layer_spray` — 테이퍼 바늘 → **둥근 솜뭉치(puff) 다발** 세 겹(0.42~1.00 R) + 가는 털.
+  spoke 34/42/26, 모서리는 위-왼쪽 밝고 아래-오른쪽 회색(실측 232~255 아이보리).
+- `layer_soot_ring` — 새 층. 화구에 밀착한 짙은 적갈색 고리(0.34~0.70 R). 넓은 갈색 그을음
+  구름(`layer_scorch`)은 폭발 세트에서 기본 0 이다.
+- `compose_blast` 기본값 — `smoke_dens=0`, `scorch=0`, `ember=False`: 원본에 없는 것을 얹지 않는다.
+
+### ③ 신규 프롭 6종 (Red Sea · 현대 지정학)
+
+| id | 종류 | view | pivot | 왜 필요했나 |
+|---|---|---|---|---|
+| `badge_warning_ring_docu` | marker | 90° | center | 통항 금지·봉쇄 표식 — 뱅크에 금지/경고 기호가 아예 없었다 |
+| `marker_target_ring_docu` | marker | 90° | center | 표적 지정 리티클 — 핀으로는 '조준'을 표현할 수 없다 |
+| `unit_oil_tanker_topdown_docu` | naval_trade | 90° | foot | 기존 VLCC 는 3/4 뿐 — 90° 평면 지도에 세울 수 없었다 |
+| `unit_container_ship_topdown_docu` | naval_trade | 90° | foot | 홍해 우회·공급망 차단 컷 |
+| `unit_sam_battery_topdown_docu` | military | 90° | foot | 방공망 전개도 (기존 3/4) |
+| `unit_radar_site_topdown_docu` | military | 90° | foot | 조기경보·탐지 (기존 3/4) |
+
+배지·조준 링은 **벡터로 그렸다**(`docu_pack7.py`, 4× 슈퍼샘플). 반지름과 45° 슬래시가
+정확해야 어떤 크기로 줄여도 기호로 읽히기 때문이다. 함정·방공 4종은 AI 생성 후
+`matte → defringe → _surface_finish` 로 다큐 톤을 입혔다.
+
+### ④ `docu_selector.py` — Grok 봇이 import 해서 쓰는 0토큰 선택기
+
+`assets_docu/` 안에 있고 `manifest.json` 만 읽는다(모델 호출·토큰 0). 렌더러/플래너는
+자기 모듈에서 그대로 import 해 id 하드코딩을 없앤다.
+
+```python
+from docu_selector import select_fx, select_sequence, select_prop, plan, selftest
+
+hit = select_fx("airstrike", scale="medium", map_bg="red")
+# id, frames(24개 파일), fps 12, duration_ms 2000, hold_from_frame 10,
+# pivot [256,256], anchor 'center', draw_px 336, timeline{...}, why
+
+for it in select_sequence("airstrike", "large", with_flash=True, with_ring=True):
+    ...   # 그리는 순서: 섬광 → 폭발 → 압력 링
+
+p = select_prop("oil tanker", view="top-down")
+box = plan(hit, x=640, y=820, map_zoom=1.0)   # 화면 좌상단·크기까지 계산
+selftest()                                     # manifest·실파일 전수 검증
+```
+
+**선택 규칙** (`FX_TABLE` · `PROP_RULES` 에 그대로 적혀 있다):
+
+| 입력 | 선택 |
+|---|---|
+| event `airstrike`/`bombing`/`shelling`/`missile_hit`/`naval_hit` | small→`fx_explosion_small` · medium→`_medium` · large→`_large` |
+| event `close_up` | `fx_fireball_docu` (화구가 주인공인 클로즈 컷) |
+| event `impact` | `fx_debris_spark_docu` (폭발 직후 파편) |
+| event `ignition` / `pressure_wave` | `fx_flash_core` / `fx_shock_ring` — **원본에는 없으니 연출용으로만** |
+| event `oil_fire` / `collapse` / `nuke` | `fx_smoke_oil` / `fx_smoke_dust` / `fx_mushroom_small` |
+| `scale` | small ≤140 px · medium ≤300 px · large >300 px (숫자를 넣으면 자동 환산) |
+| `map_bg='bright'` (위성·사막) | blast 계열이면 `fx_explosion_cinematic_docu` (대비 +45 %) |
+| `map_bg='dark'` / `'red'` | 기본 세트 — 실측 붉은 영토(176,34,28) 위에서도 크림 화구가 읽힌다 |
+| 프롭 질의 | `tanker`→90° 유조선 · `container`→90° 컨테이너선 · `sam`→방공 포대 · `radar`→레이더 · `warning`→금지 배지 · `target`→조준 링 |
+
+`selftest()` 는 12 이벤트 × 3 규모 × 3 지도밝기 = 108 조합 + 프롭 규칙 19개를 돌려
+**id 실재 · fps/duration_ms/pivot 일치 · 프레임 파일 실재 · hold 인덱스 · plan 기하**를 확인한다.
+
+### 모듈
+
+| 경로 | 역할 |
+|---|---|
+| `../docu_fx2.py` | FX v4 엔진 + 11세트 (실측 시간축 소유) |
+| `../docu_pack7.py` | 신규 프롭 6종 (벡터 2 + AI 4) |
+| `docu_selector.py` | **Grok 봇용 선택 헬퍼** (`--test` 로 자체 검증) |
+| `../docu_bank_qc.py` | 뱅크 QC 게이트 (124종) |
+| `../docu_fx2_sheet.py` | FX·프롭·비교 시트 3종 |
+| `../docu_fx2_test.py` | 지도 위 8초 모션 테스트 MP4 + 0.25 s 스트립 |
+
+```bash
+python3 docu_fx2.py                    # 11세트 재생성 + manifest 병합
+python3 docu_pack7.py                  # 신규 프롭 6종
+python3 docu_fx2_test.py                # downloads/assets_docu_v4_fx_test.mp4 + _strip.png
+python3 docu_fx2_sheet.py               # v4 시트 3종
+python3 docu_bank_qc.py --quiet         # 124종 0 실패
+python3 assets_docu/docu_selector.py --test   # 선택기 0 실패
+```
+
+### 남은 갭 (정직하게)
+
+- 솜뭉치는 원본의 **털 결**보다 성기다: 원본은 가는 실오라기 + 회색 음영이 겹쳐 털처럼 보이는데,
+  v4 는 원(둥근 덩어리)을 찍어 붙여 경계가 또렷하다. 실루엣·색·시간축은 맞았고 **미세 질감**에서 갈린다.
+- 화구 내부 균열은 512 정지 프레임에서는 보이지만 지도 위 300~500 px 로 줄면 얕아진다.
+- 원본 폭발은 **카메라 줌인과 함께** 커진다. v4 는 스프라이트 고유 시간축만 담았고
+  줌은 렌더러 몫이다(`shake=False` 유지).
+
 ## 스타일 블록
 
 모든 프롬프트가 공유하는 문장(`docu_assets.STYLE`):
@@ -314,7 +622,15 @@ AI 실루엣의 계단 픽셀을 외곽선 단순화 + 4× 슈퍼샘플로 다�
 
 ## QC
 
-- `halo_ratio` 0.0000 (80/80), 모서리 알파 0, `base=0` 80/80
+- `halo_ratio` 0.0000 (124/124), 모서리 알파 0, `base=0` 124/124
+- 2026-11-26 v4: `docu_bank_qc.py` 게이트 통과 — **124종 0 실패 · 0 경고**. FX 11세트 프레임 전부 halo 0,
+  신규 6종(배지·조준 링·90° 함정·방공) 전부 `512×512 RGBA` · corner alpha 0 · `halo_ratio 0.0000`.
+  `pivot_mode "center"` 는 이제 **fx 와 marker(지도 오버레이)** 둘 다 허용한다 — 배지·조준 링은
+  한 점을 가리키는 장치라 발밑(foot) 기준이 성립하지 않는다(`docu_bank_qc.check()` 참조).
+- 2026-11-26 v2: `docu_bank_qc.py` 게이트 통과 — 116종 전 항목 `512×512 RGBA` · corner alpha 0 ·
+  halo 0.0000 · foot 모드 103/103 `measured_foot_y=488` · 잉크 중심 x 오차 ≤ 0.5 px ·
+  bbox/size/figure_h 재측정 일치 · FX 30프레임 전부 halo 0 · 밝은 마젠타 잔점 0
+  (`out_docu/docu_bank_qc.json` · `docu_align_qc.json` · `docu_pack6_qc.json` · `docu_fx_blast_qc.json`)
 - 2026-11-25 신규 16종: `halo_ratio` 0.0000 (시퀀스 42프레임 포함 58파일 전부),
   `key_max` ≤ 0.008(마젠타 성분 2 level 이하), `corner_alpha` 0.000, 화살표 접합 Δ 0.000 (2·5·10배),
   화살촉 접합 틈 0px — `out_docu/docu_fx_qc.json` · `docu_arrow_qc.json` · `docu_marker_cut_qc.json`
@@ -330,6 +646,56 @@ AI 실루엣의 계단 픽셀을 외곽선 단순화 + 4× 슈퍼샘플로 다�
   사도행전 항해용 **소형 범선**, 계시록 환상용 **상징 유닛**. 필요해지면 SPECS에 한 줄씩 추가하면 된다.
 - `marker_spaceport_docu`는 유닛이 아니라 시설이다. 콘크리트 apron은 발사대의 실제 지반이며
   미니어처 받침대가 아니다(지도에서는 시설 마커로 쓴다).
+
+
+## v5 — 실사 마스터 합성 폭발 (2026-11-26)
+
+v4.1 은 형태를 절차로 그렸기 때문에, 16× 로 확대하면 바깥 고리가 여전히 **민들레/성게 털**
+(균일한 방사 실오라기)로 읽히고 화구가 **납작한 보로노이 판**으로 보였다. v5 는 그 두 층을
+수학이 아니라 **실사 마스터 텍스처**로 바꾼다.
+
+### 마스터 원판 (생성 · `generated`)
+
+| 파일 | 무엇 | 출처 |
+|---|---|---|
+| `fx/masters/master_fire.png` | 90° 탑다운 용융 화구 (마토한 주황 덩어리, 크림 하이라이트, 짙은 골) | 이 워크스페이스에서 image model 로 생성 (2026-11-26) |
+| `fx/masters/master_smoke.png` | 90° 탑다운 흰 연기 고리 (쿠뮬러스 덩어리, 성긴 가장자리) | 위와 같음 |
+| `fx/masters/master_fur.png` | 방사 섬유 결 (고리 안쪽 털 질감) | 위와 같음 |
+
+- 라이선스: **Generated for this workspace — no third-party asset licence.** 원판을 저장소에
+  함께 커밋했으므로 외부 서비스 없이 `python3 docu_fx2.py` 만으로 재생성된다.
+- 레퍼런스 영상(`@coggnize`)의 프레임 픽셀은 **쓰지 않는다**. 마스터는 새로 생성했고,
+  레퍼런스에서는 **색 분포·비율·시간축만 실측**해 상수로 옮겼다.
+
+### 합성 방식 (`docu_fx2.py`)
+
+1. **음영만 받는다** — 마스터는 luma 음영 필드로만 쓰고, 색은 실측 팔레트로 다시 입힌다.
+   `FIRE_QS`/`FIRE_COLS` = Coggnize t60.90 화구 중심 r<1.05R 의 **휘도 분위수별 평균색**
+   (0% (131,56,49) … 50% (247,175,108) … 100% (251,205,160)). 분위 전이(quantile transfer)라
+   화구 색 분포가 원본과 같아진다.
+2. **연기 고리** — `master_smoke` 를 1.0~2.1 Rf 로 반경 재배치하고 `master_fur` 로 결을 얹는다.
+   안쪽은 이어지고 바깥으로 갈수록 섬유 틈으로 끊긴다(실측 고리의 성김).
+3. **크러스트 테** — 화구 실루엣 바깥 2~5 px 에 들쭉날쭉한 近黑 띠를 따로 그린다. 흰 연기와
+   화구가 칼로 자른 듯 맞닿던 v4 의 경계가 '눌러앉은 탄 자국'이 된다.
+4. **시간축** — 실측 팽창 곡선(0.00 s 0.31 → +0.80 s 1.00)을 **전체 반경**에 적용해 작게
+   터져 커지고, 냉각 곡선이 화구를 짙은 주황으로 끌어내린다. 알파 페이드는 0(컷).
+5. **블룸** — 화구 빛이 연기로 번지는 가산광. 화구 픽셀은 건드리지 않는다.
+
+### 검증
+
+- `docu_fx2.py --check` 11세트 전부 `halo 0.0000 · key_max ≤ 0.0196`
+- `docu_bank_qc.py` **124 assets · failures 0 · warnings 0**
+- `docu_selector.py --test` 124 assets · events 12 · failures 0 / `docu_pack7.py --check` 6 checked
+- 마스터 원판 포함 재생성: `python3 docu_fx2.py` (약 2분, 마스터 3장을 읽는다)
+- 대조 시트: `downloads/assets_docu_coggnize_compare_sheet.png` (①실제 0.15 s ↔ ②v5 동일 시간축
+  ③구조 ④남은 갭)
+
+### 남은 갭 (정직하게)
+
+- 원본은 720p 영상 압축이라 고리가 더 뭉개지고, 화구 덩이는 원본 쪽이 조금 더 크고 평평하다.
+  v5 는 마스터의 셀 결이 살아 있어 확대하면 화구가 조금 더 **알갱이처럼** 보인다.
+- 흰 고리의 불투명도는 원본보다 조금 높다(원본은 붉은 지도가 더 비친다).
+- 실루엣·색 분포·시간축·크러스트 경계는 맞췄고, 남은 차이는 질감/해상도 차이다.
 
 
 ## 국기 3종 (Wikimedia public domain, 2026-11-25)
