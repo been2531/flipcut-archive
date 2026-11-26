@@ -78,7 +78,7 @@ CHECKLIST: list[dict] = [
      "source": "multi_plate.UPSCALE_CAP / BORDER_PX_BOUNDS_1080"},
     {"id": "B6", "cat": "B_terrain", "title": "가로/세로 주기성 밴딩 없음 (Banding Index)",
      "criterion": "BI = max(전폭 행/열 단차/2.0 luma, 주기성 단차 진폭/0.10 × 가시성(밝기 진폭/1.2)) ≤0.6 PASS, ≤1.0 WARN, >1.0 FAIL",
-     "source": "qc_checklist.banding_metrics — 합성 주입 캘리브레이션(2 luma 주기 밴딩 → BI 1.1, 2 luma 타일 단차 → BI 1.0), 현재 판 바닥값 BI≤0.46"},
+     "source": "qc_checklist.banding_metrics — 합성 주입 캘리브레이션(2 luma 주기 밴딩 → BI 1.1, 2 luma 타일 단차 → BI 1.0), 30케이스 실측 0.03~0.78"},
     # ---------------- C. assets / linework ----------------
     {"id": "C1", "cat": "C_assets_linework", "title": "측정선이 얇은 GGT 클래스",
      "criterion": "측정선 전체 두께 ≤5.0px (코어 2.2±0.8), 기존 10px 케이싱 대체",
