@@ -866,6 +866,17 @@ def layer_flash_star(p, R, seed, rays=5):
 # 화구의 휘도 분위별 색). 마스터 원판은 저장소에 함께 보관하므로 0원/무료
 # 환경에서도 그대로 재실행된다.
 MASTER_DIR = FXDIR / "masters"
+MASTER_PROVENANCE = {
+    "note": "폭발·화구 v5 실사 마스터 원판 — 이 워크스페이스에서 image model 로 생성, 제3자 에셋 라이선스 없음",
+    "license": "generated",
+    "generated_at": "2026-11-26",
+    "role": "음영 필드로만 사용하고 색은 Coggnize 실측 팔레트(FIRE_QS/FIRE_COLS)로 다시 입힌다",
+    "files": [
+        {"file": "assets_docu/fx/masters/master_fire.png", "use": "90° 탑다운 용융 화구", "origin": "generated (image model, this workspace)"},
+        {"file": "assets_docu/fx/masters/master_smoke.png", "use": "90° 탑다운 흰 연기 고리(쿠뮬러스)", "origin": "generated (image model, this workspace)"},
+        {"file": "assets_docu/fx/masters/master_fur.png", "use": "방사 섬유 결(고리 안쪽 털 질감)", "origin": "generated (image model, this workspace)"},
+    ],
+}
 _MASTER_CACHE: dict = {}
 _MASTER_INFO: dict = {}
 
@@ -1689,7 +1700,7 @@ def main() -> None:
         print(f"\n{len(entries)} sets checked · failures {bad}")
         sys.exit(2 if bad else 0)
 
-    rep = merge_entries(entries)
+    rep = merge_entries(entries, top={"fx_masters": MASTER_PROVENANCE})
     print(f"manifest: {rep['total']} assets (+{len(rep['added'])} new, {len(rep['replaced'])} replaced)")
     (HERE / "out_docu").mkdir(exist_ok=True)
     (HERE / "out_docu" / "docu_fx2_qc.json").write_text(
