@@ -2202,6 +2202,8 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--id", default="")
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--qc-only", action="store_true",
+                    help="디스크의 프레임을 그대로 읽어 QC·게이트만 다시 재고 리포트를 갱신")
     ap.add_argument("--probe", action="store_true")
     ap.add_argument("--still", default="")
     ap.add_argument("--p", type=float, default=0.33)
@@ -2219,11 +2221,23 @@ def main() -> None:
         print("still:", out, "idx", idx)
         return
 
-    entries, bad, report = [], [], {}
+    qc_path = HERE / "out_docu" / "docu_fx2_qc.json"
+    prev = {}
+    if qc_path.exists():
+        try:
+            prev = json.loads(qc_path.read_text(encoding="utf-8")).get("report") or {}
+        except Exception:
+            prev = {}
+    entries, bad, report = [], [], dict(prev)
     for spec in SPECS:
         if a.id and spec["id"] != a.id:
             continue
-        frames, qcs = build_one(spec, write=not (a.check or a.probe))
+        if a.qc_only:
+            frames = [Image.open(FXDIR / spec["folder"] / f"frame_{i:02d}.png").convert("RGBA")
+                      for i in range(spec["n"])]
+            qcs = [frame_qc(f) for f in frames]
+        else:
+            frames, qcs = build_one(spec, write=not (a.check or a.probe))
         e = set_entry(spec, qcs)
         entries.append(e)
         report[spec["id"]] = dict(frames=len(frames), halo=[q["halo_ratio"] for q in qcs],
@@ -2258,7 +2272,7 @@ def main() -> None:
 
     rep = merge_entries(entries, top={"fx_v8_sources": V7_PROVENANCE})
     print(f"manifest: {rep['total']} assets (+{len(rep['added'])} new, {len(rep['replaced'])} replaced)")
-    (HERE / "out_docu").mkdir(exist_ok=True)
+    qc_path.parent.mkdir(exist_ok=True)
     (HERE / "out_docu" / "docu_fx2_qc.json").write_text(
         json.dumps(dict(report=report, manifest=rep), ensure_ascii=False, indent=1), encoding="utf-8")
     if bad:

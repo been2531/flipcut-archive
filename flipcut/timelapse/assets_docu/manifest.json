@@ -7640,6 +7640,2392 @@
    }
   },
   {
+   "id": "fx_explosion_small_docu",
+   "ko": "소형 피격 폭발 (16프레임 · 1.33 s)",
+   "era": "any",
+   "category": "fx",
+   "style": "docu",
+   "style_variant": "coggnize_1to1",
+   "file": "assets_docu/fx/explosion_small/frame_08.png",
+   "poster_index": 8,
+   "frames": [
+    "assets_docu/fx/explosion_small/frame_00.png",
+    "assets_docu/fx/explosion_small/frame_01.png",
+    "assets_docu/fx/explosion_small/frame_02.png",
+    "assets_docu/fx/explosion_small/frame_03.png",
+    "assets_docu/fx/explosion_small/frame_04.png",
+    "assets_docu/fx/explosion_small/frame_05.png",
+    "assets_docu/fx/explosion_small/frame_06.png",
+    "assets_docu/fx/explosion_small/frame_07.png",
+    "assets_docu/fx/explosion_small/frame_08.png",
+    "assets_docu/fx/explosion_small/frame_09.png",
+    "assets_docu/fx/explosion_small/frame_10.png",
+    "assets_docu/fx/explosion_small/frame_11.png",
+    "assets_docu/fx/explosion_small/frame_12.png",
+    "assets_docu/fx/explosion_small/frame_13.png",
+    "assets_docu/fx/explosion_small/frame_14.png",
+    "assets_docu/fx/explosion_small/frame_15.png"
+   ],
+   "frame_count": 16,
+   "fps": 12,
+   "duration_ms": 1333,
+   "loop": false,
+   "seq": "pop→expand(0.8s)→cooled hold",
+   "canvas": [
+    512,
+    512
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": null,
+   "base": 0,
+   "pivot": [
+    256,
+    256
+   ],
+   "pivot_mode": "center",
+   "align": "center",
+   "bbox": [
+    136,
+    130,
+    382,
+    379
+   ],
+   "size": [
+    246,
+    249
+   ],
+   "fit": 264,
+   "view": "top-down 90°",
+   "view_deg": 90,
+   "map_ok": true,
+   "shake": false,
+   "shake_note": "no camera shake baked in — renderer keeps the camera locked",
+   "use": "포격·피격의 작은 타격점 — 지도 위 최소 폭발",
+   "note": "v8: 원판 반경 프로파일 피팅(0.80 Rog 덮임률 0.51) · 화구 균열 살림 · CC0 실사 판",
+   "recommended_for": null,
+   "timeline": {
+    "pop_s": 0.0,
+    "flash_frames": 0,
+    "expand_s": 1.05,
+    "peak_s": 1.05,
+    "hold_from_s": 1.1,
+    "smoke_s": null,
+    "fade_s": null,
+    "fades": false,
+    "life_s": 1.33
+   },
+   "hold_from_frame": 13,
+   "prompt": null,
+   "raw": null,
+   "source": "docu_fx2.py v8 — real VFX plates from the CC0 Unity Labs Paris flipbook set (assets_docu/fx/cc0/): Explosion02HD fireball/smoke, Explosion01-nofire torn smoke. v8 fits the measured Coggnize ring profile directly: per-radius dense-white coverage (0.80 Rog 0.51, 0.62 Rog 0.12, 0.95 Rog 0.21) measured as 96-sector medians on the upper half of the 0.15 s grid, plus rf/Rog 0.693 -> 0.388 (area-equivalent warm radius). The fireball keeps the plate's own lumps after an azimuthal blur; colour comes from the measured V6_CORE / V6_RAMP anchors. No drawn steam fields.",
+   "license": "CC0 1.0 (Unity Labs Paris VFX flipbooks, Houdini-authored) — commercial use, modification and redistribution allowed, no attribution required; see assets_docu/fx/cc0/SOURCE.md",
+   "qc": {
+    "frames_ok": true,
+    "halo_max": 0.0,
+    "key_max": 0.0,
+    "corner_alpha": 0.0,
+    "cover_peak": 0.1474,
+    "luma_peak": 207.3,
+    "cover_last": 0.1128
+   },
+   "frames_qc": [
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      186,
+      186,
+      320,
+      324
+     ],
+     "cover": 0.0332,
+     "luma": 195.9,
+     "soft_ratio": 0.0189,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      186,
+      185,
+      320,
+      324
+     ],
+     "cover": 0.0333,
+     "luma": 195.9,
+     "soft_ratio": 0.0197,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      183,
+      182,
+      323,
+      327
+     ],
+     "cover": 0.0366,
+     "luma": 196.3,
+     "soft_ratio": 0.0221,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      166,
+      165,
+      343,
+      344
+     ],
+     "cover": 0.0725,
+     "luma": 204.5,
+     "soft_ratio": 0.0402,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      158,
+      157,
+      356,
+      354
+     ],
+     "cover": 0.0945,
+     "luma": 206.3,
+     "soft_ratio": 0.0535,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      143,
+      138,
+      376,
+      373
+     ],
+     "cover": 0.1325,
+     "luma": 207.3,
+     "soft_ratio": 0.0824,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      141,
+      135,
+      378,
+      376
+     ],
+     "cover": 0.1396,
+     "luma": 206.3,
+     "soft_ratio": 0.0867,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      138,
+      133,
+      380,
+      378
+     ],
+     "cover": 0.1442,
+     "luma": 205.6,
+     "soft_ratio": 0.09,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      136,
+      130,
+      382,
+      379
+     ],
+     "cover": 0.1467,
+     "luma": 204.3,
+     "soft_ratio": 0.0974,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      135,
+      129,
+      385,
+      382
+     ],
+     "cover": 0.1474,
+     "luma": 202.7,
+     "soft_ratio": 0.1035,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      135,
+      130,
+      383,
+      381
+     ],
+     "cover": 0.1418,
+     "luma": 200.4,
+     "soft_ratio": 0.1056,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      133,
+      128,
+      386,
+      383
+     ],
+     "cover": 0.1416,
+     "luma": 198.0,
+     "soft_ratio": 0.1165,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      129,
+      123,
+      390,
+      387
+     ],
+     "cover": 0.1397,
+     "luma": 196.3,
+     "soft_ratio": 0.1314,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      129,
+      126,
+      391,
+      388
+     ],
+     "cover": 0.127,
+     "luma": 193.1,
+     "soft_ratio": 0.1453,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      129,
+      126,
+      392,
+      389
+     ],
+     "cover": 0.1204,
+     "luma": 191.8,
+     "soft_ratio": 0.1541,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      124,
+      122,
+      398,
+      394
+     ],
+     "cover": 0.1128,
+     "luma": 190.5,
+     "soft_ratio": 0.1761,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    }
+   ]
+  },
+  {
+   "id": "fx_explosion_medium_docu",
+   "ko": "중형 폭발 (24프레임 · 2.00 s · 1:1 기준)",
+   "era": "any",
+   "category": "fx",
+   "style": "docu",
+   "style_variant": "coggnize_1to1",
+   "file": "assets_docu/fx/explosion_medium/frame_09.png",
+   "poster_index": 9,
+   "frames": [
+    "assets_docu/fx/explosion_medium/frame_00.png",
+    "assets_docu/fx/explosion_medium/frame_01.png",
+    "assets_docu/fx/explosion_medium/frame_02.png",
+    "assets_docu/fx/explosion_medium/frame_03.png",
+    "assets_docu/fx/explosion_medium/frame_04.png",
+    "assets_docu/fx/explosion_medium/frame_05.png",
+    "assets_docu/fx/explosion_medium/frame_06.png",
+    "assets_docu/fx/explosion_medium/frame_07.png",
+    "assets_docu/fx/explosion_medium/frame_08.png",
+    "assets_docu/fx/explosion_medium/frame_09.png",
+    "assets_docu/fx/explosion_medium/frame_10.png",
+    "assets_docu/fx/explosion_medium/frame_11.png",
+    "assets_docu/fx/explosion_medium/frame_12.png",
+    "assets_docu/fx/explosion_medium/frame_13.png",
+    "assets_docu/fx/explosion_medium/frame_14.png",
+    "assets_docu/fx/explosion_medium/frame_15.png",
+    "assets_docu/fx/explosion_medium/frame_16.png",
+    "assets_docu/fx/explosion_medium/frame_17.png",
+    "assets_docu/fx/explosion_medium/frame_18.png",
+    "assets_docu/fx/explosion_medium/frame_19.png",
+    "assets_docu/fx/explosion_medium/frame_20.png",
+    "assets_docu/fx/explosion_medium/frame_21.png",
+    "assets_docu/fx/explosion_medium/frame_22.png",
+    "assets_docu/fx/explosion_medium/frame_23.png"
+   ],
+   "frame_count": 24,
+   "fps": 12,
+   "duration_ms": 2000,
+   "loop": false,
+   "seq": "pop→expand(0.80 s)→cooled hold (2.00 s, cut — no fade)",
+   "canvas": [
+    512,
+    512
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": null,
+   "base": 0,
+   "pivot": [
+    256,
+    256
+   ],
+   "pivot_mode": "center",
+   "align": "center",
+   "bbox": [
+    94,
+    91,
+    405,
+    413
+   ],
+   "size": [
+    311,
+    322
+   ],
+   "fit": 336,
+   "view": "top-down 90°",
+   "view_deg": 90,
+   "map_ok": true,
+   "shake": false,
+   "shake_note": "no camera shake baked in — renderer keeps the camera locked",
+   "use": "공습·차량 폭발·건물 타격 — Coggnize 지도 폭발과 1:1 기준 세트",
+   "note": "v8: 1:1 기준 세트 — 흰 깃이 0.65~0.95 Rog에 차고 화구~고리 사이는 짙은 연기 골 (원판 실측)",
+   "recommended_for": null,
+   "timeline": {
+    "pop_s": 0.0,
+    "flash_frames": 0,
+    "expand_s": 1.05,
+    "peak_s": 1.05,
+    "hold_from_s": 1.1,
+    "smoke_s": null,
+    "fade_s": null,
+    "fades": false,
+    "life_s": 2.0
+   },
+   "hold_from_frame": 13,
+   "prompt": null,
+   "raw": null,
+   "source": "docu_fx2.py v8 — real VFX plates from the CC0 Unity Labs Paris flipbook set (assets_docu/fx/cc0/): Explosion02HD fireball/smoke, Explosion01-nofire torn smoke. v8 fits the measured Coggnize ring profile directly: per-radius dense-white coverage (0.80 Rog 0.51, 0.62 Rog 0.12, 0.95 Rog 0.21) measured as 96-sector medians on the upper half of the 0.15 s grid, plus rf/Rog 0.693 -> 0.388 (area-equivalent warm radius). The fireball keeps the plate's own lumps after an azimuthal blur; colour comes from the measured V6_CORE / V6_RAMP anchors. No drawn steam fields.",
+   "license": "CC0 1.0 (Unity Labs Paris VFX flipbooks, Houdini-authored) — commercial use, modification and redistribution allowed, no attribution required; see assets_docu/fx/cc0/SOURCE.md",
+   "qc": {
+    "frames_ok": true,
+    "halo_max": 0.0,
+    "key_max": 0.0,
+    "corner_alpha": 0.0,
+    "cover_peak": 0.2473,
+    "luma_peak": 204.6,
+    "cover_last": 0.139
+   },
+   "frames_qc": [
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      167,
+      164,
+      345,
+      349
+     ],
+     "cover": 0.0559,
+     "luma": 184.1,
+     "soft_ratio": 0.0244,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      167,
+      164,
+      345,
+      349
+     ],
+     "cover": 0.056,
+     "luma": 184.0,
+     "soft_ratio": 0.0246,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      164,
+      161,
+      348,
+      352
+     ],
+     "cover": 0.0599,
+     "luma": 185.3,
+     "soft_ratio": 0.0261,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      142,
+      138,
+      370,
+      375
+     ],
+     "cover": 0.1196,
+     "luma": 198.6,
+     "soft_ratio": 0.0577,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      132,
+      129,
+      379,
+      385
+     ],
+     "cover": 0.1521,
+     "luma": 201.6,
+     "soft_ratio": 0.0763,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      109,
+      106,
+      396,
+      402
+     ],
+     "cover": 0.2119,
+     "luma": 204.6,
+     "soft_ratio": 0.1189,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      105,
+      103,
+      400,
+      406
+     ],
+     "cover": 0.2228,
+     "luma": 204.1,
+     "soft_ratio": 0.1241,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      100,
+      97,
+      403,
+      409
+     ],
+     "cover": 0.2365,
+     "luma": 203.8,
+     "soft_ratio": 0.1342,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      97,
+      94,
+      404,
+      412
+     ],
+     "cover": 0.243,
+     "luma": 203.9,
+     "soft_ratio": 0.1484,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      94,
+      91,
+      405,
+      413
+     ],
+     "cover": 0.2473,
+     "luma": 202.7,
+     "soft_ratio": 0.1576,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      96,
+      93,
+      404,
+      412
+     ],
+     "cover": 0.238,
+     "luma": 200.1,
+     "soft_ratio": 0.1624,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      96,
+      92,
+      404,
+      412
+     ],
+     "cover": 0.2356,
+     "luma": 197.7,
+     "soft_ratio": 0.1691,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      88,
+      84,
+      411,
+      420
+     ],
+     "cover": 0.2382,
+     "luma": 196.0,
+     "soft_ratio": 0.2032,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      87,
+      83,
+      411,
+      420
+     ],
+     "cover": 0.222,
+     "luma": 193.5,
+     "soft_ratio": 0.2209,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      87,
+      83,
+      413,
+      421
+     ],
+     "cover": 0.2071,
+     "luma": 191.8,
+     "soft_ratio": 0.2379,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      82,
+      77,
+      417,
+      424
+     ],
+     "cover": 0.1957,
+     "luma": 188.9,
+     "soft_ratio": 0.2673,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      79,
+      74,
+      421,
+      427
+     ],
+     "cover": 0.1872,
+     "luma": 188.9,
+     "soft_ratio": 0.2859,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      77,
+      72,
+      423,
+      429
+     ],
+     "cover": 0.1775,
+     "luma": 186.8,
+     "soft_ratio": 0.3025,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      79,
+      74,
+      422,
+      426
+     ],
+     "cover": 0.1689,
+     "luma": 186.6,
+     "soft_ratio": 0.3001,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      82,
+      76,
+      421,
+      424
+     ],
+     "cover": 0.1582,
+     "luma": 184.8,
+     "soft_ratio": 0.3009,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      83,
+      74,
+      423,
+      425
+     ],
+     "cover": 0.1499,
+     "luma": 185.7,
+     "soft_ratio": 0.311,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      81,
+      73,
+      426,
+      428
+     ],
+     "cover": 0.1455,
+     "luma": 185.7,
+     "soft_ratio": 0.322,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      82,
+      73,
+      426,
+      428
+     ],
+     "cover": 0.1429,
+     "luma": 185.2,
+     "soft_ratio": 0.3226,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      83,
+      74,
+      426,
+      428
+     ],
+     "cover": 0.139,
+     "luma": 184.5,
+     "soft_ratio": 0.3233,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    }
+   ]
+  },
+  {
+   "id": "fx_explosion_large_docu",
+   "ko": "대형 폭격·화구 (26프레임 · 2.17 s)",
+   "era": "any",
+   "category": "fx",
+   "style": "docu",
+   "style_variant": "coggnize_1to1",
+   "file": "assets_docu/fx/explosion_large/frame_09.png",
+   "poster_index": 9,
+   "frames": [
+    "assets_docu/fx/explosion_large/frame_00.png",
+    "assets_docu/fx/explosion_large/frame_01.png",
+    "assets_docu/fx/explosion_large/frame_02.png",
+    "assets_docu/fx/explosion_large/frame_03.png",
+    "assets_docu/fx/explosion_large/frame_04.png",
+    "assets_docu/fx/explosion_large/frame_05.png",
+    "assets_docu/fx/explosion_large/frame_06.png",
+    "assets_docu/fx/explosion_large/frame_07.png",
+    "assets_docu/fx/explosion_large/frame_08.png",
+    "assets_docu/fx/explosion_large/frame_09.png",
+    "assets_docu/fx/explosion_large/frame_10.png",
+    "assets_docu/fx/explosion_large/frame_11.png",
+    "assets_docu/fx/explosion_large/frame_12.png",
+    "assets_docu/fx/explosion_large/frame_13.png",
+    "assets_docu/fx/explosion_large/frame_14.png",
+    "assets_docu/fx/explosion_large/frame_15.png",
+    "assets_docu/fx/explosion_large/frame_16.png",
+    "assets_docu/fx/explosion_large/frame_17.png",
+    "assets_docu/fx/explosion_large/frame_18.png",
+    "assets_docu/fx/explosion_large/frame_19.png",
+    "assets_docu/fx/explosion_large/frame_20.png",
+    "assets_docu/fx/explosion_large/frame_21.png",
+    "assets_docu/fx/explosion_large/frame_22.png",
+    "assets_docu/fx/explosion_large/frame_23.png",
+    "assets_docu/fx/explosion_large/frame_24.png",
+    "assets_docu/fx/explosion_large/frame_25.png"
+   ],
+   "frame_count": 26,
+   "fps": 12,
+   "duration_ms": 2167,
+   "loop": false,
+   "seq": "pop→expand(0.80 s)→cooled hold (2.17 s)",
+   "canvas": [
+    512,
+    512
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": null,
+   "base": 0,
+   "pivot": [
+    256,
+    256
+   ],
+   "pivot_mode": "center",
+   "align": "center",
+   "bbox": [
+    55,
+    65,
+    442,
+    457
+   ],
+   "size": [
+    387,
+    392
+   ],
+   "fit": 412,
+   "view": "top-down 90°",
+   "view_deg": 90,
+   "map_ok": true,
+   "shake": false,
+   "shake_note": "no camera shake baked in — renderer keeps the camera locked",
+   "use": "도시 폭격·대형 탄두 — 넓은 지역 타격점",
+   "note": "v8: 가장 넓은 화구(fire_R 1.04) · 가장 긴 냉각 · 26f · 같은 프로파일",
+   "recommended_for": null,
+   "timeline": {
+    "pop_s": 0.0,
+    "flash_frames": 0,
+    "expand_s": 1.05,
+    "peak_s": 1.05,
+    "hold_from_s": 1.1,
+    "smoke_s": null,
+    "fade_s": null,
+    "fades": false,
+    "life_s": 2.17
+   },
+   "hold_from_frame": 13,
+   "prompt": null,
+   "raw": null,
+   "source": "docu_fx2.py v8 — real VFX plates from the CC0 Unity Labs Paris flipbook set (assets_docu/fx/cc0/): Explosion02HD fireball/smoke, Explosion01-nofire torn smoke. v8 fits the measured Coggnize ring profile directly: per-radius dense-white coverage (0.80 Rog 0.51, 0.62 Rog 0.12, 0.95 Rog 0.21) measured as 96-sector medians on the upper half of the 0.15 s grid, plus rf/Rog 0.693 -> 0.388 (area-equivalent warm radius). The fireball keeps the plate's own lumps after an azimuthal blur; colour comes from the measured V6_CORE / V6_RAMP anchors. No drawn steam fields.",
+   "license": "CC0 1.0 (Unity Labs Paris VFX flipbooks, Houdini-authored) — commercial use, modification and redistribution allowed, no attribution required; see assets_docu/fx/cc0/SOURCE.md",
+   "qc": {
+    "frames_ok": true,
+    "halo_max": 0.0,
+    "key_max": 0.0,
+    "corner_alpha": 0.0,
+    "cover_peak": 0.3789,
+    "luma_peak": 204.4,
+    "cover_last": 0.2432
+   },
+   "frames_qc": [
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      141,
+      147,
+      373,
+      368
+     ],
+     "cover": 0.0854,
+     "luma": 184.1,
+     "soft_ratio": 0.031,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      141,
+      147,
+      373,
+      368
+     ],
+     "cover": 0.0856,
+     "luma": 184.0,
+     "soft_ratio": 0.0314,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      137,
+      144,
+      376,
+      371
+     ],
+     "cover": 0.0888,
+     "luma": 183.4,
+     "soft_ratio": 0.0321,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      109,
+      117,
+      405,
+      399
+     ],
+     "cover": 0.1792,
+     "luma": 197.6,
+     "soft_ratio": 0.0834,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      97,
+      105,
+      418,
+      411
+     ],
+     "cover": 0.223,
+     "luma": 199.7,
+     "soft_ratio": 0.1089,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      74,
+      83,
+      440,
+      438
+     ],
+     "cover": 0.3185,
+     "luma": 203.9,
+     "soft_ratio": 0.1771,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      70,
+      79,
+      444,
+      444
+     ],
+     "cover": 0.3354,
+     "luma": 203.7,
+     "soft_ratio": 0.1843,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      63,
+      72,
+      448,
+      450
+     ],
+     "cover": 0.3572,
+     "luma": 203.7,
+     "soft_ratio": 0.201,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      60,
+      70,
+      444,
+      454
+     ],
+     "cover": 0.3669,
+     "luma": 204.4,
+     "soft_ratio": 0.2183,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      55,
+      65,
+      442,
+      457
+     ],
+     "cover": 0.3789,
+     "luma": 204.0,
+     "soft_ratio": 0.2353,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      57,
+      67,
+      440,
+      455
+     ],
+     "cover": 0.3673,
+     "luma": 201.7,
+     "soft_ratio": 0.2423,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      54,
+      65,
+      444,
+      460
+     ],
+     "cover": 0.3731,
+     "luma": 200.1,
+     "soft_ratio": 0.265,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      48,
+      60,
+      448,
+      464
+     ],
+     "cover": 0.3761,
+     "luma": 198.3,
+     "soft_ratio": 0.3038,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      48,
+      60,
+      448,
+      463
+     ],
+     "cover": 0.3602,
+     "luma": 196.2,
+     "soft_ratio": 0.3283,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      44,
+      57,
+      450,
+      465
+     ],
+     "cover": 0.3453,
+     "luma": 195.0,
+     "soft_ratio": 0.3629,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      38,
+      53,
+      456,
+      468
+     ],
+     "cover": 0.3341,
+     "luma": 192.5,
+     "soft_ratio": 0.4089,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      37,
+      53,
+      458,
+      467
+     ],
+     "cover": 0.3183,
+     "luma": 191.9,
+     "soft_ratio": 0.4241,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      34,
+      50,
+      460,
+      466
+     ],
+     "cover": 0.3058,
+     "luma": 189.6,
+     "soft_ratio": 0.444,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      34,
+      50,
+      461,
+      465
+     ],
+     "cover": 0.2962,
+     "luma": 189.7,
+     "soft_ratio": 0.4522,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      33,
+      50,
+      462,
+      463
+     ],
+     "cover": 0.2758,
+     "luma": 188.0,
+     "soft_ratio": 0.4648,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      32,
+      48,
+      465,
+      464
+     ],
+     "cover": 0.2648,
+     "luma": 189.6,
+     "soft_ratio": 0.478,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      34,
+      49,
+      464,
+      463
+     ],
+     "cover": 0.2564,
+     "luma": 188.7,
+     "soft_ratio": 0.4748,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      35,
+      49,
+      464,
+      463
+     ],
+     "cover": 0.2525,
+     "luma": 188.4,
+     "soft_ratio": 0.4756,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      33,
+      46,
+      468,
+      467
+     ],
+     "cover": 0.2477,
+     "luma": 188.4,
+     "soft_ratio": 0.4941,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      34,
+      46,
+      468,
+      467
+     ],
+     "cover": 0.2434,
+     "luma": 187.9,
+     "soft_ratio": 0.4952,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      34,
+      46,
+      468,
+      467
+     ],
+     "cover": 0.2432,
+     "luma": 187.9,
+     "soft_ratio": 0.4953,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    }
+   ]
+  },
+  {
+   "id": "fx_explosion_cinematic_docu",
+   "ko": "고대비 시네마틱 폭발 (24프레임 · 2.00 s)",
+   "era": "any",
+   "category": "fx",
+   "style": "docu",
+   "style_variant": "coggnize_1to1",
+   "file": "assets_docu/fx/explosion_cinematic/frame_09.png",
+   "poster_index": 9,
+   "frames": [
+    "assets_docu/fx/explosion_cinematic/frame_00.png",
+    "assets_docu/fx/explosion_cinematic/frame_01.png",
+    "assets_docu/fx/explosion_cinematic/frame_02.png",
+    "assets_docu/fx/explosion_cinematic/frame_03.png",
+    "assets_docu/fx/explosion_cinematic/frame_04.png",
+    "assets_docu/fx/explosion_cinematic/frame_05.png",
+    "assets_docu/fx/explosion_cinematic/frame_06.png",
+    "assets_docu/fx/explosion_cinematic/frame_07.png",
+    "assets_docu/fx/explosion_cinematic/frame_08.png",
+    "assets_docu/fx/explosion_cinematic/frame_09.png",
+    "assets_docu/fx/explosion_cinematic/frame_10.png",
+    "assets_docu/fx/explosion_cinematic/frame_11.png",
+    "assets_docu/fx/explosion_cinematic/frame_12.png",
+    "assets_docu/fx/explosion_cinematic/frame_13.png",
+    "assets_docu/fx/explosion_cinematic/frame_14.png",
+    "assets_docu/fx/explosion_cinematic/frame_15.png",
+    "assets_docu/fx/explosion_cinematic/frame_16.png",
+    "assets_docu/fx/explosion_cinematic/frame_17.png",
+    "assets_docu/fx/explosion_cinematic/frame_18.png",
+    "assets_docu/fx/explosion_cinematic/frame_19.png",
+    "assets_docu/fx/explosion_cinematic/frame_20.png",
+    "assets_docu/fx/explosion_cinematic/frame_21.png",
+    "assets_docu/fx/explosion_cinematic/frame_22.png",
+    "assets_docu/fx/explosion_cinematic/frame_23.png"
+   ],
+   "frame_count": 24,
+   "fps": 12,
+   "duration_ms": 2000,
+   "loop": false,
+   "seq": "pop→expand(0.80 s)→hot cool, high contrast",
+   "canvas": [
+    512,
+    512
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": null,
+   "base": 0,
+   "pivot": [
+    256,
+    256
+   ],
+   "pivot_mode": "center",
+   "align": "center",
+   "bbox": [
+    99,
+    89,
+    419,
+    422
+   ],
+   "size": [
+    320,
+    333
+   ],
+   "fit": 344,
+   "view": "top-down 90°",
+   "view_deg": 90,
+   "map_ok": true,
+   "shake": false,
+   "shake_note": "no camera shake baked in — renderer keeps the camera locked",
+   "use": "클로즈 컷·임팩트 강조 — 그을음과 발광이 강한 변형(교체 아님, 변형)",
+   "note": "v8 변형: 코어 발광 강화(heat 1.12)·그을음 진하게·블룸 확대 (교체 아님)",
+   "recommended_for": null,
+   "timeline": {
+    "pop_s": 0.0,
+    "flash_frames": 0,
+    "expand_s": 1.05,
+    "peak_s": 1.05,
+    "hold_from_s": 1.1,
+    "smoke_s": null,
+    "fade_s": null,
+    "fades": false,
+    "life_s": 2.0
+   },
+   "hold_from_frame": 13,
+   "prompt": null,
+   "raw": null,
+   "source": "docu_fx2.py v8 — real VFX plates from the CC0 Unity Labs Paris flipbook set (assets_docu/fx/cc0/): Explosion02HD fireball/smoke, Explosion01-nofire torn smoke. v8 fits the measured Coggnize ring profile directly: per-radius dense-white coverage (0.80 Rog 0.51, 0.62 Rog 0.12, 0.95 Rog 0.21) measured as 96-sector medians on the upper half of the 0.15 s grid, plus rf/Rog 0.693 -> 0.388 (area-equivalent warm radius). The fireball keeps the plate's own lumps after an azimuthal blur; colour comes from the measured V6_CORE / V6_RAMP anchors. No drawn steam fields.",
+   "license": "CC0 1.0 (Unity Labs Paris VFX flipbooks, Houdini-authored) — commercial use, modification and redistribution allowed, no attribution required; see assets_docu/fx/cc0/SOURCE.md",
+   "qc": {
+    "frames_ok": true,
+    "halo_max": 0.0,
+    "key_max": 0.0,
+    "corner_alpha": 0.0,
+    "cover_peak": 0.2642,
+    "luma_peak": 217.5,
+    "cover_last": 0.1633
+   },
+   "frames_qc": [
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      164,
+      163,
+      348,
+      348
+     ],
+     "cover": 0.057,
+     "luma": 207.7,
+     "soft_ratio": 0.0265,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      164,
+      163,
+      348,
+      348
+     ],
+     "cover": 0.0571,
+     "luma": 207.6,
+     "soft_ratio": 0.0273,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      161,
+      160,
+      351,
+      351
+     ],
+     "cover": 0.0615,
+     "luma": 208.3,
+     "soft_ratio": 0.0293,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      139,
+      137,
+      374,
+      374
+     ],
+     "cover": 0.1221,
+     "luma": 216.0,
+     "soft_ratio": 0.0602,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      129,
+      127,
+      384,
+      384
+     ],
+     "cover": 0.1587,
+     "luma": 217.5,
+     "soft_ratio": 0.0806,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      112,
+      104,
+      403,
+      405
+     ],
+     "cover": 0.2199,
+     "luma": 215.6,
+     "soft_ratio": 0.1263,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      108,
+      100,
+      407,
+      409
+     ],
+     "cover": 0.2317,
+     "luma": 215.0,
+     "soft_ratio": 0.1339,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      105,
+      95,
+      413,
+      415
+     ],
+     "cover": 0.2477,
+     "luma": 214.9,
+     "soft_ratio": 0.1445,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      101,
+      91,
+      416,
+      419
+     ],
+     "cover": 0.2585,
+     "luma": 214.0,
+     "soft_ratio": 0.1588,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      99,
+      89,
+      419,
+      422
+     ],
+     "cover": 0.2631,
+     "luma": 212.0,
+     "soft_ratio": 0.1681,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      101,
+      91,
+      418,
+      420
+     ],
+     "cover": 0.2554,
+     "luma": 209.0,
+     "soft_ratio": 0.1722,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      97,
+      86,
+      420,
+      422
+     ],
+     "cover": 0.2589,
+     "luma": 206.2,
+     "soft_ratio": 0.1869,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      93,
+      81,
+      426,
+      428
+     ],
+     "cover": 0.2642,
+     "luma": 203.3,
+     "soft_ratio": 0.2135,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      94,
+      81,
+      426,
+      429
+     ],
+     "cover": 0.2493,
+     "luma": 200.3,
+     "soft_ratio": 0.2318,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      94,
+      79,
+      426,
+      430
+     ],
+     "cover": 0.2346,
+     "luma": 198.1,
+     "soft_ratio": 0.2503,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      91,
+      75,
+      428,
+      434
+     ],
+     "cover": 0.2246,
+     "luma": 195.1,
+     "soft_ratio": 0.2789,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      87,
+      72,
+      430,
+      437
+     ],
+     "cover": 0.2146,
+     "luma": 194.2,
+     "soft_ratio": 0.2984,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      84,
+      70,
+      431,
+      440
+     ],
+     "cover": 0.2041,
+     "luma": 190.9,
+     "soft_ratio": 0.3175,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      84,
+      71,
+      430,
+      440
+     ],
+     "cover": 0.1969,
+     "luma": 190.9,
+     "soft_ratio": 0.3247,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      85,
+      73,
+      428,
+      439
+     ],
+     "cover": 0.1852,
+     "luma": 189.2,
+     "soft_ratio": 0.3266,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      83,
+      73,
+      430,
+      440
+     ],
+     "cover": 0.176,
+     "luma": 190.7,
+     "soft_ratio": 0.3379,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      84,
+      75,
+      430,
+      440
+     ],
+     "cover": 0.1712,
+     "luma": 189.9,
+     "soft_ratio": 0.3371,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      84,
+      75,
+      430,
+      439
+     ],
+     "cover": 0.1682,
+     "luma": 189.6,
+     "soft_ratio": 0.3379,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      84,
+      76,
+      430,
+      438
+     ],
+     "cover": 0.1633,
+     "luma": 189.0,
+     "soft_ratio": 0.3382,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    }
+   ]
+  },
+  {
    "id": "fx_debris_spark_docu",
    "ko": "잔해·스파크 (10프레임)",
    "era": "any",
@@ -9119,1435 +11505,6 @@
    ]
   },
   {
-   "id": "fx_mushroom_small_docu",
-   "ko": "작은 핵 버섯구름 (12프레임, 3/4)",
-   "era": "any",
-   "category": "fx",
-   "style": "docu",
-   "style_variant": "procedural_docu",
-   "file": "assets_docu/fx/mushroom_small/frame_10.png",
-   "poster_index": 10,
-   "frames": [
-    "assets_docu/fx/mushroom_small/frame_00.png",
-    "assets_docu/fx/mushroom_small/frame_01.png",
-    "assets_docu/fx/mushroom_small/frame_02.png",
-    "assets_docu/fx/mushroom_small/frame_03.png",
-    "assets_docu/fx/mushroom_small/frame_04.png",
-    "assets_docu/fx/mushroom_small/frame_05.png",
-    "assets_docu/fx/mushroom_small/frame_06.png",
-    "assets_docu/fx/mushroom_small/frame_07.png",
-    "assets_docu/fx/mushroom_small/frame_08.png",
-    "assets_docu/fx/mushroom_small/frame_09.png",
-    "assets_docu/fx/mushroom_small/frame_10.png",
-    "assets_docu/fx/mushroom_small/frame_11.png"
-   ],
-   "frame_count": 12,
-   "fps": 10,
-   "duration_ms": 1200,
-   "loop": false,
-   "seq": "flash→column rise→cap spread",
-   "canvas": [
-    512,
-    512
-   ],
-   "anchor": [
-    256,
-    488
-   ],
-   "foot": null,
-   "base": 0,
-   "pivot": [
-    256,
-    256
-   ],
-   "pivot_mode": "center",
-   "align": "center",
-   "bbox": [
-    41,
-    58,
-    482,
-    416
-   ],
-   "size": [
-    441,
-    358
-   ],
-   "fit": 356,
-   "view": "3/4 oblique 35°",
-   "view_deg": 35,
-   "map_ok": false,
-   "shake": false,
-   "shake_note": "no camera shake baked in — renderer keeps the camera locked",
-   "use": "작은 핵 폭발의 구름 기둥 — 오프앵글 와이드 컷",
-   "note": "procedural 3/4 (35°): stem + lobed cap + ground ring + cap shadow",
-   "recommended_for": null,
-   "timeline": {
-    "pop_s": 0.0,
-    "peak_s": 0.8,
-    "hold_from_s": 1.0,
-    "life_s": 1.2,
-    "fades": true
-   },
-   "hold_from_frame": 10,
-   "prompt": null,
-   "raw": null,
-   "source": "docu_fx2.py v8 — procedural (NumPy/Pillow field synthesis: scorch band, dust billow, spark streaks, pressure band, mushroom column). Timeline measured from the Coggnize reference by frame-stepping the paused player.",
-   "license": "Procedurally drawn for this workspace (NumPy/Pillow) — no third-party asset licence",
-   "qc": {
-    "frames_ok": true,
-    "halo_max": 0.0,
-    "key_max": 0.0,
-    "corner_alpha": 0.0,
-    "cover_peak": 0.1949,
-    "luma_peak": 246.3,
-    "cover_last": 0.183
-   },
-   "frames_qc": [
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      192,
-      308,
-      321,
-      427
-     ],
-     "cover": 0.0158,
-     "luma": 246.3,
-     "soft_ratio": 0.0671,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      179,
-      312,
-      334,
-      384
-     ],
-     "cover": 0.0034,
-     "luma": 206.0,
-     "soft_ratio": 0.0488,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      154,
-      241,
-      362,
-      387
-     ],
-     "cover": 0.0156,
-     "luma": 152.6,
-     "soft_ratio": 0.0888,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      130,
-      205,
-      389,
-      393
-     ],
-     "cover": 0.0657,
-     "luma": 141.8,
-     "soft_ratio": 0.1379,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      109,
-      175,
-      418,
-      398
-     ],
-     "cover": 0.09,
-     "luma": 133.7,
-     "soft_ratio": 0.1787,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      91,
-      147,
-      447,
-      403
-     ],
-     "cover": 0.1152,
-     "luma": 128.1,
-     "soft_ratio": 0.2253,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      75,
-      123,
-      465,
-      407
-     ],
-     "cover": 0.1363,
-     "luma": 125.9,
-     "soft_ratio": 0.2684,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      62,
-      100,
-      474,
-      410
-     ],
-     "cover": 0.158,
-     "luma": 126.1,
-     "soft_ratio": 0.3098,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      54,
-      80,
-      478,
-      413
-     ],
-     "cover": 0.1773,
-     "luma": 126.1,
-     "soft_ratio": 0.346,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      46,
-      65,
-      480,
-      415
-     ],
-     "cover": 0.1932,
-     "luma": 125.9,
-     "soft_ratio": 0.3727,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      41,
-      58,
-      482,
-      416
-     ],
-     "cover": 0.1949,
-     "luma": 126.0,
-     "soft_ratio": 0.4063,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      40,
-      55,
-      482,
-      416
-     ],
-     "cover": 0.183,
-     "luma": 126.0,
-     "soft_ratio": 0.4123,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    }
-   ]
-  },
-  {
-   "id": "fx_explosion_medium_docu",
-   "ko": "중형 폭발 (24프레임 · 2.00 s · 1:1 기준)",
-   "era": "any",
-   "category": "fx",
-   "style": "docu",
-   "style_variant": "coggnize_1to1",
-   "file": "assets_docu/fx/explosion_medium/frame_09.png",
-   "poster_index": 9,
-   "frames": [
-    "assets_docu/fx/explosion_medium/frame_00.png",
-    "assets_docu/fx/explosion_medium/frame_01.png",
-    "assets_docu/fx/explosion_medium/frame_02.png",
-    "assets_docu/fx/explosion_medium/frame_03.png",
-    "assets_docu/fx/explosion_medium/frame_04.png",
-    "assets_docu/fx/explosion_medium/frame_05.png",
-    "assets_docu/fx/explosion_medium/frame_06.png",
-    "assets_docu/fx/explosion_medium/frame_07.png",
-    "assets_docu/fx/explosion_medium/frame_08.png",
-    "assets_docu/fx/explosion_medium/frame_09.png",
-    "assets_docu/fx/explosion_medium/frame_10.png",
-    "assets_docu/fx/explosion_medium/frame_11.png",
-    "assets_docu/fx/explosion_medium/frame_12.png",
-    "assets_docu/fx/explosion_medium/frame_13.png",
-    "assets_docu/fx/explosion_medium/frame_14.png",
-    "assets_docu/fx/explosion_medium/frame_15.png",
-    "assets_docu/fx/explosion_medium/frame_16.png",
-    "assets_docu/fx/explosion_medium/frame_17.png",
-    "assets_docu/fx/explosion_medium/frame_18.png",
-    "assets_docu/fx/explosion_medium/frame_19.png",
-    "assets_docu/fx/explosion_medium/frame_20.png",
-    "assets_docu/fx/explosion_medium/frame_21.png",
-    "assets_docu/fx/explosion_medium/frame_22.png",
-    "assets_docu/fx/explosion_medium/frame_23.png"
-   ],
-   "frame_count": 24,
-   "fps": 12,
-   "duration_ms": 2000,
-   "loop": false,
-   "seq": "pop→expand(0.80 s)→cooled hold (2.00 s, cut — no fade)",
-   "canvas": [
-    512,
-    512
-   ],
-   "anchor": [
-    256,
-    488
-   ],
-   "foot": null,
-   "base": 0,
-   "pivot": [
-    256,
-    256
-   ],
-   "pivot_mode": "center",
-   "align": "center",
-   "bbox": [
-    94,
-    91,
-    405,
-    413
-   ],
-   "size": [
-    311,
-    322
-   ],
-   "fit": 336,
-   "view": "top-down 90°",
-   "view_deg": 90,
-   "map_ok": true,
-   "shake": false,
-   "shake_note": "no camera shake baked in — renderer keeps the camera locked",
-   "use": "공습·차량 폭발·건물 타격 — Coggnize 지도 폭발과 1:1 기준 세트",
-   "note": "v8: 1:1 기준 세트 — 흰 깃이 0.65~0.95 Rog에 차고 화구~고리 사이는 짙은 연기 골 (원판 실측)",
-   "recommended_for": null,
-   "timeline": {
-    "pop_s": 0.0,
-    "flash_frames": 0,
-    "expand_s": 1.05,
-    "peak_s": 1.05,
-    "hold_from_s": 1.1,
-    "smoke_s": null,
-    "fade_s": null,
-    "fades": false,
-    "life_s": 2.0
-   },
-   "hold_from_frame": 13,
-   "prompt": null,
-   "raw": null,
-   "source": "docu_fx2.py v8 — real VFX plates from the CC0 Unity Labs Paris flipbook set (assets_docu/fx/cc0/): Explosion02HD fireball/smoke, Explosion01-nofire torn smoke. v8 fits the measured Coggnize ring profile directly: per-radius dense-white coverage (0.80 Rog 0.51, 0.62 Rog 0.12, 0.95 Rog 0.21) measured as 96-sector medians on the upper half of the 0.15 s grid, plus rf/Rog 0.693 -> 0.388 (area-equivalent warm radius). The fireball keeps the plate's own lumps after an azimuthal blur; colour comes from the measured V6_CORE / V6_RAMP anchors. No drawn steam fields.",
-   "license": "CC0 1.0 (Unity Labs Paris VFX flipbooks, Houdini-authored) — commercial use, modification and redistribution allowed, no attribution required; see assets_docu/fx/cc0/SOURCE.md",
-   "qc": {
-    "frames_ok": true,
-    "halo_max": 0.0,
-    "key_max": 0.0,
-    "corner_alpha": 0.0,
-    "cover_peak": 0.2473,
-    "luma_peak": 204.6,
-    "cover_last": 0.139
-   },
-   "frames_qc": [
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      167,
-      164,
-      345,
-      349
-     ],
-     "cover": 0.0559,
-     "luma": 184.1,
-     "soft_ratio": 0.0244,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      167,
-      164,
-      345,
-      349
-     ],
-     "cover": 0.056,
-     "luma": 184.0,
-     "soft_ratio": 0.0246,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      164,
-      161,
-      348,
-      352
-     ],
-     "cover": 0.0599,
-     "luma": 185.3,
-     "soft_ratio": 0.0261,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      142,
-      138,
-      370,
-      375
-     ],
-     "cover": 0.1196,
-     "luma": 198.6,
-     "soft_ratio": 0.0577,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      132,
-      129,
-      379,
-      385
-     ],
-     "cover": 0.1521,
-     "luma": 201.6,
-     "soft_ratio": 0.0763,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      109,
-      106,
-      396,
-      402
-     ],
-     "cover": 0.2119,
-     "luma": 204.6,
-     "soft_ratio": 0.1189,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      105,
-      103,
-      400,
-      406
-     ],
-     "cover": 0.2228,
-     "luma": 204.1,
-     "soft_ratio": 0.1241,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      100,
-      97,
-      403,
-      409
-     ],
-     "cover": 0.2365,
-     "luma": 203.8,
-     "soft_ratio": 0.1342,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      97,
-      94,
-      404,
-      412
-     ],
-     "cover": 0.243,
-     "luma": 203.9,
-     "soft_ratio": 0.1484,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      94,
-      91,
-      405,
-      413
-     ],
-     "cover": 0.2473,
-     "luma": 202.7,
-     "soft_ratio": 0.1576,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      96,
-      93,
-      404,
-      412
-     ],
-     "cover": 0.238,
-     "luma": 200.1,
-     "soft_ratio": 0.1624,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      96,
-      92,
-      404,
-      412
-     ],
-     "cover": 0.2356,
-     "luma": 197.7,
-     "soft_ratio": 0.1691,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      88,
-      84,
-      411,
-      420
-     ],
-     "cover": 0.2382,
-     "luma": 196.0,
-     "soft_ratio": 0.2032,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      87,
-      83,
-      411,
-      420
-     ],
-     "cover": 0.222,
-     "luma": 193.5,
-     "soft_ratio": 0.2209,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      87,
-      83,
-      413,
-      421
-     ],
-     "cover": 0.2071,
-     "luma": 191.8,
-     "soft_ratio": 0.2379,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      82,
-      77,
-      417,
-      424
-     ],
-     "cover": 0.1957,
-     "luma": 188.9,
-     "soft_ratio": 0.2673,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      79,
-      74,
-      421,
-      427
-     ],
-     "cover": 0.1872,
-     "luma": 188.9,
-     "soft_ratio": 0.2859,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      77,
-      72,
-      423,
-      429
-     ],
-     "cover": 0.1775,
-     "luma": 186.8,
-     "soft_ratio": 0.3025,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      79,
-      74,
-      422,
-      426
-     ],
-     "cover": 0.1689,
-     "luma": 186.6,
-     "soft_ratio": 0.3001,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      82,
-      76,
-      421,
-      424
-     ],
-     "cover": 0.1582,
-     "luma": 184.8,
-     "soft_ratio": 0.3009,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      83,
-      74,
-      423,
-      425
-     ],
-     "cover": 0.1499,
-     "luma": 185.7,
-     "soft_ratio": 0.311,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      81,
-      73,
-      426,
-      428
-     ],
-     "cover": 0.1455,
-     "luma": 185.7,
-     "soft_ratio": 0.322,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      82,
-      73,
-      426,
-      428
-     ],
-     "cover": 0.1429,
-     "luma": 185.2,
-     "soft_ratio": 0.3226,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      83,
-      74,
-      426,
-      428
-     ],
-     "cover": 0.139,
-     "luma": 184.5,
-     "soft_ratio": 0.3233,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    }
-   ]
-  },
-  {
-   "id": "fx_explosion_small_docu",
-   "ko": "소형 피격 폭발 (16프레임 · 1.33 s)",
-   "era": "any",
-   "category": "fx",
-   "style": "docu",
-   "style_variant": "coggnize_1to1",
-   "file": "assets_docu/fx/explosion_small/frame_08.png",
-   "poster_index": 8,
-   "frames": [
-    "assets_docu/fx/explosion_small/frame_00.png",
-    "assets_docu/fx/explosion_small/frame_01.png",
-    "assets_docu/fx/explosion_small/frame_02.png",
-    "assets_docu/fx/explosion_small/frame_03.png",
-    "assets_docu/fx/explosion_small/frame_04.png",
-    "assets_docu/fx/explosion_small/frame_05.png",
-    "assets_docu/fx/explosion_small/frame_06.png",
-    "assets_docu/fx/explosion_small/frame_07.png",
-    "assets_docu/fx/explosion_small/frame_08.png",
-    "assets_docu/fx/explosion_small/frame_09.png",
-    "assets_docu/fx/explosion_small/frame_10.png",
-    "assets_docu/fx/explosion_small/frame_11.png",
-    "assets_docu/fx/explosion_small/frame_12.png",
-    "assets_docu/fx/explosion_small/frame_13.png",
-    "assets_docu/fx/explosion_small/frame_14.png",
-    "assets_docu/fx/explosion_small/frame_15.png"
-   ],
-   "frame_count": 16,
-   "fps": 12,
-   "duration_ms": 1333,
-   "loop": false,
-   "seq": "pop→expand(0.8s)→cooled hold",
-   "canvas": [
-    512,
-    512
-   ],
-   "anchor": [
-    256,
-    488
-   ],
-   "foot": null,
-   "base": 0,
-   "pivot": [
-    256,
-    256
-   ],
-   "pivot_mode": "center",
-   "align": "center",
-   "bbox": [
-    136,
-    130,
-    382,
-    379
-   ],
-   "size": [
-    246,
-    249
-   ],
-   "fit": 264,
-   "view": "top-down 90°",
-   "view_deg": 90,
-   "map_ok": true,
-   "shake": false,
-   "shake_note": "no camera shake baked in — renderer keeps the camera locked",
-   "use": "포격·피격의 작은 타격점 — 지도 위 최소 폭발",
-   "note": "v8: 원판 반경 프로파일 피팅(0.80 Rog 덮임률 0.51) · 화구 균열 살림 · CC0 실사 판",
-   "recommended_for": null,
-   "timeline": {
-    "pop_s": 0.0,
-    "flash_frames": 0,
-    "expand_s": 1.05,
-    "peak_s": 1.05,
-    "hold_from_s": 1.1,
-    "smoke_s": null,
-    "fade_s": null,
-    "fades": false,
-    "life_s": 1.33
-   },
-   "hold_from_frame": 13,
-   "prompt": null,
-   "raw": null,
-   "source": "docu_fx2.py v8 — real VFX plates from the CC0 Unity Labs Paris flipbook set (assets_docu/fx/cc0/): Explosion02HD fireball/smoke, Explosion01-nofire torn smoke. v8 fits the measured Coggnize ring profile directly: per-radius dense-white coverage (0.80 Rog 0.51, 0.62 Rog 0.12, 0.95 Rog 0.21) measured as 96-sector medians on the upper half of the 0.15 s grid, plus rf/Rog 0.693 -> 0.388 (area-equivalent warm radius). The fireball keeps the plate's own lumps after an azimuthal blur; colour comes from the measured V6_CORE / V6_RAMP anchors. No drawn steam fields.",
-   "license": "CC0 1.0 (Unity Labs Paris VFX flipbooks, Houdini-authored) — commercial use, modification and redistribution allowed, no attribution required; see assets_docu/fx/cc0/SOURCE.md",
-   "qc": {
-    "frames_ok": true,
-    "halo_max": 0.0,
-    "key_max": 0.0,
-    "corner_alpha": 0.0,
-    "cover_peak": 0.1474,
-    "luma_peak": 207.3,
-    "cover_last": 0.1128
-   },
-   "frames_qc": [
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      186,
-      186,
-      320,
-      324
-     ],
-     "cover": 0.0332,
-     "luma": 195.9,
-     "soft_ratio": 0.0189,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      186,
-      185,
-      320,
-      324
-     ],
-     "cover": 0.0333,
-     "luma": 195.9,
-     "soft_ratio": 0.0197,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      183,
-      182,
-      323,
-      327
-     ],
-     "cover": 0.0366,
-     "luma": 196.3,
-     "soft_ratio": 0.0221,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      166,
-      165,
-      343,
-      344
-     ],
-     "cover": 0.0725,
-     "luma": 204.5,
-     "soft_ratio": 0.0402,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      158,
-      157,
-      356,
-      354
-     ],
-     "cover": 0.0945,
-     "luma": 206.3,
-     "soft_ratio": 0.0535,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      143,
-      138,
-      376,
-      373
-     ],
-     "cover": 0.1325,
-     "luma": 207.3,
-     "soft_ratio": 0.0824,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      141,
-      135,
-      378,
-      376
-     ],
-     "cover": 0.1396,
-     "luma": 206.3,
-     "soft_ratio": 0.0867,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      138,
-      133,
-      380,
-      378
-     ],
-     "cover": 0.1442,
-     "luma": 205.6,
-     "soft_ratio": 0.09,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      136,
-      130,
-      382,
-      379
-     ],
-     "cover": 0.1467,
-     "luma": 204.3,
-     "soft_ratio": 0.0974,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      135,
-      129,
-      385,
-      382
-     ],
-     "cover": 0.1474,
-     "luma": 202.7,
-     "soft_ratio": 0.1035,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      135,
-      130,
-      383,
-      381
-     ],
-     "cover": 0.1418,
-     "luma": 200.4,
-     "soft_ratio": 0.1056,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      133,
-      128,
-      386,
-      383
-     ],
-     "cover": 0.1416,
-     "luma": 198.0,
-     "soft_ratio": 0.1165,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      129,
-      123,
-      390,
-      387
-     ],
-     "cover": 0.1397,
-     "luma": 196.3,
-     "soft_ratio": 0.1314,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      129,
-      126,
-      391,
-      388
-     ],
-     "cover": 0.127,
-     "luma": 193.1,
-     "soft_ratio": 0.1453,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      129,
-      126,
-      392,
-      389
-     ],
-     "cover": 0.1204,
-     "luma": 191.8,
-     "soft_ratio": 0.1541,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      124,
-      122,
-      398,
-      394
-     ],
-     "cover": 0.1128,
-     "luma": 190.5,
-     "soft_ratio": 0.1761,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    }
-   ]
-  },
-  {
    "id": "fx_fireball_docu",
    "ko": "근접 화구 (16프레임 · 1.33 s)",
    "era": "any",
@@ -10995,47 +11952,33 @@
    ]
   },
   {
-   "id": "fx_explosion_large_docu",
-   "ko": "대형 폭격·화구 (26프레임 · 2.17 s)",
+   "id": "fx_mushroom_small_docu",
+   "ko": "작은 핵 버섯구름 (12프레임, 3/4)",
    "era": "any",
    "category": "fx",
    "style": "docu",
-   "style_variant": "coggnize_1to1",
-   "file": "assets_docu/fx/explosion_large/frame_09.png",
-   "poster_index": 9,
+   "style_variant": "procedural_docu",
+   "file": "assets_docu/fx/mushroom_small/frame_10.png",
+   "poster_index": 10,
    "frames": [
-    "assets_docu/fx/explosion_large/frame_00.png",
-    "assets_docu/fx/explosion_large/frame_01.png",
-    "assets_docu/fx/explosion_large/frame_02.png",
-    "assets_docu/fx/explosion_large/frame_03.png",
-    "assets_docu/fx/explosion_large/frame_04.png",
-    "assets_docu/fx/explosion_large/frame_05.png",
-    "assets_docu/fx/explosion_large/frame_06.png",
-    "assets_docu/fx/explosion_large/frame_07.png",
-    "assets_docu/fx/explosion_large/frame_08.png",
-    "assets_docu/fx/explosion_large/frame_09.png",
-    "assets_docu/fx/explosion_large/frame_10.png",
-    "assets_docu/fx/explosion_large/frame_11.png",
-    "assets_docu/fx/explosion_large/frame_12.png",
-    "assets_docu/fx/explosion_large/frame_13.png",
-    "assets_docu/fx/explosion_large/frame_14.png",
-    "assets_docu/fx/explosion_large/frame_15.png",
-    "assets_docu/fx/explosion_large/frame_16.png",
-    "assets_docu/fx/explosion_large/frame_17.png",
-    "assets_docu/fx/explosion_large/frame_18.png",
-    "assets_docu/fx/explosion_large/frame_19.png",
-    "assets_docu/fx/explosion_large/frame_20.png",
-    "assets_docu/fx/explosion_large/frame_21.png",
-    "assets_docu/fx/explosion_large/frame_22.png",
-    "assets_docu/fx/explosion_large/frame_23.png",
-    "assets_docu/fx/explosion_large/frame_24.png",
-    "assets_docu/fx/explosion_large/frame_25.png"
+    "assets_docu/fx/mushroom_small/frame_00.png",
+    "assets_docu/fx/mushroom_small/frame_01.png",
+    "assets_docu/fx/mushroom_small/frame_02.png",
+    "assets_docu/fx/mushroom_small/frame_03.png",
+    "assets_docu/fx/mushroom_small/frame_04.png",
+    "assets_docu/fx/mushroom_small/frame_05.png",
+    "assets_docu/fx/mushroom_small/frame_06.png",
+    "assets_docu/fx/mushroom_small/frame_07.png",
+    "assets_docu/fx/mushroom_small/frame_08.png",
+    "assets_docu/fx/mushroom_small/frame_09.png",
+    "assets_docu/fx/mushroom_small/frame_10.png",
+    "assets_docu/fx/mushroom_small/frame_11.png"
    ],
-   "frame_count": 26,
-   "fps": 12,
-   "duration_ms": 2167,
+   "frame_count": 12,
+   "fps": 10,
+   "duration_ms": 1200,
    "loop": false,
-   "seq": "pop→expand(0.80 s)→cooled hold (2.17 s)",
+   "seq": "flash→column rise→cap spread",
    "canvas": [
     512,
     512
@@ -11053,48 +11996,44 @@
    "pivot_mode": "center",
    "align": "center",
    "bbox": [
-    55,
-    65,
-    442,
-    457
+    41,
+    58,
+    482,
+    416
    ],
    "size": [
-    387,
-    392
+    441,
+    358
    ],
-   "fit": 412,
-   "view": "top-down 90°",
-   "view_deg": 90,
-   "map_ok": true,
+   "fit": 356,
+   "view": "3/4 oblique 35°",
+   "view_deg": 35,
+   "map_ok": false,
    "shake": false,
    "shake_note": "no camera shake baked in — renderer keeps the camera locked",
-   "use": "도시 폭격·대형 탄두 — 넓은 지역 타격점",
-   "note": "v8: 가장 넓은 화구(fire_R 1.04) · 가장 긴 냉각 · 26f · 같은 프로파일",
+   "use": "작은 핵 폭발의 구름 기둥 — 오프앵글 와이드 컷",
+   "note": "procedural 3/4 (35°): stem + lobed cap + ground ring + cap shadow",
    "recommended_for": null,
    "timeline": {
     "pop_s": 0.0,
-    "flash_frames": 0,
-    "expand_s": 1.05,
-    "peak_s": 1.05,
-    "hold_from_s": 1.1,
-    "smoke_s": null,
-    "fade_s": null,
-    "fades": false,
-    "life_s": 2.17
+    "peak_s": 0.8,
+    "hold_from_s": 1.0,
+    "life_s": 1.2,
+    "fades": true
    },
-   "hold_from_frame": 13,
+   "hold_from_frame": 10,
    "prompt": null,
    "raw": null,
-   "source": "docu_fx2.py v8 — real VFX plates from the CC0 Unity Labs Paris flipbook set (assets_docu/fx/cc0/): Explosion02HD fireball/smoke, Explosion01-nofire torn smoke. v8 fits the measured Coggnize ring profile directly: per-radius dense-white coverage (0.80 Rog 0.51, 0.62 Rog 0.12, 0.95 Rog 0.21) measured as 96-sector medians on the upper half of the 0.15 s grid, plus rf/Rog 0.693 -> 0.388 (area-equivalent warm radius). The fireball keeps the plate's own lumps after an azimuthal blur; colour comes from the measured V6_CORE / V6_RAMP anchors. No drawn steam fields.",
-   "license": "CC0 1.0 (Unity Labs Paris VFX flipbooks, Houdini-authored) — commercial use, modification and redistribution allowed, no attribution required; see assets_docu/fx/cc0/SOURCE.md",
+   "source": "docu_fx2.py v8 — procedural (NumPy/Pillow field synthesis: scorch band, dust billow, spark streaks, pressure band, mushroom column). Timeline measured from the Coggnize reference by frame-stepping the paused player.",
+   "license": "Procedurally drawn for this workspace (NumPy/Pillow) — no third-party asset licence",
    "qc": {
     "frames_ok": true,
     "halo_max": 0.0,
     "key_max": 0.0,
     "corner_alpha": 0.0,
-    "cover_peak": 0.3789,
-    "luma_peak": 204.4,
-    "cover_last": 0.2432
+    "cover_peak": 0.1949,
+    "luma_peak": 246.3,
+    "cover_last": 0.183
    },
    "frames_qc": [
     {
@@ -11103,14 +12042,14 @@
       512
      ],
      "bbox": [
-      141,
-      147,
-      373,
-      368
+      192,
+      308,
+      321,
+      427
      ],
-     "cover": 0.0854,
-     "luma": 184.1,
-     "soft_ratio": 0.031,
+     "cover": 0.0158,
+     "luma": 246.3,
+     "soft_ratio": 0.0671,
      "edge_pink": 0.0,
      "edge_bright": 0.0,
      "halo_ratio": 0.0,
@@ -11125,14 +12064,14 @@
       512
      ],
      "bbox": [
-      141,
-      147,
-      373,
-      368
+      179,
+      312,
+      334,
+      384
      ],
-     "cover": 0.0856,
-     "luma": 184.0,
-     "soft_ratio": 0.0314,
+     "cover": 0.0034,
+     "luma": 206.0,
+     "soft_ratio": 0.0488,
      "edge_pink": 0.0,
      "edge_bright": 0.0,
      "halo_ratio": 0.0,
@@ -11147,14 +12086,36 @@
       512
      ],
      "bbox": [
-      137,
-      144,
-      376,
-      371
+      154,
+      241,
+      362,
+      387
      ],
-     "cover": 0.0888,
-     "luma": 183.4,
-     "soft_ratio": 0.0321,
+     "cover": 0.0156,
+     "luma": 152.6,
+     "soft_ratio": 0.0888,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      130,
+      205,
+      389,
+      393
+     ],
+     "cover": 0.0657,
+     "luma": 141.8,
+     "soft_ratio": 0.1379,
      "edge_pink": 0.0,
      "edge_bright": 0.0,
      "halo_ratio": 0.0,
@@ -11170,35 +12131,13 @@
      ],
      "bbox": [
       109,
-      117,
-      405,
-      399
-     ],
-     "cover": 0.1792,
-     "luma": 197.6,
-     "soft_ratio": 0.0834,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      97,
-      105,
+      175,
       418,
-      411
+      398
      ],
-     "cover": 0.223,
-     "luma": 199.7,
-     "soft_ratio": 0.1089,
+     "cover": 0.09,
+     "luma": 133.7,
+     "soft_ratio": 0.1787,
      "edge_pink": 0.0,
      "edge_bright": 0.0,
      "halo_ratio": 0.0,
@@ -11213,14 +12152,14 @@
       512
      ],
      "bbox": [
-      74,
-      83,
-      440,
-      438
+      91,
+      147,
+      447,
+      403
      ],
-     "cover": 0.3185,
-     "luma": 203.9,
-     "soft_ratio": 0.1771,
+     "cover": 0.1152,
+     "luma": 128.1,
+     "soft_ratio": 0.2253,
      "edge_pink": 0.0,
      "edge_bright": 0.0,
      "halo_ratio": 0.0,
@@ -11235,14 +12174,14 @@
       512
      ],
      "bbox": [
-      70,
-      79,
-      444,
-      444
+      75,
+      123,
+      465,
+      407
      ],
-     "cover": 0.3354,
-     "luma": 203.7,
-     "soft_ratio": 0.1843,
+     "cover": 0.1363,
+     "luma": 125.9,
+     "soft_ratio": 0.2684,
      "edge_pink": 0.0,
      "edge_bright": 0.0,
      "halo_ratio": 0.0,
@@ -11257,80 +12196,14 @@
       512
      ],
      "bbox": [
-      63,
-      72,
-      448,
-      450
+      62,
+      100,
+      474,
+      410
      ],
-     "cover": 0.3572,
-     "luma": 203.7,
-     "soft_ratio": 0.201,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      60,
-      70,
-      444,
-      454
-     ],
-     "cover": 0.3669,
-     "luma": 204.4,
-     "soft_ratio": 0.2183,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      55,
-      65,
-      442,
-      457
-     ],
-     "cover": 0.3789,
-     "luma": 204.0,
-     "soft_ratio": 0.2353,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      57,
-      67,
-      440,
-      455
-     ],
-     "cover": 0.3673,
-     "luma": 201.7,
-     "soft_ratio": 0.2423,
+     "cover": 0.158,
+     "luma": 126.1,
+     "soft_ratio": 0.3098,
      "edge_pink": 0.0,
      "edge_bright": 0.0,
      "halo_ratio": 0.0,
@@ -11346,600 +12219,35 @@
      ],
      "bbox": [
       54,
+      80,
+      478,
+      413
+     ],
+     "cover": 0.1773,
+     "luma": 126.1,
+     "soft_ratio": 0.346,
+     "edge_pink": 0.0,
+     "edge_bright": 0.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      46,
       65,
-      444,
-      460
-     ],
-     "cover": 0.3731,
-     "luma": 200.1,
-     "soft_ratio": 0.265,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      48,
-      60,
-      448,
-      464
-     ],
-     "cover": 0.3761,
-     "luma": 198.3,
-     "soft_ratio": 0.3038,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      48,
-      60,
-      448,
-      463
-     ],
-     "cover": 0.3602,
-     "luma": 196.2,
-     "soft_ratio": 0.3283,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      44,
-      57,
-      450,
-      465
-     ],
-     "cover": 0.3453,
-     "luma": 195.0,
-     "soft_ratio": 0.3629,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      38,
-      53,
-      456,
-      468
-     ],
-     "cover": 0.3341,
-     "luma": 192.5,
-     "soft_ratio": 0.4089,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      37,
-      53,
-      458,
-      467
-     ],
-     "cover": 0.3183,
-     "luma": 191.9,
-     "soft_ratio": 0.4241,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      34,
-      50,
-      460,
-      466
-     ],
-     "cover": 0.3058,
-     "luma": 189.6,
-     "soft_ratio": 0.444,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      34,
-      50,
-      461,
-      465
-     ],
-     "cover": 0.2962,
-     "luma": 189.7,
-     "soft_ratio": 0.4522,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      33,
-      50,
-      462,
-      463
-     ],
-     "cover": 0.2758,
-     "luma": 188.0,
-     "soft_ratio": 0.4648,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      32,
-      48,
-      465,
-      464
-     ],
-     "cover": 0.2648,
-     "luma": 189.6,
-     "soft_ratio": 0.478,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      34,
-      49,
-      464,
-      463
-     ],
-     "cover": 0.2564,
-     "luma": 188.7,
-     "soft_ratio": 0.4748,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      35,
-      49,
-      464,
-      463
-     ],
-     "cover": 0.2525,
-     "luma": 188.4,
-     "soft_ratio": 0.4756,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      33,
-      46,
-      468,
-      467
-     ],
-     "cover": 0.2477,
-     "luma": 188.4,
-     "soft_ratio": 0.4941,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      34,
-      46,
-      468,
-      467
-     ],
-     "cover": 0.2434,
-     "luma": 187.9,
-     "soft_ratio": 0.4952,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      34,
-      46,
-      468,
-      467
-     ],
-     "cover": 0.2432,
-     "luma": 187.9,
-     "soft_ratio": 0.4953,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    }
-   ]
-  },
-  {
-   "id": "fx_explosion_cinematic_docu",
-   "ko": "고대비 시네마틱 폭발 (24프레임 · 2.00 s)",
-   "era": "any",
-   "category": "fx",
-   "style": "docu",
-   "style_variant": "coggnize_1to1",
-   "file": "assets_docu/fx/explosion_cinematic/frame_09.png",
-   "poster_index": 9,
-   "frames": [
-    "assets_docu/fx/explosion_cinematic/frame_00.png",
-    "assets_docu/fx/explosion_cinematic/frame_01.png",
-    "assets_docu/fx/explosion_cinematic/frame_02.png",
-    "assets_docu/fx/explosion_cinematic/frame_03.png",
-    "assets_docu/fx/explosion_cinematic/frame_04.png",
-    "assets_docu/fx/explosion_cinematic/frame_05.png",
-    "assets_docu/fx/explosion_cinematic/frame_06.png",
-    "assets_docu/fx/explosion_cinematic/frame_07.png",
-    "assets_docu/fx/explosion_cinematic/frame_08.png",
-    "assets_docu/fx/explosion_cinematic/frame_09.png",
-    "assets_docu/fx/explosion_cinematic/frame_10.png",
-    "assets_docu/fx/explosion_cinematic/frame_11.png",
-    "assets_docu/fx/explosion_cinematic/frame_12.png",
-    "assets_docu/fx/explosion_cinematic/frame_13.png",
-    "assets_docu/fx/explosion_cinematic/frame_14.png",
-    "assets_docu/fx/explosion_cinematic/frame_15.png",
-    "assets_docu/fx/explosion_cinematic/frame_16.png",
-    "assets_docu/fx/explosion_cinematic/frame_17.png",
-    "assets_docu/fx/explosion_cinematic/frame_18.png",
-    "assets_docu/fx/explosion_cinematic/frame_19.png",
-    "assets_docu/fx/explosion_cinematic/frame_20.png",
-    "assets_docu/fx/explosion_cinematic/frame_21.png",
-    "assets_docu/fx/explosion_cinematic/frame_22.png",
-    "assets_docu/fx/explosion_cinematic/frame_23.png"
-   ],
-   "frame_count": 24,
-   "fps": 12,
-   "duration_ms": 2000,
-   "loop": false,
-   "seq": "pop→expand(0.80 s)→hot cool, high contrast",
-   "canvas": [
-    512,
-    512
-   ],
-   "anchor": [
-    256,
-    488
-   ],
-   "foot": null,
-   "base": 0,
-   "pivot": [
-    256,
-    256
-   ],
-   "pivot_mode": "center",
-   "align": "center",
-   "bbox": [
-    99,
-    89,
-    419,
-    422
-   ],
-   "size": [
-    320,
-    333
-   ],
-   "fit": 344,
-   "view": "top-down 90°",
-   "view_deg": 90,
-   "map_ok": true,
-   "shake": false,
-   "shake_note": "no camera shake baked in — renderer keeps the camera locked",
-   "use": "클로즈 컷·임팩트 강조 — 그을음과 발광이 강한 변형(교체 아님, 변형)",
-   "note": "v8 변형: 코어 발광 강화(heat 1.12)·그을음 진하게·블룸 확대 (교체 아님)",
-   "recommended_for": null,
-   "timeline": {
-    "pop_s": 0.0,
-    "flash_frames": 0,
-    "expand_s": 1.05,
-    "peak_s": 1.05,
-    "hold_from_s": 1.1,
-    "smoke_s": null,
-    "fade_s": null,
-    "fades": false,
-    "life_s": 2.0
-   },
-   "hold_from_frame": 13,
-   "prompt": null,
-   "raw": null,
-   "source": "docu_fx2.py v8 — real VFX plates from the CC0 Unity Labs Paris flipbook set (assets_docu/fx/cc0/): Explosion02HD fireball/smoke, Explosion01-nofire torn smoke. v8 fits the measured Coggnize ring profile directly: per-radius dense-white coverage (0.80 Rog 0.51, 0.62 Rog 0.12, 0.95 Rog 0.21) measured as 96-sector medians on the upper half of the 0.15 s grid, plus rf/Rog 0.693 -> 0.388 (area-equivalent warm radius). The fireball keeps the plate's own lumps after an azimuthal blur; colour comes from the measured V6_CORE / V6_RAMP anchors. No drawn steam fields.",
-   "license": "CC0 1.0 (Unity Labs Paris VFX flipbooks, Houdini-authored) — commercial use, modification and redistribution allowed, no attribution required; see assets_docu/fx/cc0/SOURCE.md",
-   "qc": {
-    "frames_ok": true,
-    "halo_max": 0.0,
-    "key_max": 0.0,
-    "corner_alpha": 0.0,
-    "cover_peak": 0.2642,
-    "luma_peak": 217.5,
-    "cover_last": 0.1633
-   },
-   "frames_qc": [
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      164,
-      163,
-      348,
-      348
-     ],
-     "cover": 0.057,
-     "luma": 207.7,
-     "soft_ratio": 0.0265,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      164,
-      163,
-      348,
-      348
-     ],
-     "cover": 0.0571,
-     "luma": 207.6,
-     "soft_ratio": 0.0273,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      161,
-      160,
-      351,
-      351
-     ],
-     "cover": 0.0615,
-     "luma": 208.3,
-     "soft_ratio": 0.0293,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      139,
-      137,
-      374,
-      374
-     ],
-     "cover": 0.1221,
-     "luma": 216.0,
-     "soft_ratio": 0.0602,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      129,
-      127,
-      384,
-      384
-     ],
-     "cover": 0.1587,
-     "luma": 217.5,
-     "soft_ratio": 0.0806,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      112,
-      104,
-      403,
-      405
-     ],
-     "cover": 0.2199,
-     "luma": 215.6,
-     "soft_ratio": 0.1263,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      108,
-      100,
-      407,
-      409
-     ],
-     "cover": 0.2317,
-     "luma": 215.0,
-     "soft_ratio": 0.1339,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      105,
-      95,
-      413,
+      480,
       415
      ],
-     "cover": 0.2477,
-     "luma": 214.9,
-     "soft_ratio": 0.1445,
+     "cover": 0.1932,
+     "luma": 125.9,
+     "soft_ratio": 0.3727,
      "edge_pink": 0.0,
      "edge_bright": 0.0,
      "halo_ratio": 0.0,
@@ -11954,14 +12262,14 @@
       512
      ],
      "bbox": [
-      101,
-      91,
-      416,
-      419
+      41,
+      58,
+      482,
+      416
      ],
-     "cover": 0.2585,
-     "luma": 214.0,
-     "soft_ratio": 0.1588,
+     "cover": 0.1949,
+     "luma": 126.0,
+     "soft_ratio": 0.4063,
      "edge_pink": 0.0,
      "edge_bright": 0.0,
      "halo_ratio": 0.0,
@@ -11976,322 +12284,14 @@
       512
      ],
      "bbox": [
-      99,
-      89,
-      419,
-      422
+      40,
+      55,
+      482,
+      416
      ],
-     "cover": 0.2631,
-     "luma": 212.0,
-     "soft_ratio": 0.1681,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      101,
-      91,
-      418,
-      420
-     ],
-     "cover": 0.2554,
-     "luma": 209.0,
-     "soft_ratio": 0.1722,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      97,
-      86,
-      420,
-      422
-     ],
-     "cover": 0.2589,
-     "luma": 206.2,
-     "soft_ratio": 0.1869,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      93,
-      81,
-      426,
-      428
-     ],
-     "cover": 0.2642,
-     "luma": 203.3,
-     "soft_ratio": 0.2135,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      94,
-      81,
-      426,
-      429
-     ],
-     "cover": 0.2493,
-     "luma": 200.3,
-     "soft_ratio": 0.2318,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      94,
-      79,
-      426,
-      430
-     ],
-     "cover": 0.2346,
-     "luma": 198.1,
-     "soft_ratio": 0.2503,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      91,
-      75,
-      428,
-      434
-     ],
-     "cover": 0.2246,
-     "luma": 195.1,
-     "soft_ratio": 0.2789,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      87,
-      72,
-      430,
-      437
-     ],
-     "cover": 0.2146,
-     "luma": 194.2,
-     "soft_ratio": 0.2984,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      84,
-      70,
-      431,
-      440
-     ],
-     "cover": 0.2041,
-     "luma": 190.9,
-     "soft_ratio": 0.3175,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      84,
-      71,
-      430,
-      440
-     ],
-     "cover": 0.1969,
-     "luma": 190.9,
-     "soft_ratio": 0.3247,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      85,
-      73,
-      428,
-      439
-     ],
-     "cover": 0.1852,
-     "luma": 189.2,
-     "soft_ratio": 0.3266,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      83,
-      73,
-      430,
-      440
-     ],
-     "cover": 0.176,
-     "luma": 190.7,
-     "soft_ratio": 0.3379,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      84,
-      75,
-      430,
-      440
-     ],
-     "cover": 0.1712,
-     "luma": 189.9,
-     "soft_ratio": 0.3371,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      84,
-      75,
-      430,
-      439
-     ],
-     "cover": 0.1682,
-     "luma": 189.6,
-     "soft_ratio": 0.3379,
-     "edge_pink": 0.0,
-     "edge_bright": 0.0,
-     "halo_ratio": 0.0,
-     "corner_alpha": 0.0,
-     "key_max": 0.0,
-     "key_share": 0.0,
-     "halo_ok": true
-    },
-    {
-     "size": [
-      512,
-      512
-     ],
-     "bbox": [
-      84,
-      76,
-      430,
-      438
-     ],
-     "cover": 0.1633,
-     "luma": 189.0,
-     "soft_ratio": 0.3382,
+     "cover": 0.183,
+     "luma": 126.0,
+     "soft_ratio": 0.4123,
      "edge_pink": 0.0,
      "edge_bright": 0.0,
      "halo_ratio": 0.0,
