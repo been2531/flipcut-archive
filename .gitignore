@@ -27,3 +27,8 @@ ggt_template/v2core/cache/
 
 # --- os noise ---
 .DS_Store
+
+# --- GGT learning: DEM tile cache and batch outputs (regenerable) ---
+flipcut/timelapse/data/cache_dem/
+flipcut/timelapse/data/preprocessed_dem/
+flipcut/timelapse/ggt_learning/batch_out/

@@ -38,6 +38,7 @@ import render_event_test as R  # noqa: E402
 import docu_bank as DB  # noqa: E402
 import label_layout as LL  # noqa: E402
 import style_system as SS  # noqa: E402
+import linework as LW  # noqa: E402
 import selector as SEL  # noqa: E402
 import modules as MOD  # noqa: E402
 
@@ -804,6 +805,7 @@ def main():
 
         pending_req: list[dict] = []
         asset_boxes: list[tuple[int, int, int, int]] = []
+        measure_layer = None
 
         def queue_place(x, y, txt, dx=0, dy=0, kind="place", font=None, follow=False, rid=None):
             font = font or f_lbl
@@ -1071,13 +1073,17 @@ def main():
                 queue_number(x - 40, y - 140, "GALAXY LEADER", "HIJACKED", fill_p=WHITE, fill_s=(255, 201, 60, 255),
                              follow=True, rid="galaxy_tanker", ax=x, ay=y)
         elif bid == "b06_30km":
+            # Thin GGT measurement line (2.2px core / 4.2px total, end ticks) instead of the
+            # former 10px casing + 5px core marker bar. Same endpoints and reveal timing.
             a, b2 = scr(STRAIT_LINE[0]), scr(STRAIT_LINE[1])
             u = ease((tt - bs[bi]) / 1.2)
             e = (a[0] + (b2[0] - a[0]) * u, a[1] + (b2[1] - a[1]) * u)
-            d.line([a, e], fill=(10, 14, 18, 230), width=10)
-            d.line([a, e], fill=(255, 201, 60, 245), width=5)
+            if math.hypot(e[0] - a[0], e[1] - a[1]) > 6.0:
+                # fresh layer per frame (it accumulates); composited below onto the plate
+                measure_layer = LW.LineworkLayer((W, H))
+                measure_layer.measurement_line(a, e, label=("30 KM" if shown(bid) else None),
+                                               font=f_lbl, label_side=-1, name="strait")
             for q in (a, e):
-                d.ellipse((q[0] - 7, q[1] - 7, q[0] + 7, q[1] + 7), fill=(255, 255, 255, 240), outline=(12, 16, 20, 255), width=2)
                 box_around(q[0], q[1], 10, 10)
             queue_geo((42.6, 11.4), "DJIBOUTI")
             queue_geo((45.4, 14.4), "YEMEN")
@@ -1148,6 +1154,9 @@ def main():
                 "labels": [dict(text=r["text"], bbox=list(r["bbox"]), kind=r["kind"]) for r in placed_recs],
             })
 
+        if measure_layer is not None:
+            pil = measure_layer.composite(pil.convert("RGB")).convert("RGBA")
+            measure_layer = None
         ova = np.asarray(ov).copy()
         ova[:, :, 3] = (ova[:, :, 3].astype(np.float32) * band_a).astype(np.uint8)
         ov = Image.fromarray(ova, "RGBA")

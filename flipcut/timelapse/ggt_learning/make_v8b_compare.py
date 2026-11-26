@@ -36,7 +36,7 @@ REF_ZOOMS = [
 
 def grab(src: str, t: float, w=360, h=640) -> Image.Image:
     raw = subprocess.check_output([
-        "ffmpeg", "-v", "error", "-ss", f"{t:.3f}", "-i", src,
+        GE.ffmpeg(), "-v", "error", "-ss", f"{t:.3f}", "-i", src,
         "-vframes", "1", "-vf", f"scale={w}:{h}", "-f", "image2pipe", "-vcodec", "png", "-",
     ], timeout=30)
     from io import BytesIO
@@ -47,7 +47,7 @@ def caption(im: Image.Image, text: str, h=36) -> Image.Image:
     bar = Image.new("RGB", (im.width, h), (16, 18, 22))
     d = ImageDraw.Draw(bar)
     try:
-        font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 16)
+        font = ImageFont.truetype(GE.font_path("sans"), 16)
     except Exception:
         font = ImageFont.load_default()
     d.text((8, 8), text, fill=(240, 240, 236), font=font)

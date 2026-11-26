@@ -26,6 +26,8 @@ from PIL import Image, ImageDraw
 from shapely.geometry import Polygon, MultiPolygon, shape, mapping
 from shapely.ops import transform as shp_transform
 
+import spline_polygon as SP
+
 REPO_ROOT = Path(__file__).resolve().parents[3]
 DATA_DIR = REPO_ROOT / "flipcut" / "timelapse" / "data"
 CACHE_DEM = DATA_DIR / "cache_dem"
@@ -35,8 +37,11 @@ TERRARIUM_URL = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}
 
 PALETTES = {
     "modern_geo": {
-        "sea_deep": np.array([18, 66, 86], dtype=np.float32),
-        "sea_shallow": np.array([42, 108, 130], dtype=np.float32),
+        # shallow sea kept under S=140 at V>=100 so the frame's sat_hi_frac stays inside
+        # the measured GGT cap 0.3316 (measured: (42,108,130) -> 0.45 high-sat pixels on the
+        # Baltic/South China plates).
+        "sea_deep": np.array([20, 62, 80], dtype=np.float32),
+        "sea_shallow": np.array([62, 104, 118], dtype=np.float32),
         "land_low": np.array([76, 92, 54], dtype=np.float32),
         "land_mid": np.array([104, 100, 62], dtype=np.float32),
         "land_high": np.array([138, 122, 86], dtype=np.float32),
@@ -45,8 +50,8 @@ PALETTES = {
         "border_inner": (250, 245, 224, 185),
     },
     "historical_war": {
-        "sea_deep": np.array([42, 84, 108], dtype=np.float32),
-        "sea_shallow": np.array([92, 134, 152], dtype=np.float32),
+        "sea_deep": np.array([44, 80, 100], dtype=np.float32),
+        "sea_shallow": np.array([96, 128, 142], dtype=np.float32),
         "land_low": np.array([148, 132, 98], dtype=np.float32),
         "land_mid": np.array([168, 146, 106], dtype=np.float32),
         "land_high": np.array([142, 114, 78], dtype=np.float32),
@@ -55,8 +60,8 @@ PALETTES = {
         "border_inner": (255, 248, 230, 175),
     },
     "biblical": {
-        "sea_deep": np.array([56, 98, 118], dtype=np.float32),
-        "sea_shallow": np.array([104, 144, 160], dtype=np.float32),
+        "sea_deep": np.array([58, 94, 112], dtype=np.float32),
+        "sea_shallow": np.array([108, 138, 150], dtype=np.float32),
         "land_low": np.array([164, 148, 112], dtype=np.float32),
         "land_mid": np.array([178, 156, 114], dtype=np.float32),
         "land_high": np.array([150, 120, 82], dtype=np.float32),
@@ -99,7 +104,11 @@ def decode_terrarium_m(rgb: np.ndarray) -> np.ndarray:
 
 
 def multi_hillshade(elev_m: np.ndarray, pixel_res_m: float, z_exag: float = 2.6) -> np.ndarray:
-    """4-azimuth weighted Horn hillshade -> [0, 1] float32."""
+    """4-azimuth weighted hillshade -> [0, 1] float32.
+
+    Slope/aspect come from a centred-difference gradient (np.gradient), not a Horn/Sobel
+    kernel - the earlier "Horn" label over-claimed, corrected 2026-11-26.
+    """
     dz_dy, dz_dx = np.gradient(elev_m * z_exag, pixel_res_m)
     slope = np.arctan(np.hypot(dz_dx, dz_dy))
     aspect = np.arctan2(dz_dy, -dz_dx)
@@ -171,28 +180,71 @@ def chaikin_ring(coords: list[tuple[float, float]], iterations: int = 2) -> list
     return pts
 
 
-def smooth_polygon_px(geom_px: Polygon | MultiPolygon, simplify_px: float = 1.6, chaikin_iters: int = 2):
-    """Simplify in pixel space (removing staircase artifacts) then Chaikin-smooth."""
-    if simplify_px > 0:
-        geom_px = geom_px.simplify(simplify_px, preserve_topology=True)
-    polys = geom_px.geoms if isinstance(geom_px, MultiPolygon) else [geom_px]
-    out_polys = []
-    for g in polys:
-        if not isinstance(g, Polygon) or g.is_empty or g.area < 4.0:
-            continue
-        ext = chaikin_ring(list(g.exterior.coords), iterations=chaikin_iters)
-        ints = [chaikin_ring(list(r.coords), iterations=chaikin_iters) for r in g.interiors if len(r.coords) >= 4]
-        try:
-            pg = Polygon(ext, ints)
-            if not pg.is_valid:
-                pg = pg.buffer(0)
-            if not pg.is_empty:
-                out_polys.append(pg)
-        except Exception:
-            out_polys.append(g)
-    if not out_polys:
-        return geom_px
-    return MultiPolygon(out_polys) if len(out_polys) > 1 else out_polys[0]
+def smooth_territory_px(geom_px, simplify_px: float = 0.6, subdiv: int = 3, max_dev_px: float = 2.5):
+    """Stair-step removal that keeps area: Catmull-Rom through the vertices (spline_polygon).
+
+    Chaikin corner cutting (until 2026-11-26) shrank each country inward ~3.9% and pulled
+    shared borders apart; the spline keeps area (retention 0.985-1.015) and neighbours that
+    share a border produce the identical curve, so the border is not drawn twice.
+    """
+    return SP.smooth_geom(geom_px, simplify_px=simplify_px, subdiv=max(1, int(subdiv)))
+
+
+def clean_speckles(elev_m: np.ndarray, min_land_px: int = 48, min_sea_px: int = 48) -> tuple[np.ndarray, dict]:
+    """Drop DEM-noise specks: tiny offshore islands and pin-prick sea holes.
+
+    Terrarium tiles carry sub-pixel elevation noise that turned into 40px islands and 462
+    speckle components on the Red Sea plate (PR #16 review, 0.024% of the plate). Anything
+    smaller than `min_*_px` is folded into the sea / land respectively before shading.
+    """
+    elev = elev_m.copy()
+    stats = {"islands_removed": 0, "sea_holes_filled": 0, "island_px_removed": 0, "sea_hole_px_filled": 0}
+    land = (elev >= 0.0).astype(np.uint8)
+    for want, min_px, log_key, px_key, set_to in (
+        (land, min_land_px, "islands_removed", "island_px_removed", -1.0),
+        (1 - land, min_sea_px, "sea_holes_filled", "sea_hole_px_filled", 1.0),
+    ):
+        n, lab, st, _ = cv2.connectedComponentsWithStats(want, connectivity=8)
+        for i in range(1, n):
+            area = int(st[i, cv2.CC_STAT_AREA])
+            if area <= min_px:
+                elev[lab == i] = set_to
+                stats[log_key] += 1
+                stats[px_key] += area
+    return elev, stats
+
+
+def _drop_clip_edges(coords: list[tuple[float, float]], bbox: tuple[float, float, float, float],
+                     eps: float = 1e-4) -> list[list[tuple[float, float]]]:
+    """Split a ring where it runs along the clip box, dropping those straight cut segments.
+
+    Clipping a country to the plate bbox leaves straight runs on the bbox edges; drawing them
+    as borders paints a fake straight border across the frame (seen on the wide Red Sea still).
+    """
+    lon0, lat0, lon1, lat1 = bbox
+    on = []
+    for lon, lat in coords:
+        on.append(abs(lon - lon0) < eps or abs(lon - lon1) < eps or abs(lat - lat0) < eps or abs(lat - lat1) < eps)
+    if not any(on):
+        return [coords]
+    parts: list[list[tuple[float, float]]] = []
+    cur: list[tuple[float, float]] = []
+    n = len(coords)
+    # rotate so we start on a non-clip vertex
+    start = next((i for i in range(n) if not on[i]), None)
+    if start is None:
+        return []
+    for k in range(n):
+        i = (start + k) % n
+        if on[i]:
+            if len(cur) >= 2:
+                parts.append(cur)
+            cur = []
+        else:
+            cur.append(coords[i])
+    if len(cur) >= 2:
+        parts.append(cur)
+    return [p for p in parts if len(p) >= 2]
 
 
 def load_geoms_in_bbox(source_path: Path, bbox: tuple[float, float, float, float]) -> list[tuple[str, object]]:
@@ -298,6 +350,7 @@ def main():
     elev_crop = elev_canvas[by0:by1, bx0:bx1]
     ox, oy = c0 * 256 + bx0, r0 * 256 + by0
 
+    elev_crop, speck = clean_speckles(elev_crop)
     mid_lat = 0.5 * (lat0 + lat1)
     pixel_res_m = 156543.03392 * math.cos(math.radians(mid_lat)) / (2 ** args.z)
     hs = multi_hillshade(elev_crop, pixel_res_m=pixel_res_m, z_exag=2.6)
@@ -312,6 +365,7 @@ def main():
         return (px, py)
 
     raw_px = []
+    simp_px = []
     smooth_px = []
     smooth_lonlat_features = []
     def to_lonlat(px, py, z=None):
@@ -325,14 +379,23 @@ def main():
         if gp.is_empty:
             continue
         raw_px.append((nm, gp))
-        gs = smooth_polygon_px(gp, simplify_px=args.simplify_px, chaikin_iters=args.chaikin_iters)
+        simp_px.append((nm, SP.simplify_geom(gp, args.simplify_px)))
+        gs = smooth_territory_px(gp, simplify_px=args.simplify_px, subdiv=args.chaikin_iters)
         smooth_px.append((nm, gs))
         gs_ll = shp_transform(to_lonlat, gs)
-        smooth_lonlat_features.append({
-            "type": "Feature",
-            "properties": {"name": nm},
-            "geometry": mapping(gs_ll),
-        })
+        # emit border rings without the bbox cut lines (they are not real borders)
+        feats = []
+        polys_ll = gs_ll.geoms if isinstance(gs_ll, MultiPolygon) else [gs_ll]
+        for pg in polys_ll:
+            for part in _drop_clip_edges(list(pg.exterior.coords), tuple(args.bbox)):
+                if len(part) >= 3:
+                    feats.append(part)
+        if feats:
+            smooth_lonlat_features.append({
+                "type": "Feature",
+                "properties": {"name": nm},
+                "geometry": {"type": "MultiLineString", "coordinates": feats},
+            })
 
     pal = PALETTES[args.palette]
     if args.no_borders:
@@ -368,6 +431,11 @@ def main():
         "border_scale": 0.0 if args.no_borders else args.border_scale,
         "outer_border_px_at_plate": 0.0 if args.no_borders else round(3.6 * args.border_scale, 3),
         "dem_source": "AWS Mapzen Terrarium (SRTM + ETOPO1 + ArcticDEM)",
+        "speckles": speck,
+        # graded against the simplified ring: the spline's own area/deviation, not simplify's
+        "spline_qc": SP.spline_qc(SP.compute_metrics(simp_px, smooth_px)),
+        "simplify_area_retention": round(
+            sum(g.area for _, g in simp_px) / max(1e-6, sum(g.area for _, g in raw_px)), 4),
         "borders_source": str(args.polygons),
     }
     meta_path.write_text(json.dumps(meta_doc, indent=2), encoding="utf-8")

@@ -98,7 +98,9 @@ def choose_lod(span_lon_deg: float, plates: list[dict], center: tuple[float, flo
     cands = sorted(plates, key=lambda p: p["z"])
     if center is not None:
         cov = [p for p in cands if _covers(p, center[0], center[1], span_lon_deg)]
-        cands = cov or cands[:1]
+        # No plate fully covers: pick the one that is least upscaled (the old `cands[:1]` fell
+        # back to the coarsest plate, i.e. a 30x world upscale that painted banding).
+        cands = cov or sorted(cands, key=lambda p: view_upscale(span_lon_deg, p["z"]))[:1]
     best = None
     for p in cands:
         up = view_upscale(span_lon_deg, p["z"])

@@ -25,7 +25,7 @@ PAIRS = [
 
 def grab(mp4: str, t: float, tw=540, th=960) -> Image.Image:
     raw = subprocess.check_output([
-        "ffmpeg", "-v", "error", "-ss", f"{t:.3f}", "-i", mp4, "-frames:v", "1",
+        GE.ffmpeg(), "-v", "error", "-ss", f"{t:.3f}", "-i", mp4, "-frames:v", "1",
         "-vf", f"scale={tw}:{th}:force_original_aspect_ratio=decrease,pad={tw}:{th}:(ow-iw)/2:(oh-ih)/2:color=101014",
         "-f", "rawvideo", "-pix_fmt", "rgb24", "-",
     ])
@@ -33,7 +33,7 @@ def grab(mp4: str, t: float, tw=540, th=960) -> Image.Image:
 
 
 def font(size: int):
-    path = Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")
+    path = Path(GE.font_path("sans_bold"))
     return ImageFont.truetype(str(path), size) if path.exists() else ImageFont.load_default()
 
 

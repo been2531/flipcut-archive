@@ -38,6 +38,11 @@ KST = timezone(timedelta(hours=9))
 REPO_ROOT = Path(__file__).resolve().parents[3]
 META_168_DEFAULT = REPO_ROOT / "flipcut" / "research" / "ggt_recent_analysis" / "meta_all168_full.json"
 PRECISION_RAW_DEFAULT = REPO_ROOT / "flipcut" / "research" / "ggt_precision" / "raw"
+# Snapshot of the committed precision summary: the raw 720p PCM/Whisper outputs are not
+# all in-repo (uk_whisper2.json is missing upstream), so a bare `make presets` used to drop
+# precision_720p_2vid_summary and break byte-exact regeneration. The snapshot keeps
+# regeneration reproducible on any host; raw files, when present, still win.
+PRECISION_SNAPSHOT_DEFAULT = Path(__file__).resolve().parent / "inputs" / "precision_2vid_summary.json"
 PLAYLIST_PRESETS_DEFAULT = Path(__file__).resolve().parent / "inputs" / "playlist_presets.json"  # snapshot (file removed from flipcut/timelapse)
 REFS_METRICS_DEFAULT = Path(__file__).resolve().parent / "inputs" / "refs_metrics_summary.json"
 REF_MP4_DIR_DEFAULT = GE.ref_dir() or Path("/workspace/research/ggt_refs")
@@ -696,6 +701,19 @@ def main():
     by_id = {x["id"]: x for x in meta168}
     catalog_summary = analyze_catalog_168(args.meta_168)
     precision_summary = load_precision_raw(args.precision_raw)
+    src_presets = None
+    if args.from_measurements is not None:
+        try:
+            src_presets = json.loads(Path(args.from_measurements).read_text(encoding="utf-8"))
+        except Exception:
+            src_presets = None
+    for base in ((src_presets or {}).get("precision_720p_2vid_summary"),
+                 (json.loads(PRECISION_SNAPSHOT_DEFAULT.read_text(encoding="utf-8"))
+                  if PRECISION_SNAPSHOT_DEFAULT.is_file() else None)):
+        if not base:
+            continue
+        for k, v in base.items():
+            precision_summary.setdefault(k, v)
     pp = json.loads(args.playlist_presets.read_text(encoding="utf-8"))
 
     refs_metrics_summary = None

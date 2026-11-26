@@ -40,7 +40,19 @@ class VectorBorderLayer:
                 geom = feat.get("geometry") or {}
                 gtype = geom.get("type")
                 coords = geom.get("coordinates") or []
-                polys = [coords] if gtype == "Polygon" else (coords if gtype == "MultiPolygon" else [])
+                # Line features (MultiLineString) are open border runs produced by clipping a
+                # country to a plate bbox; they must be drawn open, not closed.
+                closed = gtype in ("Polygon", "MultiPolygon")
+                if gtype == "Polygon":
+                    polys = [coords]
+                elif gtype == "MultiPolygon":
+                    polys = coords
+                elif gtype == "MultiLineString":
+                    polys = [[ln] for ln in coords]
+                elif gtype == "LineString":
+                    polys = [[coords]]
+                else:
+                    polys = []
                 rings: list[dict] = []
                 for poly in polys:
                     for ring in poly:
@@ -54,7 +66,7 @@ class VectorBorderLayer:
                         my = 0.5 - np.log((1.0 + s) / (1.0 - s)) / (4.0 * math.pi)
                         mxy = np.column_stack([mx, my])
                         rings.append({
-                            "mxy": mxy,
+                            "mxy": mxy, "closed": closed,
                             "bbox": (float(mx.min()), float(my.min()), float(mx.max()), float(my.max())),
                         })
                 if rings:
@@ -106,8 +118,9 @@ class VectorBorderLayer:
                 px = ((mxy[:, 0] + wrap - cx) * scale_fp + ox)
                 py = ((mxy[:, 1] - cy) * scale_fp + oy)
                 pts = np.round(np.column_stack([px, py])).astype(np.int32).reshape((-1, 1, 2))
-                cv2.polylines(m_out, [pts], isClosed=True, color=255, thickness=t_out, lineType=cv2.LINE_AA, shift=shift)
-                cv2.polylines(m_in, [pts], isClosed=True, color=255, thickness=t_in, lineType=cv2.LINE_AA, shift=shift)
+                is_closed = bool(r.get("closed", True))
+                cv2.polylines(m_out, [pts], isClosed=is_closed, color=255, thickness=t_out, lineType=cv2.LINE_AA, shift=shift)
+                cv2.polylines(m_in, [pts], isClosed=is_closed, color=255, thickness=t_in, lineType=cv2.LINE_AA, shift=shift)
                 drawn += 1
 
         if drawn == 0:

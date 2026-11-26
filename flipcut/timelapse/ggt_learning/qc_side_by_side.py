@@ -100,6 +100,97 @@ def _text_mask(bgr: np.ndarray) -> np.ndarray:
     return keep
 
 
+def _dark_plate_hits(bgr: np.ndarray, text: np.ndarray, k: float) -> list[dict]:
+    """Filled dark plate behind typography, whether or not it carries a bright outline.
+
+    The outline-driven pass below needs a bright frame around the text, so a plain dark
+    rounded rectangle (the '12% GLOBAL TRADE' badge drawn without the accent outline)
+    slipped through: 0 hits on qc_fixtures.draw_old_badge(outline=False).
+
+    This pass measures *four* strips just outside the glyph box: text on a filled plate has
+    flat dark plate on every side (>=6px), text drawn with a stroke/shadow has map on every
+    side. A plate also has to be darker than a ring further out, so a caption sitting on
+    genuinely dark water (GGT does that) is not mistaken for a box.
+
+    Measured on tests/qc_fixtures.py: flags all five badge/pill cases (including the
+    outline-less and the semi-transparent pill) and none of the stroked/clean frames.
+    """
+    H, W = bgr.shape[:2]
+    # HSV value (max channel), not luma: GGT's forbidden plates are neutral-dark (V < 95)
+    # while dark sea is bright enough in V (128+) that luma alone cannot tell them apart
+    # (measured: stroked white text on the fixture's dark ocean false-positived on luma).
+    val = cv2.cvtColor(bgr, cv2.COLOR_BGR2HSV)[:, :, 2].astype(np.float32)
+    map_med = float(np.median(val[int(H * 0.12):int(H * 0.66), :]))
+    pad = max(5, int(round(7 * k)))
+    bw = max(2, int(round(3 * k)))
+    ow = max(4, int(round(6 * k)))
+
+    def strip_stats(y0, y1, x0, x1):
+        y0, y1, x0, x1 = max(0, y0), min(H, y1), max(0, x0), min(W, x1)
+        if y1 - y0 < 1 or x1 - x0 < 1:
+            return None
+        v = val[y0:y1, x0:x1].ravel()
+        return float(np.median(v)), float(np.std(v))
+
+    # Loose ink (V >= 180) rather than _text_mask: that mask is tuned for stroked display
+    # type and drops small/thin glyph runs (measured: 0 px on the outline-less badge whose
+    # two text lines are only 108 bright pixels in total).
+    hsv = cv2.cvtColor(bgr, cv2.COLOR_BGR2HSV)
+    ink = (((hsv[:, :, 2] >= 205) & (hsv[:, :, 1] <= 60)) |      # white display type
+           ((hsv[:, :, 2] >= 200) & (hsv[:, :, 1] >= 130))).astype(np.uint8)  # accent (yellow/red)
+    n, lab, st, _ = cv2.connectedComponentsWithStats(
+        cv2.dilate(ink * 255, np.ones((max(3, int(7 * k)), max(7, int(19 * k))), np.uint8)))
+    hits: list[dict] = []
+    for i in range(1, n):
+        x, y, w, h, _ = st[i]
+        if w < 30 * k or h < 12 * k:
+            continue
+        ys, xs = np.where((ink[y:y + h, x:x + w] > 0))
+        if ys.size < 40 * k * k:
+            continue
+        tx0, ty0 = x + int(xs.min()), y + int(ys.min())
+        tx1, ty1 = x + int(xs.max()) + 1, y + int(ys.max()) + 1
+        inner = {
+            "top": strip_stats(ty0 - pad - bw, ty0 - pad, tx0, tx1),
+            "bottom": strip_stats(ty1 + pad, ty1 + pad + bw, tx0, tx1),
+            "left": strip_stats(ty0, ty1, tx0 - pad - bw, tx0 - pad),
+            "right": strip_stats(ty0, ty1, tx1 + pad, tx1 + pad + bw),
+        }
+        if any(v is None for v in inner.values()):
+            continue
+        meds = [v[0] for v in inner.values()]
+        stds = [v[1] for v in inner.values()]
+        # A tight plate can leave one side of the glyph box nearly flush (the fixture's
+        # outline-less badge sits 2px off its own bottom edge), so require 3 of 4 sides.
+        dark_sides = [v[0] <= 95.0 and v[1] <= 30.0 for v in inner.values()]
+        if sum(dark_sides) < 3:
+            continue
+        if max(m for m, ok in zip(meds, dark_sides) if ok) > 95.0:
+            continue
+        outer = {
+            "top": strip_stats(ty0 - pad - bw - ow, ty0 - pad - bw, tx0, tx1),
+            "bottom": strip_stats(ty1 + pad + bw, ty1 + pad + bw + ow, tx0, tx1),
+            "left": strip_stats(ty0, ty1, tx0 - pad - bw - ow, tx0 - pad - bw),
+            "right": strip_stats(ty0, ty1, tx1 + pad + bw, tx1 + pad + bw + ow),
+        }
+        om = [v[0] for v in outer.values() if v is not None]
+        if not om:
+            continue
+        plate_med = float(np.median([m for m, ok in zip(meds, dark_sides) if ok]))
+        brighter = sum(1 for v in om if v >= plate_med + 12.0)
+        if brighter < 2 and map_med - plate_med < 20.0:
+            continue
+        hits.append({
+            "kind": "filled_box_no_outline",
+            "bbox": [int(tx0 - pad), int(ty0 - pad), int((tx1 - tx0) + 2 * pad), int((ty1 - ty0) + 2 * pad)],
+            "text_bbox": [int(tx0), int(ty0), int(tx1 - tx0), int(ty1 - ty0)],
+            "plate_median": round(plate_med, 1), "plate_std": round(max(stds), 2),
+            "outside_median": round(max(om), 1), "delta": round(max(om) - plate_med, 1),
+            "margins_px": [int(pad)] * 4, "neutral_dark": True,
+        })
+    return hits
+
+
 def detect_dark_text_boxes(bgr: np.ndarray, scale_to_1080: float | None = None) -> list[dict]:
     """FAIL if a filled dark rectangle / pill sits behind typography (GGT never does this).
 
@@ -211,6 +302,19 @@ def detect_dark_text_boxes(bgr: np.ndarray, scale_to_1080: float | None = None) 
                 "bg_median": round(bg_med, 1), "bg_std": round(bg_std, 2),
                 "outside_median": round(out_med, 1), "delta": round(out_med - bg_med, 1),
             })
+    for h in _dark_plate_hits(bgr, text, k):
+        bx0, by0, bw0, bh0 = h["bbox"]
+        dup = False
+        for e in hits:
+            ex, ey, ew, eh = e["bbox"]
+            ix = max(0, min(bx0 + bw0, ex + ew) - max(bx0, ex))
+            iy = max(0, min(by0 + bh0, ey + eh) - max(by0, ey))
+            inter = ix * iy
+            if inter / max(1, bw0 * bh0 + ew * eh - inter) > 0.35:
+                dup = True
+                break
+        if not dup:
+            hits.append(h)
     return hits
 
 

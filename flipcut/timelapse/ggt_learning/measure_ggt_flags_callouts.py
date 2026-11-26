@@ -15,6 +15,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
+import ggt_env as GE  # noqa: E402  (portable font/ffmpeg resolution)
 
 HERE = Path(__file__).resolve().parent
 OUT = Path("/workspace/ggt_learning_test_output/v5_measure")
@@ -25,7 +26,7 @@ TARGET_N = 16
 
 def ffprobe_dur(path: Path) -> float:
     r = subprocess.run(
-        ["ffprobe", "-v", "error", "-show_entries", "format=duration",
+        [GE.ffprobe(), "-v", "error", "-show_entries", "format=duration",
          "-of", "default=nk=1:nw=1", str(path)],
         capture_output=True, text=True, check=True,
     )
@@ -37,14 +38,14 @@ def sample_frames(path: Path, interval_s: float = 1.0, max_w: int = 540):
     dur = ffprobe_dur(path)
     # fps filter is simpler and consistent
     cmd = [
-        "ffmpeg", "-v", "error", "-i", str(path),
+        GE.ffmpeg(), "-v", "error", "-i", str(path),
         "-vf", f"fps=1/{interval_s},scale={max_w}:-2",
         "-f", "rawvideo", "-pix_fmt", "bgr24", "-",
     ]
     proc = subprocess.Popen(cmd, stdout=subprocess.PIPE)
     # probe scaled size
     info = subprocess.run(
-        ["ffprobe", "-v", "error", "-select_streams", "v:0",
+        [GE.ffprobe(), "-v", "error", "-select_streams", "v:0",
          "-show_entries", "stream=width,height", "-of", "csv=p=0", str(path)],
         capture_output=True, text=True, check=True,
     ).stdout.strip()
@@ -72,7 +73,7 @@ def sample_frames(path: Path, interval_s: float = 1.0, max_w: int = 540):
         tmp = OUT / "tmp_frames" / path.stem
         tmp.mkdir(parents=True, exist_ok=True)
         subprocess.run(
-            ["ffmpeg", "-y", "-v", "error", "-i", str(path),
+            [GE.ffmpeg(), "-y", "-v", "error", "-i", str(path),
              "-vf", f"fps=1/{interval_s},scale={max_w}:-2",
              str(tmp / "f_%04d.jpg")],
             check=True,
