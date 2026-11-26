@@ -1151,7 +1151,7 @@ def layer_steam_ring(Rf, Rog, t, seed, op=1.0):
     n_ang = ang_noise(TH, seed + 9, cycles=(3, 7, 13, 29), weights=(0.4, 0.3, 0.2, 0.1))
     inner = Rf * (0.87 + 0.10 * (n_ang - 0.5) * 2.0)
     outer = Rog * (1.02 + 0.13 * (ang_noise(TH, seed + 19, cycles=(5, 11, 23)) - 0.5) * 2.0)
-    band = ss(0.0, 0.16, (RR - inner) / max(Rf, 1.0)) * (1.0 - ss(-0.02, 0.20, (RR - outer) / max(Rog, 1.0)))
+    band = ss(0.0, 0.14, (RR - inner) / max(Rf, 1.0)) * (1.0 - ss(0.06, 0.26, (RR - outer) / max(Rog, 1.0)))
     rgb, al = blank_rgb.copy(), a_empty.copy()
     # 0) 그림자 몸통 — 덩이 사이의 골은 지도가 아니라 회보라 연기가 보인다
     fr0 = _v7_frame("Explosion01-nofire", int(np.clip(5 + t * 6, 5, 15)))
