@@ -1253,8 +1253,8 @@
    "id": "fx_explosion_small_docu",
    "category": "fx",
    "size": [
-    242,
-    223
+    247,
+    224
    ],
    "foot": null,
    "halo": null,
@@ -1264,8 +1264,8 @@
    "id": "fx_explosion_medium_docu",
    "category": "fx",
    "size": [
-    281,
-    268
+    282,
+    271
    ],
    "foot": null,
    "halo": null,
@@ -1276,7 +1276,7 @@
    "category": "fx",
    "size": [
     360,
-    371
+    373
    ],
    "foot": null,
    "halo": null,
@@ -1352,7 +1352,7 @@
    "id": "fx_fireball_docu",
    "category": "fx",
    "size": [
-    430,
+    431,
     397
    ],
    "foot": null,
