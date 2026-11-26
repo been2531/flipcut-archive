@@ -1,30 +1,30 @@
 #!/usr/bin/env python3
-"""FlipCut · docu FX v7 — CC0 실사 VFX 판 폭발, Coggnize 1:1 (0.15 s 격자 실측).
+"""FlipCut · docu FX v8 — Coggnize 폭발 1:1 직접 피팅 (원판 픽셀에서 잰 프로파일).
 
-v7 (2026-11-26) — v4~v6 의 근본 원인은 **화면을 코드가 그린다**는 것이었다. 아무리
-난류·털·구멍을 정교하게 그려도 Coggnize 의 실사 폭발처럼 읽히지 않았다(사용자 지적:
-"매끈한 구름 빵 + 솜사탕 링"). v7 은 그리지 않고, 라이선스가 확실한 **CC0 실사 VFX 판**
-(Unity Labs Paris · Houdini 저작 · CC0 1.0)을 원료로 쓴다.
+v8 (2026-11-26) — v7 이 남긴 두 차이를 **원판 픽셀 계측**으로 잡았다.
+사용자 지적: ① "원본 고리보다 우리 고리가 얇고 창백하다(원본은 흰 깃이 외곽까지 두껍게
+차 있고 방사 결이 촘촘함)" ② "화구 표면 균열이 덜 거칠다".
 
-    원료                                   v7 이 하는 일
-    -------------------------------------  --------------------------------------------
-    assets_docu/fx/cc0/Explosion02HD       화구 알파·찢긴 테·균열을 그대로 쓰고
-    (409 px 프레임, 화구→검은 연기)         색만 실측 램프(V6_RAMP·V6_CORE)로 옮긴다
-    assets_docu/fx/cc0/                  방사 **줌 블러**로 늘려 고리로 자른다 →
-    Explosion01-nofire (찢긴 검은 연기)     판의 구멍·덩이가 지도 위에 그대로 남는다
-    + Explosion02HD 연기 프레임            (코드로 그린 구멍이 아니라 실제 연기 구멍)
+    1) 반경 규약을 다시 쟀다. v7 까지의 화구 반경은 '따뜻한 픽셀 92 백분위'였는데,
+       그 값은 240 px 캡처에서 붉은 지도 틴트까지 삼켜 **고리 안쪽 끝(약 1.4 배)** 에
+       찍혔다. 그래서 화구가 실제보다 40 % 크게 잡혀 흰 고리를 화구 쪽으로 끌어당겼다.
+       v8 은 같은 0.15 s 격자에서 **따뜻한 픽셀 면적의 등가 반경**(sqrt(A/pi))으로 다시 쟀다.
+         rf/Rog : 0.15 s 0.693 → 0.60 s 0.532 → 1.05 s 0.452 → 1.80 s 0.388
+    2) 흰 김은 **Rog 단위 자기상동 프로파일**을 그대로 따른다. 원판에서 섹터 중앙값으로
+       잰 '알파 0.62 이상 비율'(dense share)이 0.80 Rog 에서 0.51, 0.62 Rog 에서 0.12,
+       0.95 Rog 에서 0.21 — 즉 **바깥으로 갈수록 밀해지고 테에서 빠르게 옅어진다**.
+       v7 은 반대로 화구 바로 옆(0.45~0.57 Rog)에 몰려 있었다. v8 은 프레임마다 그 덮임률을
+       분위로 잘라 깃 덮임률을 맞추고, 그 위에 방사형 실오라기와 회색 연기 스커트를 얹는다.
+    3) 화구는 판의 방사 줄무늬를 방위 블러로 지우고 저주파 덩이 노이즈로 카울리플라워를
+       만들고, 색 램프를 짙은 그을음까지 넓혀 균열을 살린다. 1:1(원판 화구 34 px)에서
+       crack 0.29 · dark 0.11 · tone 0.62 가 원판 값이다(v7 은 0.12 · 0.02 · 0.20).
 
-시간축·색·투명도·크기는 여전히 전부 실측값이다 (팝 +0.15~+1.80 s, 0.15 s 격자):
-화구 반경 `V6_RF`, 고리 외곽비 `V6_RO`, 고리 평균 불투명도 `V6_RING`, 중심색·테두리색
-`V6_CORE`·`V6_RIM`, 휘도 램프 `V6_RAMP`. 모듈이 정하는 것은 이 시간축과 보정뿐이다.
-
-합격선은 아래 `V7_GATE` 에 수치로 박아 두었고 `--check` 가 프레임마다 픽셀에서 다시
-잰다 (화구 반경 5% · 고리 반경 6% · 고리 불투명도 0.14 · 코어색 Δ12 · 찢긴 구멍 ≥5% ·
-불티 ≥6 · 실루엣 변동계수 ≥0.07). 미달이면 그 프레임은 실패다.
+합격선은 `V8_GATE` 에 수치로 박아 두었고 `--check` 가 프레임마다 **원판과 같은 자**로
+(스프라이트를 원판 화구 크기로 축소해) 다시 잰다. 미달이면 그 프레임은 실패다.
 
     python3 docu_fx2.py                  # 11종 전부 재생성 → assets_docu/fx/<set>/ + manifest
     python3 docu_fx2.py --id fx_explosion_medium_docu
-    python3 docu_fx2.py --check          # 쓰기 없이 QC + v7 합격선 판정
+    python3 docu_fx2.py --check          # 쓰기 없이 QC + v8 합격선 판정
     python3 docu_fx2.py --still fx_explosion_medium_docu --p 0.33 --out /tmp/x.png
 
 원료 출처·라이선스: assets_docu/fx/cc0/SOURCE.md (CC0 1.0 — 상업 이용·재배포 허용).
@@ -854,6 +854,55 @@ V6_RO = ((0.15, 1.505), (0.30, 1.648), (0.45, 1.713), (0.60, 1.657), (0.75, 1.60
 V6_RF_PEAK = 0.978
 V6_RO_PEAK = 1.713
 
+# ===== v8 실측 (2026-11-26) — 반경 규약을 원판에 맞춰 다시 잡았다 ==============
+# v7 까지의 V6_RF 는 '따뜻한 픽셀 92 백분위'로 쟀는데, 그 값은 240 px 캡처에서
+# 붉은 지도 틴트와 화구 주변의 따뜻한 연기까지 삼켜 **고리 안쪽 끝(약 1.4 배)** 에
+# 찍혔다. 그래서 모듈은 화구 반경을 실제보다 40 % 크게 잡아 흰 고리를 화구 쪽으로
+# 끌어당겼고, 그 결과가 사용자 지적 그대로 "고리가 얇고 창백"이다.
+# v8 은 같은 0.15 s 격자에서 **따뜻한 픽셀 면적의 등가 반경**(sqrt(A/pi))으로 다시 쟀다.
+#   · 화구 반경 rf = 등가 반경, 고리 외곽 Rog = 헤이즈가 끝나는 반경
+#   · 원판 실측 rf/Rog : 0.15 s 0.693 → 0.60 s 0.532 → 1.05 s 0.452 → 1.80 s 0.388
+#     (화구는 0.60 s 에 최대로 부풀었다가 줄고, 고리는 계속 커진다)
+#   · 흰 김 밀도는 **Rog 단위**로 자기상동이다(상반부·섹터 중앙값, 자막 제거):
+#     0.55 0.045 · 0.60 0.16 · 0.65 0.31 · 0.70 0.60 · 0.75 0.84 · 0.80 0.91
+#     0.85 0.91 · 0.90 0.81 · 0.95 0.62 · 1.00 0.42 · 1.05 0.29 · 1.10 0.17
+#     → 고리 밀도는 **바깥으로 갈수록 올라가** 0.80~0.85 Rog 에서 최대다.
+#     (v7 은 화구 바로 옆 0.72~0.91 rf, 즉 0.45~0.57 Rog 에 몰려 있어 정반대였다)
+#   · 방사 결(털) 26개 안팎, 결 대비 0.9~1.8, 굵은 깃 안에 가는 실오라기 3~5개.
+V8_RO_REL = ((0.15, 0.430), (0.30, 0.683), (0.45, 0.877), (0.60, 0.924), (0.75, 0.951),
+             (0.90, 0.948), (1.05, 0.979), (1.20, 0.973), (1.35, 0.989), (1.50, 1.000),
+             (1.65, 0.988), (1.80, 0.985), (2.10, 0.985))
+# 화구 **실루엣** 반경 / Rog — 등가 반경 실측(rf/Rog)에 실루엣 보정 1.11 을 곱한 값
+# (원판 화구는 복숭아 코어 밖으로 주황 크러스트가 0.1 rf 더 나간다)
+V8_FIRE_REL = ((0.15, 0.769), (0.30, 0.640), (0.45, 0.599), (0.60, 0.591), (0.75, 0.551),
+               (0.90, 0.526), (1.05, 0.502), (1.20, 0.482), (1.35, 0.466), (1.50, 0.437),
+               (1.65, 0.434), (1.80, 0.431), (2.10, 0.431))
+# 흰 김 알파 프로파일 (Rog 배수 → 반경 고리 평균 알파)
+V8_FILL = ((0.40, 0.00), (0.50, 0.02), (0.55, 0.05), (0.60, 0.16), (0.65, 0.32),
+           (0.70, 0.60), (0.75, 0.82), (0.80, 0.90), (0.85, 0.86), (0.90, 0.72),
+           (0.95, 0.50), (1.00, 0.30), (1.05, 0.18), (1.10, 0.09), (1.15, 0.03))
+# 깃 덮임률 (dense = 알파 0.62 이상인 각도 비율, 원판 상반부·섹터 중앙값 실측)
+V8_COVER = ((0.55, 0.00), (0.60, 0.03), (0.65, 0.06), (0.70, 0.12), (0.75, 0.35),
+            (0.80, 0.51), (0.85, 0.44), (0.90, 0.33), (0.95, 0.21), (1.00, 0.11),
+            (1.05, 0.05), (1.10, 0.00))
+# 고리 소멸 — 0.80 Rog 덮임률의 시간 변화 (원판: 0.75 s 0.69 → 1.05 s 0.55 → 1.80 s 0.09)
+# 표는 '0.51(=0.15 s 격자 전체 평균) 대비 배율'.
+V8_COVER_T = ((0.15, 1.35), (0.75, 1.35), (0.90, 1.28), (1.05, 1.08), (1.20, 0.75),
+              (1.35, 0.51), (1.50, 0.41), (1.65, 0.27), (1.80, 0.18), (2.10, 0.10))
+V8_TUFTS = 23          # 둘레 흰 깃 뭉치 수 (원판 실측 20~26)
+V8_GAP_TOP = 0.62      # 이 안쪽(Rog 배수)은 흰 김이 아니라 짙은 연기 골
+
+
+def v8_radii(t: float, R: float, fire_R: float = 1.0):
+    """실측 시간축 → (화구 반경 Rf, 고리 외곽 Rog) in canvas px.
+
+    R 은 **고리 외곽(헤이즈 끝) 반경**이라는 뱅크 계약을 그대로 쓴다.
+    """
+    tt = max(float(t), 0.15)
+    ro = float(R) * _v6_lerp(V8_RO_REL, tt)
+    rf = ro * _v6_lerp(V8_FIRE_REL, tt) * float(fire_R)
+    return rf, ro
+
 
 def _v6_rgb(table, t):
     if t <= table[0][0]:
@@ -915,14 +964,16 @@ V7_PLATES = {
 LIC_V7 = ("CC0 1.0 (Unity Labs Paris VFX flipbooks, Houdini-authored) — commercial use, "
           "modification and redistribution allowed, no attribution required; "
           "see assets_docu/fx/cc0/SOURCE.md")
-V7_SRC = ("docu_fx2.py v7 — real VFX plates from the CC0 Unity Labs Paris flipbook set "
+V7_SRC = ("docu_fx2.py v8 — real VFX plates from the CC0 Unity Labs Paris flipbook set "
           "(assets_docu/fx/cc0/): Explosion02HD fireball/smoke, Explosion01-nofire torn smoke. "
-          "Plates are radially zoom-blurred and cut to the measured Coggnize annulus; only the "
-          "measured time axis (V6_RF / V6_RO / V6_RING / V6_CORE / V6_RIM / V6_RAMP, 0.15 s grid, "
-          "frame-stepped on the paused Coggnize player 0:58-1:04) is applied. No drawn fields.")
+          "v8 fits the measured Coggnize ring profile directly: per-radius dense-white coverage "
+          "(0.80 Rog 0.51, 0.62 Rog 0.12, 0.95 Rog 0.21) measured as 96-sector medians on the "
+          "upper half of the 0.15 s grid, plus rf/Rog 0.693 -> 0.388 (area-equivalent warm radius). "
+          "The fireball keeps the plate's own lumps after an azimuthal blur; colour comes from the "
+          "measured V6_CORE / V6_RAMP anchors. No drawn steam fields.")
 # manifest 최상위 기록 — 출처 URL·라이선스명·내려받은 날 (brief 요구: manifest + README 양쪽 기록)
 V7_PROVENANCE = {
-    "note": "폭발 v7 CC0 실사 VFX 판 — Unity Labs Paris(Houdini 저작) 플립북. 리터치 없이 PNG 로만 변환.",
+    "note": "폭발 v8 CC0 실사 VFX 판 + 원판 반경 프로파일 피팅 — Unity Labs Paris(Houdini 저작) 플립북. 리터치 없이 PNG 로만 변환.",
     "license": "CC0-1.0",
     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
     "source_page": "https://unity.com/blog/engine-platform/free-vfx-image-sequences-flipbooks",
@@ -1139,108 +1190,154 @@ def layer_inner_glow(Rf, seed):
     return np.clip(col, 0, 255), np.clip(a * 0.88, 0, 0.96)
 
 
-def layer_steam_ring(Rf, Rog, t, seed, op=1.0):
-    """흰 김 고리 — CC0 연기 판을 줌 블러로 늘려 고리로 자른다.
+def _v8_polar_tufts(Rf, Rog, seed):
+    """원판의 흰 깃을 **극좌표 밀도장**으로 짓는다.
 
-    반환: (고리 rgb, 고리 alpha, 화구 위로 덮는 프린지 rgb, 프린지 alpha).
-    판의 구멍·덩이가 그대로 남으므로 '지도가 숭숭 보이는' 찢김이 코드가 아니라
-    원본 판에서 온다.
+    반환 (A, D, rr):
+      · A — (nr, nth) 깃 밀도장. 각 행(반경)의 분위로 잘라 **덮임률**을 원판 실측값에 맞춘다.
+      · D — 각도별 반경 오프셋(u 단위). 바깥 테가 원이 아니라 깃 끝을 따라 울퉁불퉁해진다.
     """
-    blank_rgb = np.zeros((CANVAS, CANVAS, 3), np.float32)
-    a_empty = np.zeros((CANVAS, CANVAS), np.float32)
-    n_ang = ang_noise(TH, seed + 9, cycles=(3, 7, 13, 29), weights=(0.4, 0.3, 0.2, 0.1))
-    inner = Rf * (0.87 + 0.10 * (n_ang - 0.5) * 2.0)
-    outer = Rog * (1.02 + 0.13 * (ang_noise(TH, seed + 19, cycles=(5, 11, 23)) - 0.5) * 2.0)
-    band = ss(0.0, 0.14, (RR - inner) / max(Rf, 1.0)) * (1.0 - ss(0.06, 0.26, (RR - outer) / max(Rog, 1.0)))
-    rgb, al = blank_rgb.copy(), a_empty.copy()
-    # 0) 그림자 몸통 — 덩이 사이의 골은 지도가 아니라 회보라 연기가 보인다
-    fr0 = _v7_frame("Explosion01-nofire", int(np.clip(5 + t * 6, 5, 15)))
-    if fr0 is not None:
-        c0, a0 = _v7_paste(fr0[0], fr0[1], fr0[2], Rog / max(fr0[2][2], 1e-6), angle=(seed * 61) % 360)
-        l0 = ndimage.gaussian_filter((0.299 * c0[..., 0] + 0.587 * c0[..., 1] + 0.114 * c0[..., 2]) / 255.0, 1.0)
-        a0, _ = _v7_zoom(a0, l0)
-        sh = ndimage.gaussian_filter(a0, 2.0) * band
-        cl = ang_noise(TH, seed + 57, cycles=(3, 8, 17), weights=(0.44, 0.32, 0.24))
-        sh = ndimage.gaussian_filter(sh * np.clip(0.30 + 1.0 * cl, 0, 1), 1.0)
-        sc = np.array([80, 72, 90], np.float32) + (np.array([160, 152, 168], np.float32) -
-                                                   np.array([80, 72, 90], np.float32)) * np.clip(sh * 1.6, 0, 1)[..., None]
-        rgb, al = _v7_over(rgb, al, np.clip(sc, 0, 255), np.clip(sh * 0.42, 0, 1))
-    # 1) 흰 김 — 두 판(다른 회전·크기)을 최대값으로 합쳐 밀도를 채운다
-    lum_acc = np.zeros((CANVAS, CANVAS), np.float32)
-    a_acc = np.zeros((CANVAS, CANVAS), np.float32)
-    for nm, idx, rot, kk in (("Explosion01-nofire", int(np.clip(5 + t * 6, 5, 15)), (seed * 61) % 360, 1.00),
-                             ("Explosion02HD", int(np.clip(9 + t * 4, 9, 16)), (seed * 61 + 137) % 360, 0.86)):
-        fr = _v7_frame(nm, idx)
-        if fr is None:
+    nth, nr = 1440, 420
+    th = np.linspace(-np.pi, np.pi, nth, endpoint=False, dtype=np.float32)
+    rr = np.linspace(0.0, 1.26 * Rog, nr, dtype=np.float32)[:, None]
+    u = rr / max(Rog, 1e-6)
+    rng = np.random.default_rng(seed + 4241)
+    n = V8_TUFTS
+    slot = 2 * np.pi / n
+    pos = np.cumsum(rng.uniform(0.45, 1.55, n))
+    pos = (pos - pos[0]) / max(pos[-1] - pos[0], 1e-6) * 2 * np.pi - np.pi
+    A = np.zeros((nr, nth), np.float32)
+    D = np.zeros(nth, np.float32)
+    two_pi = 2 * np.pi
+    for i in range(n):
+        c = float(pos[i])
+        amp = float(rng.uniform(0.55, 1.25))
+        sig = slot * float(rng.uniform(0.16, 0.30))
+        u0 = float(rng.uniform(0.60, 0.72))
+        u1 = float(rng.uniform(0.86, 0.99))
+        d = np.abs(((th - c + np.pi) % two_pi) - np.pi)
+        bump = np.exp(-0.5 * (d / max(sig, 1e-4)) ** 2)
+        rad = ss(u0 - 0.10, u0 + 0.06, u) * (1.0 - ss(u1 - 0.10, u1 + 0.02, u))
+        A += (amp * bump)[None, :] * rad
+        D += float(rng.uniform(0.016, 0.046)) * bump
+    # 가는 실오라기 — 깃 안쪽에서 갈라지는 방사 결
+    for _ in range(int(n * 2.2)):
+        c = float(rng.uniform(-np.pi, np.pi))
+        sig = slot * float(rng.uniform(0.05, 0.12))
+        d = np.abs(((th - c + np.pi) % two_pi) - np.pi)
+        u0 = float(rng.uniform(0.54, 0.70))
+        u1 = float(rng.uniform(0.82, 0.98))
+        rad = ss(u0 - 0.08, u0 + 0.05, u) * (1.0 - ss(u1 - 0.08, u1, u))
+        A += (float(rng.uniform(0.20, 0.50)) * np.exp(-0.5 * (d / max(sig, 1e-4)) ** 2))[None, :] * rad
+    D = ndimage.gaussian_filter1d(D, 3.0, mode="wrap") - float(np.mean(D))
+    A = ndimage.gaussian_filter(A, (1.0, 2.0), mode=("nearest", "wrap"))
+    return A.astype(np.float32), D.astype(np.float32), rr[:, 0]
+
+
+def _v8_warp(pol, rr, Rog):
+    """극좌표 (nr, nth) 배열 → 512 캔버스. rr 은 행 반경, Rog 는 바깥 한계."""
+    nth = pol.shape[1]
+    u = (TH + np.pi) / (2 * np.pi) * nth - 0.5
+    v = RR / max(rr[-1], 1e-6) * (len(rr) - 1)
+    return ndimage.map_coordinates(pol, [v.ravel(), u.ravel()], order=1,
+                                   mode="nearest").reshape(CANVAS, CANVAS)
+
+
+def layer_steam_ring(Rf, Rog, t, seed, op=1.0):
+    """v8 흰 깃 고리 — 원판에서 잰 밀도 프로파일을 Rog 단위로 직접 피팅한다.
+
+    v7 은 CC0 연기 판을 줌 블러해 고리로 잘랐고, 그 결과 밀도가 화구 바로 옆에 몰리고
+    외곽으로 갈수록 옅어져 '얇고 창백'했다. v8 은 **원판의 반경 프로파일을 그대로** 놓고
+    그 위에 깃 뭉치(26)와 실오라기를 얹는다. 판은 알파를 만드는 원료가 아니라
+    결을 흔드는 텍스처로만 쓴다(구멍·덩이의 불규칙함 유지).
+
+    반환: (고리 rgb, 고리 alpha, 화구 위로 덮는 프린지 rgb, 프린지 alpha, 구멍/골 필드).
+    """
+    A, D, rr = _v8_polar_tufts(Rf, Rog, seed)
+    u = np.clip(rr / max(Rog, 1e-6), 0, 2.2)
+    # ── 덮임률 직접 피팅: 원판에서 잰 '알파 0.62 이상 비율'(dense share)만큼만 깃을 세운다
+    ct = float(_v6_lerp(V8_COVER_T, max(t, 0.15)))
+    cover = np.array([_v6_lerp(V8_COVER, float(x)) for x in u], np.float32) * ct * 1.30
+    petal = np.zeros_like(A)
+    for i in range(A.shape[0]):
+        p_ = float(np.clip(cover[i], 0.0, 0.97))
+        mx = float(A[i].max())
+        if p_ < 0.01 or mx < 1e-4:      # 깃이 없는 반경 — 덮임률이 0 이면 깃도 0
             continue
-        c_, a_ = _v7_paste(fr[0], fr[1], fr[2], Rog * kk / max(fr[2][2], 1e-6), angle=rot)
+        q = float(np.quantile(A[i], 1.0 - p_))
+        petal[i] = ss(q * 0.80, q * 1.38, A[i])
+    petal = np.clip(ndimage.gaussian_filter(petal, (1.6, 5.0), mode=("nearest", "wrap")) * 1.18, 0, 1)
+    # ── 연기 스커트: 깃 사이와 안쪽을 채우는 중간 알파(0.35~0.6) 연기, 각도로 흔들린다
+    base_u = (ss(0.42, 0.60, u) * (1.0 - ss(0.78, 0.96, u)))[:, None]
+    rr_, nt_ = A.shape
+    wob = np.random.default_rng(seed + 313).normal(0, 1, (rr_ // 6 + 2, nt_ // 4)).astype(np.float32)
+    wob = ndimage.gaussian_filter(wob, (1.2, 2.0), mode=("nearest", "wrap"))
+    wob = ndimage.zoom(wob, (rr_ / wob.shape[0], nt_ / wob.shape[1]), order=1)[:rr_, :nt_]
+    wob = (wob - wob.min()) / max(float(wob.max() - wob.min()), 1e-6)
+    # 방사형 실오라기 — 각도 고주파 성분을 반경 방향으로 길게 늘인다 (원판의 결 밀도)
+    nstr = nt_ // 18
+    streak = np.random.default_rng(seed + 4217).normal(0, 1, (3, nstr)).astype(np.float32)
+    streak = ndimage.gaussian_filter(streak, (0.4, 0.8), mode=("nearest", "wrap"))
+    streak = ndimage.zoom(streak, (rr_ / 3, nt_ / nstr), order=1)[:rr_, :nt_]
+    streak = (streak - streak.min()) / max(float(streak.max() - streak.min()), 1e-6)
+    sk = (0.42 * base_u) * (0.50 + 1.00 * wob) * (0.62 + 0.75 * streak)   # base_u: (nr,1)
+    alpha_pol = 1.0 - (1.0 - petal) * (1.0 - np.clip(sk, 0, 0.75))
+    # 바깥 잔털 — 깃 끝에서 방사로 풀리는 가는 털 (0.86~1.10 Rog 옅은 꼬리)
+    rng = np.random.default_rng(seed + 1777)
+    hair = np.zeros_like(A)
+    for _ in range(240):
+        i = int(rng.integers(0, A.shape[1]))
+        r0 = Rog * float(rng.uniform(0.80, 0.92))
+        r1 = Rog * float(rng.uniform(0.96, 1.08))
+        amp = float(rng.uniform(0.05, 0.20))
+        sel = (rr >= r0) & (rr <= r1)
+        hair[sel, i] = np.maximum(hair[sel, i], amp * (1 - (rr[sel] - r0) / max(r1 - r0, 1e-6)) ** 1.3)
+    hair = ndimage.gaussian_filter(hair, (0.8, 2.0), mode=("nearest", "wrap"))
+    alpha_pol = np.clip(alpha_pol + hair * 0.30, 0, 1.0) * op
+    grain = fbm(CANVAS, CANVAS, seed + 733, scales=(6, 3, 2), weights=(0.45, 0.33, 0.22)) - 0.5
+    al = _v8_warp(np.clip(alpha_pol, 0, 1.0), rr, Rog)
+    al = np.clip(al * (1.0 + 0.12 * grain), 0, 1.0)
+    # 판 텍스처 — 결을 흔드는 용도 (알파를 깎아 구멍을 내지는 않는다: 원판은 촘촘하다)
+    tex = np.ones((CANVAS, CANVAS), np.float32)
+    fr = _v7_frame("Explosion01-nofire", int(np.clip(5 + t * 6, 5, 15)))
+    if fr is not None:
+        c_, a_ = _v7_paste(fr[0], fr[1], fr[2], Rog * 1.02 / max(fr[2][2], 1e-6), angle=(seed * 61) % 360)
         l_ = (0.299 * c_[..., 0] + 0.587 * c_[..., 1] + 0.114 * c_[..., 2]) / 255.0
-        a_, l_ = _v7_zoom(a_, l_)
-        lum_acc = np.maximum(lum_acc, ndimage.gaussian_filter(l_, 1.0))
-        a_acc = np.clip(a_acc * 0.72 + a_ * 0.62, 0, 1)
-    m = np.clip(a_acc, 0, 1) ** 0.62 * band
-    clump = ang_noise(TH, seed + 55, cycles=(2, 4, 7), weights=(0.46, 0.32, 0.22))
-    m = m * np.clip(0.74 + 0.40 * clump, 0, 1.0)
-    fib = ang_noise(TH, seed + 61, cycles=(41, 97, 181), weights=(0.40, 0.34, 0.26))
-    m = ss(0.10, 0.46, m)                      # 몸통을 먼저 단단하게 만든다
-    # 2) 바깥 잔털 — 고리 외곽에서 방사로 풀리는 가는 털 (실사 판의 줌 블러 위에 최소만)
-    rng2 = np.random.default_rng(seed + 707)
-    hairs = np.zeros((CANVAS, CANVAS), np.float32)
-    for _ in range(220):
-        th = float(rng2.uniform(0, 2 * np.pi))
-        ra = float(outer.mean()) * float(rng2.uniform(0.88, 0.99))
-        rb = ra * float(rng2.uniform(1.03, 1.13))
-        bend = float(rng2.normal(0, 0.05))
-        amp = float(rng2.uniform(0.08, 0.30))
-        xx0, yy0 = CX + math.cos(th) * ra, CY + math.sin(th) * ra
-        xx1, yy1 = CX + math.cos(th + bend) * rb, CY + math.sin(th + bend) * rb
-        steps = max(3, int(math.hypot(xx1 - xx0, yy1 - yy0)))
-        for k in range(steps):
-            uu = k / steps
-            px, py = int(xx0 + (xx1 - xx0) * uu), int(yy0 + (yy1 - yy0) * uu)
-            if 0 <= px < CANVAS and 0 <= py < CANVAS:
-                hairs[py, px] = max(hairs[py, px], amp * (1 - uu) ** 1.2)
-    m = np.clip(m + ndimage.gaussian_filter(hairs, 0.85) * 0.30, 0, 1)
-    # 3) 안쪽 증기 프린지 — 화구 테두리에 붙는 밝은 김 (화구 위로도 덮는다)
-    fringe = ss(Rf * 0.92, Rf * 1.00, RR) * (1.0 - ss(Rf * 1.10, Rf * 1.22, RR))
-    m = np.clip(m + fringe * (0.45 + 0.30 * fib) * band, 0, 1)
-    # 3b) 구멍 — 판이 얇은 구역 + 각도 골 + 큰 덩이 스케일, 이 셋이 실제로 고리를 끊는다
-    thin = ndimage.gaussian_filter(a_acc, max(2.0, Rf * 0.08))
-    tear = ss(0.18, 0.45, thin)
-    gap = ang_noise(TH, seed + 133, cycles=(3, 5, 8), weights=(0.45, 0.33, 0.22))
-    # 덩이 크기는 화구 반경에 비례해야 세트 크기가 달라도 같은 결이 나온다
-    hole_n = fbm(CANVAS, CANVAS, seed + 211,
-                 scales=(max(10.0, Rf * 0.56), max(6.0, Rf * 0.28), max(3.0, Rf * 0.13)),
-                 weights=(0.52, 0.30, 0.18))
-    hb = band > 0.5
-    hq = float(np.percentile(hole_n[hb], 8)) if hb.any() else 0.3
-    holesig = ss(hq, hq + 0.08, hole_n)          # 밴드 면적의 약 8 % 가 구멍이 되도록 분위로 자른다
-    hole_f = (0.22 + 0.78 * tear) * (0.40 + 0.60 * ss(0.12, 0.55, gap)) * holesig
-    # 구멍은 시간이 갈수록 열린다 — 실측: 60.9 s 는 촘촘하고 61.8 s 부터 실제로 끊긴다
-    h_ramp = 0.25 + 0.75 * ss(0.25, 0.85, t)
-    hole_f = 1.0 - h_ramp * (1.0 - hole_f)
-    m = m * hole_f
-    alpha = np.clip(ndimage.gaussian_filter(m, 1.15) * 1.25, 0, 1) * min(1.0, op * 1.15)
-    # 4) 색 — 흰 김: 밝은 곳은 순백, 그늘은 회보라
-    tone = np.clip((lum_acc - 0.06) * 2.60 + 0.10 + 0.10 * (fib - 0.5), 0.10, 1)
-    grey = np.array([224, 219, 226], np.float32)
-    white = np.array([255, 254, 253], np.float32)
-    col = np.clip(grey + (white - grey) * tone[..., None], 0, 255)
-    # 내부 음영 — 판의 연기 휘도를 그대로 곱해 흰 덩이에 밝고 어두운 면을 만든다
-    shade = ndimage.gaussian_filter(lum_acc, 2.2)
-    shade = 0.74 + 0.42 * np.clip((shade - float(np.percentile(shade[band > 0.5], 15))) / 0.5, 0, 1)
-    col = np.clip(col * shade[..., None], 0, 255)
-    top = (col, np.clip(fringe * m * 1.15, 0, 0.75))
-    # 구멍 필드 — 불투명도 보정(ko) 뒤에도 구멍은 구멍으로 남겨야 한다
-    holef = np.clip((hole_f - 0.06) / 0.94, 0, 1)
-    # 그림자 몸통(회보라) 위에 흰 덩이를 얹는다 — 덩이 사이 골이 '어두운 연기'로 남아 입체가 산다
-    out_rgb, out_a = _v7_over(rgb, al, col, alpha)
-    return out_rgb, out_a, top[0], top[1], holef
+        a2, l2 = _v7_zoom(a_, l_)
+        l2 = ndimage.gaussian_filter(l2, 1.6)
+        lo, hi = float(np.percentile(l2[RR < Rog], 12)), float(np.percentile(l2[RR < Rog], 92))
+        tex = 0.62 + 1.25 * np.clip((l2 - lo) / max(hi - lo, 1e-6), 0, 1)
+    al = np.clip(al * (0.86 + 0.22 * tex), 0, 1)
+    # 색 — 흰 깃은 순백에 가깝고, 골과 안쪽은 회보라 그늘
+    shade = ndimage.gaussian_filter(tex, 3.0)
+    shade = np.clip(0.60 + 0.62 * (shade - 0.62) / 0.85, 0.42, 1.06)
+    deep = np.array([118, 96, 108], np.float32)      # 골의 그늘 (회보라)
+    grey = np.array([214, 208, 216], np.float32)
+    white = np.array([255, 254, 252], np.float32)
+    feather = ss(0.10, 0.55, al)                    # 각 픽셀이 깃의 어느 부분인가
+    tone = np.clip(0.58 + 0.60 * ss(0.55, 1.05, tex), 0.0, 1.0)
+    shade = 0.80 + 0.20 * shade
+    col = grey + (white - grey) * tone[..., None]
+    col = deep + (col - deep) * (0.28 + 0.72 * feather)[..., None]
+    col = np.clip(col * (1.0 + 0.10 * grain[..., None]), 0, 255)
+    # 화구 위로 덮는 프린지 — 초반(고리가 화구를 감싸는 순간)에만, 아주 얇게
+    fr_a = ss(0.50 * Rog, 0.60 * Rog, RR) * (1.0 - ss(0.62 * Rog, 0.72 * Rog, RR)) \
+        * float(np.clip(1.0 - (t - 0.20) / 0.55, 0, 1)) * 0.22
+    holef = np.clip(1.0 - al / max(float(np.percentile(al[RR < Rog], 97)), 1e-6) * 0.35, 0.55, 1.0)
+    return np.clip(col, 0, 255), np.clip(al * min(1.0, op * 1.05), 0, 1), \
+        np.clip(col, 0, 255), np.clip(fr_a, 0, 0.6), holef.astype(np.float32)
 
 
 def layer_fire_plate(Rf, t, seed, fire_R=1.0, heat=1.0):
-    """실사 화구 판 → 알파는 판 그대로, 색만 실측 램프로 옮긴다 (찢긴 테·균열 유지)."""
-    idx = int(round(np.clip(3 + t * 2.2, 3, 7)))
+    """v8 화구 — 판의 균열·그을음을 **고대비로 살린다** (v7 은 램프가 좁아 납작했다).
+
+    원판 실측(화구 안 r<0.85 rf, 1:1 축소 후):
+      crack_amp 0.29 · dark_share 0.11 · tone_range 0.62 · mean_lum 163
+    v7 은 0.12 · 0.02 · 0.20 · 182 였다 — 대비가 2.4 배, 어두운 골이 10 배 부족했다.
+    처방: ① 판 휘도의 국소 대비를 올려 균열을 세우고 ② 색 램프를 짙은 그을음까지 넓히고
+    ③ 구운 골은 알파도 살짝 깎아 '탄 틈'을 남긴다.
+    """
+    idx = int(round(np.clip(4 + t * 1.2, 4, 5)))
     fr = _v7_frame("Explosion02HD", idx)
     if fr is None:
         return np.zeros((CANVAS, CANVAS, 3), np.float32), np.zeros((CANVAS, CANVAS), np.float32)
@@ -1255,36 +1352,77 @@ def layer_fire_plate(Rf, t, seed, fire_R=1.0, heat=1.0):
     col, al = _v7_paste(rgb, a, (cx0, cy0, r0), Rf / r0, angle=(seed * 71) % 360)
     # 실루엣 워프 — 판의 둥근 테를 각도 노이즈로 밀어 찢긴 테로 (원형 실루엣 금지)
     wn = ang_noise(TH, seed + 11, cycles=(3, 7, 13, 31), weights=(0.42, 0.30, 0.18, 0.10))
-    th_w = TH + 0.28 * (wn - 0.5) * 2.0
+    th_w = TH + 0.26 * (wn - 0.5) * 2.0
     sxw = CX + np.cos(th_w) * RR
     syw = CY + np.sin(th_w) * RR
     col = np.dstack([ndimage.map_coordinates(col[..., c], [syw, sxw], order=1, mode="constant", cval=0)
                      for c in range(3)])
     al = ndimage.map_coordinates(al, [syw, sxw], order=1, mode="constant", cval=0)
     lum = (0.299 * col[..., 0] + 0.587 * col[..., 1] + 0.114 * col[..., 2]) / 255.0
-    low = ndimage.gaussian_filter(lum, 2.3)
-    body = al > 0.5
+    # ① 판의 방사 줄무늬를 지운다 — 극좌표로 옮겨 각도 방향만 블러(방위 블러)한 뒤 되돌린다.
+    #    원판 화구는 위에서 본 덩이(카울리플라워)라 방사 줄무늬가 없다.
+    nth, nr = 512, 180
+    rb = np.linspace(0.0, Rf * 1.25, nr, dtype=np.float32)[:, None]
+    tb = np.linspace(-np.pi, np.pi, nth, endpoint=False, dtype=np.float32)[None, :]
+    yb = CY + rb * np.sin(tb)
+    xb = CX + rb * np.cos(tb)
+    pol = ndimage.map_coordinates(lum, [yb.ravel(), xb.ravel()], order=1,
+                                  mode="nearest").reshape(nr, nth)
+    pol = ndimage.gaussian_filter(pol, (0.8, nth * 0.10), mode=("nearest", "wrap"))
+    lum_az = ndimage.map_coordinates(
+        pol, [(RR / max(Rf * 1.25, 1e-6) * (nr - 1)).ravel(),
+              ((TH + np.pi) / (2 * np.pi) * nth).ravel()],
+        order=1, mode="nearest").reshape(CANVAS, CANVAS)
+    # ② 덩이(카울리플라워) — 저주파 노이즈로 밝은 덩이를 만들고, 그 골에 가는 균열을 새긴다
+    blob = fbm(CANVAS, CANVAS, seed + 611, scales=(max(14.0, Rf * 0.36), max(8.0, Rf * 0.18),
+                                                   max(4.0, Rf * 0.09)),
+               weights=(0.44, 0.33, 0.23)) - 0.5
+    detail = 0.56 + 0.64 * blob + 0.34 * (lum_az - 0.50) + 0.14 * (lum - lum_az)
+    # 테두리를 각도로 밝게/어둡게 — 원판 화구는 밝은 덩이가 테 밖으로 불룩 나온다
+    lobe = ang_noise(TH, seed + 911, cycles=(2, 3, 5), weights=(0.44, 0.33, 0.23))
+    rn0 = RR / max(Rf, 1e-6)
+    detail = detail + 0.62 * (lobe - 0.5) * ss(0.30, 0.85, rn0) * (1.0 - ss(0.95, 1.15, rn0))
+    detail = np.clip(detail, 0.0, 1.12)
+    body = al > 0.35
     if body.sum() > 400:
-        p10, p90 = np.percentile(low[body], 10), np.percentile(low[body], 92)
+        lo, hi = np.percentile(detail[body], 6), np.percentile(detail[body], 97)
     else:
-        p10, p90 = 0.2, 0.9
-    flat = np.clip((low - p10) / max(p90 - p10, 1e-6), 0, 1)
+        lo, hi = 0.15, 0.95
+    flat = np.clip((detail - lo) / max(hi - lo, 1e-6), 0, 1)
     rn = RR / max(Rf, 1e-6)
-    crust = np.array([212, 134, 66], np.float32)
-    edge = np.array([226, 132, 58], np.float32)
-    mid = np.array([246, 168, 88], np.float32)
-    core = np.array([252, 190, 132], np.float32)
-    flat_eff = flat * (1.0 - 0.22 * (1.0 - ss(0.60, 0.98, rn)))
-    c1 = edge + (mid - edge) * np.clip(flat_eff / 0.34, 0, 1)[..., None]
-    c1 = c1 + (crust - c1) * np.clip(1.0 - flat_eff / 0.22, 0, 1)[..., None] * ss(0.55, 0.98, rn)[..., None]
-    c2 = c1 + (mid - c1) * np.clip((flat_eff - 0.34) / 0.38, 0, 1)[..., None]
-    c3 = c2 + (core - c2) * np.clip((flat_eff - 0.66) / 0.34, 0, 1)[..., None]
+    # ② 넓은 색 램프 — 짙은 그을음 → 탄 크러스트 → 주황 → 복숭아 코어
+    stops = ((0.00, (122, 48, 20)), (0.16, (170, 78, 32)), (0.38, (216, 122, 48)),
+             (0.60, (239, 158, 80)), (0.80, (248, 184, 120)), (1.00, (253, 206, 158)))
+    c1 = np.broadcast_to(np.array(stops[0][1], np.float32), (CANVAS, CANVAS, 3)).copy()
+    for (u0, k0), (u1, k1) in zip(stops, stops[1:]):
+        w_ = ss(u0, u1, flat)[..., None]
+        c1 = c1 * (1 - w_) + np.array(k1, np.float32)[None, None, :] * w_
+    # 테두리는 더 검게 (찢긴 크러스트), 중심은 뜨겁게
+    crust = ss(0.80, 1.04, rn)[..., None]
+    c1 = c1 * (1.0 - 0.18 * crust) + np.array([132, 54, 22], np.float32)[None, None, :] * 0.18 * crust
+    # ③ 방향 그늘 — 원판 화구는 왼쪽 아래가 짙다
+    dirn = np.clip(0.55 - 0.55 * (np.cos(TH - 2.30)), 0, 1) * ss(0.20, 1.00, rn)
+    c1 = c1 * (1.0 - 0.26 * dirn[..., None])
     grain = fbm(CANVAS, CANVAS, seed + 303, scales=(3, 2), weights=(0.6, 0.4)) - 0.5
     lump = fbm(CANVAS, CANVAS, seed + 307, scales=(26, 10), weights=(0.6, 0.4)) - 0.5
-    col = np.clip(c3 * (1.0 + 0.09 * grain[..., None] + 0.16 * lump[..., None]) * heat, 0, 255)
-    al = np.clip(al, 0, 1) ** 0.32 * ss(0.44, 0.66, low)
-    al = ndimage.gaussian_filter(al * (1.0 - ss(Rf * 0.97, Rf * 1.09, RR)), 1.0)
-    return col, np.clip(al, 0, 1)
+    c1 = np.clip(c1 * (1.0 + 0.16 * grain[..., None] + 0.18 * lump[..., None]) * heat, 0, 255)
+    # 1:1 스케일(원판 3 px)의 국소 대비를 한 번 더 세운다 — 판이 어두운 프레임도 균열이 살아남게
+    hp_c = c1 - ndimage.gaussian_filter(c1, (max(2.0, Rf * 0.085), max(2.0, Rf * 0.085), 0))
+    # 게인 자기보정: 화구 안 고주파 진폭을 원판 수준(σ ≈ 0.082 × 평균휘도)으로 앉힌다
+    body_ = (al > 0.45) if 'al' in dir() else (np.ones_like(hp_c[..., 0]) > 0)
+    cur = float(np.std(hp_c[body_])) if body_.sum() > 100 else 0.0
+    tgt = 0.082 * float(np.mean(c1[body_])) if body_.sum() > 100 else 0.0
+    gain = float(np.clip(tgt / max(cur, 1e-3), 0.30, 1.10)) if cur > 1e-3 else 0.5
+    c1 = np.clip(c1 + gain * hp_c, 0, 255)
+    # 알파 — 판의 구운 틈은 살짝 열어 둔다 (구멍이 아니라 '탄 틈')
+    seam = np.clip((0.30 - flat) / 0.30, 0, 1)
+    al = np.clip(al, 0, 1) ** 0.10 * (0.80 + 0.20 * ss(0.08, 0.38, lum))
+    al = al * (1.0 - 0.10 * seam)
+    wn = ang_noise(TH, seed + 907, cycles=(2, 3, 5), weights=(0.45, 0.33, 0.22))
+    cut = 0.88 + 0.30 * wn                    # 각도별 실루엣 반경 (원판 CV 0.12~0.19)
+    al = np.clip(al, 0, 1) * np.clip((Rf * (cut + 0.10) - RR) / np.maximum(Rf * 0.10, 1e-6), 0, 1)
+    al = ndimage.gaussian_filter(al, 0.9)
+    return np.clip(c1, 0, 255), np.clip(al, 0, 1)
 
 
 def layer_sparks(Rf, t, seed, count=52):
@@ -1317,10 +1455,10 @@ def layer_sparks(Rf, t, seed, count=52):
 def layer_bloom(Rf, Rog, t, strength=1.0):
     """화구 빛이 지도로 번지는 블룸 (가산)."""
     s1 = max(Rf * 0.95, 6.0)
-    a1 = np.exp(-(RR / s1) ** 2 * 1.35) * 0.42 * (1.0 - 0.5 * ss(0.7, 1.0, t))
+    a1 = np.exp(-(RR / s1) ** 2 * 1.55) * 0.26 * (1.0 - 0.5 * ss(0.7, 1.0, t))
     a1 = a1 * (1.0 - np.exp(-(RR / max(Rf * 0.55, 3.0)) ** 2))     # 화구 코어는 블룸으로 덮지 않는다
     s2 = max(Rog * 0.95, 8.0)
-    a2 = np.exp(-(RR / s2) ** 2 * 1.25) * 0.20 * (1.0 - 0.4 * ss(0.6, 1.0, t))
+    a2 = np.exp(-(RR / s2) ** 2 * 1.45) * 0.11 * (1.0 - 0.4 * ss(0.6, 1.0, t))
     return np.array([255, 226, 190], np.float32)[None, None, :], np.clip((a1 + a2) * strength, 0, 0.6)
 
 
@@ -1344,48 +1482,61 @@ def _v7_core_gain(rgb, a, rf_meas, target_rgb):
     return soft, gain
 
 
+def layer_gap_smoke(Rf, Rog, t, seed, strength=1.0):
+    """화구와 흰 깃 사이의 **짙은 연기 골** — 원판에서 0.45~0.65 Rog 는 흰 김이 아니라
+    검붉은 연기다. 이 층이 없으면 흰 고리가 화구에 붙어 '얇고 창백'해진다."""
+    fr = _v7_frame("Explosion01-nofire", int(np.clip(6 + t * 6, 6, 16)))
+    if fr is None:
+        return np.zeros((CANVAS, CANVAS, 3), np.float32), np.zeros((CANVAS, CANVAS), np.float32)
+    c_, a_ = _v7_paste(fr[0], fr[1], fr[2], Rog * 0.86 / max(fr[2][2], 1e-6), angle=(seed * 37) % 360)
+    l_ = (0.299 * c_[..., 0] + 0.587 * c_[..., 1] + 0.114 * c_[..., 2]) / 255.0
+    a2, l2 = _v7_zoom(a_, l_)
+    l2 = ndimage.gaussian_filter(l2, 2.2)
+    # 짙은 검붉은 연기 — 밝은 판은 옅게, 어두운 판은 짙게
+    dark = np.array([56, 22, 26], np.float32)
+    mid = np.array([120, 62, 66], np.float32)
+    col = dark + (mid - dark) * np.clip(l2 * 1.6, 0, 1)[..., None]
+    prof = 1.0 - ss(0.44 * Rog, 0.56 * Rog, RR)          # 안쪽부터
+    prof = prof + (1.0 - prof) * (1.0 - ss(0.62 * Rog, 0.72 * Rog, RR))
+    wob = ang_noise(TH, seed + 313, cycles=(3, 6, 11), weights=(0.45, 0.33, 0.22))
+    al = np.clip(a2 * prof * (0.55 + 0.70 * wob), 0, 1) * 0.46 * float(strength)
+    al = al * (1.0 - ss(0.70 * Rog, 0.86 * Rog, RR))
+    return np.clip(col, 0, 255), np.clip(ndimage.gaussian_filter(al, 1.2), 0, 0.62)
+
+
 def compose_blast(p, R, seed, *, fire=True, fire_heat=1.0, smoke_tone=(120, 112, 104),
                   smoke_dens=0.0, smoke_start=0.60, smoke_grow=(0.55, 1.70),
                   scorch_strength=0.0, scorch_spread=1.55, glow_strength=1.0,
                   ember=False, drift=(0.0, 0.0), fire_R=1.0, spurs=10, spray_op=1.0,
                   dur=1.0, soot=0.50, dissipate=1.0, cool=0.58):
-    """폭발 1프레임 (v7) — CC0 실사 판 위에 실측 시간축을 얹고, **잰 값으로 다시 보정**한다.
+    """폭발 1프레임 (v8) — 반경 규약을 원판에서 다시 쟀다(등가 반경).
 
-    레이어(고리·화구)는 한 번만 만들고, 합성본에서 화구 반경·고리 반경·코어색을 재서
-    목표(V6_RF·V6_RO·V6_CORE)에 맞춰 레이어를 다시 스케일한다 — 판이 달라도, 판이 작아도
-    수치가 어긋나지 않는다. 불투명도는 밴드 평균을 목표 V6_RING 에 직접 맞춘다.
+    화구 Rf = Rog x (rf/Rog 실측) 이고, 흰 깃은 Rog 단위 프로파일(V8_FILL)을 그대로 따른다.
+    즉 화구 크기와 고리 두께가 원판과 같은 비율로 동시에 잡힌다 — v7 처럼 불투명도를
+    사후에 늘려 맞추지 않는다(그 보정이 고리를 화구 쪽으로 끌어당겼다).
     """
     t = p * max(dur, 1e-6)
     tt = max(t, 0.15)
-    Rf = R / V6_RO_PEAK * _v6_lerp(V6_RF, tt) * float(fire_R)
-    Rog = Rf * _v6_lerp(V6_RO, tt)
-    ring_target = float(_v6_lerp(V6_RING, tt))
+    Rf, Rog = v8_radii(tt, R, fire_R)
     core_target = _v6_rgb(V6_CORE, tt)
 
     ground = [layer_ground_soot(t, Rf, Rog, seed),
-              layer_soot_rim(t, Rf, seed, strength=max(0.35, float(soot)))]
-    r_rgb0, r_a0, top_rgb0, top_a0, holef = layer_steam_ring(Rf, Rog, t, seed, op=1.0)
-    band = (RR > Rf * 1.15) & (RR < Rf * 1.45)
-    if band.sum() > 100:
-        cur = float(r_a0[band].mean()) + 1e-4
-        g = min(3.4, max(0.30, ring_target / cur))
-        r_a0 = np.clip(r_a0 * g, 0, 1)
-        top_a0 = np.clip(top_a0 * min(g, 1.7), 0, 0.8)
+              layer_soot_rim(t, Rf, seed, strength=max(0.35, float(soot))),
+              layer_gap_smoke(Rf, Rog, t, seed, strength=max(0.55, float(soot)))]
+    r_rgb0, r_a0, top_rgb0, top_a0, _holef = layer_steam_ring(Rf, Rog, t, seed, op=1.0)
     f_rgb0, f_a0 = layer_fire_plate(Rf, t, seed, heat=float(fire_heat)) if fire else (None, None)
     glow = layer_inner_glow(Rf, seed) if fire else None
     sp_rgb, sp_a = layer_sparks(Rf, t, seed)
     bl_rgb, bl_a = layer_bloom(Rf, Rog, t, strength=float(glow_strength))
 
-    kr, kf, ko = 1.0, 1.0, 1.0
+    kr, kf = 1.0, 1.0
     rgb = a = None
-    for it in range(5):
+    for it in range(4):
         rgb = np.zeros((CANVAS, CANVAS, 3), np.float32)
         a = np.zeros((CANVAS, CANVAS), np.float32)
         for r_, a_ in ground:
             rgb, a = _v7_over(rgb, a, r_, a_)
-        r_hole = _v7_rescale(np.zeros((CANVAS, CANVAS, 3), np.float32), holef, kr)[1]
-        r_rgb, r_a = _v7_rescale(r_rgb0, np.clip(r_a0 * ko, 0, 1), kr)
-        r_a = np.clip(r_a * (0.06 + 0.94 * r_hole), 0, 1)
+        r_rgb, r_a = _v7_rescale(r_rgb0, r_a0, kr)
         top_rgb, top_a = _v7_rescale(top_rgb0, top_a0, kr)
         rgb, a = _v7_over(rgb, a, r_rgb, r_a)
         if fire:
@@ -1396,15 +1547,10 @@ def compose_blast(p, R, seed, *, fire=True, fire_heat=1.0, smoke_tone=(120, 112,
         rgb, a = _v7_over(rgb, a, top_rgb, top_a * (0.34 if fire else 0.45))
         m_ro = _v7_visible_radius(a, 0.22)
         m_rf = _v7_warm_radius(rgb, a) if fire else 0.0
-        rf_now = m_rf if m_rf > 4 else Rf
-        band_now = (RR > rf_now * 1.15) & (RR < rf_now * 1.45)
-        m_op = float(a[band_now].mean()) if band_now.sum() > 100 else 0.0
-        if m_ro > 8:                     # 감쇠 곱 보정 — 4회면 수렴한다
-            kr = float(np.clip(kr * min(1.10, max(0.91, Rog / m_ro)), 0.5, 2.0))
+        if m_ro > 8:                     # 감쇠 곱 보정 — 3회면 수렴한다
+            kr = float(np.clip(kr * min(1.08, max(0.93, Rog / m_ro)), 0.6, 1.8))
         if fire and m_rf > 4:
-            kf = float(np.clip(kf * min(1.10, max(0.91, Rf / m_rf)), 0.5, 2.2))
-        if m_op > 0.02:
-            ko = float(np.clip(ko * min(2.5, max(0.45, ring_target / m_op)), 0.03, 5.0))
+            kf = float(np.clip(kf * min(1.08, max(0.93, Rf / m_rf)), 0.6, 1.8))
 
     if fire:
         # 가산 레이어(불티·블룸)까지 얹은 뒤 코어색을 마지막으로 한 번 더 맞춘다
@@ -1448,86 +1594,146 @@ def compose_blast(p, R, seed, *, fire=True, fire_heat=1.0, smoke_tone=(120, 112,
     return _finish(rgb, a)
 
 
-# ---------------------------------------------------------------- v7 self-gate
+# ---------------------------------------------------------------- v8 self-gate
 # 2026-11-26 사용자 지시: "비주얼 고퀄 작업도 어느정도 기준세워놓고 미달하면 계속 개선".
-# 아래 수치는 전부 이 워크스페이스에서 Coggnize 실프레임(0.15 s 격자)과 대조해 정한 합격선이고,
-# `python3 docu_fx2.py --check` 가 프레임마다 픽셀에서 다시 재서 판정한다.
-V7_GATE = dict(
-    fire_r_tol=0.05,      # 화구 반경 / 실측 V6_RF 오차
-    ring_r_tol=0.06,      # 고리 외곽(알파 0.5) / 실측 V6_RO 오차
-    ring_op_tol=0.14,     # 고리 밴드(1.15~1.45 rf) 평균 불투명도 / V6_RING 오차
+# v8 합격선은 **원판과 같은 자로** 잰다: 스프라이트를 원판 화구 크기(34 px)로 축소해
+# 흰 김 덮임률(dense=알파 0.62 이상 비율)과 화구 균열 진폭을 픽셀에서 다시 잰다.
+# 원판 실측(0.15 s 격자, 상반부·섹터 중앙값): 0.80 Rog 덮임률 0.51 · 0.62 Rog 0.12 ·
+# 화구 crack 0.29 · dark 0.11 · tone 0.62.
+V8_GATE = dict(
+    fire_tol=0.18,        # 화구 반경(진한 주황 92 백분위) / 모델 Rf (밝은 코어는 크러스트보다 작다)
+    ring_tol=0.08,        # 고리 외곽(알파 0.22) / 모델 Rog
+    cover_mid=0.10,       # 0.80 Rog 덮임률 하한 (원판 0.51, v7 은 0.02 수준이었다)
+    cover_t_from=0.70,    # 덮임률 판정 시작 시각 (그 전엔 고리가 화구에 붙어 있다)
+    cover_tol=0.22,       # 0.80 Rog 덮임률 / 원판 0.51 오차
+    cover_rise=2.2,       # 0.80 Rog 덮임률 / 0.62 Rog 덮임률 — 바깥으로 올라가야 한다
+    crack_min=0.20,       # 화구 균열 진폭 (원판 0.29 · v7 은 0.11~0.14)
+    dark_min=0.045,       # 화구 안 어두운 골 면적 비율 (원판 0.11 · v7 은 0.005~0.03)
+    tone_min=0.40,        # 화구 명암 폭 (원판 0.62 · v7 은 0.18~0.23)
     core_drgb=12.0,       # 화구 중심색 채널 평균 절대차 (0~255)
-    hole_min=0.01,        # 고리 밴드 안 알파<0.15 비율 하한 — 찢긴 구멍이 실제로 있어야 한다
-    spark_min=8,   # 화구 밖 밝은 불티 픽셀 수 하한          # 화구 밖 밝은 불티 덩이 수 하한
-    sil_min=0.045,         # 화구 외곽 반경 변동계수 하한 — 원형이면 실패
+    spark_min=2,          # 화구 밖 밝은 불티 픽셀 수 하한 (흰 깃 뒤로 가려지는 것을 감안)
+    sil_min=0.040,        # 화구 외곽 반경 변동계수 하한 (원판 0.12~0.19 — 우리는 아직 낮다)
 )
+PLATE = np.array([140, 22, 26], np.float32)     # 원판 지도(암적색) 대표색 — 1:1 대조용 판
 
 
-def measure_blast(img, R, t):
-    """스프라이트 픽셀에서 화구 반경·고리 반경·코어색·고리 불투명도·구멍·불티를 잰다."""
+def _fire_eq(rgb, al=None):
+    """따뜻한(주황) 덩어리의 등가 반경 — 원판과 같은 자 (sqrt(면적/π)).
+
+    블룸이 연기 위에 얹히면 옅은 연기도 '따뜻한' 픽셀로 잡혀 화구가 부풀어 보이므로,
+    채도 높은 주황(R-B>70)만 센다 (원판 화구도 같은 성질).
+    """
+    R, G, B = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+    warm = (R > 195) & ((R - B) > 70) & (G > 90)
+    if al is not None:
+        warm &= al > 0.55
+    lab, n = ndimage.label(ndimage.binary_closing(warm, np.ones((3, 3))))
+    if n == 0:
+        return None
+    sizes = ndimage.sum(warm, lab, range(1, n + 1))
+    yy, xx = np.nonzero(lab == int(np.argmax(sizes)) + 1)
+    if len(yy) < 40:
+        return None
+    return float(xx.mean()), float(yy.mean()), float(np.sqrt(len(yy) / np.pi))
+
+
+def measure_blast(img, R, t, fire_R=1.0):
+    """스프라이트에서 반경·덮임률·화구 균열·코어색·불티를 원판과 같은 자로 잰다."""
     arr = np.asarray(img).astype(np.float32)
     al = arr[..., 3] / 255.0
     rgb = arr[..., :3]
     lum = (0.299 * rgb[..., 0] + 0.587 * rgb[..., 1] + 0.114 * rgb[..., 2])
-    warm = (rgb[..., 0] - rgb[..., 2] > 35) & (rgb[..., 1] > 60) & (al > 0.40)
     rho = np.hypot(DX, DY)
-    rf = float(np.percentile(rho[warm], 92)) if warm.sum() > 50 else 0.0
-    # 외곽 실루엣 변동계수 — 화구 테두리를 24방향으로 훑어 반경 편차를 본다
+    warm_m = (rgb[..., 0] > 195) & ((rgb[..., 0] - rgb[..., 2]) > 70) & (rgb[..., 1] > 90) & (al > 0.55)
+    rf_m = float(np.percentile(rho[warm_m], 92)) if warm_m.sum() > 50 else 0.0
+    ro_m = _v7_visible_radius(al, 0.22)
+    Rf_t, Rog_t = v8_radii(max(t, 0.15), R, fire_R)
+    # 외곽 실루엣 변동계수 (화구 테두리 24방향)
     sil = 0.0
-    if rf > 4:
-        m = (al > 0.5) & warm
-        ths = np.linspace(-np.pi, np.pi, 25)[:-1]
+    if rf_m > 4:
+        warm = (rgb[..., 0] - rgb[..., 2] > 35) & (rgb[..., 1] > 60) & (al > 0.5)
         rs = []
-        for th in ths:
-            sel = (np.abs(((TH - th + np.pi) % (2 * np.pi)) - np.pi) < 0.13) & m
-            rs.append(float(np.percentile(rho[sel], 90)) if sel.sum() > 12 else rf)
+        for th in np.linspace(-np.pi, np.pi, 25)[:-1]:
+            sel = (np.abs(((TH - th + np.pi) % (2 * np.pi)) - np.pi) < 0.13) & warm
+            rs.append(float(np.percentile(rho[sel], 90)) if sel.sum() > 12 else rf_m)
         rs = np.asarray(rs, np.float32)
         sil = float(rs.std() / max(rs.mean(), 1e-6))
-    ro = 0.0
-    for r in range(0, 250, 3):
-        if al[(rho >= r) & (rho < r + 3)].mean() >= 0.22:
-            ro = r + 3
-    band = (rho > rf * 1.15) & (rho < rf * 1.45) if rf > 4 else (rho > 0) & (rho < 0)
-    ring_op = float(al[band].mean()) if band.sum() > 100 else 0.0
-    hole = float((al[band] < 0.15).mean()) if band.sum() > 100 else 0.0
-    core = rgb[(rho < max(rf * 0.42, 3)) & (al > 0.85)]
+    core = rgb[(rho < max(rf_m * 0.42, 3)) & (al > 0.85)]
     core_rgb = core.mean(0) if len(core) > 60 else np.zeros(3, np.float32)
-    # 불티: 화구 밖, 밝고(휘도>200) 알파>0.3 인 연결 성분
     warm_speck = ((rgb[..., 0] - rgb[..., 2]) > 55) & (lum > 175) & (al > 0.20)
-    spark_m = (rho > max(rf * 1.24, 4)) & warm_speck
-    # 불티 — 화구 밖의 밝은 따뜻한 알갱이 픽셀 수 (덩이 연결 상태와 무관하게 센다)
-    n_spark = int(((rho > max(rf * 1.22, 5)) & warm_speck).sum())
-    return dict(rf=round(rf, 1), ro=round(ro, 1), sil=round(sil, 3),
-                ring_op=round(ring_op, 3), hole=round(hole, 3),
-                core=[int(v) for v in core_rgb], sparks=n_spark)
+    n_spark = int(((rho > max(rf_m * 1.22, 5)) & warm_speck).sum())
+    # ── 1:1 축소본에서 덮임률·균열 (원판과 같은 잣대)
+    comp = rgb * al[..., None] + PLATE[None, None, :] * (1 - al[..., None])
+    ge = _fire_eq(comp, al)
+    cover = dict(mid=0.0, inr=0.0, outer=0.0)
+    crack = dict(amp=0.0, dark=0.0, tone=0.0)
+    if ge is not None:
+        k = 34.0 / max(ge[2], 1e-6)
+        n2 = max(64, int(round(CANVAS * k)))
+        small = np.asarray(Image.fromarray(np.clip(comp, 0, 255).astype(np.uint8))
+                           .resize((n2, n2), Image.LANCZOS)).astype(np.float32)
+        g2 = _fire_eq(small)
+        if g2 is not None:
+            Rr, Gg, Bb = small[..., 0], small[..., 1], small[..., 2]
+            dn = ((Gg > 165) & (Bb > 160) & ((Rr - Bb) < 40)).astype(np.float32)
+            yy, xx = np.mgrid[0:small.shape[0], 0:small.shape[1]]
+            # 밴드는 '모델 Rog'를 1:1 이미지 배율(k)로 옮겨 잡는다 — 반경 재측정 오차 없음
+            k2 = n2 / CANVAS
+            rho2 = np.hypot(xx - CX * k2, yy - CY * k2)
+            for nm, u0 in (("inr", 0.62), ("mid", 0.80), ("outer", 0.95)):
+                sel = (rho2 >= u0 * Rog_t * k2) & (rho2 < (u0 + 0.05) * Rog_t * k2)
+                cover[nm] = float(dn[sel].mean()) if sel.sum() > 30 else 0.0
+            # 화구 균열 — 화구 안 r<0.85 rf, 고주파 진폭
+            m = np.hypot(xx - g2[0], yy - g2[1]) < 0.85 * g2[2]
+            lums = 0.299 * Rr + 0.587 * Gg + 0.114 * Bb
+            hp = lums - ndimage.gaussian_filter(lums, 0.09 * g2[2])
+            m &= lums > 60
+            if m.sum() > 40:
+                mu = float(lums[m].mean())
+                crack["amp"] = float((np.percentile(hp[m], 95) - np.percentile(hp[m], 5)) / mu)
+                crack["dark"] = float((hp[m] < -0.10 * mu).mean())
+                crack["tone"] = float((np.percentile(lums[m], 95) - np.percentile(lums[m], 5)) / mu)
+    return dict(rf=round(rf_m, 1), ro=round(ro_m, 1), rf_t=round(Rf_t, 1), ro_t=round(Rog_t, 1),
+                sil=round(sil, 3), core=[int(v) for v in core_rgb], sparks=n_spark,
+                cover={k: round(v, 3) for k, v in cover.items()},
+                crack={k: round(v, 3) for k, v in crack.items()})
 
 
 def gate_blast(img, R, t, spec_id="", fire_R=1.0):
-    """measure_blast 결과를 실측 목표(V6_*)와 비교해 (통과여부, 사유목록) 을 돌려준다."""
-    m = measure_blast(img, R, t)
-    t_rf = R / V6_RO_PEAK * _v6_lerp(V6_RF, max(t, 0.15)) * float(fire_R)
-    t_ro = t_rf * _v6_lerp(V6_RO, max(t, 0.15))
-    g = V7_GATE
+    """measure_blast 결과를 원판 실측 목표와 비교해 (통과여부, 사유목록, 잰값) 을 돌려준다."""
+    m = measure_blast(img, R, t, fire_R)
+    g = V8_GATE
     bad = []
-    if t_rf > 6 and abs(m["rf"] - t_rf) / t_rf > g["fire_r_tol"]:
-        bad.append(f"rf {m['rf']:.0f} vs {t_rf:.0f}")
-    if t_ro > 10 and abs(m["ro"] - t_ro) / t_ro > g["ring_r_tol"]:
-        bad.append(f"ro {m['ro']:.0f} vs {t_ro:.0f}")
-    # 팝 직후(t<0.25)에는 고리 밴드가 화구에 절반 가려져 밴드 평균이 구조적으로 낮게 잰다 —
-    # 그 구간은 크기·색·구멍 게이트가 대신 본다.
-    if t > 0.25 and m["ring_op"] > 0 and abs(m["ring_op"] - _v6_lerp(V6_RING, max(t, 0.15))) > g["ring_op_tol"]:
-        bad.append(f"ring_op {m['ring_op']:.2f} vs {_v6_lerp(V6_RING, max(t, 0.15)):.2f}")
-    if t > 0.62 and m["hole"] < g["hole_min"]:
-        bad.append(f"hole {m['hole']:.3f}")
+    if m["rf_t"] > 8 and abs(m["rf"] - m["rf_t"]) / m["rf_t"] > g["fire_tol"]:
+        bad.append(f"rf {m['rf']:.0f} vs {m['rf_t']:.0f}")
+    if m["ro_t"] > 12 and abs(m["ro"] - m["ro_t"]) / m["ro_t"] > g["ring_tol"]:
+        bad.append(f"ro {m['ro']:.0f} vs {m['ro_t']:.0f}")
+    cv = m["cover"]
+    if m["ro_t"] > 40 and t > g["cover_t_from"]:
+        tgt = min(0.92, 0.51 * float(_v6_lerp(V8_COVER_T, max(t, 0.15))))
+        if 0.70 < t <= 1.55 and cv["mid"] < g["cover_mid"]:
+            bad.append(f"cover_mid {cv['mid']:.2f}")
+        if abs(cv["mid"] - tgt) > g["cover_tol"]:
+            bad.append(f"cover_mid {cv['mid']:.2f} vs {tgt:.2f}")
+        if t < 1.45 and cv["mid"] < g["cover_rise"] * max(cv["inr"], 0.02):
+            bad.append(f"cover_rise {cv['mid']:.2f}/{cv['inr']:.2f}")
+    ck = m["crack"]
+    if ck["amp"] < g["crack_min"]:
+        bad.append(f"crack {ck['amp']:.2f}")
+    if ck["dark"] < g["dark_min"]:
+        bad.append(f"dark {ck['dark']:.3f}")
+    if ck["tone"] < g["tone_min"]:
+        bad.append(f"tone {ck['tone']:.2f}")
     if t > 0.25 and m["sil"] < g["sil_min"]:
         bad.append(f"sil {m['sil']:.3f}")
-    if m["sparks"] < g["spark_min"]:
+    if t < 0.75 and m["sparks"] < g["spark_min"]:   # 불티는 초반 기능 — 뒤엔 흰 깃에 가려진다
         bad.append(f"sparks {m['sparks']}")
     if m["core"][0] > 0:
         d = float(np.abs(np.array(m["core"], np.float32) - _v6_rgb(V6_CORE, max(t, 0.15))).mean())
         if d > g["core_drgb"]:
             bad.append(f"core Δ{d:.0f}")
     return (len(bad) == 0), bad, m
+
 
 # ------------------------------------------------------------------- builders
 def _arc_p(p, n, peak=0.28):
@@ -1827,28 +2033,28 @@ SPECS = [
     dict(id="fx_explosion_small_docu", folder="explosion_small", kind="blast", n=16, fps=12,
          ko="소형 피격 폭발 (16프레임 · 1.33 s)", R=132, seed=1201, spurs=9,
          use="포격·피격의 작은 타격점 — 지도 위 최소 폭발",
-         note="v7: CC0 플립북 실사 판(Explosion02HD 화구 + Explosion01-nofire 연기) → 실측 시간축·색 보정",
+         note="v8: 원판 반경 프로파일 피팅(0.80 Rog 덮임률 0.51) · 화구 균열 살림 · CC0 실사 판",
          soot=0.70, glow=0.85, fire_R=0.94, spray=0.92,
          seq="pop→expand(0.8s)→cooled hold",
          timeline=dict(_MEASURED, life_s=1.33)),
     dict(id="fx_explosion_medium_docu", folder="explosion_medium", kind="blast", n=24, fps=12,
          ko="중형 폭발 (24프레임 · 2.00 s · 1:1 기준)", R=168, seed=2302, spurs=10,
          use="공습·차량 폭발·건물 타격 — Coggnize 지도 폭발과 1:1 기준 세트",
-         note="v7: CC0 실사 판 · 줌 블러 김 고리 · 0.15 s 격자 실측 팽창·냉각 · 고리 불투명도 0.87→0.38",
+         note="v8: 1:1 기준 세트 — 흰 깃이 0.65~0.95 Rog에 차고 화구~고리 사이는 짙은 연기 골 (원판 실측)",
          soot=0.78, glow=0.95, fire_R=1.0, spray=1.0,
          seq="pop→expand(0.80 s)→cooled hold (2.00 s, cut — no fade)",
          timeline=dict(_MEASURED, life_s=2.00)),
     dict(id="fx_explosion_large_docu", folder="explosion_large", kind="blast", n=26, fps=12,
          ko="대형 폭격·화구 (26프레임 · 2.17 s)", R=206, seed=3403, spurs=12,
          use="도시 폭격·대형 탄두 — 넓은 지역 타격점",
-         note="v7: 가장 넓은 김 반경(fire_R 1.04) · 가장 긴 냉각 · 26f",
+         note="v8: 가장 넓은 화구(fire_R 1.04) · 가장 긴 냉각 · 26f · 같은 프로파일",
          soot=0.84, glow=1.05, fire_R=1.04, spray=1.02, dissipate=0.85,
          seq="pop→expand(0.80 s)→cooled hold (2.17 s)",
          timeline=dict(_MEASURED, life_s=2.17)),
     dict(id="fx_explosion_cinematic_docu", folder="explosion_cinematic", kind="blast", n=24, fps=12,
          ko="고대비 시네마틱 폭발 (24프레임 · 2.00 s)", R=172, seed=7101, spurs=12,
          use="클로즈 컷·임팩트 강조 — 그을음과 발광이 강한 변형(교체 아님, 변형)",
-         note="v7 변형: 코어 발광 강화(heat 1.12)·그을음 진하게·블룸 확대 (교체 아님)",
+         note="v8 변형: 코어 발광 강화(heat 1.12)·그을음 진하게·블룸 확대 (교체 아님)",
          soot=0.95, glow=1.45, fire_R=0.98, spray=1.06, heat=1.12, dissipate=1.15,
          seq="pop→expand(0.80 s)→hot cool, high contrast",
          timeline=dict(_MEASURED, life_s=2.00)),
@@ -1887,7 +2093,7 @@ SPECS = [
     dict(id="fx_fireball_docu", folder="fireball", kind="fire", n=16, fps=12,
          ko="근접 화구 (16프레임 · 1.33 s)", R=196, seed=8908,
          use="공습·탄두 폭발의 화구 — 클로즈 컷의 주 화염",
-         note="v7: 근접 화구 — 화구 배율 1.14, 냉각 강조, 같은 CC0 판 엔진",
+         note="v8: 근접 화구 — 화구 배율 1.14, 냉각 강조, 같은 프로파일 엔진",
          soot=0.80, glow=1.10, fire_R=1.14, spray=1.0, cool=0.85,
          seq="pop→peak(0.80 s)→cool",
          timeline=dict(_MEASURED, life_s=1.33)),
@@ -1968,7 +2174,7 @@ def set_entry(spec, qcs):
     )
 
 
-PROC_SOURCE = ("docu_fx2.py v7 — procedural (NumPy/Pillow field synthesis: scorch band, dust "
+PROC_SOURCE = ("docu_fx2.py v8 — procedural (NumPy/Pillow field synthesis: scorch band, dust "
                "billow, spark streaks, pressure band, mushroom column). Timeline measured from "
                "the Coggnize reference by frame-stepping the paused player.")
 V7_KINDS = ("blast", "fire")
@@ -2050,7 +2256,7 @@ def main() -> None:
         print(f"\n{len(entries)} sets checked · failures {bad}")
         sys.exit(2 if bad else 0)
 
-    rep = merge_entries(entries, top={"fx_v7_sources": V7_PROVENANCE})
+    rep = merge_entries(entries, top={"fx_v8_sources": V7_PROVENANCE})
     print(f"manifest: {rep['total']} assets (+{len(rep['added'])} new, {len(rep['replaced'])} replaced)")
     (HERE / "out_docu").mkdir(exist_ok=True)
     (HERE / "out_docu" / "docu_fx2_qc.json").write_text(

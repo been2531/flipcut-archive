@@ -1250,50 +1250,6 @@
    "ok": true
   },
   {
-   "id": "fx_explosion_small_docu",
-   "category": "fx",
-   "size": [
-    247,
-    224
-   ],
-   "foot": null,
-   "halo": null,
-   "ok": true
-  },
-  {
-   "id": "fx_explosion_medium_docu",
-   "category": "fx",
-   "size": [
-    282,
-    271
-   ],
-   "foot": null,
-   "halo": null,
-   "ok": true
-  },
-  {
-   "id": "fx_explosion_large_docu",
-   "category": "fx",
-   "size": [
-    360,
-    373
-   ],
-   "foot": null,
-   "halo": null,
-   "ok": true
-  },
-  {
-   "id": "fx_explosion_cinematic_docu",
-   "category": "fx",
-   "size": [
-    298,
-    311
-   ],
-   "foot": null,
-   "halo": null,
-   "ok": true
-  },
-  {
    "id": "fx_debris_spark_docu",
    "category": "fx",
    "size": [
@@ -1349,22 +1305,66 @@
    "ok": true
   },
   {
-   "id": "fx_fireball_docu",
+   "id": "fx_mushroom_small_docu",
    "category": "fx",
    "size": [
-    431,
-    397
+    441,
+    358
    ],
    "foot": null,
    "halo": null,
    "ok": true
   },
   {
-   "id": "fx_mushroom_small_docu",
+   "id": "fx_explosion_medium_docu",
    "category": "fx",
    "size": [
-    441,
-    358
+    311,
+    322
+   ],
+   "foot": null,
+   "halo": null,
+   "ok": true
+  },
+  {
+   "id": "fx_explosion_small_docu",
+   "category": "fx",
+   "size": [
+    246,
+    249
+   ],
+   "foot": null,
+   "halo": null,
+   "ok": true
+  },
+  {
+   "id": "fx_fireball_docu",
+   "category": "fx",
+   "size": [
+    381,
+    388
+   ],
+   "foot": null,
+   "halo": null,
+   "ok": true
+  },
+  {
+   "id": "fx_explosion_large_docu",
+   "category": "fx",
+   "size": [
+    387,
+    392
+   ],
+   "foot": null,
+   "halo": null,
+   "ok": true
+  },
+  {
+   "id": "fx_explosion_cinematic_docu",
+   "category": "fx",
+   "size": [
+    320,
+    333
    ],
    "foot": null,
    "halo": null,

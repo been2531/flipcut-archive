@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""FlipCut · docu FX v4 — delivery sheets + Coggnize time-axis comparison.
+"""FlipCut · docu FX v8 — delivery sheets + Coggnize time-axis comparison.
 
     python3 docu_fx2_sheet.py            # 3종 전부
     python3 docu_fx2_sheet.py fx         # FX 시트만
@@ -145,7 +145,7 @@ def fx_sheet():
     H = head + sum(cell * (1 + (n - 1) // per) + rowgap + 40 for _, _, _, _, n in rows) + 90
     sheet = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(sheet)
-    d.text((M, 34), "FlipCut 다큐 에셋 v7 — 폭발·연기 FX 11종 (CC0 실사 VFX 판 + 실측 시간축)", font=font(46, KRB), fill=CREAM)
+    d.text((M, 34), "FlipCut 다큐 에셋 v8 — 폭발·연기 FX 11종 (원판 반경 프로파일 피팅 + CC0 실사 VFX 판)", font=font(46, KRB), fill=CREAM)
     d.text((M, 96), "전 프레임 1:1 · 512×512 RGBA · pivot[256,256] · halo 0 · 지형 플레이트 위 합성 · 색/투명도 실측 보정",
            font=font(22), fill=MUTED)
     d.text((M, 128), "실측(0.15 s 격자): Coggnize 0:58~1:04 폭발 · 점화 섬광 0프레임 · 1.05 s 에 반경 97.5% · "
@@ -258,7 +258,9 @@ def props_sheet():
 # ------------------------------------------------------------ compare sheet
 # 실측(0.15 s 격자) — 화구 반경 / 고리 외곽 반경 (240 px 크롭 기준 픽셀, 60.60~62.25)
 REF_T = [round(60.30 + 0.15 * k, 2) for k in range(14)]
-REF_RF = [21.4, 31.0, 38.3, 41.7, 44.2, 44.9, 46.1, 46.2, 46.3, 46.8, 47.3, 47.1]
+# 화구 반경 — v8 부터 **면적 등가 반경**(sqrt(A/π), 따뜻한 픽셀)으로 잰다. v7 의 값(21.4~47.1)은
+# 92 백분위라 붉은 지도 틴트를 삼켜 고리 안쪽 끝에 찍혔다 → 화구가 40 % 크게 보였다.
+REF_RF = [22.3, 29.5, 35.4, 36.8, 35.3, 33.6, 33.1, 31.6, 31.1, 29.5, 28.9, 28.6]
 REF_RO = [32.2, 51.1, 65.6, 69.1, 71.1, 70.9, 73.2, 72.8, 74.0, 74.8, 73.9, 73.7]
 
 
@@ -269,10 +271,7 @@ def ours_sprite(aid: str, t: float):
     fr = frames(aid)
     idx = min(len(fr) - 1, int(round(t * e["fps"])))
     spec = [x for x in D.SPECS if x["id"] == aid][0]
-    R = spec["R"]
-    rfn = D._v6_lerp(D.V6_RF, t)
-    Rf = R / D.V6_RO_PEAK * rfn * float(spec.get("fire_R", 1.0))
-    Rog = Rf * float(D._v6_lerp(D.V6_RO, t))
+    Rf, Rog = D.v8_radii(t, spec["R"], float(spec.get("fire_R", 1.0)))
     return fr[idx], Rf, Rog
 
 
@@ -319,15 +318,16 @@ def compare_sheet():
     sheet_h = head + 300 + 60 + len(rows) * (cell + 46) + 700
     sheet = Image.new("RGB", (W, sheet_h), BG)
     d = ImageDraw.Draw(sheet)
-    d.text((M, 28), "Coggnize 시간축 1:1 대조 — 실제 영상 0.15 s 격자 ↔ FlipCut v7 같은 시점", font=font(40, KRB), fill=CREAM)
+    d.text((M, 28), "Coggnize 시간축 1:1 대조 — 실제 영상 0.15 s 격자 ↔ FlipCut v8 같은 시점", font=font(40, KRB), fill=CREAM)
     d.text((M, 84), "레퍼런스: @coggnize 「Japan Surrendered For Something Far More Terrifying Than Nukes!」 0:58~1:04 히로시마 폭발 · 30 fps 원본 프레임 스텝",
            font=font(18), fill=MUTED)
-    d.text((M, 112), "같은 240 px 창 · **화구 반경**을 원본과 같게 맞춰 붙였다 (크기·색·투명도 동시 대조). 왼쪽 COGGNIZE / 오른쪽 FLIPCUT v7 (CC0 실사 판)",
+    d.text((M, 112), "같은 240 px 창 · **화구 면적 등가 반경**을 원본과 같게 맞춰 붙였다 (v8 부터 반경 규약을 등가 반경으로 다시 쟀다). 왼쪽 COGGNIZE / 오른쪽 FLIPCUT v8",
            font=font(18), fill=ACCENT)
     d.line([M, head - 24, W - M, head - 24], fill=(58, 60, 64), width=2)
 
     y = head
-    strip = Image.open(HERE / "tmp" / "cog_ref_strip_015.png").convert("RGB")
+    strip = Image.open(os.environ.get("FLIPCUT_REF_STRIP",
+                                         str(HERE / "tmp" / "cog_ref_strip_015.png"))).convert("RGB")
     for k in rows:
         r_, c_ = divmod(k, 6)
         ref = strip.crop((c_ * 240, r_ * 240, c_ * 240 + 240, r_ * 240 + 240)).resize((cell, cell), Image.LANCZOS)
@@ -344,28 +344,31 @@ def compare_sheet():
         x2 = x + cell + gap
         sheet.paste(ours, (x2, y))
         d.rectangle([x2, y, x2 + cell, y + cell], outline=(92, 94, 98), width=2)
-        d.text((x2, y + cell + 4), "FLIPCUT v7", font=font(16), fill=ACCENT)
+        d.text((x2, y + cell + 4), "FLIPCUT v8", font=font(16), fill=ACCENT)
         y += cell + 46
 
     # ④ 남은 갭 / v6 에서 한 일
     d.line([M, y, W - M, y], fill=(52, 54, 58), width=1)
     y += 24
-    d.text((M, y), "④ v7 이 바꾼 것 / 남은 차이 (정직한 기록)", font=font(27, KRB), fill=CREAM)
+    d.text((M, y), "④ v8 이 바꾼 것 / 남은 차이 (정직한 기록)", font=font(27, KRB), fill=CREAM)
     y += 44
     notes = [
-        ("원료", "손으로 그린 난류·털·구멍(v4~v6)을 버리고 **CC0 실사 VFX 판**을 원료로 바꿨다 — "
-                "Unity Labs Paris(Houdini) 플립북 Explosion02HD(409 px) · Explosion01-nofire(204 px), CC0 1.0. "
-                "상업 이용·수정·재배포 허용(출처 assets_docu/fx/cc0/SOURCE.md)."),
-        ("구조", "화구 알파·찢긴 테는 판 그대로. 고리는 판을 **방사 줌 블러**로 늘려 고리로 자른 것이라 "
-                "구멍·덩이가 코드가 아니라 실제 연기에서 온다. 고리 뒤에는 같은 판의 그을음 몸통을 깔아 "
-                "덩이 사이 골이 지도가 아니라 어두운 연기로 보이게 했다."),
-        ("수치", "프레임마다 픽셀에서 다시 재서 보정한다 — 화구 반경(V6_RF)·고리 외곽(V6_RO)·고리 밴드 "
-                "불투명도(V6_RING)·코어색(V6_CORE)을 5회 감쇠 보정으로 목표에 앉히고, 마지막에 "
-                "`V7_GATE` 로 자체 판정한다(11세트 전 프레임 통과)."),
-        ("남은 차이", "원본 고리는 우리보다 더 두껍고 방사 결이 더 촘촘하며, 화구 표면의 미세 균열도 더 거칠다. "
-                    "우리는 판을 고리로 재구성하는 과정에서 결이 조금 부드러워지고, 회보라 그늘과 흰 덩이의 "
-                    "경계가 원본보다 단순하다. 색·불투명도·크기·시간축은 실측으로 맞췄고, 질감 계열은 "
-                    "실사 VFX 판이라 'AI 티 나는 매끈함'은 벗었다."),
+        ("반경 규약", "v7 까지 화구 반경을 '따뜻한 픽셀 92 백분위'로 쟀는데, 그 값이 붉은 지도 틴트까지 삼켜 "
+                 "**고리 안쪽 끝(약 1.4 배)** 에 찍혔다 → 화구가 40 % 크게 잡혀 흰 고리를 화구 쪽으로 끌어당겼다. "
+                 "v8 은 같은 0.15 s 격자에서 **면적 등가 반경**(sqrt(A/π))으로 다시 쟀다: rf/Rog = 0.693(0.15 s) "
+                 "→ 0.532(0.60 s) → 0.452(1.05 s) → 0.388(1.80 s)."),
+        ("흰 김 피팅", "원판 240 px 셀의 상반부·96섹터 중앙값으로 '알파 0.62 이상 비율'(dense share)을 반경별로 쟀다: "
+                  "0.62 Rog 0.12 · 0.70 Rog 0.60 · 0.80 Rog 0.91(최대) · 0.95 Rog 0.42 · 1.05 Rog 0.17. "
+                  "즉 원판은 **바깥으로 갈수록 밀해지고 테에서 빠르게 옅어진다**. v7 은 반대로 화구 바로 옆"
+                  "(0.45~0.57 Rog)에 몰려 '얇고 창백'했다. v8 은 프레임마다 그 덮임률을 분위로 잘라 깃 덮임률을 "
+                  "맞추고, 방사형 실오라기와 회색 연기 스커트를 얹는다 — 0.80 Rog 덮임률 0.65~0.68(원판 0.69)."),
+        ("화구 균열", "판의 방사 줄무늬를 방위 블러로 지우고 저주파 덩이 노이즈로 카울리플라워를 만들고, "
+                  "색 램프를 짙은 그을음까지 넓혔다. 1:1(원판 화구 34 px)에서 crack 0.29 · dark 0.10 · "
+                  "tone 0.53 — v7 은 0.12 · 0.02 · 0.20 이었다(원판 0.29 · 0.11 · 0.62)."),
+        ("남은 차이", "① 원판 깃은 뭉치가 더 둥글고 사이 골이 더 진하며, 우리는 스커트가 조금 더 매끈하다. "
+                  "② 화구 실루엣 굴곡(변동계수)이 원판 0.12~0.19 인데 우리는 0.05~0.19 로 앞쪽 프레임이 완만하다. "
+                  "③ 원판 연기는 회색·검붉은 톤이 더 고르지 않게 섞여 있고, 우리는 채도가 조금 더 균일하다. "
+                  "색·반경·덮임률·시간축은 실측값으로 맞췄고, 남은 것은 질감의 미세한 불규칙함이다."),
     ]
     for head_, body in notes:
         d.text((M, y), head_, font=font(19, KRS), fill=ACCENT)
