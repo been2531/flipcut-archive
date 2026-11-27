@@ -1,122 +1,167 @@
-# Pickle 요청 — 전투기·미사일 표시용 빨간 공격 화살표 정리
+# Pickle 요청 — 긴 빨간 공격 화살표를 짧은 탄흔·충격 FX로 교체 + 공격 유형별 학습 테이블
 
-작성: 2026-11-27 (KST)
-대상 렌더: PR #23 (`c962800`) `/workspace/ggt_learning_test_output/upload_pr_fix/red_sea.mp4` (같은 빨간 화살표 코드는 main `op_strikes`에도 그대로 있음)
-근거 영상: GGT `RFJhzBwVFSs` (`/workspace/research/ggt_japan/RFJhzBwVFSs.mp4`, 1080×1920) — `rules.yaml` / `best_reference_examples.json`이 이 에피소드의 모션 레퍼런스로 지정한 일본 편
+작성: 2026-11-27 (KST), 정정·범위 확대본
+대상 렌더: PR #23 (`c962800`) `/workspace/ggt_learning_test_output/upload_pr_fix/red_sea.mp4` (같은 빨간 화살표 코드는 main `op_strikes`에도 있음)
+1차 검증 레퍼런스: GGT `RFJhzBwVFSs` (`/workspace/research/ggt_japan/RFJhzBwVFSs.mp4`, 1080×1920)
+허용 Coggnize 4편: `OwwIxhPXheI`, `sBbMTPhw91U`, `LCHCTQCA7YY`, `DB7JrTfqbpE` (`/workspace/research/coggnize_refs/`)
 증거: `flipcut/research/evidence/asset_marking/`
 이 문서는 분석·요청서예요. 렌더러 코드는 건드리지 않았어요.
 
-중현 님 지적(그대로): "빨간선으로 전투기 같은거 나오는거 표시하는게 깔끔하진 않는 것 같은데"
+중현 님 지적:
+- "빨간선으로 전투기 같은거 나오는거 표시하는게 깔끔하진 않는 것 같은데"
+- 정정: "연두색은 전투기가 공격한거 아니야??" → 맞아요. GGT t=13.5 s 근처의 연두색 점선은 **속도 잔상(speed streak)이 아니라, 공격기가 목표를 향해 쏘는 기관총 탄흔(gunfire tracer)** 이고, 옆에 작은 충격 폭발이 같이 있어요.
+- 범위: "전투기 뿐만 아니라 다른 공격할 수 있는 것들에 대해서도 피클에서 조사하고 확인해서 처리할 수 있도록"
+
+이전 초안의 `speed_streak` 해석은 **철회**합니다.
 
 ---
 
-## 1. 문제 — 그 "빨간선"이 무엇인가
+## 1. 우리 영상 문제 — 그 빨간선이 무엇인가
 
 스프라이트 외곽선도, 항적(wake)도, 빨간 박스/브래킷도 아니에요.
 
-**예멘 내륙(strike origin)에서 항로 위의 피격 지점(strike target)까지 그리는 두꺼운 빨간 공격 화살표(attack vector)**예요. 미사일·드론·전투기처럼 보이는 스프라이트가 나올 때마다, 최신 타격 2개에 이 빨간 기둥이 붙어요.
+**예멘 내륙(strike origin)에서 항로 위 피격 지점(strike target)까지 그리는 두꺼운 빨간 공격 화살표(launch-to-target vector)**예요. 미사일·드론처럼 보이는 스프라이트가 나올 때마다, 최신 타격 2개에 이 빨간 기둥이 붙어요.
 
 - 코드: `episode_render.py:op_strikes` → `docu_bank.DocumentaryBank.paste_arrow(color="red", shaft_px=14, shorten=22, grow=EASE(raw))`
 - 원판: `flipcut/timelapse/assets_docu/arrow_shaft_tile_red_docu.png` (소스 샤프트 두께 80 px, 중앙값 RGB [175, 45, 41]) + `arrow_head_red_docu.png`
 - 선택기가 켜고 끄는 모듈이 **아니에요.** `SEL.has(...)` 가드 없이 `op: strikes`가 있으면 무조건 그려요. `rules.yaml`의 `attack_asset_cap.max_arrows: 2`만 개수를 제한해요.
-- `shaft_px=14`, `color="red"`, grow 구간 0.90 s, fade 0.25 s, shorten 22 px는 모두 `op_strikes` 안의 상수예요. `style_system` 토큰이나 학습 산출물을 읽지 않아요.
+- `shaft_px=14`, `color="red"`는 `op_strikes` 안의 상수예요. 토큰·학습 산출물을 읽지 않아요.
 
-PR #23 `red_sea.mp4` b05_attacks에서 실측(1080×1920, 연결 성분 + 주축 폭):
+PR #23 `red_sea.mp4` b05_attacks 실측(1080×1920):
 
 | 시각 | 화살 수 | 길이 px (프레임 너비 대비) | 샤프트 폭 px | 중앙값 RGB / hex | 머리 최대 높이 px |
 |---|---|---|---|---|---|
 | 30.6 s | 2 | 421.2 (39%), 86.2 | 13.1, 13.4 | [175, 45, 44] `#AF2D2C` | 20 |
-| 31.0 s | 2 | 353.8, 54.4 | 13.0, 13.1 | [174, 45, 43] `#AE2D2B` | — |
 | 32.6 s | 2 | 441.4, 120.8 | 12.7, 12.8 | [174, 44, 41] `#AE2C29` | — |
 | 33.9 s | 1 | **758.8 (70%)** | 12.6 | [175, 45, 43] `#AF2D2B` | 22 |
 
-글로우·셰브론·외곽선은 없어요. 무광 빨간 샤프트 + 삼각 머리예요. 33.9 s에는 화면을 가로지르는 빨간 기둥이 항공기 옆에 그냥 놓여 있어요.
+글로우·셰브론은 없어요. 33.9 s에는 빨간 기둥이 화면을 가로질러 항공기 옆에 놓여 있어요.
 
-증거:
-- `evidence/asset_marking/ours_red_sea_t30.6s_two_red_arrows.jpg`
-- `evidence/asset_marking/ours_red_sea_t33.9s_long_red_shaft.jpg` (가장 심한 프레임)
-- `evidence/asset_marking/compare_ggt_vs_ours_asset_marking.jpg` (레퍼런스와 나란히)
+증거: `ours_red_sea_t30.6s_two_red_arrows.jpg`, `ours_red_sea_t33.9s_long_red_shaft.jpg`, `compare_ggt_attacks_vs_ours_red_shafts.jpg`
 
 ---
 
-## 2. 레퍼런스 — GGT는 움직이는 군용 에셋을 어떻게 표시하나
+## 2. 정정된 레퍼런스 — 공격은 어떻게 보이나 (직접 측정한 사례)
 
-측정 소스: `RFJhzBwVFSs` (How Did the U.S. Defeat Japan). 이미 학습·프리셋에 적힌 정책과 프레임 실측이 같아요.
+측정 소스: GGT `RFJhzBwVFSs`, 0.1 s 간격 프레임. 탄흔 검출은 밝은 연두/황백 점선(종횡비 ≥ 2, 폭 ≤ 16 px, 길이 8–130 px). 15.0 s 이후 카메라가 대륙으로 빠지므로 Pearl Harbor 구간은 **12.0–14.8 s**만 썼어요.
 
-### 2.1 함대/타격대 — 짧은 **금색 heading arrow** (진행 방향, 출발지→목표 벡터 아님)
+### 2.1 전투기 기총 — 짧은 연두색 **탄흔 점선** + 목표 옆 **충격 폭발**
 
-정책 (`rules.yaml` `asset_motion`, `best_reference_examples.json`):
-- `japan_strike_group_uses_heading_arrows_instead: true`
-- `heading_equals_velocity: true`
-- `arrow_draw_on_s: [0.7, 1.1]`, `arrow_easing: smoothstep`
-- 캘리빈 V-웨이크 대신 이 화살표를 씀
+t=13.0 / 13.4 s 프레임을 보면 연두색 점선이 일본기 **뒤가 아니라 기수 쪽 전방**, 폭발·적기 **쪽으로** 뻗어요. 속도 잔상이 아니에요.
 
-t=10.2 s (그리는 중) / t=10.5 s (거의 다 그려진 상태)에서, 함선 옆 금색 성분만 남기고 대륙 골드 필은 제외해 실측했어요.
+Pearl Harbor (t=12.4–14.8 s):
+
+| 항목 | 실측 |
+|---|---|
+| 탄흔이 있는 구간 | 12.5–14.7 s, 길이 **2.3 s** (0.1 s 샘플 23장) |
+| 충격 폭발(밝은 화염 픽셀 ≥ 100) | 12.5–14.7 s (12.6 s에 664 px로 커지고, 13.5 s에 1,331 px, 14.7 s에 188 px로 사그라짐) |
+| 탄흔 vs 폭발 타이밍 | 첫 약한 화염은 12.4 s, 탄흔은 12.5 s부터. **거의 동시에 시작해서 끝까지 겹침.** 탄흔이 끝난 뒤에만 폭발이 나오는 구조가 아님 |
+| 점선 길이 px | min 8.0 / p25 10.0 / **p50 13.4** / p75 18.6 / p90 32.3 / max 57.0 |
+| 점선 폭 px | min 1.8 / p25 3.0 / **p50 4.1** / p75 5.9 / p90 7.8 / max 15.1 |
+| 색 | 밝은 끝 [255, 247, 219] `#FFF7DB`, 몸통 쪽 연두/카키(분포 p10 [187, 192, 153]) |
+| 개수 | 자동 검출은 파편까지 포함해 프레임당 p50 14, max 24. 기체 위 하이라이트를 제외한 공중 점선은 피크(13.2–13.5 s)에서 **8–11개**. 육안으로는 공격기→목표 사이 **2–4개 점선 무리** |
+| 위치 | 공격기와 **가까운 목표 사이**의 짧은 구간. 내륙 출발지에서 지도를 가로지르지 않음. 기수(머즐)와의 정확한 px 오프셋은 이번 자동 검출이 날개 국적 마크를 잡아 확정치를 못 냄. 육안으로는 기수 앞 짧은 공백 뒤에 나타남 |
+
+증거: `ggt_RFJhzBwVFSs_t13.0s_gunfire_tracers.jpg`, `ggt_RFJhzBwVFSs_t13.4s_gunfire_tracers.jpg`
+
+Midway (t=25.0–28.5 s, 전투기는 약 25.8 s에 등장):
+
+- 같은 언어예요. 짧은 연두 점선이 함선 쪽을 향하고, 함선 위에 충격 폭발이 커져요.
+- 화염 픽셀 ≥ 100은 26.1 s(157 px)부터, 26.4 s에 1,259 px, 27.4 s에 9,814 px까지 커지고 28.5 s(샘플 끝)에도 남아 있어요. 탄흔과 폭발이 **겹쳐서** 진행돼요. 샘플이 28.5 s에서 끝나 폭발 지속 시간의 상한은 이번엔 못 잘랐어요(하한 약 2.5 s).
+- 자동 개수는 화면 골드 자막("Battle of Midway")까지 잡아서 과다예요. 길이·폭의 자릿수는 Pearl과 비슷해요(검출 p50 길이 15.0 px, p90 27.8 px, max 40.3 px / p50 폭 4.0 px).
+- **빨간 장거리 발사 벡터는 없어요.**
+
+증거: `ggt_RFJhzBwVFSs_t26.4s_midway_tracers_and_impact.jpg`
+
+### 2.2 함대 이동 — 짧은 **금색 heading arrow** (이건 공격 표시가 아님, 유지)
+
+t=10.2–10.5 s, 4척 타격대가 금색 화살과 함께 진행 방향으로 이동해요. 출발지→목표 기둥이 아니에요.
 
 | 시각 | 역할 | 길이 px | 폭 px | 중앙값 RGB / hex |
 |---|---|---|---|---|
-| 10.2 s | 아직 자라는 머리·짧은 샤프트 (함선 옆 4개) | 54.9–85.1 (한 개는 163.3×7.9, 두 척 밑이 이어진 것으로 보임) | 12.5–16.4 | [180–188, 160–163, 106–109] `#B4A06A`–`#BCA36C` |
-| 10.5 s | 다 그려진 샤프트 3개 (왼쪽 프레임 밖으로 잘림 → 길이는 **하한**) | **≥ 199.0, 206.9, 231.0** | **10.5, 10.6, 10.8** | [185–189, 159–162, 108–110] `#B99F6D`–`#BDA26E` |
+| 10.2 s | 자라는 머리·짧은 샤프트 | 보이는 구간 54.9–85.1 (일부 163.3×7.9는 두 척 밑이 이어진 것으로 보임) | 12.5–16.4 | `#B4A06A`–`#BCA36C` |
+| 10.5 s | 거의 다 그려진 샤프트 3개 (왼쪽이 잘려 **길이 하한**) | **≥ 199.0, 206.9, 231.0** | **10.5, 10.6, 10.8** | [185–189, 159–162, 108–110] `#B99F6D`–`#BDA26E` |
 
-금색이고, 함선 진행 방향에 붙어 있어요. 내륙에서 목표까지 지도를 가로지르지 않아요. 우리가 쓰는 빨간 origin→target 기둥과는 종류가 달라요.
+정책: `heading_equals_velocity`, `arrow_draw_on_s: [0.7, 1.1]`, `japan_strike_group_uses_heading_arrows_instead: true`.
 
-증거: `evidence/asset_marking/ggt_RFJhzBwVFSs_t10.2s_gold_heading_arrows.jpg`, `annot_ggt_t10.5s_heading_arrows.jpg`
+증거: `ggt_RFJhzBwVFSs_t10.2s_gold_heading_arrows.jpg`, `annot_ggt_t10.5s_heading_arrows.jpg`
 
-### 2.2 빠른 비행기 — 짧은 **라임색 speed streak** (경로 화살표 없음)
+### 2.3 폭격·핵 섬광 — 탄흔 없이 투하 + 플래시 (다른 공격 유형)
 
-정책: `speed_streaks_on_very_fast_planes: true`. "PiP 돋보기·스프라이트 스케일 팝이 아니라 짧은 라임 스트릭."
+- GGT 같은 편 t=54.5–56 s: 폭격기가 일본 위로 들어온 뒤, 히로시마 위치에 **화면을 채우는 밝은 섬광**. 탄흔도, 빨간 장거리 화살도 없어요.
+- Coggnize `LCHCTQCA7YY` (허용 4편, 608×1080): t=21–25 s 낙하산 폭탄 클로즈업 → t=28.3–29.7 s 백황색 화구(기존 측정 peak_flash **1.4 s**, 카메라 흔들림 없음) → 버섯구름·1,000 km 고리. 전투기 탄흔과 빨간 launch-to-target 샤프트는 없어요. 이 4편에는 전투기가 없고, 가장 가까운 항공기는 이 Tu-95 단기다(`coggnize_premium_candidates.json` `not_found_in_this_4.fighter_jets`).
 
-t=13.5 s (진주만 상공 비행기)에서 기체 뒤에 붙은 쌍 스트릭을 실측했어요. 섬 하이라이트·캡션은 제외했습니다.
+증거: `coggnize_LCHCTQCA7YY_t23.5s_parachute_bomb.jpg`, `coggnize_LCHCTQCA7YY_t28.5s_bomb_flash.jpg`
 
-- 길이 31.0–54.8 px, 폭 11.7–16.2 px
-- 중앙값 RGB 약 [175–180, 184–191, 144–150], hex 약 `#AFB890`–`#B4BF94` (연한 라임/카키, 빨강 아님)
-- 기체 바로 뒤의 짧은 잔상이지, 출발지를 가리키는 선이 아니에요
-- t=26.4 s Midway도 같은 짧은 스트릭 + 스프라이트 + 폭발만 있고, **빨간 장거리 벡터는 0개**예요
-- t=0.3 s 훅은 기체가 화면을 채울 뿐, 빨간 화살 성분 0개예요
+### 2.4 이번 턴에 못 닫은 것
 
-증거: `evidence/asset_marking/ggt_RFJhzBwVFSs_t13.5s_lime_speed_streaks.jpg`, `ggt_RFJhzBwVFSs_t26.4s_midway_no_red_vector.jpg`
+미사일(탄도/순항), 드론, 함포·함대 미사일, 포병, 전차, 잠수함/어뢰가 GGT·Coggnize에서 **어떻게** 그려지는지는 전수 조사를 하지 않았어요. 허용 Coggnize 4편 메모에는 전투기·미사일·드론이 없다고 적혀 있어요. 아래 §4에서 Pickle이 전 레퍼런스를 조사해 유형별 테이블을 만들어요.
 
-### 2.3 쓰지 말아야 할 것
-
-`geoglobetales_presets.json`의 `historical_war.front_arrow`(채움 RGBA [226, 74, 60, 200], 외곽 [12, 10, 10, 220], glow alpha 0.18 / blur 6 px, 셰브론)는 **전선·영토 화살표**예요. 항공기·미사일 표시용이 아니에요.
-
-이번 측정은 GGT 일본 편이 모션 레퍼런스라서 그걸 기준으로 했어요. Coggnize 캐시에서 전투기 스트릭을 따로 재측정하지는 않았어요.
+`historical_war.front_arrow`(채움 RGBA [226, 74, 60, 200], glow 0.18 / 6 px, 셰브론)는 **전선·영토 화살표**예요. 항공기·미사일 공격 표시에 쓰면 안 돼요.
 
 ---
 
-## 3. 수정 요구 (하드코딩·땜질 금지)
+## 3. 목표 스타일 (이번 정정의 핵심)
 
-원칙: 색·폭·길이·등장 시간을 `op_strikes` 상수로 박지 말고, **학습 산출물 / `rules.yaml` `asset_motion` / `style_system` 토큰 → `selector` → `modules`** 로 흘려요.
+공격을 표시할 때:
 
-1. **`op_strikes`에서 무조건 `paste_arrow(..., "red", shaft_px=14)` 호출을 제거**해요. 공격 표시는 모듈이 켜졌을 때만 그려요.
-2. 새 모듈 (이름은 학습 스키마에 맞게):
-   - `heading_arrow` — 함대/타격대. 속도 방향의 **짧은 금색** 화살. 토큰: 색(실측 `#B9A06C` 근처), 샤프트 폭 10–11 px(다 그려진 상태 10.5–10.8), 그리기 시간 `[0.7, 1.1]` s / smoothstep, 길이는 에셋 스케일에 비례하고 **프레임을 가로지르는 origin→target 금지**.
-   - `speed_streak` — 미사일·드론·전투기처럼 빠른 공중 에셋. 기체 **뒤**의 짧은 라임 스트릭. 토큰: 색(`#B3BB96` 근처), 길이 31–55 px 범위(프레임 너비의 약 3–5%), 폭 12–16 px. 경로 화살표 없음.
-3. `selector.yaml` / `learn_usage_rules.py`: modern_geo 타격 비트에서 공중 에셋은 `speed_streak`, 편대 함선은 `heading_arrow`. 학습 레코드가 yaml를 덮어 꺼버리지 않게 해요(이전 요청서와 같은 병합 규칙).
-4. 공중 에셋에 빨간 장거리 공격 샤프트는 기본 꺼짐. 출발지를 꼭 보여야 하면 짧은 heading 마크나, 레퍼런스 폭의 금색/점선이지 14 px 빨간 기둥이 아니에요.
-5. `historical_war.front_arrow`를 공중 에셋에 재사용하지 않아요.
+- **하지 말 것:** 발사 지점에서 목표까지 지도를 가로지르는 두꺼운 빨간 화살표(`paste_arrow` red, 폭 ≈ 13 px, 길이 수백 px).
+- **할 것:** 공격자 **근처에서 목표 쪽으로** 짧게 나가는 탄흔/궤적 버스트 + 목표의 **충격 FX**(폭발·섬광). 함대 이동 표시는 기존처럼 짧은 금색 heading arrow.
+
+우리 red_sea의 미사일·드론 장면도 이 원칙을 따르되, 정확한 형태(탄흔인지, 짧은 연기 궤적인지, 충격 플래시만인지)는 §4 학습 테이블의 **해당 공격자 유형 행**을 따릅니다. 전투기 숫자를 미사일에 복붙하지 않아요.
 
 ---
 
-## 4. 새 QC 게이트 (제안)
+## 4. Pickle이 할 전수 조사 — 공격 유형별 학습 테이블
 
-분모 0이면 FAIL. 임계값은 위 실측에서 왔어요.
+전투기만이 아니에요. 아래를 **재실행 가능한 스크립트**로 조사해 `learned_attack_effects.json`(이름은 스키마에 맞게)을 커밋해요.
+
+**조사 범위 (이 밖으로 나가지 않음)**
+- GGT: `/workspace/research/ggt_refs/`의 레퍼런스 MP4 + `/workspace/research/ggt_japan/RFJhzBwVFSs.mp4` (이미 학습 코퍼스로 쓰는 것들).
+- Coggnize: 소유자가 허용한 **4편만** — `OwwIxhPXheI`, `sBbMTPhw91U`, `LCHCTQCA7YY`, `DB7JrTfqbpE`. 추가 Coggnize는 받지 않아요.
+
+**찾아야 할 공격자 유형 (있는 것만 행을 만들고, 없는 유형은 `not_found`로 명시)**
+전투기, 폭격기, 미사일(탄도/순항을 구분해 기록), 드론, 함포·함선 미사일 발사, 포병, 전차, 잠수함/어뢰, 그 밖에 레퍼런스에 실제로 등장하는 공격 수단.
+
+**각 사례에서 측정할 것**
+- 공격 표현 종류: tracer / short trail / muzzle flash / projectile sprite / impact flash / explosion / 기타(서술)
+- 길이·폭(px, 1080폭 환산), 색(중앙값 RGB / hex), 한 화면의 개수, 지속 시간, 충격 FX와의 상대 시각(먼저/동시/이후, 초)
+- 발사 위치 기준(기수·포신·함교 등)과의 오프셋, 지도 횡단 여부(origin→target 장거리 벡터인지)
+- 영상 id, 시각, 증거 프레임 경로
+
+**출력**
+유형 → 채널(GGT/Coggnize) → 대표 통계와 예시 목록인 테이블. 생성 스크립트는 `ggt_learning`에 두고, 같은 입력으로 다시 돌리면 바이트 단위로 같아야 해요. §2의 전투기 탄흔·함대 heading·LCH 폭탄 섬광 숫자는 테이블의 **검증된 예시 행**으로 넣어요(철회된 speed_streak 해석은 넣지 않음).
+
+**모듈화 (하드코딩 금지)**
+- 유형별 공격 효과 모듈(예: `attack_effect`)이 `selector` + `style_system` 토큰(테이블에서 온 값)으로 켜져요.
+- `op_strikes`의 무조건 `paste_arrow(..., "red", shaft_px=14)` 호출은 제거해요.
+- 스펙의 공격 에셋 종류(missile, drone, 전투기 등)가 테이블 키와 맞으면 그 행의 스타일을 써요. 행이 없으면 가짜 빨간 기둥으로 메우지 말고, 가장 가까운 검증 행을 쓰되 `not_found` 유형은 QC에서 드러나게 해요.
+- 함대 **이동** heading arrow와 공격 효과는 모듈을 분리해요.
+
+---
+
+## 5. 새 QC 게이트
+
+분모 0이면 FAIL. 임계값의 출발점은 §2 실측이고, 전수 조사가 끝나면 테이블 값으로 갱신해요.
 
 | 게이트 | 판정 | 근거 |
 |---|---|---|
-| G-MARK-AIR | missile/drone/aircraft가 보이는 프레임에서, 빨강(R−G>70, R−B>70)이고 길이 **> 80 px**인 가늘고 긴 획이 **0개** | GGT는 공중 에셋에 빨간 벡터를 안 씀. 스트릭 최대 실측 54.8 px, 여유를 둔 상한 80 px |
-| G-MARK-STREAK | `speed_streak`가 켜진 공중 에셋: 스트릭 길이 20–70 px, 폭 8–20 px, 색이 라임/카키 대역(빨강 아님) | t=13.5 s 실측 31–55 × 11.7–16.2, RGB ~[175–180, 184–191, 144–150] |
-| G-MARK-HEADING | `heading_arrow`가 켜진 함선: 샤프트 폭 8–16 px, 색이 금색 대역, 방향이 속도 벡터와 정렬, 길이가 프레임 너비의 30%를 넘지 않음(우리 빨간 화살은 39–70%) | t=10.5 s 폭 10.5–10.8 px, 길이 하한 199–231 px(잘림), 금색 `#B9A06C` 근처 |
-| G-MARK-CAP | 동시에 보이는 화살/스트릭 수 ≤ `attack_asset_cap.max_arrows`(2) | 기존 `rules.yaml` |
+| G-MARK-ATTACK | 공격 이벤트(strikes/미사일/드론/기총 등)가 있는 프레임에서, 빨강(R−G>70, R−B>70)이고 길이 **> 80 px**인 가늘고 긴 획이 **0개** | GGT 전투기·Midway·LCH 모두 빨간 장거리 벡터를 안 씀. 전투기 탄흔 최대 실측 57 px, 여유를 둔 상한 80 px |
+| G-MARK-TRACER | 테이블이 기총/탄흔으로 분류한 이벤트: 짧은 연두/황백 점선이 공격자–목표 사이에 있고, 길이 8–70 px, 폭 2–16 px, 충격 FX와 겹치는 시간이 있음 | Pearl p50 13.4×4.1 px, p90 32.3×7.8, max 57×15.1, 탄흔 2.3 s와 폭발이 동시 |
+| G-MARK-HEADING | 함대 이동 heading arrow: 샤프트 폭 8–16 px, 금색 대역, 속도 방향, 길이가 프레임 너비의 30%를 넘지 않음 | t=10.5 s 폭 10.5–10.8 px, 길이 하한 199–231 px, 우리 빨간 화살은 39–70% |
+| G-MARK-STYLE | 렌더된 각 공격 이벤트가 학습 테이블에서 해당 공격자 유형의 표현 종류(tracer/trail/flash/explosion 등)와 길이·색 범위를 따름. 테이블에 없는 유형을 빨간 장거리 화살로 메우면 FAIL | §4 |
+| G-MARK-CAP | 동시에 보이는 공격 마크 수 ≤ `attack_asset_cap.max_arrows`(2) 또는 테이블의 유형별 상한 | 기존 `rules.yaml` + 조사 결과 |
 
 ---
 
-## 5. 완료 기준
+## 6. 완료 기준
 
-1. `red_sea` b05를 다시 렌더해서, 30.6 s / 33.9 s에 있던 빨간 장거리 샤프트가 **0개**예요. 미사일·드론은 짧은 라임 스트릭(또는 표시 선 없음)이고, 출발지에서 지도를 가로지르는 빨간 기둥은 없어요.
-2. GGT t=13.5 s / t=10.2 s와 나란히 붙인 그랩을 첨부해요. 공중 에셋은 스트릭 쪽, 함대는 금색 heading 쪽에 가까워요.
-3. §4 게이트가 러너에서 호출되고, red_sea·panama 모두 PASS예요(공허 PASS 금지).
-4. `shaft_px=14`, `color="red"` 같은 새 상수가 렌더러에 없고, 값은 토큰/학습 산출물에서 와요.
-5. 단위 테스트 통과, 같은 입력 두 번 렌더 결과가 같아요.
+1. `learned_attack_effects.json`(또는 동등한 산출물)이 레포에 있고, 생성 스크립트를 다시 돌리면 같아요. GGT 코퍼스 + Coggnize 4편을 모두 돌렸고, §4 유형 목록마다 행 또는 `not_found`가 있어요.
+2. `red_sea` b05를 다시 렌더해서 30.6 s / 33.9 s의 빨간 장거리 샤프트가 **0개**예요. 미사일·드론 공격은 테이블의 해당 유형 스타일(짧은 탄흔/궤적 버스트 + 충격 FX, 또는 조사된 다른 형태)이지, 내륙에서 지도를 가로지르는 빨간 기둥이 아니에요.
+3. 함대 이동이 있으면 금색 heading arrow가 유지돼요(공격 표시와 섞지 않음).
+4. GGT t=13.0 / 13.4 / 26.4, 필요하면 LCH 섬광과 나란히 붙인 그랩을 첨부해요.
+5. §5 게이트가 러너에서 호출되고, red_sea·panama 모두 PASS예요(공허 PASS 금지). `G-MARK-STYLE`은 분모(공격 이벤트 수)가 0이 아니어야 해요.
+6. `shaft_px=14`, `color="red"` 같은 공격 표시 상수가 렌더러에 없고, 값은 토큰/학습 테이블에서 와요.
+7. 단위 테스트 통과, 같은 입력 두 번 렌더 결과가 같아요.
 
 관련: `flipcut/research/pickle_request_label_region_fix.md`의 라벨·영토 수정과는 별건이에요. 이번 빨간 화살표는 PR #23에도 그대로 남아 있어요.
