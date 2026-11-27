@@ -1,6 +1,6 @@
 # Pickle 요청 — 긴 빨간 공격 화살표를 짧은 탄흔·충격 FX로 교체 + 공격 유형별 학습 테이블
 
-작성: 2026-11-27 (KST), 정정·범위 확대본 + RFJhzBwVFSs 프레임 전수 분석 필수 과업
+작성: 2026-11-27 (KST), 정정·범위 확대본 + RFJhzBwVFSs 프레임 전수 분석 필수 과업 + 전 유형 에셋 배치·기수·편대 감사
 대상 렌더: PR #23 (`c962800`) `/workspace/ggt_learning_test_output/upload_pr_fix/red_sea.mp4` (같은 빨간 화살표 코드는 main `op_strikes`에도 있음)
 1차 검증 레퍼런스: GGT `RFJhzBwVFSs` (`/workspace/research/ggt_japan/RFJhzBwVFSs.mp4`, 1080×1920)
 허용 Coggnize 4편: `OwwIxhPXheI`, `sBbMTPhw91U`, `LCHCTQCA7YY`, `DB7JrTfqbpE` (`/workspace/research/coggnize_refs/`)
@@ -186,5 +186,198 @@ t=10.2–10.5 s, 4척 타격대가 금색 화살과 함께 진행 방향으로 �
 5. §5 게이트가 러너에서 호출되고, red_sea·panama 모두 PASS예요(공허 PASS 금지). `G-MARK-STYLE`은 분모(공격 이벤트 수)가 0이 아니어야 해요.
 6. `shaft_px=14`, `color="red"` 같은 공격 표시 상수가 렌더러에 없고, 값은 토큰/학습 테이블에서 와요.
 7. 단위 테스트 통과, 같은 입력 두 번 렌더 결과가 같아요.
+8. §7의 전 유형 에셋 배치 요구가 모듈·셀렉터·토큰으로 들어가 있고(하드코딩 금지), G-ASSET-HEADING / G-ASSET-SINGLEUNIT 및 §7.5의 일반 게이트가 러너에서 호출돼요. `red_sea` t=33.9 s의 베이크 3팩이 단일 단위로 바뀌고, 기수가 경로 접선과 레퍼런스 임계(학습 테이블 p90) 안에 있어요.
 
-관련: `flipcut/research/pickle_request_label_region_fix.md`의 라벨·영토 수정과는 별건이에요. 이번 빨간 화살표는 PR #23에도 그대로 남아 있어요. 선박이 물 위에 있어야 하는 규칙·G-ASSET-TERRAIN은 `flipcut/research/pickle_request_vessel_water.md`이고, 그 문서의 레퍼런스 선박 배치는 이 문서 §4.1과 같은 스크립트로 닫아요.
+관련: `flipcut/research/pickle_request_label_region_fix.md`의 라벨·영토 수정과는 별건이에요. 이번 빨간 화살표는 PR #23에도 그대로 남아 있어요. 선박이 물 위에 있어야 하는 규칙·G-ASSET-TERRAIN은 `flipcut/research/pickle_request_vessel_water.md`이고, 그 문서의 레퍼런스 선박 배치는 이 문서 §4.1과 같은 스크립트로 닫아요. 기수·단일 단위 스프라이트·편대·스케일·스타일 배치는 §7이에요.
+
+---
+
+## 7. 전 유형 에셋 배치·기수·편대 감사
+
+중현 님 지적:
+- "여기 나온 에셋들도 어색하네. 이런 미사일이나 전투기가 방향에 맞게 되어있지도 않고 그리고 세트로 묶인채로 이미지가 잡힌대로 아마추어같이 해놓은 느낌이라"
+- 범위 확대: "전투기와 미사일 뿐만 아니라 다른 에셋들도 마찬가지겠지. 단순하게 생각하지말고"
+
+이 섹션은 기존 §1–6(빨간 장거리 화살·탄흔)을 유지한 채로 **에셋 라이브러리 전체**와 두 렌더(PR #23 `red_sea` / `panama_canal`, main의 같은 두 편)를 감사한 요청서예요. 렌더러 코드는 건드리지 않았어요. 자동 기수 휴리스틱이 육안과 어긋난 값은 **폐기**했고, 그 숫자를 요구 임계로 쓰지 않아요.
+
+측정 소스:
+- 우리: `/workspace/ggt_learning_test_output/upload_pr_fix/red_sea.mp4`, `panama_canal.mp4` (PR #23 `c962800`), `/workspace/ggt_learning_test_output/upload_main/red_sea.mp4`
+- 라이브러리: `flipcut/timelapse/assets_docu/` (`unit_*` / `flag_*` / `marker_*` + 포토리얼 선박 76장, 그리고 fx·landmark·cutout·char·arrow·horizon 등)
+- 레퍼런스 스팟: GGT `RFJhzBwVFSs` t=10.4 / 13.0 / 26.4. 전수 숫자(기수 p50/p90, 편대 간격 분포)는 §4.1 스크립트가 닫아요. 이번 턴의 느슨한 자동 전수(함대 104개, Pearl 항적 329개)는 배경 잡음이라 **폐기**했습니다.
+
+각도 규약(이미지 y 아래): 0°=+x(오른쪽), 90°=아래, 180°=왼쪽, −90°=위. 컴포지터(`tu95.composite`)는 스프라이트가 +X를 향한다고 가정하고 `applied_rot = −motion`을 넣어요. `bank.paste`(항공모함 등 `op_unit`)는 회전하지 않아요. 선박 `paste_ship_with_wake`는 여행자 각으로 회전하고, 선수 기본은 +X(오른쪽)예요.
+
+---
+
+### 7.1 우리 렌더·라이브러리 실측
+
+#### 라이브러리 베이크 복수 단위 (분리된 단위 실루엣 ≥ 2)
+
+`n_unit_like ≥ 2`인 PNG 19장. 이 두 에피소드에서 **실제로 붙여진 것**은 `unit_flying_missile_docu`(3), `unit_fpv_drone_docu`(3)뿐이에요. 단일 대체 파일이 있는데도 선택되지 않았어요: `unit_flying_missile_single_docu`(육안 기수 0°, 오른쪽), `unit_fpv_drone_single_docu`, `unit_fighter_jet_docu`(탑다운, 기수 0°).
+
+| 파일 | n | 비고 (사용된 것만 육안 기수 확정) |
+|---|---|---|
+| `unit_flying_missile_docu.png` | 3 | **사용됨.** 통 기수 171.3°(왼쪽, 흰 캡). 단위 기수 166.8 / 172.6 / 171.9°. 원본 주 길이 405 px, 주까지 거리 197.3 / 194.9 px (0.487 / 0.481), 크기비 0.531 / 0.462, 면적비 0.254 / 0.222, 쌍 거리 197.3 / 194.9 / 264.3 px |
+| `unit_fpv_drone_docu.png` | 3 | **사용됨.** 단위 기수 179.2 / 178.5 / 178.1°(왼쪽, 평균 178.6°). 통 이미지 PCA −132.6°는 편대 대각선이라 **쓰지 않음**. 원본 주 길이 232 px, 주까지 190.8 px (0.823), 크기비 0.961 |
+| `unit_fighter_docu.png` | 3 | 미사용. 육안은 기수 왼쪽. 자동 단위 기수(~6°)는 휴리스틱 실패라 숫자로 안 적음 |
+| `unit_helicopter_docu.png` | 3 | 미사용. 아파치 3대, 육안 기수 왼쪽 |
+| `unit_drone_docu.png` | 3 | 미사용 |
+| `unit_ww2_bomber_docu.png` | 3 | 미사용 |
+| `unit_infantry_docu.png` / `unit_ww1_infantry_docu.png` / `unit_ww2_infantry_docu.png` | 3 | 미사용 |
+| `unit_artillery_mlrs_docu.png` / `unit_sam_battery_docu.png` | 2 | 미사용 |
+| `unit_sam_battery_topdown_docu.png` / `unit_radar_site_topdown_docu.png` | 3 | 미사용 |
+| `unit_babylon_docu.png` | 3 | 미사용 |
+| `unit_carthage_docu.png` / `unit_cyber_server_docu.png` / `unit_patriarch_shepherd_docu.png` / `unit_refugee_docu.png` | 2 | 미사용 |
+| `marker_epistle_scroll_docu.png` | 2 | 미사용 (마커) |
+
+`unit_carrier_docu.png`는 단일 3/4 뷰, 육안 선수 왼쪽(자동 163.9°). `container_neopanamax_photoreal_3d.png` 선수 오른쪽(0°, 자동 0.3°와도 맞음). `tanker_vlcc_photoreal_3d.png` 육안 선수 오른쪽(0°). 자동 −179.8°는 밝은 상부 구조물을 선수로 집어 **폐기**.
+
+#### 미사일·드론 기수 오차 (PR #23 카메라+Tu95 포즈, 육안 확정 네이티브)
+
+`screen_nose = wrap(native − applied_rot)`. 오버레이 t=33.9 s에서 노란 기수 벡터가 흰 캡과 맞아요.
+
+미사일 `native=171.3°`:
+
+| 집합 | n | vs 경로 접선 p50 / p90 / max | vs 빨간 화살 p50 / p90 / max |
+|---|---|---|---|
+| 전이 (`speed_frac>0`) | 16 | **168.1 / 171.3 / 171.3** | 166.8 / 178.2 / 178.4 |
+| 화면 안 전체 | 196 | **171.3 / 171.3 / 171.3** | 151.5 / 151.5 / 178.4 |
+
+드론 `native=178.6°`(단위 평균; 저장된 통 이미지 −132.6°로 다시 계산하지 않음):
+
+| 집합 | n | vs 경로 접선 p50 / p90 / max | vs 빨간 화살 p50 / p90 / max |
+|---|---|---|---|
+| 전이 | 2 (표본 작음) | **174.8 / 175.0 / 175.1** | 172.5 / 176.7 / 177.7 |
+| 화면 안 전체 | 177 | **178.6 / 178.6 / 178.6** | 157.9 / 158.3 / 177.7 |
+
+t=33.9 s, `cam_span=3.321°`(ident zoom; yaml `min_span` 11이 아님), 미사일 포커스 lat 14.9°:
+
+- 화면 안 미사일 인스턴스 i=0, 1, 2, 4 (i=3은 화면 밖)
+- 네 개 모두 `length_px=190.3`, 지리 길이 `190.3/1080 × 3.321 × 111.32 × cos(14.9°) = 62.95 km`
+- 운동 각 131.2–152.8°(아래-왼쪽, origin→target), 계산 기수 −35.9–−57.5°(위-오른쪽), vs 운동 오차 171.3°, vs 화살 151.5°
+- 운동은 홍해를 내려가고, 기수는 거의 **꼬리가 진행 방향**(거의 반대)
+
+같은 프레임의 중간·아래 크롭은 **같은 베이크 레이아웃**(큰 미사일 1 + 작은 미사일 2 + 드론 3)을 그대로 반복해요. 프레임 연결요소로 잡은 d/len 비는 폭발·해안이 섞여 폐기했고, 원본 PNG 비(0.487 / 0.481)와 육안 동일 복사만 보고해요.
+
+같은 프레임 항공모함: `bank.paste`라 회전 없음, 3/4 뷰 선수 왼쪽. 자동 외접 대각 221.2 px ≈ **73.2 km**(마스크가 선수·함교를 덜 잡았을 수 있어 하한에 가까움). 미사일 3팩 62.95 km와 **같은 자릿수**. 실제 항모(~0.3 km)나 미사일과 비교할 수 없는 지도 스케일이에요.
+
+main `red_sea` t=33.9 s는 카메라가 더 넓고(아덴만까지), 같은 베이크 3+3 팩·기수 불일치·무회전 항모·빨간 화살 2개가 보여요. 이 턴에 main 포즈 시뮬 숫자는 안 냈고, 육안 확인만 적어요.
+
+증거: `ours_pr23_red_sea_t33.9s_motion_vs_nose.jpg`, `ours_pr23_red_sea_t33.9s_baked_groups_identical.jpg`, `ours_pr23_red_sea_t33.9s_carrier_vs_missile_pack.jpg`, `ours_main_red_sea_t33.9s_baked_packs.jpg`
+
+#### 함선 기수 vs 항로
+
+| 대상 | 시각 | 실측 | 방법 |
+|---|---|---|---|
+| asia_container | 18.0 s | 선체 PCA 59.4° / −120.6°, 국소 항로 59.3° / −120.7°, 무방향 차 **0.1°**. 손측정 선수(수에즈 쪽) −125.5° vs 항로 상행 −123.7°, 차 **1.8°**, 선수–선미 103.2 px. 육안: 항로를 따라 수에즈 쪽 | 타이트 박스 PCA + 그리드 끝점. 웨이크 사이드카 `speed_px_s=220` |
+| galaxy_tanker | 38.5 s | 선체 축 9.6°(거의 수평, 선수 오른쪽), 국소 노란 항로 61.8°, 무방향 차 **52.2°**. 육안: 항로를 가로지르듯 놓임 | 탱크 주변 윈도우에서 노란 항로 PCA (전체 프레임 노란 PCA 87.9°·차 75.3°는 자막·꺾인 선이 섞여 **폐기**). 웨이크 사이드카 이 시각 `speed_px_s=0.0` (ident t1=38.286 s 직후, 정지). 빨간 갑판 박스만 77×29 px |
+| cape_container | 54.0 s | 선체 PCA 147.4° / −32.6°, 점선 항로 133.1° / −46.9°, 무방향 차 **14.3°**. 육안: 대체로 항로를 따라 선수 | 점선은 분절이라 PCA가 선체보다 흔들릴 수 있음. `speed_px_s=28` |
+| unit_carrier | 33.9 / 38.5 s | 회전 없음. 3/4, 선수 왼쪽. 항로·진행과 무관 | `bank.paste` |
+| panama canal_ship (GATUN, 23.3 s) | 23.3 s | 선체가 짧은 노란 구간 방향으로 보임. 지형·스케일 위반은 `pickle_request_vessel_water.md`에 이미 측정됨 | 이 턴에 새 각도는 안 닫음 |
+
+증거: `ours_pr23_red_sea_t18.0s_container_along_lane.jpg`, `ours_pr23_red_sea_t38.5s_tanker_vs_lane.jpg`, `ours_pr23_red_sea_t54.0s_cape_vs_lane.jpg`
+
+asia 가시 구간의 운동각 p50=−124.6°(홍해를 따라 수에즈 쪽)는 t=18 선체와 맞아요. galaxy 운동 p50=54.6°는 표본이 점프하고(거의 정지) 선체 9.6°와 어긋나서, 항로 비교의 근거로 그 p50을 쓰지 않아요.
+
+#### 겹침·스타일·그림자·반복·모션
+
+- 겹침: t=33.9 s 자막 "merchant ships passing"이 아래쪽 타격 무리와 겹침. t=38.5 s "GALAXY LEADER HIJACKED"가 항모 근처. 노란 항로가 선체·미사일 밑을 통과. t=23 s "BAB EL-MANDEB"이 항로 위. 라벨 규칙은 `pickle_request_label_region_fix.md`.
+- 스타일: 같은 프레임에 플랫 지도 + 포토리얼 탑다운 유조선/컨테이너 + 3/4 항모 + 3/4 미사일·드론 팩이 섞여 있어요. 조명·그림자가 베이크된 채 안 돌아가서, 항모는 항상 같은 3/4 빛이에요.
+- 반복: 미사일·드론은 베이크 레이아웃 그대로 여러 지점에 동일 복사. 컨테이너/케이프는 같은 포토리얼 스프라이트지만 단일이고 항로에 맞춰 회전해요.
+- 모션: 움직이는 컨테이너(t=18)는 접선에 맞춰 회전. 정지한 유조선(t=38.5)은 항로와 52.2°. 미사일·드론은 회전을 넣어도 네이티브가 왼쪽이라 거의 꼬리 진행. 턴에서 기수가 따라가는지, 등장/퇴장 이징의 숫자는 이번 턴에 안 닫았어요(§4.1·학습 토큰).
+
+지형(물/육)은 새 숫자를 안 만들고 `pickle_request_vessel_water.md`를 따릅니다.
+
+---
+
+### 7.2 레퍼런스 스팟 (GGT `RFJhzBwVFSs`) — 전수가 아님
+
+자동 전수 마스크는 폐기. 아래는 크롭 육안 + 손측정/타이트 PCA만이에요. 유형이 이 편(또는 허용 Coggnize 4편)에 안 보이면 **no reference — proposal**.
+
+**함대 t=10.4 s** (크롭 증거: `ggt_RFJhzBwVFSs_t10.4s_five_ships_individual.jpg`):
+- **개별 함선 5척**(베이크 5팩이 아님). 같은 탑다운/얕은 3/4 함상 스프라이트를 2-2-1로 배치. §2.2의 t=10.2–10.5 "4척"은 다른 프레임에서 잘렸거나 당시 집계일 수 있어, 이 섹션은 t=10.4 크롭의 5척을 기준으로 해요.
+- 각 척에 금색 heading arrow가 붙고, 선수와 화살 모두 **대체로 동쪽(오른쪽, 진주만 쪽)**.
+- 그리드 손측정(크롭 끝점, 자동 축 폐기): 선체 축 약 −8.8°–−10.1°(선수 오른쪽, 약간 위), 화살 샤프트 약 +5°–+7°(끝 오른쪽, 약간 아래). 무방향 차 **약 14–17°**(끝점 오차 있음). 우리 미사일 전이 p50=168.1°(거의 반대)와 자릿수가 달라요.
+- 손측정 선수–선미 약 91–104 px, 최근접 간격 약 47–71 px(간격/중앙 길이 대략 0.5–0.7). 개별 배치라 간격이 한 장의 베이크 레이아웃이 아님.
+- 모두 물 위. 조명(함교가 선체 기준 같은 쪽)이 일정. 스타일이 지도와 같은 계열.
+
+**Pearl Harbor t=13.0 s** (`ggt_RFJhzBwVFSs_t13.0s_individual_aircraft.jpg`):
+- 개별 항공기 **6대**(녹색 일본기 5 + 푸른 기체 1). 베이크 3팩이 아님.
+- 기수가 **서로 다름**(최소 4방향). 연두 탄흔이 기수 앞쪽으로 나감(§2.1).
+- 기체 길이는 하와이 섬 실루엣보다 분명히 작아요. GGT 카메라 span이 없어 이번 턴에 km는 안 적어요.
+- "Hawaii" 라벨이 푸른 기체 밑에 겹침.
+
+**Midway t=26.4 s** (`ggt_RFJhzBwVFSs_t26.4s_midway_individual_units.jpg`):
+- 개별 함선·항공기(일본 함상, 녹/회색 기체)가 서로 다른 기수로 섞여 있어요. 베이크 3팩 레이아웃 없음. 좌측 충격 폭발. 자막 "Battle of Midway…"는 무리 **아래**.
+
+미사일(탄도/순항), FPV 드론, 3/4 현대 항모, 포토리얼 유조선, 전차, 잠수함, 헬기, 보병, 깃발 아이콘, SAM/레이더 사이트는 이번 스팟에 **안 보임** → 해당 행은 **no reference — proposal**. 허용 Coggnize 4편에는 전투기·미사일·드론이 없다는 기존 메모(§2.4)를 유지해요. 히로시마 폭격기(t=54.5–56 s) 기수는 §4.1이 닫아요.
+
+---
+
+### 7.3 유형별 감사 표
+
+| 유형 | 라이브러리 | 이 두 렌더 | 기수 vs 운동 | 베이크 복수 | 스케일 vs 지도·서로 | 그림자·스타일 | 지형 | 모션 | 겹침·반복 | 레퍼런스 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 순항 미사일 | `unit_flying_missile_docu` 3팩 / `…_single` 미선택 | PR·main `red_sea` b05 | 전이 p50=168.1°, 전체 171.3° (거의 반대) | 예, 동일 레이아웃 반복 | 3팩 190.3 px = 62.95 km; 항모와 같은 자릿수 | 3/4 포토리얼, 팩에 그림자 베이크, 플랫 지도와 충돌 | 공중 (해당 없음) | 접선 회전을 넣어도 네이티브 왼쪽 | 팩 동일 복사, 항로·자막과 겹침 | **no reference — proposal** (이 편에 현대 미사일 없음) |
+| FPV 드론 | `unit_fpv_drone_docu` 3팩 / `…_single` 미선택 | 같은 b05, 미사일과 한 장에 붙여짐 | 전이 p50=174.8°(n=2), 전체 178.6° | 예 | 미사일 팩과 한 세트로 같은 과대 스케일 | 위와 같음 | 공중 | 위와 같음 | 위와 같음 | **no reference — proposal** |
+| 전투기 | `unit_fighter_docu` 3팩, `unit_fighter_jet_docu` 단일 미사용 | 이 두 편에 **미등장** | — | 3팩은 베이크 | — | — | — | — | — | GGT Pearl/Midway: **개별** 기체, 기수 다양, 탄흔은 기수 앞. 단일+접선+편대 모듈이 맞음 |
+| 폭격기 | `unit_ww2_bomber_docu` 3팩, `unit_tu95_bomber_docu` 단일 | 미등장 | — | WW2는 베이크 | — | — | — | — | — | GGT t=54.5–56 폭격은 §2.3에 섬광만. 기수·편대는 §4.1. 그 전까지 proposal |
+| 헬기 | `unit_helicopter_docu` 3팩 | 미등장 | — | 예 | — | — | — | — | — | **no reference — proposal** |
+| 기타 드론 | `unit_drone_docu` 3팩 | 미등장 | — | 예 | — | — | — | — | — | **no reference — proposal** |
+| 항공모함 | `unit_carrier_docu` 단일 3/4; `unit_ww2_carrier_docu` 미사용 | `red_sea`에 무회전으로 붙음 | 항로·운동과 무관 (회전 없음) | 단일 | 같은 프레임 대각 221.2 px ≈ 73.2 km (하한) | 3/4 vs 탑다운 상선 vs 플랫 지도 | 물 위로는 보임 | 회전·턴 없음 | 라벨·항로와 겹침 | GGT 함대는 탑다운에 가깝고 **개별+금색 화살+진행 방향**. 3/4 고정 포즈는 레퍼런스에 없음 — 스타일은 proposal, 기수=진행은 함대 스팟을 따름 |
+| 컨테이너선 | `container_neopanamax_photoreal_3d` (라이브러리 `unit_container_ship_*`는 이 편에서 안 씀) | asia / cape / panama | t=18 항로와 0.1°(PCA)/1.8°(손); cape 14.3°(점선 PCA) | 단일 | 파나마 수로 대비 과대는 vessel_water 기존 측정 | 탑다운 포토리얼 | 파나마·수에즈 육지 위반은 vessel_water | t=18은 접선 회전이 맞음 | 파나마 "GATUN" 인접 | GGT 상선은 이 스팟에 없음 — 기수=항로는 함대 원칙을 적용. 스케일 임계는 vessel_water + §4.1 |
+| 유조선 | `tanker_vlcc_photoreal_3d` | galaxy t=38.5 | 항로와 **52.2°** (정지, `speed_px_s=0`) | 단일 | 같은 프레임에서 항모보다 훨씬 작아 보임(줌·스프라이트 혼재) | 탑다운 vs 3/4 항모 | 물 위 | 정지 중에도 항로를 가로질러 보임 | 항모·라벨과 한 화면 | **no reference — proposal** (현대 VLCC 없음). 항로 정렬 원칙은 함대/컨테이너와 같게 제안 |
+| 잠수함·상선·전함 등 기타 함정 | `unit_submarine`, `unit_battleship_ww2`, `unit_lng_carrier`, `unit_fishing_boat`, `unit_galley`, `unit_caravel`, `unit_man_of_war`, `unit_merchant_ship`, `unit_landing_craft`, `unit_amphibious_landing`, horizon 3종 | 미등장 | — | 단일 | — | horizon은 측면 실루엣, 지도 위 탑다운과 충돌 가능 | 물 규칙 vessel_water | — | — | 잠수함/어뢰는 §2.4 not_found. 고대·WW2 함은 proposal. 기수=진행·물은 일반 규칙 |
+| 전차·장갑·포병 | `unit_ww2_tank`, `unit_armor`, `unit_field_cannon`, `unit_artillery_mlrs`(2), `unit_missile_tel` | 미등장 | — | MLRS만 베이크 | — | — | 육지 | — | — | **no reference — proposal** |
+| SAM·레이더 | `unit_sam_battery`, `…_topdown`, `unit_radar_site_topdown` | 미등장 | 고정 시설, 기수=운동 해당 약함 | 2–3 베이크 | — | topdown/사선 혼재 | 육지 | — | — | **no reference — proposal** |
+| 보병·기병·역사 병력 | infantry 3종(각 3팩), knights, hussar, musketeer, rome, israelite, 여러 제국 팩 등 | 미등장 | — | 다수 베이크 | — | — | 육지 | — | — | **no reference — proposal** |
+| 폭발·연기 FX | `assets_docu/fx/` (`explosion_*`, `fireball`, `smoke_dust`, `smoke_oil`, `flash_core`, `shock_ring` 등) | b05에 폭발·연기 | 방향 없음(충격) | 단일 프레임 스프라이트 | 타격 지점 위, 미사일 팩과 겹침 | 포토리얼 화구 vs 플랫 지도 | — | 타이밍은 §2·§4 | 미사일 팩·라벨과 겹침 | GGT Pearl/Midway: 목표 위 충격, 탄흔과 겹침(§2.1). 스타일 일치 여부는 §4.1 |
+| 깃발 | `flag_iran`, `flag_israel`, `flag_yemen` | 이 프레임들에 깃발 PNG는 안 보임. t=23 예멘은 **영토 플레이트+글자** | 해당 없음 | 단일 | — | — | — | — | — | 이번 스팟에 깃발 아이콘 없음 — **no reference — proposal** |
+| 마커·핀·링·점 | `marker_*`, `badge_warning_ring`, 메달리온 | 점·링·항로 점이 쓰일 수 있음 | 해당 없음 | `marker_epistle_scroll`만 2 | — | — | — | — | 라벨과 겹침 가능 | heading arrow와 공격 마크는 §2·§5. 기타 마커는 proposal |
+| 화살·항로 | `arrow_head/shaft_*_red/blue` | 빨간 장거리 화살 + 노란 항로 | 화살은 origin→target, 미사일 기수와 151.5° 어긋남 | — | t=33.9 빨간 샤프트 758.8 px (70%)는 §1 | — | — | — | 에셋 밑/옆을 통과 | 공격 화살 금지·금색 heading은 §2–5. 노란 항로는 선체 아래를 지나도 기수를 대체하지 않음 |
+| 랜드마크·컷아웃·인물 | `landmark_*`, `cutout_*`, `char_*` | 미등장 | 해당 약함 | 단일 (일부 topdown 쌍) | — | 측면/탑다운 쌍이 있음 | 랜드마크는 육지 제안 | — | — | **no reference — proposal** (이 두 편·이번 GGT 스팟에 없음) |
+| 라벨·숫자·자막 | 렌더 텍스트 (라이브러리 PNG 아님) | 다수 | — | — | — | — | — | — | 단위 실루엣을 덮음 (t=33.9, 38.5, Pearl "Hawaii") | 라벨 영역은 label_region_fix. 에셋 위 자막은 FAIL로 제안 |
+
+---
+
+### 7.4 일반 학습 에셋 배치 요구 (모듈 / 셀렉터 / 토큰, 하드코딩 금지)
+
+모든 움직이는 단위(함선·잠수함·항공기·헬기·미사일·드론·차량)와, 여러 대를 같이 보여야 하는 장면에 공통으로 적용해요. 유형별 숫자는 학습 테이블에서 오고, 렌더러 상수로 넣지 않아요.
+
+1. **단일 단위 스프라이트만** 붙여요. 베이크된 2대 이상 세트 PNG는 셀렉터가 고르지 않아요. 라이브러리에 3팩과 싱글이 둘 다 있으면 싱글을 써요. 새 에셋도 한 장에 한 단위.
+2. **기수는 매 프레임 경로 접선**(또는 정지 중이면 항로/진열 축). `screen_nose`가 운동 벡터와 같은 방향을 가리키게, 스프라이트 네이티브 기수(육안 확정)를 보정해 회전해요. 컴포지터가 +X만 가정하고 왼쪽을 향하는 PNG를 그대로 넣지 않아요. `bank.paste`처럼 회전을 생략하지 않아요. 턴에서는 기수가 접선을 따라 돌아요.
+3. **편대는 학습된 formation 모듈**이 만들어요. 토큰: 유형별 `count`, `spacing`(주 길이 대비), `jitter`, 대형(예: 2-2-1 vs 3각). 셀렉터가 모듈을 켜고, 각 슬롯에 단일 스프라이트를 개별 포즈로 놓아요. GGT 함대처럼 같은 스프라이트를 반복하는 것은 허용하되, 위치·간격이 한 PNG에 구워지지 않아야 해요.
+4. **스케일**은 토큰(유형별 목표 지리 길이, 또는 같은 프레임 다른 단위·지형 대비 비). ident zoom의 `design_px`만으로 63 km 미사일/73 km 항모가 나오지 않게 해요.
+5. **스타일·뷰·조명**은 지도 플레이트와 한 프레임의 다른 단위와 같은 계열(탑다운끼리, 또는 학습된 뷰 토큰). 3/4 항모와 탑다운 유조선을 같은 홍해 위에 하드코딩으로 섞지 않아요.
+6. **지형**은 `pickle_request_vessel_water.md`(G-ASSET-TERRAIN 등). 육상 단위는 육지, 공중은 예외를 테이블에 명시.
+7. **겹침**: 자막·라벨이 단위 실루엣을 덮지 않아요(label_region_fix와 같은 영역 규칙).
+8. **모션 이징·등장/퇴장**은 토큰. 숫자는 §4.1이 닫기 전에는 상수로 넣지 않아요.
+9. 공격 **표시**(탄흔·충격)는 §3–5와 분리된 모듈이에요. 기수·편대 모듈이 빨간 장거리 화살을 대신하지 않아요.
+
+구현은 `modules` + `selector` + `style_system` 토큰이에요. `op_strikes` 안의 스프라이트 파일명·각도 상수, "3팩을 그대로 paste" 같은 분기는 제거해요.
+
+---
+
+### 7.5 QC 게이트
+
+분모 0이면 FAIL. 임계값의 출발점은 이 섹션의 레퍼런스 스팟과 §4.1이 닫을 테이블이에요. **이번 턴에 레퍼런스 p90을 숫자로 발명하지 않아요.**
+
+| 게이트 | 판정 | 근거 |
+|---|---|---|
+| G-ASSET-HEADING | 움직이는 단위(속력>0)마다 \|기수−경로 접선\|의 p50/p90/max를 내고, p90이 학습 테이블의 레퍼런스 p90을 넘으면 FAIL. 테이블이 오기 전에는 임계를 코드에 하드코딩하지 말고, 러너는 분포를 보고해요. 우리 미사일 전이 p50=168.1°는 함대 손측정 차(약 14–17°)와 비교해 거의 반대 방향 | GGT 함대: 선수와 금색 화살이 같은 동쪽, 손측정 차 약 14–17°(끝점 오차 있음). Pearl 기수는 각 기체마다 목표 쪽. 컨테이너 t=18은 항로와 0.1–1.8° |
+| G-ASSET-SINGLEUNIT | 붙여진 전투/이동 단위 PNG에 같은 계급의 단위 실루엣이 2개 이상 구워져 있으면 FAIL. 편대는 모듈이 단일 스프라이트를 여러 슬롯에 놓은 경우만 PASS | 우리 t=33.9 3+3 팩 vs GGT 개별 5척·6기체 |
+| G-ASSET-SCALE | 화면 안 단위의 지리 길이(px × span° × 111.32 × cos(lat) / 1080)가 학습 테이블의 유형 범위 밖이거나, 같은 프레임에서 계급이 다른 단위와 모순되면 FAIL. 범위는 테이블이 닫음 | 미사일 3팩 62.95 km, 항모 대각 하한 73.2 km. GGT 기체는 섬보다 분명히 작음(span 없어 km 미기재) |
+| G-ASSET-STYLE | 한 프레임의 단위 뷰(탑다운/3/4)와 조명 계열이 지도·토큰과 안 맞으면 FAIL | 같은 홍해에 3/4 항모+탑다운 유조선+3/4 미사일 팩 |
+| G-ASSET-OCCLUDE | 자막/라벨이 단위 실루엣을 덮는 픽셀이 있으면 FAIL (label_region_fix와 공유 가능) | t=33.9 "merchant ships passing", t=38.5 항모 근처 헤드라인 |
+| G-ASSET-TERRAIN | `pickle_request_vessel_water.md`의 G-ASSET-TERRAIN / G-ROUTE-WATER / G-ASSET-CHANNEL 을 그대로 호출 | 기존 문서 |
+| G-ASSET-MOTION | 속력>0인 단위가 턴에서 기수를 접선에 맞게 갱신하지 않으면 FAIL. 이징·등장/퇴장 숫자는 테이블 후 갱신 | GGT 기체는 기수가 제각각(목표 쪽). 우리 미사일 팩은 레이아웃 고정. 이징 숫자는 이번 턴 미측정 — proposal |
+
+---
+
+### 7.6 이 섹션의 완료 기준 (Pickle)
+
+1. 학습 테이블에 네이티브 기수(육안 확정), 단일 스프라이트 키, 편대 토큰(count/spacing/jitter), 스케일 토큰이 유형별로 들어 있어요. 레퍼런스에 없는 유형은 `no reference — proposal`로 명시하고 빨간 화살이나 베이크 3팩으로 메우지 않아요. §4.1 RFJ 전수가 함선·항공기 기수 p50/p90과 편대 간격을 닫으면 그 값으로 게이트를 갱신해요.
+2. `red_sea` b05를 다시 렌더했을 때 t=33.9 s에 베이크 3팩이 없고, 미사일·드론이 단일 단위이며, 기수가 경로 접선(테이블 p90 안)을 향해요. 중간·아래 무리의 내부 레이아웃이 한 PNG를 그대로 복제한 것이 아니에요.
+3. 같은 프레임의 항모가 진행/항로에 맞게 회전하거나, 3/4 고정 포즈를 쓰는 이유가 토큰으로 설명돼요. 유조선이 항로를 52°로 가로지르지 않아요.
+4. §7.5 게이트가 러너에 있고, red_sea·panama에서 공허 PASS가 아니에요.
+5. 라이브러리 3팩이 셀렉터 후보에서 빠지거나, 단일로 분해돼요. 스프라이트 파일명·각도를 렌더러에 하드코딩하지 않아요.
