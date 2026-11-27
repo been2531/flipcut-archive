@@ -48,18 +48,20 @@ def test_follow_does_not_chase_offscreen_clamp():
     tok = SS.load()
     sm = M.LabelSmoother(tok)
     font = _F()
-    # asset starts off the right edge; preferred offset (0, -60)
-    offsets = []
+    # asset sits past the right edge: its bbox cannot be placed inside the frame within the
+    # clamp budget, so nothing is drawn. (The old behaviour kept a record and slammed the
+    # offset 300px left into the safe band - the v6/v7 text jump.)
+    drawn = 0
     for i in range(12):
         ax, ay = 1280.0 + i, 1010.0
         recs = sm.place(i / 30.0, [{
             "id": "asia_container", "text": "CONTAINER SHIP", "ax": ax, "ay": ay,
             "kind": "callout", "pref_dx": 0, "pref_dy": -60, "follow": True, "font": font,
         }], asset_boxes=[])
-        offsets.append((recs[0]["ox"], recs[0]["oy"]))
-    # must stay near the preferred offset, not slam 300px left into the safe band
-    assert max(abs(o[0]) for o in offsets[1:]) < 20
-    assert all(abs(o[1] + 60) < 5 for o in offsets)
+        drawn += len(recs)
+        for r in recs:
+            assert abs(r["ox"]) <= tok["typography"]["anchor_drift_max_px"] + 1e-6
+    assert drawn == 0
 
 
 def test_ident_starts_when_visible():
@@ -107,23 +109,25 @@ def test_min_jerk_hop_first_step_is_small():
     tok = SS.load()
     sm = M.LabelSmoother(tok)
     font = _F()
-    # first frame plants preferred offset; second proposes a 70px hop
+    # The label's preferred spot is covered by an asset to its right: it may dodge at most
+    # anchor_drift_max_px, and at most drift_px_per_frame per frame.
     sm.place(0.0, [{
         "id": "geo:RED SEA", "text": "RED SEA", "ax": 500, "ay": 900,
         "kind": "place", "pref_dx": 0, "pref_dy": 0, "follow": False, "font": font,
     }], asset_boxes=[])
-    # overlap the label with a big box so place_all asks for a hop
-    box = (400, 800, 700, 1000)
-    recs = []
+    box = (520, 860, 760, 940)   # sits on the label's preferred position, clear to the left
+    offs = []
     for i in range(12):
-        recs.append(sm.place(i / 30.0, [{
+        recs = sm.place(i / 30.0, [{
             "id": "geo:RED SEA", "text": "RED SEA", "ax": 500, "ay": 900,
             "kind": "place", "pref_dx": 0, "pref_dy": 0, "follow": False, "font": font,
-        }], asset_boxes=[box])[0])
-    # once a hop starts, the first frame of motion stays well under a snap
-    offs = [(r["ox"], r["oy"]) for r in recs]
-    steps = [((offs[i][0]-offs[i-1][0])**2+(offs[i][1]-offs[i-1][1])**2)**0.5 for i in range(1, len(offs))]
-    assert max(steps) < 32.0
+        }], asset_boxes=[box])
+        assert recs, "label must still be drawn (a lane to the left is free)"
+        offs.append((recs[0]["ox"], recs[0]["oy"]))
+    steps = [((offs[i][0] - offs[i - 1][0]) ** 2 + (offs[i][1] - offs[i - 1][1]) ** 2) ** 0.5
+             for i in range(1, len(offs))]
+    assert max(steps) <= tok["typography"]["drift_px_per_frame"] + 1e-6
+    assert max((o[0] ** 2 + o[1] ** 2) ** 0.5 for o in offs) <= tok["typography"]["anchor_drift_max_px"] + 1e-6
 
 
 

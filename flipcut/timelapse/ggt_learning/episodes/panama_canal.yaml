@@ -58,9 +58,10 @@ beats:
     settle: [-84.0, 3.0, -68.0, 16.0]
     settle_pad: 0.15
     camera:
-      - {at: [0.20, 0.95], bbox: [-80.6, 7.6, -78.4, 10.2], pad: 0.25, min_span: 9}
-      - {at: [0.95, 1.75], bbox: [-82.5, 5.5, -76.5, 12.5], pad: 0.20, min_span: 18}
-      - {at: [1.75, 2.75], bbox: [-85.0, 3.0, -68.0, 16.0], pad: 0.10, min_span: 26}
+      # v8c hook: three steps of 0.95 / 0.8 / 1.0 s (at_s = seconds from beat start).
+      - {at_s: [0.0, 0.95], bbox: [-80.6, 7.6, -78.4, 10.2], pad: 0.25, min_span: 9}
+      - {at_s: [0.95, 1.75], bbox: [-82.5, 5.5, -76.5, 12.5], pad: 0.20, min_span: 18}
+      - {at_s: [1.75, 2.75], bbox: [-85.0, 3.0, -68.0, 16.0], pad: 0.10, min_span: 26}
     ops:
       - {op: ring, at: CANAL, pulse: true, label: {text: "PANAMA CANAL", until: 1.4, dy: 70}}
       - {op: number, at: CANAL, text: "5%", sub: "OF SEA TRADE", dy: -150, at_frac: 0.55}
@@ -71,7 +72,7 @@ beats:
     narration: "Panama is a thin country, and the canal cuts it at its narrowest point between two oceans. The distance from the Atlantic to the Pacific is only about eighty kilometres."
     settle: [-81.5, 7.0, -77.5, 11.5]
     camera:
-      - {at: [0.0, 0.40], bbox: [-81.5, 7.0, -77.5, 11.5], pad: 0.22, min_span: 7}
+      - {at_frac: [0.0, 0.40], bbox: [-81.5, 7.0, -77.5, 11.5], pad: 0.22, min_span: 7}
     ops:
       - {op: wash, country: Panama}
       - {op: label, at: PANAMA_LBL, text: "PANAMA"}
@@ -85,8 +86,8 @@ beats:
     tags: [modern_geo_route, moving_asset, ident_asset]
     narration: "Ships are lifted eighty five feet by fresh water, lock by lock, from the Atlantic to the Pacific. Every lift drains a lake that a single bad season can empty."
     camera:
-      - {kind: route_follow, route: canal, at: [0.10, 0.62], span: [9, 7], from_idx: 0, to_idx: 4}
-      - {at: [0.62, 0.97], bbox: [-80.2, 8.4, -78.9, 9.9], pad: 0.25, min_span: 5}
+      - {kind: route_follow, route: canal, at_frac: [0.10, 0.62], span: [9, 7], from_idx: 0, to_idx: 4}
+      - {at_frac: [0.62, 0.97], bbox: [-80.2, 8.4, -78.9, 9.9], pad: 0.25, min_span: 5}
     ops:
       - {op: route, route: canal, draw: [0.10, 0.62], ship: canal_ship, arrow: true}
       - {op: label, at: COSTA_RICA_LBL, text: "COSTA RICA"}
@@ -100,10 +101,10 @@ beats:
     narration: "In a bad drought the lake feeding the locks falls, and daily crossings drop from thirty six to fourteen. That is a third of the traffic, gone for a year."
     settle: [-81.5, 6.5, -77.0, 11.8]
     camera:
-      - {at: [0.0, 0.45], bbox: [-81.5, 6.5, -77.0, 11.8], pad: 0.20, min_span: 8}
+      - {at_frac: [0.0, 0.45], bbox: [-81.5, 6.5, -77.0, 11.8], pad: 0.20, min_span: 8}
       # second figure gets its own camera move: two numbers 1.5 s apart with no move between
       # them parked the frame for 4.4 s (camera QC holds cap 2.5 s)
-      - {at: [0.58, 0.70], bbox: [-80.6, 8.2, -78.6, 9.9], pad: 0.22, min_span: 5}
+      - {at_frac: [0.58, 0.70], bbox: [-80.6, 8.2, -78.6, 9.9], pad: 0.22, min_span: 5}
     ops:
       - {op: dot, at: MIRAFLORES, color: red, label: {text: "MIRAFLORES", dx: 10, dy: 54}}
       - {op: number, at: MIRAFLORES, text: "36 -> 14", sub: "SHIPS A DAY", dy: -150, at_frac: 0.42}
@@ -116,8 +117,8 @@ beats:
     settle: [-85.0, 3.0, -68.0, 16.0]
     settle_pad: 0.10
     camera:
-      - {at: [0.0, 0.35], bbox: [-83.0, 4.5, -72.0, 14.0], pad: 0.12, min_span: 16}
-      - {at: [0.55, 0.97], bbox: [-85.0, 3.0, -68.0, 16.0], pad: 0.08, min_span: 24}
+      - {at_frac: [0.0, 0.35], bbox: [-83.0, 4.5, -72.0, 14.0], pad: 0.12, min_span: 16}
+      - {at_frac: [0.55, 0.97], bbox: [-85.0, 3.0, -68.0, 16.0], pad: 0.08, min_span: 24}
     ops:
       - {op: label, at: PANAMA_LBL, text: "PANAMA", dy: 40}
       - {op: number, at: [-80.6, 6.6], text: "3 WEEKS", sub: "AVERAGE WAIT", dy: -30, at_frac: 0.55}

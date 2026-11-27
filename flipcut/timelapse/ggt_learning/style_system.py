@@ -55,6 +55,9 @@ def load(root: Path | None = None) -> dict:
     cam = (presets.get("camera_policy") or {})
     qc = (presets.get("qc_thresholds") or {})
     typ_rules = (rules.get("typography") or rules.get("qc_thresholds") or {})
+    lab = rules.get("label_visibility") or {}
+    cap_lab = (qc.get("caption_and_labels") or {})
+    cap_top = float((cap_lab.get("caption_1080p_y_range") or [1340, 1465])[0])
     # typography shadow used by render_event_test
     tokens = {
         "schema": "flipcut.style_system/1.0",
@@ -63,6 +66,21 @@ def load(root: Path | None = None) -> dict:
         "typography": {
             "min_dwell_s": float((rules.get("qc_thresholds") or {}).get("min_label_dwell_s")
                                  or typ_rules.get("min_label_dwell_s") or 1.0),
+            # Label placement / lifetime (rules.yaml label_visibility -> modules.LabelSmoother,
+            # qc_labels_region). Values describe the GGT label band, not a per-episode constant.
+            "flicker_gap_s": float(lab.get("flicker_gap_s") or 0.6),
+            "edge_margin_px": float(lab.get("edge_margin_px") or 12.0),
+            "clamp_max_px": float(lab.get("clamp_max_px") or 60.0),
+            "caption_top_px": cap_top,
+            "caption_clear_px": float(lab.get("caption_clear_px") or 8.0),
+            "anchor_drift_max_px": float(lab.get("anchor_drift_max_px") or 40.0),
+            "number_drift_max_px": float(lab.get("number_drift_max_px") or 96.0),
+            "drift_px_per_frame": float(lab.get("drift_px_per_frame") or 4.0),
+            "line_obstacle_px": float(lab.get("line_obstacle_px") or 10.0),
+            "settle_pan_h_s": float(lab.get("settle_pan_h_s")
+                                    or ((cam.get("pan_h_s_median_range") or [0.0, 0.1002])[-1])),
+            "max_speed_px_s": float(lab.get("max_speed_px_s") or 406.08),
+            "ident_hold_overflow_s": float(lab.get("ident_hold_overflow_s") or 0.4),
             "max_labels": int((cam.get("qc_bounds") or {}).get("max_labels_on_screen") or 4),
             "shadow_offset": (2, 3),
             "stroke_px_label": 2,
@@ -72,6 +90,7 @@ def load(root: Path | None = None) -> dict:
             "collision_hop_s": 0.35,        # eased reposition; min_jerk
             "collision_hysteresis_px": 10.0,
             "callout_dy": -60.0,            # ident tag preferred offset (px)
+            "callout_gap_px": float(lab.get("callout_gap_px") or 14.0),
             "callout_on_screen_margin": 24.0,
             "follow_offset_p95_max_px": 2.0,
             "jerk_fail_px_s3": 18000.0,     # camera-compensated bbox jerk @1080
@@ -118,6 +137,10 @@ def load(root: Path | None = None) -> dict:
             "ident_zoom_s": 1.0,
             "ident_zoom_factor": 1.18,
             "no_shake_on_fx": True,         # Coggnize Tsar / GGT typography stay locked
+        },
+        "route": {
+            "carryover_alpha": float((rules.get("route_policy") or {}).get("carryover_alpha") or 0.25),
+            "carryover_max_beats": int((rules.get("route_policy") or {}).get("carryover_max_beats") or 3),
         },
         "region": {
             "default_border_px": 3.0,

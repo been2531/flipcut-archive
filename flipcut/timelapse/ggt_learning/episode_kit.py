@@ -339,8 +339,10 @@ def blend_ocean_texture(frame_bgr: np.ndarray, ocean_tile_bgr: np.ndarray, lon: 
 
 def caption_band_alpha() -> np.ndarray:
     """Per-row alpha factor for map overlays: 0.3 inside the caption band (feathered), else 1."""
+    import label_layout as LL
     y = np.arange(H, dtype=np.float32)
-    c0, c1, fe = R.CAPTION_CENTER_Y - 80, R.CAPTION_CENTER_Y + 70, 40.0
+    c0, c1, fe = (float(LL.CAPTION_BAND_TOP), float(LL.CAPTION_BAND_BOTTOM),
+                  float(LL.CAPTION_BAND_FEATHER))
     inside = np.clip(np.minimum(y - (c0 - fe), (c1 + fe) - y) / fe, 0.0, 1.0)
     return (1.0 - 0.7 * inside)[:, None]
 
