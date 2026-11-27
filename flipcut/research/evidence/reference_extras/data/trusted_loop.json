@@ -1,0 +1,93 @@
+{
+  "6yqQ2N7Yy1Q": {
+    "vid": "6yqQ2N7Yy1Q",
+    "family": "ggt",
+    "mae": 63.42,
+    "hcorr": 0.113,
+    "loop_likely_strict": false
+  },
+  "DB7JrTfqbpE": {
+    "vid": "DB7JrTfqbpE",
+    "family": "coggnize",
+    "mae": 99.21,
+    "hcorr": -0.016,
+    "loop_likely_strict": false
+  },
+  "DjhZuN0woDY": {
+    "vid": "DjhZuN0woDY",
+    "family": "ggt",
+    "mae": 50.25,
+    "hcorr": 0.006,
+    "loop_likely_strict": false
+  },
+  "FmWxPKSGdms": {
+    "vid": "FmWxPKSGdms",
+    "family": "ggt",
+    "mae": 111.57,
+    "hcorr": 0.004,
+    "loop_likely_strict": false
+  },
+  "LCHCTQCA7YY": {
+    "vid": "LCHCTQCA7YY",
+    "family": "coggnize",
+    "mae": 84.66,
+    "hcorr": -0.015,
+    "loop_likely_strict": false
+  },
+  "OwwIxhPXheI": {
+    "vid": "OwwIxhPXheI",
+    "family": "coggnize",
+    "mae": 37.07,
+    "hcorr": 0.766,
+    "loop_likely_strict": false
+  },
+  "RFJhzBwVFSs": {
+    "vid": "RFJhzBwVFSs",
+    "family": "ggt",
+    "mae": 46.28,
+    "hcorr": 0.449,
+    "loop_likely_strict": false
+  },
+  "mtXDt-TJht4": {
+    "vid": "mtXDt-TJht4",
+    "family": "ggt",
+    "mae": 59.91,
+    "hcorr": 0.329,
+    "loop_likely_strict": false
+  },
+  "odfKkOyob24": {
+    "vid": "odfKkOyob24",
+    "family": "ggt",
+    "mae": 81.56,
+    "hcorr": 0.286,
+    "loop_likely_strict": false
+  },
+  "ours_full_redsea_bab_el_mandeb_v8c": {
+    "vid": "ours_full_redsea_bab_el_mandeb_v8c",
+    "family": "ours",
+    "mae": 43.61,
+    "hcorr": 0.414,
+    "loop_likely_strict": false
+  },
+  "ours_upload_pr_fix_panama_canal": {
+    "vid": "ours_upload_pr_fix_panama_canal",
+    "family": "ours",
+    "mae": 18.8,
+    "hcorr": 0.987,
+    "loop_likely_strict": false
+  },
+  "ours_upload_pr_fix_red_sea": {
+    "vid": "ours_upload_pr_fix_red_sea",
+    "family": "ours",
+    "mae": 1.79,
+    "hcorr": 0.999,
+    "loop_likely_strict": true
+  },
+  "sBbMTPhw91U": {
+    "vid": "sBbMTPhw91U",
+    "family": "coggnize",
+    "mae": 45.58,
+    "hcorr": 0.611,
+    "loop_likely_strict": false
+  }
+}

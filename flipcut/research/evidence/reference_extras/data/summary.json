@@ -1,0 +1,1521 @@
+{
+  "n_videos": 13,
+  "groups": {
+    "ggt6": {
+      "n": 6,
+      "vids": [
+        "RFJhzBwVFSs",
+        "6yqQ2N7Yy1Q",
+        "DjhZuN0woDY",
+        "FmWxPKSGdms",
+        "mtXDt-TJht4",
+        "odfKkOyob24"
+      ],
+      "duration_s": {
+        "n": 6,
+        "median": 60.0,
+        "p10": 59.948,
+        "p90": 88.034,
+        "min": 59.897,
+        "max": 102.867
+      },
+      "hook_first_transition_s": {
+        "n": 6,
+        "median": 0.4,
+        "p10": 0.267,
+        "p90": 20.137,
+        "min": 0.2,
+        "max": 39.875
+      },
+      "hook_first_hard_cut_or_dissolve_s": {
+        "n": 5,
+        "median": 3.75,
+        "p10": 0.84,
+        "p90": 31.5,
+        "min": 0.333,
+        "max": 49.25
+      },
+      "hook_first_motion_s": {
+        "n": 6,
+        "median": 0.1,
+        "p10": 0.067,
+        "p90": 0.133,
+        "min": 0.067,
+        "max": 0.133
+      },
+      "hook_first_spoken_caption_or_meta_s": {
+        "n": 6,
+        "median": 0.08,
+        "p10": 0.02,
+        "p90": 0.2,
+        "min": 0.0,
+        "max": 0.28
+      },
+      "hook_acoustic_speech_onset_s": {
+        "n": 6,
+        "median": 0.31,
+        "p10": 0.19,
+        "p90": 5.37,
+        "min": 0.1,
+        "max": 10.34
+      },
+      "hook_net_scale_0_to_3s": {
+        "n": 6,
+        "median": 0.233,
+        "p10": 0.116,
+        "p90": 8.593,
+        "min": 0.114,
+        "max": 16.183
+      },
+      "hook_top32_bright_frac": {
+        "n": 6,
+        "median": 0.005,
+        "p10": 0.0,
+        "p90": 0.539,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "hook_largest_land_frac": {
+        "n": 6,
+        "median": 0.263,
+        "p10": 0.071,
+        "p90": 0.831,
+        "min": 0.0,
+        "max": 0.884
+      },
+      "hook_fade_in_luma_gain": {
+        "n": 6,
+        "median": 2.7,
+        "p10": -15.15,
+        "p90": 14.9,
+        "min": -24.1,
+        "max": 22.6
+      },
+      "shot_dur_hard_per_video_median_s": [
+        16.772,
+        60.0,
+        5.625,
+        2.625,
+        22.0,
+        3.25
+      ],
+      "shot_dur_hard_of_per_video_medians": {
+        "n": 6,
+        "median": 11.198,
+        "p10": 2.938,
+        "p90": 41.0,
+        "min": 2.625,
+        "max": 60.0
+      },
+      "n_hard_boundaries_per_video": {
+        "n": 6,
+        "median": 5.5,
+        "p10": 1.0,
+        "p90": 8.0,
+        "min": 0.0,
+        "max": 8.0
+      },
+      "n_transitions_per_video": {
+        "n": 6,
+        "median": 18.5,
+        "p10": 7.0,
+        "p90": 34.0,
+        "min": 3.0,
+        "max": 38.0
+      },
+      "transition_counts_sum": {
+        "zoom_through": 86,
+        "cut": 27,
+        "whip_pan": 4,
+        "dissolve": 2
+      },
+      "shot_dur_beat_of_per_video_medians": {
+        "n": 6,
+        "median": 2.105,
+        "p10": 1.062,
+        "p90": 5.938,
+        "min": 0.75,
+        "max": 9.0
+      },
+      "full_mix_lufs": {
+        "n": 6,
+        "median": -18.3,
+        "p10": -18.5,
+        "p90": -16.45,
+        "min": -18.5,
+        "max": -14.7
+      },
+      "full_mix_lra": {
+        "n": 6,
+        "median": 3.2,
+        "p10": 2.4,
+        "p90": 3.6,
+        "min": 2.1,
+        "max": 3.6
+      },
+      "rms_ratio_speech_over_nonspeech": {
+        "n": 6,
+        "median": 6.338,
+        "p10": 3.618,
+        "p90": 10.982,
+        "min": 2.489,
+        "max": 13.711
+      },
+      "music_proxy_ratio": {
+        "n": 6,
+        "median": 7.612,
+        "p10": 4.576,
+        "p90": 18.841,
+        "min": 3.941,
+        "max": 29.133
+      },
+      "av_match_rate": {
+        "n": 6,
+        "median": 0.613,
+        "p10": 0.469,
+        "p90": 0.73,
+        "min": 0.402,
+        "max": 0.747
+      },
+      "av_median_offset_s": {
+        "n": 6,
+        "median": 0.005,
+        "p10": 0.001,
+        "p90": 0.011,
+        "min": 0.001,
+        "max": 0.013
+      },
+      "vignette_corner_over_center": {
+        "n": 6,
+        "median": 0.944,
+        "p10": 0.887,
+        "p90": 1.073,
+        "min": 0.871,
+        "max": 1.103
+      },
+      "highlight_delta_v": {
+        "n": 6,
+        "median": 42.75,
+        "p10": 15.0,
+        "p90": 55.5,
+        "min": 3.0,
+        "max": 61.5
+      },
+      "map_sat": {
+        "n": 6,
+        "median": 138.5,
+        "p10": 71.5,
+        "p90": 195.25,
+        "min": 51.5,
+        "max": 228.0
+      },
+      "sea_hexes": [
+        [
+          "RFJhzBwVFSs",
+          "#054B57"
+        ],
+        [
+          "6yqQ2N7Yy1Q",
+          "#134656"
+        ],
+        [
+          "DjhZuN0woDY",
+          "#275678"
+        ],
+        [
+          "FmWxPKSGdms",
+          "#0E2132"
+        ],
+        [
+          "mtXDt-TJht4",
+          "#193F52"
+        ],
+        [
+          "odfKkOyob24",
+          "#042D43"
+        ]
+      ],
+      "land_hexes": [
+        [
+          "RFJhzBwVFSs",
+          "#6C6E55"
+        ],
+        [
+          "6yqQ2N7Yy1Q",
+          "#605F3A"
+        ],
+        [
+          "DjhZuN0woDY",
+          "#6F6E4B"
+        ],
+        [
+          "FmWxPKSGdms",
+          "#7A865D"
+        ],
+        [
+          "mtXDt-TJht4",
+          "#545732"
+        ],
+        [
+          "odfKkOyob24",
+          "#7D6D5C"
+        ]
+      ],
+      "n_videos_with_inset_candidates": 6,
+      "n_videos_with_globe_candidates": 6,
+      "n_year_tracks_per_video": {
+        "n": 6,
+        "median": 0.5,
+        "p10": 0.0,
+        "p90": 1.5,
+        "min": 0.0,
+        "max": 2.0
+      },
+      "n_date_tracks_per_video": {
+        "n": 6,
+        "median": 0.0,
+        "p10": 0.0,
+        "p90": 3.0,
+        "min": 0.0,
+        "max": 6.0
+      },
+      "draw_on_dur_s": {
+        "n": 6,
+        "median": 0.75,
+        "p10": 0.625,
+        "p90": 0.844,
+        "min": 0.625,
+        "max": 0.875
+      },
+      "path_width_px_median_by_color": {
+        "gold": {
+          "n": 6,
+          "median": 3.82,
+          "p10": 3.82,
+          "p90": 4.78,
+          "min": 3.82,
+          "max": 5.73
+        },
+        "red": {
+          "n": 6,
+          "median": 4.78,
+          "p10": 3.82,
+          "p90": 8.6,
+          "min": 3.82,
+          "max": 11.46
+        },
+        "white": {
+          "n": 6,
+          "median": 3.82,
+          "p10": 3.82,
+          "p90": 5.07,
+          "min": 3.82,
+          "max": 5.48
+        },
+        "cyan": {
+          "n": 6,
+          "median": 3.82,
+          "p10": 3.82,
+          "p90": 4.24,
+          "min": 3.82,
+          "max": 4.65
+        }
+      },
+      "loop_likely_count": 0,
+      "first_vs_last_hcorr": {
+        "n": 6,
+        "median": 0.181,
+        "p10": 0.006,
+        "p90": 0.381,
+        "min": 0.004,
+        "max": 0.407
+      },
+      "first_vs_last_mae": {
+        "n": 6,
+        "median": 60.84,
+        "p10": 46.845,
+        "p90": 95.625,
+        "min": 44.67,
+        "max": 110.61
+      },
+      "ending_luma_delta": {
+        "n": 6,
+        "median": 0.5,
+        "p10": -7.6,
+        "p90": 52.95,
+        "min": -7.8,
+        "max": 66.7
+      },
+      "ending_audio_last_over_mid": {
+        "n": 6,
+        "median": 0.161,
+        "p10": 0.06,
+        "p90": 0.395,
+        "min": 0.035,
+        "max": 0.408
+      },
+      "easing_t50": {
+        "n": 6,
+        "median": 0.389,
+        "p10": 0.363,
+        "p90": 0.453,
+        "min": 0.362,
+        "max": 0.485
+      },
+      "easing_v_start": {
+        "n": 6,
+        "median": 0.486,
+        "p10": 0.405,
+        "p90": 0.548,
+        "min": 0.363,
+        "max": 0.572
+      },
+      "easing_v_end": {
+        "n": 6,
+        "median": 0.161,
+        "p10": 0.142,
+        "p90": 0.187,
+        "min": 0.139,
+        "max": 0.188
+      },
+      "easing_closer_to": {
+        "linear": 67,
+        "ease_inout": 26
+      }
+    },
+    "cog4": {
+      "n": 4,
+      "vids": [
+        "DB7JrTfqbpE",
+        "LCHCTQCA7YY",
+        "OwwIxhPXheI",
+        "sBbMTPhw91U"
+      ],
+      "duration_s": {
+        "n": 4,
+        "median": 58.883,
+        "p10": 40.146,
+        "p90": 71.097,
+        "min": 35.48,
+        "max": 72.967
+      },
+      "hook_first_transition_s": {
+        "n": 4,
+        "median": 0.533,
+        "p10": 0.42,
+        "p90": 2.933,
+        "min": 0.4,
+        "max": 3.933
+      },
+      "hook_first_hard_cut_or_dissolve_s": {
+        "n": 4,
+        "median": 11.688,
+        "p10": 5.153,
+        "p90": 51.25,
+        "min": 3.933,
+        "max": 66.625
+      },
+      "hook_first_motion_s": {
+        "n": 4,
+        "median": 0.067,
+        "p10": 0.067,
+        "p90": 0.113,
+        "min": 0.067,
+        "max": 0.133
+      },
+      "hook_first_spoken_caption_or_meta_s": {
+        "n": 4,
+        "median": 0.1,
+        "p10": 0.08,
+        "p90": 0.12,
+        "min": 0.08,
+        "max": 0.12
+      },
+      "hook_acoustic_speech_onset_s": {
+        "n": 1,
+        "median": 0.06,
+        "p10": 0.06,
+        "p90": 0.06,
+        "min": 0.06,
+        "max": 0.06
+      },
+      "hook_net_scale_0_to_3s": {
+        "n": 4,
+        "median": 1.443,
+        "p10": 0.563,
+        "p90": 9.064,
+        "min": 0.528,
+        "max": 11.987
+      },
+      "hook_top32_bright_frac": {
+        "n": 4,
+        "median": 0.019,
+        "p10": 0.009,
+        "p90": 0.037,
+        "min": 0.007,
+        "max": 0.041
+      },
+      "hook_largest_land_frac": {
+        "n": 4,
+        "median": 0.64,
+        "p10": 0.409,
+        "p90": 0.842,
+        "min": 0.342,
+        "max": 0.897
+      },
+      "hook_fade_in_luma_gain": {
+        "n": 4,
+        "median": -4.75,
+        "p10": -24.87,
+        "p90": -0.45,
+        "min": -32.7,
+        "max": 0.6
+      },
+      "shot_dur_hard_per_video_median_s": [
+        13.562,
+        33.367,
+        10.625,
+        8.125
+      ],
+      "shot_dur_hard_of_per_video_medians": {
+        "n": 4,
+        "median": 12.093,
+        "p10": 8.875,
+        "p90": 27.425,
+        "min": 8.125,
+        "max": 33.367
+      },
+      "n_hard_boundaries_per_video": {
+        "n": 4,
+        "median": 2.5,
+        "p10": 1.3,
+        "p90": 3.0,
+        "min": 1.0,
+        "max": 3.0
+      },
+      "n_transitions_per_video": {
+        "n": 4,
+        "median": 14.5,
+        "p10": 7.6,
+        "p90": 20.7,
+        "min": 7.0,
+        "max": 21.0
+      },
+      "transition_counts_sum": {
+        "zoom_through": 45,
+        "whip_pan": 3,
+        "cut": 9
+      },
+      "shot_dur_beat_of_per_video_medians": {
+        "n": 4,
+        "median": 3.312,
+        "p10": 1.863,
+        "p90": 3.712,
+        "min": 1.375,
+        "max": 3.75
+      },
+      "full_mix_lufs": {
+        "n": 4,
+        "median": -16.15,
+        "p10": -19.14,
+        "p90": -15.4,
+        "min": -20.1,
+        "max": -15.4
+      },
+      "full_mix_lra": {
+        "n": 4,
+        "median": 2.15,
+        "p10": 2.03,
+        "p90": 3.04,
+        "min": 2.0,
+        "max": 3.4
+      },
+      "rms_ratio_speech_over_nonspeech": {
+        "n": 4,
+        "median": 1.779,
+        "p10": 1.457,
+        "p90": 4.911,
+        "min": 1.392,
+        "max": 6.18
+      },
+      "music_proxy_ratio": {
+        "n": 4,
+        "median": 2.534,
+        "p10": 1.611,
+        "p90": 13.362,
+        "min": 1.588,
+        "max": 17.629
+      },
+      "av_match_rate": {
+        "n": 4,
+        "median": 0.62,
+        "p10": 0.41,
+        "p90": 0.672,
+        "min": 0.328,
+        "max": 0.685
+      },
+      "av_median_offset_s": {
+        "n": 4,
+        "median": -0.002,
+        "p10": -0.003,
+        "p90": 0.015,
+        "min": -0.004,
+        "max": 0.022
+      },
+      "vignette_corner_over_center": {
+        "n": 4,
+        "median": 0.81,
+        "p10": 0.709,
+        "p90": 0.873,
+        "min": 0.684,
+        "max": 0.881
+      },
+      "highlight_delta_v": {
+        "n": 4,
+        "median": 55.5,
+        "p10": 40.75,
+        "p90": 67.45,
+        "min": 37.0,
+        "max": 70.0
+      },
+      "map_sat": {
+        "n": 4,
+        "median": 179.5,
+        "p10": 104.5,
+        "p90": 199.9,
+        "min": 73.0,
+        "max": 208.0
+      },
+      "sea_hexes": [
+        [
+          "DB7JrTfqbpE",
+          "#0E3E4E"
+        ],
+        [
+          "LCHCTQCA7YY",
+          "#2C6D7A"
+        ],
+        [
+          "OwwIxhPXheI",
+          "#153D4F"
+        ],
+        [
+          "sBbMTPhw91U",
+          "#0B2532"
+        ]
+      ],
+      "land_hexes": [
+        [
+          "DB7JrTfqbpE",
+          "#48451E"
+        ],
+        [
+          "LCHCTQCA7YY",
+          "#7F2404"
+        ],
+        [
+          "OwwIxhPXheI",
+          "#937717"
+        ],
+        [
+          "sBbMTPhw91U",
+          "#6C6950"
+        ]
+      ],
+      "n_videos_with_inset_candidates": 4,
+      "n_videos_with_globe_candidates": 4,
+      "n_year_tracks_per_video": {
+        "n": 4,
+        "median": 0.0,
+        "p10": 0.0,
+        "p90": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "n_date_tracks_per_video": {
+        "n": 4,
+        "median": 0.0,
+        "p10": 0.0,
+        "p90": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "draw_on_dur_s": {
+        "n": 4,
+        "median": 0.781,
+        "p10": 0.6,
+        "p90": 0.963,
+        "min": 0.562,
+        "max": 1.0
+      },
+      "path_width_px_median_by_color": {
+        "gold": {
+          "n": 4,
+          "median": 3.82,
+          "p10": 3.82,
+          "p90": 4.4,
+          "min": 3.82,
+          "max": 4.65
+        },
+        "cyan": {
+          "n": 3,
+          "median": 3.82,
+          "p10": 3.82,
+          "p90": 3.82,
+          "min": 3.82,
+          "max": 3.82
+        },
+        "white": {
+          "n": 4,
+          "median": 7.1,
+          "p10": 5.8,
+          "p90": 8.8,
+          "min": 5.48,
+          "max": 9.3
+        },
+        "red": {
+          "n": 4,
+          "median": 3.82,
+          "p10": 3.82,
+          "p90": 3.82,
+          "min": 3.82,
+          "max": 3.82
+        }
+      },
+      "loop_likely_count": 0,
+      "first_vs_last_hcorr": {
+        "n": 4,
+        "median": 0.309,
+        "p10": -0.016,
+        "p90": 0.717,
+        "min": -0.016,
+        "max": 0.753
+      },
+      "first_vs_last_mae": {
+        "n": 4,
+        "median": 63.76,
+        "p10": 38.161,
+        "p90": 94.322,
+        "min": 36.13,
+        "max": 98.48
+      },
+      "ending_luma_delta": {
+        "n": 4,
+        "median": -8.75,
+        "p10": -58.82,
+        "p90": 6.53,
+        "min": -77.3,
+        "max": 10.1
+      },
+      "ending_audio_last_over_mid": {
+        "n": 4,
+        "median": 0.615,
+        "p10": 0.406,
+        "p90": 1.043,
+        "min": 0.345,
+        "max": 1.198
+      },
+      "easing_t50": {
+        "n": 4,
+        "median": 0.481,
+        "p10": 0.462,
+        "p90": 0.495,
+        "min": 0.455,
+        "max": 0.5
+      },
+      "easing_v_start": {
+        "n": 4,
+        "median": 0.384,
+        "p10": 0.267,
+        "p90": 0.549,
+        "min": 0.243,
+        "max": 0.593
+      },
+      "easing_v_end": {
+        "n": 4,
+        "median": 0.174,
+        "p10": 0.091,
+        "p90": 0.254,
+        "min": 0.083,
+        "max": 0.261
+      },
+      "easing_closer_to": {
+        "ease_inout": 18,
+        "linear": 33
+      }
+    },
+    "refs_all": {
+      "n": 10,
+      "vids": [
+        "RFJhzBwVFSs",
+        "6yqQ2N7Yy1Q",
+        "DjhZuN0woDY",
+        "FmWxPKSGdms",
+        "mtXDt-TJht4",
+        "odfKkOyob24",
+        "DB7JrTfqbpE",
+        "LCHCTQCA7YY",
+        "OwwIxhPXheI",
+        "sBbMTPhw91U"
+      ],
+      "duration_s": {
+        "n": 10,
+        "median": 60.0,
+        "p10": 49.478,
+        "p90": 76.167,
+        "min": 35.48,
+        "max": 102.867
+      },
+      "hook_first_transition_s": {
+        "n": 10,
+        "median": 0.4,
+        "p10": 0.32,
+        "p90": 7.527,
+        "min": 0.2,
+        "max": 39.875
+      },
+      "hook_first_hard_cut_or_dissolve_s": {
+        "n": 9,
+        "median": 4.875,
+        "p10": 1.347,
+        "p90": 52.725,
+        "min": 0.333,
+        "max": 66.625
+      },
+      "hook_first_motion_s": {
+        "n": 10,
+        "median": 0.067,
+        "p10": 0.067,
+        "p90": 0.133,
+        "min": 0.067,
+        "max": 0.133
+      },
+      "hook_first_spoken_caption_or_meta_s": {
+        "n": 10,
+        "median": 0.08,
+        "p10": 0.036,
+        "p90": 0.136,
+        "min": 0.0,
+        "max": 0.28
+      },
+      "hook_acoustic_speech_onset_s": {
+        "n": 7,
+        "median": 0.3,
+        "p10": 0.084,
+        "p90": 4.376,
+        "min": 0.06,
+        "max": 10.34
+      },
+      "hook_net_scale_0_to_3s": {
+        "n": 10,
+        "median": 0.586,
+        "p10": 0.118,
+        "p90": 12.407,
+        "min": 0.114,
+        "max": 16.183
+      },
+      "hook_top32_bright_frac": {
+        "n": 10,
+        "median": 0.009,
+        "p10": 0.0,
+        "p90": 0.17,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "hook_largest_land_frac": {
+        "n": 10,
+        "median": 0.46,
+        "p10": 0.128,
+        "p90": 0.885,
+        "min": 0.0,
+        "max": 0.897
+      },
+      "hook_fade_in_luma_gain": {
+        "n": 10,
+        "median": -1.15,
+        "p10": -24.96,
+        "p90": 8.74,
+        "min": -32.7,
+        "max": 22.6
+      },
+      "shot_dur_hard_per_video_median_s": [
+        16.772,
+        60.0,
+        5.625,
+        2.625,
+        22.0,
+        3.25,
+        13.562,
+        33.367,
+        10.625,
+        8.125
+      ],
+      "shot_dur_hard_of_per_video_medians": {
+        "n": 10,
+        "median": 12.093,
+        "p10": 3.188,
+        "p90": 36.03,
+        "min": 2.625,
+        "max": 60.0
+      },
+      "n_hard_boundaries_per_video": {
+        "n": 10,
+        "median": 3.0,
+        "p10": 0.9,
+        "p90": 8.0,
+        "min": 0.0,
+        "max": 8.0
+      },
+      "n_transitions_per_video": {
+        "n": 10,
+        "median": 18.5,
+        "p10": 6.6,
+        "p90": 30.8,
+        "min": 3.0,
+        "max": 38.0
+      },
+      "transition_counts_sum": {
+        "zoom_through": 131,
+        "cut": 36,
+        "whip_pan": 7,
+        "dissolve": 2
+      },
+      "shot_dur_beat_of_per_video_medians": {
+        "n": 10,
+        "median": 2.699,
+        "p10": 1.312,
+        "p90": 4.275,
+        "min": 0.75,
+        "max": 9.0
+      },
+      "full_mix_lufs": {
+        "n": 10,
+        "median": -18.25,
+        "p10": -18.66,
+        "p90": -15.33,
+        "min": -20.1,
+        "max": -14.7
+      },
+      "full_mix_lra": {
+        "n": 10,
+        "median": 2.85,
+        "p10": 2.09,
+        "p90": 3.6,
+        "min": 2.0,
+        "max": 3.6
+      },
+      "rms_ratio_speech_over_nonspeech": {
+        "n": 10,
+        "median": 5.377,
+        "p10": 1.586,
+        "p90": 8.8,
+        "min": 1.392,
+        "max": 13.711
+      },
+      "music_proxy_ratio": {
+        "n": 10,
+        "median": 6.346,
+        "p10": 1.655,
+        "p90": 18.779,
+        "min": 1.588,
+        "max": 29.133
+      },
+      "av_match_rate": {
+        "n": 10,
+        "median": 0.62,
+        "p10": 0.395,
+        "p90": 0.716,
+        "min": 0.328,
+        "max": 0.747
+      },
+      "av_median_offset_s": {
+        "n": 10,
+        "median": 0.002,
+        "p10": -0.002,
+        "p90": 0.014,
+        "min": -0.004,
+        "max": 0.022
+      },
+      "vignette_corner_over_center": {
+        "n": 10,
+        "median": 0.893,
+        "p10": 0.758,
+        "p90": 1.049,
+        "min": 0.684,
+        "max": 1.103
+      },
+      "highlight_delta_v": {
+        "n": 10,
+        "median": 47.5,
+        "p10": 24.6,
+        "p90": 62.35,
+        "min": 3.0,
+        "max": 70.0
+      },
+      "map_sat": {
+        "n": 10,
+        "median": 151.5,
+        "p10": 70.85,
+        "p90": 210.0,
+        "min": 51.5,
+        "max": 228.0
+      },
+      "sea_hexes": [
+        [
+          "RFJhzBwVFSs",
+          "#054B57"
+        ],
+        [
+          "6yqQ2N7Yy1Q",
+          "#134656"
+        ],
+        [
+          "DjhZuN0woDY",
+          "#275678"
+        ],
+        [
+          "FmWxPKSGdms",
+          "#0E2132"
+        ],
+        [
+          "mtXDt-TJht4",
+          "#193F52"
+        ],
+        [
+          "odfKkOyob24",
+          "#042D43"
+        ],
+        [
+          "DB7JrTfqbpE",
+          "#0E3E4E"
+        ],
+        [
+          "LCHCTQCA7YY",
+          "#2C6D7A"
+        ],
+        [
+          "OwwIxhPXheI",
+          "#153D4F"
+        ],
+        [
+          "sBbMTPhw91U",
+          "#0B2532"
+        ]
+      ],
+      "land_hexes": [
+        [
+          "RFJhzBwVFSs",
+          "#6C6E55"
+        ],
+        [
+          "6yqQ2N7Yy1Q",
+          "#605F3A"
+        ],
+        [
+          "DjhZuN0woDY",
+          "#6F6E4B"
+        ],
+        [
+          "FmWxPKSGdms",
+          "#7A865D"
+        ],
+        [
+          "mtXDt-TJht4",
+          "#545732"
+        ],
+        [
+          "odfKkOyob24",
+          "#7D6D5C"
+        ],
+        [
+          "DB7JrTfqbpE",
+          "#48451E"
+        ],
+        [
+          "LCHCTQCA7YY",
+          "#7F2404"
+        ],
+        [
+          "OwwIxhPXheI",
+          "#937717"
+        ],
+        [
+          "sBbMTPhw91U",
+          "#6C6950"
+        ]
+      ],
+      "n_videos_with_inset_candidates": 10,
+      "n_videos_with_globe_candidates": 10,
+      "n_year_tracks_per_video": {
+        "n": 10,
+        "median": 0.0,
+        "p10": 0.0,
+        "p90": 1.1,
+        "min": 0.0,
+        "max": 2.0
+      },
+      "n_date_tracks_per_video": {
+        "n": 10,
+        "median": 0.0,
+        "p10": 0.0,
+        "p90": 0.6,
+        "min": 0.0,
+        "max": 6.0
+      },
+      "draw_on_dur_s": {
+        "n": 10,
+        "median": 0.75,
+        "p10": 0.619,
+        "p90": 0.887,
+        "min": 0.562,
+        "max": 1.0
+      },
+      "path_width_px_median_by_color": {
+        "gold": {
+          "n": 10,
+          "median": 3.82,
+          "p10": 3.82,
+          "p90": 4.76,
+          "min": 3.82,
+          "max": 5.73
+        },
+        "red": {
+          "n": 10,
+          "median": 3.82,
+          "p10": 3.82,
+          "p90": 6.3,
+          "min": 3.82,
+          "max": 11.46
+        },
+        "white": {
+          "n": 10,
+          "median": 5.07,
+          "p10": 3.82,
+          "p90": 7.81,
+          "min": 3.82,
+          "max": 9.3
+        },
+        "cyan": {
+          "n": 9,
+          "median": 3.82,
+          "p10": 3.82,
+          "p90": 3.99,
+          "min": 3.82,
+          "max": 4.65
+        }
+      },
+      "loop_likely_count": 0,
+      "first_vs_last_hcorr": {
+        "n": 10,
+        "median": 0.181,
+        "p10": -0.015,
+        "p90": 0.646,
+        "min": -0.016,
+        "max": 0.753
+      },
+      "first_vs_last_mae": {
+        "n": 10,
+        "median": 60.84,
+        "p10": 42.223,
+        "p90": 99.693,
+        "min": 36.13,
+        "max": 110.61
+      },
+      "ending_luma_delta": {
+        "n": 10,
+        "median": -2.05,
+        "p10": -21.86,
+        "p90": 41.95,
+        "min": -77.3,
+        "max": 66.7
+      },
+      "ending_audio_last_over_mid": {
+        "n": 10,
+        "median": 0.364,
+        "p10": 0.079,
+        "p90": 0.732,
+        "min": 0.035,
+        "max": 1.198
+      },
+      "easing_t50": {
+        "n": 10,
+        "median": 0.438,
+        "p10": 0.364,
+        "p90": 0.486,
+        "min": 0.362,
+        "max": 0.5
+      },
+      "easing_v_start": {
+        "n": 10,
+        "median": 0.457,
+        "p10": 0.315,
+        "p90": 0.574,
+        "min": 0.243,
+        "max": 0.593
+      },
+      "easing_v_end": {
+        "n": 10,
+        "median": 0.161,
+        "p10": 0.108,
+        "p90": 0.24,
+        "min": 0.083,
+        "max": 0.261
+      },
+      "easing_closer_to": {
+        "linear": 100,
+        "ease_inout": 44
+      }
+    },
+    "ours": {
+      "n": 3,
+      "vids": [
+        "ours_upload_pr_fix_red_sea",
+        "ours_upload_pr_fix_panama_canal",
+        "ours_full_redsea_bab_el_mandeb_v8c"
+      ],
+      "duration_s": {
+        "n": 3,
+        "median": 82.5,
+        "p10": 51.114,
+        "p90": 85.594,
+        "min": 43.267,
+        "max": 86.367
+      },
+      "hook_first_transition_s": {
+        "n": 3,
+        "median": 0.133,
+        "p10": 0.133,
+        "p90": 4.227,
+        "min": 0.133,
+        "max": 5.25
+      },
+      "hook_first_hard_cut_or_dissolve_s": {
+        "n": 2,
+        "median": 0.125,
+        "p10": 0.125,
+        "p90": 0.125,
+        "min": 0.125,
+        "max": 0.125
+      },
+      "hook_first_motion_s": {
+        "n": 3,
+        "median": 0.133,
+        "p10": 0.08,
+        "p90": 0.133,
+        "min": 0.067,
+        "max": 0.133
+      },
+      "hook_first_spoken_caption_or_meta_s": {
+        "n": 3,
+        "median": 0.105,
+        "p10": 0.105,
+        "p90": 0.105,
+        "min": 0.105,
+        "max": 0.105
+      },
+      "hook_acoustic_speech_onset_s": {
+        "n": 3,
+        "median": 0.1,
+        "p10": 0.1,
+        "p90": 0.1,
+        "min": 0.1,
+        "max": 0.1
+      },
+      "hook_net_scale_0_to_3s": {
+        "n": 3,
+        "median": 0.237,
+        "p10": 0.212,
+        "p90": 0.41,
+        "min": 0.206,
+        "max": 0.453
+      },
+      "hook_top32_bright_frac": {
+        "n": 3,
+        "median": 0.0,
+        "p10": 0.0,
+        "p90": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "hook_largest_land_frac": {
+        "n": 3,
+        "median": 0.472,
+        "p10": 0.268,
+        "p90": 0.696,
+        "min": 0.217,
+        "max": 0.751
+      },
+      "hook_fade_in_luma_gain": {
+        "n": 3,
+        "median": -2.3,
+        "p10": -7.98,
+        "p90": 20.66,
+        "min": -9.4,
+        "max": 26.4
+      },
+      "shot_dur_hard_per_video_median_s": [
+        43.184,
+        21.634,
+        82.5
+      ],
+      "shot_dur_hard_of_per_video_medians": {
+        "n": 3,
+        "median": 43.184,
+        "p10": 25.944,
+        "p90": 74.637,
+        "min": 21.634,
+        "max": 82.5
+      },
+      "n_hard_boundaries_per_video": {
+        "n": 3,
+        "median": 1.0,
+        "p10": 0.2,
+        "p90": 1.0,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "n_transitions_per_video": {
+        "n": 3,
+        "median": 4.0,
+        "p10": 2.4,
+        "p90": 4.8,
+        "min": 2.0,
+        "max": 5.0
+      },
+      "transition_counts_sum": {
+        "cut": 2,
+        "zoom_through": 7,
+        "whip_pan": 2
+      },
+      "shot_dur_beat_of_per_video_medians": {
+        "n": 3,
+        "median": 5.062,
+        "p10": 3.312,
+        "p90": 5.812,
+        "min": 2.875,
+        "max": 6.0
+      },
+      "full_mix_lufs": {
+        "n": 3,
+        "median": -15.8,
+        "p10": -15.8,
+        "p90": -15.8,
+        "min": -15.8,
+        "max": -15.8
+      },
+      "full_mix_lra": {
+        "n": 3,
+        "median": 1.8,
+        "p10": 1.72,
+        "p90": 1.8,
+        "min": 1.7,
+        "max": 1.8
+      },
+      "rms_ratio_speech_over_nonspeech": {
+        "n": 3,
+        "median": 6.526,
+        "p10": 6.298,
+        "p90": 10.896,
+        "min": 6.241,
+        "max": 11.988
+      },
+      "music_proxy_ratio": {
+        "n": 3,
+        "median": 5261.651,
+        "p10": 1884.925,
+        "p90": 27644.49,
+        "min": 1040.744,
+        "max": 33240.2
+      },
+      "av_match_rate": {
+        "n": 3,
+        "median": 0.457,
+        "p10": 0.4,
+        "p90": 0.546,
+        "min": 0.386,
+        "max": 0.568
+      },
+      "av_median_offset_s": {
+        "n": 3,
+        "median": 0.012,
+        "p10": 0.006,
+        "p90": 0.018,
+        "min": 0.004,
+        "max": 0.019
+      },
+      "vignette_corner_over_center": {
+        "n": 3,
+        "median": 0.839,
+        "p10": 0.801,
+        "p90": 0.858,
+        "min": 0.791,
+        "max": 0.863
+      },
+      "highlight_delta_v": {
+        "n": 3,
+        "median": 29.5,
+        "p10": 22.7,
+        "p90": 30.3,
+        "min": 21.0,
+        "max": 30.5
+      },
+      "map_sat": {
+        "n": 3,
+        "median": 103.5,
+        "p10": 101.9,
+        "p90": 137.1,
+        "min": 101.5,
+        "max": 145.5
+      },
+      "sea_hexes": [
+        [
+          "ours_upload_pr_fix_red_sea",
+          "#2E5262"
+        ],
+        [
+          "ours_upload_pr_fix_panama_canal",
+          "#214657"
+        ],
+        [
+          "ours_full_redsea_bab_el_mandeb_v8c",
+          "#1C4F61"
+        ]
+      ],
+      "land_hexes": [
+        [
+          "ours_upload_pr_fix_red_sea",
+          "#736E47"
+        ],
+        [
+          "ours_upload_pr_fix_panama_canal",
+          "#5F6841"
+        ],
+        [
+          "ours_full_redsea_bab_el_mandeb_v8c",
+          "#726E45"
+        ]
+      ],
+      "n_videos_with_inset_candidates": 3,
+      "n_videos_with_globe_candidates": 3,
+      "n_year_tracks_per_video": {
+        "n": 3,
+        "median": 0.0,
+        "p10": 0.0,
+        "p90": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "n_date_tracks_per_video": {
+        "n": 3,
+        "median": 2.0,
+        "p10": 0.4,
+        "p90": 2.0,
+        "min": 0.0,
+        "max": 2.0
+      },
+      "draw_on_dur_s": {
+        "n": 3,
+        "median": 0.875,
+        "p10": 0.825,
+        "p90": 1.375,
+        "min": 0.812,
+        "max": 1.5
+      },
+      "path_width_px_median_by_color": {
+        "gold": {
+          "n": 3,
+          "median": 3.82,
+          "p10": 3.82,
+          "p90": 3.82,
+          "min": 3.82,
+          "max": 3.82
+        },
+        "white": {
+          "n": 3,
+          "median": 7.64,
+          "p10": 7.64,
+          "p90": 7.64,
+          "min": 7.64,
+          "max": 7.64
+        },
+        "red": {
+          "n": 2,
+          "median": 3.82,
+          "p10": 3.82,
+          "p90": 3.82,
+          "min": 3.82,
+          "max": 3.82
+        },
+        "cyan": {
+          "n": 2,
+          "median": 3.82,
+          "p10": 3.82,
+          "p90": 3.82,
+          "min": 3.82,
+          "max": 3.82
+        }
+      },
+      "loop_likely_count": 1,
+      "first_vs_last_hcorr": {
+        "n": 3,
+        "median": 0.969,
+        "p10": 0.479,
+        "p90": 0.993,
+        "min": 0.357,
+        "max": 0.999
+      },
+      "first_vs_last_mae": {
+        "n": 3,
+        "median": 19.31,
+        "p10": 4.918,
+        "p90": 38.126,
+        "min": 1.32,
+        "max": 42.83
+      },
+      "ending_luma_delta": {
+        "n": 3,
+        "median": -22.3,
+        "p10": -24.14,
+        "p90": -3.02,
+        "min": -24.6,
+        "max": 1.8
+      },
+      "ending_audio_last_over_mid": {
+        "n": 3,
+        "median": 0.0,
+        "p10": 0.0,
+        "p90": 0.243,
+        "min": 0.0,
+        "max": 0.304
+      },
+      "easing_t50": {
+        "n": 3,
+        "median": 0.407,
+        "p10": 0.405,
+        "p90": 0.415,
+        "min": 0.405,
+        "max": 0.417
+      },
+      "easing_v_start": {
+        "n": 3,
+        "median": 0.869,
+        "p10": 0.85,
+        "p90": 0.881,
+        "min": 0.845,
+        "max": 0.884
+      },
+      "easing_v_end": {
+        "n": 3,
+        "median": 0.412,
+        "p10": 0.367,
+        "p90": 0.53,
+        "min": 0.356,
+        "max": 0.559
+      },
+      "easing_closer_to": {
+        "linear": 45,
+        "ease_inout": 5
+      }
+    }
+  }
+}
