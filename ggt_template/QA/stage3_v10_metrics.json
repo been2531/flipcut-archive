@@ -1,0 +1,264 @@
+{
+  "lines": [
+    [
+      "다이브 세그먼트",
+      "1.4798–6.8s",
+      "1개 (≥0.6 e-fold)",
+      true
+    ],
+    [
+      "다이브 줌 단조성",
+      "yes",
+      "단조·단일 험프 ≤2.2×",
+      true
+    ],
+    [
+      "다이브 줌 피크/평균",
+      "1.88×",
+      "≤2.2× (ease 1.875)",
+      true
+    ],
+    [
+      "CAM_SMOOTH/JITTER",
+      "0 건",
+      "0 건",
+      true
+    ],
+    [
+      "BANK_CAP (최대 뱅크)",
+      "0.00°",
+      "≤ 9.5° (8+1.5)",
+      true
+    ],
+    [
+      "다이브 프레임 코너",
+      "min 19.5 / black 0.0",
+      "corner > 8, black 0",
+      true
+    ],
+    [
+      "네트워크 라벨 겹침",
+      "31 → 0",
+      "핀 회피 + 노드 수명",
+      true
+    ],
+    [
+      "라벨 겹침 (run_demos 전 클립)",
+      "0",
+      "0 건",
+      true
+    ],
+    [
+      "타깃 링",
+      "420px/8px",
+      "240–420 · ≥6 · gold",
+      true
+    ],
+    [
+      "날짜 필",
+      "2024 outer=420",
+      "링 위 배치(비겹침)",
+      true
+    ],
+    [
+      "캡션",
+      "5w 80px",
+      "3–8 단어 · 72–88px · 안전영역",
+      true
+    ],
+    [
+      "캡션 x0/x1",
+      "74–1006",
+      "54–1026",
+      true
+    ],
+    [
+      "타이포 QC",
+      "blocking 0",
+      "0 건",
+      true
+    ],
+    [
+      "파이프라인(make_episode)",
+      "blocking 0",
+      "0 건 · ASSET_REUSE 0",
+      true
+    ]
+  ],
+  "dives": [
+    {
+      "t0": 1.4798,
+      "t1": 6.8,
+      "e_folds": 1.13,
+      "hd_from": 28.0,
+      "hd_to": 9.0,
+      "zoom_mean_pct": 21.3,
+      "zoom_peak_pct": 40.0,
+      "peak_over_mean": 1.88,
+      "monotone": true
+    }
+  ],
+  "cam_findings": [],
+  "cam_corners": {
+    "2.0": {
+      "corner_mean": [
+        41.1,
+        52.2,
+        59.9,
+        53.2
+      ],
+      "corner_min": 41.1,
+      "black_frac": 0.0
+    },
+    "4.6": {
+      "corner_mean": [
+        19.5,
+        20.8,
+        82.4,
+        76.4
+      ],
+      "corner_min": 19.5,
+      "black_frac": 0.0
+    },
+    "6.2": {
+      "corner_mean": [
+        19.7,
+        19.7,
+        81.3,
+        72.7
+      ],
+      "corner_min": 19.7,
+      "black_frac": 0.0
+    },
+    "7.4": {
+      "corner_mean": [
+        42.5,
+        42.2,
+        159.3,
+        121.9
+      ],
+      "corner_min": 42.2,
+      "black_frac": 0.0
+    }
+  },
+  "rings": [
+    {
+      "lon": 56.35,
+      "lat": 26.55,
+      "outer": 420,
+      "stroke": 8,
+      "col": [
+        202,
+        167,
+        54
+      ],
+      "gold": true,
+      "outer_ok": true,
+      "stroke_ok": true
+    }
+  ],
+  "dates": [
+    {
+      "year": "2024",
+      "outer_px": 420
+    }
+  ],
+  "captions": [
+    {
+      "text": "one fifth of world oil",
+      "words": 5,
+      "fs": 80,
+      "box": [
+        73.5,
+        1232.0,
+        1006.5,
+        1344.0
+      ],
+      "band_ok": true,
+      "capgap_ok": true,
+      "fs_ok": true,
+      "words_ok": true
+    }
+  ],
+  "date_findings": [],
+  "typo_qc": [],
+  "demos": [
+    [
+      "demo · network",
+      0,
+      ""
+    ],
+    [
+      "demo · flow",
+      0,
+      ""
+    ],
+    [
+      "demo · heatmap",
+      1,
+      "HEATMAP_SEA mean ocean alpha 21.2 > 18 (must clip to land)"
+    ],
+    [
+      "demo · story",
+      0,
+      ""
+    ],
+    [
+      "demo · boundary",
+      0,
+      ""
+    ],
+    [
+      "demo · label",
+      0,
+      ""
+    ],
+    [
+      "demo · camera",
+      0,
+      ""
+    ],
+    [
+      "demo · timeline",
+      6,
+      "CAM_REACT no pan/bearing within 0.35s after 'year 2024' at 5.20s (Δpan=0.0025H Δzoom=0.0082 Δrot=0.000°); ROUTE_OFFFRAME 'gulf_to_suez' 179/743 pts outside safe frame at t=4.0s"
+    ],
+    [
+      "episode · hormuz (spec→--stills-only)",
+      0,
+      ""
+    ]
+  ],
+  "pipeline": {
+    "ok": true,
+    "title": "Hormuz · the 39 km gate",
+    "total": 36.0,
+    "report": {
+      "n_beats": 4,
+      "roles": [
+        "hook",
+        "build",
+        "twist",
+        "close"
+      ],
+      "n_cam_keys": 8,
+      "n_elements": 13,
+      "element_kinds": [
+        "factory_timeline",
+        "factory_timeline",
+        "factory_flow",
+        "factory_rings",
+        "factory_prop",
+        "factory_explosion",
+        "factory_stamp",
+        "factory_rings",
+        "factory_grade",
+        "factory_kinetic",
+        "factory_kinetic",
+        "factory_kinetic",
+        "factory_kinetic"
+      ],
+      "min_nonhold_dt": 2.4873199268539237
+    }
+  }
+}

@@ -1,0 +1,220 @@
+{
+ "summary_kr": "검수(qc_flag.py): 라벨 7개 · 프레임 밖 0 · 국기 밖 0 · 밴드 걸침 0 · 라벨 겹침 0 · 하단 흰 띠 0 · 타이틀 중심 오차 0.0px",
+ "problems": [],
+ "cells": [
+  {
+   "year": 1795,
+   "labels": [
+    {
+     "name": "PRUSSIA",
+     "size": 71.9,
+     "band": 1,
+     "mode": "ink",
+     "bg": 255.0,
+     "inside": 1.0,
+     "frame_ok": true,
+     "band_ok": true,
+     "contrast": 240.3,
+     "box": [
+      211.3,
+      936.7,
+      618.0,
+      1018.7
+     ],
+     "bg_lum": 247.5
+    },
+    {
+     "name": "RUSSIA",
+     "size": 65.8,
+     "band": 1,
+     "mode": "cream",
+     "bg": 74.3,
+     "inside": 1.0,
+     "frame_ok": true,
+     "band_ok": true,
+     "contrast": 239.1,
+     "box": [
+      666.0,
+      884.0,
+      990.0,
+      966.0
+     ],
+     "bg_lum": 52.6
+    },
+    {
+     "name": "AUSTRIA",
+     "size": 44.4,
+     "band": 1,
+     "mode": "ink",
+     "bg": 153.0,
+     "inside": 1.0,
+     "frame_ok": true,
+     "band_ok": true,
+     "contrast": 198.7,
+     "box": [
+      628.0,
+      1251.3,
+      874.7,
+      1296.7
+     ],
+     "bg_lum": 141.0
+    }
+   ],
+   "issues": [],
+   "brand_off": 0.0,
+   "year_off": 0.0,
+   "kicker_gap": 26.0,
+   "bottom_median_lum": 59.7,
+   "bottom_row_std": 14.8,
+   "flat_rows": 0,
+   "white_rows": 0,
+   "fills": {
+    "PRUSSIA": {
+     "area": 145312,
+     "cov": 1.0044
+    },
+    "RUSSIA": {
+     "area": 347349,
+     "cov": 1.0014
+    },
+    "AUSTRIA": {
+     "area": 70528,
+     "cov": 1.0044
+    }
+   }
+  },
+  {
+   "year": 1918,
+   "labels": [
+    {
+     "name": "POLAND",
+     "size": 86.6,
+     "band": 1,
+     "mode": "cream",
+     "bg": 100.0,
+     "inside": 1.0,
+     "frame_ok": true,
+     "band_ok": true,
+     "contrast": 234.7,
+     "box": [
+      461.3,
+      1066.0,
+      935.3,
+      1166.0
+     ],
+     "bg_lum": 133.0
+    }
+   ],
+   "issues": [],
+   "brand_off": 0.0,
+   "year_off": 0.0,
+   "kicker_gap": 26.0,
+   "bottom_median_lum": 59.8,
+   "bottom_row_std": 15.0,
+   "flat_rows": 0,
+   "white_rows": 0,
+   "fills": {
+    "POLAND": {
+     "area": 374802,
+     "cov": 1.0023
+    }
+   }
+  },
+  {
+   "year": 1939,
+   "labels": [
+    {
+     "name": "GERMANY",
+     "size": 63.6,
+     "band": 1,
+     "mode": "ink",
+     "bg": 255.0,
+     "inside": 1.0,
+     "frame_ok": true,
+     "band_ok": true,
+     "contrast": 243.4,
+     "box": [
+      259.3,
+      1000.7,
+      660.0,
+      1068.0
+     ],
+     "bg_lum": 245.1
+    },
+    {
+     "name": "USSR",
+     "size": 71.9,
+     "band": 0,
+     "mode": "cream",
+     "bg": 68.0,
+     "inside": 1.0,
+     "frame_ok": true,
+     "band_ok": true,
+     "contrast": 242.4,
+     "box": [
+      653.3,
+      864.7,
+      910.0,
+      952.0
+     ],
+     "bg_lum": 60.4
+    }
+   ],
+   "issues": [],
+   "brand_off": 0.0,
+   "year_off": 0.0,
+   "kicker_gap": 26.0,
+   "bottom_median_lum": 59.8,
+   "bottom_row_std": 14.9,
+   "flat_rows": 0,
+   "white_rows": 0,
+   "fills": {
+    "GERMANY": {
+     "area": 182396,
+     "cov": 1.0036
+    },
+    "USSR": {
+     "area": 192405,
+     "cov": 1.003
+    }
+   }
+  },
+  {
+   "year": 1945,
+   "labels": [
+    {
+     "name": "POLAND",
+     "size": 92.1,
+     "band": 1,
+     "mode": "cream",
+     "bg": 100.0,
+     "inside": 1.0,
+     "frame_ok": true,
+     "band_ok": true,
+     "contrast": 235.9,
+     "box": [
+      196.0,
+      1040.7,
+      702.0,
+      1146.0
+     ],
+     "bg_lum": 161.5
+    }
+   ],
+   "issues": [],
+   "brand_off": 0.0,
+   "year_off": 0.0,
+   "kicker_gap": 26.0,
+   "bottom_median_lum": 59.8,
+   "bottom_row_std": 14.9,
+   "flat_rows": 0,
+   "white_rows": 0,
+   "fills": {
+    "POLAND": {
+     "area": 303815,
+     "cov": 1.0022
+    }
+   }
+  }
+ ]
+}

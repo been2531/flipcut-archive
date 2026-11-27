@@ -1,0 +1,104 @@
+{
+ "file": "/workspace/next6/eng_test/country/alaska-purchase/alaska-purchase.mp4",
+ "duration": 77.17,
+ "cam_moves_per_10s": 4.15,
+ "moving_frac": 0.327,
+ "zoom_pct_s_median": 0.59,
+ "pan_h_s_median": 0.005,
+ "longest_no_camera_s": 8.67,
+ "longest_no_camera_at": 68.33,
+ "longest_no_graphic_s": 3.17,
+ "longest_no_graphic_at": 30.67,
+ "entrances_per_10s": 6.09,
+ "entrance_styles": {
+  "snap_pop": 20,
+  "flash_or_whip": 9,
+  "draw_or_wipe": 14,
+  "soft": 4
+ },
+ "transitions": {
+  "zoom_push_in": 4,
+  "zoom_pull_out": 4,
+  "pan_follow": 9,
+  "whip_blur": 0,
+  "dive_zoom_through": 6,
+  "hard_cut": 7
+ },
+ "n_places": 26,
+ "mark_share_approx": 0.77,
+ "median_offset_ms": 63,
+ "fast_frac": 0.169,
+ "fast_moves_per_10s": 2.07,
+ "entr_in_fast_share": 0.255,
+ "entr_in_fast_vs_chance": 1.51,
+ "settle_delay_ms": 799,
+ "pan_follow_per_min": 7.0,
+ "glide_zoom_med": 7.85,
+ "glide_pan_med": 0.206,
+ "glide_dur_med": 0.75,
+ "hold_zoom_med": 0.51,
+ "hold_ratio_p90": 1.077,
+ "hold_ratio_max": 1.119,
+ "hold_no_entrance_s": 3.17,
+ "hold_no_entrance_at": 30.67,
+ "hold_gaps": [
+  [
+   13.5,
+   3.17
+  ],
+  [
+   25.83,
+   2.5
+  ],
+  [
+   30.67,
+   3.33
+  ],
+  [
+   49.83,
+   2.67
+  ],
+  [
+   55.83,
+   2.17
+  ],
+  [
+   62.17,
+   2.83
+  ]
+ ],
+ "thresholds": {
+  "entrance_min_per_10s": 2.28,
+  "glide_zoom_min_pct_s": 5.42,
+  "glide_pan_min_h_s": 0.045,
+  "hold_zoom_ratio_max": 1.22,
+  "hold_breath_target": 1.12,
+  "glide_min_s": 0.55,
+  "glide_target_s": [
+   0.75,
+   1.85
+  ],
+  "hold_no_entrance_max_s": 2.665,
+  "sync_tol_ms": 80,
+  "sync_share_min": 0.7,
+  "snap_lead_ms": 40,
+  "info": {
+   "cam_still_max_s": 1.67,
+   "gfx_still_max_s": 1.33,
+   "moving_frac_min": 0.744,
+   "zoom_all_frames_median": 3.45,
+   "pan_all_frames_median": 0.036,
+   "hold_zoom_med": 1.36,
+   "hold_ratio_p90_ref": 1.131,
+   "glide_dur_med": 0.83
+  },
+  "gfx_still_max_s": 2.665,
+  "spec": "/workspace/research/ggt_refs/GGT_UNIFIED_SPEC.md",
+  "source": "medians of the 3 refs typed people (all channels)",
+  "hold_no_entrance_capped_by": "ggt",
+  "type": "people"
+ },
+ "blocking": [
+  "HOLD_EMPTY_VIDEO hold with no entrance 3.17s at 30.67s > 2.665s"
+ ]
+}

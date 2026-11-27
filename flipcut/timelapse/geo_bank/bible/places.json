@@ -1,0 +1,7153 @@
+{
+ "licence": "CC BY 4.0",
+ "attribution": "Bible geocoding data: OpenBible.info (CC BY 4.0)",
+ "coordinate_order": "lon,lat",
+ "confidence_note": "OpenBible best_path_score; 1000 = primary identification",
+ "count": 176,
+ "missing": [],
+ "places": [
+  {
+   "key": "egypt",
+   "name": "Egypt",
+   "ko": "이집트",
+   "category": "region",
+   "coords": [
+    31.3075,
+    30.12944
+   ],
+   "label_point": [
+    31.56664,
+    26.46206
+   ],
+   "label_point_method": "polygon representative point",
+   "label_points": null,
+   "lonlat_text": "30.1294N 31.3075E",
+   "confidence": 500,
+   "modern_name": "mb69a90",
+   "modern_id": "acd9137",
+   "openbible_id": "af301ca",
+   "friendly_id": "Egypt",
+   "types": [
+    "region"
+   ],
+   "verses": 658,
+   "first_verse": "1Chr.13.5",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "성경의 '애굽'. 나일 하곡 전체"
+  },
+  {
+   "key": "canaan",
+   "name": "Canaan",
+   "ko": "가나안",
+   "category": "region",
+   "coords": [
+    35.33333,
+    32.76667
+   ],
+   "label_point": [
+    35.62651,
+    33.01402
+   ],
+   "label_point_method": "polygon representative point",
+   "label_points": null,
+   "lonlat_text": "32.7667N 35.3333E",
+   "confidence": 500,
+   "modern_name": "Canaan",
+   "modern_id": "m39393a",
+   "openbible_id": "a581f0c",
+   "friendly_id": "Canaan",
+   "types": [
+    "region"
+   ],
+   "verses": 101,
+   "first_verse": "1Chr.16.18",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": ""
+  },
+  {
+   "key": "philistia",
+   "name": "Philistia",
+   "ko": "블레셋",
+   "category": "region",
+   "coords": [
+    34.54583,
+    31.66389
+   ],
+   "label_point": [
+    34.60044,
+    31.64634
+   ],
+   "label_point_method": "polygon representative point",
+   "label_points": null,
+   "lonlat_text": "31.6639N 34.5458E",
+   "confidence": 500,
+   "modern_name": "m0a9529",
+   "modern_id": "ac87d4c",
+   "openbible_id": "ac71e65",
+   "friendly_id": "Philistia",
+   "types": [
+    "region"
+   ],
+   "verses": 22,
+   "first_verse": "1Chr.10.9",
+   "alternatives": [],
+   "rough_boundary": [
+    [
+     34.761694,
+     32.09313
+    ],
+    [
+     34.886993,
+     31.872725
+    ],
+    [
+     34.491388,
+     31.258517
+    ],
+    [
+     34.47743,
+     31.272402
+    ],
+    [
+     34.474819,
+     31.346024
+    ],
+    [
+     34.364517,
+     31.465243
+    ],
+    [
+     34.491126,
+     31.60661
+    ],
+    [
+     34.649184,
+     31.843292
+    ],
+    [
+     34.761694,
+     32.09313
+    ]
+   ],
+   "note": "가자~아스돗 해안 5도시 지역"
+  },
+  {
+   "key": "moab",
+   "name": "Moab 1",
+   "ko": "모압",
+   "category": "region",
+   "coords": [
+    35.70139,
+    31.18056
+   ],
+   "label_point": [
+    35.79375,
+    31.36685
+   ],
+   "label_point_method": "polygon representative point",
+   "label_points": null,
+   "lonlat_text": "31.1806N 35.7014E",
+   "confidence": 611,
+   "modern_name": "mcbaccd",
+   "modern_id": "ab55371",
+   "openbible_id": "aa0b1d6",
+   "friendly_id": "Moab 1",
+   "types": [
+    "region"
+   ],
+   "verses": 162,
+   "first_verse": "1Chr.1.46",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "사해 동편 고원"
+  },
+  {
+   "key": "ammon",
+   "name": "Ammon",
+   "ko": "암몬",
+   "category": "region",
+   "coords": [
+    35.9343,
+    31.9547
+   ],
+   "label_point": [
+    36.18658,
+    31.90893
+   ],
+   "label_point_method": "polygon representative point",
+   "label_points": null,
+   "lonlat_text": "31.9547N 35.9343E",
+   "confidence": 500,
+   "modern_name": "m0c1bc5",
+   "modern_id": "ae067b5",
+   "openbible_id": "a6046fa",
+   "friendly_id": "Ammon",
+   "types": [
+    "region"
+   ],
+   "verses": 106,
+   "first_verse": "1Chr.11.39",
+   "alternatives": [],
+   "rough_boundary": [
+    [
+     35.823193,
+     32.187321
+    ],
+    [
+     35.835383,
+     31.898529
+    ],
+    [
+     36.279909,
+     31.632116
+    ],
+    [
+     36.612981,
+     31.962717
+    ],
+    [
+     36.566631,
+     32.132682
+    ],
+    [
+     36.313673,
+     32.145759
+    ],
+    [
+     36.149441,
+     32.164767
+    ],
+    [
+     36.015598,
+     32.143994
+    ],
+    [
+     35.998188,
+     32.206219
+    ],
+    [
+     35.823193,
+     32.187321
+    ]
+   ],
+   "note": "요단 동편, 수도 랍바(현 암만)"
+  },
+  {
+   "key": "edom",
+   "name": "Edom",
+   "ko": "에돔",
+   "category": "region",
+   "coords": [
+    35.60392,
+    30.74584
+   ],
+   "label_point": [
+    35.30892,
+    30.32805
+   ],
+   "label_point_method": "polygon representative point",
+   "label_points": null,
+   "lonlat_text": "30.7458N 35.6039E",
+   "confidence": 659,
+   "modern_name": "m6b0cf5",
+   "modern_id": "a871210",
+   "openbible_id": "a2735ff",
+   "friendly_id": "Edom",
+   "types": [
+    "region"
+   ],
+   "verses": 111,
+   "first_verse": "1Chr.1.43",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "아라바 남부·세일 산지"
+  },
+  {
+   "key": "aram",
+   "name": "Aram",
+   "ko": "아람",
+   "category": "region",
+   "coords": [
+    36.30639,
+    33.51111
+   ],
+   "label_point": [
+    36.47272,
+    33.16674
+   ],
+   "label_point_method": "polygon representative point",
+   "label_points": null,
+   "lonlat_text": "33.5111N 36.3064E",
+   "confidence": 500,
+   "modern_name": "m878978",
+   "modern_id": "a69c1d4",
+   "openbible_id": "a3e66cd",
+   "friendly_id": "Aram",
+   "types": [
+    "region"
+   ],
+   "verses": 11,
+   "first_verse": "1Chr.2.23",
+   "alternatives": [],
+   "rough_boundary": [
+    [
+     35.581412,
+     32.64004
+    ],
+    [
+     35.806735,
+     32.755908
+    ],
+    [
+     36.190025,
+     32.539831
+    ],
+    [
+     35.99736,
+     32.17132
+    ],
+    [
+     36.424995,
+     32.102281
+    ],
+    [
+     36.500337,
+     32.37591
+    ],
+    [
+     37.47605,
+     33.075239
+    ],
+    [
+     37.940908,
+     34.341388
+    ],
+    [
+     36.015257,
+     34.27418
+    ],
+    [
+     35.642429,
+     33.389146
+    ],
+    [
+     35.780231,
+     33.27144
+    ],
+    [
+     35.632872,
+     33.080652
+    ],
+    [
+     35.581412,
+     32.64004
+    ]
+   ],
+   "note": "다메섹 중심 시리아"
+  },
+  {
+   "key": "chaldea",
+   "name": "Chaldea",
+   "ko": "갈대아",
+   "category": "region",
+   "coords": [
+    46.10444,
+    30.96222
+   ],
+   "label_point": [
+    46.00236,
+    31.44013
+   ],
+   "label_point_method": "polygon representative point",
+   "label_points": null,
+   "lonlat_text": "30.9622N 46.1044E",
+   "confidence": 500,
+   "modern_name": "m297af3",
+   "modern_id": "aa01373",
+   "openbible_id": "a32a4f8",
+   "friendly_id": "Chaldea",
+   "types": [
+    "region"
+   ],
+   "verses": 85,
+   "first_verse": "2Chr.36.17",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "바빌로니아 남부"
+  },
+  {
+   "key": "assyria",
+   "name": "Assyria",
+   "ko": "아시리아",
+   "category": "region",
+   "coords": [
+    43.1528,
+    36.3594
+   ],
+   "label_point": [
+    43.34092,
+    36.59493
+   ],
+   "label_point_method": "polygon representative point",
+   "label_points": null,
+   "lonlat_text": "36.3594N 43.1528E",
+   "confidence": 500,
+   "modern_name": "m52bd87",
+   "modern_id": "a70fd5d",
+   "openbible_id": "a3d1321",
+   "friendly_id": "Assyria",
+   "types": [
+    "region"
+   ],
+   "verses": 141,
+   "first_verse": "1Chr.5.26",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "니네베·아수르 중심 북메소포타미아"
+  },
+  {
+   "key": "babylonia",
+   "name": "Babylonia",
+   "ko": "바빌로니아",
+   "category": "region",
+   "coords": [
+    44.42222,
+    32.54333
+   ],
+   "label_point": [
+    44.96024,
+    32.70411
+   ],
+   "label_point_method": "polygon representative point",
+   "label_points": null,
+   "lonlat_text": "32.5433N 44.4222E",
+   "confidence": 500,
+   "modern_name": "md561de",
+   "modern_id": "a217d18",
+   "openbible_id": "a8394b8",
+   "friendly_id": "Babylonia",
+   "types": [
+    "region"
+   ],
+   "verses": 15,
+   "first_verse": "Ezra.1.11",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": ""
+  },
+  {
+   "key": "persia",
+   "name": "Persia",
+   "ko": "페르시아",
+   "category": "region",
+   "coords": [
+    48.51625,
+    34.8065
+   ],
+   "label_point": [
+    54.12489,
+    35.13903
+   ],
+   "label_point_method": "polygon representative point",
+   "label_points": null,
+   "lonlat_text": "34.8065N 48.5162E",
+   "confidence": 500,
+   "modern_name": "m6d408e",
+   "modern_id": "a212ef7",
+   "openbible_id": "ab9696f",
+   "friendly_id": "Persia",
+   "types": [
+    "region"
+   ],
+   "verses": 27,
+   "first_verse": "2Chr.36.20",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "아케메네스 제국 발원지"
+  },
+  {
+   "key": "greece",
+   "name": "Greece",
+   "ko": "그리스",
+   "category": "region",
+   "coords": [
+    23.72674,
+    37.97185
+   ],
+   "label_point": [
+    22.37825,
+    38.67088
+   ],
+   "label_point_method": "polygon representative point",
+   "label_points": null,
+   "lonlat_text": "37.9719N 23.7267E",
+   "confidence": 500,
+   "modern_name": "md70ac9",
+   "modern_id": "a1fe6e7",
+   "openbible_id": "a4492a0",
+   "friendly_id": "Greece",
+   "types": [
+    "region"
+   ],
+   "verses": 7,
+   "first_verse": "1Thess.1.7",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": ""
+  },
+  {
+   "key": "macedonia",
+   "name": "Macedonia",
+   "ko": "마케도니아",
+   "category": "region",
+   "coords": [
+    22.54,
+    41.6
+   ],
+   "label_point": [
+    21.85846,
+    41.08082
+   ],
+   "label_point_method": "polygon representative point",
+   "label_points": null,
+   "lonlat_text": "41.6000N 22.5400E",
+   "confidence": 500,
+   "modern_name": "Macedonia",
+   "modern_id": "me5a5eb",
+   "openbible_id": "a69e1b8",
+   "friendly_id": "Macedonia",
+   "types": [
+    "region"
+   ],
+   "verses": 24,
+   "first_verse": "1Cor.16.5",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "알렉산드로스의 본토"
+  },
+  {
+   "key": "rome",
+   "name": "Rome",
+   "ko": "로마",
+   "category": "region",
+   "coords": [
+    12.4852,
+    41.8922
+   ],
+   "label_point": [
+    12.48667,
+    41.89172
+   ],
+   "label_point_method": "polygon representative point",
+   "label_points": null,
+   "lonlat_text": "41.8922N 12.4852E",
+   "confidence": 500,
+   "modern_name": "Rome",
+   "modern_id": "mb083bc",
+   "openbible_id": "afc8e7a",
+   "friendly_id": "Rome",
+   "types": [
+    "settlement"
+   ],
+   "verses": 15,
+   "first_verse": "2Tim.1.17",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "제국 수도(도시 좌표)"
+  },
+  {
+   "key": "nile",
+   "name": "Nile",
+   "ko": "나일강",
+   "category": "river",
+   "coords": [
+    30.3667,
+    31.4653
+   ],
+   "label_point": [
+    30.59875,
+    21.03362
+   ],
+   "label_point_method": "path @45% of longest line",
+   "label_points": {
+    "p25": [
+     32.04716,
+     18.75795
+    ],
+    "p45": [
+     30.59875,
+     21.03362
+    ],
+    "p70": [
+     32.78329,
+     26.00494
+    ]
+   },
+   "lonlat_text": "31.4653N 30.3667E",
+   "confidence": 500,
+   "modern_name": "Nile River",
+   "modern_id": "m91acfa",
+   "openbible_id": "a012705",
+   "friendly_id": "Nile",
+   "types": [
+    "river"
+   ],
+   "verses": 45,
+   "first_verse": "Acts.7.19",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": ""
+  },
+  {
+   "key": "euphrates",
+   "name": "Euphrates",
+   "ko": "유프라테스강",
+   "category": "river",
+   "coords": [
+    47.442,
+    31.0043
+   ],
+   "label_point": [
+    38.42398,
+    35.88256
+   ],
+   "label_point_method": "path @45% of longest line",
+   "label_points": {
+    "p25": [
+     38.38382,
+     38.5255
+    ],
+    "p45": [
+     38.42398,
+     35.88256
+    ],
+    "p70": [
+     42.57193,
+     33.85161
+    ]
+   },
+   "lonlat_text": "31.0043N 47.4420E",
+   "confidence": 500,
+   "modern_name": "Euphrates River",
+   "modern_id": "mc07de7",
+   "openbible_id": "a62dec4",
+   "friendly_id": "Euphrates",
+   "types": [
+    "river"
+   ],
+   "verses": 44,
+   "first_verse": "1Chr.18.3",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "제국의 동쪽 경계"
+  },
+  {
+   "key": "tigris",
+   "name": "Tigris",
+   "ko": "티그리스강",
+   "category": "river",
+   "coords": [
+    47.4421,
+    31.0043
+   ],
+   "label_point": [
+    43.39357,
+    35.23223
+   ],
+   "label_point_method": "path @45% of longest line",
+   "label_points": {
+    "p25": [
+     42.26732,
+     37.27281
+    ],
+    "p45": [
+     43.39357,
+     35.23223
+    ],
+    "p70": [
+     44.92682,
+     32.91002
+    ]
+   },
+   "lonlat_text": "31.0043N 47.4421E",
+   "confidence": 500,
+   "modern_name": "Tigris River",
+   "modern_id": "mc49ef3",
+   "openbible_id": "a38ebfd",
+   "friendly_id": "Tigris",
+   "types": [
+    "river"
+   ],
+   "verses": 2,
+   "first_verse": "Dan.10.4",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": ""
+  },
+  {
+   "key": "jordan",
+   "name": "Jordan",
+   "ko": "요단강",
+   "category": "river",
+   "coords": [
+    35.55833,
+    31.76139
+   ],
+   "label_point": [
+    35.56835,
+    32.4411
+   ],
+   "label_point_method": "path @45% of longest line",
+   "label_points": {
+    "p25": [
+     35.56564,
+     32.68953
+    ],
+    "p45": [
+     35.56835,
+     32.4411
+    ],
+    "p70": [
+     35.54629,
+     32.13193
+    ]
+   },
+   "lonlat_text": "31.7614N 35.5583E",
+   "confidence": 500,
+   "modern_name": "Jordan River",
+   "modern_id": "me7edbd",
+   "openbible_id": "ae686c9",
+   "friendly_id": "Jordan",
+   "types": [
+    "river"
+   ],
+   "verses": 202,
+   "first_verse": "1Chr.12.15",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "여리고 인근 대표 좌표"
+  },
+  {
+   "key": "arnon",
+   "name": "Arnon",
+   "ko": "아르논강",
+   "category": "river",
+   "coords": [
+    35.57333,
+    31.46583
+   ],
+   "label_point": [
+    35.70928,
+    31.44899
+   ],
+   "label_point_method": "path @45% of longest line",
+   "label_points": {
+    "p25": [
+     35.77094,
+     31.45512
+    ],
+    "p45": [
+     35.70928,
+     31.44899
+    ],
+    "p70": [
+     35.64454,
+     31.44417
+    ]
+   },
+   "lonlat_text": "31.4658N 35.5733E",
+   "confidence": 500,
+   "modern_name": "Wadi Mujib",
+   "modern_id": "mc95e22",
+   "openbible_id": "a4cc324",
+   "friendly_id": "Arnon",
+   "types": [
+    "river"
+   ],
+   "verses": 12,
+   "first_verse": "Isa.16.2",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "현 와디 무집, 모압 북경"
+  },
+  {
+   "key": "zered",
+   "name": "Zered",
+   "ko": "세렛강",
+   "category": "river",
+   "coords": [
+    35.48533,
+    31.02701
+   ],
+   "label_point": [
+    35.77301,
+    30.95383
+   ],
+   "label_point_method": "path @45% of longest line",
+   "label_points": {
+    "p25": [
+     35.86464,
+     30.88862
+    ],
+    "p45": [
+     35.77301,
+     30.95383
+    ],
+    "p70": [
+     35.60991,
+     30.98777
+    ]
+   },
+   "lonlat_text": "31.0270N 35.4853E",
+   "confidence": 500,
+   "modern_name": "Wadi al Hasa",
+   "modern_id": "mef067e",
+   "openbible_id": "ab5161f",
+   "friendly_id": "Zered",
+   "types": [
+    "river"
+   ],
+   "verses": 2,
+   "first_verse": "Deut.2.13",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "현 와디 알하사, 모압-에돔 경계"
+  },
+  {
+   "key": "kishon",
+   "name": "Kishon",
+   "ko": "기손강",
+   "category": "river",
+   "coords": [
+    35.03333,
+    32.81667
+   ],
+   "label_point": [
+    35.1964,
+    32.63709
+   ],
+   "label_point_method": "path @45% of longest line",
+   "label_points": {
+    "p25": [
+     35.25917,
+     32.57191
+    ],
+    "p45": [
+     35.1964,
+     32.63709
+    ],
+    "p70": [
+     35.1006,
+     32.70968
+    ]
+   },
+   "lonlat_text": "32.8167N 35.0333E",
+   "confidence": 739,
+   "modern_name": "Kishon River",
+   "modern_id": "mbcae83",
+   "openbible_id": "a5a6458",
+   "friendly_id": "Kishon",
+   "types": [
+    "river"
+   ],
+   "verses": 5,
+   "first_verse": "1Kgs.18.40",
+   "alternatives": [
+    {
+     "modern_id": "mbcb68c",
+     "modern_name": "Nahal Tabor",
+     "coords": [
+      35.46318,
+      32.65238
+     ],
+     "score": 37,
+     "type": "river",
+     "geometry_id": null,
+     "description": "<modern id=\"mbcb68c\">Nahal Tabor</modern>"
+    }
+   ],
+   "rough_boundary": null,
+   "note": "드보라·바락 전투"
+  },
+  {
+   "key": "jabbok",
+   "name": "Jabbok",
+   "ko": "억봇강",
+   "category": "river",
+   "coords": [
+    35.54306,
+    32.11525
+   ],
+   "label_point": [
+    35.92564,
+    32.19119
+   ],
+   "label_point_method": "path @45% of longest line",
+   "label_points": {
+    "p25": [
+     36.05803,
+     32.14314
+    ],
+    "p45": [
+     35.92564,
+     32.19119
+    ],
+    "p70": [
+     35.75015,
+     32.18528
+    ]
+   },
+   "lonlat_text": "32.1153N 35.5431E",
+   "confidence": 500,
+   "modern_name": "Zarqa River",
+   "modern_id": "m8920d8",
+   "openbible_id": "aca7bd9",
+   "friendly_id": "Jabbok",
+   "types": [
+    "river"
+   ],
+   "verses": 7,
+   "first_verse": "Deut.2.37",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "현 자르카강, 야곱의 씨름"
+  },
+  {
+   "key": "mount_sinai",
+   "name": "Mount Sinai",
+   "ko": "시내산",
+   "category": "mountain",
+   "coords": [
+    33.97333,
+    28.53972
+   ],
+   "label_point": [
+    33.97333,
+    28.53972
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "28.5397N 33.9733E",
+   "confidence": 463,
+   "modern_name": "Jebel Musa",
+   "modern_id": "mb374b4",
+   "openbible_id": "abfba2a",
+   "friendly_id": "Mount Sinai",
+   "types": [
+    "mountain"
+   ],
+   "verses": 30,
+   "first_verse": "Acts.7.30",
+   "alternatives": [
+    {
+     "modern_id": "m5e6c65",
+     "modern_name": "Ras es Safsafeh",
+     "coords": [
+      33.96722,
+      28.55556
+     ],
+     "score": 93,
+     "type": "mountain",
+     "geometry_id": null,
+     "description": "<modern id=\"m5e6c65\">Ras es Safsafeh</modern>"
+    },
+    {
+     "modern_id": "m1bfeb1",
+     "modern_name": "Jebel Sin Bishar",
+     "coords": [
+      32.961,
+      29.671
+     ],
+     "score": 80,
+     "type": "mountain",
+     "geometry_id": null,
+     "description": "<modern id=\"m1bfeb1\">Jebel Sin Bishar</modern>"
+    },
+    {
+     "modern_id": "m0cc900",
+     "modern_name": "Har Karkom",
+     "coords": [
+      34.75,
+      30.28333
+     ],
+     "score": 40,
+     "type": "mountain",
+     "geometry_id": null,
+     "description": "<modern id=\"m0cc900\">Har Karkom</modern>"
+    },
+    {
+     "modern_id": "me89f58",
+     "modern_name": "Jebel Katherina",
+     "coords": [
+      33.95528,
+      28.51083
+     ],
+     "score": 34,
+     "type": "mountain",
+     "geometry_id": null,
+     "description": "<modern id=\"me89f58\">Jebel Katherina</modern>"
+    },
+    {
+     "modern_id": "mb78572",
+     "modern_name": "Jebel Serbal",
+     "coords": [
+      33.65167,
+      28.64639
+     ],
+     "score": 34,
+     "type": "mountain",
+     "geometry_id": null,
+     "description": "<modern id=\"mb78572\">Jebel Serbal</modern>"
+    }
+   ],
+   "rough_boundary": null,
+   "note": "전승지(Jebel Musa)가 최고 점수"
+  },
+  {
+   "key": "mount_horeb",
+   "name": "Mount Horeb",
+   "ko": "호렙산",
+   "category": "mountain",
+   "coords": [
+    33.97333,
+    28.53972
+   ],
+   "label_point": [
+    33.97333,
+    28.53972
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "28.5397N 33.9733E",
+   "confidence": 730,
+   "modern_name": "mb374b4",
+   "modern_id": "abfba2a",
+   "openbible_id": "a9bb03e",
+   "friendly_id": "Mount Horeb",
+   "types": [
+    "mountain"
+   ],
+   "verses": 17,
+   "first_verse": "1Kgs.19.8",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "시내산과 동일시되는 전승"
+  },
+  {
+   "key": "mount_nebo",
+   "name": "Mount Nebo",
+   "ko": "느보산",
+   "category": "mountain",
+   "coords": [
+    35.75,
+    31.76667
+   ],
+   "label_point": [
+    35.7255,
+    31.7677
+   ],
+   "label_point_method": "polygon representative point",
+   "label_points": null,
+   "lonlat_text": "31.7667N 35.7500E",
+   "confidence": 371,
+   "modern_name": "Jabal al Naba",
+   "modern_id": "m25a76c",
+   "openbible_id": "aefaa2d",
+   "friendly_id": "Mount Nebo",
+   "types": [
+    "mountain"
+   ],
+   "verses": 2,
+   "first_verse": "Deut.32.49",
+   "alternatives": [
+    {
+     "modern_id": "m07d05e",
+     "modern_name": "Rujm Siyaghah",
+     "coords": [
+      35.72556,
+      31.76778
+     ],
+     "score": 188,
+     "type": "mountain",
+     "geometry_id": null,
+     "description": "<modern id=\"m07d05e\">Rujm Siyaghah</modern>"
+    },
+    {
+     "modern_id": "m7aba95",
+     "modern_name": "Jebel Osha",
+     "coords": [
+      35.70855,
+      32.07154
+     ],
+     "score": 10,
+     "type": "mountain",
+     "geometry_id": null,
+     "description": "<modern id=\"m7aba95\">Jebel Osha</modern>"
+    }
+   ],
+   "rough_boundary": null,
+   "note": "모세가 가나안을 바라본 곳"
+  },
+  {
+   "key": "mount_gerizim",
+   "name": "Mount Gerizim",
+   "ko": "그리심산",
+   "category": "mountain",
+   "coords": [
+    35.27278,
+    32.19944
+   ],
+   "label_point": [
+    35.27278,
+    32.19944
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "32.1994N 35.2728E",
+   "confidence": 500,
+   "modern_name": "Mount Gerizim",
+   "modern_id": "m846c1f",
+   "openbible_id": "a30e967",
+   "friendly_id": "Mount Gerizim",
+   "types": [
+    "mountain"
+   ],
+   "verses": 5,
+   "first_verse": "Deut.11.29",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "사마리아 예배 중심"
+  },
+  {
+   "key": "rameses",
+   "name": "Rameses",
+   "ko": "라암셋",
+   "category": "city",
+   "coords": [
+    31.83422,
+    30.79937
+   ],
+   "label_point": [
+    31.83422,
+    30.79937
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "30.7994N 31.8342E",
+   "confidence": 514,
+   "modern_name": "Qantir",
+   "modern_id": "m53b227",
+   "openbible_id": "a079b21",
+   "friendly_id": "Rameses",
+   "types": [
+    "settlement"
+   ],
+   "verses": 5,
+   "first_verse": "Exod.1.11",
+   "alternatives": [
+    {
+     "modern_id": "aa32a17",
+     "modern_name": "m6da49d",
+     "coords": [
+      32.54614,
+      31.04251
+     ],
+     "score": 248,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "another name for <ancient id=\"aa32a17\">Pelusium</ancient>"
+    },
+    {
+     "modern_id": "ma868d6",
+     "modern_name": "Tell el Daba",
+     "coords": [
+      31.82253,
+      30.78623
+     ],
+     "score": 142,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"ma868d6\">Tell el Daba</modern>"
+    },
+    {
+     "modern_id": "mc013b6",
+     "modern_name": "Tanis",
+     "coords": [
+      31.88,
+      30.97694
+     ],
+     "score": 17,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"mc013b6\">Tanis</modern>"
+    }
+   ],
+   "rough_boundary": null,
+   "note": "출애굽 출발지(현 칸티르)"
+  },
+  {
+   "key": "succoth_2",
+   "name": "Succoth 2",
+   "ko": "숙곳(애굽)",
+   "category": "city",
+   "coords": [
+    32.099,
+    30.5527
+   ],
+   "label_point": [
+    32.099,
+    30.5527
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "30.5527N 32.0990E",
+   "confidence": 278,
+   "modern_name": "Tell el Maskhuta",
+   "modern_id": "mf20d69",
+   "openbible_id": "aa28709",
+   "friendly_id": "Succoth 2",
+   "types": [
+    "settlement"
+   ],
+   "verses": 4,
+   "first_verse": "Exod.12.37",
+   "alternatives": [
+    {
+     "modern_id": "a3870fe",
+     "modern_name": "m6badf8",
+     "coords": [
+      31.96361,
+      30.5475
+     ],
+     "score": 228,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "another name for <ancient id=\"a3870fe\">Pithom</ancient>"
+    },
+    {
+     "modern_id": "md89371",
+     "modern_name": "Jabal Maryam",
+     "coords": [
+      32.3042,
+      30.5467
+     ],
+     "score": 10,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "within 2 km of <modern id=\"md89371\">Jabal Maryam</modern>"
+    },
+    {
+     "modern_id": "m6badf8",
+     "modern_name": "Tell er Retaba",
+     "coords": [
+      31.96361,
+      30.5475
+     ],
+     "score": 10,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"m6badf8\">Tell er Retaba</modern>"
+    }
+   ],
+   "rough_boundary": null,
+   "note": "출애굽 제1야영지(현 텔 엘마슈쿠타)"
+  },
+  {
+   "key": "etham",
+   "name": "Etham",
+   "ko": "에담",
+   "category": "city",
+   "coords": [
+    31.96361,
+    30.5475
+   ],
+   "label_point": [
+    31.96361,
+    30.5475
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "30.5475N 31.9636E",
+   "confidence": 263,
+   "modern_name": "m6badf8",
+   "modern_id": "a3870fe",
+   "openbible_id": "a27d0e0",
+   "friendly_id": "Etham",
+   "types": [
+    "settlement"
+   ],
+   "verses": 4,
+   "first_verse": "Exod.13.20",
+   "alternatives": [
+    {
+     "modern_id": "m83f9b8",
+     "modern_name": "Tell Abu Sefeh",
+     "coords": [
+      32.35225,
+      30.86101
+     ],
+     "score": 34,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"m83f9b8\">Tell Abu Sefeh</modern>"
+    },
+    {
+     "modern_id": "m4c3dce",
+     "modern_name": "Ismailia",
+     "coords": [
+      32.26667,
+      30.58333
+     ],
+     "score": 30,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"m4c3dce\">Ismailia</modern>"
+    },
+    {
+     "modern_id": "aab527c",
+     "modern_name": "mff5782",
+     "coords": [
+      32.3669,
+      30.9352
+     ],
+     "score": 22,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "another name for <ancient id=\"aab527c\">Tjaru</ancient>"
+    },
+    {
+     "modern_id": "m0c88eb",
+     "modern_name": "Al Qantarah",
+     "coords": [
+      32.31667,
+      30.85
+     ],
+     "score": 17,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"m0c88eb\">Al Qantarah</modern>"
+    }
+   ],
+   "rough_boundary": null,
+   "note": "광야 끝 첫 진"
+  },
+  {
+   "key": "pi_hahiroth",
+   "name": "Pi-hahiroth",
+   "ko": "비하히롯",
+   "category": "city",
+   "coords": [
+    32.46951,
+    30.22518
+   ],
+   "label_point": [
+    32.46951,
+    30.22518
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "30.2252N 32.4695E",
+   "confidence": 64,
+   "modern_name": "plain near Jabal Jinayfah",
+   "modern_id": "me3cdde",
+   "openbible_id": "ababfd2",
+   "friendly_id": "Pi-hahiroth",
+   "types": [
+    "mountain",
+    "natural area",
+    "settlement"
+   ],
+   "verses": 4,
+   "first_verse": "Exod.14.2",
+   "alternatives": [
+    {
+     "modern_id": "a22663b",
+     "modern_name": "mb2507f",
+     "coords": [
+      32.17139,
+      30.86056
+     ],
+     "score": 151,
+     "type": "natural area",
+     "geometry_id": null,
+     "description": "within 1 km of <ancient id=\"a22663b\">Baal-zephon</ancient>"
+    },
+    {
+     "modern_id": "me3cdde",
+     "modern_name": "plain near Jabal Jinayfah",
+     "coords": [
+      32.46951,
+      30.22518
+     ],
+     "score": 64,
+     "type": "natural area",
+     "geometry_id": null,
+     "description": "<modern id=\"me3cdde\">plain near Jabal Jinayfah</modern>"
+    },
+    {
+     "modern_id": "mb2507f",
+     "modern_name": "Tell Defenneh",
+     "coords": [
+      32.17139,
+      30.86056
+     ],
+     "score": 17,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"mb2507f\">Tell Defenneh</modern>"
+    },
+    {
+     "modern_id": "m0c88eb",
+     "modern_name": "Al Qantarah",
+     "coords": [
+      32.31667,
+      30.85
+     ],
+     "score": 10,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"m0c88eb\">Al Qantarah</modern>"
+    },
+    {
+     "modern_id": "m468f4d",
+     "modern_name": "Jebel Abu Hasa",
+     "coords": [
+      32.51667,
+      30.18333
+     ],
+     "score": 10,
+     "type": "mountain",
+     "geometry_id": null,
+     "description": "<modern id=\"m468f4d\">Jebel Abu Hasa</modern>"
+    }
+   ],
+   "rough_boundary": null,
+   "note": "홍해 도하 지점 인근 (전승 남로 기준 후보를 선택)"
+  },
+  {
+   "key": "baal_zephon",
+   "name": "Baal-zephon",
+   "ko": "바알스본",
+   "category": "city",
+   "coords": [
+    32.17139,
+    30.86056
+   ],
+   "label_point": [
+    32.17139,
+    30.86056
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "30.8606N 32.1714E",
+   "confidence": 217,
+   "modern_name": "Tell Defenneh",
+   "modern_id": "mb2507f",
+   "openbible_id": "a22663b",
+   "friendly_id": "Baal-zephon",
+   "types": [
+    "campsite"
+   ],
+   "verses": 3,
+   "first_verse": "Exod.14.2",
+   "alternatives": [
+    {
+     "modern_id": "mbba0a8",
+     "modern_name": "Zahr al Qais",
+     "coords": [
+      33.067,
+      31.21373
+     ],
+     "score": 40,
+     "type": "campsite",
+     "geometry_id": null,
+     "description": "<modern id=\"mbba0a8\">Zahr al Qais</modern>"
+    },
+    {
+     "modern_id": "m770e08",
+     "modern_name": "Al Mahamdiyah",
+     "coords": [
+      32.66,
+      31.04472
+     ],
+     "score": 34,
+     "type": "campsite",
+     "geometry_id": null,
+     "description": "<modern id=\"m770e08\">Al Mahamdiyah</modern>"
+    },
+    {
+     "modern_id": "a6bd641",
+     "modern_name": "mf7135b",
+     "coords": [
+      32.29861,
+      30.32611
+     ],
+     "score": 26,
+     "type": "campsite",
+     "geometry_id": null,
+     "description": "another name for <ancient id=\"a6bd641\">Arsinoe</ancient>"
+    },
+    {
+     "modern_id": "mf34f22",
+     "modern_name": "Jabal al Murr",
+     "coords": [
+      32.70167,
+      29.95222
+     ],
+     "score": 20,
+     "type": "campsite",
+     "geometry_id": null,
+     "description": "<modern id=\"mf34f22\">Jabal al Murr</modern>"
+    },
+    {
+     "modern_id": "m6e08ca",
+     "modern_name": "Jabal Ataqah",
+     "coords": [
+      32.3075,
+      29.99611
+     ],
+     "score": 10,
+     "type": "campsite",
+     "geometry_id": null,
+     "description": "<modern id=\"m6e08ca\">Jabal Ataqah</modern>"
+    }
+   ],
+   "rough_boundary": null,
+   "note": "비하히롯 맞은편"
+  },
+  {
+   "key": "migdol_2",
+   "name": "Migdol 2",
+   "ko": "믹돌",
+   "category": "city",
+   "coords": [
+    32.49286,
+    30.96478
+   ],
+   "label_point": [
+    32.49286,
+    30.96478
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "30.9648N 32.4929E",
+   "confidence": 230,
+   "modern_name": "Tell el Herr",
+   "modern_id": "m22cdaa",
+   "openbible_id": "aa6d1bd",
+   "friendly_id": "Migdol 2",
+   "types": [
+    "settlement"
+   ],
+   "verses": 2,
+   "first_verse": "Jer.44.1",
+   "alternatives": [
+    {
+     "modern_id": "a411283",
+     "modern_name": "m22cdaa",
+     "coords": [
+      32.49286,
+      30.96478
+     ],
+     "score": 95,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "another name for <ancient id=\"a411283\">Migdol 1</ancient>"
+    },
+    {
+     "modern_id": "m30171a",
+     "modern_name": "Tell Qedua",
+     "coords": [
+      32.4755,
+      30.9833
+     ],
+     "score": 43,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"m30171a\">Tell Qedua</modern>"
+    },
+    {
+     "modern_id": "mc9b6df",
+     "modern_name": "Tell Ahmar",
+     "coords": [
+      32.3833,
+      30.8833
+     ],
+     "score": 10,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"mc9b6df\">Tell Ahmar</modern>"
+    },
+    {
+     "modern_id": "m08bab0",
+     "modern_name": "Tell el Borg",
+     "coords": [
+      32.4126,
+      30.9234
+     ],
+     "score": 10,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"m08bab0\">Tell el Borg</modern>"
+    }
+   ],
+   "rough_boundary": null,
+   "note": "동부 삼각주 요새"
+  },
+  {
+   "key": "marah",
+   "name": "Marah",
+   "ko": "마라",
+   "category": "place",
+   "coords": [
+    32.94284,
+    29.34604
+   ],
+   "label_point": [
+    32.38687,
+    30.30072
+   ],
+   "label_point_method": "polygon representative point",
+   "label_points": null,
+   "lonlat_text": "29.3460N 32.9428E",
+   "confidence": 287,
+   "modern_name": "Ain Hawarah",
+   "modern_id": "md8dd4a",
+   "openbible_id": "ad3970d",
+   "friendly_id": "Marah",
+   "types": [
+    "body of water",
+    "spring"
+   ],
+   "verses": 5,
+   "first_verse": "Exod.15.23",
+   "alternatives": [
+    {
+     "modern_id": "me8880b",
+     "modern_name": "Bir Mara",
+     "coords": [
+      32.7,
+      29.96667
+     ],
+     "score": 47,
+     "type": "spring",
+     "geometry_id": null,
+     "description": "<modern id=\"me8880b\">Bir Mara</modern>"
+    },
+    {
+     "modern_id": "mfcf75f",
+     "modern_name": "Uyun Musa",
+     "coords": [
+      32.65833,
+      29.87694
+     ],
+     "score": 44,
+     "type": "spring",
+     "geometry_id": null,
+     "description": "<modern id=\"mfcf75f\">Uyun Musa</modern>"
+    },
+    {
+     "modern_id": "md254e8",
+     "modern_name": "Bitter Lakes",
+     "coords": [
+      32.37778,
+      30.33833
+     ],
+     "score": 10,
+     "type": "body of water",
+     "geometry_id": null,
+     "description": "<modern id=\"md254e8\">Bitter Lakes</modern>"
+    }
+   ],
+   "rough_boundary": null,
+   "note": "쓴 물이 단 물이 된 샘"
+  },
+  {
+   "key": "elim",
+   "name": "Elim",
+   "ko": "엘림",
+   "category": "place",
+   "coords": [
+    32.91583,
+    29.25472
+   ],
+   "label_point": [
+    32.91583,
+    29.25472
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "29.2547N 32.9158E",
+   "confidence": 448,
+   "modern_name": "Wadi Gharandal",
+   "modern_id": "md37ab1",
+   "openbible_id": "a2410c1",
+   "friendly_id": "Elim",
+   "types": [
+    "settlement"
+   ],
+   "verses": 4,
+   "first_verse": "Exod.15.27",
+   "alternatives": [
+    {
+     "modern_id": "mfcf75f",
+     "modern_name": "Uyun Musa",
+     "coords": [
+      32.65833,
+      29.87694
+     ],
+     "score": 54,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"mfcf75f\">Uyun Musa</modern>"
+    },
+    {
+     "modern_id": "meb169c",
+     "modern_name": "El Tor",
+     "coords": [
+      33.6222,
+      28.24168
+     ],
+     "score": 10,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"meb169c\">El Tor</modern>"
+    },
+    {
+     "modern_id": "me00c08",
+     "modern_name": "Wadi ar Raynah",
+     "coords": [
+      32.74806,
+      29.86611
+     ],
+     "score": 10,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "along <modern id=\"me00c08\">Wadi ar Raynah</modern>"
+    }
+   ],
+   "rough_boundary": null,
+   "note": "12샘과 70종려나무"
+  },
+  {
+   "key": "rephidim",
+   "name": "Rephidim",
+   "ko": "르비딤",
+   "category": "place",
+   "coords": [
+    33.88028,
+    28.62306
+   ],
+   "label_point": [
+    33.88028,
+    28.62306
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "28.6231N 33.8803E",
+   "confidence": 320,
+   "modern_name": "Wadi Rufaiyil",
+   "modern_id": "md06df2",
+   "openbible_id": "a05ebb7",
+   "friendly_id": "Rephidim",
+   "types": [
+    "campsite"
+   ],
+   "verses": 5,
+   "first_verse": "Exod.17.1",
+   "alternatives": [
+    {
+     "modern_id": "m26cac6",
+     "modern_name": "Wadi Feiran",
+     "coords": [
+      33.61194,
+      28.7125
+     ],
+     "score": 131,
+     "type": "campsite",
+     "geometry_id": null,
+     "description": "along <modern id=\"m26cac6\">Wadi Feiran</modern>"
+    },
+    {
+     "modern_id": "m229fd6",
+     "modern_name": "Wadi el Sheikh",
+     "coords": [
+      33.68167,
+      28.69944
+     ],
+     "score": 34,
+     "type": "campsite",
+     "geometry_id": null,
+     "description": "along <modern id=\"m229fd6\">Wadi el Sheikh</modern>"
+    },
+    {
+     "modern_id": "m574018",
+     "modern_name": "Jabal Huwayti",
+     "coords": [
+      33.86139,
+      28.62167
+     ],
+     "score": 10,
+     "type": "campsite",
+     "geometry_id": null,
+     "description": "<modern id=\"m574018\">Jabal Huwayti</modern>"
+    },
+    {
+     "modern_id": "mc7c3c3",
+     "modern_name": "Wadi Sudr",
+     "coords": [
+      32.80587,
+      29.63625
+     ],
+     "score": 10,
+     "type": "campsite",
+     "geometry_id": null,
+     "description": "along <modern id=\"mc7c3c3\">Wadi Sudr</modern>"
+    }
+   ],
+   "rough_boundary": null,
+   "note": "아말렉과의 전투"
+  },
+  {
+   "key": "shur",
+   "name": "Shur",
+   "ko": "술 광야",
+   "category": "region",
+   "coords": [
+    32.95667,
+    30.49333
+   ],
+   "label_point": [
+    33.24473,
+    30.43286
+   ],
+   "label_point_method": "polygon representative point",
+   "label_points": null,
+   "lonlat_text": "30.4933N 32.9567E",
+   "confidence": 298,
+   "modern_name": "Ar Ruwaysat",
+   "modern_id": "m15a08e",
+   "openbible_id": "acdbce0",
+   "friendly_id": "Shur",
+   "types": [
+    "region",
+    "settlement"
+   ],
+   "verses": 6,
+   "first_verse": "1Sam.15.7",
+   "alternatives": [
+    {
+     "modern_id": "ma7c343",
+     "modern_name": "Wadi as Sakriyat",
+     "coords": [
+      32.8725,
+      29.95583
+     ],
+     "score": 42,
+     "type": "region",
+     "geometry_id": null,
+     "description": "about 30 km around <modern id=\"ma7c343\">Wadi as Sakriyat</modern>"
+    },
+    {
+     "modern_id": "me0e0b1",
+     "modern_name": "Tel Sharuhen",
+     "coords": [
+      34.4825,
+      31.28194
+     ],
+     "score": 27,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"me0e0b1\">Tel Sharuhen</modern>"
+    }
+   ],
+   "rough_boundary": null,
+   "note": ""
+  },
+  {
+   "key": "paran",
+   "name": "Paran",
+   "ko": "바란 광야",
+   "category": "region",
+   "coords": [
+    34.77667,
+    30.30322
+   ],
+   "label_point": [
+    34.23358,
+    29.79154
+   ],
+   "label_point_method": "polygon representative point",
+   "label_points": null,
+   "lonlat_text": "30.3032N 34.7767E",
+   "confidence": 500,
+   "modern_name": "Paran",
+   "modern_id": "md3087e",
+   "openbible_id": "aa6b19b",
+   "friendly_id": "Paran",
+   "types": [
+    "region"
+   ],
+   "verses": 8,
+   "first_verse": "1Kgs.11.18",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": ""
+  },
+  {
+   "key": "kadesh_barnea",
+   "name": "Kadesh-barnea",
+   "ko": "가데스 바네아",
+   "category": "city",
+   "coords": [
+    34.42222,
+    30.64833
+   ],
+   "label_point": [
+    34.42222,
+    30.64833
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "30.6483N 34.4222E",
+   "confidence": 773,
+   "modern_name": "Ain el Qudeirat",
+   "modern_id": "m6da23a",
+   "openbible_id": "ac2cef0",
+   "friendly_id": "Kadesh-barnea",
+   "types": [
+    "settlement"
+   ],
+   "verses": 24,
+   "first_verse": "Deut.1.19",
+   "alternatives": [
+    {
+     "modern_id": "m2ed468",
+     "modern_name": "Ein Qedeis",
+     "coords": [
+      34.48408,
+      30.58338
+     ],
+     "score": 140,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"m2ed468\">Ein Qedeis</modern>"
+    }
+   ],
+   "rough_boundary": null,
+   "note": "12정탐꾼 파견지(현 아인 쿠데이라트)"
+  },
+  {
+   "key": "hormah",
+   "name": "Hormah",
+   "ko": "호르마",
+   "category": "city",
+   "coords": [
+    34.95828,
+    31.21229
+   ],
+   "label_point": [
+    34.95828,
+    31.21229
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "31.2123N 34.9583E",
+   "confidence": 453,
+   "modern_name": "Tel Masos",
+   "modern_id": "mcd11f7",
+   "openbible_id": "ada25df",
+   "friendly_id": "Hormah",
+   "types": [
+    "settlement"
+   ],
+   "verses": 9,
+   "first_verse": "1Chr.4.30",
+   "alternatives": [
+    {
+     "modern_id": "ma9cf6e",
+     "modern_name": "Tel Malhata",
+     "coords": [
+      35.0258,
+      31.2172
+     ],
+     "score": 92,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"ma9cf6e\">Tel Malhata</modern>"
+    },
+    {
+     "modern_id": "mfa3426",
+     "modern_name": "Tel Halif",
+     "coords": [
+      34.86564,
+      31.38333
+     ],
+     "score": 81,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"mfa3426\">Tel Halif</modern>"
+    },
+    {
+     "modern_id": "m489f67",
+     "modern_name": "Tell esh Sharia",
+     "coords": [
+      34.6816,
+      31.3912
+     ],
+     "score": 67,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"m489f67\">Tell esh Sharia</modern>"
+    },
+    {
+     "modern_id": "ma832c2",
+     "modern_name": "Tel Ira",
+     "coords": [
+      34.9867,
+      31.2328
+     ],
+     "score": 30,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"ma832c2\">Tel Ira</modern>"
+    },
+    {
+     "modern_id": "m14b384",
+     "modern_name": "Shivta",
+     "coords": [
+      34.63,
+      30.88
+     ],
+     "score": 10,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"m14b384\">Shivta</modern>"
+    }
+   ],
+   "rough_boundary": null,
+   "note": "가나안 남부 진입 실패 지점"
+  },
+  {
+   "key": "ezion_geber",
+   "name": "Ezion-geber",
+   "ko": "에시온 게벨",
+   "category": "city",
+   "coords": [
+    34.98026,
+    29.54718
+   ],
+   "label_point": [
+    34.98026,
+    29.54718
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "29.5472N 34.9803E",
+   "confidence": 442,
+   "modern_name": "Tell el Kheleifeh",
+   "modern_id": "mfce9f4",
+   "openbible_id": "a8e53d5",
+   "friendly_id": "Ezion-geber",
+   "types": [
+    "island",
+    "settlement"
+   ],
+   "verses": 7,
+   "first_verse": "1Kgs.22.48",
+   "alternatives": [
+    {
+     "modern_id": "af0ac29",
+     "modern_name": "med32df",
+     "coords": [
+      35.0,
+      29.53068
+     ],
+     "score": 270,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "another name for <ancient id=\"af0ac29\">Elath</ancient>"
+    },
+    {
+     "modern_id": "mb1c0e5",
+     "modern_name": "Jezirat Faraun",
+     "coords": [
+      34.86005,
+      29.46284
+     ],
+     "score": 208,
+     "type": "island",
+     "geometry_id": null,
+     "description": "<modern id=\"mb1c0e5\">Jezirat Faraun</modern>"
+    }
+   ],
+   "rough_boundary": null,
+   "note": "솔로몬의 홍해 항구"
+  },
+  {
+   "key": "punon",
+   "name": "Punon",
+   "ko": "부논",
+   "category": "place",
+   "coords": [
+    35.49365,
+    30.62775
+   ],
+   "label_point": [
+    35.49427,
+    30.62728
+   ],
+   "label_point_method": "polygon representative point",
+   "label_points": null,
+   "lonlat_text": "30.6277N 35.4937E",
+   "confidence": 650,
+   "modern_name": "Khirbet Faynan",
+   "modern_id": "mfed480",
+   "openbible_id": "a9ecc26",
+   "friendly_id": "Punon",
+   "types": [
+    "settlement"
+   ],
+   "verses": 2,
+   "first_verse": "Num.33.42",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "민수기 33장 노정(구리 광산)"
+  },
+  {
+   "key": "oboth",
+   "name": "Oboth",
+   "ko": "오봇",
+   "category": "place",
+   "coords": [
+    35.19,
+    30.61667
+   ],
+   "label_point": [
+    35.19,
+    30.61667
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "30.6167N 35.1900E",
+   "confidence": 205,
+   "modern_name": "Ein Weibeh",
+   "modern_id": "mdc9182",
+   "openbible_id": "a0ef1e1",
+   "friendly_id": "Oboth",
+   "types": [
+    "campsite"
+   ],
+   "verses": 4,
+   "first_verse": "Num.21.10",
+   "alternatives": [
+    {
+     "modern_id": "m27a1e0",
+     "modern_name": "En Hazeva",
+     "coords": [
+      35.2459,
+      30.8087
+     ],
+     "score": 37,
+     "type": "campsite",
+     "geometry_id": null,
+     "description": "<modern id=\"m27a1e0\">En Hazeva</modern>"
+    },
+    {
+     "modern_id": "m507218",
+     "modern_name": "Telah",
+     "coords": [
+      35.41082,
+      30.82991
+     ],
+     "score": 17,
+     "type": "campsite",
+     "geometry_id": null,
+     "description": "<modern id=\"m507218\">Telah</modern>"
+    },
+    {
+     "modern_id": "m8f0036",
+     "modern_name": "Gharandal",
+     "coords": [
+      35.65508,
+      30.71507
+     ],
+     "score": 10,
+     "type": "campsite",
+     "geometry_id": null,
+     "description": "<modern id=\"m8f0036\">Gharandal</modern>"
+    }
+   ],
+   "rough_boundary": null,
+   "note": "민수기 33장 노정"
+  },
+  {
+   "key": "shittim",
+   "name": "Shittim",
+   "ko": "싯딤",
+   "category": "place",
+   "coords": [
+    35.67368,
+    31.84018
+   ],
+   "label_point": [
+    35.6742,
+    31.8405
+   ],
+   "label_point_method": "polygon representative point",
+   "label_points": null,
+   "lonlat_text": "31.8402N 35.6737E",
+   "confidence": 622,
+   "modern_name": "Tall el Hammam",
+   "modern_id": "m37a078",
+   "openbible_id": "af64fb3",
+   "friendly_id": "Shittim",
+   "types": [
+    "campsite"
+   ],
+   "verses": 5,
+   "first_verse": "Hos.5.2",
+   "alternatives": [
+    {
+     "modern_id": "m11a95b",
+     "modern_name": "Tall Kafrayn",
+     "coords": [
+      35.65296,
+      31.85055
+     ],
+     "score": 166,
+     "type": "campsite",
+     "geometry_id": null,
+     "description": "<modern id=\"m11a95b\">Tall Kafrayn</modern>"
+    },
+    {
+     "modern_id": "m4f87fb",
+     "modern_name": "Tell Matabi",
+     "coords": [
+      35.68404,
+      31.84161
+     ],
+     "score": 24,
+     "type": "campsite",
+     "geometry_id": null,
+     "description": "<modern id=\"m4f87fb\">Tell Matabi</modern>"
+    }
+   ],
+   "rough_boundary": null,
+   "note": "요단 동편 마지막 야영지"
+  },
+  {
+   "key": "beth_jeshimoth",
+   "name": "Beth-jeshimoth",
+   "ko": "벧여시못",
+   "category": "place",
+   "coords": [
+    35.62125,
+    31.78255
+   ],
+   "label_point": [
+    35.62125,
+    31.78255
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "31.7826N 35.6213E",
+   "confidence": 678,
+   "modern_name": "Tell Azeimeh",
+   "modern_id": "mcf8dbb",
+   "openbible_id": "a30f37b",
+   "friendly_id": "Beth-jeshimoth",
+   "types": [
+    "settlement"
+   ],
+   "verses": 4,
+   "first_verse": "Ezek.25.9",
+   "alternatives": [
+    {
+     "modern_id": "m40c3db",
+     "modern_name": "Khirbet Suweimeh",
+     "coords": [
+      35.56333,
+      31.79355
+     ],
+     "score": 10,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"m40c3db\">Khirbet Suweimeh</modern>"
+    }
+   ],
+   "rough_boundary": null,
+   "note": "모압 평지"
+  },
+  {
+   "key": "jericho_1",
+   "name": "Jericho 1",
+   "ko": "여리고",
+   "category": "city",
+   "coords": [
+    35.44456,
+    31.87172
+   ],
+   "label_point": [
+    35.44456,
+    31.87172
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "31.8717N 35.4446E",
+   "confidence": 500,
+   "modern_name": "Tell es Sultan",
+   "modern_id": "m95349d",
+   "openbible_id": "a231f80",
+   "friendly_id": "Jericho 1",
+   "types": [
+    "settlement"
+   ],
+   "verses": 63,
+   "first_verse": "1Chr.19.5",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "텔 에스술탄"
+  },
+  {
+   "key": "ai_1",
+   "name": "Ai 1",
+   "ko": "아이",
+   "category": "city",
+   "coords": [
+    35.26111,
+    31.91694
+   ],
+   "label_point": [
+    35.26111,
+    31.91694
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "31.9169N 35.2611E",
+   "confidence": 765,
+   "modern_name": "Et Tell",
+   "modern_id": "m902bcf",
+   "openbible_id": "a7e13e1",
+   "friendly_id": "Ai 1",
+   "types": [
+    "settlement"
+   ],
+   "verses": 32,
+   "first_verse": "Gen.12.8",
+   "alternatives": [
+    {
+     "modern_id": "maeb1dc",
+     "modern_name": "Khirbet el Maqatir",
+     "coords": [
+      35.2496,
+      31.91476
+     ],
+     "score": 67,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"maeb1dc\">Khirbet el Maqatir</modern>"
+    },
+    {
+     "modern_id": "m3b3ebc",
+     "modern_name": "Khirbet Nisieh",
+     "coords": [
+      35.22862,
+      31.89751
+     ],
+     "score": 47,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"m3b3ebc\">Khirbet Nisieh</modern>"
+    },
+    {
+     "modern_id": "ma056cd",
+     "modern_name": "Khirbet Haiyan",
+     "coords": [
+      35.27038,
+      31.90517
+     ],
+     "score": 10,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"ma056cd\">Khirbet Haiyan</modern>"
+    },
+    {
+     "modern_id": "ma3d35b",
+     "modern_name": "Khirbet Ibn Baraq",
+     "coords": [
+      35.2464,
+      31.9125
+     ],
+     "score": 10,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"ma3d35b\">Khirbet Ibn Baraq</modern>"
+    }
+   ],
+   "rough_boundary": null,
+   "note": "여호수아의 두 번째 공략지(에텔)"
+  },
+  {
+   "key": "jerusalem",
+   "name": "Jerusalem",
+   "ko": "예루살렘",
+   "category": "city",
+   "coords": [
+    35.23417,
+    31.77667
+   ],
+   "label_point": [
+    35.23417,
+    31.77667
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "31.7767N 35.2342E",
+   "confidence": 500,
+   "modern_name": "Jerusalem",
+   "modern_id": "m66c5b8",
+   "openbible_id": "a15257a",
+   "friendly_id": "Jerusalem",
+   "types": [
+    "settlement"
+   ],
+   "verses": 955,
+   "first_verse": "1Chr.11.4",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "성경 955구절 — 시리즈 고정 앵커"
+  },
+  {
+   "key": "bethlehem",
+   "name": "Bethlehem 1",
+   "ko": "베들레헴",
+   "category": "city",
+   "coords": [
+    35.20764,
+    31.70431
+   ],
+   "label_point": [
+    35.20764,
+    31.70431
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "31.7043N 35.2076E",
+   "confidence": 500,
+   "modern_name": "Bethlehem",
+   "modern_id": "m9b8daa",
+   "openbible_id": "a112427",
+   "friendly_id": "Bethlehem 1",
+   "types": [
+    "settlement"
+   ],
+   "verses": 52,
+   "first_verse": "1Chr.11.16",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "다윗·예수의 고향"
+  },
+  {
+   "key": "bethlehem_zeb",
+   "name": "Bethlehem 2",
+   "ko": "베들레헴(스불론)",
+   "category": "city",
+   "coords": [
+    35.18556,
+    32.73481
+   ],
+   "label_point": [
+    35.18556,
+    32.73481
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "32.7348N 35.1856E",
+   "confidence": 500,
+   "modern_name": "Beit Lahm",
+   "modern_id": "ma3ac8b",
+   "openbible_id": "a308715",
+   "friendly_id": "Bethlehem 2",
+   "types": [
+    "settlement"
+   ],
+   "verses": 1,
+   "first_verse": "Josh.19.15",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "스불론 지파 성읍(Josh.19.15)"
+  },
+  {
+   "key": "mount_tabor",
+   "name": "Mount Tabor",
+   "ko": "다볼산",
+   "category": "mountain",
+   "coords": [
+    35.39292,
+    32.68625
+   ],
+   "label_point": [
+    35.39292,
+    32.68625
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "32.6863N 35.3929E",
+   "confidence": 500,
+   "modern_name": "Jebel et Tur",
+   "modern_id": "m8e169f",
+   "openbible_id": "acd63ee",
+   "friendly_id": "Mount Tabor",
+   "types": [
+    "mountain"
+   ],
+   "verses": 9,
+   "first_verse": "Hos.5.1",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "드보라·바락, 잇사갈/스불론 경계"
+  },
+  {
+   "key": "nazareth",
+   "name": "Nazareth",
+   "ko": "나사렛",
+   "category": "city",
+   "coords": [
+    35.29769,
+    32.70214
+   ],
+   "label_point": [
+    35.29769,
+    32.70214
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "32.7021N 35.2977E",
+   "confidence": 500,
+   "modern_name": "Nazareth",
+   "modern_id": "mb3f688",
+   "openbible_id": "af5884f",
+   "friendly_id": "Nazareth",
+   "types": [
+    "settlement"
+   ],
+   "verses": 32,
+   "first_verse": "Acts.10.38",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": ""
+  },
+  {
+   "key": "capernaum",
+   "name": "Capernaum",
+   "ko": "가버나움",
+   "category": "city",
+   "coords": [
+    35.575,
+    32.88111
+   ],
+   "label_point": [
+    35.575,
+    32.88111
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "32.8811N 35.5750E",
+   "confidence": 860,
+   "modern_name": "Tell Hum",
+   "modern_id": "m66efd0",
+   "openbible_id": "af2161c",
+   "friendly_id": "Capernaum",
+   "types": [
+    "settlement"
+   ],
+   "verses": 18,
+   "first_verse": "John.2.12",
+   "alternatives": [
+    {
+     "modern_id": "m51f0e2",
+     "modern_name": "Khirbet Minyeh",
+     "coords": [
+      35.53611,
+      32.86472
+     ],
+     "score": 0,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"m51f0e2\">Khirbet Minyeh</modern>"
+    }
+   ],
+   "rough_boundary": null,
+   "note": "갈릴리 사역 중심"
+  },
+  {
+   "key": "chorazin",
+   "name": "Chorazin",
+   "ko": "고라신",
+   "category": "city",
+   "coords": [
+    35.56389,
+    32.91139
+   ],
+   "label_point": [
+    35.56389,
+    32.91139
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "32.9114N 35.5639E",
+   "confidence": 701,
+   "modern_name": "Khirbet Karraza",
+   "modern_id": "m4e5f05",
+   "openbible_id": "a593a48",
+   "friendly_id": "Chorazin",
+   "types": [
+    "settlement"
+   ],
+   "verses": 2,
+   "first_verse": "Luke.10.13",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": ""
+  },
+  {
+   "key": "bethsaida",
+   "name": "Bethsaida 1",
+   "ko": "벳새다",
+   "category": "city",
+   "coords": [
+    35.63096,
+    32.91038
+   ],
+   "label_point": [
+    35.63096,
+    32.91038
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "32.9104N 35.6310E",
+   "confidence": 330,
+   "modern_name": "At Tell",
+   "modern_id": "m1ec77e",
+   "openbible_id": "a91b732",
+   "friendly_id": "Bethsaida 1",
+   "types": [
+    "settlement"
+   ],
+   "verses": 4,
+   "first_verse": "John.1.44",
+   "alternatives": [
+    {
+     "modern_id": "m00b3ac",
+     "modern_name": "Al Araj",
+     "coords": [
+      35.619,
+      32.89353
+     ],
+     "score": 283,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"m00b3ac\">Al Araj</modern>"
+    },
+    {
+     "modern_id": "mbbfbf9",
+     "modern_name": "Tabgha",
+     "coords": [
+      35.54897,
+      32.87366
+     ],
+     "score": 30,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"mbbfbf9\">Tabgha</modern>"
+    },
+    {
+     "modern_id": "mc1b445",
+     "modern_name": "El Mess’adiyye",
+     "coords": [
+      35.63077,
+      32.88422
+     ],
+     "score": 20,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"mc1b445\">El Mess’adiyye</modern>"
+    }
+   ],
+   "rough_boundary": null,
+   "note": "빌립·안드레의 고향"
+  },
+  {
+   "key": "tiberias",
+   "name": "Tiberias",
+   "ko": "디베랴",
+   "category": "city",
+   "coords": [
+    35.54417,
+    32.77361
+   ],
+   "label_point": [
+    35.54417,
+    32.77361
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "32.7736N 35.5442E",
+   "confidence": 500,
+   "modern_name": "Tiberias",
+   "modern_id": "mc8c3f1",
+   "openbible_id": "ac9adc9",
+   "friendly_id": "Tiberias",
+   "types": [
+    "settlement"
+   ],
+   "verses": 1,
+   "first_verse": "John.6.23",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": ""
+  },
+  {
+   "key": "magdala",
+   "name": "Magdala",
+   "ko": "막달라",
+   "category": "city",
+   "coords": [
+    35.51355,
+    32.82707
+   ],
+   "label_point": [
+    35.51355,
+    32.82707
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "32.8271N 35.5136E",
+   "confidence": 500,
+   "modern_name": "Majdal",
+   "modern_id": "m516e72",
+   "openbible_id": "af75e9e",
+   "friendly_id": "Magdala",
+   "types": [
+    "settlement"
+   ],
+   "verses": 0,
+   "first_verse": null,
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "막달라 마리아"
+  },
+  {
+   "key": "gennesaret",
+   "name": "Gennesaret",
+   "ko": "겐네사렛",
+   "category": "place",
+   "coords": [
+    35.50722,
+    32.86056
+   ],
+   "label_point": [
+    35.51197,
+    32.83749
+   ],
+   "label_point_method": "polygon representative point",
+   "label_points": null,
+   "lonlat_text": "32.8606N 35.5072E",
+   "confidence": 500,
+   "modern_name": "El Ghuweir",
+   "modern_id": "m6ee789",
+   "openbible_id": "a7de69e",
+   "friendly_id": "Gennesaret",
+   "types": [
+    "region"
+   ],
+   "verses": 3,
+   "first_verse": "Luke.5.1",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "갈릴리 호서안 평야"
+  },
+  {
+   "key": "chinnereth",
+   "name": "Chinnereth",
+   "ko": "긴네렛",
+   "category": "city",
+   "coords": [
+    35.53833,
+    32.86944
+   ],
+   "label_point": [
+    35.53833,
+    32.86944
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "32.8694N 35.5383E",
+   "confidence": 678,
+   "modern_name": "Tel Kinrot",
+   "modern_id": "ma29c5f",
+   "openbible_id": "a2bb265",
+   "friendly_id": "Chinnereth",
+   "types": [
+    "body of water",
+    "settlement"
+   ],
+   "verses": 4,
+   "first_verse": "1Kgs.15.20",
+   "alternatives": [
+    {
+     "modern_id": "a562fcc",
+     "modern_name": "m0438ff",
+     "coords": [
+      35.59003,
+      32.81891
+     ],
+     "score": 270,
+     "type": "body of water",
+     "geometry_id": null,
+     "description": "another name for the <ancient id=\"a562fcc\">Sea of Galilee</ancient>"
+    }
+   ],
+   "rough_boundary": null,
+   "note": "갈릴리 호 북서안"
+  },
+  {
+   "key": "sychar",
+   "name": "Sychar",
+   "ko": "수가",
+   "category": "city",
+   "coords": [
+    35.28194,
+    32.21361
+   ],
+   "label_point": [
+    35.28194,
+    32.21361
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "32.2136N 35.2819E",
+   "confidence": 377,
+   "modern_name": "m657590",
+   "modern_id": "adf74d4",
+   "openbible_id": "a27b472",
+   "friendly_id": "Sychar",
+   "types": [
+    "settlement"
+   ],
+   "verses": 1,
+   "first_verse": "John.4.5",
+   "alternatives": [
+    {
+     "modern_id": "mb04b16",
+     "modern_name": "Askar",
+     "coords": [
+      35.28897,
+      32.21776
+     ],
+     "score": 355,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"mb04b16\">Askar</modern>"
+    }
+   ],
+   "rough_boundary": null,
+   "note": "사마리아 여인 우물"
+  },
+  {
+   "key": "shechem",
+   "name": "Shechem",
+   "ko": "세겜",
+   "category": "city",
+   "coords": [
+    35.28194,
+    32.21361
+   ],
+   "label_point": [
+    35.28194,
+    32.21361
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "32.2136N 35.2819E",
+   "confidence": 500,
+   "modern_name": "Tell Balatah",
+   "modern_id": "m657590",
+   "openbible_id": "adf74d4",
+   "friendly_id": "Shechem",
+   "types": [
+    "settlement"
+   ],
+   "verses": 45,
+   "first_verse": "1Chr.6.67",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "텔 발라타, 북왕국 첫 수도"
+  },
+  {
+   "key": "shiloh",
+   "name": "Shiloh",
+   "ko": "실로",
+   "category": "city",
+   "coords": [
+    35.28954,
+    32.0557
+   ],
+   "label_point": [
+    35.28954,
+    32.0557
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "32.0557N 35.2895E",
+   "confidence": 500,
+   "modern_name": "Khirbet Seilun",
+   "modern_id": "m12f296",
+   "openbible_id": "aa4680a",
+   "friendly_id": "Shiloh",
+   "types": [
+    "settlement"
+   ],
+   "verses": 37,
+   "first_verse": "1Kgs.11.29",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "성막이 있던 곳"
+  },
+  {
+   "key": "bethel_1",
+   "name": "Bethel 1",
+   "ko": "벧엘",
+   "category": "city",
+   "coords": [
+    35.24139,
+    31.92278
+   ],
+   "label_point": [
+    35.24139,
+    31.92278
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "31.9228N 35.2414E",
+   "confidence": 965,
+   "modern_name": "Beitin",
+   "modern_id": "me58522",
+   "openbible_id": "a64f355",
+   "friendly_id": "Bethel 1",
+   "types": [
+    "settlement"
+   ],
+   "verses": 69,
+   "first_verse": "1Chr.7.28",
+   "alternatives": [
+    {
+     "modern_id": "mebe332",
+     "modern_name": "Al Bira",
+     "coords": [
+      35.21496,
+      31.90514
+     ],
+     "score": 91,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"mebe332\">Al Bira</modern>"
+    },
+    {
+     "modern_id": "m26f59b",
+     "modern_name": "Burj Beitin",
+     "coords": [
+      35.24548,
+      31.92187
+     ],
+     "score": 10,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"m26f59b\">Burj Beitin</modern>"
+    }
+   ],
+   "rough_boundary": null,
+   "note": "야곱의 사다리, 여로보암의 금송아지"
+  },
+  {
+   "key": "gibeon",
+   "name": "Gibeon",
+   "ko": "기브온",
+   "category": "city",
+   "coords": [
+    35.18335,
+    31.84745
+   ],
+   "label_point": [
+    35.18335,
+    31.84745
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "31.8474N 35.1833E",
+   "confidence": 1015,
+   "modern_name": "El Jib",
+   "modern_id": "mf55105",
+   "openbible_id": "aede336",
+   "friendly_id": "Gibeon",
+   "types": [
+    "settlement"
+   ],
+   "verses": 39,
+   "first_verse": "1Chr.12.4",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "여호수아의 기브온 조약"
+  },
+  {
+   "key": "mizpah_3",
+   "name": "Mizpah 3",
+   "ko": "미스바",
+   "category": "city",
+   "coords": [
+    35.21642,
+    31.88514
+   ],
+   "label_point": [
+    35.21642,
+    31.88514
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "31.8851N 35.2164E",
+   "confidence": 887,
+   "modern_name": "Tell en Nasbeh",
+   "modern_id": "mfe37a0",
+   "openbible_id": "a736f6c",
+   "friendly_id": "Mizpah 3",
+   "types": [
+    "settlement"
+   ],
+   "verses": 32,
+   "first_verse": "1Kgs.15.22",
+   "alternatives": [
+    {
+     "modern_id": "m17b4ff",
+     "modern_name": "Nabi Samwil",
+     "coords": [
+      35.18015,
+      31.83273
+     ],
+     "score": 118,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"m17b4ff\">Nabi Samwil</modern>"
+    }
+   ],
+   "rough_boundary": null,
+   "note": "텔 엔나스베, 사사·사울 시대 집회지"
+  },
+  {
+   "key": "hebron",
+   "name": "Hebron",
+   "ko": "헤브론",
+   "category": "city",
+   "coords": [
+    35.10222,
+    31.52509
+   ],
+   "label_point": [
+    35.10222,
+    31.52509
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "31.5251N 35.1022E",
+   "confidence": 500,
+   "modern_name": "Tel Rumeida",
+   "modern_id": "m86f941",
+   "openbible_id": "a85151a",
+   "friendly_id": "Hebron",
+   "types": [
+    "settlement"
+   ],
+   "verses": 62,
+   "first_verse": "1Chr.11.1",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "족장 매장지, 다윗의 첫 수도"
+  },
+  {
+   "key": "adullam",
+   "name": "Adullam",
+   "ko": "아둘람",
+   "category": "place",
+   "coords": [
+    35.00167,
+    31.65167
+   ],
+   "label_point": [
+    35.00167,
+    31.65167
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "31.6517N 35.0017E",
+   "confidence": 792,
+   "modern_name": "Khirbet esh Sheikh Madhkur",
+   "modern_id": "m2d769d",
+   "openbible_id": "af82614",
+   "friendly_id": "Adullam",
+   "types": [
+    "settlement"
+   ],
+   "verses": 9,
+   "first_verse": "1Chr.11.15",
+   "alternatives": [
+    {
+     "modern_id": "m28e80a",
+     "modern_name": "Khirbet Id el Minya",
+     "coords": [
+      35.00389,
+      31.655
+     ],
+     "score": -10,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"m28e80a\">Khirbet Id el Minya</modern>"
+    }
+   ],
+   "rough_boundary": null,
+   "note": "다윗의 피난 동굴"
+  },
+  {
+   "key": "debir_1",
+   "name": "Debir 1",
+   "ko": "드빌",
+   "category": "city",
+   "coords": [
+    35.01485,
+    31.43209
+   ],
+   "label_point": [
+    35.01485,
+    31.43209
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "31.4321N 35.0149E",
+   "confidence": 610,
+   "modern_name": "Khirbet Rabud",
+   "modern_id": "ma06d55",
+   "openbible_id": "ad2048e",
+   "friendly_id": "Debir 1",
+   "types": [
+    "settlement"
+   ],
+   "verses": 11,
+   "first_verse": "1Chr.6.58",
+   "alternatives": [
+    {
+     "modern_id": "m6cb30d",
+     "modern_name": "Tell Beit Mirsim",
+     "coords": [
+      34.9098,
+      31.4558
+     ],
+     "score": 88,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"m6cb30d\">Tell Beit Mirsim</modern>"
+    },
+    {
+     "modern_id": "md6ea3b",
+     "modern_name": "Khirbet Tarrama",
+     "coords": [
+      35.03264,
+      31.47857
+     ],
+     "score": 47,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"md6ea3b\">Khirbet Tarrama</modern>"
+    }
+   ],
+   "rough_boundary": null,
+   "note": ""
+  },
+  {
+   "key": "lachish",
+   "name": "Lachish",
+   "ko": "라기스",
+   "category": "city",
+   "coords": [
+    34.84917,
+    31.56528
+   ],
+   "label_point": [
+    34.84917,
+    31.56528
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "31.5653N 34.8492E",
+   "confidence": 500,
+   "modern_name": "Tell ed Duweir",
+   "modern_id": "m31bdd9",
+   "openbible_id": "a3cc590",
+   "friendly_id": "Lachish",
+   "types": [
+    "settlement"
+   ],
+   "verses": 22,
+   "first_verse": "2Chr.11.9",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "산헤립의 공성(701 BC)"
+  },
+  {
+   "key": "beersheba_1",
+   "name": "Beersheba 1",
+   "ko": "브엘세바",
+   "category": "city",
+   "coords": [
+    34.84083,
+    31.24472
+   ],
+   "label_point": [
+    34.84083,
+    31.24472
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "31.2447N 34.8408E",
+   "confidence": 833,
+   "modern_name": "Tel Beer Sheva",
+   "modern_id": "m392188",
+   "openbible_id": "ad2f6c2",
+   "friendly_id": "Beersheba 1",
+   "types": [
+    "settlement"
+   ],
+   "verses": 23,
+   "first_verse": "1Chr.21.2",
+   "alternatives": [
+    {
+     "modern_id": "m14a95e",
+     "modern_name": "Bir es Seba",
+     "coords": [
+      34.79308,
+      31.23722
+     ],
+     "score": 10,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"m14a95e\">Bir es Seba</modern>"
+    }
+   ],
+   "rough_boundary": null,
+   "note": "남방 경계의 기준점"
+  },
+  {
+   "key": "ziklag",
+   "name": "Ziklag",
+   "ko": "시글락",
+   "category": "city",
+   "coords": [
+    34.6816,
+    31.3912
+   ],
+   "label_point": [
+    34.6816,
+    31.3912
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "31.3912N 34.6816E",
+   "confidence": 524,
+   "modern_name": "Tell esh Sharia",
+   "modern_id": "m489f67",
+   "openbible_id": "a0ed7ff",
+   "friendly_id": "Ziklag",
+   "types": [
+    "settlement"
+   ],
+   "verses": 13,
+   "first_verse": "1Chr.12.1",
+   "alternatives": [
+    {
+     "modern_id": "mfa3426",
+     "modern_name": "Tel Halif",
+     "coords": [
+      34.86564,
+      31.38333
+     ],
+     "score": 191,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"mfa3426\">Tel Halif</modern>"
+    },
+    {
+     "modern_id": "m392188",
+     "modern_name": "Tel Beer Sheva",
+     "coords": [
+      34.84083,
+      31.24472
+     ],
+     "score": 54,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"m392188\">Tel Beer Sheva</modern>"
+    },
+    {
+     "modern_id": "me06e95",
+     "modern_name": "Khirbet Zuheiliqah",
+     "coords": [
+      34.6452,
+      31.438
+     ],
+     "score": 17,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"me06e95\">Khirbet Zuheiliqah</modern>"
+    },
+    {
+     "modern_id": "m020ed9",
+     "modern_name": "Khirbet a Ra’i",
+     "coords": [
+      34.81928,
+      31.59099
+     ],
+     "score": 17,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"m020ed9\">Khirbet a Ra’i</modern>"
+    },
+    {
+     "modern_id": "maaf3b2",
+     "modern_name": "Tel Haror",
+     "coords": [
+      34.6065,
+      31.3821
+     ],
+     "score": 17,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"maaf3b2\">Tel Haror</modern>"
+    }
+   ],
+   "rough_boundary": null,
+   "note": "다윗의 블레셋 봉신 시절 근거지"
+  },
+  {
+   "key": "arad_1",
+   "name": "Arad 1",
+   "ko": "아랏",
+   "category": "city",
+   "coords": [
+    35.0258,
+    31.2172
+   ],
+   "label_point": [
+    35.0258,
+    31.2172
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "31.2172N 35.0258E",
+   "confidence": 360,
+   "modern_name": "Tel Malhata",
+   "modern_id": "ma9cf6e",
+   "openbible_id": "abc358b",
+   "friendly_id": "Arad 1",
+   "types": [
+    "settlement"
+   ],
+   "verses": 3,
+   "first_verse": "Josh.12.14",
+   "alternatives": [
+    {
+     "modern_id": "mdabd6c",
+     "modern_name": "Tel Arad",
+     "coords": [
+      35.125,
+      31.28083
+     ],
+     "score": 355,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"mdabd6c\">Tel Arad</modern>"
+    },
+    {
+     "modern_id": "mcd11f7",
+     "modern_name": "Tel Masos",
+     "coords": [
+      34.95828,
+      31.21229
+     ],
+     "score": 27,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"mcd11f7\">Tel Masos</modern>"
+    }
+   ],
+   "rough_boundary": null,
+   "note": "남방 유다 성읍"
+  },
+  {
+   "key": "gaza",
+   "name": "Gaza",
+   "ko": "가자",
+   "category": "city",
+   "coords": [
+    34.4644,
+    31.504
+   ],
+   "label_point": [
+    34.4644,
+    31.504
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "31.5040N 34.4644E",
+   "confidence": 500,
+   "modern_name": "Tell Harube",
+   "modern_id": "mb5cfe4",
+   "openbible_id": "aa8edd2",
+   "friendly_id": "Gaza",
+   "types": [
+    "settlement"
+   ],
+   "verses": 22,
+   "first_verse": "1Kgs.4.24",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "블레셋 5도시 남단"
+  },
+  {
+   "key": "ashkelon",
+   "name": "Ashkelon",
+   "ko": "아스글론",
+   "category": "city",
+   "coords": [
+    34.54583,
+    31.66389
+   ],
+   "label_point": [
+    34.54583,
+    31.66389
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "31.6639N 34.5458E",
+   "confidence": 500,
+   "modern_name": "Tel Ashkelon",
+   "modern_id": "m0a9529",
+   "openbible_id": "ac87d4c",
+   "friendly_id": "Ashkelon",
+   "types": [
+    "settlement"
+   ],
+   "verses": 12,
+   "first_verse": "1Sam.6.17",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "블레셋 5도시"
+  },
+  {
+   "key": "ekron",
+   "name": "Ekron",
+   "ko": "에그론",
+   "category": "city",
+   "coords": [
+    34.85194,
+    31.7775
+   ],
+   "label_point": [
+    34.85194,
+    31.7775
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "31.7775N 34.8519E",
+   "confidence": 500,
+   "modern_name": "Tel Miqne",
+   "modern_id": "ma2bedf",
+   "openbible_id": "a3fc47a",
+   "friendly_id": "Ekron",
+   "types": [
+    "settlement"
+   ],
+   "verses": 20,
+   "first_verse": "1Sam.17.52",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "블레셋 5도시(텔 미크네)"
+  },
+  {
+   "key": "gath_1",
+   "name": "Gath 1",
+   "ko": "가드",
+   "category": "city",
+   "coords": [
+    34.84694,
+    31.69972
+   ],
+   "label_point": [
+    34.84694,
+    31.69972
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "31.6997N 34.8469E",
+   "confidence": 622,
+   "modern_name": "Tell es Safi",
+   "modern_id": "m28d167",
+   "openbible_id": "a18873f",
+   "friendly_id": "Gath 1",
+   "types": [
+    "settlement"
+   ],
+   "verses": 38,
+   "first_verse": "1Chr.18.1",
+   "alternatives": [
+    {
+     "modern_id": "m489f67",
+     "modern_name": "Tell esh Sharia",
+     "coords": [
+      34.6816,
+      31.3912
+     ],
+     "score": 54,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"m489f67\">Tell esh Sharia</modern>"
+    },
+    {
+     "modern_id": "m666a45",
+     "modern_name": "Ras Abu Hamid",
+     "coords": [
+      34.88994,
+      31.90302
+     ],
+     "score": 17,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"m666a45\">Ras Abu Hamid</modern>"
+    },
+    {
+     "modern_id": "maaf3b2",
+     "modern_name": "Tel Haror",
+     "coords": [
+      34.6065,
+      31.3821
+     ],
+     "score": -10,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"maaf3b2\">Tel Haror</modern>"
+    },
+    {
+     "modern_id": "m79536a",
+     "modern_name": "Tel Nagila",
+     "coords": [
+      34.7583,
+      31.50259
+     ],
+     "score": -19,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"m79536a\">Tel Nagila</modern>"
+    },
+    {
+     "modern_id": "mc8e6e1",
+     "modern_name": "Tel Erani",
+     "coords": [
+      34.78622,
+      31.61209
+     ],
+     "score": -29,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"mc8e6e1\">Tel Erani</modern>"
+    }
+   ],
+   "rough_boundary": null,
+   "note": "골리앗의 고향(텔 에스사피)"
+  },
+  {
+   "key": "ashdod",
+   "name": "Ashdod",
+   "ko": "아스돗",
+   "category": "city",
+   "coords": [
+    34.6578,
+    31.7572
+   ],
+   "label_point": [
+    34.6578,
+    31.7572
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "31.7572N 34.6578E",
+   "confidence": 500,
+   "modern_name": "Tel Ashdod",
+   "modern_id": "mf32c7d",
+   "openbible_id": "a30c937",
+   "friendly_id": "Ashdod",
+   "types": [
+    "settlement"
+   ],
+   "verses": 21,
+   "first_verse": "1Sam.5.1",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "블레셋 5도시"
+  },
+  {
+   "key": "joppa",
+   "name": "Joppa",
+   "ko": "욥바",
+   "category": "city",
+   "coords": [
+    34.75304,
+    32.05448
+   ],
+   "label_point": [
+    34.75304,
+    32.05448
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "32.0545N 34.7530E",
+   "confidence": 500,
+   "modern_name": "Jaffa",
+   "modern_id": "mcb49f3",
+   "openbible_id": "ae023a9",
+   "friendly_id": "Joppa",
+   "types": [
+    "settlement"
+   ],
+   "verses": 14,
+   "first_verse": "2Chr.2.16",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "솔로몬 성전 목재 하역, 베드로의 환상"
+  },
+  {
+   "key": "zorah",
+   "name": "Zorah",
+   "ko": "소라",
+   "category": "city",
+   "coords": [
+    34.98529,
+    31.77399
+   ],
+   "label_point": [
+    34.98529,
+    31.77399
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "31.7740N 34.9853E",
+   "confidence": 856,
+   "modern_name": "Tel Tzora",
+   "modern_id": "m3c1506",
+   "openbible_id": "a08174b",
+   "friendly_id": "Zorah",
+   "types": [
+    "settlement"
+   ],
+   "verses": 11,
+   "first_verse": "1Chr.2.53",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "삼손의 고향(단 지파)"
+  },
+  {
+   "key": "aijalon_1",
+   "name": "Aijalon 1",
+   "ko": "아얄론",
+   "category": "city",
+   "coords": [
+    35.02361,
+    31.84111
+   ],
+   "label_point": [
+    35.02361,
+    31.84111
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "31.8411N 35.0236E",
+   "confidence": 705,
+   "modern_name": "Yalo",
+   "modern_id": "m574ccc",
+   "openbible_id": "a1c600b",
+   "friendly_id": "Aijalon 1",
+   "types": [
+    "settlement"
+   ],
+   "verses": 8,
+   "first_verse": "1Chr.6.69",
+   "alternatives": [
+    {
+     "modern_id": "m64cdb6",
+     "modern_name": "Tell el Kokah",
+     "coords": [
+      35.0263,
+      31.8401
+     ],
+     "score": 117,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"m64cdb6\">Tell el Kokah</modern>"
+    },
+    {
+     "modern_id": "ma056cd",
+     "modern_name": "Khirbet Haiyan",
+     "coords": [
+      35.27038,
+      31.90517
+     ],
+     "score": -10,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"ma056cd\">Khirbet Haiyan</modern>"
+    }
+   ],
+   "rough_boundary": null,
+   "note": "여호수아의 태양 정지"
+  },
+  {
+   "key": "timnah_1",
+   "name": "Timnah 1",
+   "ko": "딤나",
+   "category": "city",
+   "coords": [
+    34.9103,
+    31.78483
+   ],
+   "label_point": [
+    34.9103,
+    31.78483
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "31.7848N 34.9103E",
+   "confidence": 633,
+   "modern_name": "Tel Batash",
+   "modern_id": "mc7f587",
+   "openbible_id": "a21f909",
+   "friendly_id": "Timnah 1",
+   "types": [
+    "settlement"
+   ],
+   "verses": 9,
+   "first_verse": "2Chr.28.18",
+   "alternatives": [
+    {
+     "modern_id": "m0e5df3",
+     "modern_name": "Horbat Timna",
+     "coords": [
+      34.93542,
+      31.74304
+     ],
+     "score": 139,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"m0e5df3\">Horbat Timna</modern>"
+    }
+   ],
+   "rough_boundary": null,
+   "note": "삼손의 신부"
+  },
+  {
+   "key": "gezer",
+   "name": "Gezer",
+   "ko": "게셀",
+   "category": "city",
+   "coords": [
+    34.91917,
+    31.85917
+   ],
+   "label_point": [
+    34.91917,
+    31.85917
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "31.8592N 34.9192E",
+   "confidence": 948,
+   "modern_name": "Tel Gezer",
+   "modern_id": "mcd1a5c",
+   "openbible_id": "aed6538",
+   "friendly_id": "Gezer",
+   "types": [
+    "settlement"
+   ],
+   "verses": 14,
+   "first_verse": "1Chr.14.16",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "레위 성읍, 솔로몬의 성벽"
+  },
+  {
+   "key": "dan",
+   "name": "Dan",
+   "ko": "단",
+   "category": "city",
+   "coords": [
+    35.652,
+    33.249
+   ],
+   "label_point": [
+    35.652,
+    33.249
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "33.2490N 35.6520E",
+   "confidence": 500,
+   "modern_name": "Tel Dan",
+   "modern_id": "mb61c67",
+   "openbible_id": "a513646",
+   "friendly_id": "Dan",
+   "types": [
+    "settlement"
+   ],
+   "verses": 25,
+   "first_verse": "1Chr.21.2",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "텔 단 — 북방 경계, 여로보암의 금송아지"
+  },
+  {
+   "key": "hazor_1",
+   "name": "Hazor 1",
+   "ko": "하솔",
+   "category": "city",
+   "coords": [
+    35.56917,
+    33.01833
+   ],
+   "label_point": [
+    35.56917,
+    33.01833
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "33.0183N 35.5692E",
+   "confidence": 970,
+   "modern_name": "Tel Hazor",
+   "modern_id": "m6429cf",
+   "openbible_id": "a6f33c5",
+   "friendly_id": "Hazor 1",
+   "types": [
+    "settlement"
+   ],
+   "verses": 11,
+   "first_verse": "1Kgs.9.15",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "가나안 북부 최대 성읍"
+  },
+  {
+   "key": "kedesh_1",
+   "name": "Kedesh 1",
+   "ko": "게데스",
+   "category": "city",
+   "coords": [
+    35.52952,
+    33.11164
+   ],
+   "label_point": [
+    35.52952,
+    33.11164
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "33.1116N 35.5295E",
+   "confidence": 560,
+   "modern_name": "Tel Kedesh",
+   "modern_id": "m48684e",
+   "openbible_id": "a321cb8",
+   "friendly_id": "Kedesh 1",
+   "types": [
+    "settlement"
+   ],
+   "verses": 4,
+   "first_verse": "1Chr.6.76",
+   "alternatives": [
+    {
+     "modern_id": "a48191b",
+     "modern_name": "m946fef",
+     "coords": [
+      35.55555,
+      32.735
+     ],
+     "score": 252,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "another name for <ancient id=\"a48191b\">Kedesh-naphtali</ancient>"
+    },
+    {
+     "modern_id": "adb5ae4",
+     "modern_name": "m81b743",
+     "coords": [
+      35.39306,
+      32.66139
+     ],
+     "score": 181,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "another name for <ancient id=\"adb5ae4\">Kedesh 3</ancient>"
+    },
+    {
+     "modern_id": "m12c649",
+     "modern_name": "Tell Abu Qedeis",
+     "coords": [
+      35.21603,
+      32.55949
+     ],
+     "score": 10,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"m12c649\">Tell Abu Qedeis</modern>"
+    }
+   ],
+   "rough_boundary": null,
+   "note": "납달리 도피성"
+  },
+  {
+   "key": "megiddo",
+   "name": "Megiddo",
+   "ko": "므깃도",
+   "category": "city",
+   "coords": [
+    35.18444,
+    32.58528
+   ],
+   "label_point": [
+    35.18444,
+    32.58528
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "32.5853N 35.1844E",
+   "confidence": 500,
+   "modern_name": "Tel Megiddo",
+   "modern_id": "mf52435",
+   "openbible_id": "a8554e3",
+   "friendly_id": "Megiddo",
+   "types": [
+    "settlement"
+   ],
+   "verses": 12,
+   "first_verse": "1Chr.7.29",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "아마겟돈의 어원, 전략 요충"
+  },
+  {
+   "key": "taanach",
+   "name": "Taanach",
+   "ko": "다아낙",
+   "category": "city",
+   "coords": [
+    35.21912,
+    32.52153
+   ],
+   "label_point": [
+    35.21912,
+    32.52153
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "32.5215N 35.2191E",
+   "confidence": 500,
+   "modern_name": "Tell Ta’anakh",
+   "modern_id": "m8e8c6d",
+   "openbible_id": "a6f05f6",
+   "friendly_id": "Taanach",
+   "types": [
+    "settlement"
+   ],
+   "verses": 7,
+   "first_verse": "1Chr.7.29",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": ""
+  },
+  {
+   "key": "dor",
+   "name": "Dor",
+   "ko": "돌",
+   "category": "city",
+   "coords": [
+    34.91636,
+    32.61743
+   ],
+   "label_point": [
+    34.91636,
+    32.61743
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "32.6174N 34.9164E",
+   "confidence": 788,
+   "modern_name": "Tel Dor",
+   "modern_id": "m13789b",
+   "openbible_id": "a70c56b",
+   "friendly_id": "Dor",
+   "types": [
+    "settlement"
+   ],
+   "verses": 4,
+   "first_verse": "1Chr.7.29",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "해안 항구 도시"
+  },
+  {
+   "key": "en_dor",
+   "name": "En-dor",
+   "ko": "엔돌",
+   "category": "city",
+   "coords": [
+    35.39022,
+    32.64361
+   ],
+   "label_point": [
+    35.39022,
+    32.64361
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "32.6436N 35.3902E",
+   "confidence": 454,
+   "modern_name": "Khirbet es Safsafa",
+   "modern_id": "m28e9df",
+   "openbible_id": "aca444b",
+   "friendly_id": "En-dor",
+   "types": [
+    "settlement"
+   ],
+   "verses": 3,
+   "first_verse": "1Sam.28.7",
+   "alternatives": [
+    {
+     "modern_id": "m23435b",
+     "modern_name": "Indur",
+     "coords": [
+      35.38126,
+      32.63648
+     ],
+     "score": 73,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"m23435b\">Indur</modern>"
+    },
+    {
+     "modern_id": "m12c649",
+     "modern_name": "Tell Abu Qedeis",
+     "coords": [
+      35.21603,
+      32.55949
+     ],
+     "score": 30,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"m12c649\">Tell Abu Qedeis</modern>"
+    },
+    {
+     "modern_id": "m6ccac9",
+     "modern_name": "Khirbet Jadurah",
+     "coords": [
+      35.26515,
+      32.51187
+     ],
+     "score": 10,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"m6ccac9\">Khirbet Jadurah</modern>"
+    },
+    {
+     "modern_id": "m662b52",
+     "modern_name": "Tell el Ajjul",
+     "coords": [
+      35.37194,
+      32.63139
+     ],
+     "score": 10,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"m662b52\">Tell el Ajjul</modern>"
+    }
+   ],
+   "rough_boundary": null,
+   "note": "사울이 부른 무당"
+  },
+  {
+   "key": "jezreel_2",
+   "name": "Jezreel 2",
+   "ko": "이스르엘",
+   "category": "city",
+   "coords": [
+    35.32795,
+    32.55785
+   ],
+   "label_point": [
+    35.32795,
+    32.55785
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "32.5579N 35.3280E",
+   "confidence": 836,
+   "modern_name": "Tel Yizre’el",
+   "modern_id": "mda3bc1",
+   "openbible_id": "ae0bf4a",
+   "friendly_id": "Jezreel 2",
+   "types": [
+    "settlement"
+   ],
+   "verses": 29,
+   "first_verse": "1Kgs.18.45",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "아합의 왕궁, 이스르엘 평야"
+  },
+  {
+   "key": "shunem",
+   "name": "Shunem",
+   "ko": "수넴",
+   "category": "city",
+   "coords": [
+    35.33431,
+    32.60563
+   ],
+   "label_point": [
+    35.33431,
+    32.60563
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "32.6056N 35.3343E",
+   "confidence": 500,
+   "modern_name": "Sulam",
+   "modern_id": "m5f63a8",
+   "openbible_id": "ac86af5",
+   "friendly_id": "Shunem",
+   "types": [
+    "settlement"
+   ],
+   "verses": 9,
+   "first_verse": "1Kgs.1.3",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "엘리사·아비삭"
+  },
+  {
+   "key": "jokneam",
+   "name": "Jokneam",
+   "ko": "욕느암",
+   "category": "city",
+   "coords": [
+    35.10827,
+    32.6641
+   ],
+   "label_point": [
+    35.10827,
+    32.6641
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "32.6641N 35.1083E",
+   "confidence": 500,
+   "modern_name": "Tel Yokneam",
+   "modern_id": "m5fdc60",
+   "openbible_id": "a5c92e1",
+   "friendly_id": "Jokneam",
+   "types": [
+    "settlement"
+   ],
+   "verses": 4,
+   "first_verse": "1Chr.6.77",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "갈멜 산맥 요충"
+  },
+  {
+   "key": "achshaph",
+   "name": "Achshaph",
+   "ko": "악삽",
+   "category": "city",
+   "coords": [
+    35.15133,
+    32.87276
+   ],
+   "label_point": [
+    35.15133,
+    32.87276
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "32.8728N 35.1513E",
+   "confidence": 272,
+   "modern_name": "Tell Keisan",
+   "modern_id": "m46be7f",
+   "openbible_id": "a8ce5c4",
+   "friendly_id": "Achshaph",
+   "types": [
+    "settlement"
+   ],
+   "verses": 3,
+   "first_verse": "Josh.11.1",
+   "alternatives": [
+    {
+     "modern_id": "md7c132",
+     "modern_name": "Tel Regev",
+     "coords": [
+      35.09027,
+      32.75885
+     ],
+     "score": 212,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"md7c132\">Tel Regev</modern>"
+    },
+    {
+     "modern_id": "m0cfe50",
+     "modern_name": "Tell Bir el Gharbi",
+     "coords": [
+      35.16944,
+      32.90139
+     ],
+     "score": 24,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"m0cfe50\">Tell Bir el Gharbi</modern>"
+    },
+    {
+     "modern_id": "mc40778",
+     "modern_name": "Tel Kabri",
+     "coords": [
+      35.1391,
+      33.0084
+     ],
+     "score": 10,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"mc40778\">Tel Kabri</modern>"
+    }
+   ],
+   "rough_boundary": null,
+   "note": "아셀 지파 성읍"
+  },
+  {
+   "key": "achzib_2",
+   "name": "Achzib 2",
+   "ko": "악십",
+   "category": "city",
+   "coords": [
+    35.10265,
+    33.04828
+   ],
+   "label_point": [
+    35.10265,
+    33.04828
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "33.0483N 35.1026E",
+   "confidence": 788,
+   "modern_name": "Tel Achziv",
+   "modern_id": "m9f46c4",
+   "openbible_id": "ad0d82f",
+   "friendly_id": "Achzib 2",
+   "types": [
+    "settlement"
+   ],
+   "verses": 2,
+   "first_verse": "Josh.19.29",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "지중해 연안 항구"
+  },
+  {
+   "key": "ptolemais",
+   "name": "Ptolemais",
+   "ko": "돌레마이(아코)",
+   "category": "city",
+   "coords": [
+    35.0692,
+    32.9214
+   ],
+   "label_point": [
+    35.0692,
+    32.9214
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "32.9214N 35.0692E",
+   "confidence": 500,
+   "modern_name": "Acre",
+   "modern_id": "mc58154",
+   "openbible_id": "abc2af0",
+   "friendly_id": "Ptolemais",
+   "types": [
+    "settlement"
+   ],
+   "verses": 1,
+   "first_verse": "Acts.21.7",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "바울의 3차 여행 경유지"
+  },
+  {
+   "key": "engedi",
+   "name": "Engedi",
+   "ko": "엔게디",
+   "category": "place",
+   "coords": [
+    35.38333,
+    31.45
+   ],
+   "label_point": [
+    35.37439,
+    31.45781
+   ],
+   "label_point_method": "polygon representative point",
+   "label_points": null,
+   "lonlat_text": "31.4500N 35.3833E",
+   "confidence": 500,
+   "modern_name": "Ein Gedi",
+   "modern_id": "m0ba7d9",
+   "openbible_id": "a51df0e",
+   "friendly_id": "Engedi",
+   "types": [
+    "region"
+   ],
+   "verses": 6,
+   "first_verse": "1Sam.23.29",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "사해 서안 오아시스"
+  },
+  {
+   "key": "gadara",
+   "name": "Gadara",
+   "ko": "가다라",
+   "category": "city",
+   "coords": [
+    35.67935,
+    32.656
+   ],
+   "label_point": [
+    35.67935,
+    32.656
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "32.6560N 35.6793E",
+   "confidence": 500,
+   "modern_name": "Umm Qais",
+   "modern_id": "m18bec1",
+   "openbible_id": "afed46a",
+   "friendly_id": "Gadara",
+   "types": [
+    "settlement"
+   ],
+   "verses": 1,
+   "first_verse": "Matt.8.28",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "거라사인 축귀 사건 인근"
+  },
+  {
+   "key": "gerasa",
+   "name": "Gerasa",
+   "ko": "게라사",
+   "category": "city",
+   "coords": [
+    35.8914,
+    32.27228
+   ],
+   "label_point": [
+    35.8914,
+    32.27228
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "32.2723N 35.8914E",
+   "confidence": 500,
+   "modern_name": "Jerash",
+   "modern_id": "m23c9bd",
+   "openbible_id": "ada6b64",
+   "friendly_id": "Gerasa",
+   "types": [
+    "settlement"
+   ],
+   "verses": 3,
+   "first_verse": "Luke.8.26",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "현 제라시"
+  },
+  {
+   "key": "caesarea_philippi",
+   "name": "Caesarea Philippi",
+   "ko": "가이사랴 빌립보",
+   "category": "city",
+   "coords": [
+    35.69333,
+    33.24611
+   ],
+   "label_point": [
+    35.69333,
+    33.24611
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "33.2461N 35.6933E",
+   "confidence": 500,
+   "modern_name": "Banias",
+   "modern_id": "m518f8e",
+   "openbible_id": "ab7bf48",
+   "friendly_id": "Caesarea Philippi",
+   "types": [
+    "settlement"
+   ],
+   "verses": 2,
+   "first_verse": "Mark.8.27",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "베드로의 신앙 고백"
+  },
+  {
+   "key": "caesarea",
+   "name": "Caesarea",
+   "ko": "가이사랴",
+   "category": "city",
+   "coords": [
+    34.89167,
+    32.5
+   ],
+   "label_point": [
+    34.89167,
+    32.5
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "32.5000N 34.8917E",
+   "confidence": 500,
+   "modern_name": "Caesarea Maritima",
+   "modern_id": "m11da12",
+   "openbible_id": "a58735e",
+   "friendly_id": "Caesarea",
+   "types": [
+    "settlement"
+   ],
+   "verses": 18,
+   "first_verse": "Acts.10.1",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "헤롯 항구, 바울의 로마 호송 출발지"
+  },
+  {
+   "key": "samaria_1",
+   "name": "Samaria 1",
+   "ko": "사마리아",
+   "category": "city",
+   "coords": [
+    35.195,
+    32.27611
+   ],
+   "label_point": [
+    35.195,
+    32.27611
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "32.2761N 35.1950E",
+   "confidence": 500,
+   "modern_name": "Samaria",
+   "modern_id": "me64af8",
+   "openbible_id": "a041bb3",
+   "friendly_id": "Samaria 1",
+   "types": [
+    "settlement"
+   ],
+   "verses": 113,
+   "first_verse": "1Kgs.13.32",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "오므리 왕조 수도"
+  },
+  {
+   "key": "bethany_1",
+   "name": "Bethany 1",
+   "ko": "베다니",
+   "category": "city",
+   "coords": [
+    35.2559,
+    31.77166
+   ],
+   "label_point": [
+    35.2559,
+    31.77166
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "31.7717N 35.2559E",
+   "confidence": 753,
+   "modern_name": "Al Eizariya",
+   "modern_id": "m227592",
+   "openbible_id": "a4f35bc",
+   "friendly_id": "Bethany 1",
+   "types": [
+    "settlement"
+   ],
+   "verses": 12,
+   "first_verse": "John.11.1",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "마르다·마리아·나사로"
+  },
+  {
+   "key": "emmaus",
+   "name": "Emmaus",
+   "ko": "엠마오",
+   "category": "city",
+   "coords": [
+    34.98946,
+    31.8393
+   ],
+   "label_point": [
+    34.98946,
+    31.8393
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "31.8393N 34.9895E",
+   "confidence": 219,
+   "modern_name": "Emmaus Nicopolis",
+   "modern_id": "m77574e",
+   "openbible_id": "ae7274b",
+   "friendly_id": "Emmaus",
+   "types": [
+    "settlement"
+   ],
+   "verses": 3,
+   "first_verse": "Luke.24.13",
+   "alternatives": [
+    {
+     "modern_id": "m639fec",
+     "modern_name": "Qalunya",
+     "coords": [
+      35.16419,
+      31.79289
+     ],
+     "score": 204,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"m639fec\">Qalunya</modern>"
+    },
+    {
+     "modern_id": "md414e6",
+     "modern_name": "El Qubeibeh",
+     "coords": [
+      35.13685,
+      31.83993
+     ],
+     "score": 97,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"md414e6\">El Qubeibeh</modern>"
+    },
+    {
+     "modern_id": "mb94c78",
+     "modern_name": "Abu Ghosh",
+     "coords": [
+      35.10754,
+      31.80742
+     ],
+     "score": 20,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"mb94c78\">Abu Ghosh</modern>"
+    },
+    {
+     "modern_id": "m7539ea",
+     "modern_name": "Artas",
+     "coords": [
+      35.18611,
+      31.68917
+     ],
+     "score": -10,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"m7539ea\">Artas</modern>"
+    },
+    {
+     "modern_id": "mbc6d8b",
+     "modern_name": "Khirbet Khamasa",
+     "coords": [
+      35.10816,
+      31.70639
+     ],
+     "score": -10,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"mbc6d8b\">Khirbet Khamasa</modern>"
+    }
+   ],
+   "rough_boundary": null,
+   "note": "부활 후 두 제자"
+  },
+  {
+   "key": "arimathea",
+   "name": "Arimathea",
+   "ko": "아리마대",
+   "category": "city",
+   "coords": [
+    35.23161,
+    31.85434
+   ],
+   "label_point": [
+    35.23161,
+    31.85434
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "31.8543N 35.2316E",
+   "confidence": 489,
+   "modern_name": "m67501d",
+   "modern_id": "a54ef72",
+   "openbible_id": "af3d9fc",
+   "friendly_id": "Arimathea",
+   "types": [
+    "settlement"
+   ],
+   "verses": 4,
+   "first_verse": "John.19.38",
+   "alternatives": [
+    {
+     "modern_id": "m960e84",
+     "modern_name": "Rantis",
+     "coords": [
+      35.01944,
+      32.02806
+     ],
+     "score": 301,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"m960e84\">Rantis</modern>"
+    },
+    {
+     "modern_id": "mcd60ca",
+     "modern_name": "Beit Rima",
+     "coords": [
+      35.1025,
+      32.03286
+     ],
+     "score": 77,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"mcd60ca\">Beit Rima</modern>"
+    },
+    {
+     "modern_id": "m67501d",
+     "modern_name": "Al Ram",
+     "coords": [
+      35.23161,
+      31.85434
+     ],
+     "score": 30,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"m67501d\">Al Ram</modern>"
+    },
+    {
+     "modern_id": "mebe332",
+     "modern_name": "Al Bira",
+     "coords": [
+      35.21496,
+      31.90514
+     ],
+     "score": 20,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"mebe332\">Al Bira</modern>"
+    }
+   ],
+   "rough_boundary": null,
+   "note": "요셉의 고향"
+  },
+  {
+   "key": "succoth_1",
+   "name": "Succoth 1",
+   "ko": "숙곳(요단)",
+   "category": "city",
+   "coords": [
+    35.62118,
+    32.1966
+   ],
+   "label_point": [
+    35.62118,
+    32.1966
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "32.1966N 35.6212E",
+   "confidence": 648,
+   "modern_name": "Tell Deir Alla",
+   "modern_id": "m1123d9",
+   "openbible_id": "a0905b5",
+   "friendly_id": "Succoth 1",
+   "types": [
+    "settlement"
+   ],
+   "verses": 10,
+   "first_verse": "1Kgs.7.46",
+   "alternatives": [
+    {
+     "modern_id": "md51198",
+     "modern_name": "Tell el Ekhsas",
+     "coords": [
+      35.59396,
+      32.19321
+     ],
+     "score": 104,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"md51198\">Tell el Ekhsas</modern>"
+    }
+   ],
+   "rough_boundary": null,
+   "note": "야곱이 장막을 친 곳"
+  },
+  {
+   "key": "penuel",
+   "name": "Penuel",
+   "ko": "브니엘",
+   "category": "city",
+   "coords": [
+    35.69211,
+    32.18702
+   ],
+   "label_point": [
+    35.69211,
+    32.18702
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "32.1870N 35.6921E",
+   "confidence": 641,
+   "modern_name": "Tell edh Dhahab esh Sherqiyeh",
+   "modern_id": "m222ca7",
+   "openbible_id": "a8a9ff9",
+   "friendly_id": "Penuel",
+   "types": [
+    "settlement"
+   ],
+   "verses": 6,
+   "first_verse": "1Kgs.12.25",
+   "alternatives": [
+    {
+     "modern_id": "m185801",
+     "modern_name": "Tell edh Dhahab el Gharbi",
+     "coords": [
+      35.68667,
+      32.18575
+     ],
+     "score": 136,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"m185801\">Tell edh Dhahab el Gharbi</modern>"
+    }
+   ],
+   "rough_boundary": null,
+   "note": "야곱의 씨름"
+  },
+  {
+   "key": "mahanaim",
+   "name": "Mahanaim",
+   "ko": "마하나임",
+   "category": "city",
+   "coords": [
+    35.68667,
+    32.18575
+   ],
+   "label_point": [
+    35.68667,
+    32.18575
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "32.1857N 35.6867E",
+   "confidence": 552,
+   "modern_name": "Tell edh Dhahab el Gharbi",
+   "modern_id": "m185801",
+   "openbible_id": "ae5bfe9",
+   "friendly_id": "Mahanaim",
+   "types": [
+    "settlement"
+   ],
+   "verses": 16,
+   "first_verse": "1Chr.6.80",
+   "alternatives": [
+    {
+     "modern_id": "mf8bf50",
+     "modern_name": "Tell Hejaj",
+     "coords": [
+      35.69241,
+      32.14952
+     ],
+     "score": 107,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"mf8bf50\">Tell Hejaj</modern>"
+    },
+    {
+     "modern_id": "md6d253",
+     "modern_name": "Khirbet Mehna",
+     "coords": [
+      35.74879,
+      32.36391
+     ],
+     "score": 34,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"md6d253\">Khirbet Mehna</modern>"
+    },
+    {
+     "modern_id": "m222ca7",
+     "modern_name": "Tell edh Dhahab esh Sherqiyeh",
+     "coords": [
+      35.69211,
+      32.18702
+     ],
+     "score": 27,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"m222ca7\">Tell edh Dhahab esh Sherqiyeh</modern>"
+    },
+    {
+     "modern_id": "mb291ec",
+     "modern_name": "Tell er Reheil",
+     "coords": [
+      36.05389,
+      32.1296
+     ],
+     "score": 10,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"mb291ec\">Tell er Reheil</modern>"
+    },
+    {
+     "modern_id": "m383ade",
+     "modern_name": "Sleikhat",
+     "coords": [
+      35.59329,
+      32.32307
+     ],
+     "score": 7,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"m383ade\">Sleikhat</modern>"
+    }
+   ],
+   "rough_boundary": null,
+   "note": "사울 사후 다윗의 왕권 거점"
+  },
+  {
+   "key": "jabesh_gilead",
+   "name": "Jabesh-gilead",
+   "ko": "야베스 길르앗",
+   "category": "city",
+   "coords": [
+    35.6823,
+    32.40237
+   ],
+   "label_point": [
+    35.6823,
+    32.40237
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "32.4024N 35.6823E",
+   "confidence": 479,
+   "modern_name": "Tell el Maqlub",
+   "modern_id": "m234519",
+   "openbible_id": "af92088",
+   "friendly_id": "Jabesh-gilead",
+   "types": [
+    "settlement"
+   ],
+   "verses": 20,
+   "first_verse": "1Chr.10.11",
+   "alternatives": [
+    {
+     "modern_id": "md42a9f",
+     "modern_name": "Tell Abu el Kharaz",
+     "coords": [
+      35.59511,
+      32.39898
+     ],
+     "score": 217,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"md42a9f\">Tell Abu el Kharaz</modern>"
+    },
+    {
+     "modern_id": "m0d6ead",
+     "modern_name": "Tall al Meqbarah",
+     "coords": [
+      35.5905,
+      32.4002
+     ],
+     "score": 47,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"m0d6ead\">Tall al Meqbarah</modern>"
+    }
+   ],
+   "rough_boundary": null,
+   "note": ""
+  },
+  {
+   "key": "ramoth_gilead",
+   "name": "Ramoth-gilead",
+   "ko": "라못 길르앗",
+   "category": "city",
+   "coords": [
+    36.01499,
+    32.49985
+   ],
+   "label_point": [
+    36.01499,
+    32.49985
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "32.4999N 36.0150E",
+   "confidence": 713,
+   "modern_name": "Tall er Rumeith",
+   "modern_id": "mba2ff1",
+   "openbible_id": "a2fe63c",
+   "friendly_id": "Ramoth-gilead",
+   "types": [
+    "settlement"
+   ],
+   "verses": 20,
+   "first_verse": "1Kgs.22.12",
+   "alternatives": [
+    {
+     "modern_id": "m3bbe68",
+     "modern_name": "Tall al Husun",
+     "coords": [
+      35.88042,
+      32.49101
+     ],
+     "score": 102,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"m3bbe68\">Tall al Husun</modern>"
+    },
+    {
+     "modern_id": "m1fb191",
+     "modern_name": "Ar Ramtha",
+     "coords": [
+      36.00694,
+      32.55917
+     ],
+     "score": 32,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"m1fb191\">Ar Ramtha</modern>"
+    },
+    {
+     "modern_id": "mae0f0a",
+     "modern_name": "As Salt",
+     "coords": [
+      35.73333,
+      32.03333
+     ],
+     "score": 22,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"mae0f0a\">As Salt</modern>"
+    },
+    {
+     "modern_id": "m74c680",
+     "modern_name": "Iraq al Amir",
+     "coords": [
+      35.7518,
+      31.9128
+     ],
+     "score": 17,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"m74c680\">Iraq al Amir</modern>"
+    }
+   ],
+   "rough_boundary": null,
+   "note": "아합의 전사, 도피성"
+  },
+  {
+   "key": "ashtaroth",
+   "name": "Ashtaroth",
+   "ko": "아스다롯",
+   "category": "city",
+   "coords": [
+    36.01583,
+    32.80417
+   ],
+   "label_point": [
+    36.01583,
+    32.80417
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "32.8042N 36.0158E",
+   "confidence": 714,
+   "modern_name": "Tell Ashtara",
+   "modern_id": "mdbdac8",
+   "openbible_id": "a6fea11",
+   "friendly_id": "Ashtaroth",
+   "types": [
+    "settlement"
+   ],
+   "verses": 7,
+   "first_verse": "1Chr.11.44",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "바산 왕 옥의 성읍"
+  },
+  {
+   "key": "edrei_1",
+   "name": "Edrei 1",
+   "ko": "에드레이",
+   "category": "city",
+   "coords": [
+    36.10611,
+    32.62528
+   ],
+   "label_point": [
+    36.10611,
+    32.62528
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "32.6253N 36.1061E",
+   "confidence": 817,
+   "modern_name": "Daraa",
+   "modern_id": "ma09e9a",
+   "openbible_id": "aaa6f7a",
+   "friendly_id": "Edrei 1",
+   "types": [
+    "settlement"
+   ],
+   "verses": 7,
+   "first_verse": "Deut.1.4",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "바산 왕 옥의 전장(현 다라)"
+  },
+  {
+   "key": "golan",
+   "name": "Golan",
+   "ko": "골란",
+   "category": "city",
+   "coords": [
+    35.93472,
+    32.78111
+   ],
+   "label_point": [
+    35.93472,
+    32.78111
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "32.7811N 35.9347E",
+   "confidence": 546,
+   "modern_name": "Saham al Jawlan",
+   "modern_id": "m641784",
+   "openbible_id": "abb5c1e",
+   "friendly_id": "Golan",
+   "types": [
+    "settlement"
+   ],
+   "verses": 4,
+   "first_verse": "1Chr.6.71",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "도피성, 골란고원의 어원"
+  },
+  {
+   "key": "bezer",
+   "name": "Bezer",
+   "ko": "베셀",
+   "category": "city",
+   "coords": [
+    35.90168,
+    31.78603
+   ],
+   "label_point": [
+    35.90168,
+    31.78603
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "31.7860N 35.9017E",
+   "confidence": 323,
+   "modern_name": "Umm el Amad",
+   "modern_id": "m7e1954",
+   "openbible_id": "a0cd098",
+   "friendly_id": "Bezer",
+   "types": [
+    "settlement"
+   ],
+   "verses": 4,
+   "first_verse": "1Chr.6.78",
+   "alternatives": [
+    {
+     "modern_id": "ma96621",
+     "modern_name": "Tall Jalul",
+     "coords": [
+      35.85684,
+      31.71663
+     ],
+     "score": 30,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"ma96621\">Tall Jalul</modern>"
+    }
+   ],
+   "rough_boundary": null,
+   "note": "르우벤 도피성"
+  },
+  {
+   "key": "dibon_1",
+   "name": "Dibon 1",
+   "ko": "디본",
+   "category": "city",
+   "coords": [
+    35.77657,
+    31.50224
+   ],
+   "label_point": [
+    35.77657,
+    31.50224
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "31.5022N 35.7766E",
+   "confidence": 500,
+   "modern_name": "Tall Dhiban",
+   "modern_id": "m122dcf",
+   "openbible_id": "a0d784a",
+   "friendly_id": "Dibon 1",
+   "types": [
+    "settlement"
+   ],
+   "verses": 10,
+   "first_verse": "Isa.15.2",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "모압 왕 메사의 도시"
+  },
+  {
+   "key": "aroer_1",
+   "name": "Aroer 1",
+   "ko": "아로엘",
+   "category": "city",
+   "coords": [
+    35.81939,
+    31.4708
+   ],
+   "label_point": [
+    35.81939,
+    31.4708
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "31.4708N 35.8194E",
+   "confidence": 831,
+   "modern_name": "Arair",
+   "modern_id": "m54d9cf",
+   "openbible_id": "ae46f2e",
+   "friendly_id": "Aroer 1",
+   "types": [
+    "settlement"
+   ],
+   "verses": 13,
+   "first_verse": "1Chr.5.8",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "아르논강 북안"
+  },
+  {
+   "key": "aroer_3",
+   "name": "Aroer 3",
+   "ko": "아로엘(네게브)",
+   "category": "city",
+   "coords": [
+    34.97907,
+    31.15214
+   ],
+   "label_point": [
+    34.97907,
+    31.15214
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "31.1521N 34.9791E",
+   "confidence": 674,
+   "modern_name": "Khirbet Aro’er",
+   "modern_id": "m51f61c",
+   "openbible_id": "a1b9ca6",
+   "friendly_id": "Aroer 3",
+   "types": [
+    "settlement"
+   ],
+   "verses": 1,
+   "first_verse": "1Sam.30.28",
+   "alternatives": [
+    {
+     "modern_id": "ae46f2e",
+     "modern_name": "m54d9cf",
+     "coords": [
+      35.81939,
+      31.4708
+     ],
+     "score": 426,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "another name for <ancient id=\"ae46f2e\">Aroer 1</ancient>"
+    },
+    {
+     "modern_id": "af74969",
+     "modern_name": "m54d9cf",
+     "coords": [
+      35.81939,
+      31.4708
+     ],
+     "score": 292,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "another name for <ancient id=\"af74969\">Aroer 2</ancient>"
+    },
+    {
+     "modern_id": "m3a7f35",
+     "modern_name": "Tel Esdar",
+     "coords": [
+      34.97518,
+      31.16903
+     ],
+     "score": 44,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"m3a7f35\">Tel Esdar</modern>"
+    }
+   ],
+   "rough_boundary": null,
+   "note": "시므온 지파 네게브 성읍(1Sam.30.28)"
+  },
+  {
+   "key": "heshbon",
+   "name": "Heshbon",
+   "ko": "헤스본",
+   "category": "city",
+   "coords": [
+    35.80906,
+    31.80081
+   ],
+   "label_point": [
+    35.80906,
+    31.80081
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "31.8008N 35.8091E",
+   "confidence": 551,
+   "modern_name": "Tell Hesban",
+   "modern_id": "m12c75e",
+   "openbible_id": "abf2fc1",
+   "friendly_id": "Heshbon",
+   "types": [
+    "settlement"
+   ],
+   "verses": 37,
+   "first_verse": "1Chr.6.81",
+   "alternatives": [
+    {
+     "modern_id": "ma96621",
+     "modern_name": "Tall Jalul",
+     "coords": [
+      35.85684,
+      31.71663
+     ],
+     "score": 111,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"ma96621\">Tall Jalul</modern>"
+    },
+    {
+     "modern_id": "m432f6a",
+     "modern_name": "Tall al Umayri",
+     "coords": [
+      35.8881,
+      31.8686
+     ],
+     "score": 30,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"m432f6a\">Tall al Umayri</modern>"
+    }
+   ],
+   "rough_boundary": null,
+   "note": "시혼 왕의 수도"
+  },
+  {
+   "key": "medeba",
+   "name": "Medeba",
+   "ko": "메드바",
+   "category": "city",
+   "coords": [
+    35.79548,
+    31.71611
+   ],
+   "label_point": [
+    35.79548,
+    31.71611
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "31.7161N 35.7955E",
+   "confidence": 500,
+   "modern_name": "Madaba",
+   "modern_id": "m035ff3",
+   "openbible_id": "af4f21c",
+   "friendly_id": "Medeba",
+   "types": [
+    "settlement"
+   ],
+   "verses": 5,
+   "first_verse": "1Chr.19.7",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "모압 평지 성읍"
+  },
+  {
+   "key": "bozrah_1",
+   "name": "Bozrah 1",
+   "ko": "보스라",
+   "category": "city",
+   "coords": [
+    35.60392,
+    30.74584
+   ],
+   "label_point": [
+    35.60392,
+    30.74584
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "30.7458N 35.6039E",
+   "confidence": 818,
+   "modern_name": "Buseira",
+   "modern_id": "m6b0cf5",
+   "openbible_id": "a871210",
+   "friendly_id": "Bozrah 1",
+   "types": [
+    "settlement"
+   ],
+   "verses": 8,
+   "first_verse": "1Chr.1.44",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "에돔 수도"
+  },
+  {
+   "key": "rabbah_1",
+   "name": "Rabbah 1",
+   "ko": "랍바",
+   "category": "city",
+   "coords": [
+    35.9343,
+    31.9547
+   ],
+   "label_point": [
+    35.9343,
+    31.9547
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "31.9547N 35.9343E",
+   "confidence": 500,
+   "modern_name": "Amman",
+   "modern_id": "m0c1bc5",
+   "openbible_id": "ae067b5",
+   "friendly_id": "Rabbah 1",
+   "types": [
+    "settlement"
+   ],
+   "verses": 17,
+   "first_verse": "1Chr.20.1",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "암몬 수도(현 암만)"
+  },
+  {
+   "key": "ur",
+   "name": "Ur 2",
+   "ko": "우르",
+   "category": "city",
+   "coords": [
+    46.10444,
+    30.96222
+   ],
+   "label_point": [
+    46.10444,
+    30.96222
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "30.9622N 46.1044E",
+   "confidence": 500,
+   "modern_name": "Tell el Muqayyar",
+   "modern_id": "m297af3",
+   "openbible_id": "aa01373",
+   "friendly_id": "Ur 2",
+   "types": [
+    "settlement"
+   ],
+   "verses": 0,
+   "first_verse": null,
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "텔 엘무카이야르 — 아브라함의 고향"
+  },
+  {
+   "key": "haran",
+   "name": "Haran",
+   "ko": "하란",
+   "category": "city",
+   "coords": [
+    39.03278,
+    36.86444
+   ],
+   "label_point": [
+    39.03278,
+    36.86444
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "36.8644N 39.0328E",
+   "confidence": 837,
+   "modern_name": "Harran",
+   "modern_id": "mc9a69d",
+   "openbible_id": "a6d9af3",
+   "friendly_id": "Haran",
+   "types": [
+    "settlement"
+   ],
+   "verses": 12,
+   "first_verse": "2Kgs.19.12",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "아브라함이 잠시 머문 곳"
+  },
+  {
+   "key": "nineveh",
+   "name": "Nineveh",
+   "ko": "니네베",
+   "category": "city",
+   "coords": [
+    43.1528,
+    36.3594
+   ],
+   "label_point": [
+    43.1528,
+    36.3594
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "36.3594N 43.1528E",
+   "confidence": 500,
+   "modern_name": "Nineveh",
+   "modern_id": "m52bd87",
+   "openbible_id": "a70fd5d",
+   "friendly_id": "Nineveh",
+   "types": [
+    "settlement"
+   ],
+   "verses": 30,
+   "first_verse": "2Kgs.19.36",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "요나·앗수르 수도"
+  },
+  {
+   "key": "babylon_1",
+   "name": "Babylon 1",
+   "ko": "바빌론",
+   "category": "city",
+   "coords": [
+    44.42222,
+    32.54333
+   ],
+   "label_point": [
+    44.42222,
+    32.54333
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "32.5433N 44.4222E",
+   "confidence": 500,
+   "modern_name": "Babylon",
+   "modern_id": "md561de",
+   "openbible_id": "a217d18",
+   "friendly_id": "Babylon 1",
+   "types": [
+    "settlement"
+   ],
+   "verses": 296,
+   "first_verse": "1Chr.9.1",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "남유다 멸망, 느부갓네살"
+  },
+  {
+   "key": "susa",
+   "name": "Susa",
+   "ko": "수산",
+   "category": "city",
+   "coords": [
+    48.25778,
+    32.18922
+   ],
+   "label_point": [
+    48.25778,
+    32.18922
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "32.1892N 48.2578E",
+   "confidence": 500,
+   "modern_name": "Shush",
+   "modern_id": "m9cb1d4",
+   "openbible_id": "a033b84",
+   "friendly_id": "Susa",
+   "types": [
+    "settlement"
+   ],
+   "verses": 20,
+   "first_verse": "Dan.8.2",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "에스더·다니엘, 아케메네스 궁정"
+  },
+  {
+   "key": "ecbatana",
+   "name": "Ecbatana",
+   "ko": "엑바타나",
+   "category": "city",
+   "coords": [
+    48.51625,
+    34.8065
+   ],
+   "label_point": [
+    48.51625,
+    34.8065
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "34.8065N 48.5162E",
+   "confidence": 500,
+   "modern_name": "Tell Hagmatana",
+   "modern_id": "m6d408e",
+   "openbible_id": "a212ef7",
+   "friendly_id": "Ecbatana",
+   "types": [
+    "settlement"
+   ],
+   "verses": 1,
+   "first_verse": "Ezra.6.2",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "메대·페르시아 여름 수도"
+  },
+  {
+   "key": "memphis",
+   "name": "Memphis",
+   "ko": "멤피스",
+   "category": "city",
+   "coords": [
+    31.253,
+    29.8488
+   ],
+   "label_point": [
+    31.253,
+    29.8488
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "29.8488N 31.2530E",
+   "confidence": 500,
+   "modern_name": "Memphis",
+   "modern_id": "m02ea33",
+   "openbible_id": "a8ec269",
+   "friendly_id": "Memphis",
+   "types": [
+    "settlement"
+   ],
+   "verses": 8,
+   "first_verse": "Ezek.30.13",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "애굽 하이집트 수도"
+  },
+  {
+   "key": "thebes",
+   "name": "Thebes",
+   "ko": "테베(노)",
+   "category": "city",
+   "coords": [
+    32.61028,
+    25.72056
+   ],
+   "label_point": [
+    32.61028,
+    25.72056
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "25.7206N 32.6103E",
+   "confidence": 500,
+   "modern_name": "Thebes",
+   "modern_id": "mf51729",
+   "openbible_id": "a9674fc",
+   "friendly_id": "Thebes",
+   "types": [
+    "settlement"
+   ],
+   "verses": 6,
+   "first_verse": "Ezek.30.14",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "애굽 상이집트 수도"
+  },
+  {
+   "key": "damascus",
+   "name": "Damascus",
+   "ko": "다메섹",
+   "category": "city",
+   "coords": [
+    36.30639,
+    33.51111
+   ],
+   "label_point": [
+    36.30639,
+    33.51111
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "33.5111N 36.3064E",
+   "confidence": 500,
+   "modern_name": "Damascus",
+   "modern_id": "m878978",
+   "openbible_id": "a69c1d4",
+   "friendly_id": "Damascus",
+   "types": [
+    "settlement"
+   ],
+   "verses": 58,
+   "first_verse": "1Chr.18.5",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "아람 수도, 사울의 회심지"
+  },
+  {
+   "key": "hamath_1",
+   "name": "Hamath 1",
+   "ko": "하맛",
+   "category": "city",
+   "coords": [
+    36.75,
+    35.1365
+   ],
+   "label_point": [
+    36.75,
+    35.1365
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "35.1365N 36.7500E",
+   "confidence": 851,
+   "modern_name": "Hama",
+   "modern_id": "m653490",
+   "openbible_id": "ac62cbc",
+   "friendly_id": "Hamath 1",
+   "types": [
+    "settlement"
+   ],
+   "verses": 21,
+   "first_verse": "1Chr.18.9",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "시리아 중부 오론테스"
+  },
+  {
+   "key": "arpad",
+   "name": "Arpad",
+   "ko": "아르밧",
+   "category": "city",
+   "coords": [
+    37.09472,
+    36.4725
+   ],
+   "label_point": [
+    37.09472,
+    36.4725
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "36.4725N 37.0947E",
+   "confidence": 643,
+   "modern_name": "Tell Rifat",
+   "modern_id": "m388fd5",
+   "openbible_id": "a173c40",
+   "friendly_id": "Arpad",
+   "types": [
+    "settlement"
+   ],
+   "verses": 6,
+   "first_verse": "2Kgs.18.34",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "아시리아 포위 대상"
+  },
+  {
+   "key": "carchemish",
+   "name": "Carchemish",
+   "ko": "갈그미스",
+   "category": "city",
+   "coords": [
+    38.015,
+    36.82972
+   ],
+   "label_point": [
+    38.015,
+    36.82972
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "36.8297N 38.0150E",
+   "confidence": 594,
+   "modern_name": "Jerabis",
+   "modern_id": "mc6835c",
+   "openbible_id": "af6c730",
+   "friendly_id": "Carchemish",
+   "types": [
+    "settlement"
+   ],
+   "verses": 3,
+   "first_verse": "2Chr.35.20",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "느부갓네살의 애굽 격파"
+  },
+  {
+   "key": "tadmor",
+   "name": "Tadmor",
+   "ko": "다드몰",
+   "category": "city",
+   "coords": [
+    38.274,
+    34.547
+   ],
+   "label_point": [
+    38.274,
+    34.547
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "34.5470N 38.2740E",
+   "confidence": 500,
+   "modern_name": "Palmyra",
+   "modern_id": "m6d87c0",
+   "openbible_id": "ad797fe",
+   "friendly_id": "Tadmor",
+   "types": [
+    "settlement"
+   ],
+   "verses": 1,
+   "first_verse": "2Chr.8.4",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "솔로몬의 광야 성읍(팔미라)"
+  },
+  {
+   "key": "tarsus",
+   "name": "Tarsus",
+   "ko": "다소",
+   "category": "city",
+   "coords": [
+    34.89206,
+    36.91303
+   ],
+   "label_point": [
+    34.89206,
+    36.91303
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "36.9130N 34.8921E",
+   "confidence": 500,
+   "modern_name": "Tarsus",
+   "modern_id": "mc9df1a",
+   "openbible_id": "a666ea0",
+   "friendly_id": "Tarsus",
+   "types": [
+    "settlement"
+   ],
+   "verses": 5,
+   "first_verse": "Acts.11.25",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "바울의 고향"
+  },
+  {
+   "key": "antioch_1",
+   "name": "Antioch 1",
+   "ko": "안디옥(시리아)",
+   "category": "city",
+   "coords": [
+    36.17174,
+    36.22669
+   ],
+   "label_point": [
+    36.17174,
+    36.22669
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "36.2267N 36.1717E",
+   "confidence": 500,
+   "modern_name": "Antioch on the Orontes",
+   "modern_id": "mbe432b",
+   "openbible_id": "ae41ab4",
+   "friendly_id": "Antioch 1",
+   "types": [
+    "settlement"
+   ],
+   "verses": 18,
+   "first_verse": "Acts.11.19",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "이방 선교의 본부"
+  },
+  {
+   "key": "antioch_2",
+   "name": "Antioch 2",
+   "ko": "안디옥(비시디아)",
+   "category": "city",
+   "coords": [
+    31.18917,
+    38.30611
+   ],
+   "label_point": [
+    31.18917,
+    38.30611
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "38.3061N 31.1892E",
+   "confidence": 500,
+   "modern_name": "Antioch in Pisidia",
+   "modern_id": "m93f901",
+   "openbible_id": "a6c704a",
+   "friendly_id": "Antioch 2",
+   "types": [
+    "settlement"
+   ],
+   "verses": 4,
+   "first_verse": "2Tim.3.11",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "바울의 1차 여행 설교"
+  },
+  {
+   "key": "seleucia",
+   "name": "Seleucia",
+   "ko": "셀류기아",
+   "category": "city",
+   "coords": [
+    35.922,
+    36.124
+   ],
+   "label_point": [
+    35.922,
+    36.124
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "36.1240N 35.9220E",
+   "confidence": 500,
+   "modern_name": "Seleucia Pieria",
+   "modern_id": "m094b0c",
+   "openbible_id": "a6d306d",
+   "friendly_id": "Seleucia",
+   "types": [
+    "settlement"
+   ],
+   "verses": 1,
+   "first_verse": "Acts.13.4",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "안디옥 외항"
+  },
+  {
+   "key": "salamis",
+   "name": "Salamis",
+   "ko": "살라미",
+   "category": "city",
+   "coords": [
+    33.90194,
+    35.18494
+   ],
+   "label_point": [
+    33.90194,
+    35.18494
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "35.1849N 33.9019E",
+   "confidence": 500,
+   "modern_name": "Salamis",
+   "modern_id": "md31e56",
+   "openbible_id": "afa863b",
+   "friendly_id": "Salamis",
+   "types": [
+    "settlement"
+   ],
+   "verses": 1,
+   "first_verse": "Acts.13.5",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "구브로섬 첫 설교"
+  },
+  {
+   "key": "paphos",
+   "name": "Paphos",
+   "ko": "바보",
+   "category": "city",
+   "coords": [
+    32.40417,
+    34.75567
+   ],
+   "label_point": [
+    32.40417,
+    34.75567
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "34.7557N 32.4042E",
+   "confidence": 500,
+   "modern_name": "New Paphos",
+   "modern_id": "m039ea4",
+   "openbible_id": "a314765",
+   "friendly_id": "Paphos",
+   "types": [
+    "settlement"
+   ],
+   "verses": 2,
+   "first_verse": "Acts.13.13",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "총독 서기오 바울"
+  },
+  {
+   "key": "perga",
+   "name": "Perga",
+   "ko": "버가",
+   "category": "city",
+   "coords": [
+    30.85369,
+    36.96035
+   ],
+   "label_point": [
+    30.85369,
+    36.96035
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "36.9603N 30.8537E",
+   "confidence": 500,
+   "modern_name": "Perga",
+   "modern_id": "me63472",
+   "openbible_id": "aff04b8",
+   "friendly_id": "Perga",
+   "types": [
+    "settlement"
+   ],
+   "verses": 3,
+   "first_verse": "Acts.13.13",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "밤빌리아 항구"
+  },
+  {
+   "key": "attalia",
+   "name": "Attalia",
+   "ko": "앗달리아",
+   "category": "city",
+   "coords": [
+    30.70361,
+    36.88127
+   ],
+   "label_point": [
+    30.70361,
+    36.88127
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "36.8813N 30.7036E",
+   "confidence": 500,
+   "modern_name": "Antalya",
+   "modern_id": "m5e72ac",
+   "openbible_id": "ac744c1",
+   "friendly_id": "Attalia",
+   "types": [
+    "settlement"
+   ],
+   "verses": 2,
+   "first_verse": "Acts.14.25",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "현 안탈리아"
+  },
+  {
+   "key": "iconium",
+   "name": "Iconium",
+   "ko": "이고니온",
+   "category": "city",
+   "coords": [
+    32.49233,
+    37.8722
+   ],
+   "label_point": [
+    32.49233,
+    37.8722
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "37.8722N 32.4923E",
+   "confidence": 500,
+   "modern_name": "Konya",
+   "modern_id": "m5ff141",
+   "openbible_id": "ae425aa",
+   "friendly_id": "Iconium",
+   "types": [
+    "settlement"
+   ],
+   "verses": 6,
+   "first_verse": "2Tim.3.11",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "현 콘야"
+  },
+  {
+   "key": "lystra",
+   "name": "Lystra",
+   "ko": "루스드라",
+   "category": "city",
+   "coords": [
+    32.3384,
+    37.6017
+   ],
+   "label_point": [
+    32.3384,
+    37.6017
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "37.6017N 32.3384E",
+   "confidence": 500,
+   "modern_name": "Tel Lystra",
+   "modern_id": "ma6f6dc",
+   "openbible_id": "af0719d",
+   "friendly_id": "Lystra",
+   "types": [
+    "settlement"
+   ],
+   "verses": 6,
+   "first_verse": "2Tim.3.11",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "디모데의 고향"
+  },
+  {
+   "key": "derbe",
+   "name": "Derbe",
+   "ko": "더베",
+   "category": "city",
+   "coords": [
+    33.36145,
+    37.34857
+   ],
+   "label_point": [
+    33.36145,
+    37.34857
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "37.3486N 33.3614E",
+   "confidence": 570,
+   "modern_name": "Kerti Hüyük",
+   "modern_id": "mc076de",
+   "openbible_id": "aa401a9",
+   "friendly_id": "Derbe",
+   "types": [
+    "settlement"
+   ],
+   "verses": 5,
+   "first_verse": "Acts.14.20",
+   "alternatives": [
+    {
+     "modern_id": "mdeff6e",
+     "modern_name": "Devri Şehri",
+     "coords": [
+      33.3948,
+      37.3188
+     ],
+     "score": 41,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"mdeff6e\">Devri Şehri</modern>"
+    },
+    {
+     "modern_id": "m564bff",
+     "modern_name": "Güdelisin",
+     "coords": [
+      32.77766,
+      37.28196
+     ],
+     "score": -43,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"m564bff\">Güdelisin</modern>"
+    }
+   ],
+   "rough_boundary": null,
+   "note": "1차 여행 회항지"
+  },
+  {
+   "key": "troas",
+   "name": "Troas",
+   "ko": "드로아",
+   "category": "city",
+   "coords": [
+    26.15861,
+    39.75194
+   ],
+   "label_point": [
+    26.15861,
+    39.75194
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "39.7519N 26.1586E",
+   "confidence": 500,
+   "modern_name": "Alexandria Troas",
+   "modern_id": "mf8cbc7",
+   "openbible_id": "a91c509",
+   "friendly_id": "Troas",
+   "types": [
+    "settlement"
+   ],
+   "verses": 6,
+   "first_verse": "2Cor.2.12",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "마게도냐 환상, 유라굴로 항해"
+  },
+  {
+   "key": "assos",
+   "name": "Assos",
+   "ko": "앗소",
+   "category": "city",
+   "coords": [
+    26.33667,
+    39.49056
+   ],
+   "label_point": [
+    26.33667,
+    39.49056
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "39.4906N 26.3367E",
+   "confidence": 500,
+   "modern_name": "Assos",
+   "modern_id": "mce3faf",
+   "openbible_id": "a0a2ca7",
+   "friendly_id": "Assos",
+   "types": [
+    "settlement"
+   ],
+   "verses": 2,
+   "first_verse": "Acts.20.13",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": ""
+  },
+  {
+   "key": "philippi",
+   "name": "Philippi",
+   "ko": "빌립보",
+   "category": "city",
+   "coords": [
+    24.28458,
+    41.01207
+   ],
+   "label_point": [
+    24.28458,
+    41.01207
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "41.0121N 24.2846E",
+   "confidence": 500,
+   "modern_name": "Philippi",
+   "modern_id": "mec5201",
+   "openbible_id": "a49e1d0",
+   "friendly_id": "Philippi",
+   "types": [
+    "settlement"
+   ],
+   "verses": 4,
+   "first_verse": "1Thess.2.2",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "유럽 첫 교회, 빌립보서"
+  },
+  {
+   "key": "thessalonica",
+   "name": "Thessalonica",
+   "ko": "데살로니가",
+   "category": "city",
+   "coords": [
+    22.94577,
+    40.63777
+   ],
+   "label_point": [
+    22.94577,
+    40.63777
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "40.6378N 22.9458E",
+   "confidence": 500,
+   "modern_name": "Thessaloniki",
+   "modern_id": "mdadcc0",
+   "openbible_id": "afa9d8e",
+   "friendly_id": "Thessalonica",
+   "types": [
+    "settlement"
+   ],
+   "verses": 9,
+   "first_verse": "1Thess.1.1",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": ""
+  },
+  {
+   "key": "berea",
+   "name": "Berea",
+   "ko": "베레아",
+   "category": "city",
+   "coords": [
+    22.2,
+    40.51833
+   ],
+   "label_point": [
+    22.2,
+    40.51833
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "40.5183N 22.2000E",
+   "confidence": 500,
+   "modern_name": "Veria",
+   "modern_id": "ma5019d",
+   "openbible_id": "a62fe31",
+   "friendly_id": "Berea",
+   "types": [
+    "settlement"
+   ],
+   "verses": 6,
+   "first_verse": "Acts.17.10",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "베뢰아 사람의 간절함"
+  },
+  {
+   "key": "athens",
+   "name": "Athens",
+   "ko": "아테네",
+   "category": "city",
+   "coords": [
+    23.72674,
+    37.97185
+   ],
+   "label_point": [
+    23.72674,
+    37.97185
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "37.9719N 23.7267E",
+   "confidence": 500,
+   "modern_name": "Athens",
+   "modern_id": "md70ac9",
+   "openbible_id": "a1fe6e7",
+   "friendly_id": "Athens",
+   "types": [
+    "settlement"
+   ],
+   "verses": 6,
+   "first_verse": "1Thess.3.1",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "아레오바고 설교"
+  },
+  {
+   "key": "corinth",
+   "name": "Corinth",
+   "ko": "고린도",
+   "category": "city",
+   "coords": [
+    22.87874,
+    37.90579
+   ],
+   "label_point": [
+    22.87874,
+    37.90579
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "37.9058N 22.8787E",
+   "confidence": 500,
+   "modern_name": "Corinth",
+   "modern_id": "me0518f",
+   "openbible_id": "a6f437a",
+   "friendly_id": "Corinth",
+   "types": [
+    "settlement"
+   ],
+   "verses": 11,
+   "first_verse": "1Cor.1.2",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "1년 6개월 체류"
+  },
+  {
+   "key": "ephesus",
+   "name": "Ephesus",
+   "ko": "에베소",
+   "category": "city",
+   "coords": [
+    27.3407,
+    37.93912
+   ],
+   "label_point": [
+    27.3407,
+    37.93912
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "37.9391N 27.3407E",
+   "confidence": 500,
+   "modern_name": "Ephesus",
+   "modern_id": "m84025e",
+   "openbible_id": "a5feb15",
+   "friendly_id": "Ephesus",
+   "types": [
+    "settlement"
+   ],
+   "verses": 20,
+   "first_verse": "1Cor.15.32",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "아르테미스 신전, 3년 사역"
+  },
+  {
+   "key": "smyrna",
+   "name": "Smyrna",
+   "ko": "서머나",
+   "category": "city",
+   "coords": [
+    27.13778,
+    38.41889
+   ],
+   "label_point": [
+    27.13778,
+    38.41889
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "38.4189N 27.1378E",
+   "confidence": 500,
+   "modern_name": "Izmir",
+   "modern_id": "m1876bb",
+   "openbible_id": "a2e65fb",
+   "friendly_id": "Smyrna",
+   "types": [
+    "settlement"
+   ],
+   "verses": 2,
+   "first_verse": "Rev.1.11",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "계시록 2교회(현 이즈미르)"
+  },
+  {
+   "key": "pergamum",
+   "name": "Pergamum",
+   "ko": "버가모",
+   "category": "city",
+   "coords": [
+    27.18421,
+    39.13216
+   ],
+   "label_point": [
+    27.18421,
+    39.13216
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "39.1322N 27.1842E",
+   "confidence": 500,
+   "modern_name": "Pergamon",
+   "modern_id": "m16099a",
+   "openbible_id": "a75d2c1",
+   "friendly_id": "Pergamum",
+   "types": [
+    "settlement"
+   ],
+   "verses": 2,
+   "first_verse": "Rev.1.11",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "계시록 3교회(사탄의 왕좌)"
+  },
+  {
+   "key": "thyatira",
+   "name": "Thyatira",
+   "ko": "두아디라",
+   "category": "city",
+   "coords": [
+    27.83655,
+    38.92021
+   ],
+   "label_point": [
+    27.83655,
+    38.92021
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "38.9202N 27.8365E",
+   "confidence": 500,
+   "modern_name": "Akhisar",
+   "modern_id": "m4e3e3e",
+   "openbible_id": "a94b661",
+   "friendly_id": "Thyatira",
+   "types": [
+    "settlement"
+   ],
+   "verses": 4,
+   "first_verse": "Acts.16.14",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "계시록 4교회(루디아)"
+  },
+  {
+   "key": "sardis",
+   "name": "Sardis",
+   "ko": "사데",
+   "category": "city",
+   "coords": [
+    28.04028,
+    38.48833
+   ],
+   "label_point": [
+    28.04028,
+    38.48833
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "38.4883N 28.0403E",
+   "confidence": 500,
+   "modern_name": "Sardis",
+   "modern_id": "mb0ee42",
+   "openbible_id": "aab4a5f",
+   "friendly_id": "Sardis",
+   "types": [
+    "settlement"
+   ],
+   "verses": 3,
+   "first_verse": "Rev.1.11",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "계시록 5교회(죽은 교회)"
+  },
+  {
+   "key": "philadelphia",
+   "name": "Philadelphia",
+   "ko": "빌라델비아",
+   "category": "city",
+   "coords": [
+    28.51667,
+    38.35
+   ],
+   "label_point": [
+    28.51667,
+    38.35
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "38.3500N 28.5167E",
+   "confidence": 500,
+   "modern_name": "Alaşehir",
+   "modern_id": "m91dd93",
+   "openbible_id": "a1c7cc1",
+   "friendly_id": "Philadelphia",
+   "types": [
+    "settlement"
+   ],
+   "verses": 2,
+   "first_verse": "Rev.1.11",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "계시록 6교회(현 알라셰히르)"
+  },
+  {
+   "key": "laodicea",
+   "name": "Laodicea",
+   "ko": "라오디게아",
+   "category": "city",
+   "coords": [
+    29.1075,
+    37.83583
+   ],
+   "label_point": [
+    29.1075,
+    37.83583
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "37.8358N 29.1075E",
+   "confidence": 500,
+   "modern_name": "Laodicea on the Lycus",
+   "modern_id": "m597755",
+   "openbible_id": "a83fb1e",
+   "friendly_id": "Laodicea",
+   "types": [
+    "settlement"
+   ],
+   "verses": 6,
+   "first_verse": "Col.2.1",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "계시록 7교회(미지근한 교회)"
+  },
+  {
+   "key": "colossae",
+   "name": "Colossae",
+   "ko": "골로새",
+   "category": "city",
+   "coords": [
+    29.25994,
+    37.78664
+   ],
+   "label_point": [
+    29.25994,
+    37.78664
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "37.7866N 29.2599E",
+   "confidence": 500,
+   "modern_name": "Colossae",
+   "modern_id": "m3f820b",
+   "openbible_id": "a4e5a69",
+   "friendly_id": "Colossae",
+   "types": [
+    "settlement"
+   ],
+   "verses": 1,
+   "first_verse": "Col.1.2",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "골로새서 수신지"
+  },
+  {
+   "key": "hierapolis",
+   "name": "Hierapolis",
+   "ko": "히에라폴리스",
+   "category": "city",
+   "coords": [
+    29.12738,
+    37.92662
+   ],
+   "label_point": [
+    29.12738,
+    37.92662
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "37.9266N 29.1274E",
+   "confidence": 500,
+   "modern_name": "Hierapolis",
+   "modern_id": "me32616",
+   "openbible_id": "a11bbbe",
+   "friendly_id": "Hierapolis",
+   "types": [
+    "settlement"
+   ],
+   "verses": 1,
+   "first_verse": "Col.4.13",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "골로새·라오디게아 삼각"
+  },
+  {
+   "key": "miletus",
+   "name": "Miletus",
+   "ko": "밀레도",
+   "category": "city",
+   "coords": [
+    27.27556,
+    37.53111
+   ],
+   "label_point": [
+    27.27556,
+    37.53111
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "37.5311N 27.2756E",
+   "confidence": 500,
+   "modern_name": "Miletus",
+   "modern_id": "mcf7752",
+   "openbible_id": "a55027d",
+   "friendly_id": "Miletus",
+   "types": [
+    "settlement"
+   ],
+   "verses": 3,
+   "first_verse": "2Tim.4.20",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "에베소 장로들에게 고별 설교"
+  },
+  {
+   "key": "patmos",
+   "name": "Patmos",
+   "ko": "밧모섬",
+   "category": "island",
+   "coords": [
+    26.54167,
+    37.325
+   ],
+   "label_point": [
+    26.54167,
+    37.325
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "37.3250N 26.5417E",
+   "confidence": 500,
+   "modern_name": "Patmos",
+   "modern_id": "m5c4548",
+   "openbible_id": "a8f60f3",
+   "friendly_id": "Patmos",
+   "types": [
+    "island"
+   ],
+   "verses": 1,
+   "first_verse": "Rev.1.9",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "요한의 계시"
+  },
+  {
+   "key": "rhodes",
+   "name": "Rhodes 1",
+   "ko": "로도섬",
+   "category": "island",
+   "coords": [
+    28.2109,
+    36.4402
+   ],
+   "label_point": [
+    28.2109,
+    36.4402
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "36.4402N 28.2109E",
+   "confidence": 378,
+   "modern_name": "Rhodes",
+   "modern_id": "m0d73da",
+   "openbible_id": "a4218ee",
+   "friendly_id": "Rhodes 1",
+   "types": [
+    "island",
+    "settlement"
+   ],
+   "verses": 1,
+   "first_verse": "Acts.21.1",
+   "alternatives": [
+    {
+     "modern_id": "mfc8ad3",
+     "modern_name": "Acropolis of Rhodes",
+     "coords": [
+      28.2109,
+      36.4402
+     ],
+     "score": 249,
+     "type": "settlement",
+     "geometry_id": null,
+     "description": "<modern id=\"mfc8ad3\">Acropolis of Rhodes</modern>"
+    }
+   ],
+   "rough_boundary": null,
+   "note": ""
+  },
+  {
+   "key": "cos",
+   "name": "Cos",
+   "ko": "고스섬",
+   "category": "island",
+   "coords": [
+    27.11028,
+    36.81528
+   ],
+   "label_point": [
+    27.11028,
+    36.81528
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "36.8153N 27.1103E",
+   "confidence": 500,
+   "modern_name": "Kos",
+   "modern_id": "md321d4",
+   "openbible_id": "a398e5d",
+   "friendly_id": "Cos",
+   "types": [
+    "island"
+   ],
+   "verses": 1,
+   "first_verse": "Acts.21.1",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": ""
+  },
+  {
+   "key": "samos",
+   "name": "Samos",
+   "ko": "사모섬",
+   "category": "island",
+   "coords": [
+    26.8333,
+    37.75
+   ],
+   "label_point": [
+    26.8333,
+    37.75
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "37.7500N 26.8333E",
+   "confidence": 500,
+   "modern_name": "Samos",
+   "modern_id": "m509072",
+   "openbible_id": "acf6ec0",
+   "friendly_id": "Samos",
+   "types": [
+    "island"
+   ],
+   "verses": 1,
+   "first_verse": "Acts.20.15",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": ""
+  },
+  {
+   "key": "chios",
+   "name": "Chios",
+   "ko": "기오섬",
+   "category": "island",
+   "coords": [
+    26.1375,
+    38.3725
+   ],
+   "label_point": [
+    26.1375,
+    38.3725
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "38.3725N 26.1375E",
+   "confidence": 500,
+   "modern_name": "Chios",
+   "modern_id": "mf3ab86",
+   "openbible_id": "a4c2c75",
+   "friendly_id": "Chios",
+   "types": [
+    "island"
+   ],
+   "verses": 1,
+   "first_verse": "Acts.20.15",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": ""
+  },
+  {
+   "key": "myra",
+   "name": "Myra",
+   "ko": "무라",
+   "category": "city",
+   "coords": [
+    29.98528,
+    36.25917
+   ],
+   "label_point": [
+    29.98528,
+    36.25917
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "36.2592N 29.9853E",
+   "confidence": 500,
+   "modern_name": "Myra",
+   "modern_id": "m189d38",
+   "openbible_id": "aa4b3e2",
+   "friendly_id": "Myra",
+   "types": [
+    "settlement"
+   ],
+   "verses": 1,
+   "first_verse": "Acts.27.5",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "로마 호송선 환승"
+  },
+  {
+   "key": "patara",
+   "name": "Patara",
+   "ko": "바다라",
+   "category": "city",
+   "coords": [
+    29.31417,
+    36.26028
+   ],
+   "label_point": [
+    29.31417,
+    36.26028
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "36.2603N 29.3142E",
+   "confidence": 500,
+   "modern_name": "Patara",
+   "modern_id": "mcb8622",
+   "openbible_id": "ade301b",
+   "friendly_id": "Patara",
+   "types": [
+    "settlement"
+   ],
+   "verses": 1,
+   "first_verse": "Acts.21.1",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "3차 여행 마지막 항구"
+  },
+  {
+   "key": "fair_havens",
+   "name": "Fair Havens",
+   "ko": "아름다운 항구",
+   "category": "place",
+   "coords": [
+    24.80031,
+    34.92969
+   ],
+   "label_point": [
+    24.80018,
+    34.92968
+   ],
+   "label_point_method": "polygon representative point",
+   "label_points": null,
+   "lonlat_text": "34.9297N 24.8003E",
+   "confidence": 500,
+   "modern_name": "Kaloi Limenes",
+   "modern_id": "m3f310c",
+   "openbible_id": "aae626a",
+   "friendly_id": "Fair Havens",
+   "types": [
+    "settlement"
+   ],
+   "verses": 2,
+   "first_verse": "Acts.27.12",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "크레타 남안, 유라굴로 전"
+  },
+  {
+   "key": "malta",
+   "name": "Malta",
+   "ko": "멜리데섬",
+   "category": "island",
+   "coords": [
+    14.41173,
+    35.93346
+   ],
+   "label_point": [
+    14.41173,
+    35.93346
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "35.9335N 14.4117E",
+   "confidence": 500,
+   "modern_name": "Malta",
+   "modern_id": "m2672d3",
+   "openbible_id": "a57835d",
+   "friendly_id": "Malta",
+   "types": [
+    "island"
+   ],
+   "verses": 1,
+   "first_verse": "Acts.28.1",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "바울의 겨울"
+  },
+  {
+   "key": "syracuse",
+   "name": "Syracuse",
+   "ko": "수라쿠사",
+   "category": "city",
+   "coords": [
+    15.29306,
+    37.06389
+   ],
+   "label_point": [
+    15.29306,
+    37.06389
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "37.0639N 15.2931E",
+   "confidence": 500,
+   "modern_name": "Syracuse",
+   "modern_id": "m4f5a82",
+   "openbible_id": "a1e3697",
+   "friendly_id": "Syracuse",
+   "types": [
+    "settlement"
+   ],
+   "verses": 1,
+   "first_verse": "Acts.28.12",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "시칠리아 3일 정박"
+  },
+  {
+   "key": "rhegium",
+   "name": "Rhegium",
+   "ko": "레기온",
+   "category": "city",
+   "coords": [
+    15.64412,
+    38.1088
+   ],
+   "label_point": [
+    15.64412,
+    38.1088
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "38.1088N 15.6441E",
+   "confidence": 500,
+   "modern_name": "Reggio Calabria",
+   "modern_id": "m366576",
+   "openbible_id": "a63bb26",
+   "friendly_id": "Rhegium",
+   "types": [
+    "settlement"
+   ],
+   "verses": 1,
+   "first_verse": "Acts.28.13",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": ""
+  },
+  {
+   "key": "puteoli",
+   "name": "Puteoli",
+   "ko": "보디올",
+   "category": "city",
+   "coords": [
+    14.12056,
+    40.82611
+   ],
+   "label_point": [
+    14.12056,
+    40.82611
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "40.8261N 14.1206E",
+   "confidence": 500,
+   "modern_name": "Pozzuoli",
+   "modern_id": "m45cb10",
+   "openbible_id": "a4488e9",
+   "friendly_id": "Puteoli",
+   "types": [
+    "settlement"
+   ],
+   "verses": 1,
+   "first_verse": "Acts.28.13",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "이탈리아 상륙지"
+  },
+  {
+   "key": "forum_of_appius",
+   "name": "Forum of Appius",
+   "ko": "아비오 광장",
+   "category": "place",
+   "coords": [
+    12.9975,
+    41.46639
+   ],
+   "label_point": [
+    12.9975,
+    41.46639
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "41.4664N 12.9975E",
+   "confidence": 500,
+   "modern_name": "Forum Appii",
+   "modern_id": "m4241cc",
+   "openbible_id": "a121d5e",
+   "friendly_id": "Forum of Appius",
+   "types": [
+    "settlement"
+   ],
+   "verses": 1,
+   "first_verse": "Acts.28.15",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "로마 가도 43마일 지점"
+  },
+  {
+   "key": "rome",
+   "name": "Rome",
+   "ko": "로마",
+   "category": "city",
+   "coords": [
+    12.4852,
+    41.8922
+   ],
+   "label_point": [
+    12.4852,
+    41.8922
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "41.8922N 12.4852E",
+   "confidence": 500,
+   "modern_name": "Rome",
+   "modern_id": "mb083bc",
+   "openbible_id": "afc8e7a",
+   "friendly_id": "Rome",
+   "types": [
+    "settlement"
+   ],
+   "verses": 15,
+   "first_verse": "2Tim.1.17",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "사도행전 결말 — 제국 수도"
+  },
+  {
+   "key": "tyre",
+   "name": "Tyre",
+   "ko": "두로",
+   "category": "city",
+   "coords": [
+    35.19611,
+    33.27083
+   ],
+   "label_point": [
+    35.19611,
+    33.27083
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "33.2708N 35.1961E",
+   "confidence": 500,
+   "modern_name": "Tyre",
+   "modern_id": "m11c602",
+   "openbible_id": "a160272",
+   "friendly_id": "Tyre",
+   "types": [
+    "settlement"
+   ],
+   "verses": 64,
+   "first_verse": "1Chr.14.1",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "페니키아 해상 강국"
+  },
+  {
+   "key": "sidon",
+   "name": "Sidon",
+   "ko": "시돈",
+   "category": "city",
+   "coords": [
+    35.37194,
+    33.56099
+   ],
+   "label_point": [
+    35.37194,
+    33.56099
+   ],
+   "label_point_method": "identification point",
+   "label_points": null,
+   "lonlat_text": "33.5610N 35.3719E",
+   "confidence": 500,
+   "modern_name": "Sandikli archaeological site in Sidon",
+   "modern_id": "mfccaed",
+   "openbible_id": "a98e4d7",
+   "friendly_id": "Sidon",
+   "types": [
+    "settlement"
+   ],
+   "verses": 37,
+   "first_verse": "1Chr.22.4",
+   "alternatives": [],
+   "rough_boundary": null,
+   "note": "페니키아 최고(最古) 도시"
+  }
+ ]
+}

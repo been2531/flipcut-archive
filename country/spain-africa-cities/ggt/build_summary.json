@@ -1,0 +1,53 @@
+{
+ "slug": "spain-africa-cities",
+ "started": "2026-11-05 11:38:11 KST",
+ "stages": {
+  "validate": {
+   "ok": true,
+   "seconds": 0.1,
+   "note": "13 lines, 12 claims, variant=B, type=why, licences ok: 13 files/5 layers/2 credits"
+  },
+  "tts": {
+   "ok": true,
+   "seconds": 0.0,
+   "note": "WER max 0.09"
+  },
+  "check": {
+   "ok": true,
+   "seconds": 6.6,
+   "note": "0 issue(s), 0 blocking"
+  },
+  "render": {
+   "ok": true,
+   "seconds": 206.0,
+   "note": "video.mp4"
+  },
+  "mix": {
+   "ok": true,
+   "seconds": 2.6,
+   "note": "I=-17.0 LUFS TP=-2.9"
+  },
+  "mux": {
+   "ok": true,
+   "seconds": 3.6,
+   "note": "70.47s (range 60-80) streams=['video', 'audio']"
+  },
+  "refgate": {
+   "ok": false,
+   "seconds": 11.2,
+   "note": "{\"cam_moves_per_10s\": 6.39, \"moving_frac\": 0.291, \"zoom_pct_s_median\": 0.78, \"pan_h_s_median\": 0.005, \"longest_no_camera_s\": 9.83, \"longest_no_graphic_s\": 5.33, \"entrances_per_10s\": 4.68, \"mark_share_approx\": 0.62, \"median_offset_ms\": -99, \"fast_frac\": 0.066, \"fast_moves_per_10s\": 0.85, \"entr_in_fas BLOCK: ['HOLD_EMPTY_VIDEO hold with no entrance 9.17s at 1.33s > 2.665s', 'HOLD_ZOOM_VIDEO hold zoo"
+  }
+ },
+ "gpu_required": false,
+ "webgl_required": false,
+ "builder": "/workspace/next6/eng_test/ggt_template/ggt_build.py",
+ "ok": false,
+ "mp4": "/workspace/next6/eng_test/country/spain-africa-cities/spain-africa-cities.mp4",
+ "duration": 70.473,
+ "hero_cover_t": 1.15,
+ "cover": null,
+ "wall_s": 230.1,
+ "peak_rss_mb": 657,
+ "log": "/workspace/next6/eng_test/country/spain-africa-cities/ggt/work/build.log",
+ "finished": "2026-11-05 11:42:01 KST"
+}

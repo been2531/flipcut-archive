@@ -1,0 +1,272 @@
+{
+ "file": "ref2_sBbMTPhw91U.mp4",
+ "duration": 35.55,
+ "camera": {
+  "moves_per_10s": 2.83,
+  "n_move_segments": 10,
+  "moving_frac": 0.751,
+  "zoom_pct_s_median": 1.45,
+  "pan_h_s_median": 0.046,
+  "longest_no_camera_s": 2.88,
+  "longest_no_camera_at": 20.64,
+  "move_segments": [
+   [
+    0.16,
+    3.84
+   ],
+   [
+    4.16,
+    10.4
+   ],
+   [
+    12.0,
+    12.16
+   ],
+   [
+    12.48,
+    16.16
+   ],
+   [
+    16.48,
+    18.88
+   ],
+   [
+    19.84,
+    20.64
+   ],
+   [
+    23.52,
+    24.48
+   ],
+   [
+    26.24,
+    26.4
+   ],
+   [
+    26.56,
+    27.04
+   ],
+   [
+    27.2,
+    35.2
+   ]
+  ]
+ },
+ "graphics": {
+  "entrances_per_10s": 1.69,
+  "n_entrances": 6,
+  "median_gap_s": 3.84,
+  "p90_gap_s": 6.27,
+  "max_gap_s": 7.68,
+  "style_counts": {
+   "draw_or_wipe": 2,
+   "flash_or_whip": 3,
+   "snap_pop": 1
+  },
+  "longest_no_graphic_s": 2.88,
+  "longest_no_graphic_at": 20.64,
+  "event_times": [
+   4.4,
+   12.08,
+   16.24,
+   19.92,
+   23.76,
+   26.08
+  ]
+ },
+ "region_marks": {
+  "narrated_places": [
+   {
+    "t": 0.12,
+    "name": "Pakistan"
+   },
+   {
+    "t": 5.0,
+    "name": "Pakistan"
+   },
+   {
+    "t": 5.4,
+    "name": "Pakistan"
+   },
+   {
+    "t": 13.28,
+    "name": "Pakistan"
+   },
+   {
+    "t": 13.72,
+    "name": "Pakistan"
+   },
+   {
+    "t": 15.68,
+    "name": "India"
+   },
+   {
+    "t": 16.6,
+    "name": "India"
+   },
+   {
+    "t": 18.4,
+    "name": "Pakistan"
+   },
+   {
+    "t": 18.72,
+    "name": "Afghanistan"
+   },
+   {
+    "t": 19.04,
+    "name": "Pakistan"
+   },
+   {
+    "t": 20.04,
+    "name": "Afghanistan"
+   },
+   {
+    "t": 21.28,
+    "name": "Pakistan"
+   },
+   {
+    "t": 22.08,
+    "name": "Pakistan"
+   },
+   {
+    "t": 22.64,
+    "name": "Iran"
+   },
+   {
+    "t": 23.6,
+    "name": "Iran"
+   },
+   {
+    "t": 25.08,
+    "name": "Pakistan"
+   },
+   {
+    "t": 25.52,
+    "name": "Pakistan"
+   },
+   {
+    "t": 26.28,
+    "name": "Pakistan"
+   }
+  ],
+  "n_places": 18,
+  "n_marked_approx": 10,
+  "mark_share_approx": 0.56,
+  "note": "approx=local-event within 1.0s of place mention; ours also get scene-audit below"
+ },
+ "beat_sync": {
+  "n_place_mentions": 18,
+  "median_offset_ms": 361,
+  "share_within_m80_p350": 0.06,
+  "offsets": [
+   {
+    "place": "Pakistan",
+    "word_t": 0.12,
+    "event_t": 4.4,
+    "offset_ms": 4280
+   },
+   {
+    "place": "Pakistan",
+    "word_t": 5.0,
+    "event_t": 4.4,
+    "offset_ms": -600
+   },
+   {
+    "place": "Pakistan",
+    "word_t": 5.4,
+    "event_t": 4.4,
+    "offset_ms": -1000
+   },
+   {
+    "place": "Pakistan",
+    "word_t": 13.28,
+    "event_t": 12.08,
+    "offset_ms": -1200
+   },
+   {
+    "place": "Pakistan",
+    "word_t": 13.719,
+    "event_t": 12.08,
+    "offset_ms": -1639
+   },
+   {
+    "place": "India",
+    "word_t": 15.679,
+    "event_t": 16.24,
+    "offset_ms": 561
+   },
+   {
+    "place": "India",
+    "word_t": 16.6,
+    "event_t": 16.24,
+    "offset_ms": -360
+   },
+   {
+    "place": "Pakistan",
+    "word_t": 18.4,
+    "event_t": 19.92,
+    "offset_ms": 1520
+   },
+   {
+    "place": "Afghanistan",
+    "word_t": 18.72,
+    "event_t": 19.92,
+    "offset_ms": 1200
+   },
+   {
+    "place": "Pakistan",
+    "word_t": 19.039,
+    "event_t": 19.92,
+    "offset_ms": 881
+   },
+   {
+    "place": "Afghanistan",
+    "word_t": 20.039,
+    "event_t": 19.92,
+    "offset_ms": -119
+   },
+   {
+    "place": "Pakistan",
+    "word_t": 21.279,
+    "event_t": 19.92,
+    "offset_ms": -1359
+   },
+   {
+    "place": "Pakistan",
+    "word_t": 22.08,
+    "event_t": 23.76,
+    "offset_ms": 1680
+   },
+   {
+    "place": "Iran",
+    "word_t": 22.64,
+    "event_t": 23.76,
+    "offset_ms": 1120
+   },
+   {
+    "place": "Iran",
+    "word_t": 23.599,
+    "event_t": 23.76,
+    "offset_ms": 161
+   },
+   {
+    "place": "Pakistan",
+    "word_t": 25.08,
+    "event_t": 26.08,
+    "offset_ms": 1000
+   },
+   {
+    "place": "Pakistan",
+    "word_t": 25.519,
+    "event_t": 26.08,
+    "offset_ms": 561
+   },
+   {
+    "place": "Pakistan",
+    "word_t": 26.279,
+    "event_t": 26.08,
+    "offset_ms": -199
+   }
+  ]
+ }
+}

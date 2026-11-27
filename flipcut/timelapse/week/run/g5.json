@@ -1,0 +1,141 @@
+{
+ "key": "g5",
+ "title": "China 1800–1950",
+ "file": "fx_week_g5_china",
+ "total": 49.11,
+ "acts": [
+  {
+   "i": 0,
+   "year": 1800,
+   "sub": null,
+   "kicker": "THE QING PEAK",
+   "cap": "Tibet to the Amur",
+   "src": "BORDERS: HISTORICAL-BASEMAPS (1800) · NATURAL EARTH 10M",
+   "t0": 0.0,
+   "t1": 5.55
+  },
+  {
+   "i": 1,
+   "year": 1886,
+   "sub": null,
+   "kicker": "THE AMUR",
+   "cap": "1858–60: 900,000 km², and the Sea of Japan",
+   "src": "BORDERS: CShapes 2.0 (1886) · NATURAL EARTH 10M",
+   "t0": 8.55,
+   "t1": 14.12
+  },
+  {
+   "i": 2,
+   "year": 1913,
+   "sub": null,
+   "kicker": "THE EMPIRE FALLS",
+   "cap": "Mongolia walks away",
+   "src": "BORDERS: CShapes 2.0 (1913) · NATURAL EARTH 10M",
+   "t0": 17.12,
+   "t1": 22.75
+  },
+  {
+   "i": 3,
+   "year": 1921,
+   "sub": null,
+   "kicker": "TIBET",
+   "cap": "The shape the world still calls China",
+   "src": "BORDERS: CShapes 2.0 (1921) · NATURAL EARTH 10M",
+   "t0": 25.75,
+   "t1": 32.09
+  },
+  {
+   "i": 4,
+   "year": 1945,
+   "sub": null,
+   "kicker": "AFTER THE WAR",
+   "cap": "Manchuria comes back",
+   "src": "BORDERS: CShapes 2.0 (1945) · NATURAL EARTH 10M",
+   "t0": 35.09,
+   "t1": 40.65
+  },
+  {
+   "i": 5,
+   "year": 1950,
+   "sub": null,
+   "kicker": "CHAMDO",
+   "cap": "Tibet is absorbed",
+   "src": "BORDERS: CShapes 2.0 (1950) · NATURAL EARTH 10M",
+   "t0": 43.65,
+   "t1": 49.11
+  }
+ ],
+ "trans": [
+  {
+   "t0": 5.55,
+   "t1": 8.55,
+   "a": 0,
+   "b": 1,
+   "kind": "east",
+   "a_year": 1800,
+   "b_year": 1886,
+   "p_max": 1.62,
+   "band": 0.55
+  },
+  {
+   "t0": 14.12,
+   "t1": 17.12,
+   "a": 1,
+   "b": 2,
+   "kind": "north",
+   "a_year": 1886,
+   "b_year": 1913,
+   "p_max": 1.62,
+   "band": 0.55
+  },
+  {
+   "t0": 22.75,
+   "t1": 25.75,
+   "a": 2,
+   "b": 3,
+   "kind": "west",
+   "a_year": 1913,
+   "b_year": 1921,
+   "p_max": 1.62,
+   "band": 0.55
+  },
+  {
+   "t0": 32.09,
+   "t1": 35.09,
+   "a": 3,
+   "b": 4,
+   "kind": "east",
+   "a_year": 1921,
+   "b_year": 1945,
+   "p_max": 1.62,
+   "band": 0.55
+  },
+  {
+   "t0": 40.65,
+   "t1": 43.65,
+   "a": 4,
+   "b": 5,
+   "kind": "west",
+   "a_year": 1945,
+   "b_year": 1950,
+   "p_max": 1.62,
+   "band": 0.55
+  }
+ ],
+ "lines": [
+  "In eighteen hundred this is the largest empire on earth: twelve million square kilometres.",
+  "Half a century later Russia takes the north bank of the Amur, and the coast down to Korea.",
+  "In nineteen eleven the empire itself falls. Mongolia breaks away and stays away.",
+  "Tibet follows. By 1921 the map shows seven and a half million square kilometres.",
+  "After the war Manchuria comes back. Then, in nineteen fifty, Tibet is absorbed.",
+  "What moves here is not an army. It is a line nobody drew, and never quite accepted."
+ ],
+ "durs": [
+  4.502,
+  4.524,
+  4.585,
+  5.288,
+  4.514,
+  4.41
+ ]
+}

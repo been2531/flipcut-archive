@@ -1,0 +1,172 @@
+{
+ "slug": "alaska-purchase",
+ "checked_kst": "2026-11-04 18:20 KST",
+ "ref": "pt836u",
+ "lines_sha": "fb5922c10d80",
+ "status_note": "Texas line (L11) removed per review; ending = 10B+ barrels Prudhoe Bay. | v2 hook: L01 now speaks the title question; L02 reworded, same facts.",
+ "claims": [
+  {
+   "id": "L01_7.2M",
+   "claim": "Russia sold Alaska to the US in 1867 for $7.2 million",
+   "verdict": "verified",
+   "detail": "Treaty signed March 30, 1867; price $7.2 million.",
+   "sources": [
+    "https://history.state.gov/milestones/1866-1898/alaska-purchase",
+    "https://www.britannica.com/event/Alaska-Purchase"
+   ]
+  },
+  {
+   "id": "L02_2cents",
+   "claim": "about two cents an acre",
+   "verdict": "verified",
+   "detail": "Britannica: 'The price-$7.2 million-amounted to about two cents per acre.' (586,412 sq mi = 375M acres -> 1.9 cents)",
+   "sources": [
+    "https://www.britannica.com/event/Alaska-Purchase"
+   ]
+  },
+  {
+   "id": "L03_1700s",
+   "claim": "Russian explorers reached Alaska in the 1700s, fur traders followed",
+   "verdict": "verified",
+   "detail": "1725 Peter the Great dispatched Vitus Bering; Bering reached Alaska 1741; Russian fur trade followed.",
+   "sources": [
+    "https://history.state.gov/milestones/1866-1898/alaska-purchase",
+    "https://www.britannica.com/place/Alaska/History"
+   ]
+  },
+  {
+   "id": "L04_400",
+   "claim": "never more than about 400 permanent Russian settlers",
+   "verdict": "verified",
+   "detail": "State Dept OH: 'permanent Russian settlers in Alaska never numbered more than four hundred'.",
+   "sources": [
+    "https://history.state.gov/milestones/1866-1898/alaska-purchase"
+   ]
+  },
+  {
+   "id": "L04_far",
+   "claim": "capital St. Petersburg half a world away; costly to supply",
+   "verdict": "verified",
+   "detail": "St Petersburg (30E) to Sitka (135W) ~165 deg of longitude; Britannica: cost and logistical difficulties of supplying the territory.",
+   "sources": [
+    "https://www.britannica.com/event/Alaska-Purchase",
+    "https://history.state.gov/milestones/1866-1898/alaska-purchase"
+   ]
+  },
+  {
+   "id": "L05_crimea",
+   "claim": "Russia lost the Crimean War (1853-56) and was in debt",
+   "verdict": "verified",
+   "detail": "State Dept: 'Defeat in the Crimean War'; Britannica: 'struggling with debt accrued during the disastrous Crimean War (1853-56)'.",
+   "sources": [
+    "https://history.state.gov/milestones/1866-1898/alaska-purchase",
+    "https://www.britannica.com/event/Alaska-Purchase"
+   ]
+  },
+  {
+   "id": "L06_britain",
+   "claim": "Biggest Pacific rival Britain next door (now Canada); Russia offered Alaska to US",
+   "verdict": "verified",
+   "detail": "State Dept: Russia offered to sell in 1859 'believing the United States would off-set the designs of Russia's greatest rival in the Pacific, Great Britain'. British Hudson's Bay Co. / British Columbia bordered Russian America.",
+   "sources": [
+    "https://history.state.gov/milestones/1866-1898/alaska-purchase",
+    "https://www.britannica.com/event/Alaska-Purchase"
+   ]
+  },
+  {
+   "id": "L07_mar30",
+   "claim": "March 30, 1867, Secretary of State William Seward signed",
+   "verdict": "verified",
+   "detail": "Signed early March 30, 1867 by Seward and Stoeckl.",
+   "sources": [
+    "https://history.state.gov/milestones/1866-1898/alaska-purchase",
+    "https://www.britannica.com/event/Alaska-Purchase"
+   ]
+  },
+  {
+   "id": "L08_folly",
+   "claim": "Critics called it Seward's Folly and Seward's Icebox",
+   "verdict": "verified",
+   "detail": "Britannica: newspapers deemed it 'Seward's Icebox,' 'Seward's Folly'.",
+   "sources": [
+    "https://www.britannica.com/event/Alaska-Purchase"
+   ]
+  },
+  {
+   "id": "L09_1896",
+   "claim": "1896 gold in the Yukon; Alaska gateway to the Klondike",
+   "verdict": "verified",
+   "detail": "State Dept: 'a major gold deposit was discovered in the Yukon in 1896, and Alaska became the gateway to the Klondike gold fields.'",
+   "sources": [
+    "https://history.state.gov/milestones/1866-1898/alaska-purchase"
+   ]
+  },
+  {
+   "id": "L10_1968",
+   "claim": "Oil found at Prudhoe Bay in 1968, North America's largest oil field",
+   "verdict": "verified",
+   "detail": "Alaska DNR: 'discovery of North America's largest conventional oil field in Prudhoe Bay in 1968'.",
+   "sources": [
+    "https://dnr.alaska.gov/mlw/planning/areaplans/nsap/pdf/nsap-2021-ch2-subsurface.pdf",
+    "https://www.britannica.com/place/Prudhoe-Bay"
+   ]
+  },
+  {
+   "id": "L12_4km",
+   "claim": "Russia and US less than 4 km apart across the Bering Strait",
+   "verdict": "verified",
+   "detail": "Big Diomede (RU) - Little Diomede (US) 3.8 km.",
+   "sources": [
+    "https://science.nasa.gov/earth/earth-observatory/yesterday-and-tomorrow-islands-91638/"
+   ]
+  },
+  {
+   "id": "L13_10Bbbl",
+   "claim": "Prudhoe Bay alone has produced over ten billion barrels of oil",
+   "verdict": "verified",
+   "detail": "BP Prudhoe Bay Royalty Trust 10-K: ~10.9 billion bbl oil+condensate produced as of Dec 31 2006; 11.263 billion as of Dec 31 2010. BP (2017, 40 years): more than 12.5 billion barrels. 'Over ten billion' is conservative.",
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/850033/000095012311020538/l41973e10vk.htm",
+    "https://www.bp.com/press-and-publications/press-releases/bp-celebrates-40-years-production-prudhoe-bay"
+   ]
+  },
+  {
+   "id": "L13_7.2M_callback",
+   "claim": "Russia got 7.2 million dollars",
+   "verdict": "verified",
+   "detail": "Same as L01.",
+   "sources": [
+    "https://history.state.gov/milestones/1866-1898/alaska-purchase"
+   ]
+  }
+ ],
+ "portraits": {
+  "William H. Seward": {
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Hon._William_H._Seward,_N.Y._Secretary_of_State_-_NARA_-_528448.jpg",
+   "file": "File:Hon. William H. Seward, N.Y. Secretary of State - NARA - 528448.jpg",
+   "date": "between circa 1860 and circa 1865date QS",
+   "artist": "Mathew Benjamin Brady",
+   "pd_basis": "US federal government work (NARA) / photo c.1860-65, author Mathew Brady d.1896: PD (pre-1929)",
+   "use": "greyscale cut-out made by us (portraits/cutout.py)"
+  },
+  "Alexander II": {
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Alexander_II_of_Russia_photo.jpg",
+   "file": "File:Alexander II of Russia photo.jpg",
+   "date": "circa 18 May 1874date QS:P571,+1874-05-1",
+   "artist": "Attributed to W. &amp; D. Downey",
+   "pd_basis": "photo c.1874, attributed to W. & D. Downey (William Downey d.1915): PD by age (pre-1929, author +70)",
+   "use": "greyscale cut-out made by us (portraits/cutout.py)"
+  },
+  "Eduard de Stoeckl": {
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Eduard_de_Stoeckl.jpg",
+   "file": "File:Eduard de Stoeckl.jpg",
+   "date": "between 1855 and 1865date QS:P,+1850-00-",
+   "artist": "Mathew Benjamin Brady",
+   "pd_basis": "photo 1855-65 by Mathew Brady (d.1896): PD (pre-1929)",
+   "use": "greyscale cut-out made by us (portraits/cutout.py)"
+  }
+ }
+}

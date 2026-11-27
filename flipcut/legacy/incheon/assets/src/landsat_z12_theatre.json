@@ -1,0 +1,14 @@
+{
+ "name": "landsat_z12_theatre",
+ "layer": "Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual",
+ "zoom": 12,
+ "time": "2000-12-01",
+ "lon0": 126.3,
+ "lat0": 37.1,
+ "lon1": 127.25,
+ "lat1": 37.85,
+ "px_x0": 892163.4133333333,
+ "px_y0": 405019.6934410321,
+ "w": 2767,
+ "h": 2752
+}

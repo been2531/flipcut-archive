@@ -1,0 +1,2501 @@
+{
+ "id": "uk_four_countries_v2",
+ "title": "Is the UK a country? · four nations, one state (v2 AUDIO_FIRST)",
+ "format": "80s",
+ "total_hint": 83.3,
+ "audio_first": {
+  "wpm_target": 180,
+  "clause_max_s": 3.4,
+  "pause_s": [
+   0.12,
+   0.22
+  ],
+  "first_word_s": 0.1,
+  "mix": {
+   "bed": null,
+   "sfx": "entrance_only",
+   "lufs": -14
+  }
+ },
+ "basemap": {
+  "src": "bm",
+  "grade": "natural",
+  "merc_size": 8192
+ },
+ "beats": [
+  {
+   "id": "b01_hook",
+   "role": "hook",
+   "t_hint": [
+    0.0,
+    3.94
+   ],
+   "say": "One king, one passport, one army and one flag — that looks like a single country, right?",
+   "clauses": [
+    {
+     "say": "One king, one passport,",
+     "cap": "one king, one passport"
+    },
+    {
+     "say": "one army and one flag —",
+     "cap": "one army, one flag"
+    },
+    {
+     "say": "that looks like a single country,",
+     "cap": "one country"
+    },
+    {
+     "say": "right?",
+     "cap": "right?"
+    }
+   ],
+   "cam": {
+    "lon": -2.4,
+    "lat": 54.8,
+    "hd": 4.7,
+    "transition": "glide",
+    "drift": 0.03,
+    "moves": [
+     [
+      0.0,
+      -1.9,
+      52.4,
+      4.7
+     ],
+     [
+      0.62,
+      -1.95,
+      52.5,
+      36.0
+     ],
+     [
+      1.3,
+      -1.98,
+      52.63,
+      46.0
+     ],
+     [
+      2.45,
+      -1.95,
+      52.2,
+      30.0
+     ],
+     [
+      3.45,
+      -2.1,
+      52.4,
+      28.5,
+      "hold"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "United Kingdom",
+      "col": "#C0392B",
+      "a": 0.0,
+      "alpha": 0.78
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "wordmark",
+     "text": "United Kingdom",
+     "a": 0.0,
+     "b": 1.25,
+     "size_h": 0.31,
+     "face": "playfair_black",
+     "col": [
+      246,
+      237,
+      218
+     ],
+     "shadow": true,
+     "pos": [
+      0.46,
+      0.32
+     ],
+     "fs": 560
+    },
+    {
+     "kind": "hex_badge",
+     "icon": "crown",
+     "a": 1.75,
+     "b": 6.1,
+     "size_w": 0.19,
+     "col": [
+      214,
+      176,
+      58
+     ],
+     "geo": [
+      -2.2,
+      56.9
+     ]
+    },
+    {
+     "kind": "hex_badge",
+     "icon": "passport",
+     "a": 2.7,
+     "b": 6.1,
+     "size_w": 0.174,
+     "col": [
+      64,
+      112,
+      196
+     ],
+     "geo": [
+      -5.4,
+      55.2
+     ]
+    },
+    {
+     "kind": "hex_badge",
+     "icon": "guard",
+     "a": 3.35,
+     "b": 6.1,
+     "size_w": 0.174,
+     "col": [
+      196,
+      62,
+      56
+     ],
+     "geo": [
+      0.6,
+      54.4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b02_four",
+   "role": "build",
+   "t_hint": [
+    4.34,
+    9.4
+   ],
+   "say": "But tucked inside that one border sit four nations: England, Wales, Scotland and Northern Ireland,",
+   "clauses": [
+    {
+     "say": "But tucked inside that one border",
+     "cap": "but inside it,"
+    },
+    {
+     "say": "sit four nations:",
+     "cap": "four countries,"
+    },
+    {
+     "say": "England, Wales, Scotland",
+     "cap": "England, Wales, Scotland,"
+    },
+    {
+     "say": "and Northern Ireland,",
+     "cap": "and Northern Ireland,"
+    }
+   ],
+   "cam": {
+    "lon": -3.0,
+    "lat": 54.8,
+    "hd": 22.6,
+    "transition": "glide",
+    "punch": 0.1,
+    "drift": 0.045,
+    "moves": [
+     [
+      0.0,
+      -1.9,
+      52.6,
+      31.7
+     ],
+     [
+      1.86,
+      -1.72,
+      52.6,
+      21.5,
+      "glide"
+     ],
+     [
+      4.66,
+      -6.02,
+      52.9,
+      22.3,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "England",
+      "col": "#C0392B",
+      "a": 0.35,
+      "alpha": 0.8
+     },
+     {
+      "region": "Scotland",
+      "col": "#2A4FA0",
+      "a": 0.35,
+      "alpha": 0.8
+     },
+     {
+      "region": "Wales",
+      "col": "#2E8B3A",
+      "a": 0.35,
+      "alpha": 0.8
+     },
+     {
+      "region": "Northern Ireland",
+      "col": "#C8801E",
+      "a": 0.35,
+      "alpha": 0.8
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "label",
+     "text": "Scotland",
+     "a": 3.78,
+     "b": 5.45,
+     "face": "montserrat_black",
+     "fs": 0.92,
+     "region": "Scotland"
+    },
+    {
+     "kind": "label",
+     "text": "England",
+     "a": 3.8,
+     "b": 5.45,
+     "face": "montserrat_black",
+     "fs": 0.92,
+     "region": "England"
+    },
+    {
+     "kind": "label",
+     "text": "Wales",
+     "a": 3.84,
+     "b": 5.45,
+     "face": "montserrat_black",
+     "fs": 0.86,
+     "region": "Wales"
+    },
+    {
+     "kind": "label",
+     "text": "Northern\nIreland",
+     "a": 3.82,
+     "b": 5.45,
+     "face": "montserrat_black",
+     "fs": 0.74,
+     "region": "Northern Ireland"
+    }
+   ]
+  },
+  {
+   "id": "b03_capitals",
+   "role": "build",
+   "t_hint": [
+    9.4,
+    10.56
+   ],
+   "say": "and each one has its own capital.",
+   "clauses": [
+    {
+     "say": "and each one",
+     "cap": "and each one"
+    },
+    {
+     "say": "has its own capital.",
+     "cap": "has its own capital"
+    }
+   ],
+   "cam": {
+    "lon": -3.4,
+    "lat": 54.4,
+    "hd": 37.8,
+    "transition": "glide",
+    "punch": 0.16,
+    "drift": 0.04,
+    "moves": [
+     [
+      0.0,
+      -6.02,
+      52.9,
+      38.39
+     ],
+     [
+      1.16,
+      -6.1,
+      52.7,
+      37.8,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "England",
+      "col": "#C0392B",
+      "a": -8.0,
+      "alpha": 0.8
+     },
+     {
+      "region": "Scotland",
+      "col": "#2A4FA0",
+      "a": -8.0,
+      "alpha": 0.8
+     },
+     {
+      "region": "Wales",
+      "col": "#2E8B3A",
+      "a": -8.0,
+      "alpha": 0.8
+     },
+     {
+      "region": "Northern Ireland",
+      "col": "#C8801E",
+      "a": -8.0,
+      "alpha": 0.8
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "capital",
+     "text": "Edinburgh",
+     "a": 0.05,
+     "b": 3.45,
+     "geo": [
+      -3.19,
+      55.95
+     ],
+     "region": "Scotland"
+    },
+    {
+     "kind": "capital",
+     "text": "Belfast",
+     "a": 0.2,
+     "b": 3.45,
+     "geo": [
+      -5.93,
+      54.6
+     ],
+     "region": "Northern Ireland"
+    },
+    {
+     "kind": "capital",
+     "text": "Cardiff",
+     "a": 0.35,
+     "b": 3.45,
+     "geo": [
+      -3.18,
+      51.48
+     ],
+     "dx": -20,
+     "dy": 46,
+     "region": "Wales"
+    },
+    {
+     "kind": "capital",
+     "text": "London",
+     "a": 0.5,
+     "b": 3.45,
+     "geo": [
+      -0.13,
+      51.51
+     ],
+     "dx": 60,
+     "dy": -30,
+     "region": "England"
+    }
+   ]
+  },
+  {
+   "id": "b04_onecountry",
+   "role": "turn",
+   "t_hint": [
+    11.2,
+    12.44
+   ],
+   "say": "So is it one country,",
+   "clauses": [
+    {
+     "say": "So is it one country,",
+     "cap": "is it one country?"
+    }
+   ],
+   "cam": {
+    "lon": -3.0,
+    "lat": 54.4,
+    "hd": 35.15,
+    "transition": "glide",
+    "punch": 0.24,
+    "drift": 0.04,
+    "moves": [
+     [
+      0.0,
+      -5.6,
+      52.8,
+      52.38
+     ],
+     [
+      0.842,
+      -5.2,
+      52.9,
+      32.3,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "England",
+      "col": "#C0392B",
+      "a": -8.0,
+      "alpha": 0.8
+     },
+     {
+      "region": "Scotland",
+      "col": "#2A4FA0",
+      "a": -8.0,
+      "alpha": 0.8
+     },
+     {
+      "region": "Wales",
+      "col": "#2E8B3A",
+      "a": -8.0,
+      "alpha": 0.8
+     },
+     {
+      "region": "Northern Ireland",
+      "col": "#C8801E",
+      "a": -8.0,
+      "alpha": 0.8
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "flash",
+     "a": 0.86,
+     "b": 1.22,
+     "peak": 0.92
+    }
+   ]
+  },
+  {
+   "id": "b05_or_four",
+   "role": "turn",
+   "t_hint": [
+    13.04,
+    13.28
+   ],
+   "say": "or four?",
+   "clauses": [
+    {
+     "say": "or four?",
+     "cap": "or four?"
+    }
+   ],
+   "cam": {
+    "lon": -3.2,
+    "lat": 54.3,
+    "hd": 23.0,
+    "transition": "glide",
+    "punch": -0.18,
+    "drift": 0.035,
+    "moves": [
+     [
+      0.0,
+      -3.5,
+      53.5,
+      24.15
+     ],
+     [
+      0.6,
+      -3.4,
+      53.6,
+      24.61,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "inverse",
+    "fills": []
+   },
+   "overlays": [
+    {
+     "kind": "number",
+     "text": "1",
+     "a": 0.06,
+     "b": 1.35,
+     "size_h": 0.062,
+     "chip": null,
+     "region": "England"
+    }
+   ]
+  },
+  {
+   "id": "b06_england",
+   "role": "proof",
+   "t_hint": [
+    14.1,
+    17.92
+   ],
+   "say": "It started with England, and by the thirteenth century, Wales had quietly been swallowed whole.",
+   "clauses": [
+    {
+     "say": "It started with England,",
+     "cap": "it all started"
+    },
+    {
+     "say": "and by the thirteenth century,",
+     "cap": "with England"
+    },
+    {
+     "say": "Wales had quietly",
+     "cap": "13th century"
+    },
+    {
+     "say": "been swallowed whole.",
+     "cap": "Wales joined"
+    }
+   ],
+   "cam": {
+    "lon": -2.7,
+    "lat": 53.5,
+    "hd": 10.5,
+    "transition": "glide",
+    "punch": 0.0,
+    "drift": 0.05,
+    "moves": [
+     [
+      0.0,
+      -3.0,
+      53.9,
+      33.0
+     ],
+     [
+      1.05,
+      -2.62,
+      53.52,
+      18.0
+     ],
+     [
+      1.6,
+      -2.35,
+      53.35,
+      8.6
+     ],
+     [
+      2.6,
+      -2.45,
+      53.25,
+      8.9
+     ],
+     [
+      3.8,
+      -2.7,
+      53.15,
+      9.1,
+      "hold"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "United Kingdom",
+      "col": "#C0392B",
+      "a": 0.0,
+      "alpha": 0.8
+     },
+     {
+      "region": "Wales",
+      "col": "#2E8B3A",
+      "a": 0.0,
+      "alpha": 0.5
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "flag_card",
+     "flag": "england",
+     "a": 0.35,
+     "b": 8.2,
+     "geo": [
+      -1.55,
+      52.55
+     ],
+     "size_w": 0.195,
+     "crown": true
+    },
+    {
+     "kind": "display",
+     "text": "XIII",
+     "a": 1.75,
+     "b": 3.85,
+     "pos": [
+      0.62,
+      0.16
+     ],
+     "size_h": 0.082,
+     "face": "playfair_bold",
+     "col": [
+      246,
+      237,
+      218
+     ]
+    },
+    {
+     "kind": "label",
+     "text": "Wales",
+     "a": 2.35,
+     "b": 4.4,
+     "face": "montserrat_black",
+     "fs": 0.9,
+     "region": "Wales"
+    },
+    {
+     "kind": "flag_card",
+     "flag": "wales",
+     "a": 3.25,
+     "b": 7.0,
+     "size_w": 0.115,
+     "crown": false,
+     "pos": [
+      0.3,
+      0.6
+     ],
+     "geo": [
+      -4.35,
+      52.15
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b07_sortof",
+   "role": "turn",
+   "t_hint": [
+    18.42,
+    19.3
+   ],
+   "say": "Well, sort of.",
+   "clauses": [
+    {
+     "say": "Well, sort of.",
+     "cap": "well, sort of"
+    }
+   ],
+   "cam": {
+    "lon": -2.9,
+    "lat": 53.3,
+    "hd": 19.3,
+    "transition": "glide",
+    "drift": 0.03,
+    "moves": [
+     [
+      0.0,
+      -2.6,
+      53.3,
+      19.5
+     ],
+     [
+      0.88,
+      -2.7,
+      53.2,
+      19.2,
+      "hold"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "United Kingdom",
+      "col": "#C0392B",
+      "a": -8.0,
+      "alpha": 0.8
+     }
+    ]
+   },
+   "overlays": []
+  },
+  {
+   "id": "b08_conquered",
+   "role": "proof",
+   "t_hint": [
+    19.94,
+    21.1
+   ],
+   "say": "England simply conquered it.",
+   "clauses": [
+    {
+     "say": "England simply",
+     "cap": "England simply"
+    },
+    {
+     "say": "conquered it.",
+     "cap": "conquered it"
+    }
+   ],
+   "cam": {
+    "lon": -2.6,
+    "lat": 53.2,
+    "hd": 13.5,
+    "transition": "glide",
+    "punch": 0.14,
+    "drift": 0.04,
+    "moves": [
+     [
+      0.0,
+      -1.75,
+      52.62,
+      19.24,
+      "glide"
+     ],
+     [
+      1.1,
+      -1.85,
+      52.5,
+      17.69,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "United Kingdom",
+      "col": "#C0392B",
+      "a": -8.0,
+      "alpha": 0.8
+     }
+    ]
+   },
+   "overlays": []
+  },
+  {
+   "id": "b09_castles",
+   "role": "proof",
+   "t_hint": [
+    21.54,
+    24.82
+   ],
+   "say": "Then, just to be safe, it ringed the place with enormous castles.",
+   "clauses": [
+    {
+     "say": "Then, just to be safe,",
+     "cap": "just in case,"
+    },
+    {
+     "say": "it ringed the place",
+     "cap": "it ringed"
+    },
+    {
+     "say": "with enormous castles.",
+     "cap": "the place with castles"
+    }
+   ],
+   "cam": {
+    "lon": -3.2,
+    "lat": 52.8,
+    "hd": 11.5,
+    "transition": "glide",
+    "punch": 0.1,
+    "drift": 0.045,
+    "moves": [
+     [
+      0.0,
+      -2.0,
+      52.4,
+      7.72
+     ],
+     [
+      2.73,
+      -2.6,
+      53.0,
+      12.6,
+      "glide"
+     ],
+     [
+      3.28,
+      -2.2,
+      52.2,
+      12.6,
+      "hold"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "United Kingdom",
+      "col": "#C0392B",
+      "a": -8.0,
+      "alpha": 0.8
+     },
+     {
+      "region": "Wales",
+      "col": "#2E8B3A",
+      "a": -8.0,
+      "alpha": 0.5
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "flag_card",
+     "flag": "england",
+     "a": 0.0,
+     "b": 3.75,
+     "geo": [
+      -2.0,
+      52.62
+     ],
+     "size_w": 0.185,
+     "crown": true
+    }
+   ]
+  },
+  {
+   "id": "b10_scotland",
+   "role": "turn",
+   "t_hint": [
+    25.48,
+    28.46
+   ],
+   "say": "Scotland came next, and this time it was nowhere near so easy.",
+   "clauses": [
+    {
+     "say": "Scotland came next,",
+     "cap": "next, Scotland"
+    },
+    {
+     "say": "and this time",
+     "cap": "this time"
+    },
+    {
+     "say": "it was nowhere near so easy.",
+     "cap": "it was not so easy"
+    }
+   ],
+   "cam": {
+    "lon": -3.6,
+    "lat": 55.0,
+    "hd": 13.5,
+    "transition": "glide",
+    "punch": 0.2,
+    "drift": 0.045,
+    "moves": [
+     [
+      1.5,
+      -3.4,
+      55.2,
+      12.5,
+      "glide"
+     ],
+     [
+      2.98,
+      -3.5,
+      55.3,
+      12.8,
+      "hold"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "England",
+      "col": "#C0392B",
+      "a": -8.0,
+      "alpha": 0.8
+     },
+     {
+      "region": "Wales",
+      "col": "#2E8B3A",
+      "a": -8.0,
+      "alpha": 0.5
+     },
+     {
+      "region": "Scotland",
+      "col": "#2A4FA0",
+      "a": 0.0,
+      "alpha": 0.82
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "flag_card",
+     "flag": "scotland",
+     "a": 0.55,
+     "b": 3.3,
+     "geo": [
+      -4.3,
+      56.7
+     ],
+     "size_w": 0.2,
+     "crown": false
+    },
+    {
+     "kind": "label",
+     "text": "Scotland",
+     "region": "Scotland",
+     "fs": 0.85,
+     "a": 2.3,
+     "b": 3.6
+    },
+    {
+     "kind": "flag_card",
+     "flag": "england",
+     "a": 0.45,
+     "b": 3.2,
+     "geo": [
+      -3.05,
+      54.05
+     ],
+     "size_w": 0.15,
+     "crown": true
+    }
+   ]
+  },
+  {
+   "id": "b11_throne",
+   "role": "proof",
+   "t_hint": [
+    28.46,
+    34.12
+   ],
+   "say": "The Scots fought back for centuries, until 1603, when their own king inherited the English throne,",
+   "clauses": [
+    {
+     "say": "The Scots fought back for centuries,",
+     "cap": "the Scots fought"
+    },
+    {
+     "say": "until 1603,",
+     "cap": "until 1603"
+    },
+    {
+     "say": "when their own king",
+     "cap": "their king"
+    },
+    {
+     "say": "inherited the English throne,",
+     "cap": "the English throne"
+    }
+   ],
+   "cam": {
+    "lon": -3.4,
+    "lat": 55.0,
+    "hd": 14.0,
+    "transition": "glide",
+    "punch": 0.12,
+    "drift": 0.04,
+    "moves": [
+     [
+      0.0,
+      -3.4,
+      55.2,
+      14.0
+     ],
+     [
+      2.0,
+      -3.0,
+      53.6,
+      13.55,
+      "glide"
+     ],
+     [
+      5.66,
+      -2.6,
+      52.8,
+      13.22,
+      "hold"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "England",
+      "col": "#C0392B",
+      "a": -8.0,
+      "alpha": 0.8
+     },
+     {
+      "region": "Wales",
+      "col": "#C0392B",
+      "a": -8.0,
+      "alpha": 0.8
+     },
+     {
+      "region": "Scotland",
+      "col": "#2A4FA0",
+      "a": -8.0,
+      "alpha": 0.82
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "prop",
+     "icon": "swords",
+     "a": 0.6,
+     "b": 3.9,
+     "geo": [
+      -3.9,
+      55.35
+     ],
+     "h": 0.18,
+     "col": [
+      244,
+      240,
+      232
+     ]
+    },
+    {
+     "kind": "flag_card",
+     "flag": "scotland",
+     "a": 0.4,
+     "b": 3.45,
+     "geo": [
+      -4.35,
+      56.15
+     ],
+     "size_w": 0.2,
+     "crown": false
+    },
+    {
+     "kind": "flag_card",
+     "flag": "scotland",
+     "a": 3.35,
+     "b": 6.5,
+     "geo": [
+      -4.35,
+      56.15
+     ],
+     "size_w": 0.2,
+     "crown": true
+    }
+   ]
+  },
+  {
+   "id": "b12_union_scot",
+   "role": "proof",
+   "t_hint": [
+    34.68,
+    40.52
+   ],
+   "say": "and he promptly moved to London. Scotland, broke and short of money, agreed to a full union,",
+   "clauses": [
+    {
+     "say": "and he promptly",
+     "cap": "he moved"
+    },
+    {
+     "say": "moved to London.",
+     "cap": "to London"
+    },
+    {
+     "say": "Scotland, broke and short of money,",
+     "cap": "Scotland, broke,"
+    },
+    {
+     "say": "agreed to a full union,",
+     "cap": "agreed to a union"
+    }
+   ],
+   "cam": {
+    "lon": -2.8,
+    "lat": 54.8,
+    "hd": 15.0,
+    "transition": "glide",
+    "punch": 0.16,
+    "drift": 0.045,
+    "moves": [
+     [
+      0.0,
+      -2.8,
+      52.6,
+      13.6
+     ],
+     [
+      1.6,
+      -2.9,
+      52.5,
+      18.0
+     ],
+     [
+      4.6,
+      -2.95,
+      52.4,
+      30.0,
+      "hold"
+     ],
+     [
+      5.84,
+      -2.95,
+      52.4,
+      30.4,
+      "hold"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "England",
+      "col": "#C0392B",
+      "a": -8.0,
+      "alpha": 0.8
+     },
+     {
+      "region": "Scotland",
+      "col": "#2A4FA0",
+      "a": -8.0,
+      "alpha": 0.82
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "display",
+     "text": "Union…",
+     "a": 1.7,
+     "b": 4.9,
+     "pos": [
+      0.44,
+      0.42
+     ],
+     "size_h": 0.072,
+     "face": "playfair_italic_black",
+     "col": [
+      255,
+      201,
+      60
+     ]
+    },
+    {
+     "kind": "capital",
+     "text": "London",
+     "a": 0.35,
+     "b": 1.6,
+     "geo": [
+      -0.13,
+      51.51
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b13_option",
+   "role": "turn",
+   "t_hint": [
+    41.1,
+    46.6
+   ],
+   "say": "but bargained hard to keep its own laws, its own courts, and its own church, thank you.",
+   "clauses": [
+    {
+     "say": "but bargained hard to keep",
+     "cap": "to keep its own"
+    },
+    {
+     "say": "its own laws, its own courts,",
+     "cap": "laws and courts"
+    },
+    {
+     "say": "and its own church,",
+     "cap": "and church,"
+    },
+    {
+     "say": "thank you.",
+     "cap": "thank you"
+    }
+   ],
+   "cam": {
+    "lon": -3.0,
+    "lat": 54.6,
+    "hd": 16.0,
+    "transition": "glide",
+    "punch": 0.08,
+    "drift": 0.04,
+    "moves": [
+     [
+      0.0,
+      -2.9,
+      52.5,
+      26.0
+     ],
+     [
+      1.9,
+      -3.05,
+      52.2,
+      12.0
+     ],
+     [
+      4.3,
+      -3.12,
+      51.95,
+      10.4
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "England",
+      "col": "#C0392B",
+      "a": -8.0,
+      "alpha": 0.8
+     },
+     {
+      "region": "Scotland",
+      "col": "#2A4FA0",
+      "a": -8.0,
+      "alpha": 0.82
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "quote",
+     "text": "Wait, was that an option?",
+     "a": 2.55,
+     "b": 5.0,
+     "pos": [
+      0.3,
+      0.275
+     ]
+    },
+    {
+     "kind": "eyes",
+     "a": 2.75,
+     "b": 4.95,
+     "geo": [
+      -4.15,
+      52.05
+     ],
+     "size": 0.028
+    }
+   ]
+  },
+  {
+   "id": "b14_greatbritain",
+   "role": "proof",
+   "t_hint": [
+    46.6,
+    50.6
+   ],
+   "say": "Wait, that was an option? Wales thought. But by then it was far too late,",
+   "clauses": [
+    {
+     "say": "Wait, that was an option?",
+     "cap": "wait, that was an option?"
+    },
+    {
+     "say": "Wales thought.",
+     "cap": "Wales thought"
+    },
+    {
+     "say": "But by then",
+     "cap": "but by then"
+    },
+    {
+     "say": "it was far too late,",
+     "cap": "it was too late"
+    }
+   ],
+   "cam": {
+    "lon": -3.0,
+    "lat": 54.2,
+    "hd": 19.5,
+    "transition": "glide",
+    "punch": 0.12,
+    "drift": 0.04,
+    "moves": [
+     [
+      0.0,
+      -3.21,
+      51.55,
+      14.2
+     ],
+     [
+      2.0,
+      -3.28,
+      51.65,
+      13.4
+     ],
+     [
+      4.0,
+      -3.3,
+      51.7,
+      13.2,
+      "hold"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "England",
+      "col": "#C0392B",
+      "a": -8.0,
+      "alpha": 0.8
+     },
+     {
+      "region": "Wales",
+      "col": "#C0392B",
+      "a": -8.0,
+      "alpha": 0.8
+     },
+     {
+      "region": "Scotland",
+      "col": "#C0392B",
+      "a": 0.9,
+      "alpha": 0.8
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "display",
+     "text": "Great Britain",
+     "a": 2.15,
+     "b": 4.0,
+     "pos": [
+      0.4,
+      0.345
+     ],
+     "size_h": 0.03,
+     "face": "playfair_black",
+     "col": [
+      246,
+      237,
+      218
+     ]
+    },
+    {
+     "kind": "flag_card",
+     "flag": "uk",
+     "a": 0.45,
+     "b": 2.2,
+     "geo": [
+      -5.6,
+      56.2
+     ],
+     "size_w": 0.18,
+     "crown": false
+    },
+    {
+     "kind": "label",
+     "text": "England",
+     "region": "England",
+     "fs": 0.72,
+     "a": 3.45,
+     "b": 4.6
+    },
+    {
+     "kind": "label",
+     "text": "Scotland",
+     "region": "Scotland",
+     "fs": 0.72,
+     "a": 3.75,
+     "b": 4.6
+    }
+   ]
+  },
+  {
+   "id": "b15_ireland",
+   "role": "proof",
+   "t_hint": [
+    50.6,
+    56.22
+   ],
+   "say": "Ireland was conquered as well, though it managed to keep its own parliament,",
+   "clauses": [
+    {
+     "say": "Ireland was conquered as well,",
+     "cap": "Ireland too,"
+    },
+    {
+     "say": "though it managed to keep",
+     "cap": "but it kept"
+    },
+    {
+     "say": "its own parliament,",
+     "cap": "its own parliament"
+    }
+   ],
+   "cam": {
+    "lon": -5.6,
+    "lat": 53.6,
+    "hd": 14.0,
+    "transition": "glide",
+    "punch": 0.18,
+    "drift": 0.045,
+    "moves": [
+     [
+      0.0,
+      -3.4,
+      51.8,
+      12.0
+     ],
+     [
+      1.6,
+      -3.9,
+      53.0,
+      11.0,
+      "glide"
+     ],
+     [
+      5.62,
+      -4.1,
+      53.2,
+      9.0,
+      "hold"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "United Kingdom",
+      "col": "#C0392B",
+      "a": -8.0,
+      "alpha": 0.8
+     },
+     {
+      "region": "Ireland",
+      "col": "#C8892A",
+      "a": 0.0,
+      "alpha": 0.8
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "label",
+     "text": "Ireland",
+     "a": 1.55,
+     "b": 4.6,
+     "face": "montserrat_black",
+     "fs": 0.8,
+     "region": "Ireland"
+    },
+    {
+     "kind": "prop",
+     "icon": "art:classical_building",
+     "a": -1.3,
+     "b": 4.6,
+     "geo": [
+      -6.55,
+      53.55
+     ],
+     "h": 0.1,
+     "col": [
+      246,
+      240,
+      228
+     ]
+    },
+    {
+     "kind": "capital",
+     "text": "Dublin",
+     "a": -1.3,
+     "b": 4.6,
+     "geo": [
+      -6.26,
+      53.35
+     ],
+     "region": "Ireland"
+    }
+   ]
+  },
+  {
+   "id": "b16_bought",
+   "role": "proof",
+   "t_hint": [
+    56.22,
+    58.94
+   ],
+   "say": "until 1801, when that parliament was bought with titles and money,",
+   "clauses": [
+    {
+     "say": "until 1801,",
+     "cap": "until 1801"
+    },
+    {
+     "say": "when that parliament",
+     "cap": "the parliament"
+    },
+    {
+     "say": "was bought",
+     "cap": "was bought"
+    },
+    {
+     "say": "with titles and money,",
+     "cap": "with money"
+    }
+   ],
+   "cam": {
+    "lon": -5.8,
+    "lat": 53.5,
+    "hd": 16.5,
+    "transition": "glide",
+    "punch": 0.14,
+    "drift": 0.04,
+    "moves": [
+     [
+      0.0,
+      -4.0,
+      53.1,
+      11.5
+     ],
+     [
+      2.72,
+      -3.9,
+      52.9,
+      11.25,
+      "hold"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "United Kingdom",
+      "col": "#C0392B",
+      "a": -8.0,
+      "alpha": 0.8
+     },
+     {
+      "region": "Ireland",
+      "col": "#C8892A",
+      "a": -8.0,
+      "alpha": 0.8
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "capital",
+     "text": "London",
+     "a": 0.35,
+     "b": 2.6,
+     "geo": [
+      -0.13,
+      51.51
+     ],
+     "region": "England"
+    },
+    {
+     "kind": "prop",
+     "icon": "art:classical_building",
+     "a": 0.35,
+     "b": 2.6,
+     "geo": [
+      -0.55,
+      51.8
+     ],
+     "h": 0.095,
+     "col": [
+      246,
+      240,
+      228
+     ]
+    },
+    {
+     "kind": "label",
+     "text": "Ireland",
+     "region": "Ireland",
+     "fs": 0.72,
+     "a": 0.5,
+     "b": 2.5
+    }
+   ]
+  },
+  {
+   "id": "b17_formed",
+   "role": "proof",
+   "t_hint": [
+    59.62,
+    61.16
+   ],
+   "say": "and that is how the United Kingdom was formed.",
+   "clauses": [
+    {
+     "say": "and that is how",
+     "cap": "that is how"
+    },
+    {
+     "say": "the United Kingdom was formed.",
+     "cap": "the UK was formed"
+    }
+   ],
+   "cam": {
+    "lon": -3.6,
+    "lat": 54.2,
+    "hd": 28.35,
+    "transition": "glide",
+    "punch": 0.1,
+    "drift": 0.04,
+    "moves": [
+     [
+      0.0,
+      -3.3,
+      52.6,
+      14.58
+     ],
+     [
+      1.54,
+      -2.42,
+      51.43,
+      18.43,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "United Kingdom",
+      "col": "#C0392B",
+      "a": 0.0,
+      "alpha": 0.8
+     },
+     {
+      "region": "Ireland",
+      "col": "#C8892A",
+      "a": -8.0,
+      "alpha": 0.8
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "label",
+     "text": "United Kingdom",
+     "a": 0.55,
+     "b": 2.2,
+     "geo": [
+      -13.0,
+      55.4
+     ],
+     "leader": [
+      -5.0,
+      55.0
+     ],
+     "face": "cormorant_semibold",
+     "fs": 0.95
+    }
+   ]
+  },
+  {
+   "id": "b18_thrilled",
+   "role": "turn",
+   "t_hint": [
+    61.76,
+    63.68
+   ],
+   "say": "The Irish were not thrilled.",
+   "clauses": [
+    {
+     "say": "The Irish",
+     "cap": "the Irish"
+    },
+    {
+     "say": "were not thrilled.",
+     "cap": "were not thrilled"
+    }
+   ],
+   "cam": {
+    "lon": -4.6,
+    "lat": 53.6,
+    "hd": 17.6,
+    "transition": "glide",
+    "punch": 0.22,
+    "drift": 0.045,
+    "moves": [
+     [
+      0.0,
+      -2.5,
+      52.0,
+      14.52
+     ],
+     [
+      1.2,
+      -3.2,
+      52.6,
+      13.75,
+      "glide"
+     ],
+     [
+      1.92,
+      -3.3,
+      52.7,
+      13.86,
+      "hold"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "red",
+    "fills": [
+     {
+      "region": "United Kingdom",
+      "col": "#C0392B",
+      "a": -8.0,
+      "alpha": 0.8
+     },
+     {
+      "region": "Ireland",
+      "col": "#C8892A",
+      "a": -8.0,
+      "alpha": 0.8
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "eyes",
+     "a": 0.35,
+     "b": 2.2,
+     "geo": [
+      -7.35,
+      53.35
+     ],
+     "size": 0.03
+    }
+   ]
+  },
+  {
+   "id": "b19_rising",
+   "role": "proof",
+   "t_hint": [
+    64.44,
+    66.62
+   ],
+   "say": "After the Easter Rising and the War of Independence,",
+   "clauses": [
+    {
+     "say": "After the Easter Rising",
+     "cap": "after the Easter Rising"
+    },
+    {
+     "say": "and the War of Independence,",
+     "cap": "and a war of independence"
+    }
+   ],
+   "cam": {
+    "lon": -4.4,
+    "lat": 53.5,
+    "hd": 22.95,
+    "transition": "glide",
+    "punch": 0.12,
+    "drift": 0.04,
+    "moves": [
+     [
+      0.0,
+      -3.2,
+      52.6,
+      16.88
+     ],
+     [
+      2.18,
+      -2.98,
+      52.05,
+      14.67,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "United Kingdom",
+      "col": "#C0392B",
+      "a": -8.0,
+      "alpha": 0.8
+     },
+     {
+      "region": "Ireland",
+      "col": "#C8892A",
+      "a": -8.0,
+      "alpha": 0.8
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "blast",
+     "a": 0.55,
+     "b": 2.3,
+     "geo": [
+      -6.26,
+      53.35
+     ],
+     "size": 0.075
+    },
+    {
+     "kind": "blast",
+     "a": 1.55,
+     "b": 2.4,
+     "geo": [
+      -7.4,
+      54.4
+     ],
+     "size": 0.055
+    },
+    {
+     "kind": "label",
+     "text": "Easter Rising.\n1916",
+     "a": 0.9,
+     "b": 2.3,
+     "geo": [
+      -8.95,
+      51.95
+     ],
+     "face": "montserrat_black",
+     "fs": 0.55
+    },
+    {
+     "kind": "label",
+     "text": "War of Independence\n1919-1921",
+     "a": 1.5,
+     "b": 2.6,
+     "geo": [
+      -9.0,
+      53.85
+     ],
+     "face": "montserrat_black",
+     "fs": 0.5
+    }
+   ]
+  },
+  {
+   "id": "b20_partition",
+   "role": "proof",
+   "t_hint": [
+    67.16,
+    69.66
+   ],
+   "say": "most of the island broke away; only the north remained.",
+   "clauses": [
+    {
+     "say": "most of the island",
+     "cap": "most of Ireland"
+    },
+    {
+     "say": "broke away;",
+     "cap": "broke away"
+    },
+    {
+     "say": "only the north remained.",
+     "cap": "only the north stayed"
+    }
+   ],
+   "cam": {
+    "lon": -4.8,
+    "lat": 54.0,
+    "hd": 13.6,
+    "transition": "glide",
+    "punch": 0.1,
+    "drift": 0.04,
+    "moves": [
+     [
+      0.0,
+      -3.53,
+      52.55,
+      13.6
+     ],
+     [
+      2.5,
+      -3.75,
+      52.95,
+      14.2,
+      "hold"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "United Kingdom",
+      "col": "#C0392B",
+      "a": -8.0,
+      "alpha": 0.8
+     },
+     {
+      "region": "Ireland",
+      "col": "#D8C0A8",
+      "a": -8.0,
+      "alpha": 0.55
+     },
+     {
+      "region": "Northern Ireland",
+      "col": "#C8801E",
+      "a": 0.55,
+      "alpha": 0.85
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "label",
+     "text": "Northern\nIreland",
+     "a": 1.15,
+     "b": 3.2,
+     "face": "montserrat_black",
+     "fs": 0.55,
+     "region": "Northern Ireland"
+    },
+    {
+     "kind": "label",
+     "text": "Ireland",
+     "a": 1.35,
+     "b": 3.2,
+     "face": "montserrat_black",
+     "fs": 0.8,
+     "region": "Ireland"
+    }
+   ]
+  },
+  {
+   "id": "b21_name1",
+   "role": "loop",
+   "t_hint": [
+    70.22,
+    71.5
+   ],
+   "say": "which is why its full name",
+   "clauses": [
+    {
+     "say": "which is why",
+     "cap": "that is why"
+    },
+    {
+     "say": "its full name",
+     "cap": "its full name"
+    }
+   ],
+   "cam": {
+    "lon": -3.6,
+    "lat": 54.4,
+    "hd": 22.0,
+    "transition": "glide",
+    "punch": 0.08,
+    "drift": 0.04,
+    "moves": [
+     [
+      0.0,
+      -3.4,
+      52.8,
+      20.0
+     ],
+     [
+      1.28,
+      -3.6,
+      53.0,
+      17.4
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "United Kingdom",
+      "col": "#C0392B",
+      "a": -8.0,
+      "alpha": 0.8
+     },
+     {
+      "region": "Ireland",
+      "col": "#D8C0A8",
+      "a": -8.0,
+      "alpha": 0.55
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "label",
+     "text": "United Kingdom",
+     "a": 0.25,
+     "b": 1.6,
+     "leader": null,
+     "face": "playfair_bold",
+     "fs": 0.95,
+     "pos": [
+      0.5,
+      0.3
+     ],
+     "col": [
+      246,
+      237,
+      218
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b22_name2",
+   "role": "loop",
+   "t_hint": [
+    71.5,
+    73.02
+   ],
+   "say": "is not just the United Kingdom,",
+   "clauses": [
+    {
+     "say": "is not just",
+     "cap": "not just"
+    },
+    {
+     "say": "the United Kingdom,",
+     "cap": "the United Kingdom"
+    }
+   ],
+   "cam": {
+    "lon": -3.4,
+    "lat": 54.5,
+    "hd": 22.5,
+    "transition": "glide",
+    "punch": 0.06,
+    "drift": 0.04,
+    "moves": [
+     [
+      0.0,
+      -3.6,
+      53.0,
+      24.0
+     ],
+     [
+      1.52,
+      -3.4,
+      53.2,
+      28.0
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "United Kingdom",
+      "col": "#C0392B",
+      "a": -8.0,
+      "alpha": 0.8
+     },
+     {
+      "region": "Ireland",
+      "col": "#D8C0A8",
+      "a": -8.0,
+      "alpha": 0.55
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "label",
+     "text": "United Kingdom",
+     "a": 0.45,
+     "b": 1.7,
+     "leader": null,
+     "face": "playfair_bold",
+     "fs": 1.3,
+     "pos": [
+      0.5,
+      0.315
+     ],
+     "col": [
+      255,
+      201,
+      60
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b23_name3",
+   "role": "loop",
+   "t_hint": [
+    73.44,
+    76.3
+   ],
+   "say": "but the United Kingdom of Great Britain and Northern Ireland.",
+   "clauses": [
+    {
+     "say": "but the United Kingdom",
+     "cap": "but the United Kingdom"
+    },
+    {
+     "say": "of Great Britain",
+     "cap": "of Great Britain"
+    },
+    {
+     "say": "and Northern Ireland.",
+     "cap": "and Northern Ireland"
+    }
+   ],
+   "cam": {
+    "lon": -4.2,
+    "lat": 54.6,
+    "hd": 24.0,
+    "transition": "glide",
+    "punch": 0.1,
+    "drift": 0.045,
+    "moves": [
+     [
+      0.0,
+      -3.4,
+      53.3,
+      26.0
+     ],
+     [
+      2.86,
+      -3.6,
+      54.0,
+      26.0
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "United Kingdom",
+      "col": "#C0392B",
+      "a": -8.0,
+      "alpha": 0.8
+     },
+     {
+      "region": "Ireland",
+      "col": "#D8C0A8",
+      "a": -8.0,
+      "alpha": 0.55
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "label",
+     "text": "United Kingdom\nof Great Britain\nand Northern Ireland",
+     "a": 0.35,
+     "b": 2.9,
+     "pos": [
+      0.5,
+      0.255
+     ],
+     "face": "playfair_bold",
+     "fs": 1.45,
+     "col": [
+      246,
+      237,
+      218
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b24_loop",
+   "role": "loop",
+   "t_hint": [
+    77.12,
+    79.64
+   ],
+   "say": "So: united, but never one single nation.",
+   "clauses": [
+    {
+     "say": "So: united,",
+     "cap": "united,"
+    },
+    {
+     "say": "but never",
+     "cap": "but never"
+    },
+    {
+     "say": "one single nation.",
+     "cap": "one nation"
+    }
+   ],
+   "cam": {
+    "lon": -4.4,
+    "lat": 54.6,
+    "hd": 25.0,
+    "transition": "glide",
+    "punch": 0.08,
+    "drift": 0.045,
+    "moves": [
+     [
+      0.0,
+      -3.2,
+      54.2,
+      16.8
+     ],
+     [
+      2.52,
+      -2.66,
+      54.38,
+      17.5
+     ]
+    ]
+   },
+   "plate": {
+    "state": "pastel",
+    "fills": [
+     {
+      "region": "England",
+      "col": "#E0B8B2",
+      "a": 0.0,
+      "alpha": 0.92
+     },
+     {
+      "region": "Scotland",
+      "col": "#A8B0C0",
+      "a": 0.0,
+      "alpha": 0.92
+     },
+     {
+      "region": "Wales",
+      "col": "#DCD2C4",
+      "a": 0.0,
+      "alpha": 0.92
+     },
+     {
+      "region": "Northern Ireland",
+      "col": "#C9A87C",
+      "a": 0.0,
+      "alpha": 0.92
+     },
+     {
+      "region": "Ireland",
+      "col": "#B9A88E",
+      "a": 0.0,
+      "alpha": 0.65
+     }
+    ],
+    "why": "closing recap: the four nations in their own colours with Ireland separate, one shot of the whole archipelago before the close"
+   },
+   "overlays": [
+    {
+     "kind": "crowd",
+     "a": 0.9,
+     "b": 2.6,
+     "geo": [
+      -7.4,
+      53.4
+     ],
+     "n": 11,
+     "col": [
+      222,
+      176,
+      110
+     ]
+    },
+    {
+     "kind": "crowd",
+     "a": 1.0,
+     "b": 2.6,
+     "geo": [
+      -2.0,
+      52.0
+     ],
+     "n": 11
+    },
+    {
+     "kind": "crowd",
+     "a": 1.1,
+     "b": 2.6,
+     "geo": [
+      -5.2,
+      56.4
+     ],
+     "n": 11
+    },
+    {
+     "kind": "crowd",
+     "a": 0.95,
+     "b": 2.6,
+     "geo": [
+      -3.7,
+      52.25
+     ],
+     "n": 7,
+     "col": [
+      232,
+      196,
+      150
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b25_close",
+   "role": "loop",
+   "t_hint": [
+    80.28,
+    82.76
+   ],
+   "say": "Four countries, but only one sovereign state.",
+   "clauses": [
+    {
+     "say": "Four countries,",
+     "cap": "four countries,"
+    },
+    {
+     "say": "but only one",
+     "cap": "but only one"
+    },
+    {
+     "say": "sovereign state.",
+     "cap": "sovereign state"
+    }
+   ],
+   "cam": {
+    "lon": -4.2,
+    "lat": 54.6,
+    "hd": 29.9,
+    "transition": "glide",
+    "punch": 0.05,
+    "drift": 0.045,
+    "moves": [
+     [
+      0.0,
+      -2.66,
+      54.38,
+      17.5
+     ],
+     [
+      2.48,
+      -2.8,
+      54.3,
+      17.9,
+      "hold"
+     ],
+     [
+      3.0,
+      -2.8,
+      54.3,
+      17.9,
+      "hold"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "pastel",
+    "fills": [
+     {
+      "region": "England",
+      "col": "#C0392B",
+      "a": 1.1,
+      "alpha": 0.9
+     },
+     {
+      "region": "Scotland",
+      "col": "#2A4FA0",
+      "a": 1.1,
+      "alpha": 0.9
+     },
+     {
+      "region": "Wales",
+      "col": "#2E8B3A",
+      "a": 1.1,
+      "alpha": 0.9
+     },
+     {
+      "region": "Northern Ireland",
+      "col": "#C8892A",
+      "a": 1.1,
+      "alpha": 0.85
+     },
+     {
+      "region": "Ireland",
+      "col": "#C8892A",
+      "a": 1.1,
+      "alpha": 0.8
+     }
+    ],
+    "why": "final colour return: the four nations + Ireland recoloured as the closing statement"
+   },
+   "overlays": [
+    {
+     "kind": "number",
+     "text": "1",
+     "a": 0.0,
+     "b": 4.2,
+     "size_h": 0.058,
+     "chip": null,
+     "geo": [
+      -6.75,
+      54.35
+     ]
+    },
+    {
+     "kind": "number",
+     "text": "2",
+     "a": 0.0,
+     "b": 4.2,
+     "size_h": 0.058,
+     "chip": null,
+     "geo": [
+      -4.35,
+      56.55
+     ]
+    },
+    {
+     "kind": "number",
+     "text": "3",
+     "a": 0.0,
+     "b": 4.2,
+     "size_h": 0.058,
+     "chip": null,
+     "geo": [
+      -3.72,
+      52.3
+     ]
+    },
+    {
+     "kind": "number",
+     "text": "4",
+     "a": 0.0,
+     "b": 4.2,
+     "size_h": 0.058,
+     "chip": null,
+     "geo": [
+      -1.45,
+      52.55
+     ]
+    }
+   ]
+  }
+ ]
+}

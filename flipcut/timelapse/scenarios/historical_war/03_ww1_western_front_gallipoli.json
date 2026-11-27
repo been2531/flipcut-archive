@@ -1,0 +1,860 @@
+{
+ "schema": "flipcut-scenario/1.0",
+ "episode_id": "03_ww1_western_front_gallipoli",
+ "order": 3,
+ "playlist": "historical_war",
+ "channel": "@globeflipx",
+ "title_en": "VERDUN, THE SOMME, GALLIPOLI — THREE WAYS TO COUNT",
+ "title_ko": "베르됭·솜·갈리폴리 — 세 가지로 세는 법",
+ "logline_ko": "열 달에 70만, 하루에 5만 7천, 8개월에 50만. 세 전장이 같은 참사를 다르게 셉니다.",
+ "hook_question_en": "700,000 at Verdun, 57,470 in a single day on the Somme. Why keep attacking?",
+ "loop_bridge_en": "Gallipoli counted the sick, Verdun counted the dead, the Somme counted one day — and still they attacked. So why keep attacking?",
+ "era_span": {
+  "start_year": 1915,
+  "end_year": 1918,
+  "label_en": "1915 – 1918",
+  "label_ko": "1915~1918",
+  "status": "attested",
+  "basis_ko": "갈리폴리(1915.4.25)~정전(1918.11.11). 베르됭·솜은 1916."
+ },
+ "duration_target_s": 42.5,
+ "audio_bed": "his_drum_113",
+ "sfx_palette": [
+  "his_cannon",
+  "his_fabric",
+  "his_thud"
+ ],
+ "preset": {
+  "file": "playlist_presets.json",
+  "key": "playlists.historical_war",
+  "rail_preset": "ww1",
+  "map_plate": "cold_slate_tactical",
+  "grading": "paint_mute(land 46/48/50, sea 26/32/38, sat 0.16)"
+ },
+ "rail": {
+  "start_year": 1915,
+  "end_year": 1918,
+  "tick_step_years": 1,
+  "label_format": "YYYY"
+ },
+ "fact_episodes": [
+  "ww1"
+ ],
+ "metadata": {
+  "youtube_title": "VERDUN, THE SOMME, GALLIPOLI — THREE WAYS TO COUNT",
+  "hashtags": [
+   "#history",
+   "#ww1",
+   "#verdun",
+   "#somme",
+   "#gallipoli",
+   "#westernfront",
+   "#documentary",
+   "#map"
+  ],
+  "playlist": "historical_war",
+  "pinned_sources_comment": "Sources (fact bank read 2026-11-23):\n• Imperial War Museums — The Gallipoli Campaign in the First World War — https://www.iwm.org.uk/history/first-world-war/gallipoli\n• Australian War Memorial — The cost (Understanding Gallipoli) — https://www.awm.gov.au/learn/schools/resources/understanding-gallipoli/cost\n• Mémorial de Verdun — The Battle of Verdun — https://memorial-verdun.fr/en/ressources/la-bataille-de-verdun\n• Imperial War Museums — What Happened on the First Day of the Battle of the Somme? — https://www.iwm.org.uk/history/first-world-war/somme/first-day\n• Imperial War Museums — The Battle of the Somme: 5 Things You Need to Know — https://www.iwm.org.uk/history/first-world-war/somme/key-facts\nBorders: Cliopatria v0.21 (Seshat) CC BY 4.0 · Courtesy: Natural Earth · Satellite: NASA Blue Marble · AI voice (when narrated)"
+ },
+ "cuts": [
+  {
+   "n": 1,
+   "title": "GALLIPOLI — 260 DAYS",
+   "title_ko": "갈리폴리 — 260일",
+   "year_label": "25 APR 1915",
+   "year_num": 1915,
+   "year_status": "attested",
+   "narration_1line": "Ten months before Verdun, on 25 April 1915, the Allies land on the Gallipoli peninsula. The withdrawal ends on 9 January.",
+   "narration_1line_ko": "베르됭보다 열 달 앞선 1915년 4월 25일, 연합군이 갈리폴리 반도에 내립니다. 철수는 이듬해 1월 9일에 끝납니다.",
+   "subtitle_1line": "GALLIPOLI — 260 DAYS",
+   "subtitle_1line_ko": "갈리폴리 — 260일",
+   "zoom": "wide",
+   "empire_or_route": {
+    "kind": "territory",
+    "id": null,
+    "places": [
+     "gallipoli",
+     "canakkale",
+     "istanbul"
+    ],
+    "territory_keys": [
+     "Ottoman Empire",
+     "Kingdom of Great Britain",
+     "French Third Republic"
+    ],
+    "label_en": "THE DARDANELLES",
+    "label_ko": "다르다넬스"
+   },
+   "pins": [
+    {
+     "ref": "place:gallipoli",
+     "coords": [
+      26.28,
+      40.24
+     ],
+     "label_en": "GALLIPOLI",
+     "role": "target",
+     "label_side": "right"
+    },
+    {
+     "ref": "place:canakkale",
+     "coords": [
+      26.92783,
+      40.05499
+     ],
+     "label_en": "THE NARROWS",
+     "role": "marker",
+     "label_side": "left"
+    },
+    {
+     "ref": "place:istanbul",
+     "coords": [
+      28.9784,
+      41.0082
+     ],
+     "label_en": "ISTANBUL",
+     "role": "marker",
+     "label_side": "left"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_ww1_infantry_docu",
+     "anchor_ref": "place:gallipoli",
+     "coords": [
+      26.28,
+      40.24
+     ],
+     "offset": [
+      0.75,
+      -0.3
+     ],
+     "h": 0.95,
+     "era": "worldwar",
+     "category": "military"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 6,
+    "window": {
+     "lon0": 21.129,
+     "lon1": 34.129,
+     "top_lat": 48.736,
+     "bottom_lat": 31.19,
+     "aspect": "9:16"
+    },
+    "motion": "pan_east",
+    "note_ko": "반도 남단 상륙지에서 해협, 이스탄불까지 한 화면. 1915년 갈리폴리 상륙은 함정 보트와 트롤어선으로 했으므로 2차대전 히긴스 보트(unit_landing_craft_docu)는 쓰지 않았다 — 시대가 다른 배를 얹으면 연출이 거짓이 된다."
+   },
+   "geo_refs": {
+    "places": [
+     "gallipoli",
+     "canakkale",
+     "istanbul"
+    ],
+    "chokepoints": [],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": [],
+    "cliopatria": {
+     "year": 1915,
+     "snapshot": null,
+     "polities": [
+      "Ottoman Empire",
+      "Kingdom of Great Britain",
+      "French Third Republic"
+     ]
+    }
+   },
+   "fact_refs": [
+    "w1.gallipoli_span"
+   ],
+   "data_refs": [],
+   "year_rail": "land",
+   "seconds": 5.5
+  },
+  {
+   "n": 2,
+   "title": "115,000 AGAINST 186,000",
+   "title_ko": "11.5만 대 18.6만",
+   "year_label": "1915",
+   "year_num": 1915,
+   "year_status": "attested",
+   "narration_1line": "The Allies lose 115,000; the Ottomans 186,000. 260 days, and the strait is never opened.",
+   "narration_1line_ko": "연합군은 11만 5천, 오스만군은 18만 6천의 사상자를 냅니다. 260일 동안 해협은 열리지 않습니다.",
+   "subtitle_1line": "115,000 AGAINST 186,000",
+   "subtitle_1line_ko": "11.5만 대 18.6만",
+   "zoom": "close",
+   "empire_or_route": {
+    "kind": "territory",
+    "id": null,
+    "places": [
+     "gallipoli"
+    ],
+    "territory_keys": [
+     "Ottoman Empire",
+     "Kingdom of Great Britain"
+    ],
+    "label_en": "CASUALTIES",
+    "label_ko": "사상자"
+   },
+   "pins": [
+    {
+     "ref": "place:gallipoli",
+     "coords": [
+      26.28,
+      40.24
+     ],
+     "label_en": "GALLIPOLI",
+     "role": "target",
+     "label_side": "right"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_ww1_infantry_docu",
+     "anchor_ref": "place:gallipoli",
+     "coords": [
+      26.28,
+      40.24
+     ],
+     "offset": [
+      0.55,
+      -0.3
+     ],
+     "h": 0.95,
+     "era": "worldwar",
+     "category": "military"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 8,
+    "window": {
+     "lon0": 24.58,
+     "lon1": 27.98,
+     "top_lat": 42.508,
+     "bottom_lat": 37.894,
+     "aspect": "9:16"
+    },
+    "motion": "hold",
+    "note_ko": "오스만 사망자는 66,000~86,700으로 추정이 갈린다."
+   },
+   "geo_refs": {
+    "places": [
+     "gallipoli"
+    ],
+    "chokepoints": [],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": [],
+    "cliopatria": {
+     "year": 1915,
+     "snapshot": null,
+     "polities": [
+      "Ottoman Empire",
+      "Kingdom of Great Britain"
+     ]
+    }
+   },
+   "fact_refs": [
+    "w1.gallipoli_losses",
+    "w1.gallipoli_span"
+   ],
+   "data_refs": [],
+   "year_rail": "land",
+   "seconds": 5.0
+  },
+  {
+   "n": 3,
+   "title": "68% SICK, NOT SHOT",
+   "title_ko": "68%는 질병",
+   "year_label": "1915",
+   "year_num": 1915,
+   "year_status": "attested",
+   "narration_1line": "Sixty-eight per cent of British casualties at Gallipoli are sick, not wounded.",
+   "narration_1line_ko": "갈리폴리에서 영국군 사상자의 68%는 총탄이 아니라 질병이었습니다.",
+   "subtitle_1line": "68% SICK, NOT SHOT",
+   "subtitle_1line_ko": "68%는 질병",
+   "zoom": "close",
+   "empire_or_route": {
+    "kind": "territory",
+    "id": null,
+    "places": [
+     "gallipoli"
+    ],
+    "territory_keys": [
+     "Ottoman Empire",
+     "Kingdom of Great Britain"
+    ],
+    "label_en": "SICKNESS",
+    "label_ko": "질병"
+   },
+   "pins": [
+    {
+     "ref": "place:gallipoli",
+     "coords": [
+      26.28,
+      40.24
+     ],
+     "label_en": "GALLIPOLI",
+     "role": "target",
+     "label_side": "right"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_ww1_infantry_docu",
+     "anchor_ref": "place:gallipoli",
+     "coords": [
+      26.28,
+      40.24
+     ],
+     "offset": [
+      -0.55,
+      -0.3
+     ],
+     "h": 0.95,
+     "era": "worldwar",
+     "category": "military"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 8,
+    "window": {
+     "lon0": 24.58,
+     "lon1": 27.98,
+     "top_lat": 42.508,
+     "bottom_lat": 37.894,
+     "aspect": "9:16"
+    },
+    "motion": "hold",
+    "note_ko": "질병 집계는 전투 사상자와 합산하지 않는다."
+   },
+   "geo_refs": {
+    "places": [
+     "gallipoli"
+    ],
+    "chokepoints": [],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": [],
+    "cliopatria": {
+     "year": 1915,
+     "snapshot": null,
+     "polities": [
+      "Ottoman Empire",
+      "Kingdom of Great Britain"
+     ]
+    }
+   },
+   "fact_refs": [
+    "w1.gallipoli_illness"
+   ],
+   "data_refs": [],
+   "year_rail": "land",
+   "seconds": 4.5
+  },
+  {
+   "n": 4,
+   "title": "VERDUN — 300 DAYS",
+   "title_ko": "베르됭 — 300일",
+   "year_label": "21 FEB 1916",
+   "year_num": 1916,
+   "year_status": "attested",
+   "narration_1line": "21 February 1916, 7:15 in the morning. The bombardment at Verdun begins and does not stop for ten months.",
+   "narration_1line_ko": "1916년 2월 21일 아침 7시 15분, 베르됭에 포격이 시작되고 열 달 동안 멈추지 않습니다.",
+   "subtitle_1line": "VERDUN — 300 DAYS, 700,000",
+   "subtitle_1line_ko": "베르됭 — 300일, 70만",
+   "zoom": "close",
+   "empire_or_route": {
+    "kind": "territory",
+    "id": null,
+    "places": [
+     "verdun"
+    ],
+    "territory_keys": [
+     "German Empire",
+     "French Third Republic"
+    ],
+    "label_en": "VERDUN",
+    "label_ko": "베르됭"
+   },
+   "pins": [
+    {
+     "ref": "place:verdun",
+     "coords": [
+      5.38,
+      49.16
+     ],
+     "label_en": "VERDUN",
+     "role": "target",
+     "label_side": "right"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_ww1_infantry_docu",
+     "anchor_ref": "place:verdun",
+     "coords": [
+      5.38,
+      49.16
+     ],
+     "offset": [
+      -0.65,
+      -0.4
+     ],
+     "h": 1.0,
+     "era": "worldwar",
+     "category": "military"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 8,
+    "window": {
+     "lon0": 3.68,
+     "lon1": 7.08,
+     "top_lat": 51.097,
+     "bottom_lat": 47.144,
+     "aspect": "9:16"
+    },
+    "motion": "push_in",
+    "note_ko": "뫼즈강 동쪽 요새 지대. 도시 중심 근사점."
+   },
+   "geo_refs": {
+    "places": [
+     "verdun"
+    ],
+    "chokepoints": [],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": [],
+    "cliopatria": {
+     "year": 1916,
+     "snapshot": null,
+     "polities": [
+      "German Empire",
+      "French Third Republic"
+     ]
+    }
+   },
+   "fact_refs": [
+    "w1.verdun_span"
+   ],
+   "data_refs": [],
+   "year_rail": "land",
+   "seconds": 5.5
+  },
+  {
+   "n": 5,
+   "title": "700,000 HURT — 306,000 GONE",
+   "title_ko": "70만 사상, 30.6만 사망·실종",
+   "year_label": "1916",
+   "year_num": 1916,
+   "year_status": "consensus",
+   "narration_1line": "700,000 men are killed or wounded. Of those, 306,000 are dead or missing.",
+   "narration_1line_ko": "70만 명이 죽거나 다쳤습니다. 그중 사망과 실종이 30만 6천 명입니다.",
+   "subtitle_1line": "700,000 HURT — 306,000 GONE",
+   "subtitle_1line_ko": "70만 사상, 30.6만 사망",
+   "zoom": "close",
+   "empire_or_route": {
+    "kind": "territory",
+    "id": null,
+    "places": [
+     "verdun"
+    ],
+    "territory_keys": [
+     "German Empire",
+     "French Third Republic"
+    ],
+    "label_en": "CASUALTIES vs DEAD",
+    "label_ko": "사상자 대 사망자"
+   },
+   "pins": [
+    {
+     "ref": "place:verdun",
+     "coords": [
+      5.38,
+      49.16
+     ],
+     "label_en": "VERDUN",
+     "role": "target",
+     "label_side": "right"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_ww1_infantry_docu",
+     "anchor_ref": "place:verdun",
+     "coords": [
+      5.38,
+      49.16
+     ],
+     "offset": [
+      0.55,
+      -0.35
+     ],
+     "h": 0.95,
+     "era": "worldwar",
+     "category": "military"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 8,
+    "window": {
+     "lon0": 3.68,
+     "lon1": 7.08,
+     "top_lat": 51.097,
+     "bottom_lat": 47.144,
+     "aspect": "9:16"
+    },
+    "motion": "hold",
+    "note_ko": "'70만 사망'으로 읽히지 않게 사상자·사망자를 분리 표기."
+   },
+   "geo_refs": {
+    "places": [
+     "verdun"
+    ],
+    "chokepoints": [],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": [],
+    "cliopatria": {
+     "year": 1916,
+     "snapshot": null,
+     "polities": [
+      "German Empire",
+      "French Third Republic"
+     ]
+    }
+   },
+   "fact_refs": [
+    "w1.verdun_losses"
+   ],
+   "data_refs": [],
+   "year_rail": "land",
+   "seconds": 5.0
+  },
+  {
+   "n": 6,
+   "title": "141 DAYS ON THE SOMME",
+   "title_ko": "솜의 141일",
+   "year_label": "1 JUL 1916",
+   "year_num": 1916,
+   "year_status": "attested",
+   "narration_1line": "Four months after Verdun begins, the Somme offensive opens. For 141 days both sides lose more than a million men, and the line moves ten kilometres.",
+   "narration_1line_ko": "베르됭이 시작된 지 네 달 뒤, 솜 공세가 열립니다. 141일 동안 양측 사상자는 100만을 넘고, 전선은 10킬로미터 움직입니다.",
+   "subtitle_1line": "141 DAYS, 1,000,000, 10 KM",
+   "subtitle_1line_ko": "141일, 100만, 10km",
+   "zoom": "wide",
+   "empire_or_route": {
+    "kind": "territory",
+    "id": null,
+    "places": [
+     "thiepval_somme",
+     "verdun"
+    ],
+    "territory_keys": [
+     "German Empire",
+     "French Third Republic",
+     "Kingdom of Great Britain"
+    ],
+    "label_en": "SOMME",
+    "label_ko": "솜"
+   },
+   "pins": [
+    {
+     "ref": "place:thiepval_somme",
+     "coords": [
+      2.6975,
+      50.0156
+     ],
+     "label_en": "THE SOMME",
+     "role": "target",
+     "label_side": "right"
+    },
+    {
+     "ref": "place:verdun",
+     "coords": [
+      5.38,
+      49.16
+     ],
+     "label_en": "VERDUN",
+     "role": "marker",
+     "label_side": "left"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_ww1_infantry_docu",
+     "anchor_ref": "place:thiepval_somme",
+     "coords": [
+      2.6975,
+      50.0156
+     ],
+     "offset": [
+      0.6,
+      -0.4
+     ],
+     "h": 0.95,
+     "era": "worldwar",
+     "category": "military"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 6,
+    "window": {
+     "lon0": -2.461,
+     "lon1": 10.539,
+     "top_lat": 56.516,
+     "bottom_lat": 41.519,
+     "aspect": "9:16"
+    },
+    "motion": "pan_east",
+    "note_ko": "베르됭에서 동쪽 솜까지. 진격선은 10km 이내."
+   },
+   "geo_refs": {
+    "places": [
+     "thiepval_somme",
+     "verdun"
+    ],
+    "chokepoints": [],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": [],
+    "cliopatria": {
+     "year": 1916,
+     "snapshot": null,
+     "polities": [
+      "German Empire",
+      "French Third Republic",
+      "Kingdom of Great Britain"
+     ]
+    }
+   },
+   "fact_refs": [
+    "w1.somme_span"
+   ],
+   "data_refs": [],
+   "year_rail": "land",
+   "seconds": 5.5
+  },
+  {
+   "n": 7,
+   "title": "57,470 IN ONE DAY",
+   "title_ko": "하루 5만7천",
+   "year_label": "1 JUL 1916",
+   "year_num": 1916,
+   "year_status": "attested",
+   "narration_1line": "On that first day Britain loses 57,470 men, 19,240 of them killed.",
+   "narration_1line_ko": "그 첫날 영국군은 5만 7,470명을 잃고, 그중 1만 9,240명이 전사합니다.",
+   "subtitle_1line": "57,470 IN ONE DAY",
+   "subtitle_1line_ko": "하루 5만7천",
+   "zoom": "close",
+   "empire_or_route": {
+    "kind": "territory",
+    "id": null,
+    "places": [
+     "thiepval_somme"
+    ],
+    "territory_keys": [
+     "German Empire",
+     "Kingdom of Great Britain"
+    ],
+    "label_en": "THE FIRST DAY",
+    "label_ko": "첫날"
+   },
+   "pins": [
+    {
+     "ref": "place:thiepval_somme",
+     "coords": [
+      2.6975,
+      50.0156
+     ],
+     "label_en": "1 JULY 1916",
+     "role": "target",
+     "label_side": "right"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_ww1_infantry_docu",
+     "anchor_ref": "place:thiepval_somme",
+     "coords": [
+      2.6975,
+      50.0156
+     ],
+     "offset": [
+      -0.55,
+      -0.3
+     ],
+     "h": 0.95,
+     "era": "worldwar",
+     "category": "military"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 8,
+    "window": {
+     "lon0": 0.997,
+     "lon1": 4.397,
+     "top_lat": 51.919,
+     "bottom_lat": 48.034,
+     "aspect": "9:16"
+    },
+    "motion": "hold",
+    "note_ko": "영국군 수치. 같은 날 프랑스군 1,590명 사상도 있었다."
+   },
+   "geo_refs": {
+    "places": [
+     "thiepval_somme"
+    ],
+    "chokepoints": [],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": [],
+    "cliopatria": {
+     "year": 1916,
+     "snapshot": null,
+     "polities": [
+      "German Empire",
+      "Kingdom of Great Britain"
+     ]
+    }
+   },
+   "fact_refs": [
+    "w1.somme_day1"
+   ],
+   "data_refs": [],
+   "year_rail": "land",
+   "seconds": 5.0
+  },
+  {
+   "n": 8,
+   "title": "THREE BATTLES, THREE COUNTS",
+   "title_ko": "세 전장, 세 가지 셈",
+   "year_label": "11 NOV 1918",
+   "year_num": 1918,
+   "year_status": "attested",
+   "narration_1line": "Verdun counted the dead, the Somme counted one day, Gallipoli counted the sick. The war ends on 11 November 1918.",
+   "narration_1line_ko": "베르됭은 사망자를, 솜은 하루를, 갈리폴리는 질병을 셉니다. 전쟁은 1918년 11월 11일에 끝납니다.",
+   "subtitle_1line": "THREE BATTLES, THREE COUNTS",
+   "subtitle_1line_ko": "세 전장, 세 가지 셈",
+   "zoom": "wide",
+   "empire_or_route": {
+    "kind": "territory",
+    "id": null,
+    "places": [
+     "compiegne",
+     "verdun",
+     "ypres"
+    ],
+    "territory_keys": [
+     "German Empire",
+     "French Third Republic",
+     "Kingdom of Great Britain"
+    ],
+    "label_en": "THE ARMISTICE",
+    "label_ko": "정전"
+   },
+   "pins": [
+    {
+     "ref": "place:compiegne",
+     "coords": [
+      2.82632,
+      49.41795
+     ],
+     "label_en": "COMPIEGNE",
+     "role": "target",
+     "label_side": "right"
+    },
+    {
+     "ref": "place:verdun",
+     "coords": [
+      5.38,
+      49.16
+     ],
+     "label_en": "VERDUN",
+     "role": "marker",
+     "label_side": "left"
+    },
+    {
+     "ref": "place:ypres",
+     "coords": [
+      2.8846,
+      50.85219
+     ],
+     "label_en": "YPRES",
+     "role": "marker",
+     "label_side": "left"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_ww1_infantry_docu",
+     "anchor_ref": "place:compiegne",
+     "coords": [
+      2.82632,
+      49.41795
+     ],
+     "offset": [
+      0.6,
+      -0.3
+     ],
+     "h": 0.9,
+     "era": "worldwar",
+     "category": "military"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 6,
+    "window": {
+     "lon0": -2.397,
+     "lon1": 10.603,
+     "top_lat": 56.877,
+     "bottom_lat": 42.009,
+     "aspect": "9:16"
+    },
+    "motion": "pan_west",
+    "note_ko": "루프 착지 컷. 정전 서명지로 서진하며 세 셈을 다시 보여준다."
+   },
+   "geo_refs": {
+    "places": [
+     "compiegne",
+     "verdun",
+     "ypres"
+    ],
+    "chokepoints": [],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": [],
+    "cliopatria": {
+     "year": 1918,
+     "snapshot": 1918,
+     "polities": [
+      "German Empire",
+      "French Third Republic",
+      "Kingdom of Great Britain"
+     ]
+    }
+   },
+   "fact_refs": [
+    "w1.verdun_losses",
+    "w1.gallipoli_illness"
+   ],
+   "data_refs": [],
+   "year_rail": "land",
+   "seconds": 6.5
+  }
+ ],
+ "qc_notes_ko": "1차대전용 참호 보병은 있지만 1914~18년 야포·쌍엽기 스프라이트가 없다. 그래서 포병·항공 컷은 만들지 않았다. 유틀란트 해전은 좌표 근거가 약해 제외하고 정전 컷으로 닫는다.",
+ "unreferenced_cuts": [],
+ "unitless_cuts": [],
+ "attribution": "Borders: Cliopatria v0.21 (Seshat) CC BY 4.0 · Courtesy: Natural Earth · Satellite: NASA Blue Marble · AI voice (when narrated)"
+}

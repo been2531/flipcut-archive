@@ -1,0 +1,192 @@
+{
+ "voice": "en-US-BrianNeural",
+ "lufs": -14.5,
+ "true_peak": -2.8,
+ "lra": 3.3,
+ "bed": "bib_temple_sub_60",
+ "sfx": [
+  {
+   "id": "sfx_temple_chime",
+   "at": 2.73,
+   "db": -23.0,
+   "cut": 1
+  },
+  {
+   "id": "sfx_breath_hold",
+   "at": 5.9,
+   "db": -24.0,
+   "cut": 1
+  },
+  {
+   "id": "sfx_breath_hold",
+   "at": 12.85,
+   "db": -24.0,
+   "cut": 2
+  },
+  {
+   "id": "sfx_gate_open",
+   "at": 17.227,
+   "db": -17.0,
+   "cut": 3
+  },
+  {
+   "id": "sfx_breath_hold",
+   "at": 19.7,
+   "db": -24.0,
+   "cut": 3
+  },
+  {
+   "id": "sfx_breath_hold",
+   "at": 26.6,
+   "db": -24.0,
+   "cut": 4
+  },
+  {
+   "id": "sfx_scroll_rustle",
+   "at": 28.67,
+   "db": -20.0,
+   "cut": 5
+  },
+  {
+   "id": "sfx_breath_hold",
+   "at": 33.55,
+   "db": -24.0,
+   "cut": 5
+  },
+  {
+   "id": "sfx_fire_crackle",
+   "at": 37.14,
+   "db": -25.0,
+   "cut": 6
+  },
+  {
+   "id": "sfx_breath_hold",
+   "at": 40.5,
+   "db": -24.0,
+   "cut": 6
+  },
+  {
+   "id": "sfx_breath_hold",
+   "at": 47.5,
+   "db": -24.0,
+   "cut": 7
+  },
+  {
+   "id": "sfx_breath_hold",
+   "at": 54.4,
+   "db": -24.0,
+   "cut": 8
+  }
+ ],
+ "tails": [
+  {
+   "cut": 1,
+   "tail_s": 0.6
+  },
+  {
+   "cut": 2,
+   "tail_s": 0.55
+  },
+  {
+   "cut": 3,
+   "tail_s": 0.6
+  },
+  {
+   "cut": 4,
+   "tail_s": 0.6
+  },
+  {
+   "cut": 5,
+   "tail_s": 0.65
+  },
+  {
+   "cut": 6,
+   "tail_s": 0.7
+  },
+  {
+   "cut": 7,
+   "tail_s": 0.6
+  },
+  {
+   "cut": 8,
+   "tail_s": 0.639
+  }
+ ],
+ "speech_windows": [
+  {
+   "cut": 1,
+   "audible0": 0.42,
+   "audible1": 5.9
+  },
+  {
+   "cut": 2,
+   "audible0": 6.92,
+   "audible1": 12.85
+  },
+  {
+   "cut": 3,
+   "audible0": 13.983,
+   "audible1": 19.7
+  },
+  {
+   "cut": 4,
+   "audible0": 20.77,
+   "audible1": 26.6
+  },
+  {
+   "cut": 5,
+   "audible0": 27.832,
+   "audible1": 33.55
+  },
+  {
+   "cut": 6,
+   "audible0": 34.62,
+   "audible1": 40.5
+  },
+  {
+   "cut": 7,
+   "audible0": 41.62,
+   "audible1": 47.5
+  },
+  {
+   "cut": 8,
+   "audible0": 48.758,
+   "audible1": 54.4
+  }
+ ],
+ "rate": [
+  {
+   "cut": 1,
+   "rate": "+0%"
+  },
+  {
+   "cut": 2,
+   "rate": "+0%"
+  },
+  {
+   "cut": 3,
+   "rate": "+0%"
+  },
+  {
+   "cut": 4,
+   "rate": "+0%"
+  },
+  {
+   "cut": 5,
+   "rate": "+0%"
+  },
+  {
+   "cut": 6,
+   "rate": "+0%"
+  },
+  {
+   "cut": 7,
+   "rate": "+0%"
+  },
+  {
+   "cut": 8,
+   "rate": "-2%"
+  }
+ ],
+ "note": "베드 duck -22 dB(발화)/-14 dB(여백), 팔레트 SFX 한 번씩, 컷 끝 sfx_breath_hold -24 dB"
+}

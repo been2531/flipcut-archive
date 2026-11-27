@@ -1,0 +1,1721 @@
+{
+ "id": "cyprus_divided_remake",
+ "title": "Why the island of Cyprus is cut in four",
+ "format": "80s",
+ "total_hint": 86.0,
+ "cam_range": "authored",
+ "projection": {
+  "xs": 1.2
+ },
+ "grade": {
+  "land": [
+   150,
+   136,
+   96
+  ],
+  "sea": [
+   24,
+   86,
+   118
+  ],
+  "land_mix": 0.18
+ },
+ "subjects": [
+  "Cyprus",
+  "Turkey",
+  "Greece"
+ ],
+ "time_aligned": false,
+ "ref_stats": {
+  "duration": 66.0,
+  "words": 140,
+  "wpm": 160,
+  "hard_cuts": 2,
+  "zoom_range_x": 60,
+  "moves_per_10s": 3.0,
+  "wpm_windows": [
+   [
+    0,
+    160
+   ],
+   [
+    10,
+    160
+   ],
+   [
+    20,
+    160
+   ],
+   [
+    30,
+    160
+   ],
+   [
+    40,
+    160
+   ],
+   [
+    50,
+    160
+   ],
+   [
+    60,
+    160
+   ],
+   [
+    70,
+    160
+   ]
+  ]
+ },
+ "cam_policy": {
+  "long_hold_s": 3.4,
+  "sub_gap_s": 2.6,
+  "sub_dist_h": 0.14,
+  "burst_max": 1.2,
+  "target_dv": 2.2
+ },
+ "basemap": {
+  "plates": [
+   "cyprus_z10",
+   "cyprus_z8",
+   "eastmed_z6",
+   "europe_north_z6",
+   "world_z4"
+  ]
+ },
+ "beats": [
+  {
+   "id": "c01_island",
+   "role": "hook",
+   "say": "This island is Cyprus, alone in the eastern sea.",
+   "clauses": [
+    {
+     "say": "This island is Cyprus,",
+     "cap": "This island is Cyprus"
+    },
+    {
+     "say": "alone in the eastern sea.",
+     "cap": "alone in the eastern sea"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.4,
+      33.2,
+      35.0,
+      6.5
+     ],
+     [
+      2.4,
+      33.3,
+      35.05,
+      3.4
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Cyprus",
+      "col": "#E8C872",
+      "a": 0.3,
+      "b": 4.5,
+      "alpha": 0.35,
+      "ease": 0.5,
+      "why": "the hook names the island"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "label",
+     "text": "Cyprus",
+     "region": "Cyprus",
+     "geo": [
+      33.2,
+      34.85
+     ],
+     "a": -0.08,
+     "b": 4.2,
+     "fs": 1.15
+    },
+    {
+     "kind": "display",
+     "text": "?",
+     "pos": [
+      0.28,
+      0.28
+     ],
+     "a": 1.6,
+     "b": 4.0,
+     "size_h": 0.07
+    },
+    {
+     "kind": "display",
+     "text": "?",
+     "pos": [
+      0.5,
+      0.22
+     ],
+     "a": 1.9,
+     "b": 4.0,
+     "size_h": 0.09
+    },
+    {
+     "kind": "display",
+     "text": "?",
+     "pos": [
+      0.7,
+      0.3
+     ],
+     "a": 2.2,
+     "b": 4.0,
+     "size_h": 0.07
+    }
+   ],
+   "t_hint": [
+    0.0,
+    4.2
+   ]
+  },
+  {
+   "id": "c02_two",
+   "role": "turn",
+   "say": "For fifty years it has been cut in two.",
+   "clauses": [
+    {
+     "say": "For fifty years it has been cut in two.",
+     "cap": "Cut in two for fifty years"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      1.2,
+      33.35,
+      35.05,
+      2.4
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat"
+   },
+   "overlays": [
+    {
+     "kind": "split",
+     "region": "Cyprus",
+     "line": [
+      [
+       32.22,
+       35.08
+      ],
+      [
+       32.55,
+       35.12
+      ],
+      [
+       32.95,
+       35.16
+      ],
+      [
+       33.36,
+       35.18
+      ],
+      [
+       33.75,
+       35.15
+      ],
+      [
+       34.15,
+       35.18
+      ],
+      [
+       34.58,
+       35.28
+      ]
+     ],
+     "a_col": "#C4453C",
+     "b_col": "#2F6FED",
+     "alpha": 0.72,
+     "ease": 0.7,
+     "reveal": 1.8,
+     "line_col": "#F4F7F2",
+     "line_w": 0.008,
+     "a": 0.25,
+     "b": 6.0,
+     "pid": "cy-split"
+    },
+    {
+     "kind": "number",
+     "text": "50",
+     "tally": 1.1,
+     "sub": "YEARS",
+     "pos": [
+      0.5,
+      0.2
+     ],
+     "a": -0.08,
+     "b": 4.2,
+     "size_h": 0.08
+    }
+   ],
+   "t_hint": [
+    4.2,
+    8.0
+   ]
+  },
+  {
+   "id": "c03_four",
+   "role": "turn",
+   "say": "Look again. It is not two pieces. It is four.",
+   "clauses": [
+    {
+     "say": "Look again. It is not two pieces.",
+     "cap": "Not two pieces"
+    },
+    {
+     "say": "It is four.",
+     "cap": "It is four"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.5,
+      33.25,
+      35.35,
+      2.8
+     ],
+     [
+      2.4,
+      33.3,
+      35.1,
+      2.15
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": [
+       [
+        [
+         32.94,
+         34.57
+        ],
+        [
+         33.07,
+         34.56
+        ],
+        [
+         33.11,
+         34.63
+        ],
+        [
+         33.02,
+         34.68
+        ],
+        [
+         32.93,
+         34.64
+        ],
+        [
+         32.94,
+         34.57
+        ]
+       ]
+      ],
+      "name": "Akrotiri",
+      "col": "#F5C518",
+      "a": 0.8,
+      "b": 6.5,
+      "alpha": 0.85,
+      "ease": 0.45,
+      "why": "one of the two British sovereign bases"
+     },
+     {
+      "region": [
+       [
+        [
+         33.66,
+         34.97
+        ],
+        [
+         33.84,
+         34.95
+        ],
+        [
+         33.88,
+         35.04
+        ],
+        [
+         33.74,
+         35.07
+        ],
+        [
+         33.64,
+         35.02
+        ],
+        [
+         33.66,
+         34.97
+        ]
+       ]
+      ],
+      "name": "Dhekelia",
+      "col": "#F5C518",
+      "a": 1.0,
+      "b": 6.5,
+      "alpha": 0.85,
+      "ease": 0.45,
+      "why": "the other British sovereign base"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "split",
+     "region": "Cyprus",
+     "line": [
+      [
+       32.22,
+       35.08
+      ],
+      [
+       32.55,
+       35.12
+      ],
+      [
+       32.95,
+       35.16
+      ],
+      [
+       33.36,
+       35.18
+      ],
+      [
+       33.75,
+       35.15
+      ],
+      [
+       34.15,
+       35.18
+      ],
+      [
+       34.58,
+       35.28
+      ]
+     ],
+     "a_col": "#C4453C",
+     "b_col": "#2F6FED",
+     "alpha": 0.62,
+     "ease": 0.3,
+     "hatch": "both",
+     "hatch_col": "#5C1018",
+     "reveal": 0.0,
+     "line_col": "#3DDC6A",
+     "line_w": 0.014,
+     "a": -0.1,
+     "b": 6.2,
+     "pid": "cy-split"
+    },
+    {
+     "kind": "number",
+     "text": "1",
+     "sub": "south",
+     "region": "Cyprus",
+     "geo": [
+      32.7,
+      34.78
+     ],
+     "a": 0.35,
+     "b": 6.2,
+     "size_h": 0.055
+    },
+    {
+     "kind": "number",
+     "text": "2",
+     "sub": "north",
+     "geo": [
+      33.95,
+      35.55
+     ],
+     "a": 0.55,
+     "b": 6.2,
+     "size_h": 0.05
+    },
+    {
+     "kind": "number",
+     "text": "3",
+     "sub": "line",
+     "geo": [
+      34.45,
+      35.62
+     ],
+     "a": 2.6,
+     "b": 6.2,
+     "size_h": 0.04
+    },
+    {
+     "kind": "number",
+     "text": "4",
+     "sub": "bases",
+     "region": "Cyprus",
+     "geo": [
+      33.55,
+      34.62
+     ],
+     "a": 0.95,
+     "b": 6.2,
+     "size_h": 0.042
+    },
+    {
+     "kind": "label",
+     "text": "Cyprus",
+     "region": "Cyprus",
+     "geo": [
+      33.1,
+      34.7
+     ],
+     "a": -0.08,
+     "b": 6.7,
+     "fs": 0.9
+    },
+    {
+     "kind": "display",
+     "text": "?",
+     "pos": [
+      0.22,
+      0.2
+     ],
+     "a": 1.3,
+     "b": 5.4,
+     "size_h": 0.06
+    },
+    {
+     "kind": "display",
+     "text": "??",
+     "pos": [
+      0.5,
+      0.14
+     ],
+     "a": 1.5,
+     "b": 5.4,
+     "size_h": 0.07
+    },
+    {
+     "kind": "display",
+     "text": "?",
+     "pos": [
+      0.76,
+      0.22
+     ],
+     "a": 1.7,
+     "b": 5.4,
+     "size_h": 0.06
+    }
+   ],
+   "t_hint": [
+    8.0,
+    14.5
+   ]
+  },
+  {
+   "id": "c04_greek",
+   "role": "setup",
+   "say": "For a very long time the island sat in the Greek world.",
+   "clauses": [
+    {
+     "say": "For a very long time the island",
+     "cap": "For a very long time"
+    },
+    {
+     "say": "sat in the Greek world.",
+     "cap": "in the Greek world"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.8,
+      30.5,
+      36.2,
+      8.5
+     ],
+     [
+      2.6,
+      28.0,
+      37.5,
+      11.0
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Greece",
+      "col": "#2F6FE0",
+      "a": 0.4,
+      "b": 5.0,
+      "alpha": 0.45,
+      "ease": 0.5,
+      "why": "the line places the island in the Greek world"
+     },
+     {
+      "region": "Cyprus",
+      "col": "#2F6FE0",
+      "a": 0.7,
+      "b": 5.0,
+      "alpha": 0.4,
+      "why": "Cyprus, the subject, in that same world"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "flag_card",
+     "flag": "GR",
+     "geo": [
+      29.0,
+      38.2
+     ],
+     "size_w": 0.1,
+     "a": -0.4,
+     "b": 5.2
+    },
+    {
+     "kind": "label",
+     "text": "Greece",
+     "region": "Greece",
+     "geo": [
+      28.2,
+      39.0
+     ],
+     "a": -0.45,
+     "b": 4.8
+    }
+   ],
+   "t_hint": [
+    14.5,
+    19.5
+   ]
+  },
+  {
+   "id": "c05_ottoman",
+   "role": "setup",
+   "say": "Then the Ottoman Empire held it, and a second community stayed.",
+   "clauses": [
+    {
+     "say": "Then the Ottoman Empire held it,",
+     "cap": "Then the Ottoman Empire"
+    },
+    {
+     "say": "and a second community stayed.",
+     "cap": "a second community stayed"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      1.0,
+      32.0,
+      37.0,
+      9.0
+     ],
+     [
+      2.8,
+      33.0,
+      36.2,
+      7.2
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Turkey",
+      "col": "#C4453C",
+      "a": 0.3,
+      "b": 5.5,
+      "alpha": 0.5,
+      "ease": 0.55,
+      "why": "the line names the Ottoman successor, Turkey"
+     },
+     {
+      "region": "Cyprus",
+      "col": "#E8C872",
+      "a": 0.5,
+      "b": 5.5,
+      "alpha": 0.4,
+      "why": "the island under that rule"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "flag_card",
+     "flag": "TR",
+     "geo": [
+      32.5,
+      37.4
+     ],
+     "size_w": 0.11,
+     "a": 0.5,
+     "b": 5.0
+    },
+    {
+     "kind": "label",
+     "text": "TURKEY",
+     "geo": [
+      32.0,
+      38.2
+     ],
+     "a": -0.08,
+     "b": 4.8
+    }
+   ],
+   "t_hint": [
+    19.5,
+    23.5
+   ]
+  },
+  {
+   "id": "c06_bases",
+   "role": "turn",
+   "say": "Britain kept two bases when it let the island go. About three percent.",
+   "clauses": [
+    {
+     "say": "Britain kept two bases when it let the island go.",
+     "cap": "Britain kept two bases"
+    },
+    {
+     "say": "About three percent.",
+     "cap": "About three percent"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      1.2,
+      33.3,
+      34.95,
+      2.2
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Cyprus",
+      "col": "#2F6FE0",
+      "a": 0.1,
+      "b": 6.0,
+      "alpha": 0.4,
+      "why": "the republic that remained after the British left"
+     },
+     {
+      "region": [
+       [
+        [
+         32.94,
+         34.57
+        ],
+        [
+         33.07,
+         34.56
+        ],
+        [
+         33.11,
+         34.63
+        ],
+        [
+         33.02,
+         34.68
+        ],
+        [
+         32.93,
+         34.64
+        ],
+        [
+         32.94,
+         34.57
+        ]
+       ]
+      ],
+      "name": "Akrotiri",
+      "col": "#F5C518",
+      "a": 0.6,
+      "b": 6.0,
+      "alpha": 0.9,
+      "ease": 0.5,
+      "why": "Akrotiri, one sovereign base"
+     },
+     {
+      "region": [
+       [
+        [
+         33.66,
+         34.97
+        ],
+        [
+         33.84,
+         34.95
+        ],
+        [
+         33.88,
+         35.04
+        ],
+        [
+         33.74,
+         35.07
+        ],
+        [
+         33.64,
+         35.02
+        ],
+        [
+         33.66,
+         34.97
+        ]
+       ]
+      ],
+      "name": "Dhekelia",
+      "col": "#F5C518",
+      "a": 0.8,
+      "b": 6.0,
+      "alpha": 0.9,
+      "ease": 0.5,
+      "why": "Dhekelia, the other base"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "number",
+     "text": "1925",
+     "sub": "BRITISH RULE",
+     "pos": [
+      0.5,
+      0.18
+     ],
+     "a": -0.08,
+     "b": 4.6,
+     "size_h": 0.08
+    },
+    {
+     "kind": "flag_card",
+     "flag": "GB",
+     "geo": [
+      33.0,
+      35.35
+     ],
+     "size_w": 0.12,
+     "a": 0.4,
+     "b": 4.8
+    },
+    {
+     "kind": "number",
+     "text": "3%",
+     "sub": "THE BASES",
+     "pos": [
+      0.22,
+      0.2
+     ],
+     "a": 3.2,
+     "b": 10.7,
+     "size_h": 0.06
+    },
+    {
+     "kind": "label",
+     "text": "AKROTIRI",
+     "geo": [
+      33.02,
+      34.52
+     ],
+     "a": 0.9,
+     "b": 10.2,
+     "fs": 0.7
+    },
+    {
+     "kind": "label",
+     "text": "DHEKELIA",
+     "geo": [
+      33.8,
+      35.12
+     ],
+     "a": 1.1,
+     "b": 10.2,
+     "fs": 0.7
+    }
+   ],
+   "t_hint": [
+    23.5,
+    34.0
+   ]
+  },
+  {
+   "id": "c07_1974",
+   "role": "turn",
+   "say": "In 1974 a coup pulled Turkey's army onto the north of the island.",
+   "clauses": [
+    {
+     "say": "In 1974 a coup pulled Turkey's army",
+     "cap": "In 1974 a coup"
+    },
+    {
+     "say": "onto the north of the island.",
+     "cap": "onto the north"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.8,
+      33.4,
+      35.25,
+      1.6
+     ],
+     [
+      2.8,
+      33.5,
+      35.35,
+      1.15
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Cyprus",
+      "col": "#8C7A5C",
+      "a": 0.05,
+      "b": 6.5,
+      "alpha": 0.25,
+      "why": "the island under the invasion"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "number",
+     "text": "1974",
+     "tally": 0.8,
+     "sub": "THE INVASION",
+     "pos": [
+      0.5,
+      0.16
+     ],
+     "a": -0.08,
+     "b": 7.7,
+     "size_h": 0.08
+    },
+    {
+     "kind": "border",
+     "pts": [
+      [
+       32.22,
+       35.08
+      ],
+      [
+       32.55,
+       35.12
+      ],
+      [
+       32.95,
+       35.16
+      ],
+      [
+       33.36,
+       35.18
+      ],
+      [
+       33.75,
+       35.15
+      ],
+      [
+       34.15,
+       35.18
+      ],
+      [
+       34.58,
+       35.28
+      ]
+     ],
+     "col": "#F4F1EA",
+     "w": 0.008,
+     "reveal": 2.2,
+     "flow": true,
+     "ends": true,
+     "stations": [
+      [
+       32.95,
+       35.17
+      ],
+      [
+       33.37,
+       35.175
+      ],
+      [
+       33.85,
+       35.09
+      ]
+     ],
+     "a": 0.4,
+     "b": 6.0,
+     "pid": "front"
+    },
+    {
+     "kind": "rider",
+     "icon": "tank_mbt",
+     "pts": [
+      [
+       33.0,
+       35.55
+      ],
+      [
+       33.15,
+       35.4
+      ],
+      [
+       33.3,
+       35.28
+      ]
+     ],
+     "h": 0.07,
+     "travel": 3.2,
+     "a": 0.8,
+     "b": 5.6,
+     "pid": "tank-a"
+    },
+    {
+     "kind": "rider",
+     "icon": "tank_mbt",
+     "pts": [
+      [
+       33.6,
+       35.58
+      ],
+      [
+       33.7,
+       35.42
+      ],
+      [
+       33.75,
+       35.28
+      ]
+     ],
+     "h": 0.065,
+     "travel": 3.4,
+     "lag": 0.6,
+     "a": 0.8,
+     "b": 5.6,
+     "pid": "tank-b"
+    },
+    {
+     "kind": "prop",
+     "icon": "armed_figure",
+     "geo": [
+      33.45,
+      35.32
+     ],
+     "h": 0.07,
+     "why": "the invasion put troops on the island",
+     "a": 1.4,
+     "b": 5.4,
+     "pid": "troops"
+    }
+   ],
+   "t_hint": [
+    34.0,
+    41.5
+   ]
+  },
+  {
+   "id": "c08_thirty6",
+   "role": "payoff",
+   "say": "The north, about thirty six percent, is held by a state only Turkey recognises.",
+   "clauses": [
+    {
+     "say": "The north, about thirty six percent,",
+     "cap": "About thirty six percent"
+    },
+    {
+     "say": "is held by a state only Turkey recognises.",
+     "cap": "only Turkey recognises"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      1.8,
+      28.0,
+      36.8,
+      14.0
+     ],
+     [
+      5.2,
+      33.2,
+      35.3,
+      4.0
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat"
+   },
+   "overlays": [
+    {
+     "kind": "split",
+     "region": "Cyprus",
+     "line": [
+      [
+       32.22,
+       35.08
+      ],
+      [
+       32.55,
+       35.12
+      ],
+      [
+       32.95,
+       35.16
+      ],
+      [
+       33.36,
+       35.18
+      ],
+      [
+       33.75,
+       35.15
+      ],
+      [
+       34.15,
+       35.18
+      ],
+      [
+       34.58,
+       35.28
+      ]
+     ],
+     "a_col": "#C4453C",
+     "b_col": "#2F6FED",
+     "alpha": 0.7,
+     "ease": 0.6,
+     "hatch": "a",
+     "hatch_col": "#6E1218",
+     "reveal": 1.2,
+     "line_col": "#F4F7F2",
+     "line_w": 0.009,
+     "a": 0.2,
+     "b": 7.0,
+     "pid": "cy-split"
+    },
+    {
+     "kind": "number",
+     "text": "36%",
+     "tally": 1.0,
+     "sub": "THE NORTH",
+     "geo": [
+      33.6,
+      35.32
+     ],
+     "a": -0.08,
+     "b": 6.7,
+     "size_h": 0.07
+    },
+    {
+     "kind": "flag_card",
+     "flag": "TR",
+     "geo": [
+      33.9,
+      35.4
+     ],
+     "size_w": 0.1,
+     "a": 0.8,
+     "b": 6.2
+    },
+    {
+     "kind": "label",
+     "text": "NORTH",
+     "pos": [
+      0.78,
+      0.3
+     ],
+     "a": 0.6,
+     "b": 6.0
+    },
+    {
+     "kind": "measure",
+     "pts": [
+      [
+       23.8,
+       38.4
+      ],
+      [
+       32.2,
+       35.2
+      ]
+     ],
+     "text": "ENOSIS",
+     "col": [
+      70,
+      140,
+      255
+     ],
+     "w": 0.006,
+     "a": 0.4,
+     "b": 6.0
+    },
+    {
+     "kind": "measure",
+     "pts": [
+      [
+       33.2,
+       37.4
+      ],
+      [
+       33.5,
+       35.45
+      ]
+     ],
+     "text": "TAKSIM",
+     "col": [
+      220,
+      60,
+      50
+     ],
+     "w": 0.006,
+     "a": 0.7,
+     "b": 6.0
+    }
+   ],
+   "t_hint": [
+    41.5,
+    48.0
+   ]
+  },
+  {
+   "id": "c09_green",
+   "role": "payoff",
+   "say": "The UN drew a buffer between them. People call it the Green Line.",
+   "clauses": [
+    {
+     "say": "The UN drew a buffer between them.",
+     "cap": "A buffer between them"
+    },
+    {
+     "say": "People call it the Green Line.",
+     "cap": "the Green Line"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      1.0,
+      33.4,
+      35.1,
+      1.35
+     ],
+     [
+      3.0,
+      33.38,
+      35.16,
+      0.55
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat"
+   },
+   "overlays": [
+    {
+     "kind": "split",
+     "region": "Cyprus",
+     "line": [
+      [
+       32.22,
+       35.08
+      ],
+      [
+       32.55,
+       35.12
+      ],
+      [
+       32.95,
+       35.16
+      ],
+      [
+       33.36,
+       35.18
+      ],
+      [
+       33.75,
+       35.15
+      ],
+      [
+       34.15,
+       35.18
+      ],
+      [
+       34.58,
+       35.28
+      ]
+     ],
+     "a_col": "#C4453C",
+     "b_col": "#2F6FED",
+     "alpha": 0.66,
+     "ease": 0.35,
+     "hatch": "a",
+     "hatch_col": "#6E1218",
+     "reveal": 1.6,
+     "line_col": "#7DFF9A",
+     "line_w": 0.014,
+     "a": -0.1,
+     "b": 7.5,
+     "pid": "cy-split"
+    },
+    {
+     "kind": "label",
+     "text": "GREEN LINE",
+     "geo": [
+      33.3,
+      35.22
+     ],
+     "a": -0.08,
+     "b": 6.8,
+     "fs": 0.85
+    },
+    {
+     "kind": "number",
+     "text": "4%",
+     "sub": "THE BUFFER",
+     "pos": [
+      0.72,
+      0.22
+     ],
+     "a": 1.6,
+     "b": 7.6,
+     "size_h": 0.06
+    }
+   ],
+   "t_hint": [
+    48.0,
+    55.5
+   ]
+  },
+  {
+   "id": "c10_troops",
+   "role": "payoff",
+   "say": "Turkey sent troops onto the north of the island.",
+   "clauses": [
+    {
+     "say": "Turkey sent troops",
+     "cap": "Turkey sent troops"
+    },
+    {
+     "say": "onto the north of the island.",
+     "cap": "onto the north"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.6,
+      32.5,
+      38.2,
+      12.0
+     ],
+     [
+      8.5,
+      33.4,
+      36.2,
+      6.5
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Turkey",
+      "col": "#D0121A",
+      "a": 0.2,
+      "b": 12.0,
+      "alpha": 0.72,
+      "ease": 0.55,
+      "why": "the line says Turkey sent the troops"
+     },
+     {
+      "region": "Greece",
+      "col": "#2F6FE0",
+      "a": 0.3,
+      "b": 12.0,
+      "alpha": 0.45,
+      "why": "Greece, on the other side of the same sea"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "flag_card",
+     "flag": "TR",
+     "geo": [
+      32.2,
+      36.15
+     ],
+     "size_w": 0.07,
+     "a": 0.6,
+     "b": 8.0
+    },
+    {
+     "kind": "flag_card",
+     "flag": "TR",
+     "geo": [
+      33.0,
+      36.05
+     ],
+     "size_w": 0.07,
+     "a": 0.8,
+     "b": 8.0
+    },
+    {
+     "kind": "flag_card",
+     "flag": "TR",
+     "geo": [
+      33.9,
+      36.15
+     ],
+     "size_w": 0.07,
+     "a": 1.0,
+     "b": 8.0
+    },
+    {
+     "kind": "emblem",
+     "mark": "crescent",
+     "region": "Turkey",
+     "h": 0.14,
+     "a": -0.08,
+     "b": 12.7
+    },
+    {
+     "kind": "split",
+     "region": "Cyprus",
+     "line": [
+      [
+       32.22,
+       35.08
+      ],
+      [
+       32.55,
+       35.12
+      ],
+      [
+       32.95,
+       35.16
+      ],
+      [
+       33.36,
+       35.18
+      ],
+      [
+       33.75,
+       35.15
+      ],
+      [
+       34.15,
+       35.18
+      ],
+      [
+       34.58,
+       35.28
+      ]
+     ],
+     "a_col": "#C4453C",
+     "b_col": "#2F6FED",
+     "alpha": 0.45,
+     "ease": 0.4,
+     "reveal": 0.0,
+     "line_col": "#7DFF9A",
+     "line_w": 0.01,
+     "a": 0.1,
+     "b": 5.4,
+     "pid": "cy-split"
+    }
+   ],
+   "t_hint": [
+    55.5,
+    68.0
+   ]
+  },
+  {
+   "id": "c11_four",
+   "role": "payoff",
+   "say": "So the island answers to four powers, and the line is still there.",
+   "clauses": [
+    {
+     "say": "So the island answers to four powers,",
+     "cap": "Four powers"
+    },
+    {
+     "say": "and the line is still there.",
+     "cap": "the line is still there"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.2,
+      33.35,
+      35.05,
+      2.0,
+      "hard"
+     ],
+     [
+      2.2,
+      33.4,
+      35.02,
+      1.65
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": [
+       [
+        [
+         32.94,
+         34.57
+        ],
+        [
+         33.07,
+         34.56
+        ],
+        [
+         33.11,
+         34.63
+        ],
+        [
+         33.02,
+         34.68
+        ],
+        [
+         32.93,
+         34.64
+        ],
+        [
+         32.94,
+         34.57
+        ]
+       ]
+      ],
+      "name": "Akrotiri",
+      "col": "#F5C518",
+      "a": 0.3,
+      "b": 7.0,
+      "alpha": 0.9,
+      "why": "the bases, the fourth share"
+     },
+     {
+      "region": [
+       [
+        [
+         33.66,
+         34.97
+        ],
+        [
+         33.84,
+         34.95
+        ],
+        [
+         33.88,
+         35.04
+        ],
+        [
+         33.74,
+         35.07
+        ],
+        [
+         33.64,
+         35.02
+        ],
+        [
+         33.66,
+         34.97
+        ]
+       ]
+      ],
+      "name": "Dhekelia",
+      "col": "#F5C518",
+      "a": 0.4,
+      "b": 7.0,
+      "alpha": 0.9,
+      "why": "Dhekelia, with Akrotiri"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "split",
+     "region": "Cyprus",
+     "line": [
+      [
+       32.22,
+       35.08
+      ],
+      [
+       32.55,
+       35.12
+      ],
+      [
+       32.95,
+       35.16
+      ],
+      [
+       33.36,
+       35.18
+      ],
+      [
+       33.75,
+       35.15
+      ],
+      [
+       34.15,
+       35.18
+      ],
+      [
+       34.58,
+       35.28
+      ]
+     ],
+     "a_col": "#C4453C",
+     "b_col": "#2F6FED",
+     "alpha": 0.7,
+     "ease": 0.45,
+     "hatch": "a",
+     "hatch_col": "#6E1218",
+     "reveal": 0.8,
+     "line_col": "#D8F5D0",
+     "line_w": 0.011,
+     "a": 0.15,
+     "b": 17.0,
+     "pid": "cy-split"
+    },
+    {
+     "kind": "number",
+     "text": "1",
+     "sub": "south",
+     "region": "Cyprus",
+     "geo": [
+      33.0,
+      34.92
+     ],
+     "a": 0.4,
+     "b": 17.8,
+     "size_h": 0.055,
+     "pid": "n1"
+    },
+    {
+     "kind": "number",
+     "text": "2",
+     "sub": "north",
+     "region": "Cyprus",
+     "geo": [
+      33.8,
+      35.42
+     ],
+     "a": 0.6,
+     "b": 16.5,
+     "size_h": 0.055,
+     "pid": "n2"
+    },
+    {
+     "kind": "number",
+     "text": "3",
+     "sub": "line",
+     "region": "Cyprus",
+     "geo": [
+      33.3,
+      35.16
+     ],
+     "a": 0.8,
+     "b": 16.5,
+     "size_h": 0.045,
+     "pid": "n3"
+    },
+    {
+     "kind": "number",
+     "text": "4",
+     "sub": "bases",
+     "region": "Cyprus",
+     "geo": [
+      33.0,
+      34.72
+     ],
+     "a": 1.0,
+     "b": 16.5,
+     "size_h": 0.045,
+     "pid": "n4"
+    },
+    {
+     "kind": "label",
+     "text": "CYPRUS",
+     "geo": [
+      33.15,
+      34.68
+     ],
+     "a": -0.08,
+     "b": 16.2,
+     "fs": 1.1
+    },
+    {
+     "kind": "flag_card",
+     "flag": "CY",
+     "geo": [
+      32.7,
+      34.78
+     ],
+     "size_w": 0.09,
+     "a": 1.2,
+     "b": 16.0
+    },
+    {
+     "kind": "flag_card",
+     "flag": "TR",
+     "geo": [
+      33.85,
+      35.38
+     ],
+     "size_w": 0.09,
+     "a": 1.4,
+     "b": 16.0
+    },
+    {
+     "kind": "label",
+     "text": "GREEN LINE",
+     "geo": [
+      33.35,
+      35.28
+     ],
+     "a": 6.0,
+     "b": 16.0,
+     "fs": 0.8
+    }
+   ],
+   "t_hint": [
+    68.0,
+    85.6
+   ]
+  }
+ ]
+}

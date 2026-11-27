@@ -1,0 +1,2 @@
+# Raw meshes stay on box only; re-fetch via scripts/download_models.sh
+raw/

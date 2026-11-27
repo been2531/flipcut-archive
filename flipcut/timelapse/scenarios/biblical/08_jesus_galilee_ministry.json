@@ -1,0 +1,536 @@
+{
+  "schema": "flipcut-scenario/1.0",
+  "episode_id": "08_jesus_galilee_ministry",
+  "order": 8,
+  "playlist": "biblical",
+  "channel": "@globeflipx",
+  "title_en": "GALILEE — THE MINISTRY OF JESUS",
+  "title_ko": "갈릴리 — 예수의 공생애",
+  "logline_ko": "티베리우스 15년에 시작해 유월절에 끝난 3년. 지도 위에는 호수 하나와 길 하나만 남는다.",
+  "era_span": {
+    "start_year": 27,
+    "end_year": 33,
+    "label_en": "AD 27 – 33",
+    "label_ko": "AD 27~33",
+    "status": "debated",
+    "basis_ko": "시작은 티베리우스 15년(AD 27/28 또는 28/29). 끝은 빌라도 재임 중 유월절이 금요일이던 해(AD 30 또는 33). 공생애 기간은 유월절 세 번으로 2년 반~3년 반."
+  },
+  "audio_bed": "bib_lyre_dorian_72",
+  "sfx_palette": [
+    "bib_water_drop",
+    "bib_crowd",
+    "bib_shofar"
+  ],
+  "preset": {
+    "file": "playlist_presets.json",
+    "key": "playlists.biblical",
+    "rail_preset": "second_temple",
+    "stage": "S1",
+    "plate": "bible_s1_z8",
+    "grading": "warm_sand_teal_satellite"
+  },
+  "fact_episodes": [
+    "jesus_ministry"
+  ],
+  "territories": [],
+  "routes": [],
+  "cuts": [
+    {
+      "n": 1,
+      "title": "TIBERIUS 15",
+      "title_ko": "티베리우스 15년",
+      "year_label": "AD 27/28",
+      "year_num": 27,
+      "year_status": "reconstructed",
+      "narration_1line": "Luke dates the start to Tiberius' fifteenth year: AD 27 or 28.",
+      "narration_1line_ko": "누가는 시작을 티베리우스 열다섯째 해로 적습니다. 서기 27년이나 28년입니다.",
+      "subtitle_1line": "TIBERIUS 15 — AD 27 OR 28",
+      "subtitle_1line_ko": "티베리우스 15년, AD 27/28",
+      "empire_or_route": {
+        "kind": "place_chain",
+        "id": null,
+        "places": [
+          "jericho_1",
+          "jordan"
+        ],
+        "territory_keys": [],
+        "label_en": "THE JORDAN",
+        "label_ko": "요단"
+      },
+      "pins": [
+        {
+          "place_key": "jericho_1",
+          "label_en": "JERICHO",
+          "role": "marker"
+        },
+        {
+          "place_key": "jordan",
+          "label_en": "JORDAN",
+          "role": "marker"
+        },
+        {
+          "place_key": "jerusalem",
+          "label_en": "JERUSALEM",
+          "role": "capital"
+        }
+      ],
+      "units": [
+        {
+          "asset_id": "unit_prophet_docu",
+          "place_key": "jordan",
+          "offset": [
+            -0.3,
+            -0.4
+          ],
+          "h": 0.9
+        }
+      ],
+      "camera_mode": {
+        "plate": "bible_s1_z8",
+        "stage": "S1",
+        "window": {
+          "lon0": 32.435,
+          "lon1": 38.368,
+          "top_lat": 36.457
+        },
+        "motion": "push_in",
+        "note_ko": "요단 세례 지점은 미확정 — '요단' 라벨로만. 세례 당시 나이는 '삼십 세쯤'."
+      },
+      "fact_refs": [
+        "jm.tiberius",
+        "jm.age30"
+      ],
+      "scripture_refs": [
+        "Luke 3:1",
+        "Luke 3:23"
+      ],
+      "year_note_ko": "계산법에 따라 1~2년 흔들린다 — 범위로만."
+    },
+    {
+      "n": 2,
+      "title": "NAZARETH OUT, CAPERNAUM IN",
+      "title_ko": "나사렛에서 가버나움으로",
+      "year_label": "AD 28",
+      "year_num": 28,
+      "year_status": "reconstructed",
+      "narration_1line": "He leaves Nazareth and makes Capernaum, on the lake, his base.",
+      "narration_1line_ko": "나사렛을 떠나, 호숫가 가버나움을 활동 거점으로 삼습니다.",
+      "subtitle_1line": "NAZARETH OUT, CAPERNAUM IN",
+      "subtitle_1line_ko": "나사렛을 떠나 가버나움으로",
+      "empire_or_route": {
+        "kind": "place_chain",
+        "id": null,
+        "places": [
+          "nazareth",
+          "capernaum"
+        ],
+        "territory_keys": [],
+        "label_en": "NAZARETH → CAPERNAUM",
+        "label_ko": "나사렛 → 가버나움"
+      },
+      "pins": [
+        {
+          "place_key": "nazareth",
+          "label_en": "NAZARETH",
+          "role": "origin"
+        },
+        {
+          "place_key": "capernaum",
+          "label_en": "CAPERNAUM",
+          "role": "arrival"
+        },
+        {
+          "place_key": "mount_tabor",
+          "label_en": "TABOR",
+          "role": "marker"
+        }
+      ],
+      "units": [
+        {
+          "asset_id": "unit_disciples_docu",
+          "place_key": "capernaum",
+          "offset": [
+            0.55,
+            -0.42
+          ],
+          "h": 0.95
+        }
+      ],
+      "camera_mode": {
+        "plate": "bible_s1_z8",
+        "stage": "S1",
+        "window": {
+          "lon0": 32.47,
+          "lon1": 38.403,
+          "top_lat": 37.104
+        },
+        "motion": "pan_north",
+        "note_ko": "나사렛(신뢰도 500)·가버나움(860). 다볼산 라벨은 작게."
+      },
+      "fact_refs": [
+        "jm.galilee"
+      ],
+      "scripture_refs": [
+        "Matt 4:13",
+        "Mark 1:21"
+      ],
+      "year_note_ko": ""
+    },
+    {
+      "n": 3,
+      "title": "THE LAKE",
+      "title_ko": "호수",
+      "year_label": "AD 28",
+      "year_num": 28,
+      "year_status": "reconstructed",
+      "narration_1line": "A storm is stilled, and on the far shore a man is freed.",
+      "narration_1line_ko": "폭풍이 잠잠해지고, 건너편에서 한 사람이 사슬에서 풀려납니다.",
+      "subtitle_1line": "THE LAKE — STORM AND FAR SHORE",
+      "subtitle_1line_ko": "호수의 폭풍, 그리고 건너편",
+      "empire_or_route": {
+        "kind": "place_chain",
+        "id": null,
+        "places": [
+          "capernaum",
+          "gadara",
+          "tiberias"
+        ],
+        "territory_keys": [],
+        "label_en": "THE SEA OF GALILEE",
+        "label_ko": "갈릴리 호수"
+      },
+      "pins": [
+        {
+          "place_key": "capernaum",
+          "label_en": "CAPERNAUM",
+          "role": "origin"
+        },
+        {
+          "place_key": "gadara",
+          "label_en": "GADARA",
+          "role": "arrival"
+        },
+        {
+          "place_key": "tiberias",
+          "label_en": "TIBERIAS",
+          "role": "marker"
+        }
+      ],
+      "units": [
+        {
+          "asset_id": "unit_fishing_boat_docu",
+          "place_key": "capernaum",
+          "offset": [
+            0.42,
+            -0.28
+          ],
+          "h": 0.55
+        }
+      ],
+      "camera_mode": {
+        "plate": "bible_s1_z8",
+        "stage": "S1",
+        "window": {
+          "lon0": 32.645,
+          "lon1": 38.578,
+          "top_lat": 37.09
+        },
+        "motion": "hold",
+        "note_ko": "호수 전체를 한 프레임에. 어선 스프라이트는 접지점을 물 위에 두고 h=0.55로 낮게."
+      },
+      "fact_refs": [],
+      "scripture_refs": [
+        "Mark 4:39",
+        "Mark 5:1-15"
+      ],
+      "year_note_ko": ""
+    },
+    {
+      "n": 4,
+      "title": "CAESAREA PHILIPPI",
+      "title_ko": "가이사랴 빌립보",
+      "year_label": "AD 29",
+      "year_num": 29,
+      "year_status": "reconstructed",
+      "narration_1line": "At Caesarea Philippi, near the springs of Pan, Peter answers the question.",
+      "narration_1line_ko": "판의 샘 곁, 가이사랴 빌립보에서 베드로가 그 물음에 답합니다.",
+      "subtitle_1line": "CAESAREA PHILIPPI — THE QUESTION",
+      "subtitle_1line_ko": "가이사랴 빌립보의 물음",
+      "empire_or_route": {
+        "kind": "place_chain",
+        "id": null,
+        "places": [
+          "caesarea_philippi",
+          "dan"
+        ],
+        "territory_keys": [],
+        "label_en": "CAESAREA PHILIPPI",
+        "label_ko": "가이사랴 빌립보"
+      },
+      "pins": [
+        {
+          "place_key": "caesarea_philippi",
+          "label_en": "CAESAREA PHILIPPI",
+          "role": "arrival"
+        },
+        {
+          "place_key": "dan",
+          "label_en": "DAN",
+          "role": "marker"
+        },
+        {
+          "place_key": "hazor_1",
+          "label_en": "HAZOR",
+          "role": "marker"
+        }
+      ],
+      "units": [
+        {
+          "asset_id": "unit_disciples_docu",
+          "place_key": "caesarea_philippi",
+          "offset": [
+            0.5,
+            -0.4
+          ],
+          "h": 0.95
+        }
+      ],
+      "camera_mode": {
+        "plate": "bible_s1_z8",
+        "stage": "S1",
+        "window": {
+          "lon0": 32.665,
+          "lon1": 38.598,
+          "top_lat": 37.21
+        },
+        "motion": "push_in",
+        "note_ko": "북쪽 끝. 단·하솔과 30km 안 — 라벨 dx 분산."
+      },
+      "fact_refs": [],
+      "scripture_refs": [
+        "Matt 16:13-16"
+      ],
+      "year_note_ko": "3년 사역 중반 — 계산값."
+    },
+    {
+      "n": 5,
+      "title": "THE ROAD SOUTH",
+      "title_ko": "남쪽으로 가는 길",
+      "year_label": "AD 30",
+      "year_num": 30,
+      "year_status": "debated",
+      "narration_1line": "The last road runs from Jericho through Bethany, over the Mount of Olives.",
+      "narration_1line_ko": "마지막 길은 여리고에서 베다니를 지나 감람산을 넘어갑니다.",
+      "subtitle_1line": "JERICHO, BETHANY, THE MOUNT OF OLIVES",
+      "subtitle_1line_ko": "여리고, 베다니, 감람산",
+      "empire_or_route": {
+        "kind": "place_chain",
+        "id": null,
+        "places": [
+          "jericho_1",
+          "bethany_1",
+          "jerusalem"
+        ],
+        "territory_keys": [],
+        "label_en": "JERICHO → BETHANY → JERUSALEM",
+        "label_ko": "여리고 → 베다니 → 예루살렘"
+      },
+      "pins": [
+        {
+          "place_key": "jericho_1",
+          "label_en": "JERICHO",
+          "role": "origin"
+        },
+        {
+          "place_key": "bethany_1",
+          "label_en": "BETHANY",
+          "role": "arrival"
+        },
+        {
+          "place_key": "jerusalem",
+          "label_en": "JERUSALEM",
+          "role": "capital"
+        }
+      ],
+      "units": [
+        {
+          "asset_id": "unit_disciples_docu",
+          "place_key": "bethany_1",
+          "offset": [
+            -0.55,
+            -0.3
+          ],
+          "h": 0.9
+        }
+      ],
+      "camera_mode": {
+        "plate": "bible_s1_z8",
+        "stage": "S1",
+        "window": {
+          "lon0": 32.373,
+          "lon1": 38.306,
+          "top_lat": 36.191
+        },
+        "motion": "pan_east",
+        "note_ko": "여리고→베다니 약 25km. 거리는 본문에 없다 — 자막에 '추정' 표기."
+      },
+      "fact_refs": [
+        "jm.route"
+      ],
+      "scripture_refs": [
+        "Luke 19:1",
+        "Luke 19:28-29"
+      ],
+      "year_note_ko": "마지막 유월절의 해는 AD 30 또는 33."
+    },
+    {
+      "n": 6,
+      "title": "THE TEMPLE",
+      "title_ko": "성전",
+      "year_label": "AD 30",
+      "year_num": 30,
+      "year_status": "debated",
+      "narration_1line": "Three Passovers mark the ministry, and the last one ends inside the city.",
+      "narration_1line_ko": "세 번의 유월절이 사역을 표시하고, 마지막 유월절이 이 도시 안에서 끝납니다.",
+      "subtitle_1line": "THREE PASSOVERS, ONE CITY",
+      "subtitle_1line_ko": "세 번의 유월절, 한 도시",
+      "empire_or_route": {
+        "kind": "place_chain",
+        "id": null,
+        "places": [
+          "jerusalem"
+        ],
+        "territory_keys": [],
+        "label_en": "JERUSALEM",
+        "label_ko": "예루살렘"
+      },
+      "pins": [
+        {
+          "place_key": "jerusalem",
+          "label_en": "JERUSALEM",
+          "role": "capital"
+        },
+        {
+          "place_key": "bethany_1",
+          "label_en": "BETHANY",
+          "role": "marker"
+        }
+      ],
+      "units": [
+        {
+          "asset_id": "landmark_temple_docu",
+          "place_key": "jerusalem",
+          "offset": [
+            0.33,
+            -0.18
+          ],
+          "h": 1.0
+        },
+        {
+          "asset_id": "unit_disciples_docu",
+          "place_key": "jerusalem",
+          "offset": [
+            -0.52,
+            -0.45
+          ],
+          "h": 0.85
+        }
+      ],
+      "camera_mode": {
+        "plate": "bible_s1_z8",
+        "stage": "S1",
+        "window": {
+          "lon0": 32.279,
+          "lon1": 38.211,
+          "top_lat": 36.146
+        },
+        "motion": "hold",
+        "note_ko": "성전 랜드마크 중심. 베다니는 3km — 라벨 dx 크게."
+      },
+      "fact_refs": [
+        "jm.length"
+      ],
+      "scripture_refs": [
+        "John 2:13",
+        "John 11:55",
+        "Matt 21:12"
+      ],
+      "year_note_ko": "복음서 시간순 정리가 아니므로 정확한 햇수는 알 수 없다."
+    },
+    {
+      "n": 7,
+      "title": "THE FRIDAY",
+      "title_ko": "금요일",
+      "year_label": "AD 30 / 33",
+      "year_num": 30,
+      "year_status": "debated",
+      "narration_1line": "Pilate's term and two Passovers on Friday leave AD 30 or 33.",
+      "narration_1line_ko": "빌라도의 임기와 금요일이던 유월절 둘만 남습니다. 서기 30년과 33년입니다.",
+      "subtitle_1line": "AD 30 OR 33 — ONE FRIDAY",
+      "subtitle_1line_ko": "AD 30 아니면 33, 어느 금요일",
+      "empire_or_route": {
+        "kind": "place_chain",
+        "id": null,
+        "places": [
+          "jerusalem",
+          "caesarea"
+        ],
+        "territory_keys": [],
+        "label_en": "JUDAEA",
+        "label_ko": "유대"
+      },
+      "pins": [
+        {
+          "place_key": "jerusalem",
+          "label_en": "JERUSALEM",
+          "role": "battle"
+        },
+        {
+          "place_key": "caesarea",
+          "label_en": "CAESAREA",
+          "role": "marker"
+        },
+        {
+          "place_key": "emmaus",
+          "label_en": "EMMAUS",
+          "role": "marker",
+          "candidate": true
+        }
+      ],
+      "units": [
+        {
+          "asset_id": "unit_rome_legion_docu",
+          "place_key": "caesarea",
+          "offset": [
+            0.55,
+            -0.4
+          ],
+          "h": 0.8
+        }
+      ],
+      "camera_mode": {
+        "plate": "bible_s1_z8",
+        "stage": "S1",
+        "window": {
+          "lon0": 32.097,
+          "lon1": 38.029,
+          "top_lat": 36.493
+        },
+        "motion": "push_out",
+        "note_ko": "가이사랴 빌라도 비문(직함 prefect)과 예루살렘을 함께. 타키투스는 '독립 언급'일 뿐 증명이 아니다."
+      },
+      "fact_refs": [
+        "jm.crucifixion",
+        "jm.pilate",
+        "jm.tacitus"
+      ],
+      "scripture_refs": [
+        "Mark 15:42",
+        "John 19:14"
+      ],
+      "year_note_ko": "달력 재구성에 의존 — 한 날짜를 정답으로 말하지 말 것."
+    }
+  ],
+  "notes_ko": "jesus_ministry 팩트 8건을 모두 사용. 예루살렘 입성 뒤의 사건은 이 편에서 다루지 않고 11편(AD 70)으로 넘긴다.",
+  "attribution": "Bible geocoding data: OpenBible.info (CC BY 4.0) · Borders: Cliopatria v0.21 (Seshat) CC BY 4.0 · Courtesy: Natural Earth · AI voice"
+}

@@ -1,0 +1,841 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "flipcut-hybrid/2.0",
+ "title": "FlipCut hybrid episode (map + vignette in one JSON)",
+ "description": "한 편의 쇼츠를 지도 컷(map)과 실사 컷인(vignette)으로 섞어 구동하는 스키마. 지도 컷은 핀·유닛·카메라 창을 은행에서 풀고, 컷인은 backdrops_manifest.json의 무대 + assets_docu 스프라이트 + story_fx 그래픽 층으로 만든다. 모든 컷은 문장 끝 0.5~0.7 s 여운(tail_s)을 갖는다. 좌표는 [lon, lat], 컷인 좌표는 1080×1920 그리드.",
+ "type": "object",
+ "required": [
+  "schema",
+  "episode_id",
+  "order",
+  "playlist",
+  "channel",
+  "title_en",
+  "title_ko",
+  "logline_ko",
+  "hook_question_en",
+  "loop_bridge_en",
+  "era_span",
+  "duration_target_s",
+  "audio",
+  "preset",
+  "fact_episodes",
+  "metadata",
+  "cuts",
+  "attribution"
+ ],
+ "properties": {
+  "schema": {
+   "const": "flipcut-hybrid/2.0"
+  },
+  "episode_id": {
+   "type": "string",
+   "pattern": "^(bible|past|modern)_[0-9]{2}_[a-z0-9_]+$"
+  },
+  "order": {
+   "type": "integer",
+   "minimum": 1,
+   "maximum": 3
+  },
+  "playlist": {
+   "enum": [
+    "biblical",
+    "historical_war",
+    "modern_geo"
+   ]
+  },
+  "channel": {
+   "type": "string",
+   "pattern": "^@"
+  },
+  "title_en": {
+   "type": "string",
+   "minLength": 3,
+   "maxLength": 70
+  },
+  "title_ko": {
+   "type": "string",
+   "minLength": 2
+  },
+  "logline_ko": {
+   "type": "string",
+   "minLength": 10
+  },
+  "hook_question_en": {
+   "type": "string",
+   "pattern": "\\?$"
+  },
+  "loop_bridge_en": {
+   "type": "string",
+   "minLength": 20
+  },
+  "era_span": {
+   "type": "object",
+   "required": [
+    "start_year",
+    "end_year",
+    "label_en",
+    "label_ko",
+    "status"
+   ],
+   "properties": {
+    "start_year": {
+     "type": "integer"
+    },
+    "end_year": {
+     "type": "integer"
+    },
+    "label_en": {
+     "type": "string"
+    },
+    "label_ko": {
+     "type": "string"
+    },
+    "status": {
+     "enum": [
+      "attested",
+      "consensus",
+      "debated",
+      "reconstructed",
+      "primary_text"
+     ]
+    },
+    "basis_ko": {
+     "type": "string"
+    }
+   }
+  },
+  "duration_target_s": {
+   "type": "number",
+   "minimum": 55,
+   "maximum": 58
+  },
+  "audio": {
+   "type": "object",
+   "required": [
+    "bed",
+    "sfx_palette",
+    "mix_note_ko"
+   ],
+   "properties": {
+    "bed": {
+     "type": "string"
+    },
+    "sfx_palette": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "string"
+     }
+    },
+    "mix_note_ko": {
+     "type": "string",
+     "minLength": 10
+    }
+   }
+  },
+  "preset": {
+   "type": "object",
+   "required": [
+    "file",
+    "key",
+    "map_plate",
+    "grading"
+   ],
+   "properties": {
+    "file": {
+     "const": "playlist_presets.json"
+    },
+    "key": {
+     "type": "string",
+     "pattern": "^playlists\\."
+    },
+    "map_plate": {
+     "type": "string"
+    },
+    "grading": {
+     "type": "string"
+    }
+   }
+  },
+  "rail": {
+   "type": "object",
+   "required": [
+    "start_year",
+    "end_year",
+    "tick_step_years",
+    "label_format"
+   ],
+   "properties": {
+    "start_year": {
+     "type": "integer"
+    },
+    "end_year": {
+     "type": "integer"
+    },
+    "tick_step_years": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "label_format": {
+     "enum": [
+      "BC",
+      "AD",
+      "MIXED"
+     ]
+    }
+   }
+  },
+  "fact_episodes": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "string"
+   }
+  },
+  "metadata": {
+   "type": "object",
+   "required": [
+    "youtube_title",
+    "hashtags",
+    "playlist",
+    "pinned_sources_comment"
+   ],
+   "properties": {
+    "youtube_title": {
+     "type": "string",
+     "minLength": 10,
+     "maxLength": 100
+    },
+    "hashtags": {
+     "type": "array",
+     "minItems": 3,
+     "items": {
+      "type": "string",
+      "pattern": "^#[^ ]+$"
+     }
+    },
+    "playlist": {
+     "enum": [
+      "biblical",
+      "historical_war",
+      "modern_geo"
+     ]
+    },
+    "pinned_sources_comment": {
+     "type": "string",
+     "minLength": 40
+    }
+   }
+  },
+  "story_arc_ko": {
+   "type": "string"
+  },
+  "qc_notes_ko": {
+   "type": "string"
+  },
+  "attribution": {
+   "type": "string",
+   "minLength": 20
+  },
+  "cuts": {
+   "type": "array",
+   "minItems": 7,
+   "maxItems": 8,
+   "items": {
+    "$ref": "#/$defs/cut"
+   }
+  }
+ },
+ "$defs": {
+  "cut": {
+   "allOf": [
+    {
+     "$ref": "#/$defs/cut_common"
+    },
+    {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/map_scene"
+      },
+      {
+       "$ref": "#/$defs/vignette_scene"
+      }
+     ]
+    }
+   ]
+  },
+  "cut_common": {
+   "type": "object",
+   "required": [
+    "n",
+    "scene",
+    "title",
+    "title_ko",
+    "year_label",
+    "year_num",
+    "year_status",
+    "narration_1line",
+    "narration_1line_ko",
+    "subtitle_1line",
+    "subtitle_1line_ko",
+    "seconds",
+    "narration_est_s",
+    "tail_s",
+    "fact_refs"
+   ],
+   "properties": {
+    "n": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 8
+    },
+    "scene": {
+     "enum": [
+      "map",
+      "vignette"
+     ]
+    },
+    "title": {
+     "type": "string",
+     "maxLength": 48
+    },
+    "title_ko": {
+     "type": "string"
+    },
+    "beat_ko": {
+     "type": "string"
+    },
+    "year_label": {
+     "type": "string",
+     "maxLength": 12
+    },
+    "year_num": {
+     "type": "integer"
+    },
+    "year_status": {
+     "enum": [
+      "attested",
+      "consensus",
+      "debated",
+      "reconstructed",
+      "primary_text"
+     ]
+    },
+    "narration_1line": {
+     "type": "string",
+     "minLength": 20
+    },
+    "narration_1line_ko": {
+     "type": "string",
+     "minLength": 5
+    },
+    "subtitle_1line": {
+     "type": "string",
+     "minLength": 3,
+     "maxLength": 55
+    },
+    "subtitle_1line_ko": {
+     "type": "string",
+     "minLength": 2
+    },
+    "seconds": {
+     "type": "number",
+     "minimum": 4.0,
+     "maximum": 10.0
+    },
+    "narration_est_s": {
+     "type": "number",
+     "minimum": 3.0,
+     "maximum": 8.5
+    },
+    "tail_s": {
+     "type": "number",
+     "minimum": 0.5,
+     "maximum": 0.7
+    },
+    "transition_in": {
+     "enum": [
+      "cut",
+      "dissolve",
+      "whip"
+     ]
+    },
+    "fact_refs": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "string"
+     }
+    },
+    "data_refs": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "ref",
+       "field",
+       "value"
+      ],
+      "properties": {
+       "ref": {
+        "type": "string"
+       },
+       "field": {
+        "type": "string"
+       },
+       "value": {
+        "type": "number"
+       }
+      }
+     }
+    },
+    "number_basis_ko": {
+     "type": "string"
+    }
+   }
+  },
+  "map_scene": {
+   "type": "object",
+   "required": [
+    "scene",
+    "zoom",
+    "pins",
+    "units",
+    "camera_mode",
+    "geo_refs",
+    "year_rail"
+   ],
+   "properties": {
+    "scene": {
+     "const": "map"
+    },
+    "zoom": {
+     "enum": [
+      "wide",
+      "close"
+     ]
+    },
+    "pins": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "$ref": "#/$defs/pin"
+     }
+    },
+    "units": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/map_unit"
+     }
+    },
+    "fx": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/fx_item"
+     }
+    },
+    "camera_mode": {
+     "type": "object",
+     "required": [
+      "base",
+      "zoom_level",
+      "window",
+      "motion",
+      "note_ko"
+     ],
+     "properties": {
+      "base": {
+       "type": "string"
+      },
+      "zoom_level": {
+       "type": "integer",
+       "minimum": 2,
+       "maximum": 8
+      },
+      "window": {
+       "type": "object",
+       "required": [
+        "lon0",
+        "lon1",
+        "top_lat",
+        "bottom_lat",
+        "aspect"
+       ],
+       "properties": {
+        "lon0": {
+         "type": "number"
+        },
+        "lon1": {
+         "type": "number"
+        },
+        "top_lat": {
+         "type": "number"
+        },
+        "bottom_lat": {
+         "type": "number"
+        },
+        "aspect": {
+         "const": "9:16"
+        }
+       }
+      },
+      "motion": {
+       "enum": [
+        "hold",
+        "push_in",
+        "pull_out",
+        "pan_west",
+        "pan_east"
+       ]
+      },
+      "note_ko": {
+       "type": "string",
+       "minLength": 4
+      }
+     }
+    },
+    "geo_refs": {
+     "type": "object",
+     "required": [
+      "places",
+      "chokepoints",
+      "hotspots",
+      "ports",
+      "shipping_routes"
+     ],
+     "properties": {
+      "places": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "chokepoints": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "hotspots": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "ports": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "shipping_routes": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "cliopatria": {
+       "type": "object",
+       "required": [
+        "year",
+        "snapshot",
+        "polities"
+       ],
+       "properties": {
+        "year": {
+         "type": "integer"
+        },
+        "snapshot": {
+         "type": [
+          "integer",
+          "null"
+         ]
+        },
+        "polities": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    },
+    "year_rail": {
+     "enum": [
+      "land",
+      "off"
+     ]
+    }
+   },
+   "not": {
+    "required": [
+     "backdrop"
+    ]
+   }
+  },
+  "vignette_scene": {
+   "type": "object",
+   "required": [
+    "scene",
+    "backdrop",
+    "stage",
+    "units",
+    "fx",
+    "camera"
+   ],
+   "properties": {
+    "scene": {
+     "const": "vignette"
+    },
+    "backdrop": {
+     "type": "string",
+     "pattern": "^bg_[a-z_]+$"
+    },
+    "stage": {
+     "type": "object",
+     "required": [
+      "y",
+      "scale"
+     ],
+     "properties": {
+      "y": {
+       "type": "integer",
+       "minimum": 600,
+       "maximum": 1600
+      },
+      "scale": {
+       "type": "number",
+       "minimum": 0.4,
+       "maximum": 1.6
+      }
+     }
+    },
+    "units": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "$ref": "#/$defs/vignette_unit"
+     }
+    },
+    "fx": {
+     "type": "array",
+     "minItems": 0,
+     "items": {
+      "$ref": "#/$defs/fx_item"
+     }
+    },
+    "camera": {
+     "type": "object",
+     "required": [
+      "motion",
+      "note_ko"
+     ],
+     "properties": {
+      "motion": {
+       "enum": [
+        "hold",
+        "push_in",
+        "pull_out",
+        "drift_left",
+        "drift_right"
+       ]
+      },
+      "note_ko": {
+       "type": "string",
+       "minLength": 4
+      }
+     }
+    }
+   },
+   "not": {
+    "required": [
+     "zoom"
+    ]
+   }
+  },
+  "pin": {
+   "type": "object",
+   "required": [
+    "ref",
+    "coords",
+    "label_en",
+    "role",
+    "label_side"
+   ],
+   "properties": {
+    "ref": {
+     "type": "string"
+    },
+    "coords": {
+     "type": "array",
+     "minItems": 2,
+     "maxItems": 2,
+     "items": {
+      "type": "number"
+     }
+    },
+    "label_en": {
+     "type": "string"
+    },
+    "role": {
+     "enum": [
+      "origin",
+      "arrival",
+      "target",
+      "marker"
+     ]
+    },
+    "label_side": {
+     "enum": [
+      "left",
+      "right",
+      "above",
+      "below"
+     ]
+    }
+   }
+  },
+  "map_unit": {
+   "type": "object",
+   "required": [
+    "asset_id",
+    "anchor_ref",
+    "coords",
+    "offset",
+    "h",
+    "era",
+    "category"
+   ],
+   "properties": {
+    "asset_id": {
+     "type": "string"
+    },
+    "anchor_ref": {
+     "type": "string"
+    },
+    "coords": {
+     "type": "array",
+     "minItems": 2,
+     "maxItems": 2,
+     "items": {
+      "type": "number"
+     }
+    },
+    "offset": {
+     "type": "array",
+     "minItems": 2,
+     "maxItems": 2,
+     "items": {
+      "type": "number"
+     }
+    },
+    "h": {
+     "type": "number",
+     "minimum": 0.5,
+     "maximum": 1.2
+    },
+    "era": {
+     "enum": [
+      "ancient",
+      "earlymodern",
+      "medieval",
+      "modern",
+      "worldwar",
+      "future"
+     ]
+    },
+    "category": {
+     "type": "string"
+    }
+   }
+  },
+  "vignette_unit": {
+   "type": "object",
+   "required": [
+    "asset_id",
+    "x",
+    "foot_y",
+    "h",
+    "era",
+    "category",
+    "depth"
+   ],
+   "properties": {
+    "asset_id": {
+     "type": "string"
+    },
+    "x": {
+     "type": "number",
+     "minimum": 40,
+     "maximum": 1040
+    },
+    "foot_y": {
+     "type": "number",
+     "minimum": 300,
+     "maximum": 1570
+    },
+    "h": {
+     "type": "number",
+     "minimum": 0.1,
+     "maximum": 0.7
+    },
+    "era": {
+     "enum": [
+      "ancient",
+      "earlymodern",
+      "medieval",
+      "modern",
+      "worldwar",
+      "future"
+     ]
+    },
+    "category": {
+     "type": "string"
+    },
+    "depth": {
+     "enum": [
+      "near",
+      "mid",
+      "far"
+     ]
+    },
+    "flip": {
+     "type": "boolean"
+    }
+   }
+  },
+  "fx_item": {
+   "type": "object",
+   "required": [
+    "fx",
+    "from",
+    "to",
+    "params"
+   ],
+   "properties": {
+    "fx": {
+     "type": "string",
+     "pattern": "^fx_[a-z0-9_]+$"
+    },
+    "from": {
+     "type": "number",
+     "minimum": 0.0,
+     "maximum": 0.98
+    },
+    "to": {
+     "type": "number",
+     "minimum": 0.02,
+     "maximum": 1.0
+    },
+    "params": {
+     "type": "object"
+    },
+    "note_ko": {
+     "type": "string"
+    }
+   }
+  }
+ }
+}

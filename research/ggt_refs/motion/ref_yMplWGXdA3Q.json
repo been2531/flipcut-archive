@@ -1,0 +1,255 @@
+{
+ "file": "ref_yMplWGXdA3Q.mp4",
+ "duration": 60.07,
+ "camera": {
+  "moves_per_10s": 3.18,
+  "n_move_segments": 19,
+  "moving_frac": 0.838,
+  "zoom_pct_s_median": 14.75,
+  "pan_h_s_median": 0.15,
+  "longest_no_camera_s": 3.5,
+  "longest_no_camera_at": 42.33,
+  "move_segments": [
+   [
+    0.17,
+    0.83
+   ],
+   [
+    1.17,
+    1.33
+   ],
+   [
+    1.5,
+    9.5
+   ],
+   [
+    9.67,
+    12.67
+   ],
+   [
+    12.83,
+    14.0
+   ],
+   [
+    14.17,
+    18.33
+   ],
+   [
+    18.5,
+    18.83
+   ],
+   [
+    19.5,
+    23.67
+   ],
+   [
+    24.33,
+    27.33
+   ],
+   [
+    27.67,
+    28.83
+   ],
+   [
+    29.33,
+    34.0
+   ],
+   [
+    35.0,
+    38.67
+   ],
+   [
+    39.0,
+    39.33
+   ],
+   [
+    39.5,
+    40.67
+   ],
+   [
+    41.0,
+    41.5
+   ],
+   [
+    41.67,
+    42.33
+   ],
+   [
+    45.83,
+    46.33
+   ],
+   [
+    47.0,
+    52.17
+   ],
+   [
+    52.33,
+    59.83
+   ]
+  ]
+ },
+ "graphics": {
+  "entrances_per_10s": 2.17,
+  "n_entrances": 13,
+  "median_gap_s": 4.65,
+  "p90_gap_s": 8.75,
+  "max_gap_s": 12.8,
+  "style_counts": {
+   "draw_or_wipe": 8,
+   "flash_or_whip": 2,
+   "snap_pop": 3
+  },
+  "longest_no_graphic_s": 3.5,
+  "longest_no_graphic_at": 42.33,
+  "event_times": [
+   0.4,
+   1.0,
+   13.8,
+   18.9,
+   23.8,
+   27.2,
+   35.5,
+   41.4,
+   41.9,
+   46.3,
+   55.1,
+   55.5,
+   57.9
+  ]
+ },
+ "region_marks": {
+  "narrated_places": [
+   {
+    "t": 1.64,
+    "name": "Europe"
+   },
+   {
+    "t": 2.36,
+    "name": "Africa"
+   },
+   {
+    "t": 2.36,
+    "name": "Europe"
+   },
+   {
+    "t": 2.88,
+    "name": "Africa"
+   },
+   {
+    "t": 3.96,
+    "name": "Spain"
+   },
+   {
+    "t": 4.64,
+    "name": "Morocco"
+   },
+   {
+    "t": 4.64,
+    "name": "Spain"
+   },
+   {
+    "t": 5.12,
+    "name": "Morocco"
+   },
+   {
+    "t": 17.2,
+    "name": "France"
+   },
+   {
+    "t": 17.76,
+    "name": "France"
+   },
+   {
+    "t": 21.72,
+    "name": "China"
+   },
+   {
+    "t": 22.36,
+    "name": "China"
+   }
+  ],
+  "n_places": 12,
+  "n_marked_approx": 1,
+  "mark_share_approx": 0.08,
+  "note": "approx=local-event within 1.0s of place mention; ours also get scene-audit below"
+ },
+ "beat_sync": {
+  "n_place_mentions": 12,
+  "median_offset_ms": -1360,
+  "share_within_m80_p350": 0.0,
+  "offsets": [
+   {
+    "place": "Europe",
+    "word_t": 1.64,
+    "event_t": 1.0,
+    "offset_ms": -640
+   },
+   {
+    "place": "Africa",
+    "word_t": 2.36,
+    "event_t": 1.0,
+    "offset_ms": -1360
+   },
+   {
+    "place": "Europe",
+    "word_t": 2.36,
+    "event_t": 1.0,
+    "offset_ms": -1360
+   },
+   {
+    "place": "Africa",
+    "word_t": 2.879,
+    "event_t": 1.0,
+    "offset_ms": -1879
+   },
+   {
+    "place": "Spain",
+    "word_t": 3.959,
+    "event_t": 1.0,
+    "offset_ms": -2959
+   },
+   {
+    "place": "Morocco",
+    "word_t": 4.64,
+    "event_t": 1.0,
+    "offset_ms": -3640
+   },
+   {
+    "place": "Spain",
+    "word_t": 4.64,
+    "event_t": 1.0,
+    "offset_ms": -3640
+   },
+   {
+    "place": "Morocco",
+    "word_t": 5.12,
+    "event_t": 1.0,
+    "offset_ms": -4120
+   },
+   {
+    "place": "France",
+    "word_t": 17.199,
+    "event_t": 18.9,
+    "offset_ms": 1701
+   },
+   {
+    "place": "France",
+    "word_t": 17.76,
+    "event_t": 18.9,
+    "offset_ms": 1140
+   },
+   {
+    "place": "China",
+    "word_t": 21.72,
+    "event_t": 23.8,
+    "offset_ms": 2080
+   },
+   {
+    "place": "China",
+    "word_t": 22.359,
+    "event_t": 23.8,
+    "offset_ms": 1441
+   }
+  ]
+ }
+}

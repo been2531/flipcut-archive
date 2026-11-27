@@ -1,0 +1,2694 @@
+{
+ "id": "canada_invasion_remake",
+ "title": "How the invasion of Canada failed (remake of DOYcuJz1DJ4)",
+ "format": "80s",
+ "total_hint": 98.0,
+ "cam_range": "authored",
+ "time_aligned": true,
+ "autodirect": {
+  "props": false,
+  "cover": false
+ },
+ "prop_density": 1,
+ "cam_policy": {
+  "long_hold_s": 6.5,
+  "sub_gap_s": 3.2,
+  "sub_dist_h": 0.28,
+  "sub_max": 2,
+  "burst_max": 1.25,
+  "target_dv": 2.3,
+  "target_zj": 1.1
+ },
+ "subjects": [
+  "Canada",
+  "United States of America"
+ ],
+ "ref_stats": {
+  "duration": 98.0,
+  "zoom_range_x": 16.0,
+  "hard_cuts": 8,
+  "wpm_windows": [
+   [
+    0.0,
+    204.0
+   ],
+   [
+    5.0,
+    168.0
+   ],
+   [
+    10.0,
+    162.0
+   ],
+   [
+    15.0,
+    180.0
+   ],
+   [
+    20.0,
+    174.0
+   ],
+   [
+    25.0,
+    162.0
+   ],
+   [
+    30.0,
+    144.0
+   ],
+   [
+    35.0,
+    150.0
+   ],
+   [
+    40.0,
+    198.0
+   ],
+   [
+    45.0,
+    204.0
+   ],
+   [
+    50.0,
+    174.0
+   ],
+   [
+    55.0,
+    162.0
+   ],
+   [
+    60.0,
+    168.0
+   ],
+   [
+    65.0,
+    186.0
+   ],
+   [
+    70.0,
+    192.0
+   ],
+   [
+    75.0,
+    186.0
+   ],
+   [
+    80.0,
+    192.0
+   ],
+   [
+    85.0,
+    210.0
+   ],
+   [
+    90.0,
+    217.5
+   ],
+   [
+    95.0,
+    220.0
+   ]
+  ],
+  "time_aligned": true,
+  "note": "Timed to ref_DOYcuJz1DJ4 (98.1 s). 1775 parchment at 12 s, Montreal march at 28 s, 1812 at 43 s, three arrows at 51 s, Washington at 63 s, 1930 at 83 s."
+ },
+ "audio_first": {
+  "wpm_target": 172,
+  "clause_max_s": 3.4,
+  "pause_s": [
+   0.08,
+   0.14
+  ],
+  "first_word_s": 0.06,
+  "mix": {
+   "bed": null,
+   "sfx": "entrance_only",
+   "lufs": -14
+  }
+ },
+ "grade": {
+  "land": [
+   120,
+   118,
+   80
+  ],
+  "sea": [
+   24,
+   78,
+   108
+  ]
+ },
+ "projection": {
+  "xs": 1.55
+ },
+ "basemap": {
+  "src": "gibs",
+  "plates": [
+   "na_east",
+   "na_east_wide",
+   "na_continent",
+   "eu_wide",
+   "world_z4"
+  ]
+ },
+ "sources": [
+  "Reference clock measured from ref_DOYcuJz1DJ4 (2 s contact).",
+  "NPS, the 1775 and 1812 invasions; War Plan Red was never executed."
+ ],
+ "marks": [
+  [
+   1,
+   "hook"
+  ],
+  [
+   5,
+   "names"
+  ],
+  [
+   13,
+   "1775"
+  ],
+  [
+   17,
+   "ensign"
+  ],
+  [
+   29,
+   "Montreal"
+  ],
+  [
+   33,
+   "Quebec"
+  ],
+  [
+   43,
+   "1812"
+  ],
+  [
+   52,
+   "three arrows"
+  ],
+  [
+   56,
+   "flags"
+  ],
+  [
+   64,
+   "Washington"
+  ],
+  [
+   72,
+   "raids"
+  ],
+  [
+   84,
+   "1930"
+  ],
+  [
+   88,
+   "plan red"
+  ],
+  [
+   96,
+   "allies"
+  ]
+ ],
+ "beats": [
+  {
+   "id": "c01",
+   "role": "hook",
+   "t_hint": [
+    0.06,
+    3.8
+   ],
+   "say": "The United States once tried to take it. Canada was the country next door.",
+   "clauses": [
+    {
+     "say": "The United States once tried to take it.",
+     "cap": "once tried to take it"
+    },
+    {
+     "say": "Canada was the country next door.",
+     "cap": "the country next door"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      -100.0,
+      46.0,
+      52.0
+     ],
+     [
+      2.2,
+      -98.0,
+      45.0,
+      48.0,
+      "glide"
+     ]
+    ],
+    "transition": "glide"
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "United States of America",
+      "col": "#2F6FE0",
+      "a": 0.2,
+      "b": 3.6,
+      "alpha": 0.72,
+      "why": "the country named on the opener"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "label",
+     "text": "USA",
+     "geo": [
+      -98.0,
+      39.0
+     ],
+     "a": 0.3,
+     "b": 3.6,
+     "fs": 1.4
+    },
+    {
+     "kind": "label",
+     "text": "CANADA",
+     "geo": [
+      -100.0,
+      54.0
+     ],
+     "a": 0.5,
+     "b": 3.6,
+     "fs": 1.2
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "role": "turn",
+   "t_hint": [
+    3.95,
+    7.7
+   ],
+   "say": "Today they share a quiet land border. It is one of the longest on the map.",
+   "clauses": [
+    {
+     "say": "Today they share a quiet land border.",
+     "cap": "a quiet land border"
+    },
+    {
+     "say": "It is one of the longest on the map.",
+     "cap": "one of the longest"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      -98.0,
+      45.0,
+      48.0
+     ],
+     [
+      2.2,
+      -96.0,
+      46.0,
+      46.0,
+      "glide"
+     ]
+    ],
+    "transition": "glide"
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Canada",
+      "col": "#D4272C",
+      "a": 0.15,
+      "b": 3.7,
+      "alpha": 0.8,
+      "why": "Canada in this beat"
+     },
+     {
+      "region": "United States of America",
+      "col": "#2F6FE0",
+      "a": 0.15,
+      "b": 3.7,
+      "alpha": 0.8,
+      "why": "the United States in this beat"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "label",
+     "text": "CANADA",
+     "geo": [
+      -96.0,
+      58.0
+     ],
+     "a": 0.2,
+     "b": 3.6,
+     "fs": 1.5
+    },
+    {
+     "kind": "label",
+     "text": "USA",
+     "geo": [
+      -98.0,
+      40.0
+     ],
+     "a": 0.3,
+     "b": 3.6,
+     "fs": 1.4
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "role": "turn",
+   "t_hint": [
+    7.85,
+    11.5
+   ],
+   "say": "Well. Mostly quiet. It was not always like that.",
+   "clauses": [
+    {
+     "say": "Well. Mostly quiet.",
+     "cap": "mostly quiet"
+    },
+    {
+     "say": "It was not always like that.",
+     "cap": "not always like that"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      -96.0,
+      46.0,
+      46.0
+     ],
+     [
+      2.0,
+      -94.0,
+      47.0,
+      44.0,
+      "glide"
+     ]
+    ],
+    "transition": "glide"
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Canada",
+      "col": "#D4272C",
+      "a": 0.1,
+      "b": 3.6,
+      "alpha": 0.75,
+      "why": "Canada in this beat"
+     },
+     {
+      "region": "United States of America",
+      "col": "#2F6FE0",
+      "a": 0.1,
+      "b": 3.6,
+      "alpha": 0.75,
+      "why": "the United States in this beat"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "label",
+     "text": "CANADA",
+     "geo": [
+      -95.0,
+      56.0
+     ],
+     "a": 0.2,
+     "b": 3.5,
+     "fs": 1.3
+    },
+    {
+     "kind": "label",
+     "text": "USA",
+     "geo": [
+      -97.0,
+      39.0
+     ],
+     "a": 0.2,
+     "b": 3.5,
+     "fs": 1.2
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "role": "turn",
+   "t_hint": [
+    11.65,
+    15.5
+   ],
+   "say": "Back in seventeen seventy-five. The colonies looked north.",
+   "clauses": [
+    {
+     "say": "Back in seventeen seventy-five.",
+     "cap": "seventeen seventy-five"
+    },
+    {
+     "say": "The colonies looked north.",
+     "cap": "looked north"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      -78.0,
+      44.0,
+      18.0,
+      "hard"
+     ],
+     [
+      2.2,
+      -75.0,
+      45.0,
+      16.0,
+      "glide"
+     ]
+    ],
+    "transition": "glide"
+   },
+   "plate": {
+    "state": "parchment",
+    "fills": [
+     {
+      "region": "Canada",
+      "col": "#C4A574",
+      "a": 0.8,
+      "b": 3.7,
+      "alpha": 0.45,
+      "why": "the paper map of the north"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "number",
+     "text": "1775",
+     "size_h": 0.14,
+     "pos": [
+      0.5,
+      0.3
+     ],
+     "a": 0.15,
+     "b": 3.7
+    },
+    {
+     "kind": "label",
+     "text": "Britain",
+     "geo": [
+      -72.0,
+      47.5
+     ],
+     "a": 1.2,
+     "b": 3.7
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "role": "turn",
+   "t_hint": [
+    15.65,
+    19.5
+   ],
+   "say": "What if British Canada just joined. A flag went up over the colony.",
+   "clauses": [
+    {
+     "say": "What if British Canada just joined.",
+     "cap": "what if Canada joined"
+    },
+    {
+     "say": "A flag went up over the colony.",
+     "cap": "a flag over the colony"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      -72.0,
+      47.0,
+      12.0
+     ],
+     [
+      2.2,
+      -71.5,
+      47.2,
+      10.0,
+      "glide"
+     ]
+    ],
+    "transition": "glide"
+   },
+   "plate": {
+    "state": "parchment",
+    "fills": [
+     {
+      "region": "Canada",
+      "col": "#D4272C",
+      "a": 0.15,
+      "b": 3.7,
+      "alpha": 0.55,
+      "why": "the colony"
+     },
+     {
+      "region": "United States of America",
+      "col": "#2F6FE0",
+      "a": 0.15,
+      "b": 3.7,
+      "alpha": 0.5,
+      "why": "the colonies"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "flag_card",
+     "flag": "red_ensign",
+     "size_w": 0.16,
+     "geo": [
+      -73.5,
+      46.8
+     ],
+     "a": 0.4,
+     "b": 3.7
+    },
+    {
+     "kind": "label",
+     "text": "Canada",
+     "geo": [
+      -70.5,
+      48.5
+     ],
+     "a": 0.3,
+     "b": 3.7
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "role": "turn",
+   "t_hint": [
+    19.65,
+    23.4
+   ],
+   "say": "Take Montreal and Quebec City. And hope the locals would help.",
+   "clauses": [
+    {
+     "say": "Take Montreal and Quebec City.",
+     "cap": "Montreal and Quebec"
+    },
+    {
+     "say": "And hope the locals would help.",
+     "cap": "hope the locals help"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      -72.5,
+      46.2,
+      8.0,
+      "hard"
+     ],
+     [
+      2.0,
+      -72.2,
+      46.4,
+      7.2,
+      "glide"
+     ]
+    ],
+    "transition": "glide"
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Canada",
+      "col": "#D4272C",
+      "a": 0.1,
+      "b": 3.6,
+      "alpha": 0.55,
+      "why": "the two cities"
+     },
+     {
+      "region": "United States of America",
+      "col": "#2F6FE0",
+      "a": 0.1,
+      "b": 3.6,
+      "alpha": 0.45,
+      "why": "the start line"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "label",
+     "text": "MONTREAL",
+     "geo": [
+      -73.6,
+      45.5
+     ],
+     "a": 0.2,
+     "b": 3.6
+    },
+    {
+     "kind": "label",
+     "text": "QUEBEC",
+     "geo": [
+      -71.2,
+      46.8
+     ],
+     "a": 0.5,
+     "b": 3.6
+    },
+    {
+     "kind": "pulse",
+     "geo": [
+      -73.6,
+      45.5
+     ],
+     "a": 0.8,
+     "b": 3.4,
+     "r": 0.06,
+     "col": [
+      245,
+      206,
+      40
+     ],
+     "n": 2
+    },
+    {
+     "kind": "pulse",
+     "geo": [
+      -71.2,
+      46.8
+     ],
+     "a": 1.2,
+     "b": 3.4,
+     "r": 0.06,
+     "col": [
+      245,
+      206,
+      40
+     ],
+     "n": 2
+    }
+   ]
+  },
+  {
+   "id": "c07",
+   "role": "turn",
+   "t_hint": [
+    23.55,
+    27.3
+   ],
+   "say": "Turn Quebec into a fourteenth colony. At first, the march actually worked.",
+   "clauses": [
+    {
+     "say": "Turn Quebec into a fourteenth colony.",
+     "cap": "a fourteenth colony"
+    },
+    {
+     "say": "At first, the march actually worked.",
+     "cap": "at first it worked"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      -74.0,
+      45.2,
+      10.0
+     ],
+     [
+      2.0,
+      -73.6,
+      45.4,
+      8.5,
+      "glide"
+     ]
+    ],
+    "transition": "glide"
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Canada",
+      "col": "#D4272C",
+      "a": 0.1,
+      "b": 3.6,
+      "alpha": 0.5,
+      "why": "the target"
+     },
+     {
+      "region": "United States of America",
+      "col": "#2F6FE0",
+      "a": 0.1,
+      "b": 3.6,
+      "alpha": 0.45,
+      "why": "the column"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "display",
+     "text": "14th colony",
+     "size_h": 0.06,
+     "pos": [
+      0.5,
+      0.24
+     ],
+     "a": 0.2,
+     "b": 3.6
+    },
+    {
+     "kind": "route",
+     "pts": [
+      [
+       -73.4,
+       44.4
+      ],
+      [
+       -73.55,
+       45.1
+      ],
+      [
+       -73.57,
+       45.5
+      ]
+     ],
+     "a": 0.8,
+     "b": 3.6,
+     "col": [
+      80,
+      140,
+      255
+     ],
+     "w": 0.0035,
+     "fine": true,
+     "head": true,
+     "reveal": 1.4,
+     "dash": [
+      5,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c08",
+   "role": "turn",
+   "t_hint": [
+    27.45,
+    31.3
+   ],
+   "say": "One army quickly took Montreal. Blue dots walked up the river.",
+   "clauses": [
+    {
+     "say": "One army quickly took Montreal.",
+     "cap": "quickly took Montreal"
+    },
+    {
+     "say": "Blue dots walked up the river.",
+     "cap": "dots up the river"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      -73.5,
+      45.3,
+      6.5
+     ],
+     [
+      2.2,
+      -73.4,
+      45.6,
+      5.8,
+      "glide"
+     ]
+    ],
+    "transition": "glide"
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Canada",
+      "col": "#D4272C",
+      "a": 0.1,
+      "b": 3.7,
+      "alpha": 0.5,
+      "why": "the city taken"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "route",
+     "pts": [
+      [
+       -73.45,
+       44.5
+      ],
+      [
+       -73.55,
+       45.05
+      ],
+      [
+       -73.57,
+       45.5
+      ]
+     ],
+     "a": 0.15,
+     "b": 3.7,
+     "col": [
+      70,
+      130,
+      255
+     ],
+     "w": 0.0035,
+     "fine": true,
+     "head": true,
+     "reveal": 1.6,
+     "dash": [
+      5,
+      9
+     ]
+    },
+    {
+     "kind": "label",
+     "text": "MONTREAL",
+     "geo": [
+      -74.0,
+      45.7
+     ],
+     "a": 0.4,
+     "b": 3.7
+    },
+    {
+     "kind": "flag_card",
+     "flag": "us",
+     "size_w": 0.1,
+     "geo": [
+      -73.7,
+      45.3
+     ],
+     "a": 1.4,
+     "b": 3.7
+    }
+   ]
+  },
+  {
+   "id": "c09",
+   "role": "turn",
+   "t_hint": [
+    31.45,
+    35.4
+   ],
+   "say": "Another army marched through Maine. Toward Quebec, hungry and late.",
+   "clauses": [
+    {
+     "say": "Another army marched through Maine.",
+     "cap": "marched through Maine"
+    },
+    {
+     "say": "Toward Quebec, hungry and late.",
+     "cap": "toward Quebec, hungry"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      -71.6,
+      46.0,
+      7.0
+     ],
+     [
+      2.2,
+      -71.3,
+      46.5,
+      6.2,
+      "glide"
+     ]
+    ],
+    "transition": "glide"
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Canada",
+      "col": "#D4272C",
+      "a": 0.1,
+      "b": 3.8,
+      "alpha": 0.5,
+      "why": "Quebec"
+     },
+     {
+      "region": "United States of America",
+      "col": "#2F6FE0",
+      "a": 0.1,
+      "b": 3.8,
+      "alpha": 0.4,
+      "why": "the woods"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "route",
+     "pts": [
+      [
+       -69.8,
+       44.9
+      ],
+      [
+       -70.5,
+       45.7
+      ],
+      [
+       -71.0,
+       46.4
+      ],
+      [
+       -71.21,
+       46.81
+      ]
+     ],
+     "a": 0.15,
+     "b": 3.8,
+     "col": [
+      80,
+      150,
+      255
+     ],
+     "fine": true,
+     "head": true,
+     "reveal": 2.0,
+     "flow": true,
+     "stations": [
+      {
+       "geo": [
+        -69.8,
+        44.9
+       ],
+       "name": "Maine"
+      },
+      {
+       "geo": [
+        -70.6,
+        45.8
+       ],
+       "name": "Woods"
+      },
+      {
+       "geo": [
+        -71.21,
+        46.81
+       ],
+       "name": "Quebec"
+      }
+     ]
+    },
+    {
+     "kind": "label",
+     "text": "QUEBEC CITY",
+     "geo": [
+      -70.6,
+      47.15
+     ],
+     "a": 1.6,
+     "b": 3.8
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "role": "turn",
+   "t_hint": [
+    35.55,
+    39.3
+   ],
+   "say": "Cold, hunger, disease. They attacked anyway, and failed.",
+   "clauses": [
+    {
+     "say": "Cold, hunger, disease.",
+     "cap": "cold, hunger, disease"
+    },
+    {
+     "say": "They attacked anyway, and failed.",
+     "cap": "they attacked and failed"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      -71.3,
+      46.6,
+      6.0
+     ],
+     [
+      2.0,
+      -71.4,
+      46.5,
+      6.4,
+      "glide"
+     ]
+    ],
+    "transition": "glide"
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Canada",
+      "col": "#D4272C",
+      "a": 0.1,
+      "b": 3.6,
+      "alpha": 0.62,
+      "why": "the city that held"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "pulse",
+     "geo": [
+      -71.21,
+      46.81
+     ],
+     "a": 0.3,
+     "b": 3.5,
+     "r": 0.08,
+     "col": [
+      245,
+      206,
+      40
+     ],
+     "n": 3
+    },
+    {
+     "kind": "pulse",
+     "geo": [
+      -70.8,
+      46.3
+     ],
+     "a": 0.8,
+     "b": 3.5,
+     "r": 0.06,
+     "col": [
+      245,
+      206,
+      40
+     ],
+     "n": 2
+    },
+    {
+     "kind": "label",
+     "text": "QUEBEC",
+     "geo": [
+      -71.21,
+      46.81
+     ],
+     "a": 0.2,
+     "b": 3.5
+    }
+   ]
+  },
+  {
+   "id": "c11",
+   "role": "turn",
+   "t_hint": [
+    39.45,
+    43.0
+   ],
+   "say": "The column was forced to retreat. Canada stayed where it was.",
+   "clauses": [
+    {
+     "say": "The column was forced to retreat.",
+     "cap": "forced to retreat"
+    },
+    {
+     "say": "Canada stayed where it was.",
+     "cap": "Canada stayed"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      -72.2,
+      46.0,
+      8.0
+     ],
+     [
+      2.0,
+      -73.2,
+      45.2,
+      8.5,
+      "glide"
+     ]
+    ],
+    "transition": "glide"
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Canada",
+      "col": "#D4272C",
+      "a": 0.1,
+      "b": 3.4,
+      "alpha": 0.55,
+      "why": "still Canada"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "route",
+     "pts": [
+      [
+       -71.2,
+       46.7
+      ],
+      [
+       -72.2,
+       45.9
+      ],
+      [
+       -73.4,
+       45.0
+      ]
+     ],
+     "a": 0.15,
+     "b": 3.4,
+     "col": [
+      70,
+      130,
+      255
+     ],
+     "w": 0.0035,
+     "fine": true,
+     "head": true,
+     "reveal": 1.5,
+     "dash": [
+      5,
+      9
+     ]
+    },
+    {
+     "kind": "label",
+     "text": "MONTREAL",
+     "geo": [
+      -73.6,
+      45.5
+     ],
+     "a": 1.2,
+     "b": 3.4
+    }
+   ]
+  },
+  {
+   "id": "c12",
+   "role": "turn",
+   "t_hint": [
+    43.15,
+    46.9
+   ],
+   "say": "Eighteen twelve. Britain was busy. So the United States looked north again.",
+   "clauses": [
+    {
+     "say": "Eighteen twelve. Britain was busy.",
+     "cap": "eighteen twelve"
+    },
+    {
+     "say": "So the United States looked north again.",
+     "cap": "looked north again"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      -96.0,
+      48.0,
+      32.0,
+      "hard"
+     ],
+     [
+      2.0,
+      -92.0,
+      47.0,
+      30.0,
+      "glide"
+     ]
+    ],
+    "transition": "glide"
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Canada",
+      "col": "#D4272C",
+      "a": 0.3,
+      "b": 3.6,
+      "alpha": 0.55,
+      "why": "Canada in this beat"
+     },
+     {
+      "region": "United States of America",
+      "col": "#2F6FE0",
+      "a": 0.3,
+      "b": 3.6,
+      "alpha": 0.55,
+      "why": "the United States in this beat"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "number",
+     "text": "1812",
+     "size_h": 0.16,
+     "pos": [
+      0.38,
+      0.32
+     ],
+     "a": 0.1,
+     "b": 3.6
+    },
+    {
+     "kind": "flag_card",
+     "flag": "gb",
+     "size_w": 0.08,
+     "geo": [
+      -4.0,
+      54.0
+     ],
+     "a": 1.2,
+     "b": 3.6
+    }
+   ]
+  },
+  {
+   "id": "c13",
+   "role": "turn",
+   "t_hint": [
+    47.05,
+    50.8
+   ],
+   "say": "This should be a walk in the park. The plan was three columns at once.",
+   "clauses": [
+    {
+     "say": "This should be a walk in the park.",
+     "cap": "a walk in the park"
+    },
+    {
+     "say": "The plan was three columns at once.",
+     "cap": "three columns at once"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      -85.0,
+      43.0,
+      16.0
+     ],
+     [
+      2.2,
+      -80.0,
+      43.8,
+      14.0,
+      "glide"
+     ]
+    ],
+    "transition": "glide"
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "United States of America",
+      "col": "#2F6FE0",
+      "a": 0.1,
+      "b": 3.6,
+      "alpha": 0.6,
+      "why": "the attacker"
+     },
+     {
+      "region": "Canada",
+      "col": "#D4272C",
+      "a": 0.1,
+      "b": 3.6,
+      "alpha": 0.55,
+      "why": "the country ahead"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "flag_card",
+     "flag": "us",
+     "size_w": 0.14,
+     "geo": [
+      -87.0,
+      42.0
+     ],
+     "a": 0.3,
+     "b": 3.6
+    },
+    {
+     "kind": "label",
+     "text": "USA",
+     "geo": [
+      -90.0,
+      40.0
+     ],
+     "a": 0.4,
+     "b": 3.6
+    }
+   ]
+  },
+  {
+   "id": "c14",
+   "role": "turn",
+   "t_hint": [
+    50.95,
+    54.8
+   ],
+   "say": "Through Detroit, Niagara, the St Lawrence. Three arrows stepped off together.",
+   "clauses": [
+    {
+     "say": "Through Detroit, Niagara, the St Lawrence.",
+     "cap": "Detroit, Niagara, St Lawrence"
+    },
+    {
+     "say": "Three arrows stepped off together.",
+     "cap": "three arrows stepped off"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      -79.5,
+      43.8,
+      12.0
+     ],
+     [
+      2.2,
+      -78.5,
+      44.0,
+      11.0,
+      "glide"
+     ]
+    ],
+    "transition": "glide"
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Canada",
+      "col": "#D4272C",
+      "a": 0.1,
+      "b": 3.8,
+      "alpha": 0.6,
+      "why": "Canada in this beat"
+     },
+     {
+      "region": "United States of America",
+      "col": "#2F6FE0",
+      "a": 0.1,
+      "b": 3.8,
+      "alpha": 0.6,
+      "why": "the United States in this beat"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "route",
+     "pts": [
+      [
+       -83.2,
+       42.15
+      ],
+      [
+       -83.0,
+       42.35
+      ]
+     ],
+     "a": 0.15,
+     "b": 3.7,
+     "col": [
+      70,
+      140,
+      255
+     ],
+     "w": 0.0035,
+     "fine": true,
+     "head": true,
+     "reveal": 0.9,
+     "dash": [
+      5,
+      9
+     ]
+    },
+    {
+     "kind": "route",
+     "pts": [
+      [
+       -79.05,
+       43.0
+      ],
+      [
+       -79.08,
+       43.25
+      ]
+     ],
+     "a": 0.4,
+     "b": 3.7,
+     "col": [
+      70,
+      140,
+      255
+     ],
+     "w": 0.0035,
+     "fine": true,
+     "head": true,
+     "reveal": 0.9,
+     "dash": [
+      5,
+      9
+     ]
+    },
+    {
+     "kind": "route",
+     "pts": [
+      [
+       -76.0,
+       44.2
+      ],
+      [
+       -75.2,
+       44.7
+      ],
+      [
+       -74.6,
+       45.1
+      ]
+     ],
+     "a": 0.7,
+     "b": 3.7,
+     "col": [
+      70,
+      140,
+      255
+     ],
+     "w": 0.0035,
+     "fine": true,
+     "head": true,
+     "reveal": 1.2,
+     "dash": [
+      5,
+      9
+     ]
+    },
+    {
+     "kind": "label",
+     "text": "Detroit",
+     "geo": [
+      -83.4,
+      42.5
+     ],
+     "a": 0.3,
+     "b": 3.7,
+     "fs": 0.8
+    },
+    {
+     "kind": "label",
+     "text": "Niagara",
+     "geo": [
+      -78.6,
+      43.3
+     ],
+     "a": 0.6,
+     "b": 3.7,
+     "fs": 0.8
+    },
+    {
+     "kind": "label",
+     "text": "St Lawrence",
+     "geo": [
+      -75.6,
+      44.4
+     ],
+     "a": 0.9,
+     "b": 3.7,
+     "fs": 0.75
+    }
+   ]
+  },
+  {
+   "id": "c15",
+   "role": "turn",
+   "t_hint": [
+    54.95,
+    58.7
+   ],
+   "say": "They ran into organised resistance. Flags stood on the Canadian bank.",
+   "clauses": [
+    {
+     "say": "They ran into organised resistance.",
+     "cap": "organised resistance"
+    },
+    {
+     "say": "Flags stood on the Canadian bank.",
+     "cap": "flags on the bank"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      -79.0,
+      44.2,
+      12.0
+     ],
+     [
+      2.2,
+      -78.2,
+      44.4,
+      11.2,
+      "glide"
+     ]
+    ],
+    "transition": "glide"
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Canada",
+      "col": "#D4272C",
+      "a": 0.1,
+      "b": 3.7,
+      "alpha": 0.62,
+      "why": "Canada in this beat"
+     },
+     {
+      "region": "United States of America",
+      "col": "#2F6FE0",
+      "a": 0.1,
+      "b": 3.7,
+      "alpha": 0.62,
+      "why": "the United States in this beat"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "flag_card",
+     "flag": "gb",
+     "size_w": 0.08,
+     "geo": [
+      -79.4,
+      43.6
+     ],
+     "a": 0.3,
+     "b": 3.6
+    },
+    {
+     "kind": "flag_card",
+     "flag": "gb",
+     "size_w": 0.08,
+     "geo": [
+      -81.5,
+      43.0
+     ],
+     "a": 0.5,
+     "b": 3.6
+    },
+    {
+     "kind": "flag_card",
+     "flag": "gb",
+     "size_w": 0.08,
+     "geo": [
+      -76.5,
+      44.6
+     ],
+     "a": 0.7,
+     "b": 3.6
+    },
+    {
+     "kind": "flag_card",
+     "flag": "us",
+     "size_w": 0.07,
+     "geo": [
+      -83.0,
+      42.2
+     ],
+     "a": 0.4,
+     "b": 3.6
+    },
+    {
+     "kind": "flag_card",
+     "flag": "us",
+     "size_w": 0.07,
+     "geo": [
+      -79.0,
+      42.9
+     ],
+     "a": 0.6,
+     "b": 3.6
+    },
+    {
+     "kind": "flag_card",
+     "flag": "us",
+     "size_w": 0.07,
+     "geo": [
+      -76.2,
+      44.0
+     ],
+     "a": 0.8,
+     "b": 3.6
+    }
+   ]
+  },
+  {
+   "id": "c16",
+   "role": "turn",
+   "t_hint": [
+    58.85,
+    62.6
+   ],
+   "say": "After Napoleon, Britain sent more men. The offensive changed sides.",
+   "clauses": [
+    {
+     "say": "After Napoleon, Britain sent more men.",
+     "cap": "Britain sent more men"
+    },
+    {
+     "say": "The offensive changed sides.",
+     "cap": "the offensive changed sides"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      -70.0,
+      44.0,
+      22.0
+     ],
+     [
+      2.2,
+      -74.0,
+      43.0,
+      18.0,
+      "glide"
+     ]
+    ],
+    "transition": "glide"
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Canada",
+      "col": "#D4272C",
+      "a": 0.2,
+      "b": 3.6,
+      "alpha": 0.5,
+      "why": "Canada in this beat"
+     },
+     {
+      "region": "United States of America",
+      "col": "#2F6FE0",
+      "a": 0.2,
+      "b": 3.6,
+      "alpha": 0.5,
+      "why": "the United States in this beat"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "route",
+     "pts": [
+      [
+       -50.0,
+       48.0
+      ],
+      [
+       -60.0,
+       45.0
+      ],
+      [
+       -70.0,
+       43.5
+      ]
+     ],
+     "a": 0.2,
+     "b": 3.6,
+     "col": [
+      245,
+      206,
+      40
+     ],
+     "w": 0.0035,
+     "fine": true,
+     "head": true,
+     "reveal": 1.8,
+     "dash": [
+      5,
+      9
+     ]
+    },
+    {
+     "kind": "prop",
+     "icon": "cog_ship",
+     "geo": [
+      -55.0,
+      46.5
+     ],
+     "h": 0.1,
+     "a": 0.3,
+     "b": 3.6,
+     "sea": true,
+     "track": {
+      "pts": [
+       [
+        -48.0,
+        47.5
+       ],
+       [
+        -58.0,
+        45.5
+       ],
+       [
+        -68.0,
+        43.8
+       ]
+      ],
+      "dur": 2.8,
+      "sea": true
+     }
+    },
+    {
+     "kind": "flag_card",
+     "flag": "gb",
+     "size_w": 0.08,
+     "geo": [
+      -79.2,
+      43.5
+     ],
+     "a": 1.6,
+     "b": 3.6
+    }
+   ]
+  },
+  {
+   "id": "c17",
+   "role": "turn",
+   "t_hint": [
+    62.75,
+    66.6
+   ],
+   "say": "And the result was Washington burning. The president's house went with it.",
+   "clauses": [
+    {
+     "say": "And the result was Washington burning.",
+     "cap": "Washington burning"
+    },
+    {
+     "say": "The president's house went with it.",
+     "cap": "the house went too"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      -77.04,
+      38.91,
+      6.0,
+      "glide"
+     ],
+     [
+      2.2,
+      -77.0,
+      38.88,
+      5.2,
+      "glide"
+     ]
+    ],
+    "transition": "glide"
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "United States of America",
+      "col": "#8C3030",
+      "a": 0.15,
+      "b": 3.7,
+      "alpha": 0.4,
+      "why": "the capital"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "prop",
+     "icon": "whitehouse_simple",
+     "geo": [
+      -77.04,
+      38.91
+     ],
+     "h": 0.14,
+     "a": 0.25,
+     "b": 3.6
+    },
+    {
+     "kind": "blast",
+     "look": "fire",
+     "size": 0.16,
+     "geo": [
+      -77.04,
+      38.91
+     ],
+     "a": 1.2,
+     "b": 3.4
+    },
+    {
+     "kind": "label",
+     "text": "WASHINGTON",
+     "geo": [
+      -77.4,
+      39.15
+     ],
+     "a": 0.3,
+     "b": 3.6
+    }
+   ]
+  },
+  {
+   "id": "c18",
+   "role": "turn",
+   "t_hint": [
+    66.75,
+    70.6
+   ],
+   "say": "Twenty-five years later, another try. They called it the Patriot War.",
+   "clauses": [
+    {
+     "say": "Twenty-five years later, another try.",
+     "cap": "twenty-five years later"
+    },
+    {
+     "say": "They called it the Patriot War.",
+     "cap": "the Patriot War"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      -82.0,
+      44.0,
+      14.0,
+      "hard"
+     ],
+     [
+      2.2,
+      -80.0,
+      44.2,
+      13.0,
+      "glide"
+     ]
+    ],
+    "transition": "glide"
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Canada",
+      "col": "#D4272C",
+      "a": 0.1,
+      "b": 3.7,
+      "alpha": 0.55,
+      "why": "Canada in this beat"
+     },
+     {
+      "region": "United States of America",
+      "col": "#2F6FE0",
+      "a": 0.1,
+      "b": 3.7,
+      "alpha": 0.55,
+      "why": "the United States in this beat"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "display",
+     "text": "Patriot War",
+     "size_h": 0.06,
+     "pos": [
+      0.62,
+      0.28
+     ],
+     "a": 0.4,
+     "b": 3.7
+    },
+    {
+     "kind": "chip",
+     "text": "1838",
+     "pos": [
+      0.62,
+      0.36
+     ],
+     "a": 0.8,
+     "b": 3.7
+    },
+    {
+     "kind": "flag_card",
+     "flag": "us",
+     "size_w": 0.08,
+     "geo": [
+      -83.0,
+      42.4
+     ],
+     "a": 0.3,
+     "b": 3.7
+    },
+    {
+     "kind": "flag_card",
+     "flag": "gb",
+     "size_w": 0.08,
+     "geo": [
+      -79.5,
+      43.5
+     ],
+     "a": 0.5,
+     "b": 3.7
+    }
+   ]
+  },
+  {
+   "id": "c19",
+   "role": "turn",
+   "t_hint": [
+    70.75,
+    74.6
+   ],
+   "say": "Small bands showed up at the rivers. A few raids, and no real plan.",
+   "clauses": [
+    {
+     "say": "Small bands showed up at the rivers.",
+     "cap": "small bands showed up"
+    },
+    {
+     "say": "A few raids, and no real plan.",
+     "cap": "a few raids"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      -79.5,
+      43.4,
+      8.0
+     ],
+     [
+      2.2,
+      -79.2,
+      43.3,
+      7.2,
+      "glide"
+     ]
+    ],
+    "transition": "glide"
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Canada",
+      "col": "#D4272C",
+      "a": 0.1,
+      "b": 3.7,
+      "alpha": 0.55,
+      "why": "Canada in this beat"
+     },
+     {
+      "region": "United States of America",
+      "col": "#2F6FE0",
+      "a": 0.1,
+      "b": 3.7,
+      "alpha": 0.55,
+      "why": "the United States in this beat"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "flag_card",
+     "flag": "us",
+     "size_w": 0.08,
+     "geo": [
+      -79.3,
+      42.95
+     ],
+     "a": 0.3,
+     "b": 3.7
+    },
+    {
+     "kind": "flag_card",
+     "flag": "fr",
+     "size_w": 0.07,
+     "geo": [
+      -79.0,
+      43.15
+     ],
+     "a": 0.6,
+     "b": 3.7
+    },
+    {
+     "kind": "flag_card",
+     "flag": "gb",
+     "size_w": 0.08,
+     "geo": [
+      -79.15,
+      43.45
+     ],
+     "a": 0.5,
+     "b": 3.7
+    },
+    {
+     "kind": "route",
+     "pts": [
+      [
+       -79.2,
+       43.0
+      ],
+      [
+       -79.1,
+       43.18
+      ]
+     ],
+     "a": 0.4,
+     "b": 2.4,
+     "col": [
+      70,
+      140,
+      255
+     ],
+     "w": 0.0035,
+     "fine": true,
+     "head": true,
+     "reveal": 0.8,
+     "dash": [
+      5,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c20",
+   "role": "turn",
+   "t_hint": [
+    74.75,
+    78.6
+   ],
+   "say": "No help from the government. No help from the people living there.",
+   "clauses": [
+    {
+     "say": "No help from the government.",
+     "cap": "no help from government"
+    },
+    {
+     "say": "No help from the people living there.",
+     "cap": "no help from people"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      -78.5,
+      43.6,
+      9.0
+     ],
+     [
+      2.2,
+      -77.8,
+      43.8,
+      8.4,
+      "glide"
+     ]
+    ],
+    "transition": "glide"
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Canada",
+      "col": "#D4272C",
+      "a": 0.1,
+      "b": 3.7,
+      "alpha": 0.5,
+      "why": "Canada in this beat"
+     },
+     {
+      "region": "United States of America",
+      "col": "#2F6FE0",
+      "a": 0.1,
+      "b": 3.7,
+      "alpha": 0.5,
+      "why": "the United States in this beat"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "prop",
+     "icon": "whitehouse_simple",
+     "geo": [
+      -77.5,
+      43.2
+     ],
+     "h": 0.12,
+     "a": 0.4,
+     "b": 3.6
+    },
+    {
+     "kind": "flag_card",
+     "flag": "us",
+     "size_w": 0.07,
+     "geo": [
+      -79.6,
+      42.8
+     ],
+     "a": 0.3,
+     "b": 3.6
+    },
+    {
+     "kind": "flag_card",
+     "flag": "gb",
+     "size_w": 0.07,
+     "geo": [
+      -78.8,
+      43.6
+     ],
+     "a": 0.5,
+     "b": 3.6
+    }
+   ]
+  },
+  {
+   "id": "c21",
+   "role": "turn",
+   "t_hint": [
+    78.75,
+    82.5
+   ],
+   "say": "The result was easy to guess. The raids died at the same rivers.",
+   "clauses": [
+    {
+     "say": "The result was easy to guess.",
+     "cap": "easy to guess"
+    },
+    {
+     "say": "The raids died at the same rivers.",
+     "cap": "died at the rivers"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      -79.0,
+      43.8,
+      10.0
+     ],
+     [
+      2.0,
+      -80.0,
+      44.0,
+      11.0,
+      "glide"
+     ]
+    ],
+    "transition": "glide"
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Canada",
+      "col": "#D4272C",
+      "a": 0.1,
+      "b": 3.6,
+      "alpha": 0.55,
+      "why": "Canada in this beat"
+     },
+     {
+      "region": "United States of America",
+      "col": "#2F6FE0",
+      "a": 0.1,
+      "b": 3.6,
+      "alpha": 0.55,
+      "why": "the United States in this beat"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "flag_card",
+     "flag": "gb",
+     "size_w": 0.09,
+     "geo": [
+      -79.2,
+      43.5
+     ],
+     "a": 0.3,
+     "b": 3.6
+    },
+    {
+     "kind": "flag_card",
+     "flag": "us",
+     "size_w": 0.08,
+     "geo": [
+      -82.5,
+      42.6
+     ],
+     "a": 0.5,
+     "b": 3.6
+    }
+   ]
+  },
+  {
+   "id": "c22",
+   "role": "turn",
+   "t_hint": [
+    82.65,
+    86.5
+   ],
+   "say": "Even in the twentieth century. There was a plan to invade Canada.",
+   "clauses": [
+    {
+     "say": "Even in the twentieth century.",
+     "cap": "the twentieth century"
+    },
+    {
+     "say": "There was a plan to invade Canada.",
+     "cap": "a plan to invade"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      -98.0,
+      46.0,
+      48.0
+     ],
+     [
+      2.2,
+      -96.0,
+      47.0,
+      46.0,
+      "glide"
+     ]
+    ],
+    "transition": "glide"
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Canada",
+      "col": "#D4272C",
+      "a": 0.15,
+      "b": 3.7,
+      "alpha": 0.7,
+      "why": "Canada in this beat"
+     },
+     {
+      "region": "United States of America",
+      "col": "#2F6FE0",
+      "a": 0.15,
+      "b": 3.7,
+      "alpha": 0.7,
+      "why": "the United States in this beat"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "number",
+     "text": "1930",
+     "sub": "THE PLAN",
+     "size_h": 0.14,
+     "pos": [
+      0.32,
+      0.42
+     ],
+     "a": 0.2,
+     "b": 3.7
+    }
+   ]
+  },
+  {
+   "id": "c23",
+   "role": "turn",
+   "t_hint": [
+    86.65,
+    90.5
+   ],
+   "say": "They called the paper War Plan Red. Stations and roads. No soldiers moved.",
+   "clauses": [
+    {
+     "say": "They called the paper War Plan Red.",
+     "cap": "War Plan Red"
+    },
+    {
+     "say": "Stations and roads. No soldiers moved.",
+     "cap": "no soldiers moved"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      -80.0,
+      45.0,
+      16.0
+     ],
+     [
+      2.2,
+      -78.0,
+      45.2,
+      14.5,
+      "glide"
+     ]
+    ],
+    "transition": "glide"
+   },
+   "plate": {
+    "state": "blueprint",
+    "fills": [
+     {
+      "region": "Canada",
+      "col": "#D4272C",
+      "a": 0.1,
+      "b": 3.7,
+      "alpha": 0.35,
+      "why": "Canada in this beat"
+     },
+     {
+      "region": "United States of America",
+      "col": "#2F6FE0",
+      "a": 0.1,
+      "b": 3.7,
+      "alpha": 0.35,
+      "why": "the United States in this beat"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "chip",
+     "text": "RED",
+     "pos": [
+      0.5,
+      0.18
+     ],
+     "a": 0.15,
+     "b": 3.7
+    },
+    {
+     "kind": "route",
+     "pts": [
+      [
+       -76.2,
+       42.6
+      ],
+      [
+       -75.2,
+       43.8
+      ],
+      [
+       -74.0,
+       45.0
+      ],
+      [
+       -73.6,
+       45.5
+      ],
+      [
+       -71.2,
+       46.8
+      ]
+     ],
+     "a": 0.2,
+     "b": 3.7,
+     "col": [
+      245,
+      206,
+      40
+     ],
+     "fine": true,
+     "dash": [
+      8,
+      8
+     ],
+     "reveal": 2.0,
+     "flow": true,
+     "ends": true,
+     "head": false,
+     "stations": [
+      {
+       "geo": [
+        -76.2,
+        42.6
+       ],
+       "name": "Albany"
+      },
+      {
+       "geo": [
+        -73.6,
+        45.5
+       ],
+       "name": "Montreal"
+      },
+      {
+       "geo": [
+        -71.2,
+        46.8
+       ],
+       "name": "Quebec"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c24",
+   "role": "turn",
+   "t_hint": [
+    90.65,
+    94.4
+   ],
+   "say": "Then the world changed, far from here. An easel in Europe, and a different war.",
+   "clauses": [
+    {
+     "say": "Then the world changed, far from here.",
+     "cap": "the world changed"
+    },
+    {
+     "say": "An easel in Europe, and a different war.",
+     "cap": "a different war"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      10.0,
+      50.0,
+      28.0,
+      "hard"
+     ],
+     [
+      2.2,
+      8.0,
+      49.0,
+      24.0,
+      "glide"
+     ]
+    ],
+    "transition": "glide"
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "France",
+      "col": "#D4272C",
+      "a": 0.4,
+      "b": 3.6,
+      "alpha": 0.45,
+      "why": "the continent that caught fire"
+     },
+     {
+      "region": "Germany",
+      "col": "#D4272C",
+      "a": 0.5,
+      "b": 3.6,
+      "alpha": 0.4,
+      "why": "the same fire"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "prop",
+     "icon": "easel_chair",
+     "geo": [
+      10.5,
+      48.5
+     ],
+     "h": 0.16,
+     "a": 0.6,
+     "b": 3.6
+    },
+    {
+     "kind": "label",
+     "text": "Europe",
+     "geo": [
+      6.0,
+      50.5
+     ],
+     "a": 0.3,
+     "b": 3.6
+    }
+   ]
+  },
+  {
+   "id": "c25",
+   "role": "payoff",
+   "t_hint": [
+    94.55,
+    97.8
+   ],
+   "say": "Instead of enemies, they became allies. The border they drew stayed a border.",
+   "clauses": [
+    {
+     "say": "Instead of enemies, they became allies.",
+     "cap": "they became allies"
+    },
+    {
+     "say": "The border they drew stayed a border.",
+     "cap": "the border stayed"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      -100.0,
+      46.0,
+      50.0,
+      "hard"
+     ],
+     [
+      1.8,
+      -98.0,
+      46.0,
+      48.0,
+      "glide"
+     ]
+    ],
+    "transition": "glide"
+   },
+   "plate": {
+    "state": "dark",
+    "fills": [
+     {
+      "region": "Canada",
+      "col": "#D4272C",
+      "a": 0.2,
+      "b": 3.1,
+      "alpha": 0.35,
+      "why": "still Canada"
+     },
+     {
+      "region": "United States of America",
+      "col": "#1A2744",
+      "a": 0.2,
+      "b": 3.1,
+      "alpha": 0.55,
+      "why": "the ally"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "label",
+     "text": "ALLIES",
+     "geo": [
+      -98.0,
+      42.0
+     ],
+     "a": 0.4,
+     "b": 3.1,
+     "fs": 1.2
+    }
+   ]
+  }
+ ]
+}

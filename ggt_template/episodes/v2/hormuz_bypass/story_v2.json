@@ -1,0 +1,2410 @@
+{
+ "id": "hormuz_bypass_v2",
+ "title": "Hormuz bypass is shaking: East-West pipeline + Bab el-Mandeb",
+ "format": "60s",
+ "total_hint": 60.0,
+ "cam_range": "authored",
+ "time_aligned": false,
+ "cam_policy": {
+  "long_hold_s": 6.5,
+  "sub_gap_s": 3.4,
+  "sub_dist_h": 0.3,
+  "sub_max": 2,
+  "burst_max": 1.25,
+  "target_dv": 2.3,
+  "target_zj": 1.1
+ },
+ "subjects": [
+  "Saudi Arabia",
+  "Yemen"
+ ],
+ "audio_first": {
+  "wpm_target": 183,
+  "clause_max_s": 3.4,
+  "pause_s": [
+   0.12,
+   0.22
+  ],
+  "first_word_s": 0.1,
+  "mix": {
+   "bed": null,
+   "sfx": "entrance_only",
+   "lufs": -14
+  }
+ },
+ "projection": {
+  "xs": 1.45
+ },
+ "grade": {
+  "land": [
+   168,
+   138,
+   92
+  ],
+  "sea": [
+   26,
+   84,
+   112
+  ],
+  "note": "desert peninsula: sand land, deep-blue sea"
+ },
+ "basemap": {
+  "src": "gibs",
+  "plates": [
+   "me_hormuz_hi",
+   "me_bab_hi",
+   "me_gulf_close",
+   "me_redsea_close",
+   "me_arabia_mid"
+  ]
+ },
+ "sources": {
+  "eia_steo_nov2026": "https://www.eia.gov/outlooks/steo/report/energysecurity/article.php (Table 2/4/6, released 2026-11-16)",
+  "aljazeera_2026_11_09": "https://www.aljazeera.com/news/2026/11/9/saudi-arabia-reports-new-attack-on-key-east-west-pipeline",
+  "bbc_2026_11_16": "https://www.bbc.com/news/articles/cqvg2xgyvnjpo"
+ },
+ "ref_stats": {
+  "video": "ulmKClgP85g",
+  "duration": 60.041,
+  "words": 184,
+  "wpm": 183.2,
+  "hard_cuts": 5,
+  "zoom_range_x": 210.0,
+  "moves_per_10s": 2.7,
+  "wpm_windows": [
+   [
+    0.0,
+    204.0
+   ],
+   [
+    5.0,
+    222.0
+   ],
+   [
+    10.0,
+    210.0
+   ],
+   [
+    15.0,
+    156.0
+   ],
+   [
+    20.0,
+    150.0
+   ],
+   [
+    25.0,
+    150.0
+   ],
+   [
+    30.0,
+    162.0
+   ],
+   [
+    35.0,
+    192.0
+   ],
+   [
+    40.0,
+    204.0
+   ],
+   [
+    45.0,
+    216.0
+   ],
+   [
+    50.0,
+    174.0
+   ],
+   [
+    55.0,
+    132.0
+   ]
+  ],
+  "note": "benchmark only: measured stats of the outside high-performing ref used for darien_gap (same 60 s map-short family); NOT time-aligned, no cut_times"
+ },
+ "beats": [
+  {
+   "id": "b01_hook",
+   "role": "hook",
+   "say": "This is Saudi Arabia's way around the Strait of Hormuz. And it just got hit.",
+   "clauses": [
+    {
+     "say": "This is Saudi Arabia's way",
+     "cap": "Saudi Arabia's way"
+    },
+    {
+     "say": "around the Strait of Hormuz.",
+     "cap": "around Hormuz"
+    },
+    {
+     "say": "And it just got hit.",
+     "cap": "and it just got hit"
+    }
+   ],
+   "cam": {
+    "lon": 56.4,
+    "lat": 26.5,
+    "hd": 4.5,
+    "transition": "glide",
+    "moves": [
+     [
+      0.0,
+      56.3,
+      26.4,
+      4.5
+     ],
+     [
+      0.7,
+      54.0,
+      26.0,
+      10.5
+     ],
+     [
+      2.16,
+      45.0,
+      25.2,
+      17.0
+     ],
+     [
+      3.75,
+      41.0,
+      24.7,
+      9.5
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Saudi Arabia",
+      "col": "#E8B33A",
+      "a": 0.0,
+      "alpha": 0.3,
+      "b": 4.1,
+      "why": "the episode's subject country"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "route",
+     "id": "hormuz_lane",
+     "pts": [
+      [
+       50.2,
+       26.7
+      ],
+      [
+       51.6,
+       26.55
+      ],
+      [
+       53.0,
+       26.35
+      ],
+      [
+       54.6,
+       26.3
+      ],
+      [
+       55.9,
+       26.45
+      ],
+      [
+       56.45,
+       26.45
+      ],
+      [
+       56.9,
+       25.9
+      ],
+      [
+       57.8,
+       25.0
+      ],
+      [
+       59.2,
+       24.0
+      ],
+      [
+       61.5,
+       22.8
+      ],
+      [
+       64.0,
+       21.5
+      ]
+     ],
+     "a": 0.0,
+     "b": 1.9,
+     "col": [
+      92,
+      214,
+      255
+     ],
+     "w": 0.0085,
+     "glow": 1.4,
+     "reveal": 0.8
+    },
+    {
+     "kind": "prop",
+     "icon": "tanker",
+     "h": 0.12,
+     "along": "hormuz_lane",
+     "span": [
+      0.38,
+      0.55
+     ],
+     "a": 0.0,
+     "b": 1.9,
+     "why": "Hormuz traffic the line is about"
+    },
+    {
+     "kind": "label",
+     "text": "Strait of Hormuz",
+     "a": 0.0,
+     "b": 1.7,
+     "fs": 0.5,
+     "col": [
+      255,
+      255,
+      255
+     ],
+     "shadow": true,
+     "geo": [
+      56.6,
+      26.9
+     ]
+    },
+    {
+     "kind": "pipeline",
+     "id": "petroline",
+     "pts": [
+      [
+       49.68,
+       25.94
+      ],
+      [
+       48.3,
+       25.75
+      ],
+      [
+       46.9,
+       25.55
+      ],
+      [
+       45.2,
+       25.35
+      ],
+      [
+       43.6,
+       25.15
+      ],
+      [
+       42.0,
+       24.95
+      ],
+      [
+       40.6,
+       24.75
+      ],
+      [
+       39.4,
+       24.45
+      ],
+      [
+       38.06,
+       24.09
+      ]
+     ],
+     "a": 0.6,
+     "b": 4.1,
+     "build": 2.2,
+     "stations": [
+      [
+       47.3,
+       25.6
+      ],
+      [
+       45.0,
+       25.33
+      ],
+      [
+       42.6,
+       25.03
+      ],
+      [
+       40.6,
+       24.75
+      ]
+     ],
+     "flow": true,
+     "ends": [
+      {
+       "name": "Abqaiq",
+       "geo": [
+        49.68,
+        25.94
+       ],
+       "region": "Saudi Arabia",
+       "icon": "refinery"
+      },
+      {
+       "name": "Yanbu",
+       "geo": [
+        38.06,
+        24.09
+       ],
+       "region": "Saudi Arabia",
+       "icon": "port_crane"
+      }
+     ]
+    },
+    {
+     "kind": "label",
+     "text": "Saudi Arabia",
+     "a": 0.9,
+     "b": 4.1,
+     "fs": 0.58,
+     "col": [
+      255,
+      255,
+      255
+     ],
+     "shadow": true,
+     "region": "Saudi Arabia"
+    },
+    {
+     "kind": "pulse",
+     "geo": [
+      40.5,
+      24.75
+     ],
+     "r": 0.07,
+     "n": 3,
+     "period": 0.9,
+     "col": [
+      255,
+      70,
+      60
+     ],
+     "a": 3.05,
+     "b": 4.1,
+     "why": "it just got hit"
+    }
+   ]
+  },
+  {
+   "id": "b02_flow",
+   "role": "setup",
+   "say": "In late 2025, over 21 million barrels of oil a day sailed through here, between Iran and Oman.",
+   "clauses": [
+    {
+     "say": "In late 2025, over 21 million barrels",
+     "cap": "late 2025: 21.6M barrels"
+    },
+    {
+     "say": "of oil a day sailed through here,",
+     "cap": "of oil a day"
+    },
+    {
+     "say": "between Iran and Oman.",
+     "cap": "between Iran and Oman"
+    }
+   ],
+   "cam": {
+    "lon": 55.0,
+    "lat": 26.3,
+    "hd": 10.0,
+    "transition": "cut",
+    "moves": [
+     [
+      0.06,
+      55.2,
+      26.3,
+      8.0,
+      "cut"
+     ],
+     [
+      3.0,
+      56.1,
+      26.35,
+      5.6
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Iran",
+      "col": "#5EC8F6",
+      "a": 2.5,
+      "alpha": 0.55,
+      "b": 6.2,
+      "why": "named in the line"
+     },
+     {
+      "region": "Oman",
+      "col": "#7BE08A",
+      "a": 2.7,
+      "alpha": 0.55,
+      "b": 6.2,
+      "why": "named in the line"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "route",
+     "id": "hormuz_lane",
+     "pts": [
+      [
+       50.2,
+       26.7
+      ],
+      [
+       51.6,
+       26.55
+      ],
+      [
+       53.0,
+       26.35
+      ],
+      [
+       54.6,
+       26.3
+      ],
+      [
+       55.9,
+       26.45
+      ],
+      [
+       56.45,
+       26.45
+      ],
+      [
+       56.9,
+       25.9
+      ],
+      [
+       57.8,
+       25.0
+      ],
+      [
+       59.2,
+       24.0
+      ],
+      [
+       61.5,
+       22.8
+      ],
+      [
+       64.0,
+       21.5
+      ]
+     ],
+     "a": 0.0,
+     "b": 6.2,
+     "col": [
+      92,
+      214,
+      255
+     ],
+     "w": 0.0085,
+     "glow": 1.4,
+     "reveal": 1.0,
+     "flow": true
+    },
+    {
+     "kind": "number",
+     "text": "21.6M b/d",
+     "sub": "HORMUZ OIL · 4Q25 · EIA",
+     "size_h": 0.055,
+     "pos": [
+      0.5,
+      0.14
+     ],
+     "a": 0.3,
+     "b": 4.6
+    },
+    {
+     "kind": "prop",
+     "icon": "tanker",
+     "h": 0.12,
+     "along": "hormuz_lane",
+     "span": [
+      0.3,
+      0.52
+     ],
+     "a": 0.3,
+     "b": 6.2,
+     "why": "oil sailed through here"
+    },
+    {
+     "kind": "prop",
+     "icon": "tanker",
+     "h": 0.12,
+     "along": "hormuz_lane",
+     "span": [
+      0.52,
+      0.78
+     ],
+     "a": 1.0,
+     "b": 6.2,
+     "why": "oil sailed through here"
+    },
+    {
+     "kind": "label",
+     "text": "Iran",
+     "a": 2.5,
+     "b": 6.2,
+     "fs": 0.58,
+     "col": [
+      255,
+      255,
+      255
+     ],
+     "shadow": true,
+     "region": "Iran"
+    },
+    {
+     "kind": "label",
+     "text": "Oman",
+     "a": 2.7,
+     "b": 6.2,
+     "fs": 0.58,
+     "col": [
+      255,
+      255,
+      255
+     ],
+     "shadow": true,
+     "region": "Oman"
+    },
+    {
+     "kind": "prop",
+     "icon": "tanker",
+     "h": 0.1,
+     "along": "hormuz_lane",
+     "span": [
+      0.1,
+      0.3
+     ],
+     "a": 4.2,
+     "b": 6.2,
+     "why": "21 million barrels a day: the next tanker in line"
+    }
+   ]
+  },
+  {
+   "id": "b03_collapse",
+   "role": "turn",
+   "say": "Then came the war on Iran. By spring, the flow had collapsed to about 5 million.",
+   "clauses": [
+    {
+     "say": "Then came the war on Iran.",
+     "cap": "then came the war"
+    },
+    {
+     "say": "By spring, the flow had collapsed",
+     "cap": "by spring it collapsed"
+    },
+    {
+     "say": "to about 5 million.",
+     "cap": "to about 5 million"
+    }
+   ],
+   "cam": {
+    "lon": 56.4,
+    "lat": 26.4,
+    "hd": 5.0,
+    "transition": "glide",
+    "moves": [
+     [
+      0.5,
+      56.4,
+      26.5,
+      3.6
+     ],
+     [
+      2.6,
+      56.6,
+      26.3,
+      4.4
+     ]
+    ]
+   },
+   "plate": {
+    "state": "night",
+    "fills": [
+     {
+      "region": "Iran",
+      "col": "#D2271B",
+      "a": 0.1,
+      "alpha": 0.5,
+      "b": 4.63,
+      "why": "the war the line names"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "route",
+     "id": "hormuz_cut",
+     "pts": [
+      [
+       50.2,
+       26.7
+      ],
+      [
+       51.6,
+       26.55
+      ],
+      [
+       53.0,
+       26.35
+      ],
+      [
+       54.6,
+       26.3
+      ],
+      [
+       55.9,
+       26.45
+      ],
+      [
+       56.45,
+       26.45
+      ],
+      [
+       56.9,
+       25.9
+      ],
+      [
+       57.8,
+       25.0
+      ],
+      [
+       59.2,
+       24.0
+      ],
+      [
+       61.5,
+       22.8
+      ],
+      [
+       64.0,
+       21.5
+      ]
+     ],
+     "a": 0.0,
+     "b": 4.63,
+     "col": [
+      92,
+      214,
+      255
+     ],
+     "w": 0.006,
+     "glow": 0.8,
+     "reveal": 0.0,
+     "fade_in": 0.02,
+     "flow": false,
+     "gap": {
+      "lonlat": [
+       56.45,
+       26.45
+      ],
+      "size": 0.06
+     }
+    },
+    {
+     "kind": "prop",
+     "icon": "warship",
+     "h": 0.13,
+     "geo": [
+      57.1,
+      25.3
+     ],
+     "yaw": 45,
+     "a": 0.3,
+     "b": 4.63,
+     "static": true,
+     "why": "the war on Iran"
+    },
+    {
+     "kind": "prop",
+     "icon": "tanker",
+     "h": 0.12,
+     "geo": [
+      54.9,
+      26.5
+     ],
+     "a": 2.4,
+     "b": 4.63,
+     "static": true,
+     "why": "the flow collapsed: tankers wait"
+    },
+    {
+     "kind": "label",
+     "text": "Iran",
+     "a": 0.1,
+     "b": 2.4,
+     "fs": 0.58,
+     "col": [
+      255,
+      255,
+      255
+     ],
+     "shadow": true,
+     "region": "Iran"
+    },
+    {
+     "kind": "number",
+     "text": "5.1M b/d",
+     "sub": "HORMUZ OIL · 2Q26 · EIA",
+     "size_h": 0.055,
+     "pos": [
+      0.5,
+      0.14
+     ],
+     "a": 2.2,
+     "b": 4.63,
+     "count_from": 21.6,
+     "count_dur": 1.0
+    }
+   ]
+  },
+  {
+   "id": "b04_pipeline",
+   "role": "pipeline",
+   "say": "So Saudi Arabia pumps crude west, through a twelve hundred kilometre desert pipeline to Yanbu, on the Red Sea.",
+   "clauses": [
+    {
+     "say": "So Saudi Arabia pumps crude west,",
+     "cap": "so Saudi Arabia pumps west"
+    },
+    {
+     "say": "through a twelve hundred kilometre desert pipeline",
+     "cap": "a 1,200 km desert pipeline"
+    },
+    {
+     "say": "to Yanbu, on the Red Sea.",
+     "cap": "to Yanbu, on the Red Sea"
+    }
+   ],
+   "cam": {
+    "lon": 49.5,
+    "lat": 25.9,
+    "hd": 8.0,
+    "transition": "cut",
+    "moves": [
+     [
+      0.06,
+      49.8,
+      25.9,
+      7.0,
+      "cut"
+     ],
+     [
+      1.15,
+      47.0,
+      25.4,
+      14.0
+     ],
+     [
+      2.9,
+      43.9,
+      25.0,
+      22.0
+     ],
+     [
+      5.4,
+      38.8,
+      24.2,
+      9.5
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Saudi Arabia",
+      "col": "#E8B33A",
+      "a": 0.0,
+      "alpha": 0.28,
+      "b": 6.0,
+      "why": "subject; named in the line"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "pipeline",
+     "id": "petroline",
+     "pts": [
+      [
+       49.68,
+       25.94
+      ],
+      [
+       48.3,
+       25.75
+      ],
+      [
+       46.9,
+       25.55
+      ],
+      [
+       45.2,
+       25.35
+      ],
+      [
+       43.6,
+       25.15
+      ],
+      [
+       42.0,
+       24.95
+      ],
+      [
+       40.6,
+       24.75
+      ],
+      [
+       39.4,
+       24.45
+      ],
+      [
+       38.06,
+       24.09
+      ]
+     ],
+     "a": 0.1,
+     "b": 6.0,
+     "build": 2.8,
+     "stations": [
+      [
+       47.3,
+       25.6
+      ],
+      [
+       45.0,
+       25.33
+      ],
+      [
+       42.6,
+       25.03
+      ],
+      [
+       40.6,
+       24.75
+      ]
+     ],
+     "flow": true,
+     "ends": [
+      {
+       "name": "Abqaiq",
+       "geo": [
+        49.68,
+        25.94
+       ],
+       "region": "Saudi Arabia",
+       "icon": "refinery"
+      },
+      {
+       "name": "Yanbu",
+       "geo": [
+        38.06,
+        24.09
+       ],
+       "region": "Saudi Arabia",
+       "icon": "port_crane"
+      }
+     ],
+     "measure": "~1,200 km"
+    },
+    {
+     "kind": "label",
+     "text": "Saudi Arabia",
+     "a": 0.6,
+     "b": 2.6,
+     "fs": 0.58,
+     "col": [
+      255,
+      255,
+      255
+     ],
+     "shadow": true,
+     "region": "Saudi Arabia"
+    },
+    {
+     "kind": "label",
+     "text": "Red Sea",
+     "a": 4.8,
+     "b": 6.0,
+     "fs": 0.5,
+     "col": [
+      255,
+      255,
+      255
+     ],
+     "shadow": true,
+     "geo": [
+      37.2,
+      23.0
+     ]
+    },
+    {
+     "kind": "prop",
+     "icon": "tanker",
+     "h": 0.09,
+     "along": "bab_lane",
+     "span": [
+      0.03,
+      0.12
+     ],
+     "a": 3.4,
+     "b": 6.0,
+     "why": "crude leaves Yanbu by sea"
+    }
+   ]
+  },
+  {
+   "id": "b05_4m",
+   "role": "number",
+   "say": "Reuters and AFP report about 4 million barrels a day now take this route.",
+   "clauses": [
+    {
+     "say": "Reuters and AFP report",
+     "cap": "Reuters and AFP report"
+    },
+    {
+     "say": "about 4 million barrels a day",
+     "cap": "about 4 million barrels a day"
+    },
+    {
+     "say": "now take this route.",
+     "cap": "now take this route"
+    }
+   ],
+   "cam": {
+    "lon": 43.0,
+    "lat": 24.9,
+    "hd": 16.0,
+    "transition": "glide",
+    "moves": [
+     [
+      0.2,
+      43.4,
+      24.9,
+      18.0
+     ],
+     [
+      2.6,
+      42.0,
+      24.7,
+      14.5
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Saudi Arabia",
+      "col": "#E8B33A",
+      "a": -1,
+      "alpha": 0.28,
+      "b": 4.43
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "pipeline",
+     "id": "petroline",
+     "pts": [
+      [
+       49.68,
+       25.94
+      ],
+      [
+       48.3,
+       25.75
+      ],
+      [
+       46.9,
+       25.55
+      ],
+      [
+       45.2,
+       25.35
+      ],
+      [
+       43.6,
+       25.15
+      ],
+      [
+       42.0,
+       24.95
+      ],
+      [
+       40.6,
+       24.75
+      ],
+      [
+       39.4,
+       24.45
+      ],
+      [
+       38.06,
+       24.09
+      ]
+     ],
+     "a": 0.0,
+     "b": 4.43,
+     "build": 0.6,
+     "stations": [
+      [
+       47.3,
+       25.6
+      ],
+      [
+       45.0,
+       25.33
+      ],
+      [
+       42.6,
+       25.03
+      ],
+      [
+       40.6,
+       24.75
+      ]
+     ],
+     "flow": true,
+     "ends": [
+      {
+       "name": "Abqaiq",
+       "geo": [
+        49.68,
+        25.94
+       ],
+       "region": "Saudi Arabia",
+       "icon": "refinery"
+      },
+      {
+       "name": "Yanbu",
+       "geo": [
+        38.06,
+        24.09
+       ],
+       "region": "Saudi Arabia",
+       "icon": "port_crane"
+      }
+     ]
+    },
+    {
+     "kind": "number",
+     "text": "~4M b/d",
+     "sub": "VIA PIPELINE · REUTERS/AFP",
+     "size_h": 0.055,
+     "pos": [
+      0.5,
+      0.14
+     ],
+     "a": 0.6,
+     "b": 4.43
+    },
+    {
+     "kind": "prop",
+     "icon": "tanker",
+     "h": 0.09,
+     "along": "bab_lane",
+     "span": [
+      0.07,
+      0.16
+     ],
+     "a": 0.3,
+     "b": 4.43,
+     "why": "barrels now take this route"
+    }
+   ]
+  },
+  {
+   "id": "b06_medina",
+   "role": "hit",
+   "say": "On November 9th, Saudi officials said the line was hit near Medina. A limited fire, and they say oil kept flowing.",
+   "clauses": [
+    {
+     "say": "On November 9th, Saudi officials said",
+     "cap": "November 9: Saudi officials"
+    },
+    {
+     "say": "the line was hit near Medina.",
+     "cap": "hit near Medina"
+    },
+    {
+     "say": "A limited fire, and they say oil kept flowing.",
+     "cap": "limited fire, oil kept flowing"
+    }
+   ],
+   "cam": {
+    "lon": 40.5,
+    "lat": 24.7,
+    "hd": 6.0,
+    "transition": "cut",
+    "moves": [
+     [
+      0.9,
+      40.4,
+      24.7,
+      5.0
+     ],
+     [
+      3.6,
+      40.1,
+      24.6,
+      3.8
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Saudi Arabia",
+      "col": "#E8B33A",
+      "a": -1,
+      "alpha": 0.28,
+      "b": 6.89
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "pipeline",
+     "id": "petroline",
+     "pts": [
+      [
+       49.68,
+       25.94
+      ],
+      [
+       48.3,
+       25.75
+      ],
+      [
+       46.9,
+       25.55
+      ],
+      [
+       45.2,
+       25.35
+      ],
+      [
+       43.6,
+       25.15
+      ],
+      [
+       42.0,
+       24.95
+      ],
+      [
+       40.6,
+       24.75
+      ],
+      [
+       39.4,
+       24.45
+      ],
+      [
+       38.06,
+       24.09
+      ]
+     ],
+     "a": 0.0,
+     "b": 6.89,
+     "build": 0.5,
+     "stations": [
+      [
+       47.3,
+       25.6
+      ],
+      [
+       45.0,
+       25.33
+      ],
+      [
+       42.6,
+       25.03
+      ],
+      [
+       40.6,
+       24.75
+      ]
+     ],
+     "flow": true,
+     "ends": [
+      {
+       "name": "Abqaiq",
+       "geo": [
+        49.68,
+        25.94
+       ],
+       "region": "Saudi Arabia",
+       "icon": "refinery"
+      },
+      {
+       "name": "Yanbu",
+       "geo": [
+        38.06,
+        24.09
+       ],
+       "region": "Saudi Arabia",
+       "icon": "port_crane"
+      }
+     ]
+    },
+    {
+     "kind": "capital",
+     "text": "Medina",
+     "geo": [
+      39.61,
+      24.47
+     ],
+     "region": "Saudi Arabia",
+     "a": 0.3,
+     "b": 4.6
+    },
+    {
+     "kind": "pulse",
+     "geo": [
+      40.6,
+      24.75
+     ],
+     "r": 0.1,
+     "n": 3,
+     "period": 0.9,
+     "col": [
+      255,
+      70,
+      60
+     ],
+     "a": 2.1,
+     "b": 4.6,
+     "why": "the line was hit"
+    },
+    {
+     "kind": "blast",
+     "look": "fire",
+     "size": 0.07,
+     "geo": [
+      40.6,
+      24.75
+     ],
+     "a": 4.0,
+     "b": 5.4,
+     "why": "a limited fire"
+    },
+    {
+     "kind": "chip",
+     "text": "Saudi Energy Ministry",
+     "pos": [
+      0.5,
+      0.17
+     ],
+     "a": 0.2,
+     "b": 2.3
+    },
+    {
+     "kind": "chip",
+     "text": "operations unaffected",
+     "pos": [
+      0.5,
+      0.17
+     ],
+     "a": 4.6,
+     "b": 6.89
+    }
+   ]
+  },
+  {
+   "id": "b07_exits",
+   "role": "turn",
+   "say": "But tankers at Yanbu still need a way out. North, through Egypt's Suez Canal, or south, through Bab el-Mandeb.",
+   "clauses": [
+    {
+     "say": "But tankers at Yanbu still need a way out.",
+     "cap": "Yanbu tankers still need an exit"
+    },
+    {
+     "say": "North, through Egypt's Suez Canal,",
+     "cap": "north: Egypt's Suez Canal"
+    },
+    {
+     "say": "or south, through Bab el-Mandeb.",
+     "cap": "or south: Bab el-Mandeb"
+    }
+   ],
+   "cam": {
+    "lon": 38.0,
+    "lat": 24.0,
+    "hd": 10.0,
+    "transition": "glide",
+    "moves": [
+     [
+      0.4,
+      38.2,
+      24.0,
+      12.0
+     ],
+     [
+      2.4,
+      35.2,
+      27.0,
+      17.0
+     ],
+     [
+      3.9,
+      41.0,
+      16.3,
+      18.0,
+      "cut"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Egypt",
+      "col": "#5EC8F6",
+      "a": 2.4,
+      "alpha": 0.5,
+      "b": 4.8,
+      "why": "named in the line"
+     },
+     {
+      "region": "Yemen",
+      "col": "#F06A4A",
+      "a": 3.9,
+      "alpha": 0.5,
+      "b": 5.72,
+      "why": "Bab el-Mandeb shore"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "capital",
+     "text": "Yanbu",
+     "geo": [
+      38.06,
+      24.09
+     ],
+     "region": "Saudi Arabia",
+     "a": 0.1,
+     "b": 2.4
+    },
+    {
+     "kind": "prop",
+     "icon": "tanker",
+     "h": 0.09,
+     "along": "bab_lane",
+     "span": [
+      0.03,
+      0.06
+     ],
+     "a": 0.1,
+     "b": 2.4,
+     "why": "tankers at Yanbu",
+     "exit": "pop"
+    },
+    {
+     "kind": "route",
+     "id": "suez_lane",
+     "pts": [
+      [
+       38.0,
+       24.05
+      ],
+      [
+       36.9,
+       25.5
+      ],
+      [
+       35.6,
+       26.9
+      ],
+      [
+       34.5,
+       27.8
+      ],
+      [
+       33.8,
+       28.3
+      ],
+      [
+       33.1,
+       29.2
+      ],
+      [
+       32.55,
+       29.95
+      ],
+      [
+       32.35,
+       31.25
+      ]
+     ],
+     "a": 2.3,
+     "b": 4.8,
+     "col": [
+      92,
+      214,
+      255
+     ],
+     "w": 0.0085,
+     "glow": 1.4,
+     "reveal": 1.2,
+     "flow": true
+    },
+    {
+     "kind": "prop",
+     "icon": "tanker",
+     "h": 0.12,
+     "along": "suez_lane",
+     "span": [
+      0.15,
+      0.75
+     ],
+     "a": 2.5,
+     "b": 4.8,
+     "why": "north through Suez"
+    },
+    {
+     "kind": "label",
+     "text": "Egypt",
+     "a": 2.6,
+     "b": 4.8,
+     "fs": 0.58,
+     "col": [
+      255,
+      255,
+      255
+     ],
+     "shadow": true,
+     "region": "Egypt"
+    },
+    {
+     "kind": "label",
+     "text": "Suez Canal",
+     "a": 2.8,
+     "b": 4.8,
+     "fs": 0.48,
+     "col": [
+      255,
+      255,
+      255
+     ],
+     "shadow": true,
+     "geo": [
+      32.4,
+      30.6
+     ]
+    },
+    {
+     "kind": "route",
+     "id": "bab_lane",
+     "pts": [
+      [
+       38.0,
+       24.05
+      ],
+      [
+       38.6,
+       22.2
+      ],
+      [
+       39.5,
+       19.8
+      ],
+      [
+       40.6,
+       17.4
+      ],
+      [
+       41.7,
+       15.3
+      ],
+      [
+       42.6,
+       13.9
+      ],
+      [
+       43.35,
+       12.62
+      ],
+      [
+       44.2,
+       12.15
+      ],
+      [
+       45.4,
+       11.9
+      ],
+      [
+       48.0,
+       12.4
+      ],
+      [
+       51.2,
+       12.7
+      ]
+     ],
+     "a": 3.85,
+     "b": 5.72,
+     "col": [
+      92,
+      214,
+      255
+     ],
+     "w": 0.0085,
+     "glow": 1.4,
+     "reveal": 1.0,
+     "flow": true
+    },
+    {
+     "kind": "prop",
+     "icon": "tanker",
+     "h": 0.12,
+     "along": "bab_lane",
+     "span": [
+      0.35,
+      0.55
+     ],
+     "a": 3.95,
+     "b": 5.72,
+     "why": "south through Bab el-Mandeb"
+    },
+    {
+     "kind": "label",
+     "text": "Yemen",
+     "a": 4.0,
+     "b": 5.72,
+     "fs": 0.58,
+     "col": [
+      255,
+      255,
+      255
+     ],
+     "shadow": true,
+     "region": "Yemen"
+    },
+    {
+     "kind": "label",
+     "text": "Bab el-Mandeb",
+     "a": 4.2,
+     "b": 5.72,
+     "fs": 0.5,
+     "col": [
+      255,
+      255,
+      255
+     ],
+     "shadow": true,
+     "geo": [
+      43.35,
+      12.62
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b08_bab",
+   "role": "number",
+   "say": "U.S. data show oil through Bab el-Mandeb jumped to 8.1 million barrels a day this spring, then slipped to 6.3 by summer.",
+   "clauses": [
+    {
+     "say": "U.S. data show oil through Bab el-Mandeb",
+     "cap": "oil through Bab el-Mandeb"
+    },
+    {
+     "say": "jumped to 8.1 million barrels a day this spring,",
+     "cap": "8.1M barrels a day this spring"
+    },
+    {
+     "say": "then slipped to 6.3 by summer.",
+     "cap": "then 6.3 by summer"
+    }
+   ],
+   "cam": {
+    "lon": 44.4,
+    "lat": 12.7,
+    "hd": 4.0,
+    "transition": "cut",
+    "moves": [
+     [
+      0.9,
+      44.4,
+      12.8,
+      6.5
+     ],
+     [
+      3.4,
+      44.5,
+      12.7,
+      3.8
+     ],
+     [
+      6.0,
+      44.35,
+      12.85,
+      4.6
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Yemen",
+      "col": "#F06A4A",
+      "a": 0.0,
+      "alpha": 0.45,
+      "b": 7.5,
+      "why": "named shore of the strait"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "route",
+     "id": "bab_lane",
+     "pts": [
+      [
+       38.0,
+       24.05
+      ],
+      [
+       38.6,
+       22.2
+      ],
+      [
+       39.5,
+       19.8
+      ],
+      [
+       40.6,
+       17.4
+      ],
+      [
+       41.7,
+       15.3
+      ],
+      [
+       42.6,
+       13.9
+      ],
+      [
+       43.35,
+       12.62
+      ],
+      [
+       44.2,
+       12.15
+      ],
+      [
+       45.4,
+       11.9
+      ],
+      [
+       48.0,
+       12.4
+      ],
+      [
+       51.2,
+       12.7
+      ]
+     ],
+     "a": 0.0,
+     "b": 7.5,
+     "col": [
+      92,
+      214,
+      255
+     ],
+     "w": 0.0085,
+     "glow": 1.4,
+     "reveal": 0.6,
+     "flow": true
+    },
+    {
+     "kind": "label",
+     "text": "Bab el-Mandeb",
+     "a": 0.1,
+     "b": 2.4,
+     "fs": 0.5,
+     "col": [
+      255,
+      255,
+      255
+     ],
+     "shadow": true,
+     "geo": [
+      43.35,
+      12.45
+     ]
+    },
+    {
+     "kind": "label",
+     "text": "Yemen",
+     "a": 0.2,
+     "b": 2.4,
+     "fs": 0.58,
+     "col": [
+      255,
+      255,
+      255
+     ],
+     "shadow": true,
+     "region": "Yemen"
+    },
+    {
+     "kind": "number",
+     "text": "8.1M b/d",
+     "sub": "BAB EL-MANDEB · 2Q26 · EIA",
+     "size_h": 0.055,
+     "pos": [
+      0.5,
+      0.14
+     ],
+     "a": 1.0,
+     "b": 4.3
+    },
+    {
+     "kind": "number",
+     "text": "6.3M b/d",
+     "sub": "BAB EL-MANDEB · 3Q26 · EIA",
+     "size_h": 0.055,
+     "pos": [
+      0.5,
+      0.14
+     ],
+     "a": 4.4,
+     "b": 7.4,
+     "count_from": 8.1
+    },
+    {
+     "kind": "prop",
+     "icon": "tanker",
+     "h": 0.12,
+     "along": "bab_lane",
+     "span": [
+      0.52,
+      0.64
+     ],
+     "a": 0.3,
+     "b": 4.4,
+     "why": "oil through Bab el-Mandeb"
+    },
+    {
+     "kind": "prop",
+     "icon": "tanker",
+     "h": 0.12,
+     "along": "bab_lane",
+     "span": [
+      0.56,
+      0.62
+     ],
+     "a": 2.0,
+     "b": 4.4,
+     "why": "8.1M a day: traffic jumped"
+    },
+    {
+     "kind": "prop",
+     "icon": "tanker",
+     "h": 0.12,
+     "along": "bab_lane",
+     "span": [
+      0.6,
+      0.68
+     ],
+     "a": 4.4,
+     "b": 7.5,
+     "why": "then slipped"
+    }
+   ]
+  },
+  {
+   "id": "b09_yemen",
+   "role": "turn",
+   "say": "Now Yemen's Saudi-backed forces say they've pulled back from this shore to defend Aden.",
+   "clauses": [
+    {
+     "say": "Now Yemen's Saudi-backed forces say",
+     "cap": "Yemen's Saudi-backed forces say"
+    },
+    {
+     "say": "they've pulled back from this shore to defend Aden.",
+     "cap": "pulled back to defend Aden"
+    }
+   ],
+   "cam": {
+    "lon": 43.5,
+    "lat": 12.9,
+    "hd": 3.2,
+    "transition": "glide",
+    "moves": [
+     [
+      0.4,
+      43.45,
+      12.95,
+      3.0
+     ],
+     [
+      3.2,
+      44.4,
+      12.85,
+      4.6
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Yemen",
+      "col": "#F06A4A",
+      "a": -1,
+      "alpha": 0.42,
+      "b": 4.12
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "label",
+     "text": "Yemen",
+     "a": 0.1,
+     "b": 2.4,
+     "fs": 0.58,
+     "col": [
+      255,
+      255,
+      255
+     ],
+     "shadow": true,
+     "region": "Yemen"
+    },
+    {
+     "kind": "capital",
+     "text": "Dhubab",
+     "geo": [
+      43.42,
+      12.95
+     ],
+     "region": "Yemen",
+     "a": 0.3,
+     "b": 2.6
+    },
+    {
+     "kind": "capital",
+     "text": "Mokha",
+     "geo": [
+      43.25,
+      13.32
+     ],
+     "region": "Yemen",
+     "a": 0.6,
+     "b": 2.6
+    },
+    {
+     "kind": "route",
+     "id": "retreat",
+     "pts": [
+      [
+       43.42,
+       12.95
+      ],
+      [
+       43.9,
+       12.75
+      ],
+      [
+       44.5,
+       12.85
+      ],
+      [
+       45.0,
+       12.82
+      ]
+     ],
+     "a": 1.6,
+     "b": 4.12,
+     "col": [
+      255,
+      255,
+      255
+     ],
+     "w": 0.006,
+     "dash": [
+      18,
+      12
+     ],
+     "reveal": 1.6,
+     "flow": false
+    },
+    {
+     "kind": "capital",
+     "text": "Aden",
+     "geo": [
+      45.03,
+      12.79
+     ],
+     "region": "Yemen",
+     "a": 2.9,
+     "b": 4.12
+    },
+    {
+     "kind": "chip",
+     "text": "Southern Armed Forces",
+     "pos": [
+      0.5,
+      0.17
+     ],
+     "a": 0.2,
+     "b": 2.4
+    },
+    {
+     "kind": "prop",
+     "icon": "armored_pickup",
+     "h": 0.11,
+     "along": "retreat",
+     "travel": [
+      1.7,
+      3.7
+     ],
+     "a": 0.3,
+     "b": 4.12,
+     "why": "forces pulled back to Aden",
+     "span": [
+      0.12,
+      1.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b10_claim",
+   "role": "claim",
+   "say": "Houthi media claim they hold it now. Saudi Arabia has not commented.",
+   "clauses": [
+    {
+     "say": "Houthi media claim they hold it now.",
+     "cap": "Houthis claim they hold it"
+    },
+    {
+     "say": "Saudi Arabia has not commented.",
+     "cap": "Riyadh: no comment"
+    }
+   ],
+   "cam": {
+    "lon": 43.4,
+    "lat": 12.9,
+    "hd": 5.0,
+    "transition": "cut",
+    "moves": [
+     [
+      0.06,
+      43.4,
+      12.85,
+      4.2,
+      "cut"
+     ],
+     [
+      2.0,
+      43.35,
+      12.75,
+      3.0
+     ]
+    ]
+   },
+   "plate": {
+    "state": "night",
+    "fills": [
+     {
+      "region": "Yemen",
+      "col": "#D2271B",
+      "a": 0.1,
+      "alpha": 0.45,
+      "b": 3.84,
+      "why": "the claimed shore"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "danger",
+     "skull": false,
+     "geo": [
+      43.4,
+      12.9
+     ],
+     "r": 0.16,
+     "grow": 0.5,
+     "col": [
+      235,
+      64,
+      52
+     ],
+     "a": 0.2,
+     "b": 3.84
+    },
+    {
+     "kind": "chip",
+     "text": "CLAIM · Houthi media",
+     "pos": [
+      0.5,
+      0.17
+     ],
+     "a": 0.15,
+     "b": 2.2
+    },
+    {
+     "kind": "label",
+     "text": "Bab el-Mandeb",
+     "a": 0.3,
+     "b": 3.84,
+     "fs": 0.5,
+     "col": [
+      255,
+      255,
+      255
+     ],
+     "shadow": true,
+     "geo": [
+      43.35,
+      12.5
+     ]
+    },
+    {
+     "kind": "chip",
+     "text": "Riyadh: no comment",
+     "pos": [
+      0.5,
+      0.17
+     ],
+     "a": 2.2,
+     "b": 3.84
+    }
+   ]
+  },
+  {
+   "id": "b11_loop",
+   "role": "payoff",
+   "say": "So the way around one strait now runs into another.",
+   "clauses": [
+    {
+     "say": "So the way around one strait",
+     "cap": "the way around one strait"
+    },
+    {
+     "say": "now runs into another.",
+     "cap": "now runs into another"
+    }
+   ],
+   "cam": {
+    "lon": 43.4,
+    "lat": 12.7,
+    "hd": 6.0,
+    "transition": "glide",
+    "moves": [
+     [
+      0.06,
+      50.5,
+      21.5,
+      24.0,
+      "cut"
+     ],
+     [
+      1.8,
+      55.2,
+      25.6,
+      12.0
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Saudi Arabia",
+      "col": "#E8B33A",
+      "a": 0.0,
+      "alpha": 0.28,
+      "b": 2.55,
+      "why": "subject country"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "route",
+     "id": "hormuz_lane",
+     "pts": [
+      [
+       50.2,
+       26.7
+      ],
+      [
+       51.6,
+       26.55
+      ],
+      [
+       53.0,
+       26.35
+      ],
+      [
+       54.6,
+       26.3
+      ],
+      [
+       55.9,
+       26.45
+      ],
+      [
+       56.45,
+       26.45
+      ],
+      [
+       56.9,
+       25.9
+      ],
+      [
+       57.8,
+       25.0
+      ],
+      [
+       59.2,
+       24.0
+      ],
+      [
+       61.5,
+       22.8
+      ],
+      [
+       64.0,
+       21.5
+      ]
+     ],
+     "a": 0.0,
+     "b": 2.55,
+     "col": [
+      92,
+      214,
+      255
+     ],
+     "w": 0.0085,
+     "glow": 1.4,
+     "reveal": 0.6,
+     "flow": true
+    },
+    {
+     "kind": "pipeline",
+     "id": "petroline",
+     "pts": [
+      [
+       49.68,
+       25.94
+      ],
+      [
+       48.3,
+       25.75
+      ],
+      [
+       46.9,
+       25.55
+      ],
+      [
+       45.2,
+       25.35
+      ],
+      [
+       43.6,
+       25.15
+      ],
+      [
+       42.0,
+       24.95
+      ],
+      [
+       40.6,
+       24.75
+      ],
+      [
+       39.4,
+       24.45
+      ],
+      [
+       38.06,
+       24.09
+      ]
+     ],
+     "a": 0.0,
+     "b": 2.55,
+     "build": 0.7,
+     "stations": [
+      [
+       47.3,
+       25.6
+      ],
+      [
+       45.0,
+       25.33
+      ],
+      [
+       42.6,
+       25.03
+      ],
+      [
+       40.6,
+       24.75
+      ]
+     ],
+     "flow": true
+    },
+    {
+     "kind": "route",
+     "id": "bab_lane",
+     "pts": [
+      [
+       38.0,
+       24.05
+      ],
+      [
+       38.6,
+       22.2
+      ],
+      [
+       39.5,
+       19.8
+      ],
+      [
+       40.6,
+       17.4
+      ],
+      [
+       41.7,
+       15.3
+      ],
+      [
+       42.6,
+       13.9
+      ],
+      [
+       43.35,
+       12.62
+      ],
+      [
+       44.2,
+       12.15
+      ],
+      [
+       45.4,
+       11.9
+      ],
+      [
+       48.0,
+       12.4
+      ],
+      [
+       51.2,
+       12.7
+      ]
+     ],
+     "a": 0.0,
+     "b": 2.55,
+     "col": [
+      92,
+      214,
+      255
+     ],
+     "w": 0.0085,
+     "glow": 1.4,
+     "reveal": 0.6,
+     "flow": true
+    },
+    {
+     "kind": "label",
+     "text": "Saudi Arabia",
+     "a": 0.4,
+     "b": 2.55,
+     "fs": 0.58,
+     "col": [
+      255,
+      255,
+      255
+     ],
+     "shadow": true,
+     "region": "Saudi Arabia"
+    },
+    {
+     "kind": "pulse",
+     "geo": [
+      43.4,
+      12.7
+     ],
+     "r": 0.06,
+     "n": 2,
+     "period": 1.0,
+     "col": [
+      255,
+      70,
+      60
+     ],
+     "a": 0.3,
+     "b": 2.55,
+     "why": "the other strait"
+    },
+    {
+     "kind": "pulse",
+     "geo": [
+      56.4,
+      26.5
+     ],
+     "r": 0.06,
+     "n": 2,
+     "period": 1.0,
+     "col": [
+      255,
+      70,
+      60
+     ],
+     "a": 1.4,
+     "b": 2.55,
+     "why": "one strait"
+    },
+    {
+     "kind": "prop",
+     "icon": "tanker",
+     "h": 0.12,
+     "along": "bab_lane",
+     "span": [
+      0.6,
+      0.7
+     ],
+     "a": 0.0,
+     "b": 2.55,
+     "why": "the way around"
+    }
+   ]
+  }
+ ],
+ "prop_density": 0
+}

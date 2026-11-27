@@ -1,0 +1,14 @@
+{
+ "name": "aster_z12_seoul",
+ "layer": "ASTER_GDEM_Color_Shaded_Relief",
+ "zoom": 12,
+ "time": "default",
+ "lon0": 126.45,
+ "lat0": 37.15,
+ "lon1": 127.55,
+ "lat1": 38.05,
+ "px_x0": 892600.32,
+ "px_y0": 404280.93931955926,
+ "w": 3204,
+ "h": 3309
+}

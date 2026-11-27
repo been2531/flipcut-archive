@@ -1,0 +1,290 @@
+{
+ "sheet": {
+  "path": "/workspace/downloads/flipcut_flag_timelapse_proto_sheet.png",
+  "size": [
+   1136,
+   2054
+  ],
+  "times": [
+   1.3,
+   4.0,
+   6.8,
+   9.7,
+   11.6,
+   15.1,
+   18.6,
+   22.4,
+   26.2
+  ]
+ },
+ "strip": {
+  "path": "/workspace/downloads/flipcut_flag_timelapse_proto_strip.png",
+  "size": [
+   1800,
+   2878
+  ],
+  "frames": 56,
+  "step_s": 0.5
+ },
+ "camera": {
+  "sea_patch_max_delta": 196,
+  "sea_patch_mean": 8.7,
+  "best_shift_px": [
+   0,
+   0
+  ],
+  "residual": 8.7,
+  "identical_window": {
+   "x": 0,
+   "y": 0,
+   "size": 120,
+   "max_delta": 0
+  },
+  "identical_window_full": true
+ },
+ "text": {
+  "frames": 840,
+  "overlaps": 0,
+  "overlap_examples": [],
+  "out_of_frame": 0,
+  "out_examples": [],
+  "year_boxes_unique": [
+   [
+    216.0,
+    864.0
+   ]
+  ],
+  "year_box_count": 1
+ },
+ "flicker": {
+  "fps": 15,
+  "median_diff": 0.02,
+  "p95": 3.97,
+  "max_diff": 13.67,
+  "spikes": [
+   [
+    0.07,
+    7.71
+   ],
+   [
+    0.13,
+    11.95
+   ],
+   [
+    0.2,
+    11.99
+   ],
+   [
+    0.27,
+    11.96
+   ],
+   [
+    0.33,
+    11.23
+   ],
+   [
+    0.4,
+    6.75
+   ],
+   [
+    6.73,
+    6.25
+   ],
+   [
+    27.47,
+    8.15
+   ],
+   [
+    27.53,
+    9.61
+   ],
+   [
+    27.6,
+    13.04
+   ],
+   [
+    27.67,
+    13.67
+   ],
+   [
+    27.73,
+    12.37
+   ],
+   [
+    27.8,
+    10.63
+   ],
+   [
+    27.87,
+    7.15
+   ]
+  ],
+  "spike_count": 14,
+  "spikes_in_body": []
+ },
+ "relief": {
+  "1918_POLAND": {
+   "window": [
+    1338,
+    1135,
+    100,
+    100
+   ],
+   "base_range": [
+    30,
+    106
+   ],
+   "flag_range": [
+    206,
+    227
+   ],
+   "slope": 0.142,
+   "corr": 0.474
+  },
+  "1945_POLAND": {
+   "window": [
+    475,
+    1200,
+    100,
+    100
+   ],
+   "base_range": [
+    36,
+    124
+   ],
+   "flag_range": [
+    207,
+    227
+   ],
+   "slope": 0.145,
+   "corr": 0.49
+  },
+  "1795_RUSSIA": {
+   "window": [
+    1057,
+    831,
+    100,
+    100
+   ],
+   "base_range": [
+    41,
+    123
+   ],
+   "flag_range": [
+    206,
+    240
+   ],
+   "slope": 0.247,
+   "corr": 0.399
+  },
+  "1939_USSR": {
+   "window": null
+  },
+  "param": "flag multiplied by 1 - 0.20*(1-terrain) ⇒ max 20 % darkening"
+ },
+ "labels": {
+  "1795_PRUSSIA": {
+   "size": 87.4,
+   "mode": "ink",
+   "offset_px": [
+    0.0,
+    0.0
+   ],
+   "inside": 0.985,
+   "ink_light_frac": 0.975,
+   "ink_dark_frac": 0.015,
+   "crosses_band": false
+  },
+  "1795_RUSSIA": {
+   "size": 93.0,
+   "mode": "cream",
+   "offset_px": [
+    -36.7,
+    0.0
+   ],
+   "inside": 0.962,
+   "ink_light_frac": 0.0,
+   "ink_dark_frac": 0.988,
+   "crosses_band": false
+  },
+  "1795_AUSTRIA": {
+   "size": 82.2,
+   "mode": "cream",
+   "offset_px": [
+    0.0,
+    0.0
+   ],
+   "inside": 0.914,
+   "ink_light_frac": 0.02,
+   "ink_dark_frac": 0.517,
+   "crosses_band": false
+  },
+  "1918_POLAND": {
+   "size": 112.0,
+   "mode": "ink",
+   "offset_px": [
+    0.0,
+    0.0
+   ],
+   "inside": 1.0,
+   "ink_light_frac": 0.702,
+   "ink_dark_frac": 0.29,
+   "crosses_band": true
+  },
+  "1939_GERMANY": {
+   "size": 72.6,
+   "mode": "ink",
+   "offset_px": [
+    0.0,
+    0.0
+   ],
+   "inside": 0.986,
+   "ink_light_frac": 0.979,
+   "ink_dark_frac": 0.018,
+   "crosses_band": false
+  },
+  "1939_USSR": {
+   "size": 77.3,
+   "mode": "cream",
+   "offset_px": [
+    0.0,
+    0.0
+   ],
+   "inside": 0.978,
+   "ink_light_frac": 0.012,
+   "ink_dark_frac": 0.979,
+   "crosses_band": false
+  },
+  "1945_POLAND": {
+   "size": 105.3,
+   "mode": "ink",
+   "offset_px": [
+    0.0,
+    0.0
+   ],
+   "inside": 0.996,
+   "ink_light_frac": 0.777,
+   "ink_dark_frac": 0.219,
+   "crosses_band": true
+  }
+ },
+ "audio": {
+  "voice": "en-US-GuyNeural",
+  "line_durs": [
+   4.99,
+   3.86,
+   4.61,
+   5.3
+  ],
+  "speech_s": 18.77,
+  "speech_ratio": 0.67,
+  "lufs": -14.4,
+  "true_peak": -1.5,
+  "sfx": {
+   "whoosh_db": -18.0,
+   "impact_db": -15.5,
+   "bed_db": -31.0,
+   "swell_db": -26.0
+  }
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "slug": "spain-africa-cities",
+ "started": "2026-11-05 10:30:16 KST",
+ "stages": {
+  "validate": {
+   "ok": true,
+   "seconds": 0.1,
+   "note": "13 lines, 12 claims, variant=B, type=why, licences ok: 13 files/5 layers/2 credits"
+  },
+  "tts": {
+   "ok": true,
+   "seconds": 0.0,
+   "note": "WER max 0.09"
+  },
+  "check": {
+   "ok": true,
+   "seconds": 4.4,
+   "note": "0 issue(s), 0 blocking"
+  },
+  "render": {
+   "ok": true,
+   "seconds": 250.5,
+   "note": "video.mp4"
+  },
+  "mix": {
+   "ok": true,
+   "seconds": 2.7,
+   "note": "I=-17.0 LUFS TP=-2.9"
+  },
+  "mux": {
+   "ok": true,
+   "seconds": 4.2,
+   "note": "70.47s (range 60-80) streams=['video', 'audio']"
+  },
+  "refgate": {
+   "ok": true,
+   "seconds": 17.4,
+   "note": "{\"cam_moves_per_10s\": 3.12, \"moving_frac\": 0.822, \"zoom_pct_s_median\": 2.56, \"pan_h_s_median\": 0.015, \"longest_no_camera_s\": 0.83, \"longest_no_graphic_s\": 0.83, \"entrances_per_10s\": 3.97, \"mark_share_approx\": 0.65, \"median_offset_ms\": -131}"
+  },
+  "sheet": {
+   "ok": true,
+   "seconds": 4.4,
+   "note": "qc_sheet_spain-africa-cities.jpg (12 frames)"
+  },
+  "layout": {
+   "ok": true,
+   "seconds": 2.3,
+   "note": "ggt/layout.json"
+  },
+  "package": {
+   "ok": true,
+   "seconds": 0.0,
+   "note": "package.json"
+  },
+  "cleanup": {
+   "ok": true,
+   "seconds": 0.0,
+   "note": "freed 173 MB"
+  }
+ },
+ "gpu_required": false,
+ "webgl_required": false,
+ "builder": "/workspace/next6/eng_test/ggt_template/ggt_build.py",
+ "ok": true,
+ "mp4": "/workspace/next6/eng_test/country/spain-africa-cities/spain-africa-cities.mp4",
+ "duration": 70.473,
+ "hero_cover_t": 1.15,
+ "cover": "/workspace/next6/eng_test/country/spain-africa-cities/thumb/cover_spain-africa-cities.jpg",
+ "wall_s": 286.0,
+ "peak_rss_mb": 657,
+ "log": "/workspace/next6/eng_test/country/spain-africa-cities/ggt/work/build.log",
+ "finished": "2026-11-05 10:35:02 KST"
+}

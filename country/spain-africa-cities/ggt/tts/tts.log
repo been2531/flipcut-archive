@@ -1,0 +1,22 @@
+L01 take 0 WER 0.00 | Spain still owns two cities in Africa, right here on Morocco's coast.
+L02 take 0 WER 0.00 | They are called Ceuta and Melilla, so how did Spain end up with them?
+L03 take 0 WER 0.00 | Melilla fell to Spain way back in 1497, and it has stayed Spanish ever since.
+L04 take 0 WER 0.09 | Suda was captured by Portugal in 1415, then passed to Spain in 1580.
+L04 take 1 WER 0.09 | Suda was captured by Portugal in 1415, then passed to Spain in 1580.
+L04 take 2 WER 0.09 | Suda was captured by Portugal in 1415, then passed to Spain in 1580.
+L04 take 3 WER 0.09 | Suda was captured by Portugal in 1415, then passed to Spain in 1580.
+L04 take 4 WER 0.09 | Suda was captured by Portugal in 1415, then passed to Spain in 1580.
+L05 take 0 WER 0.00 | When Morocco became independent in 1956, Spain kept both cities.
+L06 take 0 WER 0.00 | Today they are autonomous cities, part of Spain and part of the European Union.
+L07 take 0 WER 0.00 | And both are sealed off from Morocco by tall double fences.
+L08 take 0 WER 0.06 | But here is the crazy part. They are tiny. Souda is just 18 and a half square kilometers.
+L08 take 1 WER 0.06 | But here is the crazy part. They are tiny. Souda is just 18 and a half square kilometers.
+L08 take 2 WER 0.06 | But here is the crazy part. They are tiny. Suda is just 18 and a half square kilometers.
+L08 take 3 WER 0.06 | But here is the crazy part. They are tiny. Souda is just 18 and a half square kilometers.
+L08 take 4 WER 0.06 | But here is the crazy part. They are tiny. Souda is just 18 and a half square kilometers.
+L09 take 0 WER 0.00 | Drop it on New York, and it covers only about a third of Manhattan.
+L10 take 0 WER 0.00 | Melilla is even smaller, about 12 square kilometers, yet over 80,000 people live there.
+L11 take 0 WER 0.00 | Morocco says both cities belong to Morocco, and it still claims them today.
+L12 take 0 WER 0.00 | Spain says they have been Spanish for centuries.
+L13 take 0 WER 0.00 | So, are they really Africa or Europe?  Tell me what you think!
+WER: {'L01': 0.0, 'L02': 0.0, 'L03': 0.0, 'L04': 0.09, 'L05': 0.0, 'L06': 0.0, 'L07': 0.0, 'L08': 0.06, 'L09': 0.0, 'L10': 0.0, 'L11': 0.0, 'L12': 0.0, 'L13': 0.0}

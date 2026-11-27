@@ -1,0 +1,157 @@
+{
+ "speed": 1.3,
+ "voice": "M1",
+ "sample_rate": 48000,
+ "takes": [
+  {
+   "i": 0,
+   "text": "One king, one passport, one army and one flag — that looks like a single country, right?",
+   "wav": "/workspace/work/ggt_v2/audio/beat130/c_000.wav",
+   "dur": 3.927
+  },
+  {
+   "i": 1,
+   "text": "But tucked inside that one border sit four nations: England, Wales, Scotland and Northern Ireland,",
+   "wav": "/workspace/work/ggt_v2/audio/beat130/c_001.wav",
+   "dur": 5.096
+  },
+  {
+   "i": 2,
+   "text": "and each one has its own capital.",
+   "wav": "/workspace/work/ggt_v2/audio/beat130/c_002.wav",
+   "dur": 1.338
+  },
+  {
+   "i": 3,
+   "text": "So is it one country,",
+   "wav": "/workspace/work/ggt_v2/audio/beat130/c_003.wav",
+   "dur": 0.897
+  },
+  {
+   "i": 4,
+   "text": "or four?",
+   "wav": "/workspace/work/ggt_v2/audio/beat130/c_004.wav",
+   "dur": 0.272
+  },
+  {
+   "i": 5,
+   "text": "It started with England, and by the thirteenth century, Wales had quietly been swallowed whole.",
+   "wav": "/workspace/work/ggt_v2/audio/beat130/c_005.wav",
+   "dur": 4.232
+  },
+  {
+   "i": 6,
+   "text": "Well, sort of.",
+   "wav": "/workspace/work/ggt_v2/audio/beat130/c_006.wav",
+   "dur": 0.323
+  },
+  {
+   "i": 7,
+   "text": "England simply conquered it.",
+   "wav": "/workspace/work/ggt_v2/audio/beat130/c_007.wav",
+   "dur": 1.103
+  },
+  {
+   "i": 8,
+   "text": "Then, just to be safe, it ringed the place with enormous castles.",
+   "wav": "/workspace/work/ggt_v2/audio/beat130/c_008.wav",
+   "dur": 2.867
+  },
+  {
+   "i": 9,
+   "text": "Scotland came next, and this time it was nowhere near so easy.",
+   "wav": "/workspace/work/ggt_v2/audio/beat130/c_009.wav",
+   "dur": 2.769
+  },
+  {
+   "i": 10,
+   "text": "The Scots fought back for centuries, until 1603, when their own king inherited the English throne,",
+   "wav": "/workspace/work/ggt_v2/audio/beat130/c_010.wav",
+   "dur": 5.103
+  },
+  {
+   "i": 11,
+   "text": "and he promptly moved to London. Scotland, broke and short of money, agreed to a full union,",
+   "wav": "/workspace/work/ggt_v2/audio/beat130/c_011.wav",
+   "dur": 4.563
+  },
+  {
+   "i": 12,
+   "text": "but bargained hard to keep its own laws, its own courts, and its own church, thank you.",
+   "wav": "/workspace/work/ggt_v2/audio/beat130/c_012.wav",
+   "dur": 3.741
+  },
+  {
+   "i": 13,
+   "text": "Wait, that was an option? Wales thought. But by then it was far too late,",
+   "wav": "/workspace/work/ggt_v2/audio/beat130/c_013.wav",
+   "dur": 3.301
+  },
+  {
+   "i": 14,
+   "text": "Ireland was conquered as well, though it managed to keep its own parliament,",
+   "wav": "/workspace/work/ggt_v2/audio/beat130/c_014.wav",
+   "dur": 3.092
+  },
+  {
+   "i": 15,
+   "text": "until 1801, when that parliament was bought with titles and money,",
+   "wav": "/workspace/work/ggt_v2/audio/beat130/c_015.wav",
+   "dur": 3.196
+  },
+  {
+   "i": 16,
+   "text": "and that is how the United Kingdom was formed.",
+   "wav": "/workspace/work/ggt_v2/audio/beat130/c_016.wav",
+   "dur": 2.044
+  },
+  {
+   "i": 17,
+   "text": "The Irish were not thrilled.",
+   "wav": "/workspace/work/ggt_v2/audio/beat130/c_017.wav",
+   "dur": 1.292
+  },
+  {
+   "i": 18,
+   "text": "After the Easter Rising and the War of Independence,",
+   "wav": "/workspace/work/ggt_v2/audio/beat130/c_018.wav",
+   "dur": 2.083
+  },
+  {
+   "i": 19,
+   "text": "most of the island broke away; only the north remained.",
+   "wav": "/workspace/work/ggt_v2/audio/beat130/c_019.wav",
+   "dur": 2.184
+  },
+  {
+   "i": 20,
+   "text": "which is why its full name",
+   "wav": "/workspace/work/ggt_v2/audio/beat130/c_020.wav",
+   "dur": 1.041
+  },
+  {
+   "i": 21,
+   "text": "is not just the United Kingdom,",
+   "wav": "/workspace/work/ggt_v2/audio/beat130/c_021.wav",
+   "dur": 1.299
+  },
+  {
+   "i": 22,
+   "text": "but the United Kingdom of Great Britain and Northern Ireland.",
+   "wav": "/workspace/work/ggt_v2/audio/beat130/c_022.wav",
+   "dur": 2.456
+  },
+  {
+   "i": 23,
+   "text": "So: united, but never one single nation.",
+   "wav": "/workspace/work/ggt_v2/audio/beat130/c_023.wav",
+   "dur": 1.651
+  },
+  {
+   "i": 24,
+   "text": "Four countries, but only one sovereign state.",
+   "wav": "/workspace/work/ggt_v2/audio/beat130/c_024.wav",
+   "dur": 1.81
+  }
+ ]
+}

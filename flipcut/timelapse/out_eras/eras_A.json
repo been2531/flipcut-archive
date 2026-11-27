@@ -1,0 +1,108 @@
+{
+ "cut": "A",
+ "overlaps": [],
+ "off_frame": [],
+ "arrow_text_hits": [],
+ "arrow_unit_hits": [],
+ "rects": 18,
+ "era": "biblical",
+ "header": {
+  "band_luma": 0.419,
+  "scrim_strength": 150.8,
+  "title_rect": [
+   301.0,
+   149.7,
+   781.7,
+   223.7
+  ]
+ },
+ "units": [
+  {
+   "asset": "unit_assyria_docu",
+   "rect": [
+    855.3,
+    632.0,
+    947.3,
+    738.7
+   ],
+   "h": 160.0,
+   "bg_luma": 0.649,
+   "figure_luma": 0.372,
+   "delta_l": 0.277,
+   "edge_luma": 0.49,
+   "edge_delta": -0.158,
+   "edge_p90": 0.577,
+   "edge_peak_delta": -0.072,
+   "scrim_alpha": 79.4,
+   "rim_alpha": 0.0,
+   "cr": 2.5,
+   "edge_cr": 1.54
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    464.1517948717949,
+    804.757188329538,
+    700.1517948717949,
+    831.4238549962047
+   ],
+   "luma_before": 0.681,
+   "luma_after": 0.563,
+   "scrim_alpha": 73.6,
+   "cr_before": 1.83,
+   "cr_after": 2.56
+  },
+  {
+   "rect": [
+    46.48461538461517,
+    842.9313258190701,
+    223.81794871794852,
+    862.2646591524035
+   ],
+   "luma_before": 0.265,
+   "luma_after": 0.265,
+   "scrim_alpha": 0.0,
+   "cr_before": 7.81,
+   "cr_after": 7.81
+  },
+  {
+   "rect": [
+    637.9887179487177,
+    1408.080247327777,
+    908.6553846153845,
+    1431.4135806611102
+   ],
+   "luma_before": 0.646,
+   "luma_after": 0.554,
+   "scrim_alpha": 63.8,
+   "cr_before": 2.01,
+   "cr_after": 2.63
+  }
+ ],
+ "banners": [
+  {
+   "text": "NINEVEH",
+   "rect": [
+    834.0,
+    546.0,
+    1018.6,
+    581.0
+   ],
+   "bg_luma": 0.527,
+   "cr": 15.77
+  },
+  {
+   "text": "SAMARIA",
+   "rect": [
+    338.3,
+    957.9,
+    491.8,
+    991.6
+   ],
+   "bg_luma": 0.545,
+   "cr": 15.77
+  }
+ ],
+ "mean_luma": 0.468
+}

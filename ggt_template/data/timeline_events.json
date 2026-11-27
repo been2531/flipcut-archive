@@ -1,0 +1,34 @@
+{
+  "events": [
+    {
+      "year": 1869,
+      "label": "Suez Canal opens",
+      "fact": "The Suez Canal was inaugurated on 17 November 1869.",
+      "source": "Historical record (canal opening date)."
+    },
+    {
+      "year": 1914,
+      "label": "Panama Canal opens",
+      "fact": "The Panama Canal opened to traffic on 15 August 1914.",
+      "source": "Historical record (canal opening date)."
+    },
+    {
+      "year": 1956,
+      "label": "Suez Crisis",
+      "fact": "The canal was closed from October 1956 until March 1957 during the Suez Crisis.",
+      "source": "Historical record (Suez Crisis closure)."
+    },
+    {
+      "year": 2023,
+      "label": "Red Sea primary",
+      "fact": "EIA Table 1: Suez Canal and SUMED Pipeline 8.8 million b/d; Cape of Good Hope 6.2 million b/d (2023).",
+      "source": "https://www.eia.gov/international/content/analysis/special_topics/world_oil_transit_chokepoints/"
+    },
+    {
+      "year": 2024,
+      "label": "Cape reroute",
+      "fact": "EIA Table 1: Suez Canal and SUMED Pipeline 4.8 million b/d; Cape of Good Hope 9.3 million b/d (2024).",
+      "source": "https://www.eia.gov/international/content/analysis/special_topics/world_oil_transit_chokepoints/"
+    }
+  ]
+}

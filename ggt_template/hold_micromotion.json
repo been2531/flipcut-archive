@@ -1,0 +1,77 @@
+{
+  "per_ref": [
+    {
+      "file": "ref_O96MiXxXz6k.mp4",
+      "hold_rot_med": 0.091,
+      "hold_rot_p75": 0.57,
+      "hold_rot_p90": 1.711,
+      "hold_px_med": 7.29,
+      "hold_px_p75": 9.58,
+      "hold_panH_med": 0.0152,
+      "hold_panH_p75": 0.02,
+      "n_hold": 84
+    },
+    {
+      "file": "ref_mB1U5W8nwTg.mp4",
+      "hold_rot_med": 0.005,
+      "hold_rot_p75": 0.073,
+      "hold_rot_p90": 1.137,
+      "hold_px_med": 0.07,
+      "hold_px_p75": 1.19,
+      "hold_panH_med": 0.0001,
+      "hold_panH_p75": 0.0025,
+      "n_hold": 183
+    },
+    {
+      "file": "ref_b-2lOYwi9q8.mp4",
+      "hold_rot_med": 3.865,
+      "hold_rot_p75": 4.286,
+      "hold_rot_p90": 4.6,
+      "hold_px_med": 19.81,
+      "hold_px_p75": 21.85,
+      "hold_panH_med": 0.0413,
+      "hold_panH_p75": 0.0455,
+      "n_hold": 100
+    },
+    {
+      "file": "ref_v-LJaB8y438.mp4",
+      "hold_rot_med": 0.287,
+      "hold_rot_p75": 3.213,
+      "hold_rot_p90": 3.911,
+      "hold_px_med": 3.37,
+      "hold_px_p75": 16.64,
+      "hold_panH_med": 0.007,
+      "hold_panH_p75": 0.0347,
+      "n_hold": 156
+    },
+    {
+      "file": "ref_yMplWGXdA3Q.mp4",
+      "hold_rot_med": 0.034,
+      "hold_rot_p75": 0.143,
+      "hold_rot_p90": 0.494,
+      "hold_px_med": 3.62,
+      "hold_px_p75": 6.24,
+      "hold_panH_med": 0.0075,
+      "hold_panH_p75": 0.013,
+      "n_hold": 112
+    }
+  ],
+  "hold_rot_deg_s": {
+    "median": 0.082,
+    "p25": 0.005,
+    "p75": 2.357,
+    "p90": 4.094
+  },
+  "hold_drift_px_s": {
+    "median": 4.04,
+    "p25": 0.08,
+    "p75": 14.09,
+    "p90": 21.15
+  },
+  "hold_pan_h_s": {
+    "median": 0.0084,
+    "p25": 0.0002,
+    "p75": 0.0294
+  },
+  "method": "LK+affinePartial @6Hz 270x480; hold=not (zoom>5%/s or pan>0.05H/s); rot=deg(atan2(M10,M00))*hz; px=hypot(tx,ty)*hz at 480H"
+}

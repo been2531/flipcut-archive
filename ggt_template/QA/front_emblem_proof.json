@@ -1,0 +1,58 @@
+[
+  {
+    "emblem": "rising_sun",
+    "steamroll": false,
+    "qc": [
+      "INFO FRONT_EMBLEM front 'front' emblem=rising_sun (rising_sun); drawn pixels differ from a plain disc by 1.46%"
+    ]
+  },
+  {
+    "emblem": "rising_sun",
+    "steamroll": true,
+    "qc": [
+      "INFO FRONT_EMBLEM front 'steamroll' emblem=rising_sun (rising_sun); drawn pixels differ from a plain disc by 0.78%"
+    ]
+  },
+  {
+    "emblem": "star",
+    "steamroll": false,
+    "qc": [
+      "INFO FRONT_EMBLEM front 'front' emblem=star (star); drawn pixels differ from a plain disc by 0.68%"
+    ]
+  },
+  {
+    "emblem": "star",
+    "steamroll": true,
+    "qc": [
+      "INFO FRONT_EMBLEM front 'steamroll' emblem=star (star); drawn pixels differ from a plain disc by 0.78%"
+    ]
+  },
+  {
+    "emblem": "hammer_sickle",
+    "steamroll": false,
+    "qc": [
+      "INFO FRONT_EMBLEM front 'front' emblem=hammer_sickle (hammer_sickle); drawn pixels differ from a plain disc by 0.77%"
+    ]
+  },
+  {
+    "emblem": "hammer_sickle",
+    "steamroll": true,
+    "qc": [
+      "INFO FRONT_EMBLEM front 'steamroll' emblem=hammer_sickle (hammer_sickle); drawn pixels differ from a plain disc by 0.78%"
+    ]
+  },
+  {
+    "emblem": "disc",
+    "steamroll": false,
+    "qc": [
+      "INFO FRONT_EMBLEM front 'front' emblem=disc (disc); drawn pixels differ from a plain disc by 0.00%"
+    ]
+  },
+  {
+    "emblem": "disc",
+    "steamroll": true,
+    "qc": [
+      "INFO FRONT_EMBLEM front 'steamroll' emblem=disc (disc); drawn pixels differ from a plain disc by 0.00%"
+    ]
+  }
+]

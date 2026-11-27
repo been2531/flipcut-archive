@@ -1,0 +1,153 @@
+{
+ "cut": "02",
+ "t": "8–18 s",
+ "verse": "2 KINGS 18:35",
+ "title": "THE MOCKERY",
+ "cam": {
+  "name": "H2",
+  "span": 4.4,
+  "lon0": 32.68,
+  "lon1": 37.08,
+  "top_lat": 35.57,
+  "bottom_lat": 28.97,
+  "plate": "bible_mid_z8"
+ },
+ "ev": "landmark_walled_city_docu(예루살렘) · 붉은 포위 링 2겹 + 방사 틱 · 라브사게 unit_assyria_docu + 외침 호 3겹 · 종대 2열",
+ "narration": [
+  "At the wall, the Assyrian shouted:",
+  "“Has any god saved his land?”"
+ ],
+ "script": "At the wall, the Assyrian commander shouted: 'Has any god ever saved his land from my hand?'",
+ "sub": {
+  "rect": [
+   94.3,
+   1457.5,
+   985.7,
+   1542.5
+  ],
+  "size": 48.0,
+  "lines": [
+   "At the wall, the Assyrian shouted:",
+   "“Has any god saved his land?”"
+  ],
+  "widths": [
+   891.4,
+   799.2
+  ]
+ },
+ "overlaps": [],
+ "allowed": [
+  [
+   "UNIT-HOST-1",
+   "UNIT-HOST-2"
+  ],
+  [
+   "UNIT-HOST-2",
+   "UNIT-HOST-3"
+  ],
+  [
+   "UNIT-HOST-3",
+   "UNIT-RABSHAKEH"
+  ]
+ ],
+ "off_frame": [],
+ "arrow_hits": [],
+ "band_hits": [],
+ "bottom_hits": [],
+ "in_band": true,
+ "head_bottom": 233.3,
+ "rects": [
+  [
+   "CITY-JERUSALEM",
+   [
+    503.3,
+    982.0,
+    750.6,
+    1127.2
+   ]
+  ],
+  [
+   "UNIT-HOST-1",
+   [
+    514.6,
+    1153.3,
+    604.6,
+    1262.7
+   ]
+  ],
+  [
+   "UNIT-HOST-2",
+   [
+    571.1,
+    1153.3,
+    661.1,
+    1262.7
+   ]
+  ],
+  [
+   "UNIT-HOST-3",
+   [
+    627.5,
+    1150.4,
+    717.5,
+    1259.8
+   ]
+  ],
+  [
+   "UNIT-RABSHAKEH",
+   [
+    667.3,
+    1154.3,
+    776.0,
+    1286.8
+   ]
+  ],
+  [
+   "JERUSALEM",
+   [
+    806.6,
+    1144.0,
+    1015.3,
+    1183.0
+   ]
+  ],
+  [
+   "TAG-RABSHAKEH",
+   [
+    633.4,
+    1323.6,
+    790.2,
+    1351.6
+   ]
+  ],
+  [
+   "REGION-JUDAH",
+   [
+    351.4,
+    1330.5,
+    502.8,
+    1359.1
+   ]
+  ],
+  [
+   "SEA",
+   [
+    149.2,
+    884.1,
+    331.9,
+    902.7
+   ]
+  ]
+ ],
+ "deco_rects": [
+  [
+   "DECO-RING",
+   [
+    378.9,
+    1046.0,
+    874.9,
+    1194.0
+   ]
+  ]
+ ]
+}

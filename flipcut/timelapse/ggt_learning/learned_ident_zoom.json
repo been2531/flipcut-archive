@@ -1,0 +1,44 @@
+{
+  "caption_fingerprint": "ec45acfd889f8ddb",
+  "counts": {
+    "cog_effect_events": 106,
+    "cog_ident_zoom_events": 4,
+    "ggt_ident_zoom_events": 140,
+    "ggt_ident_zoom_first_mention": 0,
+    "ggt_ident_zoom_repeat_mention": 0,
+    "ggt_ident_zoom_unused_lines": 824,
+    "ggt_ident_zoom_with_caption": 71
+  },
+  "fire": [],
+  "ggt_unused": 824,
+  "ggt_used": 140,
+  "priority": "ggt_then_coggnize_4",
+  "schema": "flipcut.learned_ident_zoom/1.0",
+  "skip": [],
+  "tokens": {
+    "apply": "episode_intro_or_focus_or_learned_model",
+    "frac_within_1s_of_line_start": 0.662,
+    "ident_zoom_hold_s": 0.6,
+    "ident_zoom_hold_s_p10_p90": [
+      0.4,
+      1.6
+    ],
+    "ident_zoom_in_s": 0.9,
+    "ident_zoom_in_s_p10_p90": [
+      0.4,
+      2.0
+    ],
+    "ident_zoom_magnitude": 1.659,
+    "ident_zoom_out_s": 0.0,
+    "ident_zoom_size_before_px": 231.0,
+    "ident_zoom_size_driven": true,
+    "ident_zoom_target_px": 264.0,
+    "ident_zoom_target_source": "peak_icon",
+    "ident_zoom_word_offset_s": 0.32,
+    "ident_zoom_word_offset_s_p10_p90": [
+      -0.8,
+      1.64
+    ],
+    "line_start_offset_p50_s": 0.32
+  }
+}

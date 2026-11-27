@@ -1,0 +1,2008 @@
+{
+ "episode": "bible_01_hezekiah_sennacherib",
+ "file": "/workspace/downloads/flipcut_ggt_1to1_10s.mp4",
+ "probe": {
+  "duration": 10.0,
+  "size_mb": 12.77,
+  "codec": "h264",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30.0,
+  "nframes": 300,
+  "audio": {
+   "codec": "aac",
+   "sr": 48000,
+   "ch": 2,
+   "bitrate": "188248"
+  }
+ },
+ "grade": {
+  "present": false
+ },
+ "p0": {
+  "bloom": {
+   "present": true,
+   "samples": [
+    {
+     "cut": 1,
+     "t": 0.67,
+     "bloom_gain": 0.00536,
+     "bloom_gain_p999": 0.156,
+     "bloom_gain_max": 0.176,
+     "bloom_gain_sub_band": 0.0,
+     "post_delta": -0.01209,
+     "post_delta_sub_band": -0.0142,
+     "vignette_corner_ratio": 0.97,
+     "sharp_ratio": 0.9331,
+     "sharp_decode": 0.819,
+     "clip_hi": 0.00859,
+     "clip_lo": 0.00055
+    },
+    {
+     "cut": 1,
+     "t": 3.57,
+     "bloom_gain": 0.00522,
+     "bloom_gain_p999": 0.1122,
+     "bloom_gain_max": 0.1272,
+     "bloom_gain_sub_band": 0.0,
+     "post_delta": -0.00962,
+     "post_delta_sub_band": -0.01265,
+     "vignette_corner_ratio": 0.961,
+     "sharp_ratio": 0.9355,
+     "sharp_decode": 0.818,
+     "clip_hi": 0.00828,
+     "clip_lo": 0.00031
+    },
+    {
+     "cut": 2,
+     "t": 7.2,
+     "bloom_gain": 0.00404,
+     "bloom_gain_p999": 0.112,
+     "bloom_gain_max": 0.1377,
+     "bloom_gain_sub_band": 0.0,
+     "post_delta": -0.01134,
+     "post_delta_sub_band": -0.0145,
+     "vignette_corner_ratio": 0.96,
+     "sharp_ratio": 0.9424,
+     "sharp_decode": 0.922,
+     "clip_hi": 0.00741,
+     "clip_lo": 0.0
+    }
+   ],
+   "strength": 0.3,
+   "vignette": 0.1,
+   "bloom_gain": 0.00487,
+   "bloom_max_local": 0.176,
+   "sub_band_gain": 0.0,
+   "post_delta": -0.01102,
+   "sharp_min": 0.9331,
+   "corner_dark": 0.96,
+   "max_clip_hi": 0.00859,
+   "max_clip_lo": 0.00055
+  },
+  "sea_land": {
+   "present": true,
+   "target": "#00394D",
+   "samples": [
+    {
+     "cut": 1,
+     "t": 2.27,
+     "water_frac": 0.094,
+     "sea_luma": 0.262,
+     "land_luma": 0.573,
+     "sep": 0.31,
+     "sea_rgb": [
+      16,
+      85,
+      109
+     ],
+     "sea_hex": "#10556D",
+     "sea_dist": 45.3,
+     "clip_hi": 0.01038,
+     "clip_lo": 0.00011,
+     "sat": 0.336,
+     "plate_before": {
+      "sep": 0.277,
+      "sea_luma": 0.199,
+      "sea_hex": "#15386B"
+     },
+     "plate_after": {
+      "sep": 0.28,
+      "sea_luma": 0.255,
+      "sea_hex": "#0C546B"
+     },
+     "sep_gain_plate": 0.003,
+     "clip_hi_delta_pp": 0.022,
+     "clip_lo_delta_pp": 0.009
+    },
+    {
+     "cut": 1,
+     "t": 5.2,
+     "water_frac": 0.09,
+     "sea_luma": 0.264,
+     "land_luma": 0.576,
+     "sep": 0.312,
+     "sea_rgb": [
+      16,
+      85,
+      110
+     ],
+     "sea_hex": "#10556E",
+     "sea_dist": 46.2,
+     "clip_hi": 0.01129,
+     "clip_lo": 5e-05,
+     "sat": 0.3386,
+     "plate_before": {
+      "sep": 0.277,
+      "sea_luma": 0.199,
+      "sea_hex": "#15386B"
+     },
+     "plate_after": {
+      "sep": 0.28,
+      "sea_luma": 0.255,
+      "sea_hex": "#0C546B"
+     },
+     "sep_gain_plate": 0.003,
+     "clip_hi_delta_pp": 0.022,
+     "clip_lo_delta_pp": 0.009
+    },
+    {
+     "cut": 2,
+     "t": 8.9,
+     "water_frac": 0.269,
+     "sea_luma": 0.283,
+     "land_luma": 0.613,
+     "sep": 0.33,
+     "sea_rgb": [
+      21,
+      90,
+      115
+     ],
+     "sea_hex": "#155A73",
+     "sea_dist": 54.2,
+     "clip_hi": 0.01292,
+     "clip_lo": 0.0,
+     "sat": 0.2943,
+     "plate_before": {
+      "sep": 0.35,
+      "sea_luma": 0.204,
+      "sea_hex": "#16386B"
+     },
+     "plate_after": {
+      "sep": 0.351,
+      "sea_luma": 0.261,
+      "sea_hex": "#0E576A"
+     },
+     "sep_gain_plate": 0.001,
+     "clip_hi_delta_pp": 0.0,
+     "clip_lo_delta_pp": -0.035
+    }
+   ],
+   "min_sep": 0.31,
+   "min_sep_gain": 0.001,
+   "min_sea_dist": 54.2,
+   "max_clip_hi": 0.01292,
+   "max_clip_lo": 0.00011,
+   "max_clip_hi_delta_pp": 0.022,
+   "max_clip_lo_delta_pp": 0.009
+  },
+  "roles": {
+   "present": true,
+   "tol": 30,
+   "colors": {
+    "red": "#E53935",
+    "gold": "#FFD54F",
+    "cyan": "#35D0E8"
+   },
+   "rows": [
+    {
+     "role": "red",
+     "where": "fall ring",
+     "cut": 1,
+     "t": 4.67,
+     "px": 727158,
+     "hex": "#E53935"
+    },
+    {
+     "role": "gold",
+     "where": "route",
+     "cut": 1,
+     "t": 2.0,
+     "px": 2408,
+     "hex": "#FFD54F"
+    },
+    {
+     "role": "gold",
+     "where": "karaoke",
+     "cut": 1,
+     "t": 2.7,
+     "px": 2366,
+     "hex": "#FFD54F"
+    },
+    {
+     "role": "cyan",
+     "where": "counter 1→46",
+     "cut": 2,
+     "t": 7.4,
+     "px": 205,
+     "hex": "#35D0E8"
+    },
+    {
+     "role": "gold",
+     "where": "route",
+     "cut": 2,
+     "t": 7.93,
+     "px": 954,
+     "hex": "#FFD54F"
+    },
+    {
+     "role": "gold",
+     "where": "karaoke",
+     "cut": 2,
+     "t": 9.47,
+     "px": 969,
+     "hex": "#FFD54F"
+    }
+   ],
+   "ok": 6,
+   "total": 6,
+   "misses": []
+  },
+  "hook": {
+   "present": true,
+   "cut": 1,
+   "stages": 6,
+   "keyframes": [
+    {
+     "t": 0.0,
+     "span": 0.6204
+    },
+    {
+     "t": 0.2,
+     "span": 0.6502
+    },
+    {
+     "t": 1.0,
+     "span": 0.8836
+    },
+    {
+     "t": 2.1,
+     "span": 0.947
+    },
+    {
+     "t": 2.7,
+     "span": 0.9919
+    },
+    {
+     "t": 3.2,
+     "span": 0.9698
+    }
+   ],
+   "steps": [
+    0.0298,
+    0.2334,
+    0.0634,
+    0.0449,
+    0.0221
+   ],
+   "swing": 0.3715,
+   "min_step": 0.0298,
+   "first_sub_s": 0.0,
+   "opening_present": false
+  },
+  "clean": {
+   "present": true,
+   "header": [
+    {
+     "cut": 1,
+     "t": 0.33,
+     "lines": 0,
+     "top": 0.0,
+     "bot": 0.0,
+     "bands": [
+      [
+       237,
+       311
+      ]
+     ]
+    },
+    {
+     "cut": 2,
+     "t": 7.07,
+     "lines": 0,
+     "top": 0.0,
+     "bot": 0.0,
+     "bands": []
+    },
+    {
+     "cut": 2,
+     "t": 7.3,
+     "lines": 0,
+     "top": 0.0,
+     "bot": 0.0,
+     "bands": []
+    }
+   ],
+   "cards": [
+    {
+     "cut": 1,
+     "t": 0.33,
+     "plates": 0,
+     "px": 0
+    },
+    {
+     "cut": 2,
+     "t": 7.07,
+     "plates": 0,
+     "px": 0
+    },
+    {
+     "cut": 2,
+     "t": 7.3,
+     "plates": 0,
+     "px": 0
+    }
+   ],
+   "sub": [
+    {
+     "cut": 1,
+     "t": 0.33,
+     "top": 1448,
+     "bot": 1495,
+     "contrast": 13.86
+    },
+    {
+     "cut": 2,
+     "t": 7.07,
+     "top": 1448,
+     "bot": 1495,
+     "contrast": 14.68
+    },
+    {
+     "cut": 2,
+     "t": 7.3,
+     "top": 1448,
+     "bot": 1495,
+     "contrast": 14.74
+    }
+   ],
+   "territory": {
+    "1": {
+     "present": true,
+     "count": 3,
+     "items": [
+      {
+       "role": "empire",
+       "polity": "Neo-Assyrian Empire",
+       "fill_frac": 0.1059,
+       "rings": 2,
+       "pts": 107,
+       "fill_hex": "#EC6828",
+       "line_hex": "#FFB06C"
+      },
+      {
+       "role": "israel",
+       "polity": "Kingdom of Israel",
+       "fill_frac": 0.0028,
+       "rings": 1,
+       "pts": 31,
+       "fill_hex": "#FFBC42",
+       "line_hex": "#FFE89A"
+      },
+      {
+       "role": "judah",
+       "polity": "Kingdom of Judah",
+       "fill_frac": 0.0009,
+       "rings": 1,
+       "pts": 21,
+       "fill_hex": "#12BCEA",
+       "line_hex": "#B0F8FF"
+      }
+     ],
+     "fill_frac": 0.1096,
+     "area_km2": 497482
+    },
+    "2": {
+     "present": true,
+     "count": 2,
+     "items": [
+      {
+       "role": "empire",
+       "polity": "Neo-Assyrian Empire",
+       "fill_frac": 0.0589,
+       "rings": 2,
+       "pts": 107,
+       "fill_hex": "#EC6828",
+       "line_hex": "#FFB06C"
+      },
+      {
+       "role": "judah",
+       "polity": "Kingdom of Judah",
+       "fill_frac": 0.0128,
+       "rings": 1,
+       "pts": 21,
+       "fill_hex": "#12BCEA",
+       "line_hex": "#B0F8FF"
+      }
+     ],
+     "fill_frac": 0.0717,
+     "area_km2": 484067
+    }
+   },
+   "territory_missing": [],
+   "header_max_lines": 0,
+   "header_top": 0.0,
+   "card_max_px": 0,
+   "sub_top": 1448,
+   "sub_bot": 1495,
+   "sub_contrast_min": 13.86,
+   "terr_fill_min": 0.0717,
+   "terr_count": 2,
+   "mode": "video"
+  }
+ },
+ "p1_ggt": {
+  "jobs": [
+   {
+    "cut": 1,
+    "kind": "label",
+    "t": 1.81,
+    "text": "860 KM",
+    "ink": 16172,
+    "ok": true,
+    "contrast": 11.06,
+    "contrast_terrain": 2.45,
+    "rect": [
+     251.5,
+     876.3,
+     686.5,
+     969.9
+    ],
+    "note": "크림 잉크 + 먹 스트로크 판독 실측 (스트로크 대비 / 지형 대비)"
+   },
+   {
+    "cut": 1,
+    "kind": "tip",
+    "t": 2.18,
+    "text": "arrowhead glow",
+    "radius_px": 2416,
+    "ok": true,
+    "note": "화살촉 글로우 ON/OFF 차이 면적(90px disc) — 다른 모든 요소는 상쇄"
+   },
+   {
+    "cut": 2,
+    "kind": "label",
+    "t": 7.625,
+    "text": "45 KM",
+    "ink": 5958,
+    "ok": true,
+    "contrast": 10.75,
+    "contrast_terrain": 4.09,
+    "rect": [
+     256.1,
+     852.2,
+     739.9,
+     945.8
+    ],
+    "note": "크림 잉크 + 먹 스트로크 판독 실측 (스트로크 대비 / 지형 대비)"
+   },
+   {
+    "cut": 2,
+    "kind": "tip",
+    "t": 8.13,
+    "text": "arrowhead glow",
+    "radius_px": 2502,
+    "ok": true,
+    "note": "화살촉 글로우 ON/OFF 차이 면적(90px disc) — 다른 모든 요소는 상쇄"
+   }
+  ],
+  "ok": 4,
+  "total": 4,
+  "labels": [
+   {
+    "cut": 1,
+    "kind": "label",
+    "t": 1.81,
+    "text": "860 KM",
+    "ink": 16172,
+    "ok": true,
+    "contrast": 11.06,
+    "contrast_terrain": 2.45,
+    "rect": [
+     251.5,
+     876.3,
+     686.5,
+     969.9
+    ],
+    "note": "크림 잉크 + 먹 스트로크 판독 실측 (스트로크 대비 / 지형 대비)"
+   },
+   {
+    "cut": 2,
+    "kind": "label",
+    "t": 7.625,
+    "text": "45 KM",
+    "ink": 5958,
+    "ok": true,
+    "contrast": 10.75,
+    "contrast_terrain": 4.09,
+    "rect": [
+     256.1,
+     852.2,
+     739.9,
+     945.8
+    ],
+    "note": "크림 잉크 + 먹 스트로크 판독 실측 (스트로크 대비 / 지형 대비)"
+   }
+  ],
+  "tips": [
+   {
+    "cut": 1,
+    "kind": "tip",
+    "t": 2.18,
+    "text": "arrowhead glow",
+    "radius_px": 2416,
+    "ok": true,
+    "note": "화살촉 글로우 ON/OFF 차이 면적(90px disc) — 다른 모든 요소는 상쇄"
+   },
+   {
+    "cut": 2,
+    "kind": "tip",
+    "t": 8.13,
+    "text": "arrowhead glow",
+    "radius_px": 2502,
+    "ok": true,
+    "note": "화살촉 글로우 ON/OFF 차이 면적(90px disc) — 다른 모든 요소는 상쇄"
+   }
+  ],
+  "strikes": [],
+  "grain": {
+   "present": true,
+   "cut": 1,
+   "t": 1.4,
+   "mad_pct": 0.19,
+   "strength": 0.004,
+   "ok": true,
+   "note": "지도 판 그레인 ON/OFF 차이 평균절대값 ÷ 평균 밝기 (상대 진폭 %, 자막·UI 얹기 전)"
+  }
+ },
+ "ggt": {
+  "cuts": [
+   {
+    "n": 1,
+    "sub_size": 40.0,
+    "sub_top": 1452.0,
+    "sub_bottom": 1514.0,
+    "sub_w": 850.5,
+    "sub_words_max": 6,
+    "chunks": 4,
+    "sub_overlap_frames": 0,
+    "header_ink_px": 0,
+    "units": 1,
+    "units_drawn": 0
+   },
+   {
+    "n": 2,
+    "sub_size": 40.0,
+    "sub_top": 1452.0,
+    "sub_bottom": 1514.0,
+    "sub_w": 670.3,
+    "sub_words_max": 5,
+    "chunks": 3,
+    "sub_overlap_frames": 0,
+    "header_ink_px": 0,
+    "units": 1,
+    "units_drawn": 0
+   },
+   {
+    "n": 3,
+    "sub_size": 40.0,
+    "sub_top": 1452.0,
+    "sub_bottom": 1514.0,
+    "sub_w": 697.2,
+    "sub_words_max": 6,
+    "chunks": 3,
+    "sub_overlap_frames": 0,
+    "header_ink_px": 0,
+    "units": 1,
+    "units_drawn": 0
+   },
+   {
+    "n": 4,
+    "sub_size": 40.0,
+    "sub_top": 1452.0,
+    "sub_bottom": 1514.0,
+    "sub_w": 493.9,
+    "sub_words_max": 4,
+    "chunks": 4,
+    "sub_overlap_frames": 0,
+    "header_ink_px": 0,
+    "units": 1,
+    "units_drawn": 0
+   },
+   {
+    "n": 5,
+    "sub_size": 40.0,
+    "sub_top": 1452.0,
+    "sub_bottom": 1514.0,
+    "sub_w": 577.2,
+    "sub_words_max": 4,
+    "chunks": 4,
+    "sub_overlap_frames": 0,
+    "header_ink_px": 0,
+    "units": 1,
+    "units_drawn": 0
+   },
+   {
+    "n": 6,
+    "sub_size": 40.0,
+    "sub_top": 1452.0,
+    "sub_bottom": 1514.0,
+    "sub_w": 860.0,
+    "sub_words_max": 7,
+    "chunks": 3,
+    "sub_overlap_frames": 0,
+    "header_ink_px": 0,
+    "units": 1,
+    "units_drawn": 0
+   },
+   {
+    "n": 7,
+    "sub_size": 40.0,
+    "sub_top": 1452.0,
+    "sub_bottom": 1514.0,
+    "sub_w": 784.3,
+    "sub_words_max": 6,
+    "chunks": 3,
+    "sub_overlap_frames": 0,
+    "header_ink_px": 0,
+    "units": 1,
+    "units_drawn": 0
+   },
+   {
+    "n": 8,
+    "sub_size": 40.0,
+    "sub_top": 1452.0,
+    "sub_bottom": 1514.0,
+    "sub_w": 468.9,
+    "sub_words_max": 5,
+    "chunks": 4,
+    "sub_overlap_frames": 0,
+    "header_ink_px": 0,
+    "units": 1,
+    "units_drawn": 0
+   }
+  ],
+  "frames_checked": 1653,
+  "sub_overlap_frames": 0,
+  "sub_size_set": [
+   40.0
+  ],
+  "sub_top_set": [
+   1452.0
+  ],
+  "sub_w_max": 860.0,
+  "header_ink_px": 0,
+  "units_declared": 8,
+  "units_drawn": 0,
+  "counter_border": {
+   "2": 33.9
+  },
+  "hook": {
+   "present": true,
+   "cut": 1,
+   "until": 3.05,
+   "on_early": true,
+   "off_late": true
+  },
+  "pass_size": true,
+  "pass_top": true,
+  "pass_overlap": true,
+  "pass_header": true
+ },
+ "empty_frames": {
+  "frames": 300,
+  "empty": 0
+ },
+ "strip": {
+  "frames": 21,
+  "sheet": "/workspace/downloads/flipcut_ggt_1to1_10s_strip.png",
+  "size": [
+   1906,
+   1918
+  ],
+  "confirm": {
+   "cut": 4,
+   "t": 22.0,
+   "scene": "map",
+   "composite": true
+  }
+ },
+ "motion_sheet": {
+  "cells": 8,
+  "fx_in_film": [
+   "fx_prayer_pillar_beam",
+   "fx_scroll_callout",
+   "fx_day_night_dawn"
+  ],
+  "sheet": "/workspace/downloads/flipcut_ggt_1to1_10s_motion_sheet.png",
+  "size": [
+   1620,
+   1008
+  ]
+ },
+ "subtitle": {
+  "band": [
+   1240.0,
+   1308.0
+  ],
+  "size": 40.0,
+  "max_width": 860.0,
+  "max_words_per_line": 7,
+  "chunks_total": 28,
+  "geometry": {
+   "per_cut": [
+    {
+     "cut": 1,
+     "size": 40.0,
+     "top": 1452.0,
+     "base_y": 1480.0,
+     "caph": 28.0,
+     "width": 850.5,
+     "chunks": 4,
+     "max_words": 6,
+     "split": 0,
+     "band": [
+      1452.0,
+      1514.0
+     ]
+    },
+    {
+     "cut": 2,
+     "size": 40.0,
+     "top": 1452.0,
+     "base_y": 1480.0,
+     "caph": 28.0,
+     "width": 670.3,
+     "chunks": 3,
+     "max_words": 5,
+     "split": 0,
+     "band": [
+      1452.0,
+      1514.0
+     ]
+    },
+    {
+     "cut": 3,
+     "size": 40.0,
+     "top": 1452.0,
+     "base_y": 1480.0,
+     "caph": 28.0,
+     "width": 697.2,
+     "chunks": 3,
+     "max_words": 6,
+     "split": 0,
+     "band": [
+      1452.0,
+      1514.0
+     ]
+    },
+    {
+     "cut": 4,
+     "size": 40.0,
+     "top": 1452.0,
+     "base_y": 1480.0,
+     "caph": 28.0,
+     "width": 493.9,
+     "chunks": 4,
+     "max_words": 4,
+     "split": 0,
+     "band": [
+      1452.0,
+      1514.0
+     ]
+    },
+    {
+     "cut": 5,
+     "size": 40.0,
+     "top": 1452.0,
+     "base_y": 1480.0,
+     "caph": 28.0,
+     "width": 577.2,
+     "chunks": 4,
+     "max_words": 4,
+     "split": 0,
+     "band": [
+      1452.0,
+      1514.0
+     ]
+    },
+    {
+     "cut": 6,
+     "size": 40.0,
+     "top": 1452.0,
+     "base_y": 1480.0,
+     "caph": 28.0,
+     "width": 860.0,
+     "chunks": 3,
+     "max_words": 7,
+     "split": 0,
+     "band": [
+      1452.0,
+      1514.0
+     ]
+    },
+    {
+     "cut": 7,
+     "size": 40.0,
+     "top": 1452.0,
+     "base_y": 1480.0,
+     "caph": 28.0,
+     "width": 784.3,
+     "chunks": 3,
+     "max_words": 6,
+     "split": 0,
+     "band": [
+      1452.0,
+      1514.0
+     ]
+    },
+    {
+     "cut": 8,
+     "size": 40.0,
+     "top": 1452.0,
+     "base_y": 1480.0,
+     "caph": 28.0,
+     "width": 468.9,
+     "chunks": 4,
+     "max_words": 5,
+     "split": 0,
+     "band": [
+      1452.0,
+      1514.0
+     ]
+    }
+   ],
+   "size_spread": 0.0,
+   "base_y_spread": 0.0,
+   "caph_spread": 0.0,
+   "max_width": 860.0,
+   "over_max_w": 0,
+   "splits": 0
+  },
+  "chunks": [
+   {
+    "cut": 1,
+    "n": 4,
+    "words": 6
+   },
+   {
+    "cut": 2,
+    "n": 3,
+    "words": 5
+   },
+   {
+    "cut": 3,
+    "n": 3,
+    "words": 6
+   },
+   {
+    "cut": 4,
+    "n": 4,
+    "words": 4
+   },
+   {
+    "cut": 5,
+    "n": 4,
+    "words": 4
+   },
+   {
+    "cut": 6,
+    "n": 3,
+    "words": 7
+   },
+   {
+    "cut": 7,
+    "n": 3,
+    "words": 6
+   },
+   {
+    "cut": 8,
+    "n": 4,
+    "words": 5
+   }
+  ],
+  "align": [
+   {
+    "cut": 1,
+    "mode": "?"
+   },
+   {
+    "cut": 2,
+    "mode": "?"
+   },
+   {
+    "cut": 3,
+    "mode": "?"
+   },
+   {
+    "cut": 4,
+    "mode": "?"
+   },
+   {
+    "cut": 5,
+    "mode": "?"
+   },
+   {
+    "cut": 6,
+    "mode": "?"
+   },
+   {
+    "cut": 7,
+    "mode": "?"
+   },
+   {
+    "cut": 8,
+    "mode": "?"
+   }
+  ],
+  "sync": {
+   "mode": "block",
+   "cuts": 2,
+   "ok": 2,
+   "ratio": 1.0,
+   "max_offset_frames": 0,
+   "contrast_min": 6.73,
+   "per_cut": {
+    "1": {
+     "onset": 3457,
+     "mid": 2980,
+     "contrast": 6.73,
+     "late": 1792,
+     "kinds": [
+      "onset",
+      "mid",
+      "late"
+     ],
+     "ok": true
+    },
+    "2": {
+     "before": 0,
+     "onset": 3926,
+     "mid": 5703,
+     "contrast": 13.34,
+     "kinds": [
+      "before",
+      "onset",
+      "mid"
+     ],
+     "ok": true
+    }
+   },
+   "samples": [
+    {
+     "cut": 1,
+     "kind": "onset",
+     "t": 0.033,
+     "ink_px": 3457
+    },
+    {
+     "cut": 1,
+     "kind": "mid",
+     "t": 2.7,
+     "ink_px": 2980,
+     "contrast": 6.73
+    },
+    {
+     "cut": 1,
+     "kind": "late",
+     "t": 5.3,
+     "ink_px": 1792
+    },
+    {
+     "cut": 2,
+     "kind": "before",
+     "t": 6.667,
+     "ink_px": 0
+    },
+    {
+     "cut": 2,
+     "kind": "onset",
+     "t": 6.733,
+     "ink_px": 3926
+    },
+    {
+     "cut": 2,
+     "kind": "mid",
+     "t": 9.467,
+     "ink_px": 5703,
+     "contrast": 13.34
+    }
+   ]
+  },
+  "word_reveal": {
+   "words": 21,
+   "ok": 0,
+   "ratio": 0.0,
+   "per_word": [
+    {
+     "cut": 1,
+     "word": "In",
+     "t": 0.0,
+     "gold": 0
+    },
+    {
+     "cut": 1,
+     "word": "722",
+     "t": 0.2,
+     "gold": 0
+    },
+    {
+     "cut": 1,
+     "word": "BC",
+     "t": 1.1,
+     "gold": 0
+    },
+    {
+     "cut": 1,
+     "word": "Assyria",
+     "t": 1.57,
+     "gold": 0
+    },
+    {
+     "cut": 1,
+     "word": "takes",
+     "t": 2.26,
+     "gold": 0
+    },
+    {
+     "cut": 1,
+     "word": "Samaria",
+     "t": 2.58,
+     "gold": 0
+    },
+    {
+     "cut": 1,
+     "word": "The",
+     "t": 3.33,
+     "gold": 0
+    },
+    {
+     "cut": 1,
+     "word": "northern",
+     "t": 3.49,
+     "gold": 0
+    },
+    {
+     "cut": 1,
+     "word": "kingdom",
+     "t": 3.9,
+     "gold": 0
+    },
+    {
+     "cut": 1,
+     "word": "leaves",
+     "t": 4.28,
+     "gold": 0
+    },
+    {
+     "cut": 1,
+     "word": "the",
+     "t": 4.54,
+     "gold": 0
+    },
+    {
+     "cut": 1,
+     "word": "map",
+     "t": 4.63,
+     "gold": 0
+    },
+    {
+     "cut": 1,
+     "word": "for",
+     "t": 5.06,
+     "gold": 0
+    },
+    {
+     "cut": 1,
+     "word": "good",
+     "t": 5.24,
+     "gold": 0
+    },
+    {
+     "cut": 2,
+     "word": "In",
+     "t": 6.7,
+     "gold": 0
+    },
+    {
+     "cut": 2,
+     "word": "701",
+     "t": 6.9,
+     "gold": 0
+    },
+    {
+     "cut": 2,
+     "word": "his",
+     "t": 7.86,
+     "gold": 0
+    },
+    {
+     "cut": 2,
+     "word": "successor",
+     "t": 8.18,
+     "gold": 0
+    },
+    {
+     "cut": 2,
+     "word": "takes",
+     "t": 8.83,
+     "gold": 0
+    },
+    {
+     "cut": 2,
+     "word": "forty-six",
+     "t": 9.17,
+     "gold": 0
+    },
+    {
+     "cut": 2,
+     "word": "walled",
+     "t": 9.86,
+     "gold": 0
+    }
+   ]
+  },
+  "overlap": {
+   "frames": 1653,
+   "overlap_frames": 0,
+   "max_chunks": 1,
+   "chunk_switches": 27,
+   "examples": []
+  }
+ },
+ "crossings": {
+  "frames": 300,
+  "count": 0,
+  "examples": []
+ },
+ "bottom": {
+  "render_frame_delta_max": 0,
+  "below_rects": 0,
+  "decoded": {
+   "samples": [
+    {
+     "t": 1.0,
+     "cut": 1,
+     "mean_abs": 2.89,
+     "max_abs": 61.0
+    },
+    {
+     "t": 8.5,
+     "cut": 2,
+     "mean_abs": 1.86,
+     "max_abs": 43.0
+    }
+   ],
+   "band": [
+    1580.0,
+    1920
+   ],
+   "max_mean": 2.89
+  }
+ },
+ "stillness": {
+  "frames": 300,
+  "min_diff": 0.0685,
+  "median_diff": 2.965,
+  "mean_diff": 3.783,
+  "freeze_frames": 0,
+  "static_frames": 0,
+  "max_static_run_s": 0.0,
+  "min_moved_pct": 5.3434,
+  "cut_boundary_diffs": [
+   5.91
+  ]
+ },
+ "audio": {
+  "lufs": -14.0,
+  "true_peak": -2.8,
+  "lra": 2.9,
+  "out_lufs": -14.0,
+  "out_true_peak": -2.8,
+  "out_lra": 2.8
+ },
+ "render_mode": "map_only",
+ "map_only": {
+  "cuts": [
+   3,
+   5,
+   6
+  ],
+  "vignette_cuts_left": 0,
+  "room_backdrops_used": 0
+ },
+ "units": {
+  "base_h": 196.0,
+  "halo": "luma-adaptive",
+  "min_scale": 0.7,
+  "min_h_px": 137.2,
+  "min_h_px_any": 137.2,
+  "measured_h_px": 0,
+  "min_h_pct": 7.15,
+  "min_luma_delta": 0,
+  "per_cut": {},
+  "luma_by_cut": {}
+ },
+ "beats": {
+  "per_cut": {
+   "1": 3,
+   "2": 2,
+   "3": 2,
+   "4": 3,
+   "5": 2,
+   "6": 4,
+   "7": 3,
+   "8": 3
+  },
+  "total": 22,
+  "min_gap": 1.05
+ },
+ "labels": {
+  "labels": 2,
+  "min_ratio": 6.69,
+  "ok": 2,
+  "items": [
+   {
+    "cut": 1,
+    "label": "NINEVEH",
+    "ratio": 6.69,
+    "t": 4.03
+   },
+   {
+    "cut": 1,
+    "label": "SAMARIA",
+    "ratio": 7.46,
+    "t": 4.03
+   }
+  ]
+ },
+ "unit_motion": {
+  "max_tilt": 0.0,
+  "bounce_pp": 0.0,
+  "squash_sx": 1.0,
+  "squash_sy": 1.0,
+  "pop_from": 1.0,
+  "pop_over": 1.0,
+  "land_from": 1.0,
+  "dust_max": 0.0,
+  "ring_max": 0.0,
+  "scale_min": 1.0,
+  "scale_max": 1.0,
+  "fade_half": 0.133,
+  "fade_full": 0.267,
+  "slide_mid": 0.0,
+  "slide_end": 0.0,
+  "cuts": 8,
+  "units": 8
+ },
+ "unit_shadow": {
+  "samples": 40,
+  "below_px_max": 0,
+  "lowest_px_max": -1,
+  "h_spread": 0.0,
+  "w_spread": 0.0,
+  "h_px": 156.7,
+  "rows": [
+   {
+    "cut": 1,
+    "t": 0.06,
+    "below_px": 0,
+    "lowest_px": -1,
+    "h_px": 156.7,
+    "w_px": 135.3,
+    "alpha": 0.145
+   },
+   {
+    "cut": 1,
+    "t": 0.12,
+    "below_px": 0,
+    "lowest_px": -1,
+    "h_px": 156.7,
+    "w_px": 135.3,
+    "alpha": 0.47
+   },
+   {
+    "cut": 1,
+    "t": 0.25,
+    "below_px": 0,
+    "lowest_px": -1,
+    "h_px": 156.7,
+    "w_px": 135.3,
+    "alpha": 1.0
+   },
+   {
+    "cut": 1,
+    "t": 0.6,
+    "below_px": 0,
+    "lowest_px": -1,
+    "h_px": 156.7,
+    "w_px": 135.3,
+    "alpha": 1.0
+   },
+   {
+    "cut": 1,
+    "t": 1.4,
+    "below_px": 0,
+    "lowest_px": -1,
+    "h_px": 156.7,
+    "w_px": 135.3,
+    "alpha": 1.0
+   },
+   {
+    "cut": 2,
+    "t": 0.06,
+    "below_px": 0,
+    "lowest_px": -1,
+    "h_px": 137.3,
+    "w_px": 118.7,
+    "alpha": 0.145
+   },
+   {
+    "cut": 2,
+    "t": 0.12,
+    "below_px": 0,
+    "lowest_px": -1,
+    "h_px": 137.3,
+    "w_px": 118.7,
+    "alpha": 0.47
+   },
+   {
+    "cut": 2,
+    "t": 0.25,
+    "below_px": 0,
+    "lowest_px": -1,
+    "h_px": 137.3,
+    "w_px": 118.7,
+    "alpha": 1.0
+   },
+   {
+    "cut": 2,
+    "t": 0.6,
+    "below_px": 0,
+    "lowest_px": -1,
+    "h_px": 137.3,
+    "w_px": 118.7,
+    "alpha": 1.0
+   },
+   {
+    "cut": 2,
+    "t": 1.4,
+    "below_px": 0,
+    "lowest_px": -1,
+    "h_px": 137.3,
+    "w_px": 118.7,
+    "alpha": 1.0
+   },
+   {
+    "cut": 3,
+    "t": 0.06,
+    "below_px": 0,
+    "lowest_px": -1,
+    "h_px": 186.0,
+    "w_px": 161.3,
+    "alpha": 0.145
+   },
+   {
+    "cut": 3,
+    "t": 0.12,
+    "below_px": 0,
+    "lowest_px": -1,
+    "h_px": 186.0,
+    "w_px": 161.3,
+    "alpha": 0.47
+   },
+   {
+    "cut": 3,
+    "t": 0.25,
+    "below_px": 0,
+    "lowest_px": -1,
+    "h_px": 186.0,
+    "w_px": 161.3,
+    "alpha": 1.0
+   },
+   {
+    "cut": 3,
+    "t": 0.6,
+    "below_px": 0,
+    "lowest_px": -1,
+    "h_px": 186.0,
+    "w_px": 161.3,
+    "alpha": 1.0
+   },
+   {
+    "cut": 3,
+    "t": 1.4,
+    "below_px": 0,
+    "lowest_px": -1,
+    "h_px": 186.0,
+    "w_px": 161.3,
+    "alpha": 1.0
+   },
+   {
+    "cut": 4,
+    "t": 0.06,
+    "below_px": 0,
+    "lowest_px": -1,
+    "h_px": 146.7,
+    "w_px": 127.3,
+    "alpha": 0.145
+   },
+   {
+    "cut": 4,
+    "t": 0.12,
+    "below_px": 0,
+    "lowest_px": -1,
+    "h_px": 146.7,
+    "w_px": 127.3,
+    "alpha": 0.47
+   },
+   {
+    "cut": 4,
+    "t": 0.25,
+    "below_px": 0,
+    "lowest_px": -1,
+    "h_px": 146.7,
+    "w_px": 127.3,
+    "alpha": 1.0
+   },
+   {
+    "cut": 4,
+    "t": 0.6,
+    "below_px": 0,
+    "lowest_px": -1,
+    "h_px": 146.7,
+    "w_px": 127.3,
+    "alpha": 1.0
+   },
+   {
+    "cut": 4,
+    "t": 1.4,
+    "below_px": 0,
+    "lowest_px": -1,
+    "h_px": 146.7,
+    "w_px": 127.3,
+    "alpha": 1.0
+   },
+   {
+    "cut": 5,
+    "t": 0.06,
+    "below_px": 0,
+    "lowest_px": -1,
+    "h_px": 108.0,
+    "w_px": 41.3,
+    "alpha": 0.145
+   },
+   {
+    "cut": 5,
+    "t": 0.12,
+    "below_px": 0,
+    "lowest_px": -1,
+    "h_px": 108.0,
+    "w_px": 41.3,
+    "alpha": 0.47
+   },
+   {
+    "cut": 5,
+    "t": 0.25,
+    "below_px": 0,
+    "lowest_px": -1,
+    "h_px": 108.0,
+    "w_px": 41.3,
+    "alpha": 1.0
+   },
+   {
+    "cut": 5,
+    "t": 0.6,
+    "below_px": 0,
+    "lowest_px": -1,
+    "h_px": 108.0,
+    "w_px": 41.3,
+    "alpha": 1.0
+   },
+   {
+    "cut": 5,
+    "t": 1.4,
+    "below_px": 0,
+    "lowest_px": -1,
+    "h_px": 108.0,
+    "w_px": 41.3,
+    "alpha": 1.0
+   },
+   {
+    "cut": 6,
+    "t": 0.06,
+    "below_px": 0,
+    "lowest_px": -1,
+    "h_px": 102.0,
+    "w_px": 88.0,
+    "alpha": 0.145
+   },
+   {
+    "cut": 6,
+    "t": 0.12,
+    "below_px": 0,
+    "lowest_px": -1,
+    "h_px": 102.0,
+    "w_px": 88.0,
+    "alpha": 0.47
+   },
+   {
+    "cut": 6,
+    "t": 0.25,
+    "below_px": 0,
+    "lowest_px": -1,
+    "h_px": 102.0,
+    "w_px": 88.0,
+    "alpha": 1.0
+   },
+   {
+    "cut": 6,
+    "t": 0.6,
+    "below_px": 0,
+    "lowest_px": -1,
+    "h_px": 102.0,
+    "w_px": 88.0,
+    "alpha": 1.0
+   },
+   {
+    "cut": 6,
+    "t": 1.4,
+    "below_px": 0,
+    "lowest_px": -1,
+    "h_px": 102.0,
+    "w_px": 88.0,
+    "alpha": 1.0
+   },
+   {
+    "cut": 7,
+    "t": 0.06,
+    "below_px": 0,
+    "lowest_px": -1,
+    "h_px": 117.3,
+    "w_px": 102.0,
+    "alpha": 0.145
+   },
+   {
+    "cut": 7,
+    "t": 0.12,
+    "below_px": 0,
+    "lowest_px": -1,
+    "h_px": 117.3,
+    "w_px": 102.0,
+    "alpha": 0.47
+   },
+   {
+    "cut": 7,
+    "t": 0.25,
+    "below_px": 0,
+    "lowest_px": -1,
+    "h_px": 117.3,
+    "w_px": 102.0,
+    "alpha": 1.0
+   },
+   {
+    "cut": 7,
+    "t": 0.6,
+    "below_px": 0,
+    "lowest_px": -1,
+    "h_px": 117.3,
+    "w_px": 102.0,
+    "alpha": 1.0
+   },
+   {
+    "cut": 7,
+    "t": 1.4,
+    "below_px": 0,
+    "lowest_px": -1,
+    "h_px": 117.3,
+    "w_px": 102.0,
+    "alpha": 1.0
+   },
+   {
+    "cut": 8,
+    "t": 0.06,
+    "below_px": 0,
+    "lowest_px": -1,
+    "h_px": 108.0,
+    "w_px": 93.3,
+    "alpha": 0.145
+   },
+   {
+    "cut": 8,
+    "t": 0.12,
+    "below_px": 0,
+    "lowest_px": -1,
+    "h_px": 108.0,
+    "w_px": 93.3,
+    "alpha": 0.47
+   },
+   {
+    "cut": 8,
+    "t": 0.25,
+    "below_px": 0,
+    "lowest_px": -1,
+    "h_px": 108.0,
+    "w_px": 93.3,
+    "alpha": 1.0
+   },
+   {
+    "cut": 8,
+    "t": 0.6,
+    "below_px": 0,
+    "lowest_px": -1,
+    "h_px": 108.0,
+    "w_px": 93.3,
+    "alpha": 1.0
+   },
+   {
+    "cut": 8,
+    "t": 1.4,
+    "below_px": 0,
+    "lowest_px": -1,
+    "h_px": 108.0,
+    "w_px": 93.3,
+    "alpha": 1.0
+   }
+  ]
+ },
+ "cut_entry": {
+  "per_cut": [
+   {
+    "cut": 1,
+    "first_sub": 0.0,
+    "first_unit": 0.033
+   },
+   {
+    "cut": 2,
+    "first_sub": 0.2,
+    "first_unit": 0.033
+   },
+   {
+    "cut": 3,
+    "first_sub": 0.2,
+    "first_unit": 0.033
+   },
+   {
+    "cut": 4,
+    "first_sub": 0.2,
+    "first_unit": 0.033
+   },
+   {
+    "cut": 5,
+    "first_sub": 0.2,
+    "first_unit": 0.033
+   },
+   {
+    "cut": 6,
+    "first_sub": 0.2,
+    "first_unit": 0.033
+   },
+   {
+    "cut": 7,
+    "first_sub": 0.2,
+    "first_unit": 0.033
+   },
+   {
+    "cut": 8,
+    "first_sub": 0.2,
+    "first_unit": 0.033
+   }
+  ],
+  "max_sub_after_entry": 0.2,
+  "max_unit_entry": 0.033,
+  "first_cut_sub": 0.0
+ },
+ "sfx_alignment": {
+  "max_lag": 0,
+  "count": 0
+ },
+ "transitions": {
+  "seconds": 0.34,
+  "cuts": 7
+ },
+ "elapsed_s": 77.8,
+ "gates": {
+  "gates": [
+   {
+    "gate": "정지(동일) 프레임",
+    "value": 0,
+    "target": "0",
+    "pass_": true,
+    "note": "연속 디코드 프레임 완전 중복 0 (등속 크리프 + 필름 그레인)"
+   },
+   {
+    "gate": "최장 정체 구간",
+    "value": "0.00s",
+    "target": "≤ 2.0s",
+    "pass_": true,
+    "note": "2 % 미만 변화 구간 — 비트·자막 단어가 그 안에 화면을 바꾼다"
+   },
+   {
+    "gate": "컷 경계 카메라 점프",
+    "value": "max 5.91 (Δ중앙값 2.965 × 1.99)",
+    "target": "디졸브로 흘러 단일 프레임 스파이크 없음",
+    "pass_": true,
+    "note": "전환 0.34s 크로스디졸브 + 줌 스루 · 경계 프레임 차이 최대 5.91"
+   },
+   {
+    "gate": "자막 폰트 크기",
+    "value": "40px",
+    "target": "37~43px (GGT 문장형)",
+    "pass_": true,
+    "note": "실제 GGT 자막 환산값 — 한 줄 문장, 가벼운 흰 산세리프"
+   },
+   {
+    "gate": "자막 전 컷 고정 크기",
+    "value": "40.0px × 8컷 · 편차 0.00px",
+    "target": "40px 고정 · 편차 0.00px",
+    "pass_": true,
+    "note": "컷별 축소(_fit_size) 폐지 — SUB_SIZE 하나"
+   },
+   {
+    "gate": "자막 전 컷 고정 y",
+    "value": "base_y 1480.0px · 편차 0.00px (caph 편차 0.00)",
+    "target": "편차 0.00px",
+    "pass_": true,
+    "note": "SUB_CAP_TOP + 고정 caph — 팝·현재단어 확대(크기 변화)도 꺼서 asc_px 흔들림 0"
+   },
+   {
+    "gate": "자막 구문 폭",
+    "value": "최대 860px (한도 920 · 초과 0건 · 분할 0회)",
+    "target": "≤ 920px",
+    "pass_": true,
+    "note": "폰트를 줄이지 않고 920px 초과 구문을 2~3 단어로 자동 분할"
+   },
+   {
+    "gate": "자막 단어/구문",
+    "value": "7 단어 최대 (구문 28개)",
+    "target": "2~7 단어 (문장형)",
+    "pass_": true,
+    "note": "GGT 는 5~7 단어 문장 구문 — 3단어 카라오케 금지"
+   },
+   {
+    "gate": "자막 대비비",
+    "value": "6.7:1",
+    "target": "≥ 4.5:1",
+    "pass_": true,
+    "note": "알약 없음 — 스트로크 5px 가 만든 잉크 대비 실측(WCAG)"
+   },
+   {
+    "gate": "자막 y≥1580 침범",
+    "value": "0건",
+    "target": "0",
+    "pass_": true,
+    "note": ""
+   },
+   {
+    "gate": "자막 싱크 오차",
+    "value": "0 프레임",
+    "target": "0 프레임",
+    "pass_": true,
+    "note": "낭독 시작 프레임 = 자막 점등 프레임"
+   },
+   {
+    "gate": "자막 동시 2구문",
+    "value": "0 프레임 / 1653 (최대 1구문)",
+    "target": "0 프레임",
+    "pass_": true,
+    "note": "하드 스왑 — 전편 1653프레임 실측 · 구문 전환 27회"
+   },
+   {
+    "gate": "유닛·라벨·자막 교차",
+    "value": "0건",
+    "target": "0",
+    "pass_": true,
+    "note": "전 프레임 300장 · 유닛↔지명은 10px 여유까지 위반"
+   },
+   {
+    "gate": "컷 진입 자막",
+    "value": "이어지는 컷 최대 0.20s · 첫 컷 0.00s",
+    "target": "≤ 0.20s",
+    "pass_": true,
+    "note": "컷 전환 직후 무자막 공백 제거 (0.8s → 0.2s)"
+   },
+   {
+    "gate": "컷 진입 유닛",
+    "value": "최대 0.03s",
+    "target": "≤ 0.25s",
+    "pass_": true,
+    "note": "UNIT_M0 0.00 — 유닛이 컷 시작과 함께 알파로 등장(0.25s 완료)"
+   },
+   {
+    "gate": "P0① 블룸 강도",
+    "value": "화면 평균 +0.49% · 국소 최대 +17.6%",
+    "target": "평균 +0.05~6 % · 국소 ≤ +45 %",
+    "pass_": true,
+    "note": "얇고 밝은 구조(국경·경로·숫자)만 1패스 screen"
+   },
+   {
+    "gate": "P0① 비네트",
+    "value": "모서리 ×0.960",
+    "target": "0.82~0.98",
+    "pass_": true,
+    "note": "가장자리만 부드럽게 — 중앙 무영향"
+   },
+   {
+    "gate": "P0① 글자·지형 선명도",
+    "value": "기울기 에너지 ×0.933 (모듈 내부)",
+    "target": "≥ ×0.92",
+    "pass_": true,
+    "note": "screen 은 로컬 대비를 (1−b)만큼 낮춘다 — 블룸 최대 +13 % 에서 6 % 감소는 규격 내 · 인코드 후 ×0.82"
+   },
+   {
+    "gate": "P0① 자막 밴드 블룸",
+    "value": "0.00%",
+    "target": "≤ 0.5 %",
+    "pass_": true,
+    "note": "카라오케 글자는 블룸 제외 (선명도·싱크QC 보호)"
+   },
+   {
+    "gate": "P0② 바다/육지 Δluma",
+    "value": "0.310 (+0.001)",
+    "target": "≥ 0.10 · 그레이딩으로 증가",
+    "pass_": true,
+    "note": "짙은 청록 바다 vs 저채도 육지 (괄호 = 그레이딩 전 대비 증가분)"
+   },
+   {
+    "gate": "P0② 바다 색 #00394D",
+    "value": "거리 54.2",
+    "target": "≤ 70",
+    "pass_": true,
+    "note": ""
+   },
+   {
+    "gate": "P0② 하이라이트 클리핑",
+    "value": "1.29% (전 +0.022%p)",
+    "target": "증가 ≤ 0.05%p · 절대 ≤ 1.5%",
+    "pass_": true,
+    "note": "플레이트 베이스라인 유지 — 그레이딩이 날리지 않는다"
+   },
+   {
+    "gate": "P0② 섀도 클리핑",
+    "value": "0.01% (전 +0.009%p)",
+    "target": "증가 ≤ 0.05%p · 절대 ≤ 1%",
+    "pass_": true,
+    "note": ""
+   },
+   {
+    "gate": "P0③ 3색 역할",
+    "value": "6/6 자리",
+    "target": "전 자리",
+    "pass_": true,
+    "note": "빨강=위험/함락 · 금빛=경로·카라오케 · 시안=수치"
+   },
+   {
+    "gate": "GGT 0~3초 다단 줌",
+    "value": "6단 · 스윙 37% (단별 3%, 23%, 6%, 4%, 2%)",
+    "target": "≥ 4단 · 스윙 ≥ 20%",
+    "pass_": true,
+    "note": "0.2s → 1.0s → 2.1s → 2.7s — 로그 스케일 Catmull-Rom 이라 단 경계에서 멈지 않는다"
+   },
+   {
+    "gate": "P0④ 첫 어절 자막",
+    "value": "0.00s",
+    "target": "≤ 0.10s",
+    "pass_": true,
+    "note": "0.0초부터 박스 없는 어절 자막"
+   },
+   {
+    "gate": "GGT 상단 고정 헤더",
+    "value": "0줄",
+    "target": "0줄",
+    "pass_": true,
+    "note": "상단 헤더 타일 미생성 — 0~3초 훅 텍스트가 그 자리를 대신하고 이후 지도가 위까지 열린다"
+   },
+   {
+    "gate": "GGT 자막 밴드",
+    "value": "cap y 1452~1514 (편차 0px) · 디코드 대비 13.9:1",
+    "target": "1452 고정 (편차 0) ~ 1520 이내 · ≥ 4.5:1",
+    "pass_": true,
+    "note": "40px 문장 자막을 실제 GGT 밴드(y 1452)에 전 컷 고정 · 대비는 인코드 MP4 디코드 실측"
+   },
+   {
+    "gate": "영토 채색",
+    "value": "지도 컷 2개 · 최소 면적 7.2% (판)",
+    "target": "전 지도 컷 ≥ 2 %",
+    "pass_": true,
+    "note": "Cliopatria 실폴리곤 채색 + 발광 경계 · 미채색 컷 없음"
+   },
+   {
+    "gate": "P1① 경로 수치 라벨",
+    "value": "2/2 자리 · 최소 잉크 5,958px (860 KM, 45 KM)",
+    "target": "전 자리 ≥ 600px",
+    "pass_": true,
+    "note": "화살표 위 대권 거리 라벨 — 크림 세리프·먹 스트로크 4.2px, 다운로드 프레임에서 잉크 실측"
+   },
+   {
+    "gate": "P1① 경로 라벨 판독",
+    "value": "크림÷먹테두리 10.8:1 · 지형 대비 2.5:1",
+    "target": "크림÷먹테두리 ≥ 5.0:1 · 지형 대비 ≥ 2.0:1",
+    "pass_": true,
+    "note": "GGT: 먹 스트로크 6.4px + 어두운 후광 2겹 — 주황·모래 영토 위에서도 잉크 대비 유지"
+   },
+   {
+    "gate": "P1① 발광 화살촉",
+    "value": "화살촉 글로우 2,416px × 2자리",
+    "target": "≥ 700px (90px disc)",
+    "pass_": true,
+    "note": "화살촉 2겹 글로우 ON/OFF 차이 면적 — 선·촉·X·라벨은 두 렌더에서 상쇄"
+   },
+   {
+    "gate": "P1③ 지도 그레인",
+    "value": "0.19% (MAD)",
+    "target": "0.05~0.60% (GGT: 칙칙함 제거)",
+    "pass_": true,
+    "note": "양피지·필름 그레인 (상수 0.004) — 그레인 ON/OFF 차이 실측, 자막·수치는 그 위에 그려 대비 유지"
+   },
+   {
+    "gate": "GGT 병사 스프라이트",
+    "value": "0개 (선언 8)",
+    "target": "0개 (기본)",
+    "pass_": true,
+    "note": "`--ggt-units` 로만 복원 — 1:1 기본은 지도·그래픽·자막만"
+   },
+   {
+    "gate": "GGT 훅 텍스트 구간",
+    "value": "c1 — 3.05s 이후 소멸",
+    "target": "초반 있음 · 3.05s+ 없음",
+    "pass_": true,
+    "note": "고정 헤더 대신 0~3초만 큰 훅 텍스트 (그 뒤 상단 비우기)"
+   },
+   {
+    "gate": "카운터 ↔ 영토 경계",
+    "value": "최소 거리 33.9px (컷 2)",
+    "target": "교차 0 (여백 ≥ 18px 목표)",
+    "pass_": true,
+    "note": "자리 고르기와 QC 가 같은 폴리곤 거리 함수 — 프레임마다 재측정"
+   },
+   {
+    "gate": "빈 화면(텍스트 0) 프레임",
+    "value": "0 / 300",
+    "target": "0 프레임",
+    "pass_": true,
+    "note": "자막·지명·훅·경로라벨·카운터가 전부 없는 프레임 0 — 화면에 항상 정보가 있다"
+   },
+   {
+    "gate": "라우드니스",
+    "value": "-14.00 LUFS",
+    "target": "−14.0 LUFS (±0.1)",
+    "pass_": true,
+    "note": "최종 MP4 오디오 실측(ebur128)"
+   },
+   {
+    "gate": "트루피크",
+    "value": "-2.8 dBTP",
+    "target": "≤ −1.0 dBTP",
+    "pass_": true,
+    "note": ""
+   },
+   {
+    "gate": "SFX·사건 정합",
+    "value": "0건 lag 0s",
+    "target": "0 s",
+    "pass_": true,
+    "note": "BGM 단독 — 신스 SFX 0건 (기계음 제거, 2026-11-24 지시)"
+   },
+   {
+    "gate": "100% 순수 지도",
+    "value": "컷인 배경 0개",
+    "target": "0",
+    "pass_": true,
+    "note": "컷인 3곳 → 지도 클로즈업"
+   }
+  ],
+  "passed": 41,
+  "total": 41,
+  "all_pass": true
+ }
+}

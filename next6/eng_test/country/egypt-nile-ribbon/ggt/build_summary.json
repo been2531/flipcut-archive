@@ -1,0 +1,73 @@
+{
+ "slug": "egypt-nile-ribbon",
+ "started": "2026-11-05 10:25:54 KST",
+ "stages": {
+  "validate": {
+   "ok": true,
+   "seconds": 0.0,
+   "note": "13 lines, 10 claims, variant=C, type=size, licences ok: 10 files/3 layers/2 credits"
+  },
+  "tts": {
+   "ok": true,
+   "seconds": 0.0,
+   "note": "WER max 0.18"
+  },
+  "check": {
+   "ok": true,
+   "seconds": 10.2,
+   "note": "0 issue(s), 0 blocking"
+  },
+  "render": {
+   "ok": true,
+   "seconds": 218.6,
+   "note": "video.mp4"
+  },
+  "mix": {
+   "ok": true,
+   "seconds": 2.4,
+   "note": "I=-17.0 LUFS TP=-3.0"
+  },
+  "mux": {
+   "ok": true,
+   "seconds": 3.5,
+   "note": "62.81s (range 60-80) streams=['video', 'audio']"
+  },
+  "refgate": {
+   "ok": true,
+   "seconds": 17.8,
+   "note": "{\"cam_moves_per_10s\": 1.75, \"moving_frac\": 0.824, \"zoom_pct_s_median\": 3.73, \"pan_h_s_median\": 0.022, \"longest_no_camera_s\": 2.0, \"longest_no_graphic_s\": 2.0, \"entrances_per_10s\": 3.5, \"mark_share_approx\": 0.5, \"median_offset_ms\": -102}"
+  },
+  "sheet": {
+   "ok": true,
+   "seconds": 4.6,
+   "note": "qc_sheet_egypt-nile-ribbon.jpg (12 frames)"
+  },
+  "layout": {
+   "ok": true,
+   "seconds": 5.3,
+   "note": "ggt/layout.json"
+  },
+  "package": {
+   "ok": true,
+   "seconds": 0.0,
+   "note": "package.json"
+  },
+  "cleanup": {
+   "ok": true,
+   "seconds": 0.0,
+   "note": "freed 127 MB"
+  }
+ },
+ "gpu_required": false,
+ "webgl_required": false,
+ "builder": "/workspace/next6/eng_test/ggt_template/ggt_build.py",
+ "ok": true,
+ "mp4": "/workspace/next6/eng_test/country/egypt-nile-ribbon/egypt-nile-ribbon.mp4",
+ "duration": 62.806,
+ "hero_cover_t": 1.15,
+ "cover": "/workspace/next6/eng_test/country/egypt-nile-ribbon/thumb/cover_egypt-nile-ribbon.jpg",
+ "wall_s": 262.5,
+ "peak_rss_mb": 1001,
+ "log": "/workspace/next6/eng_test/country/egypt-nile-ribbon/ggt/work/build.log",
+ "finished": "2026-11-05 10:30:16 KST"
+}

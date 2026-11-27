@@ -1,0 +1,220 @@
+{
+ "about": "Static instances of the variable fonts in assets/fonts/src/, built by tools/prep_fonts.py. All SIL OFL 1.1: free for commercial video use, no attribution required, do not resell the font files themselves.",
+ "built": [
+  {
+   "file": "PlayfairDisplay-Black.ttf",
+   "family": "Playfair Display",
+   "style": "Black",
+   "axes": {
+    "wght": 900
+   },
+   "source_file": "PlayfairDisplay-VF.ttf",
+   "source_url": "https://raw.githubusercontent.com/google/fonts/main/ofl/playfairdisplay/PlayfairDisplay%5Bwght%5D.ttf",
+   "license": "SIL Open Font License 1.1",
+   "license_file": "licenses/OFL-PlayfairDisplay.txt",
+   "license_url": "https://openfontlicense.org",
+   "attribution": "none required for rendered text in video",
+   "commercial_ok": true,
+   "sha256": "24be6806b294524e5313c357b991b67a9fd7b926d4e470d2af0578151df6a650",
+   "bytes": 194772,
+   "note": "didone-style high-contrast serif — the GeoGlobeTales wordmark face"
+  },
+  {
+   "file": "PlayfairDisplay-Bold.ttf",
+   "family": "Playfair Display",
+   "style": "Bold",
+   "axes": {
+    "wght": 700
+   },
+   "source_file": "PlayfairDisplay-VF.ttf",
+   "source_url": "https://raw.githubusercontent.com/google/fonts/main/ofl/playfairdisplay/PlayfairDisplay%5Bwght%5D.ttf",
+   "license": "SIL Open Font License 1.1",
+   "license_file": "licenses/OFL-PlayfairDisplay.txt",
+   "license_url": "https://openfontlicense.org",
+   "attribution": "none required for rendered text in video",
+   "commercial_ok": true,
+   "sha256": "8ce2832e716fdebb076e3bc5270bc0fe48dd8d027e9cfd76b411f088f28958a5",
+   "bytes": 194928,
+   "note": "serif map label"
+  },
+  {
+   "file": "PlayfairDisplay-Italic-Black.ttf",
+   "family": "Playfair Display Italic",
+   "style": "Black",
+   "axes": {
+    "wght": 900
+   },
+   "source_file": "PlayfairDisplay-Italic-VF.ttf",
+   "source_url": "https://raw.githubusercontent.com/google/fonts/main/ofl/playfairdisplay/PlayfairDisplay-Italic%5Bwght%5D.ttf",
+   "license": "SIL Open Font License 1.1",
+   "license_file": "licenses/OFL-PlayfairDisplay.txt",
+   "license_url": "https://openfontlicense.org",
+   "attribution": "none required for rendered text in video",
+   "commercial_ok": true,
+   "sha256": "43d57e4d8ff1e5ad6c0a92a00cb7c1e93f659207a2c6260bd8b29f51126af73d",
+   "bytes": 177644,
+   "note": "slanted wordmark option"
+  },
+  {
+   "file": "Cinzel-Bold.ttf",
+   "family": "Cinzel",
+   "style": "Bold",
+   "axes": {
+    "wght": 700
+   },
+   "source_file": "Cinzel-VF.ttf",
+   "source_url": "https://raw.githubusercontent.com/google/fonts/main/ofl/cinzel/Cinzel%5Bwght%5D.ttf",
+   "license": "SIL Open Font License 1.1",
+   "license_file": "licenses/OFL-Cinzel.txt",
+   "license_url": "https://openfontlicense.org",
+   "attribution": "none required for rendered text in video",
+   "commercial_ok": true,
+   "sha256": "fcaff0191b420a4a3342973961e163d9f1d7161cf744f208b55908264a251c5e",
+   "bytes": 77288,
+   "note": "roman-capital serif for country names"
+  },
+  {
+   "file": "CormorantGaramond-SemiBold.ttf",
+   "family": "Cormorant Garamond",
+   "style": "SemiBold",
+   "axes": {
+    "wght": 600
+   },
+   "source_file": "CormorantGaramond-VF.ttf",
+   "source_url": "https://raw.githubusercontent.com/google/fonts/main/ofl/cormorantgaramond/CormorantGaramond%5Bwght%5D.ttf",
+   "license": "SIL Open Font License 1.1",
+   "license_file": "licenses/OFL-CormorantGaramond.txt",
+   "license_url": "https://openfontlicense.org",
+   "attribution": "none required for rendered text in video",
+   "commercial_ok": true,
+   "sha256": "2d5bfe0628a6bbca0c6e30277b27217e3624f0859e04e6c3b22b8114b4fd9322",
+   "bytes": 774032,
+   "note": "small-caps historical-map label"
+  },
+  {
+   "file": "NotoSerif-Bold.ttf",
+   "family": "Noto Serif",
+   "style": "Bold",
+   "axes": {
+    "wdth": 100,
+    "wght": 700
+   },
+   "source_file": "NotoSerif-VF.ttf",
+   "source_url": "https://raw.githubusercontent.com/google/fonts/main/ofl/notoserif/NotoSerif%5Bwdth,wght%5D.ttf",
+   "license": "SIL Open Font License 1.1",
+   "license_file": "licenses/OFL-NotoSerif.txt",
+   "license_url": "https://openfontlicense.org",
+   "attribution": "none required for rendered text in video",
+   "commercial_ok": true,
+   "sha256": "54736e0d79756c72207de7cd9f69fd5dde292d2fb9c20e9f4c992520f3baa9b6",
+   "bytes": 515032,
+   "note": "wide-coverage serif fallback (Cyrillic/Greek/Korean punctuation)"
+  },
+  {
+   "file": "Caveat-Bold.ttf",
+   "family": "Caveat",
+   "style": "Bold",
+   "axes": {
+    "wght": 700
+   },
+   "source_file": "Caveat-VF.ttf",
+   "source_url": "https://raw.githubusercontent.com/google/fonts/main/ofl/caveat/Caveat%5Bwght%5D.ttf",
+   "license": "SIL Open Font License 1.1",
+   "license_file": "licenses/OFL-Caveat.txt",
+   "license_url": "https://openfontlicense.org",
+   "attribution": "none required for rendered text in video",
+   "commercial_ok": true,
+   "sha256": "b326f1094bbe8c2d2fccd43434e22588eb50c1427fb7518da3f5ea93ef33c2d5",
+   "bytes": 266468,
+   "note": "handwriting script (marker annotations)"
+  },
+  {
+   "file": "Montserrat-Black.ttf",
+   "family": "Montserrat",
+   "style": "Black",
+   "axes": {
+    "wght": 900
+   },
+   "source_file": "Montserrat-VF.ttf",
+   "source_url": "https://raw.githubusercontent.com/google/fonts/main/ofl/montserrat/Montserrat%5Bwght%5D.ttf",
+   "license": "SIL Open Font License 1.1",
+   "license_file": "licenses/OFL-Montserrat.txt",
+   "license_url": "https://openfontlicense.org",
+   "attribution": "none required for rendered text in video",
+   "commercial_ok": true,
+   "sha256": "76e028530920e6b987c7cadb2646159dad8f3c53851d4b7eddece76cbbc3e963",
+   "bytes": 373888,
+   "note": "v2 caption / display sans"
+  },
+  {
+   "file": "Montserrat-Bold.ttf",
+   "family": "Montserrat",
+   "style": "Bold",
+   "axes": {
+    "wght": 700
+   },
+   "source_file": "Montserrat-VF.ttf",
+   "source_url": "https://raw.githubusercontent.com/google/fonts/main/ofl/montserrat/Montserrat%5Bwght%5D.ttf",
+   "license": "SIL Open Font License 1.1",
+   "license_file": "licenses/OFL-Montserrat.txt",
+   "license_url": "https://openfontlicense.org",
+   "attribution": "none required for rendered text in video",
+   "commercial_ok": true,
+   "sha256": "06570756a5622d183c33a7abbfe8f9e23c05eb4bf9f6c414e8f1e908e6501e57",
+   "bytes": 374640,
+   "note": "v2 label sans"
+  },
+  {
+   "file": "Montserrat-SemiBold.ttf",
+   "family": "Montserrat",
+   "style": "SemiBold",
+   "axes": {
+    "wght": 600
+   },
+   "source_file": "Montserrat-VF.ttf",
+   "source_url": "https://raw.githubusercontent.com/google/fonts/main/ofl/montserrat/Montserrat%5Bwght%5D.ttf",
+   "license": "SIL Open Font License 1.1",
+   "license_file": "licenses/OFL-Montserrat.txt",
+   "license_url": "https://openfontlicense.org",
+   "attribution": "none required for rendered text in video",
+   "commercial_ok": true,
+   "sha256": "7a3cd8fbc6122264af9ee90ad080368e71ab58d3b565290ea5915a85b58bd418",
+   "bytes": 374624,
+   "note": "v2 two-tier text"
+  },
+  {
+   "file": "Montserrat-Medium.ttf",
+   "family": "Montserrat",
+   "style": "Medium",
+   "axes": {
+    "wght": 500
+   },
+   "source_file": "Montserrat-VF.ttf",
+   "source_url": "https://raw.githubusercontent.com/google/fonts/main/ofl/montserrat/Montserrat%5Bwght%5D.ttf",
+   "license": "SIL Open Font License 1.1",
+   "license_file": "licenses/OFL-Montserrat.txt",
+   "license_url": "https://openfontlicense.org",
+   "attribution": "none required for rendered text in video",
+   "commercial_ok": true,
+   "sha256": "be5bcb209aaccd2bb7bf058ca68630283d7de47cefb3fc1486ad21493b565649",
+   "bytes": 374312,
+   "note": "v2 small text"
+  },
+  {
+   "file": "ArchivoBlack-Regular.ttf",
+   "family": "Archivo Black",
+   "style": "Regular",
+   "axes": null,
+   "source_file": "ArchivoBlack-Regular.ttf",
+   "source_url": "https://raw.githubusercontent.com/google/fonts/main/ofl/archivoblack/ArchivoBlack-Regular.ttf",
+   "license": "SIL Open Font License 1.1",
+   "license_file": "licenses/OFL-ArchivoBlack.txt",
+   "license_url": "https://openfontlicense.org",
+   "attribution": "none required for rendered text in video",
+   "commercial_ok": true,
+   "sha256": "dd9a89a019b4849f66ab75455fe7bdf931311042cbb0f0f97acc061539703180",
+   "bytes": 90988,
+   "note": "static source, copied as-is"
+  }
+ ]
+}

@@ -1,0 +1,2625 @@
+{
+ "voice": "en-US-BrianNeural",
+ "rate": "+0%",
+ "total": 86.36,
+ "beat_starts": [
+  0.08,
+  5.4775,
+  11.78,
+  17.365,
+  22.6925,
+  29.1325,
+  35.43,
+  41.6075,
+  47.7175,
+  53.0325,
+  57.1925,
+  62.5825,
+  66.6675,
+  73.8075,
+  79.8625
+ ],
+ "beat_ends": [
+  5.4775,
+  11.78,
+  17.365,
+  22.6925,
+  29.1325,
+  35.43,
+  41.6075,
+  47.7175,
+  53.0325,
+  57.1925,
+  62.5825,
+  66.6675,
+  73.8075,
+  79.8625,
+  86.36
+ ],
+ "lines": [
+  "Twelve percent of all world trade squeezes through one narrow gap at the bottom of the Red Sea.",
+  "Ships coming from Asia sail north through the Red Sea, then the Suez Canal, and on into the Mediterranean toward Europe.",
+  "In 2023, a record 26,434 ships made that crossing.",
+  "Around thirty percent of all the world's container traffic passes through this one corridor.",
+  "But the southern gate, Bab el-Mandeb, sits right next to Yemen, and Yemen's northwest is controlled by the Houthis.",
+  "In November 2023, the Houthis began firing missiles and drones at merchant ships passing through the strait.",
+  "One car carrier, the Galaxy Leader, was even hijacked by helicopter and taken to the Yemeni coast.",
+  "At its narrowest, Bab el-Mandeb is only about 30 kilometers wide, so there was nowhere to hide.",
+  "Insurers raised their prices, and the biggest shipping lines pulled their vessels out of the Red Sea.",
+  "Instead, they sailed all the way around Africa, past the Cape of Good Hope.",
+  "That detour adds roughly 6,000 kilometers and up to two weeks to every single voyage.",
+  "Container rates from Asia to Europe more than tripled in just a few weeks.",
+  "By 2024, Suez Canal traffic had collapsed by half, to just 13,213 ships.",
+  "For Egypt, it was a disaster. Canal revenue fell from over ten billion dollars to about four billion.",
+  "One strait, thirty kilometers wide, managed to push a huge share of world trade all the way around a continent."
+ ],
+ "words": [
+  {
+   "text": "Twelve",
+   "t0": 0.105,
+   "dur": 0.35
+  },
+  {
+   "text": "percent",
+   "t0": 0.4675,
+   "dur": 0.375
+  },
+  {
+   "text": "of",
+   "t0": 0.855,
+   "dur": 0.1
+  },
+  {
+   "text": "all",
+   "t0": 0.98,
+   "dur": 0.2875
+  },
+  {
+   "text": "world",
+   "t0": 1.28,
+   "dur": 0.35
+  },
+  {
+   "text": "trade",
+   "t0": 1.6425,
+   "dur": 0.325
+  },
+  {
+   "text": "squeezes",
+   "t0": 1.98,
+   "dur": 0.575
+  },
+  {
+   "text": "through",
+   "t0": 2.5675,
+   "dur": 0.25
+  },
+  {
+   "text": "one",
+   "t0": 2.83,
+   "dur": 0.2625
+  },
+  {
+   "text": "narrow",
+   "t0": 3.105,
+   "dur": 0.3625
+  },
+  {
+   "text": "gap",
+   "t0": 3.48,
+   "dur": 0.35
+  },
+  {
+   "text": "at",
+   "t0": 3.855,
+   "dur": 0.1
+  },
+  {
+   "text": "the",
+   "t0": 3.9675,
+   "dur": 0.075
+  },
+  {
+   "text": "bottom",
+   "t0": 4.055,
+   "dur": 0.35
+  },
+  {
+   "text": "of",
+   "t0": 4.4175,
+   "dur": 0.075
+  },
+  {
+   "text": "the",
+   "t0": 4.505,
+   "dur": 0.075
+  },
+  {
+   "text": "Red",
+   "t0": 4.5925,
+   "dur": 0.225
+  },
+  {
+   "text": "Sea",
+   "t0": 4.83,
+   "dur": 0.3125
+  },
+  {
+   "text": "Ships",
+   "t0": 5.5025,
+   "dur": 0.3625
+  },
+  {
+   "text": "coming",
+   "t0": 5.8775,
+   "dur": 0.2875
+  },
+  {
+   "text": "from",
+   "t0": 6.1775,
+   "dur": 0.1875
+  },
+  {
+   "text": "Asia",
+   "t0": 6.44,
+   "dur": 0.2875
+  },
+  {
+   "text": "sail",
+   "t0": 6.74,
+   "dur": 0.325
+  },
+  {
+   "text": "north",
+   "t0": 7.0775,
+   "dur": 0.3125
+  },
+  {
+   "text": "through",
+   "t0": 7.4025,
+   "dur": 0.15
+  },
+  {
+   "text": "the",
+   "t0": 7.565,
+   "dur": 0.0875
+  },
+  {
+   "text": "Red",
+   "t0": 7.665,
+   "dur": 0.2375
+  },
+  {
+   "text": "Sea",
+   "t0": 7.915,
+   "dur": 0.35
+  },
+  {
+   "text": "then",
+   "t0": 8.3275,
+   "dur": 0.1625
+  },
+  {
+   "text": "the",
+   "t0": 8.5025,
+   "dur": 0.075
+  },
+  {
+   "text": "Suez",
+   "t0": 8.59,
+   "dur": 0.3625
+  },
+  {
+   "text": "Canal",
+   "t0": 8.965,
+   "dur": 0.4375
+  },
+  {
+   "text": "and",
+   "t0": 9.49,
+   "dur": 0.1
+  },
+  {
+   "text": "on",
+   "t0": 9.6025,
+   "dur": 0.1375
+  },
+  {
+   "text": "into",
+   "t0": 9.7525,
+   "dur": 0.25
+  },
+  {
+   "text": "the",
+   "t0": 10.015,
+   "dur": 0.075
+  },
+  {
+   "text": "Mediterranean",
+   "t0": 10.1025,
+   "dur": 0.7375
+  },
+  {
+   "text": "toward",
+   "t0": 10.8525,
+   "dur": 0.275
+  },
+  {
+   "text": "Europe",
+   "t0": 11.14,
+   "dur": 0.325
+  },
+  {
+   "text": "In 2023",
+   "t0": 11.805,
+   "dur": 1.025
+  },
+  {
+   "text": "a",
+   "t0": 12.855,
+   "dur": 0.0375
+  },
+  {
+   "text": "record",
+   "t0": 12.905,
+   "dur": 0.35
+  },
+  {
+   "text": "26,434",
+   "t0": 13.2675,
+   "dur": 2.5375
+  },
+  {
+   "text": "ships",
+   "t0": 15.8175,
+   "dur": 0.3375
+  },
+  {
+   "text": "made",
+   "t0": 16.1675,
+   "dur": 0.1875
+  },
+  {
+   "text": "that",
+   "t0": 16.3675,
+   "dur": 0.125
+  },
+  {
+   "text": "crossing",
+   "t0": 16.505,
+   "dur": 0.525
+  },
+  {
+   "text": "Around",
+   "t0": 17.39,
+   "dur": 0.4375
+  },
+  {
+   "text": "thirty",
+   "t0": 17.84,
+   "dur": 0.3
+  },
+  {
+   "text": "percent",
+   "t0": 18.1525,
+   "dur": 0.4625
+  },
+  {
+   "text": "of",
+   "t0": 18.6275,
+   "dur": 0.1
+  },
+  {
+   "text": "all",
+   "t0": 18.7525,
+   "dur": 0.2375
+  },
+  {
+   "text": "the",
+   "t0": 19.0025,
+   "dur": 0.1
+  },
+  {
+   "text": "world's",
+   "t0": 19.115,
+   "dur": 0.4375
+  },
+  {
+   "text": "container",
+   "t0": 19.565,
+   "dur": 0.4625
+  },
+  {
+   "text": "traffic",
+   "t0": 20.04,
+   "dur": 0.4625
+  },
+  {
+   "text": "passes",
+   "t0": 20.515,
+   "dur": 0.525
+  },
+  {
+   "text": "through",
+   "t0": 21.0525,
+   "dur": 0.2375
+  },
+  {
+   "text": "this",
+   "t0": 21.315,
+   "dur": 0.175
+  },
+  {
+   "text": "one",
+   "t0": 21.5025,
+   "dur": 0.2625
+  },
+  {
+   "text": "corridor",
+   "t0": 21.7775,
+   "dur": 0.6
+  },
+  {
+   "text": "But",
+   "t0": 22.7175,
+   "dur": 0.1625
+  },
+  {
+   "text": "the",
+   "t0": 22.8925,
+   "dur": 0.075
+  },
+  {
+   "text": "southern",
+   "t0": 22.98,
+   "dur": 0.3625
+  },
+  {
+   "text": "gate",
+   "t0": 23.355,
+   "dur": 0.3
+  },
+  {
+   "text": "Bab",
+   "t0": 23.8175,
+   "dur": 0.2875
+  },
+  {
+   "text": "el-Mandeb",
+   "t0": 24.1175,
+   "dur": 0.5875
+  },
+  {
+   "text": "sits",
+   "t0": 24.8175,
+   "dur": 0.325
+  },
+  {
+   "text": "right",
+   "t0": 25.155,
+   "dur": 0.25
+  },
+  {
+   "text": "next",
+   "t0": 25.4175,
+   "dur": 0.25
+  },
+  {
+   "text": "to",
+   "t0": 25.68,
+   "dur": 0.0875
+  },
+  {
+   "text": "Yemen",
+   "t0": 25.78,
+   "dur": 0.4
+  },
+  {
+   "text": "and",
+   "t0": 26.255,
+   "dur": 0.1125
+  },
+  {
+   "text": "Yemen's",
+   "t0": 26.38,
+   "dur": 0.35
+  },
+  {
+   "text": "northwest",
+   "t0": 26.7425,
+   "dur": 0.6375
+  },
+  {
+   "text": "is",
+   "t0": 27.4175,
+   "dur": 0.1125
+  },
+  {
+   "text": "controlled",
+   "t0": 27.5425,
+   "dur": 0.4625
+  },
+  {
+   "text": "by",
+   "t0": 28.0175,
+   "dur": 0.1375
+  },
+  {
+   "text": "the",
+   "t0": 28.1675,
+   "dur": 0.075
+  },
+  {
+   "text": "Houthis",
+   "t0": 28.255,
+   "dur": 0.5625
+  },
+  {
+   "text": "In",
+   "t0": 29.1575,
+   "dur": 0.1875
+  },
+  {
+   "text": "November 2023",
+   "t0": 29.3575,
+   "dur": 1.3
+  },
+  {
+   "text": "the",
+   "t0": 30.695,
+   "dur": 0.1125
+  },
+  {
+   "text": "Houthis",
+   "t0": 30.82,
+   "dur": 0.45
+  },
+  {
+   "text": "began",
+   "t0": 31.2825,
+   "dur": 0.3625
+  },
+  {
+   "text": "firing",
+   "t0": 31.6575,
+   "dur": 0.425
+  },
+  {
+   "text": "missiles",
+   "t0": 32.095,
+   "dur": 0.4375
+  },
+  {
+   "text": "and",
+   "t0": 32.545,
+   "dur": 0.0875
+  },
+  {
+   "text": "drones",
+   "t0": 32.645,
+   "dur": 0.525
+  },
+  {
+   "text": "at",
+   "t0": 33.1825,
+   "dur": 0.0875
+  },
+  {
+   "text": "merchant",
+   "t0": 33.2825,
+   "dur": 0.3625
+  },
+  {
+   "text": "ships",
+   "t0": 33.6575,
+   "dur": 0.325
+  },
+  {
+   "text": "passing",
+   "t0": 33.995,
+   "dur": 0.4375
+  },
+  {
+   "text": "through",
+   "t0": 34.445,
+   "dur": 0.1625
+  },
+  {
+   "text": "the",
+   "t0": 34.62,
+   "dur": 0.1
+  },
+  {
+   "text": "strait",
+   "t0": 34.7325,
+   "dur": 0.3625
+  },
+  {
+   "text": "One",
+   "t0": 35.455,
+   "dur": 0.2875
+  },
+  {
+   "text": "car",
+   "t0": 35.755,
+   "dur": 0.1875
+  },
+  {
+   "text": "carrier",
+   "t0": 35.955,
+   "dur": 0.5125
+  },
+  {
+   "text": "the",
+   "t0": 36.5175,
+   "dur": 0.125
+  },
+  {
+   "text": "Galaxy",
+   "t0": 36.655,
+   "dur": 0.4875
+  },
+  {
+   "text": "Leader",
+   "t0": 37.155,
+   "dur": 0.3875
+  },
+  {
+   "text": "was",
+   "t0": 37.5925,
+   "dur": 0.175
+  },
+  {
+   "text": "even",
+   "t0": 37.7925,
+   "dur": 0.2125
+  },
+  {
+   "text": "hijacked",
+   "t0": 38.0175,
+   "dur": 0.575
+  },
+  {
+   "text": "by",
+   "t0": 38.605,
+   "dur": 0.125
+  },
+  {
+   "text": "helicopter",
+   "t0": 38.7425,
+   "dur": 0.825
+  },
+  {
+   "text": "and",
+   "t0": 39.5925,
+   "dur": 0.1
+  },
+  {
+   "text": "taken",
+   "t0": 39.705,
+   "dur": 0.4875
+  },
+  {
+   "text": "to",
+   "t0": 40.205,
+   "dur": 0.15
+  },
+  {
+   "text": "the",
+   "t0": 40.3675,
+   "dur": 0.0625
+  },
+  {
+   "text": "Yemeni",
+   "t0": 40.4425,
+   "dur": 0.3375
+  },
+  {
+   "text": "coast",
+   "t0": 40.7925,
+   "dur": 0.5
+  },
+  {
+   "text": "At",
+   "t0": 41.6325,
+   "dur": 0.2
+  },
+  {
+   "text": "its",
+   "t0": 41.845,
+   "dur": 0.1375
+  },
+  {
+   "text": "narrowest",
+   "t0": 41.995,
+   "dur": 0.5625
+  },
+  {
+   "text": "Bab",
+   "t0": 42.67,
+   "dur": 0.2875
+  },
+  {
+   "text": "el-Mandeb",
+   "t0": 42.97,
+   "dur": 0.6
+  },
+  {
+   "text": "is",
+   "t0": 43.595,
+   "dur": 0.1875
+  },
+  {
+   "text": "only",
+   "t0": 43.82,
+   "dur": 0.35
+  },
+  {
+   "text": "about",
+   "t0": 44.1825,
+   "dur": 0.2625
+  },
+  {
+   "text": "30",
+   "t0": 44.4575,
+   "dur": 0.3375
+  },
+  {
+   "text": "kilometers",
+   "t0": 44.8075,
+   "dur": 0.575
+  },
+  {
+   "text": "wide",
+   "t0": 45.395,
+   "dur": 0.4125
+  },
+  {
+   "text": "so",
+   "t0": 45.945,
+   "dur": 0.2
+  },
+  {
+   "text": "there",
+   "t0": 46.1575,
+   "dur": 0.15
+  },
+  {
+   "text": "was",
+   "t0": 46.32,
+   "dur": 0.15
+  },
+  {
+   "text": "nowhere",
+   "t0": 46.4825,
+   "dur": 0.3875
+  },
+  {
+   "text": "to",
+   "t0": 46.8825,
+   "dur": 0.0875
+  },
+  {
+   "text": "hide",
+   "t0": 46.9825,
+   "dur": 0.4
+  },
+  {
+   "text": "Insurers",
+   "t0": 47.7425,
+   "dur": 0.55
+  },
+  {
+   "text": "raised",
+   "t0": 48.305,
+   "dur": 0.325
+  },
+  {
+   "text": "their",
+   "t0": 48.6425,
+   "dur": 0.125
+  },
+  {
+   "text": "prices",
+   "t0": 48.78,
+   "dur": 0.5875
+  },
+  {
+   "text": "and",
+   "t0": 49.3925,
+   "dur": 0.125
+  },
+  {
+   "text": "the",
+   "t0": 49.53,
+   "dur": 0.0875
+  },
+  {
+   "text": "biggest",
+   "t0": 49.63,
+   "dur": 0.375
+  },
+  {
+   "text": "shipping",
+   "t0": 50.0175,
+   "dur": 0.35
+  },
+  {
+   "text": "lines",
+   "t0": 50.38,
+   "dur": 0.35
+  },
+  {
+   "text": "pulled",
+   "t0": 50.7425,
+   "dur": 0.275
+  },
+  {
+   "text": "their",
+   "t0": 51.03,
+   "dur": 0.1125
+  },
+  {
+   "text": "vessels",
+   "t0": 51.155,
+   "dur": 0.575
+  },
+  {
+   "text": "out",
+   "t0": 51.755,
+   "dur": 0.2
+  },
+  {
+   "text": "of",
+   "t0": 51.9675,
+   "dur": 0.0875
+  },
+  {
+   "text": "the",
+   "t0": 52.0675,
+   "dur": 0.075
+  },
+  {
+   "text": "Red",
+   "t0": 52.155,
+   "dur": 0.2375
+  },
+  {
+   "text": "Sea",
+   "t0": 52.405,
+   "dur": 0.3125
+  },
+  {
+   "text": "Instead",
+   "t0": 53.0575,
+   "dur": 0.5125
+  },
+  {
+   "text": "they",
+   "t0": 53.6075,
+   "dur": 0.125
+  },
+  {
+   "text": "sailed",
+   "t0": 53.745,
+   "dur": 0.4125
+  },
+  {
+   "text": "all",
+   "t0": 54.17,
+   "dur": 0.1625
+  },
+  {
+   "text": "the",
+   "t0": 54.345,
+   "dur": 0.1
+  },
+  {
+   "text": "way",
+   "t0": 54.4575,
+   "dur": 0.1875
+  },
+  {
+   "text": "around",
+   "t0": 54.6575,
+   "dur": 0.3875
+  },
+  {
+   "text": "Africa",
+   "t0": 55.0575,
+   "dur": 0.5
+  },
+  {
+   "text": "past",
+   "t0": 55.62,
+   "dur": 0.35
+  },
+  {
+   "text": "the",
+   "t0": 55.9825,
+   "dur": 0.075
+  },
+  {
+   "text": "Cape",
+   "t0": 56.07,
+   "dur": 0.2625
+  },
+  {
+   "text": "of",
+   "t0": 56.345,
+   "dur": 0.0875
+  },
+  {
+   "text": "Good",
+   "t0": 56.445,
+   "dur": 0.125
+  },
+  {
+   "text": "Hope",
+   "t0": 56.5825,
+   "dur": 0.275
+  },
+  {
+   "text": "That",
+   "t0": 57.2175,
+   "dur": 0.25
+  },
+  {
+   "text": "detour",
+   "t0": 57.48,
+   "dur": 0.4125
+  },
+  {
+   "text": "adds",
+   "t0": 57.905,
+   "dur": 0.25
+  },
+  {
+   "text": "roughly",
+   "t0": 58.1675,
+   "dur": 0.3375
+  },
+  {
+   "text": "6,000",
+   "t0": 58.5175,
+   "dur": 0.825
+  },
+  {
+   "text": "kilometers",
+   "t0": 59.355,
+   "dur": 0.65
+  },
+  {
+   "text": "and",
+   "t0": 60.0175,
+   "dur": 0.1875
+  },
+  {
+   "text": "up",
+   "t0": 60.2175,
+   "dur": 0.1
+  },
+  {
+   "text": "to",
+   "t0": 60.33,
+   "dur": 0.075
+  },
+  {
+   "text": "two",
+   "t0": 60.4175,
+   "dur": 0.2625
+  },
+  {
+   "text": "weeks",
+   "t0": 60.6925,
+   "dur": 0.375
+  },
+  {
+   "text": "to",
+   "t0": 61.08,
+   "dur": 0.1
+  },
+  {
+   "text": "every",
+   "t0": 61.1925,
+   "dur": 0.275
+  },
+  {
+   "text": "single",
+   "t0": 61.48,
+   "dur": 0.3375
+  },
+  {
+   "text": "voyage",
+   "t0": 61.83,
+   "dur": 0.4375
+  },
+  {
+   "text": "Container",
+   "t0": 62.6075,
+   "dur": 0.5375
+  },
+  {
+   "text": "rates",
+   "t0": 63.1575,
+   "dur": 0.2375
+  },
+  {
+   "text": "from",
+   "t0": 63.4075,
+   "dur": 0.1875
+  },
+  {
+   "text": "Asia",
+   "t0": 63.67,
+   "dur": 0.325
+  },
+  {
+   "text": "to",
+   "t0": 64.0075,
+   "dur": 0.0875
+  },
+  {
+   "text": "Europe",
+   "t0": 64.1075,
+   "dur": 0.3375
+  },
+  {
+   "text": "more",
+   "t0": 64.4575,
+   "dur": 0.225
+  },
+  {
+   "text": "than",
+   "t0": 64.695,
+   "dur": 0.125
+  },
+  {
+   "text": "tripled",
+   "t0": 64.8325,
+   "dur": 0.4
+  },
+  {
+   "text": "in",
+   "t0": 65.245,
+   "dur": 0.1875
+  },
+  {
+   "text": "just",
+   "t0": 65.445,
+   "dur": 0.2125
+  },
+  {
+   "text": "a",
+   "t0": 65.67,
+   "dur": 0.05
+  },
+  {
+   "text": "few",
+   "t0": 65.7325,
+   "dur": 0.2
+  },
+  {
+   "text": "weeks",
+   "t0": 65.945,
+   "dur": 0.3875
+  },
+  {
+   "text": "By 2024",
+   "t0": 66.6925,
+   "dur": 1.2
+  },
+  {
+   "text": "Suez",
+   "t0": 67.9925,
+   "dur": 0.35
+  },
+  {
+   "text": "Canal",
+   "t0": 68.355,
+   "dur": 0.3125
+  },
+  {
+   "text": "traffic",
+   "t0": 68.68,
+   "dur": 0.45
+  },
+  {
+   "text": "had",
+   "t0": 69.1425,
+   "dur": 0.15
+  },
+  {
+   "text": "collapsed",
+   "t0": 69.305,
+   "dur": 0.5
+  },
+  {
+   "text": "by",
+   "t0": 69.8175,
+   "dur": 0.1375
+  },
+  {
+   "text": "half",
+   "t0": 69.9675,
+   "dur": 0.425
+  },
+  {
+   "text": "to",
+   "t0": 70.505,
+   "dur": 0.1125
+  },
+  {
+   "text": "just",
+   "t0": 70.63,
+   "dur": 0.2375
+  },
+  {
+   "text": "13,213",
+   "t0": 70.88,
+   "dur": 2.15
+  },
+  {
+   "text": "ships",
+   "t0": 73.055,
+   "dur": 0.4375
+  },
+  {
+   "text": "For",
+   "t0": 73.8325,
+   "dur": 0.2125
+  },
+  {
+   "text": "Egypt",
+   "t0": 74.07,
+   "dur": 0.4375
+  },
+  {
+   "text": "it",
+   "t0": 74.545,
+   "dur": 0.1125
+  },
+  {
+   "text": "was",
+   "t0": 74.67,
+   "dur": 0.1375
+  },
+  {
+   "text": "a",
+   "t0": 74.82,
+   "dur": 0.0625
+  },
+  {
+   "text": "disaster",
+   "t0": 74.895,
+   "dur": 0.6625
+  },
+  {
+   "text": "Canal",
+   "t0": 75.92,
+   "dur": 0.4
+  },
+  {
+   "text": "revenue",
+   "t0": 76.3325,
+   "dur": 0.375
+  },
+  {
+   "text": "fell",
+   "t0": 76.72,
+   "dur": 0.25
+  },
+  {
+   "text": "from",
+   "t0": 76.9825,
+   "dur": 0.2
+  },
+  {
+   "text": "over",
+   "t0": 77.2075,
+   "dur": 0.2
+  },
+  {
+   "text": "ten",
+   "t0": 77.42,
+   "dur": 0.2375
+  },
+  {
+   "text": "billion",
+   "t0": 77.67,
+   "dur": 0.35
+  },
+  {
+   "text": "dollars",
+   "t0": 78.0325,
+   "dur": 0.4
+  },
+  {
+   "text": "to",
+   "t0": 78.445,
+   "dur": 0.1125
+  },
+  {
+   "text": "about",
+   "t0": 78.57,
+   "dur": 0.2375
+  },
+  {
+   "text": "four",
+   "t0": 78.82,
+   "dur": 0.2875
+  },
+  {
+   "text": "billion",
+   "t0": 79.12,
+   "dur": 0.3875
+  },
+  {
+   "text": "One",
+   "t0": 79.8875,
+   "dur": 0.275
+  },
+  {
+   "text": "strait",
+   "t0": 80.175,
+   "dur": 0.3625
+  },
+  {
+   "text": "thirty",
+   "t0": 80.6,
+   "dur": 0.2875
+  },
+  {
+   "text": "kilometers",
+   "t0": 80.9,
+   "dur": 0.575
+  },
+  {
+   "text": "wide",
+   "t0": 81.4875,
+   "dur": 0.425
+  },
+  {
+   "text": "managed",
+   "t0": 81.975,
+   "dur": 0.4375
+  },
+  {
+   "text": "to",
+   "t0": 82.425,
+   "dur": 0.075
+  },
+  {
+   "text": "push",
+   "t0": 82.5125,
+   "dur": 0.225
+  },
+  {
+   "text": "a",
+   "t0": 82.75,
+   "dur": 0.0375
+  },
+  {
+   "text": "huge",
+   "t0": 82.8,
+   "dur": 0.425
+  },
+  {
+   "text": "share",
+   "t0": 83.2375,
+   "dur": 0.2875
+  },
+  {
+   "text": "of",
+   "t0": 83.5375,
+   "dur": 0.1
+  },
+  {
+   "text": "world",
+   "t0": 83.65,
+   "dur": 0.375
+  },
+  {
+   "text": "trade",
+   "t0": 84.0375,
+   "dur": 0.425
+  },
+  {
+   "text": "all",
+   "t0": 84.4875,
+   "dur": 0.15
+  },
+  {
+   "text": "the",
+   "t0": 84.65,
+   "dur": 0.0875
+  },
+  {
+   "text": "way",
+   "t0": 84.75,
+   "dur": 0.2125
+  },
+  {
+   "text": "around",
+   "t0": 84.975,
+   "dur": 0.375
+  },
+  {
+   "text": "a",
+   "t0": 85.3625,
+   "dur": 0.0375
+  },
+  {
+   "text": "continent",
+   "t0": 85.4125,
+   "dur": 0.5125
+  }
+ ],
+ "infos": [
+  {
+   "text": "Twelve percent of all world trade squeezes through one narrow gap at the bottom of the Red Sea.",
+   "mp3": "tts/red_sea/line_0.mp3",
+   "trim": [
+    0.0,
+    5.0975
+   ],
+   "dur": 5.0975,
+   "words": [
+    {
+     "text": "Twelve",
+     "t0": 0.025,
+     "dur": 0.35
+    },
+    {
+     "text": "percent",
+     "t0": 0.3875,
+     "dur": 0.375
+    },
+    {
+     "text": "of",
+     "t0": 0.775,
+     "dur": 0.1
+    },
+    {
+     "text": "all",
+     "t0": 0.9,
+     "dur": 0.2875
+    },
+    {
+     "text": "world",
+     "t0": 1.2,
+     "dur": 0.35
+    },
+    {
+     "text": "trade",
+     "t0": 1.5625,
+     "dur": 0.325
+    },
+    {
+     "text": "squeezes",
+     "t0": 1.9,
+     "dur": 0.575
+    },
+    {
+     "text": "through",
+     "t0": 2.4875,
+     "dur": 0.25
+    },
+    {
+     "text": "one",
+     "t0": 2.75,
+     "dur": 0.2625
+    },
+    {
+     "text": "narrow",
+     "t0": 3.025,
+     "dur": 0.3625
+    },
+    {
+     "text": "gap",
+     "t0": 3.4,
+     "dur": 0.35
+    },
+    {
+     "text": "at",
+     "t0": 3.775,
+     "dur": 0.1
+    },
+    {
+     "text": "the",
+     "t0": 3.8875,
+     "dur": 0.075
+    },
+    {
+     "text": "bottom",
+     "t0": 3.975,
+     "dur": 0.35
+    },
+    {
+     "text": "of",
+     "t0": 4.3375,
+     "dur": 0.075
+    },
+    {
+     "text": "the",
+     "t0": 4.425,
+     "dur": 0.075
+    },
+    {
+     "text": "Red",
+     "t0": 4.5125,
+     "dur": 0.225
+    },
+    {
+     "text": "Sea",
+     "t0": 4.75,
+     "dur": 0.3125
+    }
+   ]
+  },
+  {
+   "text": "Ships coming from Asia sail north through the Red Sea, then the Suez Canal, and on into the Mediterranean toward Europe.",
+   "mp3": "tts/red_sea/line_1.mp3",
+   "trim": [
+    0.0,
+    6.0225
+   ],
+   "dur": 6.0225,
+   "words": [
+    {
+     "text": "Ships",
+     "t0": 0.025,
+     "dur": 0.3625
+    },
+    {
+     "text": "coming",
+     "t0": 0.4,
+     "dur": 0.2875
+    },
+    {
+     "text": "from",
+     "t0": 0.7,
+     "dur": 0.1875
+    },
+    {
+     "text": "Asia",
+     "t0": 0.9625,
+     "dur": 0.2875
+    },
+    {
+     "text": "sail",
+     "t0": 1.2625,
+     "dur": 0.325
+    },
+    {
+     "text": "north",
+     "t0": 1.6,
+     "dur": 0.3125
+    },
+    {
+     "text": "through",
+     "t0": 1.925,
+     "dur": 0.15
+    },
+    {
+     "text": "the",
+     "t0": 2.0875,
+     "dur": 0.0875
+    },
+    {
+     "text": "Red",
+     "t0": 2.1875,
+     "dur": 0.2375
+    },
+    {
+     "text": "Sea",
+     "t0": 2.4375,
+     "dur": 0.35
+    },
+    {
+     "text": "then",
+     "t0": 2.85,
+     "dur": 0.1625
+    },
+    {
+     "text": "the",
+     "t0": 3.025,
+     "dur": 0.075
+    },
+    {
+     "text": "Suez",
+     "t0": 3.1125,
+     "dur": 0.3625
+    },
+    {
+     "text": "Canal",
+     "t0": 3.4875,
+     "dur": 0.4375
+    },
+    {
+     "text": "and",
+     "t0": 4.0125,
+     "dur": 0.1
+    },
+    {
+     "text": "on",
+     "t0": 4.125,
+     "dur": 0.1375
+    },
+    {
+     "text": "into",
+     "t0": 4.275,
+     "dur": 0.25
+    },
+    {
+     "text": "the",
+     "t0": 4.5375,
+     "dur": 0.075
+    },
+    {
+     "text": "Mediterranean",
+     "t0": 4.625,
+     "dur": 0.7375
+    },
+    {
+     "text": "toward",
+     "t0": 5.375,
+     "dur": 0.275
+    },
+    {
+     "text": "Europe",
+     "t0": 5.6625,
+     "dur": 0.325
+    }
+   ]
+  },
+  {
+   "text": "In 2023, a record 26,434 ships made that crossing.",
+   "mp3": "tts/red_sea/line_2.mp3",
+   "trim": [
+    0.0,
+    5.285
+   ],
+   "dur": 5.285,
+   "words": [
+    {
+     "text": "In 2023",
+     "t0": 0.025,
+     "dur": 1.025
+    },
+    {
+     "text": "a",
+     "t0": 1.075,
+     "dur": 0.0375
+    },
+    {
+     "text": "record",
+     "t0": 1.125,
+     "dur": 0.35
+    },
+    {
+     "text": "26,434",
+     "t0": 1.4875,
+     "dur": 2.5375
+    },
+    {
+     "text": "ships",
+     "t0": 4.0375,
+     "dur": 0.3375
+    },
+    {
+     "text": "made",
+     "t0": 4.3875,
+     "dur": 0.1875
+    },
+    {
+     "text": "that",
+     "t0": 4.5875,
+     "dur": 0.125
+    },
+    {
+     "text": "crossing",
+     "t0": 4.725,
+     "dur": 0.525
+    }
+   ]
+  },
+  {
+   "text": "Around thirty percent of all the world's container traffic passes through this one corridor.",
+   "mp3": "tts/red_sea/line_3.mp3",
+   "trim": [
+    0.0,
+    5.0475
+   ],
+   "dur": 5.0475,
+   "words": [
+    {
+     "text": "Around",
+     "t0": 0.025,
+     "dur": 0.4375
+    },
+    {
+     "text": "thirty",
+     "t0": 0.475,
+     "dur": 0.3
+    },
+    {
+     "text": "percent",
+     "t0": 0.7875,
+     "dur": 0.4625
+    },
+    {
+     "text": "of",
+     "t0": 1.2625,
+     "dur": 0.1
+    },
+    {
+     "text": "all",
+     "t0": 1.3875,
+     "dur": 0.2375
+    },
+    {
+     "text": "the",
+     "t0": 1.6375,
+     "dur": 0.1
+    },
+    {
+     "text": "world's",
+     "t0": 1.75,
+     "dur": 0.4375
+    },
+    {
+     "text": "container",
+     "t0": 2.2,
+     "dur": 0.4625
+    },
+    {
+     "text": "traffic",
+     "t0": 2.675,
+     "dur": 0.4625
+    },
+    {
+     "text": "passes",
+     "t0": 3.15,
+     "dur": 0.525
+    },
+    {
+     "text": "through",
+     "t0": 3.6875,
+     "dur": 0.2375
+    },
+    {
+     "text": "this",
+     "t0": 3.95,
+     "dur": 0.175
+    },
+    {
+     "text": "one",
+     "t0": 4.1375,
+     "dur": 0.2625
+    },
+    {
+     "text": "corridor",
+     "t0": 4.4125,
+     "dur": 0.6
+    }
+   ]
+  },
+  {
+   "text": "But the southern gate, Bab el-Mandeb, sits right next to Yemen, and Yemen's northwest is controlled by the Houthis.",
+   "mp3": "tts/red_sea/line_4.mp3",
+   "trim": [
+    0.0,
+    6.16
+   ],
+   "dur": 6.16,
+   "words": [
+    {
+     "text": "But",
+     "t0": 0.025,
+     "dur": 0.1625
+    },
+    {
+     "text": "the",
+     "t0": 0.2,
+     "dur": 0.075
+    },
+    {
+     "text": "southern",
+     "t0": 0.2875,
+     "dur": 0.3625
+    },
+    {
+     "text": "gate",
+     "t0": 0.6625,
+     "dur": 0.3
+    },
+    {
+     "text": "Bab",
+     "t0": 1.125,
+     "dur": 0.2875
+    },
+    {
+     "text": "el-Mandeb",
+     "t0": 1.425,
+     "dur": 0.5875
+    },
+    {
+     "text": "sits",
+     "t0": 2.125,
+     "dur": 0.325
+    },
+    {
+     "text": "right",
+     "t0": 2.4625,
+     "dur": 0.25
+    },
+    {
+     "text": "next",
+     "t0": 2.725,
+     "dur": 0.25
+    },
+    {
+     "text": "to",
+     "t0": 2.9875,
+     "dur": 0.0875
+    },
+    {
+     "text": "Yemen",
+     "t0": 3.0875,
+     "dur": 0.4
+    },
+    {
+     "text": "and",
+     "t0": 3.5625,
+     "dur": 0.1125
+    },
+    {
+     "text": "Yemen's",
+     "t0": 3.6875,
+     "dur": 0.35
+    },
+    {
+     "text": "northwest",
+     "t0": 4.05,
+     "dur": 0.6375
+    },
+    {
+     "text": "is",
+     "t0": 4.725,
+     "dur": 0.1125
+    },
+    {
+     "text": "controlled",
+     "t0": 4.85,
+     "dur": 0.4625
+    },
+    {
+     "text": "by",
+     "t0": 5.325,
+     "dur": 0.1375
+    },
+    {
+     "text": "the",
+     "t0": 5.475,
+     "dur": 0.075
+    },
+    {
+     "text": "Houthis",
+     "t0": 5.5625,
+     "dur": 0.5625
+    }
+   ]
+  },
+  {
+   "text": "In November 2023, the Houthis began firing missiles and drones at merchant ships passing through the strait.",
+   "mp3": "tts/red_sea/line_5.mp3",
+   "trim": [
+    0.0,
+    5.9975
+   ],
+   "dur": 5.9975,
+   "words": [
+    {
+     "text": "In",
+     "t0": 0.025,
+     "dur": 0.1875
+    },
+    {
+     "text": "November 2023",
+     "t0": 0.225,
+     "dur": 1.3
+    },
+    {
+     "text": "the",
+     "t0": 1.5625,
+     "dur": 0.1125
+    },
+    {
+     "text": "Houthis",
+     "t0": 1.6875,
+     "dur": 0.45
+    },
+    {
+     "text": "began",
+     "t0": 2.15,
+     "dur": 0.3625
+    },
+    {
+     "text": "firing",
+     "t0": 2.525,
+     "dur": 0.425
+    },
+    {
+     "text": "missiles",
+     "t0": 2.9625,
+     "dur": 0.4375
+    },
+    {
+     "text": "and",
+     "t0": 3.4125,
+     "dur": 0.0875
+    },
+    {
+     "text": "drones",
+     "t0": 3.5125,
+     "dur": 0.525
+    },
+    {
+     "text": "at",
+     "t0": 4.05,
+     "dur": 0.0875
+    },
+    {
+     "text": "merchant",
+     "t0": 4.15,
+     "dur": 0.3625
+    },
+    {
+     "text": "ships",
+     "t0": 4.525,
+     "dur": 0.325
+    },
+    {
+     "text": "passing",
+     "t0": 4.8625,
+     "dur": 0.4375
+    },
+    {
+     "text": "through",
+     "t0": 5.3125,
+     "dur": 0.1625
+    },
+    {
+     "text": "the",
+     "t0": 5.4875,
+     "dur": 0.1
+    },
+    {
+     "text": "strait",
+     "t0": 5.6,
+     "dur": 0.3625
+    }
+   ]
+  },
+  {
+   "text": "One car carrier, the Galaxy Leader, was even hijacked by helicopter and taken to the Yemeni coast.",
+   "mp3": "tts/red_sea/line_6.mp3",
+   "trim": [
+    0.0,
+    5.8975
+   ],
+   "dur": 5.8975,
+   "words": [
+    {
+     "text": "One",
+     "t0": 0.025,
+     "dur": 0.2875
+    },
+    {
+     "text": "car",
+     "t0": 0.325,
+     "dur": 0.1875
+    },
+    {
+     "text": "carrier",
+     "t0": 0.525,
+     "dur": 0.5125
+    },
+    {
+     "text": "the",
+     "t0": 1.0875,
+     "dur": 0.125
+    },
+    {
+     "text": "Galaxy",
+     "t0": 1.225,
+     "dur": 0.4875
+    },
+    {
+     "text": "Leader",
+     "t0": 1.725,
+     "dur": 0.3875
+    },
+    {
+     "text": "was",
+     "t0": 2.1625,
+     "dur": 0.175
+    },
+    {
+     "text": "even",
+     "t0": 2.3625,
+     "dur": 0.2125
+    },
+    {
+     "text": "hijacked",
+     "t0": 2.5875,
+     "dur": 0.575
+    },
+    {
+     "text": "by",
+     "t0": 3.175,
+     "dur": 0.125
+    },
+    {
+     "text": "helicopter",
+     "t0": 3.3125,
+     "dur": 0.825
+    },
+    {
+     "text": "and",
+     "t0": 4.1625,
+     "dur": 0.1
+    },
+    {
+     "text": "taken",
+     "t0": 4.275,
+     "dur": 0.4875
+    },
+    {
+     "text": "to",
+     "t0": 4.775,
+     "dur": 0.15
+    },
+    {
+     "text": "the",
+     "t0": 4.9375,
+     "dur": 0.0625
+    },
+    {
+     "text": "Yemeni",
+     "t0": 5.0125,
+     "dur": 0.3375
+    },
+    {
+     "text": "coast",
+     "t0": 5.3625,
+     "dur": 0.5
+    }
+   ]
+  },
+  {
+   "text": "At its narrowest, Bab el-Mandeb is only about 30 kilometers wide, so there was nowhere to hide.",
+   "mp3": "tts/red_sea/line_7.mp3",
+   "trim": [
+    0.0,
+    5.81
+   ],
+   "dur": 5.81,
+   "words": [
+    {
+     "text": "At",
+     "t0": 0.025,
+     "dur": 0.2
+    },
+    {
+     "text": "its",
+     "t0": 0.2375,
+     "dur": 0.1375
+    },
+    {
+     "text": "narrowest",
+     "t0": 0.3875,
+     "dur": 0.5625
+    },
+    {
+     "text": "Bab",
+     "t0": 1.0625,
+     "dur": 0.2875
+    },
+    {
+     "text": "el-Mandeb",
+     "t0": 1.3625,
+     "dur": 0.6
+    },
+    {
+     "text": "is",
+     "t0": 1.9875,
+     "dur": 0.1875
+    },
+    {
+     "text": "only",
+     "t0": 2.2125,
+     "dur": 0.35
+    },
+    {
+     "text": "about",
+     "t0": 2.575,
+     "dur": 0.2625
+    },
+    {
+     "text": "30",
+     "t0": 2.85,
+     "dur": 0.3375
+    },
+    {
+     "text": "kilometers",
+     "t0": 3.2,
+     "dur": 0.575
+    },
+    {
+     "text": "wide",
+     "t0": 3.7875,
+     "dur": 0.4125
+    },
+    {
+     "text": "so",
+     "t0": 4.3375,
+     "dur": 0.2
+    },
+    {
+     "text": "there",
+     "t0": 4.55,
+     "dur": 0.15
+    },
+    {
+     "text": "was",
+     "t0": 4.7125,
+     "dur": 0.15
+    },
+    {
+     "text": "nowhere",
+     "t0": 4.875,
+     "dur": 0.3875
+    },
+    {
+     "text": "to",
+     "t0": 5.275,
+     "dur": 0.0875
+    },
+    {
+     "text": "hide",
+     "t0": 5.375,
+     "dur": 0.4
+    }
+   ]
+  },
+  {
+   "text": "Insurers raised their prices, and the biggest shipping lines pulled their vessels out of the Red Sea.",
+   "mp3": "tts/red_sea/line_8.mp3",
+   "trim": [
+    0.0,
+    5.035
+   ],
+   "dur": 5.035,
+   "words": [
+    {
+     "text": "Insurers",
+     "t0": 0.025,
+     "dur": 0.55
+    },
+    {
+     "text": "raised",
+     "t0": 0.5875,
+     "dur": 0.325
+    },
+    {
+     "text": "their",
+     "t0": 0.925,
+     "dur": 0.125
+    },
+    {
+     "text": "prices",
+     "t0": 1.0625,
+     "dur": 0.5875
+    },
+    {
+     "text": "and",
+     "t0": 1.675,
+     "dur": 0.125
+    },
+    {
+     "text": "the",
+     "t0": 1.8125,
+     "dur": 0.0875
+    },
+    {
+     "text": "biggest",
+     "t0": 1.9125,
+     "dur": 0.375
+    },
+    {
+     "text": "shipping",
+     "t0": 2.3,
+     "dur": 0.35
+    },
+    {
+     "text": "lines",
+     "t0": 2.6625,
+     "dur": 0.35
+    },
+    {
+     "text": "pulled",
+     "t0": 3.025,
+     "dur": 0.275
+    },
+    {
+     "text": "their",
+     "t0": 3.3125,
+     "dur": 0.1125
+    },
+    {
+     "text": "vessels",
+     "t0": 3.4375,
+     "dur": 0.575
+    },
+    {
+     "text": "out",
+     "t0": 4.0375,
+     "dur": 0.2
+    },
+    {
+     "text": "of",
+     "t0": 4.25,
+     "dur": 0.0875
+    },
+    {
+     "text": "the",
+     "t0": 4.35,
+     "dur": 0.075
+    },
+    {
+     "text": "Red",
+     "t0": 4.4375,
+     "dur": 0.2375
+    },
+    {
+     "text": "Sea",
+     "t0": 4.6875,
+     "dur": 0.3125
+    }
+   ]
+  },
+  {
+   "text": "Instead, they sailed all the way around Africa, past the Cape of Good Hope.",
+   "mp3": "tts/red_sea/line_9.mp3",
+   "trim": [
+    0.0,
+    3.86
+   ],
+   "dur": 3.86,
+   "words": [
+    {
+     "text": "Instead",
+     "t0": 0.025,
+     "dur": 0.5125
+    },
+    {
+     "text": "they",
+     "t0": 0.575,
+     "dur": 0.125
+    },
+    {
+     "text": "sailed",
+     "t0": 0.7125,
+     "dur": 0.4125
+    },
+    {
+     "text": "all",
+     "t0": 1.1375,
+     "dur": 0.1625
+    },
+    {
+     "text": "the",
+     "t0": 1.3125,
+     "dur": 0.1
+    },
+    {
+     "text": "way",
+     "t0": 1.425,
+     "dur": 0.1875
+    },
+    {
+     "text": "around",
+     "t0": 1.625,
+     "dur": 0.3875
+    },
+    {
+     "text": "Africa",
+     "t0": 2.025,
+     "dur": 0.5
+    },
+    {
+     "text": "past",
+     "t0": 2.5875,
+     "dur": 0.35
+    },
+    {
+     "text": "the",
+     "t0": 2.95,
+     "dur": 0.075
+    },
+    {
+     "text": "Cape",
+     "t0": 3.0375,
+     "dur": 0.2625
+    },
+    {
+     "text": "of",
+     "t0": 3.3125,
+     "dur": 0.0875
+    },
+    {
+     "text": "Good",
+     "t0": 3.4125,
+     "dur": 0.125
+    },
+    {
+     "text": "Hope",
+     "t0": 3.55,
+     "dur": 0.275
+    }
+   ]
+  },
+  {
+   "text": "That detour adds roughly 6,000 kilometers and up to two weeks to every single voyage.",
+   "mp3": "tts/red_sea/line_10.mp3",
+   "trim": [
+    0.0,
+    5.11
+   ],
+   "dur": 5.11,
+   "words": [
+    {
+     "text": "That",
+     "t0": 0.025,
+     "dur": 0.25
+    },
+    {
+     "text": "detour",
+     "t0": 0.2875,
+     "dur": 0.4125
+    },
+    {
+     "text": "adds",
+     "t0": 0.7125,
+     "dur": 0.25
+    },
+    {
+     "text": "roughly",
+     "t0": 0.975,
+     "dur": 0.3375
+    },
+    {
+     "text": "6,000",
+     "t0": 1.325,
+     "dur": 0.825
+    },
+    {
+     "text": "kilometers",
+     "t0": 2.1625,
+     "dur": 0.65
+    },
+    {
+     "text": "and",
+     "t0": 2.825,
+     "dur": 0.1875
+    },
+    {
+     "text": "up",
+     "t0": 3.025,
+     "dur": 0.1
+    },
+    {
+     "text": "to",
+     "t0": 3.1375,
+     "dur": 0.075
+    },
+    {
+     "text": "two",
+     "t0": 3.225,
+     "dur": 0.2625
+    },
+    {
+     "text": "weeks",
+     "t0": 3.5,
+     "dur": 0.375
+    },
+    {
+     "text": "to",
+     "t0": 3.8875,
+     "dur": 0.1
+    },
+    {
+     "text": "every",
+     "t0": 4.0,
+     "dur": 0.275
+    },
+    {
+     "text": "single",
+     "t0": 4.2875,
+     "dur": 0.3375
+    },
+    {
+     "text": "voyage",
+     "t0": 4.6375,
+     "dur": 0.4375
+    }
+   ]
+  },
+  {
+   "text": "Container rates from Asia to Europe more than tripled in just a few weeks.",
+   "mp3": "tts/red_sea/line_11.mp3",
+   "trim": [
+    0.0,
+    3.785
+   ],
+   "dur": 3.785,
+   "words": [
+    {
+     "text": "Container",
+     "t0": 0.025,
+     "dur": 0.5375
+    },
+    {
+     "text": "rates",
+     "t0": 0.575,
+     "dur": 0.2375
+    },
+    {
+     "text": "from",
+     "t0": 0.825,
+     "dur": 0.1875
+    },
+    {
+     "text": "Asia",
+     "t0": 1.0875,
+     "dur": 0.325
+    },
+    {
+     "text": "to",
+     "t0": 1.425,
+     "dur": 0.0875
+    },
+    {
+     "text": "Europe",
+     "t0": 1.525,
+     "dur": 0.3375
+    },
+    {
+     "text": "more",
+     "t0": 1.875,
+     "dur": 0.225
+    },
+    {
+     "text": "than",
+     "t0": 2.1125,
+     "dur": 0.125
+    },
+    {
+     "text": "tripled",
+     "t0": 2.25,
+     "dur": 0.4
+    },
+    {
+     "text": "in",
+     "t0": 2.6625,
+     "dur": 0.1875
+    },
+    {
+     "text": "just",
+     "t0": 2.8625,
+     "dur": 0.2125
+    },
+    {
+     "text": "a",
+     "t0": 3.0875,
+     "dur": 0.05
+    },
+    {
+     "text": "few",
+     "t0": 3.15,
+     "dur": 0.2
+    },
+    {
+     "text": "weeks",
+     "t0": 3.3625,
+     "dur": 0.3875
+    }
+   ]
+  },
+  {
+   "text": "By 2024, Suez Canal traffic had collapsed by half, to just 13,213 ships.",
+   "mp3": "tts/red_sea/line_12.mp3",
+   "trim": [
+    0.0,
+    6.86
+   ],
+   "dur": 6.86,
+   "words": [
+    {
+     "text": "By 2024",
+     "t0": 0.025,
+     "dur": 1.2
+    },
+    {
+     "text": "Suez",
+     "t0": 1.325,
+     "dur": 0.35
+    },
+    {
+     "text": "Canal",
+     "t0": 1.6875,
+     "dur": 0.3125
+    },
+    {
+     "text": "traffic",
+     "t0": 2.0125,
+     "dur": 0.45
+    },
+    {
+     "text": "had",
+     "t0": 2.475,
+     "dur": 0.15
+    },
+    {
+     "text": "collapsed",
+     "t0": 2.6375,
+     "dur": 0.5
+    },
+    {
+     "text": "by",
+     "t0": 3.15,
+     "dur": 0.1375
+    },
+    {
+     "text": "half",
+     "t0": 3.3,
+     "dur": 0.425
+    },
+    {
+     "text": "to",
+     "t0": 3.8375,
+     "dur": 0.1125
+    },
+    {
+     "text": "just",
+     "t0": 3.9625,
+     "dur": 0.2375
+    },
+    {
+     "text": "13,213",
+     "t0": 4.2125,
+     "dur": 2.15
+    },
+    {
+     "text": "ships",
+     "t0": 6.3875,
+     "dur": 0.4375
+    }
+   ]
+  },
+  {
+   "text": "For Egypt, it was a disaster. Canal revenue fell from over ten billion dollars to about four billion.",
+   "mp3": "tts/red_sea/line_13.mp3",
+   "trim": [
+    0.0,
+    5.735
+   ],
+   "dur": 5.735,
+   "words": [
+    {
+     "text": "For",
+     "t0": 0.025,
+     "dur": 0.2125
+    },
+    {
+     "text": "Egypt",
+     "t0": 0.2625,
+     "dur": 0.4375
+    },
+    {
+     "text": "it",
+     "t0": 0.7375,
+     "dur": 0.1125
+    },
+    {
+     "text": "was",
+     "t0": 0.8625,
+     "dur": 0.1375
+    },
+    {
+     "text": "a",
+     "t0": 1.0125,
+     "dur": 0.0625
+    },
+    {
+     "text": "disaster",
+     "t0": 1.0875,
+     "dur": 0.6625
+    },
+    {
+     "text": "Canal",
+     "t0": 2.1125,
+     "dur": 0.4
+    },
+    {
+     "text": "revenue",
+     "t0": 2.525,
+     "dur": 0.375
+    },
+    {
+     "text": "fell",
+     "t0": 2.9125,
+     "dur": 0.25
+    },
+    {
+     "text": "from",
+     "t0": 3.175,
+     "dur": 0.2
+    },
+    {
+     "text": "over",
+     "t0": 3.4,
+     "dur": 0.2
+    },
+    {
+     "text": "ten",
+     "t0": 3.6125,
+     "dur": 0.2375
+    },
+    {
+     "text": "billion",
+     "t0": 3.8625,
+     "dur": 0.35
+    },
+    {
+     "text": "dollars",
+     "t0": 4.225,
+     "dur": 0.4
+    },
+    {
+     "text": "to",
+     "t0": 4.6375,
+     "dur": 0.1125
+    },
+    {
+     "text": "about",
+     "t0": 4.7625,
+     "dur": 0.2375
+    },
+    {
+     "text": "four",
+     "t0": 5.0125,
+     "dur": 0.2875
+    },
+    {
+     "text": "billion",
+     "t0": 5.3125,
+     "dur": 0.3875
+    }
+   ]
+  },
+  {
+   "text": "One strait, thirty kilometers wide, managed to push a huge share of world trade all the way around a continent.",
+   "mp3": "tts/red_sea/line_14.mp3",
+   "trim": [
+    0.0,
+    6.0975
+   ],
+   "dur": 6.0975,
+   "words": [
+    {
+     "text": "One",
+     "t0": 0.025,
+     "dur": 0.275
+    },
+    {
+     "text": "strait",
+     "t0": 0.3125,
+     "dur": 0.3625
+    },
+    {
+     "text": "thirty",
+     "t0": 0.7375,
+     "dur": 0.2875
+    },
+    {
+     "text": "kilometers",
+     "t0": 1.0375,
+     "dur": 0.575
+    },
+    {
+     "text": "wide",
+     "t0": 1.625,
+     "dur": 0.425
+    },
+    {
+     "text": "managed",
+     "t0": 2.1125,
+     "dur": 0.4375
+    },
+    {
+     "text": "to",
+     "t0": 2.5625,
+     "dur": 0.075
+    },
+    {
+     "text": "push",
+     "t0": 2.65,
+     "dur": 0.225
+    },
+    {
+     "text": "a",
+     "t0": 2.8875,
+     "dur": 0.0375
+    },
+    {
+     "text": "huge",
+     "t0": 2.9375,
+     "dur": 0.425
+    },
+    {
+     "text": "share",
+     "t0": 3.375,
+     "dur": 0.2875
+    },
+    {
+     "text": "of",
+     "t0": 3.675,
+     "dur": 0.1
+    },
+    {
+     "text": "world",
+     "t0": 3.7875,
+     "dur": 0.375
+    },
+    {
+     "text": "trade",
+     "t0": 4.175,
+     "dur": 0.425
+    },
+    {
+     "text": "all",
+     "t0": 4.625,
+     "dur": 0.15
+    },
+    {
+     "text": "the",
+     "t0": 4.7875,
+     "dur": 0.0875
+    },
+    {
+     "text": "way",
+     "t0": 4.8875,
+     "dur": 0.2125
+    },
+    {
+     "text": "around",
+     "t0": 5.1125,
+     "dur": 0.375
+    },
+    {
+     "text": "a",
+     "t0": 5.5,
+     "dur": 0.0375
+    },
+    {
+     "text": "continent",
+     "t0": 5.55,
+     "dur": 0.5125
+    }
+   ]
+  }
+ ]
+}

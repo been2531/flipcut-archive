@@ -1,0 +1,618 @@
+{
+  "ok": true,
+  "findings": [],
+  "rows": [
+    {
+      "id": "hook_number",
+      "shot_type": "hook",
+      "genre": "hook",
+      "t": 2.61,
+      "ref": "/workspace/wt-ggt-factory-ready/ggt_template/QA/refs/ggt_6yqQ_corridor_t5.jpg",
+      "checks": [
+        {
+          "name": "network",
+          "ok": true
+        },
+        {
+          "name": "stat_card",
+          "ok": true
+        },
+        {
+          "name": "caption_clear",
+          "ok": true
+        },
+        {
+          "name": "inset_clear",
+          "ok": true
+        },
+        {
+          "name": "no_overlap",
+          "ok": true
+        },
+        {
+          "name": "no_clip",
+          "ok": true
+        },
+        {
+          "name": "hero_ok",
+          "ok": true
+        },
+        {
+          "name": "stamp_ok",
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "id": "crossroads",
+      "shot_type": "corridor",
+      "genre": "hook",
+      "t": 6.27,
+      "ref": "/workspace/wt-ggt-factory-ready/ggt_template/QA/refs/ggt_6yqQ_corridor_t5.jpg",
+      "checks": [
+        {
+          "name": "network",
+          "ok": true
+        },
+        {
+          "name": "caption_clear",
+          "ok": true
+        },
+        {
+          "name": "inset_clear",
+          "ok": true
+        },
+        {
+          "name": "no_overlap",
+          "ok": true
+        },
+        {
+          "name": "no_clip",
+          "ok": true
+        },
+        {
+          "name": "hero_ok",
+          "ok": true
+        },
+        {
+          "name": "stamp_ok",
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "id": "not_backup",
+      "shot_type": "corridor",
+      "genre": "corridor",
+      "t": 8.07,
+      "ref": "/workspace/wt-ggt-factory-ready/ggt_template/QA/refs/ggt_6yqQ_corridor_t5.jpg",
+      "checks": [
+        {
+          "name": "network",
+          "ok": true
+        },
+        {
+          "name": "caption_clear",
+          "ok": true
+        },
+        {
+          "name": "inset_clear",
+          "ok": true
+        },
+        {
+          "name": "no_overlap",
+          "ok": true
+        },
+        {
+          "name": "no_clip",
+          "ok": true
+        },
+        {
+          "name": "hero_ok",
+          "ok": true
+        },
+        {
+          "name": "stamp_ok",
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "id": "highway",
+      "shot_type": "corridor",
+      "genre": "corridor",
+      "t": 9.08,
+      "ref": "/workspace/wt-ggt-factory-ready/ggt_template/QA/refs/ggt_6yqQ_corridor_t5.jpg",
+      "checks": [
+        {
+          "name": "network",
+          "ok": true
+        },
+        {
+          "name": "caption_clear",
+          "ok": true
+        },
+        {
+          "name": "inset_clear",
+          "ok": true
+        },
+        {
+          "name": "no_overlap",
+          "ok": true
+        },
+        {
+          "name": "no_clip",
+          "ok": true
+        },
+        {
+          "name": "hero_ok",
+          "ok": true
+        },
+        {
+          "name": "stamp_ok",
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "id": "indian_ocean",
+      "shot_type": "corridor",
+      "genre": "corridor",
+      "t": 10.55,
+      "ref": "/workspace/wt-ggt-factory-ready/ggt_template/QA/refs/ggt_6yqQ_corridor_t5.jpg",
+      "checks": [
+        {
+          "name": "network",
+          "ok": true
+        },
+        {
+          "name": "caption_clear",
+          "ok": true
+        },
+        {
+          "name": "inset_clear",
+          "ok": true
+        },
+        {
+          "name": "no_overlap",
+          "ok": true
+        },
+        {
+          "name": "no_clip",
+          "ok": true
+        },
+        {
+          "name": "hero_ok",
+          "ok": true
+        },
+        {
+          "name": "stamp_ok",
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "id": "yemen",
+      "shot_type": "corridor",
+      "genre": "country",
+      "t": 12.34,
+      "ref": "/workspace/wt-ggt-factory-ready/ggt_template/QA/refs/ggt_spain_hook_f3DnZlduEoE.jpg",
+      "checks": [
+        {
+          "name": "country_fill",
+          "ok": true
+        },
+        {
+          "name": "country_label",
+          "ok": true
+        },
+        {
+          "name": "network",
+          "ok": true
+        },
+        {
+          "name": "caption_clear",
+          "ok": true
+        },
+        {
+          "name": "inset_clear",
+          "ok": true
+        },
+        {
+          "name": "no_overlap",
+          "ok": true
+        },
+        {
+          "name": "no_clip",
+          "ok": true
+        },
+        {
+          "name": "hero_ok",
+          "ok": true
+        },
+        {
+          "name": "stamp_ok",
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "id": "egypt",
+      "shot_type": "corridor",
+      "genre": "country",
+      "t": 14.28,
+      "ref": "/workspace/wt-ggt-factory-ready/ggt_template/QA/refs/ggt_spain_hook_f3DnZlduEoE.jpg",
+      "checks": [
+        {
+          "name": "country_fill",
+          "ok": true
+        },
+        {
+          "name": "country_label",
+          "ok": true
+        },
+        {
+          "name": "network",
+          "ok": true
+        },
+        {
+          "name": "caption_clear",
+          "ok": true
+        },
+        {
+          "name": "inset_clear",
+          "ok": true
+        },
+        {
+          "name": "no_overlap",
+          "ok": true
+        },
+        {
+          "name": "no_clip",
+          "ok": true
+        },
+        {
+          "name": "hero_ok",
+          "ok": true
+        },
+        {
+          "name": "stamp_ok",
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "id": "cut",
+      "shot_type": "cut",
+      "genre": "cut",
+      "t": 17.62,
+      "ref": "/workspace/wt-ggt-factory-ready/ggt_template/QA/refs/ref4_stamp_t40.3.jpg",
+      "checks": [
+        {
+          "name": "network",
+          "ok": true
+        },
+        {
+          "name": "cut_chrome",
+          "ok": true
+        },
+        {
+          "name": "caption_clear",
+          "ok": true
+        },
+        {
+          "name": "inset_clear",
+          "ok": true
+        },
+        {
+          "name": "no_overlap",
+          "ok": true
+        },
+        {
+          "name": "no_clip",
+          "ok": true
+        },
+        {
+          "name": "hero_ok",
+          "ok": true
+        },
+        {
+          "name": "stamp_ok",
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "id": "three_systems",
+      "shot_type": "cut",
+      "genre": "cut",
+      "t": 21.95,
+      "ref": "/workspace/wt-ggt-factory-ready/ggt_template/QA/refs/ref4_stamp_t40.3.jpg",
+      "checks": [
+        {
+          "name": "network",
+          "ok": true
+        },
+        {
+          "name": "cut_chrome",
+          "ok": true
+        },
+        {
+          "name": "system_type",
+          "ok": true
+        },
+        {
+          "name": "caption_clear",
+          "ok": true
+        },
+        {
+          "name": "inset_clear",
+          "ok": true
+        },
+        {
+          "name": "no_overlap",
+          "ok": true
+        },
+        {
+          "name": "no_clip",
+          "ok": true
+        },
+        {
+          "name": "hero_ok",
+          "ok": true
+        },
+        {
+          "name": "stamp_ok",
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "id": "traffic_hit",
+      "shot_type": "cut",
+      "genre": "number",
+      "t": 26.17,
+      "ref": "/workspace/wt-ggt-factory-ready/ggt_template/QA/refs/ref3_year_t8.jpg",
+      "checks": [
+        {
+          "name": "network",
+          "ok": true
+        },
+        {
+          "name": "cut_chrome",
+          "ok": true
+        },
+        {
+          "name": "stat_card",
+          "ok": true
+        },
+        {
+          "name": "caption_clear",
+          "ok": true
+        },
+        {
+          "name": "inset_clear",
+          "ok": true
+        },
+        {
+          "name": "no_overlap",
+          "ok": true
+        },
+        {
+          "name": "no_clip",
+          "ok": true
+        },
+        {
+          "name": "hero_ok",
+          "ok": true
+        },
+        {
+          "name": "stamp_ok",
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "id": "detour",
+      "shot_type": "detour",
+      "genre": "detour",
+      "t": 29.66,
+      "ref": "/workspace/wt-ggt-factory-ready/ggt_template/QA/refs/ggt_brazil_cape_t25.jpg",
+      "checks": [
+        {
+          "name": "network",
+          "ok": true
+        },
+        {
+          "name": "caption_clear",
+          "ok": true
+        },
+        {
+          "name": "inset_clear",
+          "ok": true
+        },
+        {
+          "name": "no_overlap",
+          "ok": true
+        },
+        {
+          "name": "no_clip",
+          "ok": true
+        },
+        {
+          "name": "hero_ok",
+          "ok": true
+        },
+        {
+          "name": "stamp_ok",
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "id": "cannot_reroute",
+      "shot_type": "detour",
+      "genre": "detour",
+      "t": 33.04,
+      "ref": "/workspace/wt-ggt-factory-ready/ggt_template/QA/refs/ggt_brazil_cape_t25.jpg",
+      "checks": [
+        {
+          "name": "network",
+          "ok": true
+        },
+        {
+          "name": "caption_clear",
+          "ok": true
+        },
+        {
+          "name": "inset_clear",
+          "ok": true
+        },
+        {
+          "name": "no_overlap",
+          "ok": true
+        },
+        {
+          "name": "no_clip",
+          "ok": true
+        },
+        {
+          "name": "hero_ok",
+          "ok": true
+        },
+        {
+          "name": "stamp_ok",
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "id": "satellites",
+      "shot_type": "detour",
+      "genre": "detour",
+      "t": 35.66,
+      "ref": "/workspace/wt-ggt-factory-ready/ggt_template/QA/refs/ggt_brazil_cape_t25.jpg",
+      "checks": [
+        {
+          "name": "network",
+          "ok": true
+        },
+        {
+          "name": "caption_clear",
+          "ok": true
+        },
+        {
+          "name": "inset_clear",
+          "ok": true
+        },
+        {
+          "name": "no_overlap",
+          "ok": true
+        },
+        {
+          "name": "no_clip",
+          "ok": true
+        },
+        {
+          "name": "hero_ok",
+          "ok": true
+        },
+        {
+          "name": "stamp_ok",
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "id": "narrow_sea",
+      "shot_type": "close",
+      "genre": "close",
+      "t": 38.97,
+      "ref": "/workspace/wt-ggt-factory-ready/ggt_template/QA/refs/ref4_dive_t8.50.jpg",
+      "checks": [
+        {
+          "name": "network",
+          "ok": true
+        },
+        {
+          "name": "caption_clear",
+          "ok": true
+        },
+        {
+          "name": "inset_clear",
+          "ok": true
+        },
+        {
+          "name": "no_overlap",
+          "ok": true
+        },
+        {
+          "name": "no_clip",
+          "ok": true
+        },
+        {
+          "name": "hero_ok",
+          "ok": true
+        },
+        {
+          "name": "stamp_ok",
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "id": "loop",
+      "shot_type": "close",
+      "genre": "number",
+      "t": 42.22,
+      "ref": "/workspace/wt-ggt-factory-ready/ggt_template/QA/refs/ref3_year_t8.jpg",
+      "checks": [
+        {
+          "name": "network",
+          "ok": true
+        },
+        {
+          "name": "caption_clear",
+          "ok": true
+        },
+        {
+          "name": "inset_clear",
+          "ok": true
+        },
+        {
+          "name": "no_overlap",
+          "ok": true
+        },
+        {
+          "name": "no_clip",
+          "ok": true
+        },
+        {
+          "name": "hero_ok",
+          "ok": true
+        },
+        {
+          "name": "stamp_ok",
+          "ok": true
+        }
+      ],
+      "ok": true
+    }
+  ],
+  "strip": "/workspace/wt-ggt-factory-ready/ggt_template/pilots/red-sea-europe-asia-cables/out/beats_the_reference.jpg",
+  "note": "ok"
+}

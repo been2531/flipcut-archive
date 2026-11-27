@@ -1,0 +1,732 @@
+{
+ "licence": "Public domain (Natural Earth populated places; U.S. EIA volumes)",
+ "attribution": "Courtesy: Natural Earth; U.S. Energy Information Administration",
+ "coordinate_order": "lon,lat",
+ "count": 8,
+ "routes": [
+  {
+   "id": "gulf_to_suez",
+   "name": "Persian Gulf to the Mediterranean via Suez",
+   "ko": "걸프→수에즈→지중해",
+   "path": [
+    {
+     "kind": "port",
+     "id": "dammam",
+     "name": "Dammam",
+     "coords": [
+      50.09772,
+      26.43014
+     ]
+    },
+    {
+     "kind": "chokepoint",
+     "id": "hormuz",
+     "coords": [
+      57.20357,
+      26.10014
+     ]
+    },
+    {
+     "kind": "port",
+     "id": "dubai",
+     "name": "Dubai",
+     "coords": [
+      55.27803,
+      25.23194
+     ]
+    },
+    {
+     "kind": "port",
+     "id": "muscat",
+     "name": "Muscat",
+     "coords": [
+      58.59331,
+      23.61332
+     ]
+    },
+    {
+     "kind": "port",
+     "id": "salalah",
+     "name": "Salalah",
+     "coords": [
+      54.08521,
+      17.02546
+     ]
+    },
+    {
+     "kind": "chokepoint",
+     "id": "bab_el_mandeb",
+     "coords": [
+      43.4674,
+      12.7063
+     ]
+    },
+    {
+     "kind": "port",
+     "id": "aden",
+     "name": "Aden",
+     "coords": [
+      45.00949,
+      12.77972
+     ]
+    },
+    {
+     "kind": "port",
+     "id": "djibouti",
+     "name": "Djibouti",
+     "coords": [
+      43.148,
+      11.59502
+     ]
+    },
+    {
+     "kind": "port",
+     "id": "jeddah",
+     "name": "Jeddah",
+     "coords": [
+      39.21725,
+      21.51883
+     ]
+    },
+    {
+     "kind": "chokepoint",
+     "id": "suez_canal",
+     "coords": [
+      32.54994,
+      30.00498
+     ]
+    },
+    {
+     "kind": "port",
+     "id": "suez",
+     "name": "Suez",
+     "coords": [
+      32.54994,
+      30.00498
+     ]
+    },
+    {
+     "kind": "port",
+     "id": "port_said",
+     "name": "Port Said",
+     "coords": [
+      32.29001,
+      31.25999
+     ]
+    },
+    {
+     "kind": "port",
+     "id": "alexandria",
+     "name": "Alexandria",
+     "coords": [
+      29.94805,
+      31.20197
+     ]
+    },
+    {
+     "kind": "port",
+     "id": "marseille",
+     "name": "Marseille",
+     "coords": [
+      5.37306,
+      43.29192
+     ]
+    }
+   ],
+   "n_points": 14,
+   "chokepoints": [
+    "hormuz",
+    "bab_el_mandeb",
+    "suez_canal"
+   ],
+   "volume_series": "suez_sumed",
+   "missing_ports": [],
+   "method": "great-circle legs between Natural Earth populated places; chokepoint anchors inserted at the crossing. Not a surveyed TSS lane."
+  },
+  {
+   "id": "gulf_to_cape",
+   "name": "Persian Gulf to Europe via the Cape of Good Hope",
+   "ko": "걸프→희망봉→유럽",
+   "path": [
+    {
+     "kind": "port",
+     "id": "dammam",
+     "name": "Dammam",
+     "coords": [
+      50.09772,
+      26.43014
+     ]
+    },
+    {
+     "kind": "chokepoint",
+     "id": "hormuz",
+     "coords": [
+      57.20357,
+      26.10014
+     ]
+    },
+    {
+     "kind": "port",
+     "id": "dubai",
+     "name": "Dubai",
+     "coords": [
+      55.27803,
+      25.23194
+     ]
+    },
+    {
+     "kind": "port",
+     "id": "muscat",
+     "name": "Muscat",
+     "coords": [
+      58.59331,
+      23.61332
+     ]
+    },
+    {
+     "kind": "port",
+     "id": "salalah",
+     "name": "Salalah",
+     "coords": [
+      54.08521,
+      17.02546
+     ]
+    },
+    {
+     "kind": "port",
+     "id": "mombasa",
+     "name": "Mombasa",
+     "coords": [
+      39.68797,
+      -4.03808
+     ]
+    },
+    {
+     "kind": "port",
+     "id": "durban",
+     "name": "Durban",
+     "coords": [
+      30.97807,
+      -29.86307
+     ]
+    },
+    {
+     "kind": "chokepoint",
+     "id": "cape_of_good_hope",
+     "coords": [
+      18.44129,
+      -34.30718
+     ]
+    },
+    {
+     "kind": "port",
+     "id": "cape_town",
+     "name": "Cape Town",
+     "coords": [
+      18.43304,
+      -33.91806
+     ]
+    },
+    {
+     "kind": "port",
+     "id": "dakar",
+     "name": "Dakar",
+     "coords": [
+      -17.47508,
+      14.71778
+     ]
+    },
+    {
+     "kind": "port",
+     "id": "lisbon",
+     "name": "Lisbon",
+     "coords": [
+      -9.14681,
+      38.72467
+     ]
+    },
+    {
+     "kind": "port",
+     "id": "rotterdam",
+     "name": "Rotterdam",
+     "coords": [
+      4.47803,
+      51.92191
+     ]
+    }
+   ],
+   "n_points": 12,
+   "chokepoints": [
+    "hormuz",
+    "cape_of_good_hope"
+   ],
+   "volume_series": "cape_of_good_hope",
+   "missing_ports": [],
+   "method": "great-circle legs between Natural Earth populated places; chokepoint anchors inserted at the crossing. Not a surveyed TSS lane."
+  },
+  {
+   "id": "gulf_to_east_asia",
+   "name": "Persian Gulf to East Asia via Malacca",
+   "ko": "걸프→말라카→동아시아",
+   "path": [
+    {
+     "kind": "port",
+     "id": "dammam",
+     "name": "Dammam",
+     "coords": [
+      50.09772,
+      26.43014
+     ]
+    },
+    {
+     "kind": "chokepoint",
+     "id": "hormuz",
+     "coords": [
+      57.20357,
+      26.10014
+     ]
+    },
+    {
+     "kind": "port",
+     "id": "dubai",
+     "name": "Dubai",
+     "coords": [
+      55.27803,
+      25.23194
+     ]
+    },
+    {
+     "kind": "port",
+     "id": "muscat",
+     "name": "Muscat",
+     "coords": [
+      58.59331,
+      23.61332
+     ]
+    },
+    {
+     "kind": "port",
+     "id": "mumbai",
+     "name": "Mumbai",
+     "coords": [
+      72.85504,
+      19.01894
+     ]
+    },
+    {
+     "kind": "port",
+     "id": "colombo",
+     "name": "Colombo",
+     "coords": [
+      79.85775,
+      6.93197
+     ]
+    },
+    {
+     "kind": "chokepoint",
+     "id": "malacca",
+     "coords": [
+      99.4777,
+      4.5152
+     ]
+    },
+    {
+     "kind": "port",
+     "id": "malacca",
+     "name": "Malacca",
+     "coords": [
+      102.24646,
+      2.20641
+     ]
+    },
+    {
+     "kind": "chokepoint",
+     "id": "singapore_strait",
+     "coords": [
+      103.932,
+      1.336
+     ]
+    },
+    {
+     "kind": "port",
+     "id": "singapore",
+     "name": "Singapore",
+     "coords": [
+      103.85388,
+      1.29498
+     ]
+    },
+    {
+     "kind": "port",
+     "id": "hong_kong",
+     "name": "Hong Kong",
+     "coords": [
+      114.18306,
+      22.30693
+     ]
+    },
+    {
+     "kind": "port",
+     "id": "tokyo",
+     "name": "Tokyo",
+     "coords": [
+      139.74946,
+      35.68696
+     ]
+    }
+   ],
+   "n_points": 12,
+   "chokepoints": [
+    "hormuz",
+    "malacca",
+    "singapore_strait"
+   ],
+   "volume_series": "malacca",
+   "missing_ports": [],
+   "method": "great-circle legs between Natural Earth populated places; chokepoint anchors inserted at the crossing. Not a surveyed TSS lane."
+  },
+  {
+   "id": "europe_to_east_asia",
+   "name": "Europe to East Asia via Suez",
+   "ko": "유럽→수에즈→동아시아",
+   "path": [
+    {
+     "kind": "port",
+     "id": "rotterdam",
+     "name": "Rotterdam",
+     "coords": [
+      4.47803,
+      51.92191
+     ]
+    },
+    {
+     "kind": "chokepoint",
+     "id": "gibraltar",
+     "coords": [
+      -5.6593,
+      35.9842
+     ]
+    },
+    {
+     "kind": "port",
+     "id": "lisbon",
+     "name": "Lisbon",
+     "coords": [
+      -9.14681,
+      38.72467
+     ]
+    },
+    {
+     "kind": "port",
+     "id": "marseille",
+     "name": "Marseille",
+     "coords": [
+      5.37306,
+      43.29192
+     ]
+    },
+    {
+     "kind": "chokepoint",
+     "id": "suez_canal",
+     "coords": [
+      32.54994,
+      30.00498
+     ]
+    },
+    {
+     "kind": "port",
+     "id": "port_said",
+     "name": "Port Said",
+     "coords": [
+      32.29001,
+      31.25999
+     ]
+    },
+    {
+     "kind": "chokepoint",
+     "id": "bab_el_mandeb",
+     "coords": [
+      43.4674,
+      12.7063
+     ]
+    },
+    {
+     "kind": "port",
+     "id": "suez",
+     "name": "Suez",
+     "coords": [
+      32.54994,
+      30.00498
+     ]
+    },
+    {
+     "kind": "port",
+     "id": "jeddah",
+     "name": "Jeddah",
+     "coords": [
+      39.21725,
+      21.51883
+     ]
+    },
+    {
+     "kind": "port",
+     "id": "colombo",
+     "name": "Colombo",
+     "coords": [
+      79.85775,
+      6.93197
+     ]
+    },
+    {
+     "kind": "chokepoint",
+     "id": "malacca",
+     "coords": [
+      99.4777,
+      4.5152
+     ]
+    },
+    {
+     "kind": "port",
+     "id": "malacca",
+     "name": "Malacca",
+     "coords": [
+      102.24646,
+      2.20641
+     ]
+    },
+    {
+     "kind": "chokepoint",
+     "id": "singapore_strait",
+     "coords": [
+      103.932,
+      1.336
+     ]
+    },
+    {
+     "kind": "port",
+     "id": "singapore",
+     "name": "Singapore",
+     "coords": [
+      103.85388,
+      1.29498
+     ]
+    },
+    {
+     "kind": "port",
+     "id": "hong_kong",
+     "name": "Hong Kong",
+     "coords": [
+      114.18306,
+      22.30693
+     ]
+    },
+    {
+     "kind": "port",
+     "id": "shanghai",
+     "name": "Shanghai",
+     "coords": [
+      121.43456,
+      31.2184
+     ]
+    }
+   ],
+   "n_points": 16,
+   "chokepoints": [
+    "gibraltar",
+    "suez_canal",
+    "bab_el_mandeb",
+    "malacca",
+    "singapore_strait"
+   ],
+   "volume_series": null,
+   "missing_ports": [],
+   "method": "great-circle legs between Natural Earth populated places; chokepoint anchors inserted at the crossing. Not a surveyed TSS lane."
+  },
+  {
+   "id": "atlantic_med",
+   "name": "Atlantic to the Mediterranean",
+   "ko": "대서양→지브롤터→지중해",
+   "path": [
+    {
+     "kind": "port",
+     "id": "lisbon",
+     "name": "Lisbon",
+     "coords": [
+      -9.14681,
+      38.72467
+     ]
+    },
+    {
+     "kind": "chokepoint",
+     "id": "gibraltar",
+     "coords": [
+      -5.6593,
+      35.9842
+     ]
+    },
+    {
+     "kind": "port",
+     "id": "marseille",
+     "name": "Marseille",
+     "coords": [
+      5.37306,
+      43.29192
+     ]
+    },
+    {
+     "kind": "port",
+     "id": "suez",
+     "name": "Suez",
+     "coords": [
+      32.54994,
+      30.00498
+     ]
+    }
+   ],
+   "n_points": 4,
+   "chokepoints": [
+    "gibraltar"
+   ],
+   "volume_series": null,
+   "missing_ports": [],
+   "method": "great-circle legs between Natural Earth populated places; chokepoint anchors inserted at the crossing. Not a surveyed TSS lane."
+  },
+  {
+   "id": "malacca_alt",
+   "name": "Malacca alternatives (Sunda / Lombok)",
+   "ko": "말라카 우회로",
+   "path": [
+    {
+     "kind": "port",
+     "id": "colombo",
+     "name": "Colombo",
+     "coords": [
+      79.85775,
+      6.93197
+     ]
+    },
+    {
+     "kind": "chokepoint",
+     "id": "lombok_strait",
+     "coords": [
+      115.85,
+      -8.6
+     ]
+    },
+    {
+     "kind": "chokepoint",
+     "id": "sunda_strait",
+     "coords": [
+      105.9,
+      -6.05
+     ]
+    },
+    {
+     "kind": "port",
+     "id": "hong_kong",
+     "name": "Hong Kong",
+     "coords": [
+      114.18306,
+      22.30693
+     ]
+    }
+   ],
+   "n_points": 4,
+   "chokepoints": [
+    "lombok_strait",
+    "sunda_strait"
+   ],
+   "volume_series": null,
+   "missing_ports": [],
+   "method": "great-circle legs between Natural Earth populated places; chokepoint anchors inserted at the crossing. Not a surveyed TSS lane."
+  },
+  {
+   "id": "transpacific",
+   "name": "Transpacific (North America to East Asia)",
+   "ko": "태평양 횡단",
+   "path": [
+    {
+     "kind": "port",
+     "id": "los_angeles",
+     "name": "Los Angeles",
+     "coords": [
+      -118.18193,
+      33.99192
+     ]
+    },
+    {
+     "kind": "port",
+     "id": "tokyo",
+     "name": "Tokyo",
+     "coords": [
+      139.74946,
+      35.68696
+     ]
+    },
+    {
+     "kind": "port",
+     "id": "shanghai",
+     "name": "Shanghai",
+     "coords": [
+      121.43456,
+      31.2184
+     ]
+    }
+   ],
+   "n_points": 3,
+   "chokepoints": [],
+   "volume_series": null,
+   "missing_ports": [],
+   "method": "great-circle legs between Natural Earth populated places; chokepoint anchors inserted at the crossing. Not a surveyed TSS lane."
+  },
+  {
+   "id": "black_sea_med",
+   "name": "Black Sea to the Mediterranean",
+   "ko": "흑해→지중해",
+   "path": [
+    {
+     "kind": "port",
+     "id": "suez",
+     "name": "Suez",
+     "coords": [
+      32.54994,
+      30.00498
+     ]
+    },
+    {
+     "kind": "port",
+     "id": "alexandria",
+     "name": "Alexandria",
+     "coords": [
+      29.94805,
+      31.20197
+     ]
+    },
+    {
+     "kind": "chokepoint",
+     "id": "turkish_straits",
+     "coords": [
+      29.05,
+      41.12
+     ]
+    },
+    {
+     "kind": "port",
+     "id": "marseille",
+     "name": "Marseille",
+     "coords": [
+      5.37306,
+      43.29192
+     ]
+    }
+   ],
+   "n_points": 4,
+   "chokepoints": [
+    "turkish_straits"
+   ],
+   "volume_series": "turkish_straits",
+   "missing_ports": [],
+   "method": "great-circle legs between Natural Earth populated places; chokepoint anchors inserted at the crossing. Not a surveyed TSS lane."
+  }
+ ]
+}

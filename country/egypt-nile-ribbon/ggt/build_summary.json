@@ -1,0 +1,53 @@
+{
+ "slug": "egypt-nile-ribbon",
+ "started": "2026-11-05 11:35:17 KST",
+ "stages": {
+  "validate": {
+   "ok": true,
+   "seconds": 0.0,
+   "note": "13 lines, 10 claims, variant=C, type=size, licences ok: 11 files/3 layers/2 credits"
+  },
+  "tts": {
+   "ok": true,
+   "seconds": 0.0,
+   "note": "WER max 0.18"
+  },
+  "check": {
+   "ok": true,
+   "seconds": 11.2,
+   "note": "0 issue(s), 0 blocking"
+  },
+  "render": {
+   "ok": true,
+   "seconds": 146.1,
+   "note": "video.mp4"
+  },
+  "mix": {
+   "ok": true,
+   "seconds": 2.2,
+   "note": "I=-17.0 LUFS TP=-3.0"
+  },
+  "mux": {
+   "ok": true,
+   "seconds": 3.2,
+   "note": "62.81s (range 60-80) streams=['video', 'audio']"
+  },
+  "refgate": {
+   "ok": false,
+   "seconds": 11.9,
+   "note": "{\"cam_moves_per_10s\": 3.03, \"moving_frac\": 0.245, \"zoom_pct_s_median\": 0.76, \"pan_h_s_median\": 0.005, \"longest_no_camera_s\": 11.83, \"longest_no_graphic_s\": 3.0, \"entrances_per_10s\": 6.21, \"mark_share_approx\": 0.62, \"median_offset_ms\": 120, \"fast_frac\": 0.141, \"fast_moves_per_10s\": 1.59, \"entr_in_fas BLOCK: ['HOLD_EMPTY_VIDEO hold with no entrance 4.0s at 29.67s > 2.665s']"
+  }
+ },
+ "gpu_required": false,
+ "webgl_required": false,
+ "builder": "/workspace/next6/eng_test/ggt_template/ggt_build.py",
+ "ok": false,
+ "mp4": "/workspace/next6/eng_test/country/egypt-nile-ribbon/egypt-nile-ribbon.mp4",
+ "duration": 62.806,
+ "hero_cover_t": 1.15,
+ "cover": null,
+ "wall_s": 174.6,
+ "peak_rss_mb": 1012,
+ "log": "/workspace/next6/eng_test/country/egypt-nile-ribbon/ggt/work/build.log",
+ "finished": "2026-11-05 11:38:11 KST"
+}

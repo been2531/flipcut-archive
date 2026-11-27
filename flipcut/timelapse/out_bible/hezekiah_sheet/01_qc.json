@@ -1,0 +1,208 @@
+{
+ "cut": "01",
+ "t": "0–8 s",
+ "verse": "2 KINGS 18:13",
+ "title": "THE LAND SWALLOWED",
+ "cam": {
+  "name": "H1",
+  "span": 5.6,
+  "lon0": 33.05,
+  "lon1": 38.65,
+  "top_lat": 36.7,
+  "bottom_lat": 28.32,
+  "plate": "bible_mid_z8"
+ },
+ "ev": "assyria_722 ∪ israel_900 ∪ judah_900 회청색 워시 · 유다 성읍 함락 X 5개 + 금빛 예루살렘 링 · 해안로 진군 점선과 unit_assyria_docu 2열",
+ "narration": [
+  "In Hezekiah's fourteenth year,",
+  "Assyria took all Judah but one."
+ ],
+ "script": "In the fourteenth year of King Hezekiah, Assyria swallowed every city in Judah—until only Jerusalem was left.",
+ "sub": {
+  "rect": [
+   134.5,
+   1457.5,
+   945.5,
+   1542.5
+  ],
+  "size": 48.0,
+  "lines": [
+   "In Hezekiah's fourteenth year,",
+   "Assyria took all Judah but one."
+  ],
+  "widths": [
+   796.8,
+   811.0
+  ]
+ },
+ "overlaps": [],
+ "allowed": [
+  [
+   "UNIT-ASSYRIA-1",
+   "UNIT-ASSYRIA-2"
+  ]
+ ],
+ "off_frame": [],
+ "arrow_hits": [],
+ "band_hits": [],
+ "bottom_hits": [],
+ "in_band": true,
+ "head_bottom": 230.7,
+ "rects": [
+  [
+   "UNIT-ASSYRIA-1",
+   [
+    306.3,
+    736.4,
+    434.3,
+    892.1
+   ]
+  ],
+  [
+   "UNIT-ASSYRIA-2",
+   [
+    279.3,
+    819.0,
+    407.3,
+    974.7
+   ]
+  ],
+  [
+   "JERUSALEM",
+   [
+    466.9,
+    1087.0,
+    675.6,
+    1126.0
+   ]
+  ],
+  [
+   "SITE-LACHISH",
+   [
+    130.3,
+    1221.9,
+    263.7,
+    1252.2
+   ]
+  ],
+  [
+   "TAG-46",
+   [
+    492.1,
+    1171.2,
+    715.2,
+    1199.9
+   ]
+  ],
+  [
+   "REGION-JUDAH",
+   [
+    200.1,
+    1324.9,
+    351.5,
+    1353.5
+   ]
+  ],
+  [
+   "SEA",
+   [
+    30.0,
+    792.3,
+    220.7,
+    811.0
+   ]
+  ]
+ ],
+ "deco_rects": [
+  [
+   "DECO-X",
+   [
+    327.0,
+    1177.9,
+    367.0,
+    1217.9
+   ]
+  ],
+  [
+   "DECO-X",
+   [
+    340.5,
+    1111.3,
+    380.5,
+    1151.3
+   ]
+  ],
+  [
+   "DECO-X",
+   [
+    356.4,
+    1158.3,
+    396.4,
+    1198.3
+   ]
+  ],
+  [
+   "DECO-X",
+   [
+    375.8,
+    1187.0,
+    415.8,
+    1227.0
+   ]
+  ],
+  [
+   "DECO-X",
+   [
+    358.9,
+    1208.0,
+    398.9,
+    1248.0
+   ]
+  ],
+  [
+   "DECO-X",
+   [
+    325.4,
+    1250.3,
+    365.4,
+    1290.3
+   ]
+  ],
+  [
+   "DECO-RING",
+   [
+    399.2,
+    1128.0,
+    443.2,
+    1172.0
+   ]
+  ],
+  [
+   "DECO-RING",
+   [
+    385.2,
+    1114.0,
+    457.2,
+    1186.0
+   ]
+  ],
+  [
+   "DECO-RING",
+   [
+    369.2,
+    1098.0,
+    473.2,
+    1202.0
+   ]
+  ],
+  [
+   "DECO-RING",
+   [
+    349.2,
+    1078.0,
+    493.2,
+    1222.0
+   ]
+  ]
+ ]
+}

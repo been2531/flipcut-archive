@@ -1,0 +1,4 @@
+g1 frame 0 / 375
+g1 frame 150 / 375
+g1 frame 300 / 375
+g1 segment 25.0 37.5 -> /workspace/work/timelapse/week/out/g1_seg2.mp4

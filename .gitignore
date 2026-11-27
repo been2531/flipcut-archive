@@ -10,8 +10,13 @@
 *.shp
 *.dbf
 *.osm
+
 # intermediates / caches
 __pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
 node_modules/
 frames/
 frames_*/
@@ -25,6 +30,8 @@ _scratch/
 tiles/
 venv*/
 .cache/
+.DS_Store
+
 # secrets: never commit
 *token*
 *cookie*
@@ -35,3 +42,26 @@ venv*/
 *.key
 .env*
 id_rsa*
+
+# --- ggt_template build / render artifacts ---
+ggt_template/episodes/**/out/
+ggt_template/episodes/**/seg_v2/
+ggt_template/episodes/**/audio/
+ggt_template/episodes/**/*.wav
+ggt_template/**/*.mp4
+ggt_template/**/*.mov
+ggt_template/**/seg/
+ggt_template/**/dbg_*
+ggt_template/**/_chk_*
+ggt_template/**/*.log
+ggt_template/data/ne/
+ggt_template/data/ne_adm1/
+ggt_template/v2core/bin/
+ggt_template/v2core/cache/
+
+# --- GGT learning: DEM tile cache and batch/render outputs (regenerable) ---
+flipcut/timelapse/data/cache_dem/
+flipcut/timelapse/data/preprocessed_dem/
+flipcut/timelapse/ggt_learning/batch_out/
+flipcut/timelapse/ggt_learning/ggt_learning_test_output/
+flipcut/timelapse/ggt_learning/out/

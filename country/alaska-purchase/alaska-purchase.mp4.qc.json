@@ -1,0 +1,60 @@
+{
+ "qa_pass": true,
+ "kind": "episode_ready",
+ "reason": "QC PASS",
+ "mp4": "/workspace/next6/eng_test/country/alaska-purchase/alaska-purchase.mp4",
+ "video_sha256": "64092e503ba8289ef9b255def8b06f8328e0b3bd05d0b027c368e215e7270472",
+ "video_bytes": 116259131,
+ "video_mtime": 1793807595,
+ "topic_id": "alaska-purchase",
+ "family": "ggt",
+ "input_sha256": "9b2a56f4da9aacbd58f26076a67a8ae749bbed83bc9dd9d3b92562ffb5c6d7d3",
+ "checks": {
+  "exit": 0,
+  "stages": {
+   "validate": "12 lines, 14 claims, variant=A, type=people, licences ok: 20 files/0 layers/1 credits",
+   "tts": "WER max 0.17",
+   "check": "2 issue(s), 0 blocking",
+   "render": "video.mp4",
+   "mix": "I=-17.0 LUFS TP=-2.9",
+   "mux": "77.17s (range 60-80) streams=['video', 'audio']",
+   "sheet": "qc_sheet_alaska-purchase.jpg (12 frames)",
+   "layout": "ggt/layout.json",
+   "package": "package.json",
+   "cleanup": "freed 262 MB"
+  },
+  "build_ok": true,
+  "wall_s": 70.1,
+  "peak_rss_mb": 763,
+  "hero_cover_t": 1.15,
+  "check_json": {
+   "issues": 2,
+   "blocking": []
+  },
+  "duration_s": 77.17,
+  "streams": [
+   "video",
+   "audio"
+  ],
+  "cover": "/workspace/next6/eng_test/country/alaska-purchase/thumb/cover_alaska-purchase.jpg",
+  "layout": {
+   "frames": 179,
+   "out_of_frame": 0,
+   "text_overlaps": 0,
+   "text_overlaps_allowed_by_check_ignore": [],
+   "last_line_end_s": 76.565,
+   "audio_s": 77.165
+  },
+  "captions_srt": "/workspace/next6/eng_test/country/upload/alaska-purchase.en.srt"
+ },
+ "template": {
+  "commit": "5d3b7aa8adbe1500add47815ffb65a693ad7ee3a",
+  "source": "local remote-tracking origin/box/ggt-template-v2 (/workspace/flipcut-archive)",
+  "branch": "box/ggt-template-v2"
+ },
+ "template_commit": "5d3b7aa8adbe1500add47815ffb65a693ad7ee3a",
+ "render_log": "/home/box/routinizer/logs/globeflip_render/alaska-purchase_9b2a56f4da9a_20261105_0052.log",
+ "by": "routinizer globeflip_render_watch",
+ "at": "2026-11-05T00:53:23+09:00",
+ "at_ts": 1793807603.0159395
+}

@@ -1,0 +1,2893 @@
+{
+ "id": "greenland_denmark_remake",
+ "title": "Why the Danish crown holds Greenland",
+ "format": "80s",
+ "cam_range": "authored",
+ "prop_density": 0,
+ "projection": {
+  "xs": 1.7
+ },
+ "grade": {
+  "land": [
+   168,
+   158,
+   132
+  ],
+  "sea": [
+   46,
+   110,
+   128
+  ]
+ },
+ "cam_policy": {
+  "long_hold_s": 8.0,
+  "sub_gap_s": 4.5,
+  "sub_max": 1,
+  "burst_max": 1.2,
+  "burst_min": 0.4,
+  "target_dv": 2.2,
+  "target_zj": 1.0,
+  "size": true
+ },
+ "subjects": [
+  "Greenland",
+  "Denmark",
+  "Norway",
+  "Sweden",
+  "Iceland",
+  "Faroe Islands",
+  "Canada"
+ ],
+ "ref_stats": {
+  "duration": 80.78,
+  "hard_cuts": 8,
+  "zoom_range_x": 16,
+  "wpm_windows": [
+   [
+    0,
+    200
+   ],
+   [
+    10,
+    200
+   ],
+   [
+    20,
+    200
+   ],
+   [
+    30,
+    200
+   ],
+   [
+    40,
+    200
+   ],
+   [
+    50,
+    200
+   ],
+   [
+    60,
+    200
+   ],
+   [
+    70,
+    200
+   ],
+   [
+    80,
+    200
+   ]
+  ],
+  "note": "Windows match SHOTS.md / ref_oTTBp0g4eXw.mp4."
+ },
+ "sources": [
+  "Greenland joined Norway in 1261",
+  "Kalmar Union, then the Napoleonic break: Denmark kept Greenland",
+  "Iceland independent 1944; Greenland self-rule 2009"
+ ],
+ "basemap": {
+  "plates": [
+   "world_z4",
+   "hispaniola",
+   "hispaniola_s2"
+  ]
+ },
+ "autodirect": {
+  "props": false,
+  "cover": false,
+  "gaps": false
+ },
+ "beats": [
+  {
+   "id": "b01_why",
+   "role": "setup",
+   "say": "Why does such a small kingdom hold so much of the north?",
+   "t": [
+    0.0,
+    3.2
+   ],
+   "clauses": [
+    {
+     "say": "Why does such a small kingdom hold so much of the north?",
+     "cap": "why does"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.15,
+      -30,
+      48,
+      74,
+      "glide"
+     ],
+     [
+      1.3,
+      -14,
+      40,
+      70,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": []
+   },
+   "overlays": [
+    {
+     "kind": "label",
+     "text": "Greenland",
+     "pos": [
+      0.3,
+      0.16
+     ],
+     "a": 0.05,
+     "b": 3.35
+    }
+   ],
+   "t_hint": [
+    0.0,
+    3.2
+   ]
+  },
+  {
+   "id": "b02_denmark",
+   "role": "setup",
+   "say": "Denmark is only a small patch on the edge of Europe.",
+   "t": [
+    3.2,
+    5.4
+   ],
+   "clauses": [
+    {
+     "say": "Denmark is only a small patch on the edge of Europe.",
+     "cap": "a small patch"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.55,
+      9.4,
+      56.1,
+      7.0,
+      "glide"
+     ],
+     [
+      2.2,
+      7.5,
+      56.0,
+      16.0,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Denmark",
+      "col": "#E25B7A",
+      "a": 0.15,
+      "b": 4.4,
+      "alpha": 0.66,
+      "why": "the small kingdom named first",
+      "ease": 0.55
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "label",
+     "text": "Denmark",
+     "region": "Denmark",
+     "a": 0.0,
+     "b": 3.4
+    }
+   ],
+   "t_hint": [
+    3.2,
+    5.4
+   ]
+  },
+  {
+   "id": "b03_island",
+   "role": "setup",
+   "say": "It holds the largest island, and a line points home.",
+   "t": [
+    5.4,
+    7.8
+   ],
+   "clauses": [
+    {
+     "say": "It holds the largest island, and a line points home.",
+     "cap": "the largest island"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      1.5,
+      -24,
+      66,
+      37.5,
+      "cruise"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Greenland",
+      "col": "#E24B4B",
+      "a": 0.15,
+      "b": 4.4,
+      "alpha": 0.66,
+      "why": "the island lights as the claim is made",
+      "ease": 0.8
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "label",
+     "text": "Greenland",
+     "geo": [
+      -44,
+      72
+     ],
+     "a": 0.0,
+     "b": 2.2
+    },
+    {
+     "kind": "label",
+     "text": "Denmark",
+     "leader": [
+      10.2,
+      56.2
+     ],
+     "pos": [
+      0.72,
+      0.72
+     ],
+     "a": 0.6,
+     "b": 2.7
+    }
+   ],
+   "t_hint": [
+    5.4,
+    7.8
+   ]
+  },
+  {
+   "id": "b04_hold",
+   "role": "setup",
+   "say": "The red island holds while the line to Denmark stays.",
+   "t": [
+    7.8,
+    11.0
+   ],
+   "clauses": [
+    {
+     "say": "The red island holds while the line to Denmark stays.",
+     "cap": "the red island holds"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.2,
+      -36,
+      66,
+      26,
+      "glide"
+     ],
+     [
+      1.2,
+      -34,
+      67,
+      24,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": []
+   },
+   "overlays": [],
+   "t_hint": [
+    7.8,
+    11.0
+   ]
+  },
+  {
+   "id": "b05_vikings",
+   "role": "setup",
+   "say": "With the Vikings, people were already living on this coast.",
+   "t": [
+    11.0,
+    13.6
+   ],
+   "clauses": [
+    {
+     "say": "With the Vikings, people were already living on this coast.",
+     "cap": "with the Vikings"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.2,
+      -48,
+      62,
+      12,
+      "glide"
+     ],
+     [
+      1.3,
+      -46,
+      63,
+      10,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Greenland",
+      "col": "#E24B4B",
+      "a": -0.1,
+      "b": 2.4,
+      "alpha": 0.66,
+      "why": "carried",
+      "ease": 0.3
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "number",
+     "text": "2500 BC",
+     "sub": "ALREADY HERE",
+     "size_h": 0.05,
+     "pos": [
+      0.5,
+      0.16
+     ],
+     "a": 0.0,
+     "b": 2.4
+    }
+   ],
+   "t_hint": [
+    11.0,
+    13.6
+   ]
+  },
+  {
+   "id": "b06_already",
+   "role": "setup",
+   "say": "There were already people here, long before any ship.",
+   "t": [
+    13.6,
+    16.0
+   ],
+   "clauses": [
+    {
+     "say": "There were already people here, long before any ship.",
+     "cap": "already people"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.2,
+      -55,
+      70,
+      22,
+      "glide"
+     ],
+     [
+      1.2,
+      -60,
+      72,
+      24,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": []
+   },
+   "overlays": [
+    {
+     "kind": "prop",
+     "icon": "person_hoodie",
+     "h": 0.12,
+     "geo": [
+      -52,
+      66
+     ],
+     "a": 0.25,
+     "b": 2.2
+    }
+   ],
+   "t_hint": [
+    13.6,
+    16.0
+   ]
+  },
+  {
+   "id": "b07_canada",
+   "role": "setup",
+   "say": "They had come across from what is now Canada.",
+   "t": [
+    16.0,
+    18.4
+   ],
+   "clauses": [
+    {
+     "say": "They had come across from what is now Canada.",
+     "cap": "from Canada"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.2,
+      -70,
+      68,
+      28,
+      "glide"
+     ],
+     [
+      1.2,
+      -75,
+      66,
+      26,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Canada",
+      "col": "#C4B48A",
+      "a": 0.2,
+      "b": 2.2,
+      "alpha": 0.66,
+      "why": "the near shore they crossed from",
+      "ease": 0.45
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "route",
+     "pts": [
+      [
+       -80,
+       62
+      ],
+      [
+       -64,
+       66
+      ],
+      [
+       -52,
+       68
+      ]
+     ],
+     "head": true,
+     "col": "#FFFFFF",
+     "reveal": 0.8,
+     "a": 0.2,
+     "b": 2.2
+    }
+   ],
+   "t_hint": [
+    16.0,
+    18.4
+   ]
+  },
+  {
+   "id": "b08_north",
+   "role": "setup",
+   "say": "More of them walked north along the ice.",
+   "t": [
+    18.4,
+    20.8
+   ],
+   "clauses": [
+    {
+     "say": "More of them walked north along the ice.",
+     "cap": "walked north"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.2,
+      -62,
+      74,
+      18,
+      "glide"
+     ],
+     [
+      1.2,
+      -55,
+      76,
+      16,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": []
+   },
+   "overlays": [
+    {
+     "kind": "prop",
+     "icon": "person_hiker_a",
+     "h": 0.1,
+     "geo": [
+      -50,
+      74
+     ],
+     "a": 0.2,
+     "b": 1.2
+    },
+    {
+     "kind": "prop",
+     "icon": "person_hiker_b",
+     "h": 0.1,
+     "geo": [
+      -46,
+      76
+     ],
+     "a": 0.7,
+     "b": 2.2
+    }
+   ],
+   "t_hint": [
+    18.4,
+    20.8
+   ]
+  },
+  {
+   "id": "b09_985",
+   "role": "setup",
+   "say": "In 985 a sailing ship reached the southwest coast.",
+   "t": [
+    20.8,
+    23.4
+   ],
+   "clauses": [
+    {
+     "say": "In 985 a sailing ship reached the southwest coast.",
+     "cap": "in 985"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.2,
+      -52,
+      62.2,
+      12,
+      "glide"
+     ],
+     [
+      1.4,
+      -49,
+      63.4,
+      10,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Greenland",
+      "col": "#E24B4B",
+      "a": 0.05,
+      "b": 2.4,
+      "alpha": 0.66,
+      "why": "the coast the ship reaches",
+      "ease": 0.4
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "number",
+     "text": "985",
+     "sub": "A LANDING",
+     "count": {
+      "from": 900,
+      "to": 985,
+      "dur": 0.7,
+      "fmt": "year"
+     },
+     "size_h": 0.07,
+     "pos": [
+      0.62,
+      0.18
+     ],
+     "a": 0.15,
+     "b": 2.4
+    },
+    {
+     "kind": "prop",
+     "icon": "sailing_ship",
+     "h": 0.1,
+     "pid": "norse",
+     "sea": true,
+     "enter": "rise",
+     "geo": [
+      -56.5,
+      60.2
+     ],
+     "ride": {
+      "pts": [
+       [
+        -56.2,
+        62.6
+       ],
+       [
+        -53.4,
+        62.6
+       ]
+      ],
+      "dur": 1.8,
+      "delay": 0.2
+     },
+     "a": 0.25,
+     "b": 2.4,
+     "why": "sailing ship reaching the coast"
+    }
+   ],
+   "t_hint": [
+    20.8,
+    23.4
+   ]
+  },
+  {
+   "id": "b10_snow",
+   "role": "setup",
+   "say": "On the snow they argued over what to call the place.",
+   "t": [
+    23.4,
+    27.0
+   ],
+   "clauses": [
+    {
+     "say": "On the snow they argued over what to call the place.",
+     "cap": "what to call it"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.06,
+      -48,
+      63,
+      8,
+      "cut"
+     ],
+     [
+      1.6,
+      -44,
+      66,
+      14,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": []
+   },
+   "overlays": [
+    {
+     "kind": "card",
+     "face": "insert",
+     "scene": "snow",
+     "a": 0.05,
+     "b": 4.8
+    }
+   ],
+   "t_hint": [
+    23.4,
+    27.0
+   ]
+  },
+  {
+   "id": "b11_snow2",
+   "role": "setup",
+   "say": "The name they picked was meant to bring more people.",
+   "t": [
+    27.0,
+    29.4
+   ],
+   "clauses": [
+    {
+     "say": "The name they picked was meant to bring more people.",
+     "cap": "bring more people"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.15,
+      -48,
+      63,
+      8,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": []
+   },
+   "overlays": [],
+   "t_hint": [
+    27.0,
+    29.4
+   ]
+  },
+  {
+   "id": "b12_sign",
+   "role": "setup",
+   "say": "New settlers came, and a sign named the island.",
+   "t": [
+    29.4,
+    32.0
+   ],
+   "clauses": [
+    {
+     "say": "New settlers came, and a sign named the island.",
+     "cap": "a sign on the island"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.06,
+      -45,
+      68,
+      18,
+      "cut"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Greenland",
+      "col": "#E6D7B0",
+      "a": 0.15,
+      "b": 6.0,
+      "alpha": 0.66,
+      "why": "the island, pale, while settlers arrive",
+      "ease": 0.45
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "label",
+     "text": "Greenland",
+     "region": "Greenland",
+     "a": 0.4,
+     "b": 2.4
+    }
+   ],
+   "t_hint": [
+    29.4,
+    32.0
+   ]
+  },
+  {
+   "id": "b13_settlers",
+   "role": "setup",
+   "say": "The new settlers spread along the southern shore.",
+   "t": [
+    32.0,
+    34.4
+   ],
+   "clauses": [
+    {
+     "say": "The new settlers spread along the southern shore.",
+     "cap": "new settlers"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.2,
+      -46,
+      64,
+      14,
+      "glide"
+     ],
+     [
+      1.2,
+      -44,
+      62,
+      9.600000000000001,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": []
+   },
+   "overlays": [
+    {
+     "kind": "prop",
+     "icon": "person_man",
+     "h": 0.1,
+     "geo": [
+      -46,
+      61.5
+     ],
+     "a": 0.2,
+     "b": 2.2
+    }
+   ],
+   "t_hint": [
+    32.0,
+    34.4
+   ]
+  },
+  {
+   "id": "b14_norse",
+   "role": "setup",
+   "say": "Norse settlements took the south, and a worry set in.",
+   "t": [
+    34.4,
+    37.0
+   ],
+   "clauses": [
+    {
+     "say": "Norse settlements took the south, and a worry set in.",
+     "cap": "Norse settlements"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.2,
+      -45,
+      62,
+      12,
+      "glide"
+     ],
+     [
+      1.3,
+      -43,
+      61.5,
+      8.0,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": []
+   },
+   "overlays": [
+    {
+     "kind": "prop",
+     "icon": "barrel_wood",
+     "h": 0.08,
+     "geo": [
+      -45.5,
+      60.8
+     ],
+     "a": 0.2,
+     "b": 1.2
+    }
+   ],
+   "t_hint": [
+    34.4,
+    37.0
+   ]
+  },
+  {
+   "id": "b15_1261",
+   "role": "setup",
+   "say": "In 1261 the island was written into Norway.",
+   "t": [
+    37.0,
+    40.0
+   ],
+   "clauses": [
+    {
+     "say": "In 1261 the island was written into Norway.",
+     "cap": "in 1261"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.2,
+      -15,
+      66,
+      32,
+      "glide"
+     ],
+     [
+      1.5,
+      -8,
+      69,
+      28,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Norway",
+      "col": "#2E6FD6",
+      "a": 0.2,
+      "b": 6.0,
+      "alpha": 0.66,
+      "why": "Norway, the crown of 1261",
+      "ease": 0.6
+     },
+     {
+      "region": "Iceland",
+      "col": "#2E6FD6",
+      "a": 0.35,
+      "b": 3.0,
+      "alpha": 0.66,
+      "why": "Iceland, in the same blue",
+      "ease": 0.5
+     },
+     {
+      "region": "Greenland",
+      "col": "#E6D7B0",
+      "a": 0.05,
+      "b": 2.8,
+      "alpha": 0.66,
+      "why": "the island still pale beside the year",
+      "ease": 0.3
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "number",
+     "text": "1261",
+     "sub": "WITH NORWAY",
+     "bleed": true,
+     "count": {
+      "from": 1200,
+      "to": 1261,
+      "dur": 0.8,
+      "fmt": "year"
+     },
+     "size_h": 0.22,
+     "pos": [
+      0.08,
+      0.32
+     ],
+     "a": 0.2,
+     "b": 2.8
+    },
+    {
+     "kind": "label",
+     "text": "Norway",
+     "region": "Norway",
+     "a": 0.5,
+     "b": 2.8
+    }
+   ],
+   "t_hint": [
+    37.0,
+    40.0
+   ]
+  },
+  {
+   "id": "b16_spread",
+   "role": "setup",
+   "say": "By the late fourteenth century that blue had spread.",
+   "t": [
+    40.0,
+    42.6
+   ],
+   "clauses": [
+    {
+     "say": "By the late fourteenth century that blue had spread.",
+     "cap": "the blue had spread"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.2,
+      -5,
+      64,
+      26,
+      "glide"
+     ],
+     [
+      1.3,
+      8,
+      59,
+      22,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Norway",
+      "col": "#2E6FD6",
+      "a": -0.1,
+      "b": 2.4,
+      "alpha": 0.66,
+      "why": "carried",
+      "ease": 0.3
+     }
+    ]
+   },
+   "overlays": [],
+   "t_hint": [
+    40.0,
+    42.6
+   ]
+  },
+  {
+   "id": "b17_three",
+   "role": "setup",
+   "say": "Norway, Sweden and Denmark then shared one map.",
+   "t": [
+    42.6,
+    45.8
+   ],
+   "clauses": [
+    {
+     "say": "Norway, Sweden and Denmark then shared one map.",
+     "cap": "three kingdoms"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      1.15,
+      15,
+      63,
+      16,
+      "cruise"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Norway",
+      "col": "#2E6FD6",
+      "a": 0.05,
+      "b": 9.0,
+      "alpha": 0.66,
+      "why": "Norway in the union",
+      "ease": 0.45
+     },
+     {
+      "region": "Sweden",
+      "col": "#F0C43A",
+      "a": 0.2,
+      "b": 9.0,
+      "alpha": 0.66,
+      "why": "Sweden beside it",
+      "ease": 0.5
+     },
+     {
+      "region": "Denmark",
+      "col": "#E24B4B",
+      "a": 0.35,
+      "b": 9.0,
+      "alpha": 0.66,
+      "why": "Denmark, the small red kingdom",
+      "ease": 0.5
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "label",
+     "text": "Norway",
+     "a": 0.3,
+     "b": 3.0,
+     "pos": [
+      0.28,
+      0.34
+     ]
+    },
+    {
+     "kind": "label",
+     "text": "Sweden",
+     "a": 0.45,
+     "b": 3.0,
+     "pos": [
+      0.72,
+      0.3
+     ]
+    },
+    {
+     "kind": "label",
+     "text": "Denmark",
+     "a": 0.6,
+     "b": 3.0,
+     "pos": [
+      0.55,
+      0.55
+     ]
+    }
+   ],
+   "t_hint": [
+    42.6,
+    45.8
+   ]
+  },
+  {
+   "id": "b18_crown",
+   "role": "setup",
+   "say": "One crown sat on Denmark, the small partner that led.",
+   "t": [
+    45.8,
+    50.2
+   ],
+   "clauses": [
+    {
+     "say": "One crown sat on Denmark, the small partner that led.",
+     "cap": "one crown"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.2,
+      12,
+      60,
+      14,
+      "glide"
+     ],
+     [
+      1.6,
+      11,
+      62,
+      7.800000000000001,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": []
+   },
+   "overlays": [
+    {
+     "kind": "hex_badge",
+     "icon": "crown",
+     "size_w": 0.12,
+     "col": [
+      230,
+      190,
+      70
+     ],
+     "geo": [
+      10.5,
+      56.0
+     ],
+     "a": 0.3,
+     "b": 5.8
+    }
+   ],
+   "t_hint": [
+    45.8,
+    50.2
+   ]
+  },
+  {
+   "id": "b19_crown2",
+   "role": "setup",
+   "say": "A second crown marked the dominant partner in the union.",
+   "t": [
+    50.2,
+    52.8
+   ],
+   "clauses": [
+    {
+     "say": "A second crown marked the dominant partner in the union.",
+     "cap": "the dominant partner"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.2,
+      13,
+      62,
+      15,
+      "glide"
+     ],
+     [
+      1.2,
+      14,
+      61,
+      14,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": []
+   },
+   "overlays": [
+    {
+     "kind": "hex_badge",
+     "icon": "crown",
+     "size_w": 0.1,
+     "col": [
+      210,
+      170,
+      60
+     ],
+     "geo": [
+      12.0,
+      58.5
+     ],
+     "a": 0.25,
+     "b": 2.2
+    }
+   ],
+   "t_hint": [
+    50.2,
+    52.8
+   ]
+  },
+  {
+   "id": "b20_title",
+   "role": "setup",
+   "say": "Then the Napoleonic wars tore the union open.",
+   "t": [
+    52.8,
+    55.2
+   ],
+   "clauses": [
+    {
+     "say": "Then the Napoleonic wars tore the union open.",
+     "cap": "Napoleonic wars"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.15,
+      14,
+      62,
+      16,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": []
+   },
+   "overlays": [
+    {
+     "kind": "card",
+     "face": "title",
+     "text": "NAPOLEONIC WARS",
+     "sub": "1803 – 1815",
+     "pos": [
+      0.5,
+      0.4
+     ],
+     "a": 0.15,
+     "b": 2.2
+    }
+   ],
+   "t_hint": [
+    52.8,
+    55.2
+   ]
+  },
+  {
+   "id": "b21_break",
+   "role": "setup",
+   "say": "The colours cracked, and a small ship slipped the border.",
+   "t": [
+    55.2,
+    59.4
+   ],
+   "clauses": [
+    {
+     "say": "The colours cracked, and a small ship slipped the border.",
+     "cap": "the colours cracked"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.2,
+      12,
+      60,
+      14,
+      "glide"
+     ],
+     [
+      1.6,
+      -2,
+      62,
+      13,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Denmark",
+      "col": "#E24B4B",
+      "a": 0.2,
+      "b": 3.0,
+      "alpha": 0.66,
+      "why": "Denmark holds its red through the break",
+      "from": "#E25B7A",
+      "transfer": {
+       "dur": 1.0,
+       "dir": "south"
+      }
+     }
+    ]
+   },
+   "overlays": [],
+   "t_hint": [
+    55.2,
+    59.4
+   ]
+  },
+  {
+   "id": "b22_break2",
+   "role": "setup",
+   "say": "Two crowns remained, and the old union did not.",
+   "t": [
+    59.4,
+    62.2
+   ],
+   "clauses": [
+    {
+     "say": "Two crowns remained, and the old union did not.",
+     "cap": "two crowns remained"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.2,
+      12,
+      61,
+      15,
+      "glide"
+     ],
+     [
+      1.3,
+      13,
+      60,
+      14,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": []
+   },
+   "overlays": [
+    {
+     "kind": "hex_badge",
+     "icon": "crown",
+     "size_w": 0.1,
+     "col": [
+      220,
+      180,
+      60
+     ],
+     "geo": [
+      11,
+      57.5
+     ],
+     "a": 0.2,
+     "b": 2.6
+    },
+    {
+     "kind": "hex_badge",
+     "icon": "crown",
+     "size_w": 0.09,
+     "col": [
+      180,
+      150,
+      50
+     ],
+     "geo": [
+      15,
+      60
+     ],
+     "a": 0.55,
+     "b": 2.6
+    }
+   ],
+   "t_hint": [
+    59.4,
+    62.2
+   ]
+  },
+  {
+   "id": "b23_kept",
+   "role": "setup",
+   "say": "When it split, Denmark kept Greenland.",
+   "t": [
+    62.2,
+    64.8
+   ],
+   "clauses": [
+    {
+     "say": "When it split, Denmark kept Greenland.",
+     "cap": "kept Greenland"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      1.15,
+      -42,
+      72,
+      18,
+      "cruise"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Greenland",
+      "col": "#E24B4B",
+      "a": 0.2,
+      "b": 2.4,
+      "alpha": 0.66,
+      "why": "the island stays with Denmark",
+      "from": "#E6D7B0",
+      "transfer": {
+       "dur": 1.0,
+       "dir": "radial"
+      }
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "label",
+     "text": "Greenland",
+     "region": "Greenland",
+     "a": 0.6,
+     "b": 2.4
+    }
+   ],
+   "t_hint": [
+    62.2,
+    64.8
+   ]
+  },
+  {
+   "id": "b24_1944",
+   "role": "setup",
+   "say": "Iceland took independence in 1944, out of the same crown.",
+   "t": [
+    64.8,
+    67.4
+   ],
+   "clauses": [
+    {
+     "say": "Iceland took independence in 1944, out of the same crown.",
+     "cap": "1944 independent"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.2,
+      -22,
+      64,
+      16,
+      "glide"
+     ],
+     [
+      1.3,
+      -20,
+      64.5,
+      9.600000000000001,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Iceland",
+      "col": "#2E6FD6",
+      "a": 0.15,
+      "b": 4.8,
+      "alpha": 0.66,
+      "why": "Iceland, leaving the crown",
+      "ease": 0.5
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "number",
+     "text": "1944",
+     "sub": "INDEPENDENT",
+     "count": {
+      "from": 1900,
+      "to": 1944,
+      "dur": 0.7,
+      "fmt": "year"
+     },
+     "size_h": 0.07,
+     "pos": [
+      0.5,
+      0.1
+     ],
+     "a": 0.2,
+     "b": 2.4
+    },
+    {
+     "kind": "flag_card",
+     "flag": "IS",
+     "size_w": 0.22,
+     "geo": [
+      -19.5,
+      65.2
+     ],
+     "a": 0.35,
+     "b": 2.4
+    },
+    {
+     "kind": "label",
+     "text": "Iceland",
+     "a": 0.5,
+     "b": 2.4,
+     "pos": [
+      0.5,
+      0.62
+     ]
+    }
+   ],
+   "t_hint": [
+    64.8,
+    67.4
+   ]
+  },
+  {
+   "id": "b25_faroe",
+   "role": "setup",
+   "say": "The Faroe Islands stayed, a small note beside Iceland.",
+   "t": [
+    67.4,
+    69.8
+   ],
+   "clauses": [
+    {
+     "say": "The Faroe Islands stayed, a small note beside Iceland.",
+     "cap": "the Faroe Islands"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.2,
+      -12,
+      63,
+      10,
+      "glide"
+     ],
+     [
+      1.2,
+      -14,
+      62.5,
+      10.0,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Faroe Islands",
+      "col": "#E24B4B",
+      "a": 0.2,
+      "b": 2.2,
+      "alpha": 0.66,
+      "why": "the Faroes, still with Denmark",
+      "ease": 0.45
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "flag_card",
+     "flag": "FO",
+     "size_w": 0.18,
+     "geo": [
+      -6.8,
+      62.0
+     ],
+     "a": 0.3,
+     "b": 2.2
+    },
+    {
+     "kind": "label",
+     "text": "Faroe Islands",
+     "a": 0.45,
+     "b": 2.2,
+     "pos": [
+      0.72,
+      0.36
+     ]
+    }
+   ],
+   "t_hint": [
+    67.4,
+    69.8
+   ]
+  },
+  {
+   "id": "b26_2009",
+   "role": "setup",
+   "say": "Greenland's own self-rule arrived only in 2009.",
+   "t": [
+    69.8,
+    72.4
+   ],
+   "clauses": [
+    {
+     "say": "Greenland's own self-rule arrived only in 2009.",
+     "cap": "self-rule in 2009"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      1.15,
+      -30,
+      73,
+      20.0,
+      "cruise"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Greenland",
+      "col": "#E24B4B",
+      "a": 0.05,
+      "b": 2.4,
+      "alpha": 0.66,
+      "why": "the island, under its own rule",
+      "ease": 0.4
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "number",
+     "text": "2009",
+     "sub": "SELF-RULE",
+     "count": {
+      "from": 1944,
+      "to": 2009,
+      "dur": 0.8,
+      "fmt": "year"
+     },
+     "size_h": 0.08,
+     "pos": [
+      0.5,
+      0.18
+     ],
+     "a": 0.2,
+     "b": 2.4
+    }
+   ],
+   "t_hint": [
+    69.8,
+    72.4
+   ]
+  },
+  {
+   "id": "b27_face",
+   "role": "setup",
+   "say": "The island tightens in the frame, still unmistakably red.",
+   "t": [
+    72.4,
+    74.8
+   ],
+   "clauses": [
+    {
+     "say": "The island tightens in the frame, still unmistakably red.",
+     "cap": "still red"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.2,
+      -42,
+      73,
+      14,
+      "glide"
+     ],
+     [
+      1.2,
+      -40,
+      74,
+      12,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": []
+   },
+   "overlays": [
+    {
+     "kind": "label",
+     "text": "Greenland",
+     "region": "Greenland",
+     "a": 0.3,
+     "b": 2.2
+    }
+   ],
+   "t_hint": [
+    72.4,
+    74.8
+   ]
+  },
+  {
+   "id": "b28_left",
+   "role": "setup",
+   "say": "Everyone else had left the story. The island had not.",
+   "t": [
+    74.8,
+    77.2
+   ],
+   "clauses": [
+    {
+     "say": "Everyone else had left the story. The island had not.",
+     "cap": "everyone else left"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.2,
+      -38,
+      72,
+      18,
+      "glide"
+     ],
+     [
+      1.2,
+      -34,
+      74,
+      27.5,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": []
+   },
+   "overlays": [],
+   "t_hint": [
+    74.8,
+    77.2
+   ]
+  },
+  {
+   "id": "b29_wide",
+   "role": "setup",
+   "say": "It still looms over Europe, and over that little kingdom.",
+   "t": [
+    77.2,
+    80.78
+   ],
+   "clauses": [
+    {
+     "say": "It still looms over Europe, and over that little kingdom.",
+     "cap": "over the little kingdom"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.3,
+      -22,
+      46,
+      68,
+      "glide"
+     ],
+     [
+      1.5,
+      -24,
+      46,
+      80.0,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Denmark",
+      "col": "#E25B7A",
+      "a": 0.2,
+      "b": 2.4,
+      "alpha": 0.66,
+      "why": "the kingdom, small again, at the edge",
+      "ease": 0.45
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "compare",
+     "src": "Greenland",
+     "onto": [
+      [
+       [
+        -42,
+        50
+       ],
+       [
+        -22,
+        50
+       ],
+       [
+        -32,
+        62
+       ]
+      ]
+     ],
+     "col": "#E24B4B",
+     "fit": 0.42,
+     "detach": 0.1,
+     "slide": 0.9,
+     "a": 0.15,
+     "b": 2.4
+    },
+    {
+     "kind": "label",
+     "text": "Denmark",
+     "region": "Denmark",
+     "a": 0.5,
+     "b": 2.3
+    }
+   ],
+   "t_hint": [
+    77.2,
+    80.78
+   ]
+  }
+ ],
+ "framing": [
+  {
+   "id": "b01_why",
+   "t": 2.85,
+   "cells": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "box": [
+    0.3333,
+    0.0,
+    1.0,
+    0.75
+   ]
+  },
+  {
+   "id": "b02_denmark",
+   "t": 5.05,
+   "cells": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "box": [
+    0.0,
+    0.25,
+    1.0,
+    0.75
+   ]
+  },
+  {
+   "id": "b03_island",
+   "t": 7.45,
+   "cells": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "box": [
+    0.0,
+    0.25,
+    1.0,
+    0.75
+   ]
+  },
+  {
+   "id": "b04_hold",
+   "t": 10.65,
+   "cells": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "box": [
+    0.0,
+    0.0,
+    1.0,
+    0.75
+   ]
+  },
+  {
+   "id": "b05_vikings",
+   "t": 13.25,
+   "cells": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "box": [
+    0.0,
+    0.25,
+    1.0,
+    0.75
+   ]
+  },
+  {
+   "id": "b06_already",
+   "t": 15.65,
+   "cells": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "box": [
+    0.0,
+    0.25,
+    1.0,
+    0.75
+   ]
+  },
+  {
+   "id": "b07_canada",
+   "t": 18.05,
+   "cells": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "box": [
+    0.0,
+    0.0,
+    1.0,
+    0.75
+   ]
+  },
+  {
+   "id": "b08_north",
+   "t": 20.45,
+   "cells": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "box": [
+    0.0,
+    0.0,
+    1.0,
+    0.75
+   ]
+  },
+  {
+   "id": "b09_985",
+   "t": 23.05,
+   "cells": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "box": [
+    0.0,
+    0.0,
+    1.0,
+    0.75
+   ]
+  },
+  {
+   "id": "b11_snow2",
+   "t": 29.05,
+   "cells": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "box": [
+    0.0,
+    0.0,
+    1.0,
+    0.75
+   ]
+  },
+  {
+   "id": "b12_sign",
+   "t": 31.65,
+   "cells": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "box": [
+    0.3333,
+    0.0,
+    1.0,
+    0.75
+   ]
+  },
+  {
+   "id": "b13_settlers",
+   "t": 34.05,
+   "cells": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "box": [
+    0.0,
+    0.0,
+    1.0,
+    0.75
+   ]
+  },
+  {
+   "id": "b14_norse",
+   "t": 36.65,
+   "cells": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "box": [
+    0.0,
+    0.25,
+    0.6667,
+    0.75
+   ]
+  },
+  {
+   "id": "b15_1261",
+   "t": 39.65,
+   "cells": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "box": [
+    0.0,
+    0.25,
+    1.0,
+    0.75
+   ]
+  },
+  {
+   "id": "b16_spread",
+   "t": 42.25,
+   "cells": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "box": [
+    0.0,
+    0.25,
+    1.0,
+    0.75
+   ]
+  },
+  {
+   "id": "b17_three",
+   "t": 45.45,
+   "cells": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "box": [
+    0.0,
+    0.0,
+    1.0,
+    0.75
+   ]
+  },
+  {
+   "id": "b18_crown",
+   "t": 49.85,
+   "cells": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "box": [
+    0.0,
+    0.25,
+    1.0,
+    0.75
+   ]
+  },
+  {
+   "id": "b19_crown2",
+   "t": 52.45,
+   "cells": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "box": [
+    0.0,
+    0.25,
+    1.0,
+    0.75
+   ]
+  },
+  {
+   "id": "b20_title",
+   "t": 54.85,
+   "cells": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "box": [
+    0.3333,
+    0.25,
+    1.0,
+    0.75
+   ]
+  },
+  {
+   "id": "b21_break",
+   "t": 59.05,
+   "cells": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "box": [
+    0.0,
+    0.25,
+    1.0,
+    0.75
+   ]
+  },
+  {
+   "id": "b22_break2",
+   "t": 61.85,
+   "cells": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "box": [
+    0.0,
+    0.0,
+    1.0,
+    0.75
+   ]
+  },
+  {
+   "id": "b23_kept",
+   "t": 64.45,
+   "cells": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "box": [
+    0.0,
+    0.0,
+    1.0,
+    0.75
+   ]
+  },
+  {
+   "id": "b24_1944",
+   "t": 67.05,
+   "cells": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "box": [
+    0.0,
+    0.0,
+    1.0,
+    0.75
+   ]
+  },
+  {
+   "id": "b25_faroe",
+   "t": 69.45,
+   "cells": [
+    [
+     1,
+     0
+    ]
+   ],
+   "box": [
+    0.0,
+    0.25,
+    0.3333,
+    0.5
+   ]
+  },
+  {
+   "id": "b26_2009",
+   "t": 72.05,
+   "cells": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "box": [
+    0.0,
+    0.25,
+    0.6667,
+    0.75
+   ]
+  },
+  {
+   "id": "b27_face",
+   "t": 74.45,
+   "cells": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "box": [
+    0.0,
+    0.25,
+    1.0,
+    0.75
+   ]
+  },
+  {
+   "id": "b28_left",
+   "t": 76.85,
+   "cells": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "box": [
+    0.0,
+    0.25,
+    1.0,
+    0.75
+   ]
+  },
+  {
+   "id": "b29_wide",
+   "t": 80.43,
+   "cells": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "box": [
+    0.0,
+    0.0,
+    1.0,
+    0.75
+   ]
+  }
+ ]
+}

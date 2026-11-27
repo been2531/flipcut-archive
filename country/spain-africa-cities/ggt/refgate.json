@@ -1,0 +1,79 @@
+{
+ "file": "/workspace/next6/eng_test/country/spain-africa-cities/spain-africa-cities.mp4",
+ "duration": 70.47,
+ "cam_moves_per_10s": 6.39,
+ "moving_frac": 0.291,
+ "zoom_pct_s_median": 0.78,
+ "pan_h_s_median": 0.005,
+ "longest_no_camera_s": 9.83,
+ "longest_no_camera_at": 41.33,
+ "longest_no_graphic_s": 5.33,
+ "longest_no_graphic_at": 41.33,
+ "entrances_per_10s": 4.68,
+ "entrance_styles": {
+  "draw_or_wipe": 11,
+  "flash_or_whip": 9,
+  "soft": 7,
+  "snap_pop": 6
+ },
+ "transitions": {
+  "zoom_push_in": 3,
+  "zoom_pull_out": 13,
+  "pan_follow": 4,
+  "whip_blur": 0,
+  "dive_zoom_through": 3,
+  "hard_cut": 2
+ },
+ "n_places": 24,
+ "mark_share_approx": 0.62,
+ "median_offset_ms": -99,
+ "fast_frac": 0.066,
+ "fast_moves_per_10s": 0.85,
+ "entr_in_fast_share": 0.03,
+ "entr_in_fast_vs_chance": 0.46,
+ "settle_delay_ms": 566,
+ "pan_follow_per_min": 3.41,
+ "glide_zoom_med": 13.8,
+ "glide_pan_med": 0.187,
+ "glide_dur_med": 0.42,
+ "hold_zoom_med": 0.76,
+ "hold_ratio_p90": 1.31,
+ "hold_ratio_max": 1.363,
+ "hold_no_entrance_s": 9.17,
+ "hold_no_entrance_at": 1.33,
+ "thresholds": {
+  "entrance_min_per_10s": 2.495,
+  "glide_zoom_min_pct_s": 9.81,
+  "glide_pan_min_h_s": 0.0786,
+  "hold_zoom_ratio_max": 1.22,
+  "hold_breath_target": 1.12,
+  "glide_min_s": 0.55,
+  "glide_target_s": [
+   0.75,
+   1.85
+  ],
+  "hold_no_entrance_max_s": 2.665,
+  "sync_tol_ms": 80,
+  "sync_share_min": 0.7,
+  "snap_lead_ms": 40,
+  "info": {
+   "cam_still_max_s": 3.025,
+   "gfx_still_max_s": 2.525,
+   "moving_frac_min": 0.758,
+   "zoom_all_frames_median": 10.27,
+   "pan_all_frames_median": 0.087,
+   "hold_zoom_med": 0.43,
+   "hold_ratio_p90_ref": 1.116,
+   "glide_dur_med": 1.42
+  },
+  "gfx_still_max_s": 2.665,
+  "spec": "/workspace/research/ggt_refs/GGT_UNIFIED_SPEC.md",
+  "source": "medians of the 6 refs typed why (all channels)",
+  "hold_no_entrance_capped_by": "ggt",
+  "type": "why"
+ },
+ "blocking": [
+  "HOLD_EMPTY_VIDEO hold with no entrance 9.17s at 1.33s > 2.665s",
+  "HOLD_ZOOM_VIDEO hold zoom ratio p90 x1.31 > 1.22 (user ruling ah)"
+ ]
+}

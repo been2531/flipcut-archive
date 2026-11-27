@@ -1,0 +1,154 @@
+{
+ "size": [
+  2400,
+  4614
+ ],
+ "war_assets": 15,
+ "bank_total": 54,
+ "text_items": 134,
+ "text_overlaps": [],
+ "out_of_bounds": [],
+ "halo_all_zero": true,
+ "base_all_zero": true,
+ "canvas_all_512": true,
+ "demo_sprites": 11,
+ "demo_overlaps": [],
+ "demo_out_of_frame": [],
+ "per_asset": {
+  "unit_musketeer_line_docu": {
+   "size": [
+    452,
+    333
+   ],
+   "figure_h": 333,
+   "halo": 0.0,
+   "corner": 0.0
+  },
+  "unit_field_cannon_docu": {
+   "size": [
+    470,
+    278
+   ],
+   "figure_h": 278,
+   "halo": 0.0,
+   "corner": 0.0
+  },
+  "unit_man_of_war_docu": {
+   "size": [
+    470,
+    385
+   ],
+   "figure_h": 385,
+   "halo": 0.0,
+   "corner": 0.0
+  },
+  "unit_ww1_infantry_docu": {
+   "size": [
+    452,
+    237
+   ],
+   "figure_h": 237,
+   "halo": 0.0,
+   "corner": 0.0
+  },
+  "unit_ww2_tank_docu": {
+   "size": [
+    470,
+    370
+   ],
+   "figure_h": 370,
+   "halo": 0.0,
+   "corner": 0.0
+  },
+  "unit_ww2_bomber_docu": {
+   "size": [
+    470,
+    271
+   ],
+   "figure_h": 271,
+   "halo": 0.0,
+   "corner": 0.0
+  },
+  "unit_battleship_ww2_docu": {
+   "size": [
+    470,
+    312
+   ],
+   "figure_h": 312,
+   "halo": 0.0,
+   "corner": 0.0
+  },
+  "unit_submarine_docu": {
+   "size": [
+    470,
+    263
+   ],
+   "figure_h": 263,
+   "halo": 0.0,
+   "corner": 0.0
+  },
+  "unit_artillery_mlrs_docu": {
+   "size": [
+    470,
+    282
+   ],
+   "figure_h": 282,
+   "halo": 0.0,
+   "corner": 0.0
+  },
+  "unit_missile_tel_docu": {
+   "size": [
+    407,
+    470
+   ],
+   "figure_h": 470,
+   "halo": 0.0,
+   "corner": 0.0
+  },
+  "unit_fpv_drone_docu": {
+   "size": [
+    470,
+    397
+   ],
+   "figure_h": 397,
+   "halo": 0.0,
+   "corner": 0.0
+  },
+  "unit_sam_battery_docu": {
+   "size": [
+    470,
+    258
+   ],
+   "figure_h": 258,
+   "halo": 0.0,
+   "corner": 0.0
+  },
+  "unit_amphibious_landing_docu": {
+   "size": [
+    470,
+    351
+   ],
+   "figure_h": 351,
+   "halo": 0.0,
+   "corner": 0.0
+  },
+  "marker_bunker_base_docu": {
+   "size": [
+    460,
+    344
+   ],
+   "figure_h": 344,
+   "halo": 0.0,
+   "corner": 0.0
+  },
+  "unit_flying_missile_docu": {
+   "size": [
+    470,
+    273
+   ],
+   "figure_h": 273,
+   "halo": 0.0,
+   "corner": 0.0
+  }
+ }
+}

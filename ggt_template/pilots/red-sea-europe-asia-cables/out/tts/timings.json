@@ -1,0 +1,1430 @@
+{
+  "total": 42.875750000000004,
+  "voice": "/workspace/wt-ggt-factory-ready/ggt_template/pilots/red-sea-europe-asia-cables/out/tts/voice.wav",
+  "sentences": [
+    {
+      "i": 0,
+      "text": "Over ninety percent of Europe–Asia internet capacity runs through one sea.",
+      "a": 0.15,
+      "b": 4.794271,
+      "wav": "/workspace/wt-ggt-factory-ready/ggt_template/pilots/red-sea-europe-asia-cables/out/tts/sent_00.wav",
+      "spans": [
+        {
+          "word": "Over",
+          "norm": "over",
+          "a": 0.15,
+          "b": 0.44963038709677416
+        },
+        {
+          "word": "ninety",
+          "norm": "ninety",
+          "a": 0.44963038709677416,
+          "b": 0.8990759677419354
+        },
+        {
+          "word": "percent",
+          "norm": "percent",
+          "a": 0.8990759677419354,
+          "b": 1.4234291451612902
+        },
+        {
+          "word": "of",
+          "norm": "of",
+          "a": 1.4234291451612902,
+          "b": 1.5732443387096773
+        },
+        {
+          "word": "Europe-Asia",
+          "norm": "europeasia",
+          "a": 1.5732443387096773,
+          "b": 2.322320306451613
+        },
+        {
+          "word": "internet",
+          "norm": "internet",
+          "a": 2.322320306451613,
+          "b": 2.9215810806451614
+        },
+        {
+          "word": "capacity",
+          "norm": "capacity",
+          "a": 2.9215810806451614,
+          "b": 3.52084185483871
+        },
+        {
+          "word": "runs",
+          "norm": "runs",
+          "a": 3.52084185483871,
+          "b": 3.820472241935484
+        },
+        {
+          "word": "through",
+          "norm": "through",
+          "a": 3.820472241935484,
+          "b": 4.344825419354839
+        },
+        {
+          "word": "one",
+          "norm": "one",
+          "a": 4.344825419354839,
+          "b": 4.56954820967742
+        },
+        {
+          "word": "sea",
+          "norm": "sea",
+          "a": 4.56954820967742,
+          "b": 4.794271
+        }
+      ]
+    },
+    {
+      "i": 1,
+      "text": "The Red Sea is a key cable crossroads.",
+      "a": 5.074271,
+      "b": 7.192646,
+      "wav": "/workspace/wt-ggt-factory-ready/ggt_template/pilots/red-sea-europe-asia-cables/out/tts/sent_01.wav",
+      "spans": [
+        {
+          "word": "The",
+          "norm": "the",
+          "a": 5.074271,
+          "b": 5.2861085
+        },
+        {
+          "word": "Red",
+          "norm": "red",
+          "a": 5.2861085,
+          "b": 5.497946
+        },
+        {
+          "word": "Sea",
+          "norm": "sea",
+          "a": 5.497946,
+          "b": 5.7097834999999995
+        },
+        {
+          "word": "is",
+          "norm": "is",
+          "a": 5.7097834999999995,
+          "b": 5.8510085
+        },
+        {
+          "word": "a",
+          "norm": "a",
+          "a": 5.8510085,
+          "b": 5.921621
+        },
+        {
+          "word": "key",
+          "norm": "key",
+          "a": 5.921621,
+          "b": 6.1334585
+        },
+        {
+          "word": "cable",
+          "norm": "cable",
+          "a": 6.1334585,
+          "b": 6.486521
+        },
+        {
+          "word": "crossroads",
+          "norm": "crossroads",
+          "a": 6.486521,
+          "b": 7.192646
+        }
+      ]
+    },
+    {
+      "i": 2,
+      "text": "Not a backup path.",
+      "a": 7.472646,
+      "b": 8.390021,
+      "wav": "/workspace/wt-ggt-factory-ready/ggt_template/pilots/red-sea-europe-asia-cables/out/tts/sent_02.wav",
+      "spans": [
+        {
+          "word": "Not",
+          "norm": "not",
+          "a": 7.472646,
+          "b": 7.669226357142858
+        },
+        {
+          "word": "a",
+          "norm": "a",
+          "a": 7.669226357142858,
+          "b": 7.734753142857143
+        },
+        {
+          "word": "backup",
+          "norm": "backup",
+          "a": 7.734753142857143,
+          "b": 8.127913857142858
+        },
+        {
+          "word": "path",
+          "norm": "path",
+          "a": 8.127913857142858,
+          "b": 8.390021
+        }
+      ]
+    },
+    {
+      "i": 3,
+      "text": "The highway.",
+      "a": 8.670021,
+      "b": 9.212625000000001,
+      "wav": "/workspace/wt-ggt-factory-ready/ggt_template/pilots/red-sea-europe-asia-cables/out/tts/sent_03.wav",
+      "spans": [
+        {
+          "word": "The",
+          "norm": "the",
+          "a": 8.670021,
+          "b": 8.8328022
+        },
+        {
+          "word": "highway",
+          "norm": "highway",
+          "a": 8.8328022,
+          "b": 9.212625000000001
+        }
+      ]
+    },
+    {
+      "i": 4,
+      "text": "The lines come out of the Indian Ocean.",
+      "a": 9.492625,
+      "b": 11.333458,
+      "wav": "/workspace/wt-ggt-factory-ready/ggt_template/pilots/red-sea-europe-asia-cables/out/tts/sent_04.wav",
+      "spans": [
+        {
+          "word": "The",
+          "norm": "the",
+          "a": 9.492625,
+          "b": 9.670770129032258
+        },
+        {
+          "word": "lines",
+          "norm": "lines",
+          "a": 9.670770129032258,
+          "b": 9.967678677419354
+        },
+        {
+          "word": "come",
+          "norm": "come",
+          "a": 9.967678677419354,
+          "b": 10.20520551612903
+        },
+        {
+          "word": "out",
+          "norm": "out",
+          "a": 10.20520551612903,
+          "b": 10.383350645161288
+        },
+        {
+          "word": "of",
+          "norm": "of",
+          "a": 10.383350645161288,
+          "b": 10.502114064516126
+        },
+        {
+          "word": "the",
+          "norm": "the",
+          "a": 10.502114064516126,
+          "b": 10.680259193548384
+        },
+        {
+          "word": "Indian",
+          "norm": "indian",
+          "a": 10.680259193548384,
+          "b": 11.0365494516129
+        },
+        {
+          "word": "Ocean",
+          "norm": "ocean",
+          "a": 11.0365494516129,
+          "b": 11.333457999999997
+        }
+      ]
+    },
+    {
+      "i": 5,
+      "text": "They hug the coast of Yemen.",
+      "a": 11.613458000000001,
+      "b": 12.790500000000002,
+      "wav": "/workspace/wt-ggt-factory-ready/ggt_template/pilots/red-sea-europe-asia-cables/out/tts/sent_05.wav",
+      "spans": [
+        {
+          "word": "They",
+          "norm": "they",
+          "a": 11.613458000000001,
+          "b": 11.827465636363637
+        },
+        {
+          "word": "hug",
+          "norm": "hug",
+          "a": 11.827465636363637,
+          "b": 11.987971363636365
+        },
+        {
+          "word": "the",
+          "norm": "the",
+          "a": 11.987971363636365,
+          "b": 12.148477090909093
+        },
+        {
+          "word": "coast",
+          "norm": "coast",
+          "a": 12.148477090909093,
+          "b": 12.41598663636364
+        },
+        {
+          "word": "of",
+          "norm": "of",
+          "a": 12.41598663636364,
+          "b": 12.522990454545457
+        },
+        {
+          "word": "Yemen",
+          "norm": "yemen",
+          "a": 12.522990454545457,
+          "b": 12.790500000000003
+        }
+      ]
+    },
+    {
+      "i": 6,
+      "text": "Then they cross Egypt to the Mediterranean.",
+      "a": 13.070500000000001,
+      "b": 15.208625000000001,
+      "wav": "/workspace/wt-ggt-factory-ready/ggt_template/pilots/red-sea-europe-asia-cables/out/tts/sent_06.wav",
+      "spans": [
+        {
+          "word": "Then",
+          "norm": "then",
+          "a": 13.070500000000001,
+          "b": 13.308069444444445
+        },
+        {
+          "word": "they",
+          "norm": "they",
+          "a": 13.308069444444445,
+          "b": 13.54563888888889
+        },
+        {
+          "word": "cross",
+          "norm": "cross",
+          "a": 13.54563888888889,
+          "b": 13.842600694444446
+        },
+        {
+          "word": "Egypt",
+          "norm": "egypt",
+          "a": 13.842600694444446,
+          "b": 14.139562500000002
+        },
+        {
+          "word": "to",
+          "norm": "to",
+          "a": 14.139562500000002,
+          "b": 14.258347222222223
+        },
+        {
+          "word": "the",
+          "norm": "the",
+          "a": 14.258347222222223,
+          "b": 14.436524305555556
+        },
+        {
+          "word": "Mediterranean",
+          "norm": "mediterranean",
+          "a": 14.436524305555556,
+          "b": 15.208625000000001
+        }
+      ]
+    },
+    {
+      "i": 7,
+      "text": "In February twenty twenty-four, multiple Red Sea cables were cut.",
+      "a": 15.488625,
+      "b": 19.471375000000002,
+      "wav": "/workspace/wt-ggt-factory-ready/ggt_template/pilots/red-sea-europe-asia-cables/out/tts/sent_07.wav",
+      "spans": [
+        {
+          "word": "In",
+          "norm": "in",
+          "a": 15.488625,
+          "b": 15.638917452830189
+        },
+        {
+          "word": "February",
+          "norm": "february",
+          "a": 15.638917452830189,
+          "b": 16.240087264150944
+        },
+        {
+          "word": "twenty",
+          "norm": "twenty",
+          "a": 16.240087264150944,
+          "b": 16.69096462264151
+        },
+        {
+          "word": "twenty-four",
+          "norm": "twentyfour",
+          "a": 16.69096462264151,
+          "b": 17.442426886792454
+        },
+        {
+          "word": "multiple",
+          "norm": "multiple",
+          "a": 17.442426886792454,
+          "b": 18.04359669811321
+        },
+        {
+          "word": "Red",
+          "norm": "red",
+          "a": 18.04359669811321,
+          "b": 18.26903537735849
+        },
+        {
+          "word": "Sea",
+          "norm": "sea",
+          "a": 18.26903537735849,
+          "b": 18.494474056603774
+        },
+        {
+          "word": "cables",
+          "norm": "cables",
+          "a": 18.494474056603774,
+          "b": 18.94535141509434
+        },
+        {
+          "word": "were",
+          "norm": "were",
+          "a": 18.94535141509434,
+          "b": 19.245936320754716
+        },
+        {
+          "word": "cut",
+          "norm": "cut",
+          "a": 19.245936320754716,
+          "b": 19.471375
+        }
+      ]
+    },
+    {
+      "i": 8,
+      "text": "Three systems failed: AAE-1, EIG, and SEACOM.",
+      "a": 19.751375,
+      "b": 23.858938,
+      "wav": "/workspace/wt-ggt-factory-ready/ggt_template/pilots/red-sea-europe-asia-cables/out/tts/sent_08.wav",
+      "spans": [
+        {
+          "word": "Three",
+          "norm": "three",
+          "a": 19.751375,
+          "b": 20.35542838235294
+        },
+        {
+          "word": "systems",
+          "norm": "systems",
+          "a": 20.35542838235294,
+          "b": 21.201103117647058
+        },
+        {
+          "word": "failed",
+          "norm": "failed",
+          "a": 21.201103117647058,
+          "b": 21.925967176470586
+        },
+        {
+          "word": "AAE-1",
+          "norm": "aae1",
+          "a": 21.925967176470586,
+          "b": 22.40920988235294
+        },
+        {
+          "word": "EIG",
+          "norm": "eig",
+          "a": 22.40920988235294,
+          "b": 22.771641911764704
+        },
+        {
+          "word": "and",
+          "norm": "and",
+          "a": 22.771641911764704,
+          "b": 23.134073941176467
+        },
+        {
+          "word": "SEACOM",
+          "norm": "seacom",
+          "a": 23.134073941176467,
+          "b": 23.858937999999995
+        }
+      ]
+    },
+    {
+      "i": 9,
+      "text": "About twenty-five percent of Asia–Europe traffic was affected.",
+      "a": 24.138938,
+      "b": 27.917021,
+      "wav": "/workspace/wt-ggt-factory-ready/ggt_template/pilots/red-sea-europe-asia-cables/out/tts/sent_09.wav",
+      "spans": [
+        {
+          "word": "About",
+          "norm": "about",
+          "a": 24.138938,
+          "b": 24.50221521153846
+        },
+        {
+          "word": "twenty-five",
+          "norm": "twentyfive",
+          "a": 24.50221521153846,
+          "b": 25.228769634615382
+        },
+        {
+          "word": "percent",
+          "norm": "percent",
+          "a": 25.228769634615382,
+          "b": 25.73735773076923
+        },
+        {
+          "word": "of",
+          "norm": "of",
+          "a": 25.73735773076923,
+          "b": 25.882668615384613
+        },
+        {
+          "word": "Asia-Europe",
+          "norm": "asiaeurope",
+          "a": 25.882668615384613,
+          "b": 26.609223038461536
+        },
+        {
+          "word": "traffic",
+          "norm": "traffic",
+          "a": 26.609223038461536,
+          "b": 27.117811134615383
+        },
+        {
+          "word": "was",
+          "norm": "was",
+          "a": 27.117811134615383,
+          "b": 27.33577746153846
+        },
+        {
+          "word": "affected",
+          "norm": "affected",
+          "a": 27.33577746153846,
+          "b": 27.917021
+        }
+      ]
+    },
+    {
+      "i": 10,
+      "text": "Operators rushed traffic onto longer detours.",
+      "a": 28.197021,
+      "b": 30.835625,
+      "wav": "/workspace/wt-ggt-factory-ready/ggt_template/pilots/red-sea-europe-asia-cables/out/tts/sent_10.wav",
+      "spans": [
+        {
+          "word": "Operators",
+          "norm": "operators",
+          "a": 28.197021,
+          "b": 28.805929615384613
+        },
+        {
+          "word": "rushed",
+          "norm": "rushed",
+          "a": 28.805929615384613,
+          "b": 29.21186869230769
+        },
+        {
+          "word": "traffic",
+          "norm": "traffic",
+          "a": 29.21186869230769,
+          "b": 29.685464282051278
+        },
+        {
+          "word": "onto",
+          "norm": "onto",
+          "a": 29.685464282051278,
+          "b": 29.95609033333333
+        },
+        {
+          "word": "longer",
+          "norm": "longer",
+          "a": 29.95609033333333,
+          "b": 30.362029410256405
+        },
+        {
+          "word": "detours",
+          "norm": "detours",
+          "a": 30.362029410256405,
+          "b": 30.835624999999993
+        }
+      ]
+    },
+    {
+      "i": 11,
+      "text": "You cannot quickly reroute all of that traffic onto other paths.",
+      "a": 31.115625,
+      "b": 34.676104,
+      "wav": "/workspace/wt-ggt-factory-ready/ggt_template/pilots/red-sea-europe-asia-cables/out/tts/sent_11.wav",
+      "spans": [
+        {
+          "word": "You",
+          "norm": "you",
+          "a": 31.115625,
+          "b": 31.317161547169814
+        },
+        {
+          "word": "cannot",
+          "norm": "cannot",
+          "a": 31.317161547169814,
+          "b": 31.720234641509435
+        },
+        {
+          "word": "quickly",
+          "norm": "quickly",
+          "a": 31.720234641509435,
+          "b": 32.19048658490566
+        },
+        {
+          "word": "reroute",
+          "norm": "reroute",
+          "a": 32.19048658490566,
+          "b": 32.66073852830189
+        },
+        {
+          "word": "all",
+          "norm": "all",
+          "a": 32.66073852830189,
+          "b": 32.8622750754717
+        },
+        {
+          "word": "of",
+          "norm": "of",
+          "a": 32.8622750754717,
+          "b": 32.996632773584906
+        },
+        {
+          "word": "that",
+          "norm": "that",
+          "a": 32.996632773584906,
+          "b": 33.26534816981132
+        },
+        {
+          "word": "traffic",
+          "norm": "traffic",
+          "a": 33.26534816981132,
+          "b": 33.735600113207546
+        },
+        {
+          "word": "onto",
+          "norm": "onto",
+          "a": 33.735600113207546,
+          "b": 34.00431550943396
+        },
+        {
+          "word": "other",
+          "norm": "other",
+          "a": 34.00431550943396,
+          "b": 34.34020975471698
+        },
+        {
+          "word": "paths",
+          "norm": "paths",
+          "a": 34.34020975471698,
+          "b": 34.676104
+        }
+      ]
+    },
+    {
+      "i": 12,
+      "text": "Satellites look modern.",
+      "a": 34.956104,
+      "b": 36.090562000000006,
+      "wav": "/workspace/wt-ggt-factory-ready/ggt_template/pilots/red-sea-europe-asia-cables/out/tts/sent_12.wav",
+      "spans": [
+        {
+          "word": "Satellites",
+          "norm": "satellites",
+          "a": 34.956104,
+          "b": 35.52333300000001
+        },
+        {
+          "word": "look",
+          "norm": "look",
+          "a": 35.52333300000001,
+          "b": 35.75022460000001
+        },
+        {
+          "word": "modern",
+          "norm": "modern",
+          "a": 35.75022460000001,
+          "b": 36.09056200000001
+        }
+      ]
+    },
+    {
+      "i": 13,
+      "text": "The internet still depends on hair-thin glass fibers on one narrow sea floor.",
+      "a": 36.37056200000001,
+      "b": 41.288937000000004,
+      "wav": "/workspace/wt-ggt-factory-ready/ggt_template/pilots/red-sea-europe-asia-cables/out/tts/sent_13.wav",
+      "spans": [
+        {
+          "word": "The",
+          "norm": "the",
+          "a": 36.37056200000001,
+          "b": 36.60477033333334
+        },
+        {
+          "word": "internet",
+          "norm": "internet",
+          "a": 36.60477033333334,
+          "b": 37.229325888888894
+        },
+        {
+          "word": "still",
+          "norm": "still",
+          "a": 37.229325888888894,
+          "b": 37.61967311111112
+        },
+        {
+          "word": "depends",
+          "norm": "depends",
+          "a": 37.61967311111112,
+          "b": 38.16615922222223
+        },
+        {
+          "word": "on",
+          "norm": "on",
+          "a": 38.16615922222223,
+          "b": 38.32229811111112
+        },
+        {
+          "word": "hair-thin",
+          "norm": "hairthin",
+          "a": 38.32229811111112,
+          "b": 38.94685366666667
+        },
+        {
+          "word": "glass",
+          "norm": "glass",
+          "a": 38.94685366666667,
+          "b": 39.337200888888894
+        },
+        {
+          "word": "fibers",
+          "norm": "fibers",
+          "a": 39.337200888888894,
+          "b": 39.805617555555564
+        },
+        {
+          "word": "on",
+          "norm": "on",
+          "a": 39.805617555555564,
+          "b": 39.961756444444454
+        },
+        {
+          "word": "one",
+          "norm": "one",
+          "a": 39.961756444444454,
+          "b": 40.19596477777779
+        },
+        {
+          "word": "narrow",
+          "norm": "narrow",
+          "a": 40.19596477777779,
+          "b": 40.66438144444446
+        },
+        {
+          "word": "sea",
+          "norm": "sea",
+          "a": 40.66438144444446,
+          "b": 40.898589777777794
+        },
+        {
+          "word": "floor",
+          "norm": "floor",
+          "a": 40.898589777777794,
+          "b": 41.28893700000002
+        }
+      ]
+    },
+    {
+      "i": 14,
+      "text": "Still this sea.",
+      "a": 41.568937000000005,
+      "b": 42.24575000000001,
+      "wav": "/workspace/wt-ggt-factory-ready/ggt_template/pilots/red-sea-europe-asia-cables/out/tts/sent_14.wav",
+      "spans": [
+        {
+          "word": "Still",
+          "norm": "still",
+          "a": 41.568937000000005,
+          "b": 41.850942416666676
+        },
+        {
+          "word": "this",
+          "norm": "this",
+          "a": 41.850942416666676,
+          "b": 42.07654675000001
+        },
+        {
+          "word": "sea",
+          "norm": "sea",
+          "a": 42.07654675000001,
+          "b": 42.245750000000015
+        }
+      ]
+    }
+  ],
+  "spans": [
+    {
+      "word": "Over",
+      "norm": "over",
+      "a": 0.15,
+      "b": 0.44963038709677416
+    },
+    {
+      "word": "ninety",
+      "norm": "ninety",
+      "a": 0.44963038709677416,
+      "b": 0.8990759677419354
+    },
+    {
+      "word": "percent",
+      "norm": "percent",
+      "a": 0.8990759677419354,
+      "b": 1.4234291451612902
+    },
+    {
+      "word": "of",
+      "norm": "of",
+      "a": 1.4234291451612902,
+      "b": 1.5732443387096773
+    },
+    {
+      "word": "Europe-Asia",
+      "norm": "europeasia",
+      "a": 1.5732443387096773,
+      "b": 2.322320306451613
+    },
+    {
+      "word": "internet",
+      "norm": "internet",
+      "a": 2.322320306451613,
+      "b": 2.9215810806451614
+    },
+    {
+      "word": "capacity",
+      "norm": "capacity",
+      "a": 2.9215810806451614,
+      "b": 3.52084185483871
+    },
+    {
+      "word": "runs",
+      "norm": "runs",
+      "a": 3.52084185483871,
+      "b": 3.820472241935484
+    },
+    {
+      "word": "through",
+      "norm": "through",
+      "a": 3.820472241935484,
+      "b": 4.344825419354839
+    },
+    {
+      "word": "one",
+      "norm": "one",
+      "a": 4.344825419354839,
+      "b": 4.56954820967742
+    },
+    {
+      "word": "sea",
+      "norm": "sea",
+      "a": 4.56954820967742,
+      "b": 4.794271
+    },
+    {
+      "word": "The",
+      "norm": "the",
+      "a": 5.074271,
+      "b": 5.2861085
+    },
+    {
+      "word": "Red",
+      "norm": "red",
+      "a": 5.2861085,
+      "b": 5.497946
+    },
+    {
+      "word": "Sea",
+      "norm": "sea",
+      "a": 5.497946,
+      "b": 5.7097834999999995
+    },
+    {
+      "word": "is",
+      "norm": "is",
+      "a": 5.7097834999999995,
+      "b": 5.8510085
+    },
+    {
+      "word": "a",
+      "norm": "a",
+      "a": 5.8510085,
+      "b": 5.921621
+    },
+    {
+      "word": "key",
+      "norm": "key",
+      "a": 5.921621,
+      "b": 6.1334585
+    },
+    {
+      "word": "cable",
+      "norm": "cable",
+      "a": 6.1334585,
+      "b": 6.486521
+    },
+    {
+      "word": "crossroads",
+      "norm": "crossroads",
+      "a": 6.486521,
+      "b": 7.192646
+    },
+    {
+      "word": "Not",
+      "norm": "not",
+      "a": 7.472646,
+      "b": 7.669226357142858
+    },
+    {
+      "word": "a",
+      "norm": "a",
+      "a": 7.669226357142858,
+      "b": 7.734753142857143
+    },
+    {
+      "word": "backup",
+      "norm": "backup",
+      "a": 7.734753142857143,
+      "b": 8.127913857142858
+    },
+    {
+      "word": "path",
+      "norm": "path",
+      "a": 8.127913857142858,
+      "b": 8.390021
+    },
+    {
+      "word": "The",
+      "norm": "the",
+      "a": 8.670021,
+      "b": 8.8328022
+    },
+    {
+      "word": "highway",
+      "norm": "highway",
+      "a": 8.8328022,
+      "b": 9.212625000000001
+    },
+    {
+      "word": "The",
+      "norm": "the",
+      "a": 9.492625,
+      "b": 9.670770129032258
+    },
+    {
+      "word": "lines",
+      "norm": "lines",
+      "a": 9.670770129032258,
+      "b": 9.967678677419354
+    },
+    {
+      "word": "come",
+      "norm": "come",
+      "a": 9.967678677419354,
+      "b": 10.20520551612903
+    },
+    {
+      "word": "out",
+      "norm": "out",
+      "a": 10.20520551612903,
+      "b": 10.383350645161288
+    },
+    {
+      "word": "of",
+      "norm": "of",
+      "a": 10.383350645161288,
+      "b": 10.502114064516126
+    },
+    {
+      "word": "the",
+      "norm": "the",
+      "a": 10.502114064516126,
+      "b": 10.680259193548384
+    },
+    {
+      "word": "Indian",
+      "norm": "indian",
+      "a": 10.680259193548384,
+      "b": 11.0365494516129
+    },
+    {
+      "word": "Ocean",
+      "norm": "ocean",
+      "a": 11.0365494516129,
+      "b": 11.333457999999997
+    },
+    {
+      "word": "They",
+      "norm": "they",
+      "a": 11.613458000000001,
+      "b": 11.827465636363637
+    },
+    {
+      "word": "hug",
+      "norm": "hug",
+      "a": 11.827465636363637,
+      "b": 11.987971363636365
+    },
+    {
+      "word": "the",
+      "norm": "the",
+      "a": 11.987971363636365,
+      "b": 12.148477090909093
+    },
+    {
+      "word": "coast",
+      "norm": "coast",
+      "a": 12.148477090909093,
+      "b": 12.41598663636364
+    },
+    {
+      "word": "of",
+      "norm": "of",
+      "a": 12.41598663636364,
+      "b": 12.522990454545457
+    },
+    {
+      "word": "Yemen",
+      "norm": "yemen",
+      "a": 12.522990454545457,
+      "b": 12.790500000000003
+    },
+    {
+      "word": "Then",
+      "norm": "then",
+      "a": 13.070500000000001,
+      "b": 13.308069444444445
+    },
+    {
+      "word": "they",
+      "norm": "they",
+      "a": 13.308069444444445,
+      "b": 13.54563888888889
+    },
+    {
+      "word": "cross",
+      "norm": "cross",
+      "a": 13.54563888888889,
+      "b": 13.842600694444446
+    },
+    {
+      "word": "Egypt",
+      "norm": "egypt",
+      "a": 13.842600694444446,
+      "b": 14.139562500000002
+    },
+    {
+      "word": "to",
+      "norm": "to",
+      "a": 14.139562500000002,
+      "b": 14.258347222222223
+    },
+    {
+      "word": "the",
+      "norm": "the",
+      "a": 14.258347222222223,
+      "b": 14.436524305555556
+    },
+    {
+      "word": "Mediterranean",
+      "norm": "mediterranean",
+      "a": 14.436524305555556,
+      "b": 15.208625000000001
+    },
+    {
+      "word": "In",
+      "norm": "in",
+      "a": 15.488625,
+      "b": 15.638917452830189
+    },
+    {
+      "word": "February",
+      "norm": "february",
+      "a": 15.638917452830189,
+      "b": 16.240087264150944
+    },
+    {
+      "word": "twenty",
+      "norm": "twenty",
+      "a": 16.240087264150944,
+      "b": 16.69096462264151
+    },
+    {
+      "word": "twenty-four",
+      "norm": "twentyfour",
+      "a": 16.69096462264151,
+      "b": 17.442426886792454
+    },
+    {
+      "word": "multiple",
+      "norm": "multiple",
+      "a": 17.442426886792454,
+      "b": 18.04359669811321
+    },
+    {
+      "word": "Red",
+      "norm": "red",
+      "a": 18.04359669811321,
+      "b": 18.26903537735849
+    },
+    {
+      "word": "Sea",
+      "norm": "sea",
+      "a": 18.26903537735849,
+      "b": 18.494474056603774
+    },
+    {
+      "word": "cables",
+      "norm": "cables",
+      "a": 18.494474056603774,
+      "b": 18.94535141509434
+    },
+    {
+      "word": "were",
+      "norm": "were",
+      "a": 18.94535141509434,
+      "b": 19.245936320754716
+    },
+    {
+      "word": "cut",
+      "norm": "cut",
+      "a": 19.245936320754716,
+      "b": 19.471375
+    },
+    {
+      "word": "Three",
+      "norm": "three",
+      "a": 19.751375,
+      "b": 20.35542838235294
+    },
+    {
+      "word": "systems",
+      "norm": "systems",
+      "a": 20.35542838235294,
+      "b": 21.201103117647058
+    },
+    {
+      "word": "failed",
+      "norm": "failed",
+      "a": 21.201103117647058,
+      "b": 21.925967176470586
+    },
+    {
+      "word": "AAE-1",
+      "norm": "aae1",
+      "a": 21.925967176470586,
+      "b": 22.40920988235294
+    },
+    {
+      "word": "EIG",
+      "norm": "eig",
+      "a": 22.40920988235294,
+      "b": 22.771641911764704
+    },
+    {
+      "word": "and",
+      "norm": "and",
+      "a": 22.771641911764704,
+      "b": 23.134073941176467
+    },
+    {
+      "word": "SEACOM",
+      "norm": "seacom",
+      "a": 23.134073941176467,
+      "b": 23.858937999999995
+    },
+    {
+      "word": "About",
+      "norm": "about",
+      "a": 24.138938,
+      "b": 24.50221521153846
+    },
+    {
+      "word": "twenty-five",
+      "norm": "twentyfive",
+      "a": 24.50221521153846,
+      "b": 25.228769634615382
+    },
+    {
+      "word": "percent",
+      "norm": "percent",
+      "a": 25.228769634615382,
+      "b": 25.73735773076923
+    },
+    {
+      "word": "of",
+      "norm": "of",
+      "a": 25.73735773076923,
+      "b": 25.882668615384613
+    },
+    {
+      "word": "Asia-Europe",
+      "norm": "asiaeurope",
+      "a": 25.882668615384613,
+      "b": 26.609223038461536
+    },
+    {
+      "word": "traffic",
+      "norm": "traffic",
+      "a": 26.609223038461536,
+      "b": 27.117811134615383
+    },
+    {
+      "word": "was",
+      "norm": "was",
+      "a": 27.117811134615383,
+      "b": 27.33577746153846
+    },
+    {
+      "word": "affected",
+      "norm": "affected",
+      "a": 27.33577746153846,
+      "b": 27.917021
+    },
+    {
+      "word": "Operators",
+      "norm": "operators",
+      "a": 28.197021,
+      "b": 28.805929615384613
+    },
+    {
+      "word": "rushed",
+      "norm": "rushed",
+      "a": 28.805929615384613,
+      "b": 29.21186869230769
+    },
+    {
+      "word": "traffic",
+      "norm": "traffic",
+      "a": 29.21186869230769,
+      "b": 29.685464282051278
+    },
+    {
+      "word": "onto",
+      "norm": "onto",
+      "a": 29.685464282051278,
+      "b": 29.95609033333333
+    },
+    {
+      "word": "longer",
+      "norm": "longer",
+      "a": 29.95609033333333,
+      "b": 30.362029410256405
+    },
+    {
+      "word": "detours",
+      "norm": "detours",
+      "a": 30.362029410256405,
+      "b": 30.835624999999993
+    },
+    {
+      "word": "You",
+      "norm": "you",
+      "a": 31.115625,
+      "b": 31.317161547169814
+    },
+    {
+      "word": "cannot",
+      "norm": "cannot",
+      "a": 31.317161547169814,
+      "b": 31.720234641509435
+    },
+    {
+      "word": "quickly",
+      "norm": "quickly",
+      "a": 31.720234641509435,
+      "b": 32.19048658490566
+    },
+    {
+      "word": "reroute",
+      "norm": "reroute",
+      "a": 32.19048658490566,
+      "b": 32.66073852830189
+    },
+    {
+      "word": "all",
+      "norm": "all",
+      "a": 32.66073852830189,
+      "b": 32.8622750754717
+    },
+    {
+      "word": "of",
+      "norm": "of",
+      "a": 32.8622750754717,
+      "b": 32.996632773584906
+    },
+    {
+      "word": "that",
+      "norm": "that",
+      "a": 32.996632773584906,
+      "b": 33.26534816981132
+    },
+    {
+      "word": "traffic",
+      "norm": "traffic",
+      "a": 33.26534816981132,
+      "b": 33.735600113207546
+    },
+    {
+      "word": "onto",
+      "norm": "onto",
+      "a": 33.735600113207546,
+      "b": 34.00431550943396
+    },
+    {
+      "word": "other",
+      "norm": "other",
+      "a": 34.00431550943396,
+      "b": 34.34020975471698
+    },
+    {
+      "word": "paths",
+      "norm": "paths",
+      "a": 34.34020975471698,
+      "b": 34.676104
+    },
+    {
+      "word": "Satellites",
+      "norm": "satellites",
+      "a": 34.956104,
+      "b": 35.52333300000001
+    },
+    {
+      "word": "look",
+      "norm": "look",
+      "a": 35.52333300000001,
+      "b": 35.75022460000001
+    },
+    {
+      "word": "modern",
+      "norm": "modern",
+      "a": 35.75022460000001,
+      "b": 36.09056200000001
+    },
+    {
+      "word": "The",
+      "norm": "the",
+      "a": 36.37056200000001,
+      "b": 36.60477033333334
+    },
+    {
+      "word": "internet",
+      "norm": "internet",
+      "a": 36.60477033333334,
+      "b": 37.229325888888894
+    },
+    {
+      "word": "still",
+      "norm": "still",
+      "a": 37.229325888888894,
+      "b": 37.61967311111112
+    },
+    {
+      "word": "depends",
+      "norm": "depends",
+      "a": 37.61967311111112,
+      "b": 38.16615922222223
+    },
+    {
+      "word": "on",
+      "norm": "on",
+      "a": 38.16615922222223,
+      "b": 38.32229811111112
+    },
+    {
+      "word": "hair-thin",
+      "norm": "hairthin",
+      "a": 38.32229811111112,
+      "b": 38.94685366666667
+    },
+    {
+      "word": "glass",
+      "norm": "glass",
+      "a": 38.94685366666667,
+      "b": 39.337200888888894
+    },
+    {
+      "word": "fibers",
+      "norm": "fibers",
+      "a": 39.337200888888894,
+      "b": 39.805617555555564
+    },
+    {
+      "word": "on",
+      "norm": "on",
+      "a": 39.805617555555564,
+      "b": 39.961756444444454
+    },
+    {
+      "word": "one",
+      "norm": "one",
+      "a": 39.961756444444454,
+      "b": 40.19596477777779
+    },
+    {
+      "word": "narrow",
+      "norm": "narrow",
+      "a": 40.19596477777779,
+      "b": 40.66438144444446
+    },
+    {
+      "word": "sea",
+      "norm": "sea",
+      "a": 40.66438144444446,
+      "b": 40.898589777777794
+    },
+    {
+      "word": "floor",
+      "norm": "floor",
+      "a": 40.898589777777794,
+      "b": 41.28893700000002
+    },
+    {
+      "word": "Still",
+      "norm": "still",
+      "a": 41.568937000000005,
+      "b": 41.850942416666676
+    },
+    {
+      "word": "this",
+      "norm": "this",
+      "a": 41.850942416666676,
+      "b": 42.07654675000001
+    },
+    {
+      "word": "sea",
+      "norm": "sea",
+      "a": 42.07654675000001,
+      "b": 42.245750000000015
+    }
+  ],
+  "speed": 0.9,
+  "voice_name": "M1",
+  "engine": "supertonic-3"
+}

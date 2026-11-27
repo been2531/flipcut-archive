@@ -1,0 +1,4 @@
+file '/workspace/work/timelapse/week/out/g4_seg0.mp4'
+file '/workspace/work/timelapse/week/out/g4_seg1.mp4'
+file '/workspace/work/timelapse/week/out/g4_seg2.mp4'
+file '/workspace/work/timelapse/week/out/g4_seg3.mp4'

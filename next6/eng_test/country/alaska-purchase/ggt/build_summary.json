@@ -1,0 +1,73 @@
+{
+ "slug": "alaska-purchase",
+ "started": "2026-11-05 10:37:34 KST",
+ "stages": {
+  "validate": {
+   "ok": true,
+   "seconds": 0.1,
+   "note": "12 lines, 14 claims, variant=A, type=people, licences ok: 20 files/0 layers/1 credits"
+  },
+  "tts": {
+   "ok": true,
+   "seconds": 0.0,
+   "note": "WER max 0.17"
+  },
+  "check": {
+   "ok": true,
+   "seconds": 5.0,
+   "note": "3 issue(s), 0 blocking"
+  },
+  "render": {
+   "ok": true,
+   "seconds": 65.7,
+   "note": "video.mp4"
+  },
+  "mix": {
+   "ok": true,
+   "seconds": 2.8,
+   "note": "I=-17.0 LUFS TP=-2.9"
+  },
+  "mux": {
+   "ok": true,
+   "seconds": 3.9,
+   "note": "77.17s (range 60-80) streams=['video', 'audio']"
+  },
+  "refgate": {
+   "ok": true,
+   "seconds": 14.4,
+   "note": "{\"cam_moves_per_10s\": 2.72, \"moving_frac\": 0.866, \"zoom_pct_s_median\": 4.63, \"pan_h_s_median\": 0.026, \"longest_no_camera_s\": 2.33, \"longest_no_graphic_s\": 1.83, \"entrances_per_10s\": 2.85, \"mark_share_approx\": 0.5, \"median_offset_ms\": -275}"
+  },
+  "sheet": {
+   "ok": true,
+   "seconds": 4.6,
+   "note": "qc_sheet_alaska-purchase.jpg (12 frames)"
+  },
+  "layout": {
+   "ok": true,
+   "seconds": 2.4,
+   "note": "ggt/layout.json"
+  },
+  "package": {
+   "ok": true,
+   "seconds": 0.0,
+   "note": "package.json"
+  },
+  "cleanup": {
+   "ok": true,
+   "seconds": 0.1,
+   "note": "freed 278 MB"
+  }
+ },
+ "gpu_required": false,
+ "webgl_required": false,
+ "builder": "/workspace/next6/eng_test/ggt_template/ggt_build.py",
+ "ok": true,
+ "mp4": "/workspace/next6/eng_test/country/alaska-purchase/alaska-purchase.mp4",
+ "duration": 77.166667,
+ "hero_cover_t": 1.15,
+ "cover": "/workspace/next6/eng_test/country/alaska-purchase/thumb/cover_alaska-purchase.jpg",
+ "wall_s": 98.9,
+ "peak_rss_mb": 764,
+ "log": "/workspace/next6/eng_test/country/alaska-purchase/ggt/work/build.log",
+ "finished": "2026-11-05 10:39:13 KST"
+}

@@ -1,0 +1,78 @@
+{
+ "file": "/workspace/next6/eng_test/country/egypt-nile-ribbon/egypt-nile-ribbon.mp4",
+ "duration": 62.81,
+ "cam_moves_per_10s": 3.03,
+ "moving_frac": 0.245,
+ "zoom_pct_s_median": 0.76,
+ "pan_h_s_median": 0.005,
+ "longest_no_camera_s": 11.83,
+ "longest_no_camera_at": 1.17,
+ "longest_no_graphic_s": 3.0,
+ "longest_no_graphic_at": 1.17,
+ "entrances_per_10s": 6.21,
+ "entrance_styles": {
+  "draw_or_wipe": 17,
+  "soft": 3,
+  "snap_pop": 17,
+  "flash_or_whip": 2
+ },
+ "transitions": {
+  "zoom_push_in": 2,
+  "zoom_pull_out": 0,
+  "pan_follow": 4,
+  "whip_blur": 0,
+  "dive_zoom_through": 6,
+  "hard_cut": 0
+ },
+ "n_places": 16,
+ "mark_share_approx": 0.62,
+ "median_offset_ms": 120,
+ "fast_frac": 0.141,
+ "fast_moves_per_10s": 1.59,
+ "entr_in_fast_share": 0.231,
+ "entr_in_fast_vs_chance": 1.64,
+ "settle_delay_ms": 366,
+ "pan_follow_per_min": 3.82,
+ "glide_zoom_med": 25.23,
+ "glide_pan_med": 0.229,
+ "glide_dur_med": 0.92,
+ "hold_zoom_med": 0.73,
+ "hold_ratio_p90": 1.052,
+ "hold_ratio_max": 1.057,
+ "hold_no_entrance_s": 4.0,
+ "hold_no_entrance_at": 29.67,
+ "thresholds": {
+  "entrance_min_per_10s": 3.66,
+  "glide_zoom_min_pct_s": 8.21,
+  "glide_pan_min_h_s": 0.0828,
+  "hold_zoom_ratio_max": 1.22,
+  "hold_breath_target": 1.12,
+  "glide_min_s": 0.55,
+  "glide_target_s": [
+   0.75,
+   1.85
+  ],
+  "hold_no_entrance_max_s": 2.665,
+  "sync_tol_ms": 80,
+  "sync_share_min": 0.7,
+  "snap_lead_ms": 40,
+  "info": {
+   "cam_still_max_s": 4.67,
+   "gfx_still_max_s": 2.67,
+   "moving_frac_min": 0.611,
+   "zoom_all_frames_median": 3.78,
+   "pan_all_frames_median": 0.073,
+   "hold_zoom_med": 0.25,
+   "hold_ratio_p90_ref": 1.117,
+   "glide_dur_med": 0.83
+  },
+  "gfx_still_max_s": 2.665,
+  "spec": "/workspace/research/ggt_refs/GGT_UNIFIED_SPEC.md",
+  "source": "medians of the 3 refs typed size (all channels)",
+  "hold_no_entrance_capped_by": "ggt",
+  "type": "size"
+ },
+ "blocking": [
+  "HOLD_EMPTY_VIDEO hold with no entrance 4.0s at 29.67s > 2.665s"
+ ]
+}

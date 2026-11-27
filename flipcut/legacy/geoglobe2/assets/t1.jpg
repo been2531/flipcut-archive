@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding="UTF-8" standalone="no" ?>
+<ServiceExceptionReport version="1.3.0" xmlns="http://www.opengis.net/ogc" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.opengis.net/ogc http://schemas.opengis.net/wms/1.3.0/exceptions_1_3_0.xsd">
+<ServiceException code="InvalidDimensionValue">
+msWMSApplyTime: WMS server error. Time value(s) 2024-08-24 given is invalid or outside the time extent defined (2024-08-24T13:06:35Z/2024-08-24T13:06:35Z/PT6M,2025-12-02T13:51:39Z/2025-12-02T13:51:39Z/PT6M,2026-05-12T21:11:05Z/2026-05-12T21:11:05Z/PT6M,2026-06-13T19:50:14Z/2026-06-13T19:50:14Z/PT6M,2026-08-03T21:35:04Z/2026-08-03T21:35:04Z/PT6M,2026-08-12T00:55:40Z/2026-08-12T00:55:40Z/PT6M,2026-09-02T01:00:39Z/2026-09-02T01:00:39Z/PT6M), and default time set is invalid (2026-11-12T22:32:40Z)
+</ServiceException>
+</ServiceExceptionReport>

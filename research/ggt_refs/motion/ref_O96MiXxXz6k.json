@@ -1,0 +1,137 @@
+{
+ "file": "ref_O96MiXxXz6k.mp4",
+ "duration": 60.07,
+ "camera": {
+  "moves_per_10s": 2.17,
+  "n_move_segments": 13,
+  "moving_frac": 0.947,
+  "zoom_pct_s_median": 14.71,
+  "pan_h_s_median": 0.143,
+  "longest_no_camera_s": 0.67,
+  "longest_no_camera_at": 45.83,
+  "move_segments": [
+   [
+    0.17,
+    8.17
+   ],
+   [
+    8.33,
+    14.0
+   ],
+   [
+    14.17,
+    15.33
+   ],
+   [
+    15.5,
+    15.67
+   ],
+   [
+    15.83,
+    20.67
+   ],
+   [
+    21.0,
+    25.5
+   ],
+   [
+    26.0,
+    36.5
+   ],
+   [
+    36.67,
+    42.17
+   ],
+   [
+    42.33,
+    44.17
+   ],
+   [
+    44.33,
+    45.83
+   ],
+   [
+    46.5,
+    51.33
+   ],
+   [
+    51.67,
+    52.17
+   ],
+   [
+    52.33,
+    59.83
+   ]
+  ]
+ },
+ "graphics": {
+  "entrances_per_10s": 3.17,
+  "n_entrances": 19,
+  "median_gap_s": 0.95,
+  "p90_gap_s": 5.81,
+  "max_gap_s": 21.4,
+  "style_counts": {
+   "draw_or_wipe": 6,
+   "flash_or_whip": 1,
+   "snap_pop": 12
+  },
+  "longest_no_graphic_s": 0.67,
+  "longest_no_graphic_at": 45.83,
+  "event_times": [
+   0.8,
+   22.2,
+   22.6,
+   23.2,
+   27.5,
+   28.2,
+   28.6,
+   30.4,
+   31.0,
+   31.6,
+   32.0,
+   33.0,
+   36.5,
+   36.9,
+   42.2,
+   44.2,
+   45.1,
+   52.1,
+   57.2
+  ]
+ },
+ "region_marks": {
+  "narrated_places": [
+   {
+    "t": 34.76,
+    "name": "Wallace"
+   },
+   {
+    "t": 43.6,
+    "name": "Wallace"
+   }
+  ],
+  "n_places": 2,
+  "n_marked_approx": 1,
+  "mark_share_approx": 0.5,
+  "note": "approx=local-event within 1.0s of place mention; ours also get scene-audit below"
+ },
+ "beat_sync": {
+  "n_place_mentions": 2,
+  "median_offset_ms": 1169,
+  "share_within_m80_p350": 0.0,
+  "offsets": [
+   {
+    "place": "Wallace",
+    "word_t": 34.76,
+    "event_t": 36.499,
+    "offset_ms": 1739
+   },
+   {
+    "place": "Wallace",
+    "word_t": 43.6,
+    "event_t": 44.199,
+    "offset_ms": 599
+   }
+  ]
+ }
+}

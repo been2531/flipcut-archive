@@ -1,0 +1,95 @@
+{
+  "id": "red-sea-europe-asia-cables",
+  "lines": [
+    {
+      "id": "hook_number",
+      "narration": "Over ninety percent of Europe–Asia internet capacity runs through one sea.",
+      "line": "Over 90% of Europe–Asia capacity",
+      "caption": "Over 90% of\nEurope–Asia capacity"
+    },
+    {
+      "id": "crossroads",
+      "narration": "The Red Sea is a key cable crossroads.",
+      "line": "A key cable crossroads",
+      "caption": "A key cable\ncrossroads"
+    },
+    {
+      "id": "not_backup",
+      "narration": "Not a backup path.",
+      "line": "Not a backup",
+      "caption": "Not a backup"
+    },
+    {
+      "id": "highway",
+      "narration": "The highway.",
+      "line": "The highway",
+      "caption": "The highway"
+    },
+    {
+      "id": "indian_ocean",
+      "narration": "The lines come out of the Indian Ocean.",
+      "line": "From the Indian Ocean",
+      "caption": "From the\nIndian Ocean"
+    },
+    {
+      "id": "yemen",
+      "narration": "They hug the coast of Yemen.",
+      "line": "Along Yemen’s coast",
+      "caption": "Along Yemen’s\ncoast"
+    },
+    {
+      "id": "egypt",
+      "narration": "Then they cross Egypt to the Mediterranean.",
+      "line": "Across Egypt",
+      "caption": "Across Egypt"
+    },
+    {
+      "id": "cut",
+      "narration": "In February twenty twenty-four, multiple Red Sea cables were cut.",
+      "line": "Cables cut February 2024",
+      "caption": "Cables cut\nFebruary 2024"
+    },
+    {
+      "id": "three_systems",
+      "narration": "Three systems failed: AAE-1, EIG, and SEACOM.",
+      "line": "Three systems failed",
+      "caption": "Three systems\nfailed"
+    },
+    {
+      "id": "traffic_hit",
+      "narration": "About twenty-five percent of Asia–Europe traffic was affected.",
+      "line": "25% of Asia–Europe traffic",
+      "caption": "25% of\nAsia–Europe traffic"
+    },
+    {
+      "id": "detour",
+      "narration": "Operators rushed traffic onto longer detours.",
+      "line": "Longer detours",
+      "caption": "Longer detours"
+    },
+    {
+      "id": "cannot_reroute",
+      "narration": "You cannot quickly reroute all of that traffic onto other paths.",
+      "line": "Cannot fully reroute",
+      "caption": "Cannot fully\nreroute"
+    },
+    {
+      "id": "satellites",
+      "narration": "Satellites look modern.",
+      "line": "Satellites look modern",
+      "caption": "Satellites\nlook modern"
+    },
+    {
+      "id": "narrow_sea",
+      "narration": "The internet still depends on hair-thin glass fibers on one narrow sea floor.",
+      "line": "Hair-thin glass fibers",
+      "caption": "Hair-thin\nglass fibers"
+    },
+    {
+      "id": "loop",
+      "narration": "Still this sea.",
+      "line": "Still this sea",
+      "caption": "Still this sea"
+    }
+  ]
+}

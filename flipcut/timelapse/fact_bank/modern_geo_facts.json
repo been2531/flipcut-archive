@@ -1,0 +1,1189 @@
+{
+ "schema": "pickle-factbank/1.0",
+ "bank": "modern",
+ "title_ko": "현재 지정학 재생목록 검증 팩트 뱅크",
+ "playlist": {
+  "label_ko": "현재 지정학·전쟁 (해협·공급망·전선)",
+  "channel_hint": "현대 지도 다큐 — 해협·항로·전선, 공식 기관 수치와 관측 기준일 필수"
+ },
+ "built": "2026-11-23",
+ "editor_note_ko": "이 뱅크의 모든 수치는 '관측 기준일'과 '집계 기관'이 붙어 있다. 기관별로 집계 범위가 달라 값이 다르면 둘 다 적었다. 전쟁 당사국 발표 수치는 검증 주체를 명시했다.",
+ "status_vocab": {
+  "attested": "1차 사료·공식 통계에서 직접 확인됨",
+  "consensus": "학계·기관 다수 견해",
+  "debated": "견해가 갈림 — 값은 범위로 제시",
+  "reconstructed": "복원·추정값 (계산 근거 있음)",
+  "primary_text": "원전 텍스트 자체가 근거"
+ },
+ "sources": {
+  "MOD-S01": {
+   "publisher": "U.S. Energy Information Administration (EIA)",
+   "title": "World Oil Transit Chokepoints",
+   "url": "https://www.eia.gov/international/analysis/special-topics/World_Oil_Transit_Chokepoints",
+   "date": "Last updated 2026-03-03",
+   "accessed": "2026-11-23",
+   "kind": "official_statistics",
+   "note_ko": "Table 1(2020~1H25). 호르무즈 1H25 20.9 Mb/d·LNG 11.4 Bcf/d. 수에즈+SUMED 4.9, 바브엘만데브 4.2, 희망봉 9.1. 바브엘만데브 LNG 2024·1H25 0.0."
+  },
+  "MOD-S02": {
+   "publisher": "U.S. EIA (copy hosted by Eskom)",
+   "title": "2024 World Oil Transit Chokepoints (June 25, 2024 edition)",
+   "url": "https://www.eskom.co.za/wp-content/uploads/2026/10/68.US-EIA-World-Oil.pdf",
+   "date": "2024-06-25",
+   "accessed": "2026-11-23",
+   "kind": "official_statistics",
+   "note_ko": "이전 판에서는 2023년 호르무즈를 20.9 Mb/d로 적었다. 2026-03 개정판은 같은 해를 21.8로 수정 — EIA가 값을 개정한 사례."
+  },
+  "MOD-S03": {
+   "publisher": "UNCTAD",
+   "title": "Unprecedented shipping disruptions raise risk to global trade, UNCTAD warns",
+   "url": "https://unctad.org/news/unprecedented-shipping-disruptions-raise-risk-global-trade-unctad-warns",
+   "date": "2024",
+   "accessed": "2026-11-23",
+   "kind": "official",
+   "note_ko": "수에즈 통항 첨두 대비 42% 감소, 주간 컨테이너 선박 통항 67% 감소, 파나마 49% 감소."
+  },
+  "MOD-S04": {
+   "publisher": "UNCTAD",
+   "title": "Red Sea crisis and implications for trade facilitation in Africa",
+   "url": "https://unctad.org/news/red-sea-crisis-and-implications-trade-facilitation-africa",
+   "date": "2024",
+   "accessed": "2026-11-23",
+   "kind": "official",
+   "note_ko": "아시아~유럽 우회 시 약 12일 추가, 운항시간 약 30% 증가, 글로벌 컨테이너 선복 약 9% 감소. 수에즈 통항 42% 감소."
+  },
+  "MOD-S05": {
+   "publisher": "UNCTAD — Review of Maritime Transport 2024, Chapter II",
+   "title": "World shipping fleet and services",
+   "url": "https://unctad.org/system/files/official-document/rmt2024ch2_en.pdf",
+   "date": "2024",
+   "accessed": "2026-11-23",
+   "kind": "official",
+   "note_ko": "수에즈는 세계 해상무역량 약 10%, 컨테이너 무역 22% 담당. 선전→로테르담 10,000해리/31일(수에즈) 대 13,000해리/41일(희망봉). 2024년 6월 수에즈 통항 70% 감소."
+  },
+  "MOD-S06": {
+   "publisher": "UNCTAD Rapid Assessment",
+   "title": "Navigating troubled waters: impact to global trade of disruption of shipping routes in the Red Sea, Black Sea and Panama Canal",
+   "url": "https://unctad.org/system/files/official-document/osginf2024d2_en.pdf",
+   "date": "2024-02",
+   "accessed": "2026-11-23",
+   "kind": "official",
+   "note_ko": "라스타누라→로테르담 10,358km(수에즈) 대 17,975km(희망봉) = 42% 단축. 2023년 수에즈 통항 약 26,000척."
+  },
+  "MOD-S07": {
+   "publisher": "Suez Canal Authority — Information Center",
+   "title": "Annual Report 2023 (navigation statistics)",
+   "url": "https://www.suezcanal.gov.eg/English/Downloads/DownloadsDocLibrary/Navigation%20Reports/Annual%20Reports%E2%80%8B%E2%80%8B%E2%80%8B/2023.pdf",
+   "date": "2024",
+   "accessed": "2026-11-23",
+   "kind": "official_statistics",
+   "note_ko": "2023년 통항 26,434척, 순톤수 1,568,257천톤. 선종별: 탱커 8,435 / LNG 819 / 벌크 7,186 / 컨테이너 5,847."
+  },
+  "MOD-S08": {
+   "publisher": "Suez Canal Authority — Information Center",
+   "title": "Annual Report 2024 (navigation statistics)",
+   "url": "https://www.suezcanal.gov.eg/English/Downloads/DownloadsDocLibrary/Navigation%20Reports/Annual%20Reports%E2%80%8B%E2%80%8B%E2%80%8B/2024.pdf",
+   "date": "2025",
+   "accessed": "2026-11-23",
+   "kind": "official_statistics",
+   "note_ko": "2024년 13,213척(−50.0%), 순톤수 524,527천톤(−66.6%). 컨테이너 −70.1%, LNG −85.5%, 자동차운반선 −88.7%, 탱커 −41.3%."
+  },
+  "MOD-S09": {
+   "publisher": "International Monetary Fund — PortWatch",
+   "title": "Shipping volume through the Suez Canal down 70% y/y in 2024Q3 (PortWatch alert)",
+   "url": "https://www.linkedin.com/posts/international-monetary-fund_shipping-volume-through-the-suez-canal-was-activity-7250119152936398848-vouj",
+   "date": "2024-10-10",
+   "accessed": "2026-11-23",
+   "kind": "official_social",
+   "note_ko": "수에즈 통항량 2024Q3 전년 대비 −70%, 희망봉 +50% 이상, 파나마는 전년의 88% 수준."
+  },
+  "MOD-S10": {
+   "publisher": "World Bank (PortWatch 데이터 기반 분석)",
+   "title": "Navigating troubled waters: The Red Sea shipping crisis and its global repercussions",
+   "url": "https://blogs.worldbank.org/en/developmenttalk/navigating-troubled-waters--the-red-sea-shipping-crisis-and-its-",
+   "date": "2024-05-16",
+   "accessed": "2026-11-23",
+   "kind": "official_analysis",
+   "note_ko": "2024년 3월 말 기준 수에즈·바브엘만데브 통항량 절반, 희망봉 100% 증가. 화물·탱커 운항거리 최대 53% 증가."
+  },
+  "MOD-S11": {
+   "publisher": "International Energy Agency (IEA)",
+   "title": "Strait of Hormuz — Oil and LNG Trade Facts",
+   "url": "https://www.iea.org/about/strait-of-hormuz",
+   "date": "Last updated 2026-02",
+   "accessed": "2026-11-23",
+   "kind": "official",
+   "note_ko": "최협부 21해리(39km), 진출입 항로 각 2해리 + 완충 2해리."
+  },
+  "MOD-S12": {
+   "publisher": "Taiwan Government Information Office (archived Yearbook)",
+   "title": "Geography — Taiwan Strait",
+   "url": "https://web.archive.org/web/20101229223825/www.gio.gov.tw/taiwan-website/5-gp/yearbook/2001/chpt01-1.htm",
+   "date": "2010-12-29 (archive)",
+   "accessed": "2026-11-23",
+   "kind": "government",
+   "note_ko": "대만해협 최폭 약 220km, 최협 약 130km."
+  },
+  "MOD-S13": {
+   "publisher": "Wikipedia",
+   "title": "Taiwan Strait",
+   "url": "https://en.wikipedia.org/wiki/Taiwan_Strait",
+   "date": "2026-08-14",
+   "accessed": "2026-11-23",
+   "kind": "reference",
+   "note_ko": "평균 폭 180km, 최협 126km, 길이 약 370km. 중간선(데이비스 라인) 1955년, 대만 국방부 좌표 27°N 122°E~23°N 118°E."
+  },
+  "MOD-S14": {
+   "publisher": "TrendForce",
+   "title": "2Q25 Foundry Revenue Surges 14.6% to Record High, TSMC's Market Share Hits 70%",
+   "url": "https://www.trendforce.com/presscenter/news/20250901-12691.html",
+   "date": "2025-09-01",
+   "accessed": "2026-11-23",
+   "kind": "market_research",
+   "note_ko": "2025년 2분기 파운드리 매출 점유율 TSMC 70.2%(사상 최고), 삼성 7.3%, SMIC 5.1%."
+  },
+  "MOD-S15": {
+   "publisher": "TSMC",
+   "title": "2025 Annual Report, Chapter 2 — Market/Business Summary",
+   "url": "https://investor.tsmc.com/static/annualReports/2025/english/pdf/2025_tsmc_ar_e_ch2.pdf",
+   "date": "2026",
+   "accessed": "2026-11-23",
+   "kind": "company_filing",
+   "note_ko": "2025년 웨이퍼 매출의 74%가 7nm 이하(2024년 69%). Foundry 2.0 기준 업계의 40%."
+  },
+  "MOD-S16": {
+   "publisher": "Semiconductor Industry Association (SIA) / Boston Consulting Group",
+   "title": "Strengthening the Global Semiconductor Supply Chain in an Uncertain Era",
+   "url": "https://www.semiconductors.org/strengthening-the-global-semiconductor-supply-chain-in-an-uncertain-era/",
+   "date": "2021-04",
+   "accessed": "2026-11-23",
+   "kind": "industry_report",
+   "note_ko": "10nm 미만 최첨단 로직 생산능력 100%가 대만(92%)과 한국(8%)에 위치(2019년 데이터 기준)."
+  },
+  "MOD-S17": {
+   "publisher": "Institute for the Study of War (ISW)",
+   "title": "Russian Offensive Campaign Assessment, December 31, 2025",
+   "url": "https://understandingwar.org/research/russia-ukraine/russian-offensive-campaign-assessment-december-31-2025/",
+   "date": "2025-12-31",
+   "accessed": "2026-11-23",
+   "kind": "think_tank",
+   "note_ko": "2025년 러시아 점령 4,831km² + 쿠르스크 473km², 우크라이나 영토의 0.8%. 우크라이나 총참모부 기준 러시아 사상자 416,570명(2025), km²당 78명. 일평균 13.24km²."
+  },
+  "MOD-S18": {
+   "publisher": "militaryspend.org (트래커 집계)",
+   "title": "Ukraine War Map: How Much of Ukraine Russia Controls (~19%)",
+   "url": "https://militaryspend.org/russia-ukraine-front-line",
+   "date": "2026-11-14 (checked)",
+   "accessed": "2026-11-23",
+   "kind": "tracker_aggregate",
+   "note_ko": "DeepState 2026-11-21 기준 약 19%, 117,000km²(크림 포함). 전선 길이 약 1,200km(시르스키 2026-02 발언), 다른 트래커는 1,000~1,100km."
+  },
+  "MOD-S19": {
+   "publisher": "Institute for the Study of War (ISW)",
+   "title": "Ukraine Fact Sheet, February 21, 2025",
+   "url": "https://understandingwar.org/research/russia-ukraine/ukraine-fact-sheet-february-21-2025/",
+   "date": "2025-02-21",
+   "accessed": "2026-11-23",
+   "kind": "think_tank",
+   "note_ko": "러시아가 우크라이나 영토 약 20% 점유, 나머지 80%는 우크라이나 통제."
+  },
+  "MOD-S20": {
+   "publisher": "Ukrainian Sea Ports Authority (USPA / АМПУ)",
+   "title": "Український морський коридор: 200 млн тонн вантажів",
+   "url": "https://www.uspa.gov.ua/news/uspa-coridor",
+   "date": "2026-06-04",
+   "accessed": "2026-11-23",
+   "kind": "official",
+   "note_ko": "2023년 8월 이후 오데사 항만 200백만 톤 처리, 그중 농산물 117.5백만 톤, 56개국 수출."
+  },
+  "MOD-S21": {
+   "publisher": "USPA / Interfax-Ukraine",
+   "title": "Some 100 mln tonnes of grain transported via Ukrainian sea corridor since its launch in Aug 2023",
+   "url": "https://en.interfax.com.ua/news/general/1139057.html",
+   "date": "2026-01-23",
+   "accessed": "2026-11-23",
+   "kind": "news_official_statements",
+   "note_ko": "2026년 1월 기준 곡물 100백만 톤, 전체 화물 168.9백만 톤(2025년 73.2백만 톤 포함)."
+  },
+  "MOD-S22": {
+   "publisher": "ABC News (우크라이나 공군 데이터 분석)",
+   "title": "Ukraine's interception rates of Russia's drones and missiles are slipping, data show",
+   "url": "https://abcnews.com/International/ukraines-interception-rates-russias-drones-missiles-slipping-data/story?id=127216305",
+   "date": "2025-11-12",
+   "accessed": "2026-11-23",
+   "kind": "news_analysis",
+   "note_ko": "2025년 10월 러시아 발사 드론 5,312대 중 4,242대(약 80%) 요격·교란. 미사일 270발 중 146발(54%)."
+  },
+  "MOD-S23": {
+   "publisher": "Center for Strategic and International Studies (CSIS)",
+   "title": "Russia's Intense Air Campaign in October",
+   "url": "https://www.csis.org/analysis/russias-intense-air-campaign-october",
+   "date": "2025-11-14",
+   "accessed": "2026-11-23",
+   "kind": "think_tank",
+   "note_ko": "2025년 10월 샤헤드 약 5,300대, 순항미사일 74발, 탄도미사일 148발. 1년 전(1,900/42/33) 대비 약 3배."
+  },
+  "MOD-S24": {
+   "publisher": "Kyiv Dialogue — Ukraine Air War Monitor Vol. XII",
+   "title": "Ukraine Air War Monitor Vol. XII (2025 annual review)",
+   "url": "https://www.kyiv-dialogue.org/index.php/en/news/newsreader/ukraine-air-war-monitor-vol-xii.html",
+   "date": "2026-01-20",
+   "accessed": "2026-11-23",
+   "kind": "monitoring_project",
+   "note_ko": "2025년 민간 대상 공습 약 56,700회(2024년 13,300회의 4배 이상). 드론 공격 약 54,700회(2024년 11,000회). 전 aerial 무기의 96%가 드론. 최대 공격 2025-09-06/07 밤 드론 810대 + 탄도 13발."
+  },
+  "MOD-S25": {
+   "publisher": "Journal for Peace and Nuclear Disarmament (Taylor & Francis)",
+   "title": "Towards Instability: The Shifting Nuclear-Conventional Dynamics In The Taiwan Strait",
+   "url": "https://doi.org/10.1080/25751654.2022.2055912",
+   "date": "2022-03-31",
+   "accessed": "2026-11-23",
+   "kind": "peer_reviewed",
+   "note_ko": "대만이 중국 '제1도련선(first island chain)'의 전략적 위치에 있다는 서술."
+  },
+  "MOD-S26": {
+   "publisher": "Euromaidan Press (ISW 인용)",
+   "title": "ISW: Russia maintains claims on unoccupied Ukrainian territories despite peace talks",
+   "url": "https://euromaidanpress.com/2025/03/17/isw-russia-maintains-claims-on-unoccupied-ukrainian-territories-despite-peace-talks/",
+   "date": "2025-03-17",
+   "accessed": "2026-11-23",
+   "kind": "news_analysis",
+   "note_ko": "ISW: 2025년 3월 기준 러시아 점유 약 19%. '현 전선 2,100km 방어' — 국경 포함 총 전선 길이."
+  }
+ },
+ "episodes": [
+  {
+   "id": "suez_red_sea",
+   "order": 1,
+   "title_ko": "수에즈·홍해 — 바브엘만데브가 막히자",
+   "period_ko": "2023 ~ 2026년 (관측 기준일별)",
+   "period": {
+    "start": 2023,
+    "end": 2026
+   },
+   "hook_ko": "세계 컨테이너 22%가 지나던 운하, 1년 만에 절반이 사라졌다",
+   "logline_ko": "수에즈 통항 척수는 26,434척에서 13,213척으로 반토막. 화물선은 아프리카를 돌아 12일을 더 달린다. 숫자는 기관별로 다르므로 기준일과 함께 읽는다.",
+   "guide_ko": [
+    "수에즈 '통항 척수'와 '화물량'과 '톤수'는 다른 지표다. 하나를 말할 때 무엇인지 밝힌다.",
+    "'홍해가 봉쇄됐다'가 아니라 '민간 선박 공격으로 통항이 줄었다'가 사실에 맞다.",
+    "운하를 관리하는 이집트(Suez Canal Authority)와 이를 이용하는 화주·수입국의 이해가 다르다. 어느 쪽 발표인지 붙인다.",
+    "선박이 AIS를 끄면 집계에서 빠진다 — PortWatch 수치는 '탐지된 통항'이다."
+   ],
+   "facts": [
+    {
+     "id": "sr.suez_2023",
+     "claim_ko": "2023년 수에즈 운하는 26,434척이 통과했다 — 역대 최다",
+     "value_ko": "26,434척 · 순톤수 15억 6,826만 톤 (2023)",
+     "sort_year": 2023,
+     "status": "attested",
+     "scripture": [],
+     "evidence": [
+      {
+       "kind": "official_statistics",
+       "ref": "Suez Canal Authority Annual Report 2023",
+       "note_ko": "선종별 탱커 8,435척(32%), 벌크 7,186(27%), 컨테이너 5,847(22%). 순톤 기준으로는 컨테이너가 42%."
+      }
+     ],
+     "sources": [
+      "MOD-S07"
+     ],
+     "subtitle_ko": "2023년 수에즈 26,434척 — 역대 최다",
+     "narration_ko": "2023년, 수에즈 운하를 지난 배는 2만 6,434척. 역대 가장 많았습니다.",
+     "caution_ko": ""
+    },
+    {
+     "id": "sr.suez_2024",
+     "claim_ko": "2024년 통항은 13,213척으로 반토막, 컨테이너선은 70% 줄었다",
+     "value_ko": "13,213척(−50.0%) · 순톤수 −66.6% · 컨테이너 −70.1% · LNG −85.5% · 자동차선 −88.7%",
+     "sort_year": 2024,
+     "status": "attested",
+     "scripture": [],
+     "evidence": [
+      {
+       "kind": "official_statistics",
+       "ref": "Suez Canal Authority Annual Report 2024",
+       "note_ko": "선종별 감소율 표. 탱커도 −41.3%."
+      }
+     ],
+     "sources": [
+      "MOD-S08"
+     ],
+     "subtitle_ko": "2024년 수에즈 −50%, 컨테이너 −70%",
+     "narration_ko": "이듬해 통항은 1만 3,213척. 정확히 절반입니다. 컨테이너선만 보면 70%가 줄었습니다.",
+     "caution_ko": "척수 기준 −50%, 톤수 기준 −66.6%다. SCA 요약문은 선종별 감소율을 척수와 톤수 기준으로 섞어 적는다(컨테이너 −70.1%는 척수, −88.6%는 톤수). 영상에는 기준을 붙일 것."
+    },
+    {
+     "id": "sr.unctad_transit",
+     "claim_ko": "UNCTAD는 수에즈 통항이 첨두 대비 42% 감소했다고 집계했다",
+     "value_ko": "첨두 대비 −42% · 주간 컨테이너 선박 통항 −67% · 파나마 −49%",
+     "sort_year": 2024,
+     "status": "attested",
+     "scripture": [],
+     "evidence": [
+      {
+       "kind": "official",
+       "ref": "UNCTAD (2024)",
+       "note_ko": "'수에즈 통항은 첨두 대비 42% 감소, 주간 컨테이너선 통항은 67% 감소'."
+      }
+     ],
+     "sources": [
+      "MOD-S03"
+     ],
+     "subtitle_ko": "UNCTAD — 수에즈 42% 감소, 컨테이너 67%",
+     "narration_ko": "유엔무역개발회의는 수에즈 통항이 가장 많았던 때보다 42% 줄었다고 집계했습니다.",
+     "caution_ko": "'42%'는 첨두 대비다. 전년 대비 수치와 섞지 말 것."
+    },
+    {
+     "id": "sr.reroute_distance",
+     "claim_ko": "희망봉 우회는 페르시아만→유럽 항로를 42% 늘린다",
+     "value_ko": "라스타누라→로테르담 10,358km(수에즈) → 17,975km(희망봉) · 선전→로테르담 10,000해리/31일 → 13,000해리/41일",
+     "sort_year": 2024,
+     "status": "attested",
+     "scripture": [],
+     "evidence": [
+      {
+       "kind": "official",
+       "ref": "UNCTAD Rapid Assessment (2024-02)",
+       "note_ko": "원유 탱커 기준 10,358km 대 17,975km. 컨테이너 기준 29% 단축 효과."
+      },
+      {
+       "kind": "official",
+       "ref": "UNCTAD RMT 2024",
+       "note_ko": "선전→로테르담 10,000해리 31일 대 13,000해리 41일."
+      }
+     ],
+     "sources": [
+      "MOD-S06",
+      "MOD-S05"
+     ],
+     "subtitle_ko": "희망봉 우회 — 항로 42%, 10일 더",
+     "narration_ko": "같은 배가 희망봉을 돌면 1만 7,975km를 달립니다. 수에즈보다 7,600km, 42% 더 깁니다.",
+     "caution_ko": "출발지·도착지에 따라 증가율이 다르다(원유 42%, 컨테이너 29% 단축). 항로를 명시할 것."
+    },
+    {
+     "id": "sr.days_capacity",
+     "claim_ko": "우회는 아시아~유럽 항해에 약 12일을 더하고 컨테이너 선복 9%를 깎는다",
+     "value_ko": "+12일 · 운항시간 약 30% 증가 · 글로벌 컨테이너 선복 약 9% 감소 · 컨테이너 선박 수요 +12%",
+     "sort_year": 2024,
+     "status": "attested",
+     "scripture": [],
+     "evidence": [
+      {
+       "kind": "official",
+       "ref": "UNCTAD (Red Sea crisis and Africa)",
+       "note_ko": "'약 12일 추가, 운항시간 약 30% 증가, 유효 컨테이너 선복 약 9% 감소'."
+      },
+      {
+       "kind": "official",
+       "ref": "UNCTAD RMT 2024",
+       "note_ko": "희망봉 우회로 전 세계 선박 수요 +3%, 컨테이너선 수요 +12%."
+      }
+     ],
+     "sources": [
+      "MOD-S04",
+      "MOD-S05"
+     ],
+     "subtitle_ko": "우회하면 12일 더, 선복 9% 감소",
+     "narration_ko": "배는 12일을 더 달리고, 같은 배로 실을 수 있는 양은 9% 줄어듭니다.",
+     "caution_ko": "'12일'은 아시아~유럽 기준. 노선별로 달라진다."
+    },
+    {
+     "id": "sr.oil_flows",
+     "claim_ko": "수에즈·바브엘만데브를 지나는 원유는 2023년의 절반으로 줄었다",
+     "value_ko": "수에즈+SUMED 8.8 → 4.9 Mb/d · 바브엘만데브 9.3 → 4.2 Mb/d (2023 → 1H25)",
+     "sort_year": 2023,
+     "status": "attested",
+     "scripture": [],
+     "evidence": [
+      {
+       "kind": "official_statistics",
+       "ref": "EIA World Oil Transit Chokepoints (2026-03-03)",
+       "note_ko": "'1H25 수에즈+SUMED 490만 b/d, 바브엘만데브 420만 b/d — 둘 다 2023년의 약 절반'."
+      }
+     ],
+     "sources": [
+      "MOD-S01"
+     ],
+     "subtitle_ko": "홍해 원유 880만→490만 b/d",
+     "narration_ko": "수에즈와 바브엘만데브를 지나던 원유는 하루 880만 배럴에서 490만 배럴로 줄었습니다.",
+     "caution_ko": "'1H25'는 2025년 상반기다. 최신 연간 수치와 혼동하지 말 것."
+    },
+    {
+     "id": "sr.lng_zero",
+     "claim_ko": "바브엘만데브를 지나는 LNG는 2024년 이후 사실상 0이 됐다",
+     "value_ko": "4.2 Bcf/d(2023) → 0.0(2024) → 0.0(1H25)",
+     "sort_year": 2024,
+     "status": "attested",
+     "scripture": [],
+     "evidence": [
+      {
+       "kind": "official_statistics",
+       "ref": "EIA Table 4",
+       "note_ko": "'2024년과 1H25 바브엘만데브 LNG 흐름은 거의 0'. 카타르는 2024년 1월 중순 북상 운항을 중단하고 희망봉으로 전환."
+      }
+     ],
+     "sources": [
+      "MOD-S01"
+     ],
+     "subtitle_ko": "홍해 LNG 0 — 카타르가 돌아갔다",
+     "narration_ko": "LNG는 아예 사라졌습니다. 2023년 하루 42억 큐빅피트가 지나던 길인데, 2024년에는 0입니다.",
+     "caution_ko": "'0'은 EIA 집계 기준. 소량의 예외 화물이 있었을 수 있다."
+    },
+    {
+     "id": "sr.cape",
+     "claim_ko": "희망봉 원유 통과량은 2023년 620만에서 2024년 930만 b/d로 늘었다",
+     "value_ko": "6.2 → 9.3 → 9.1 Mb/d (2023 → 2024 → 1H25)",
+     "sort_year": 2024,
+     "status": "attested",
+     "scripture": [],
+     "evidence": [
+      {
+       "kind": "official_statistics",
+       "ref": "EIA Table 1",
+       "note_ko": "희망봉은 초크포인트가 아니라 우회 항로. 2023년 620만 → 2024년 930만 b/d."
+      }
+     ],
+     "sources": [
+      "MOD-S01"
+     ],
+     "subtitle_ko": "희망봉 원유 620만→930만 b/d",
+     "narration_ko": "그 원유는 사라지지 않고 남쪽으로 돌았습니다. 희망봉 통과량이 930만 배럴로 늘었습니다.",
+     "caution_ko": ""
+    },
+    {
+     "id": "sr.portwatch",
+     "claim_ko": "PortWatch 기준 수에즈 통항량은 2024년 3분기 전년 대비 70% 줄었다",
+     "value_ko": "2024Q3 수에즈 −70% y/y · 희망봉 +50% 이상 · 2024년 3월 말 수에즈·바브엘만데브 절반",
+     "sort_year": 2024,
+     "status": "attested",
+     "scripture": [],
+     "evidence": [
+      {
+       "kind": "official_social",
+       "ref": "IMF PortWatch (2024-10-10)",
+       "note_ko": "'2024Q3 수에즈 운송량 전년 대비 70% 감소, 희망봉 50% 이상 증가'."
+      },
+      {
+       "kind": "official_analysis",
+       "ref": "World Bank (PortWatch 데이터)",
+       "note_ko": "'2024년 3월 말 수에즈·바브엘만데브 통항량 절반, 희망봉 100% 증가'."
+      }
+     ],
+     "sources": [
+      "MOD-S09",
+      "MOD-S10"
+     ],
+     "subtitle_ko": "PortWatch — 수에즈 70% 감소(2024 Q3)",
+     "narration_ko": "IMF의 위성 추적 자료에서는 2024년 3분기 수에즈 통항량이 전년의 30% 수준까지 떨어집니다.",
+     "caution_ko": "PortWatch는 AIS 기반 '탐지된 통항'이다. AIS를 끈 배는 빠진다. SCA 척수 통계와 값이 다를 수 있다."
+    }
+   ],
+   "geo": [
+    {
+     "name_ko": "수에즈 운하",
+     "lat": 30.5,
+     "lon": 32.32,
+     "coord_source": "approx. (운하 중앙)",
+     "note_ko": "지중해~홍해"
+    },
+    {
+     "name_ko": "바브엘만데브 해협",
+     "lat": 12.58,
+     "lon": 43.33,
+     "coord_source": "approx.",
+     "note_ko": "홍해 남단, 폭 약 26~32km"
+    },
+    {
+     "name_ko": "희망봉",
+     "lat": -34.36,
+     "lon": 18.47,
+     "coord_source": "approx.",
+     "note_ko": "우회 항로"
+    },
+    {
+     "name_ko": "수에즈",
+     "lat": 29.97,
+     "lon": 32.53,
+     "coord_source": "approx.",
+     "note_ko": "운하 북단 도시"
+    }
+   ],
+   "beats_ko": [
+    "2023년, 수에즈를 지난 배는 2만 6,434척. 역사상 최다.",
+    "그해 11월, 홍해에서 민간 선박 공격이 시작된다.",
+    "2024년 통항은 1만 3,213척. 컨테이너선은 70%가 사라졌다.",
+    "배는 아프리카를 돈다. 12일 더, 7,600km 더.",
+    "원유는 880만 배럴에서 490만 배럴로. LNG는 0이 된다.",
+    "그리고 2026년, 통항은 아직 돌아오지 않았다."
+   ],
+   "avoid_ko": [
+    "'수에즈 운하가 폐쇄됐다' — 폐쇄가 아니라 통항 급감이다.",
+    "'홍해 물동량 절반'을 모든 선종에 적용 — 선종별 감소율이 41~89%로 다르다.",
+    "'희망봉 우회는 10일 더 걸린다'만 말하고 거리·비용을 빼기 — 42% 거리 증가가 핵심.",
+    "예멘 후티를 '국가'로 단정 — 비국가 무장세력으로 표기."
+   ],
+   "open_questions_ko": [
+    "2025~2026년 통항 회복 여부(기관별 수치 상이).",
+    "AIS 미탐지 선박 규모.",
+    "운하 수입 손실액(이집트 발표와 IMF 추정이 다름)."
+   ]
+  },
+  {
+   "id": "hormuz",
+   "order": 2,
+   "title_ko": "호르무즈 해협 — 하루 2,090만 배럴의 목구멍",
+   "period_ko": "2023 ~ 2025년 상반기 (관측 기준일별)",
+   "period": {
+    "start": 2023,
+    "end": 2025
+   },
+   "hook_ko": "폭 39km, 그 안에 세계 원유의 4분의 1이 지나간다",
+   "logline_ko": "해협 폭은 39km지만 실제로 탱커가 다니는 폭은 11km. 세계 석유 소비의 20%, LNG 교역의 20%가 이 좁은 길에 걸려 있다.",
+   "guide_ko": [
+    "'봉쇄되면 세계 경제가 마비된다'는 시나리오이지 사실이 아니다. EIA는 '대체로 일부만 우회 가능'이라고만 말한다.",
+    "이란·오만·미국·사우디의 이해가 모두 다르다. 수치를 말할 때 기관을 붙인다.",
+    "해협 폭을 말할 때 '최협 39km'와 '항로 폭 11km'를 구분한다."
+   ],
+   "facts": [
+    {
+     "id": "hz.width",
+     "claim_ko": "호르무즈 최협부는 21해리(39km)이고, 실제 항로는 2해리 차선 두 개뿐이다",
+     "value_ko": "최협 21해리 = 39km · 진입 2해리 + 진출 2해리 + 완충 2해리 = 약 11km",
+     "status": "attested",
+     "scripture": [],
+     "evidence": [
+      {
+       "kind": "official",
+       "ref": "IEA Strait of Hormuz factsheet (2026-02)",
+       "note_ko": "'최협부 21해리(39km), 진출입 각 2해리 항로와 2해리 완충지대'."
+      }
+     ],
+     "sources": [
+      "MOD-S11"
+     ],
+     "subtitle_ko": "호르무즈 39km, 항로는 11km뿐",
+     "narration_ko": "해협 폭은 39킬로미터. 하지만 탱커가 실제로 다니는 길은 11킬로미터입니다.",
+     "caution_ko": "'폭 39km'만 말하면 봉쇄 난이도를 과소평가하게 된다. 항로 폭을 함께 말할 것."
+    },
+    {
+     "id": "hz.oil",
+     "claim_ko": "2025년 상반기 호르무즈를 지난 원유는 하루 2,090만 배럴이다",
+     "value_ko": "20.9 Mb/d (1H25) = 세계 석유액체 소비의 약 20%, 해상 수송 원유의 약 4분의 1",
+     "sort_year": 2025,
+     "status": "attested",
+     "scripture": [],
+     "evidence": [
+      {
+       "kind": "official_statistics",
+       "ref": "EIA (2026-03-03)",
+       "note_ko": "'1H25 호르무즈 총 원유 흐름 2,090만 b/d, 세계 석유액체 소비의 약 20%, 세계 해상 원유 교역의 4분의 1'."
+      }
+     ],
+     "sources": [
+      "MOD-S01",
+      "MOD-S11"
+     ],
+     "subtitle_ko": "호르무즈 원유 2,090만 b/d",
+     "narration_ko": "하루 2,090만 배럴. 세계 석유 소비의 20%가 이 좁은 길을 지납니다.",
+     "caution_ko": "'20%'는 석유액체 전체 소비 기준(EIA). IEA는 같은 물량을 '해상 원유 교역의 약 25%'로 표현한다 — 분모가 다르다. 어느 쪽인지 밝힐 것."
+    },
+    {
+     "id": "hz.lng",
+     "claim_ko": "호르무즈를 지나는 LNG는 하루 114억 큐빅피트로 세계 LNG 교역의 20%를 넘는다",
+     "value_ko": "11.4 Bcf/d (1H25) · 세계 LNG 교역의 20% 이상 · 대부분 카타르발",
+     "sort_year": 2025,
+     "status": "attested",
+     "scripture": [],
+     "evidence": [
+      {
+       "kind": "official_statistics",
+       "ref": "EIA (2026-03-03)",
+       "note_ko": "'1H25 114억 Bcf/d, 세계 LNG 교역의 20% 이상, 주로 카타르. 중국이 최대 도착지'."
+      }
+     ],
+     "sources": [
+      "MOD-S01"
+     ],
+     "subtitle_ko": "호르무즈 LNG 114억 ft³/d",
+     "narration_ko": "LNG도 하루 114억 큐빅피트. 세계 LNG 교역의 20%가 넘습니다.",
+     "caution_ko": ""
+    },
+    {
+     "id": "hz.revision",
+     "claim_ko": "EIA는 2023년 호르무즈 원유 통과량을 2,090만에서 2,180만 b/d로 개정했다",
+     "value_ko": "2023: 20.9(2024년 판) → 21.8(2026년 개정판) Mb/d",
+     "sort_year": 2023,
+     "status": "attested",
+     "scripture": [],
+     "evidence": [
+      {
+       "kind": "official_statistics",
+       "ref": "EIA 2024-06-25 판 Table 3 vs 2026-03-03 판 Table 1",
+       "note_ko": "같은 해 값이 20.9에서 21.8로 바뀌었다. 통계 개정 사례."
+      }
+     ],
+     "sources": [
+      "MOD-S02",
+      "MOD-S01"
+     ],
+     "subtitle_ko": "EIA도 값을 고쳤다 — 2023년 20.9→21.8",
+     "narration_ko": "같은 2023년 값이 보고서 판본에 따라 2,090만에서 2,180만으로 바뀝니다.",
+     "caution_ko": "영상에 쓰는 수치는 어느 판본인지 밝혀야 한다. 옛 자료를 그대로 인용하면 개정 전 값이 된다."
+    },
+    {
+     "id": "hz.alternatives",
+     "claim_ko": "호르무즈를 피할 수 있는 송유관 여력은 하루 350만~550만 배럴이다",
+     "value_ko": "우회 송유관 3.5–5.5 Mb/d (IEA) = 호르무즈 원유 20.9 Mb/d의 약 17~26%",
+     "status": "attested",
+     "scripture": [],
+     "evidence": [
+      {
+       "kind": "official_statistics",
+       "ref": "EIA (2026-03-03)",
+       "note_ko": "'닫힌다면 대안은 물량의 일부만 이동시킬 수 있다' — EIA는 정성적으로만 평가."
+      },
+      {
+       "kind": "official",
+       "ref": "IEA Strait of Hormuz factsheet (2026-02)",
+       "note_ko": "'호르무즈를 피해 원유 흐름을 돌릴 수 있는 송유관 용량 3.5~5.5 mb/d'. 사우디·UAE만 우회로가 있고 이란·이라크·쿠웨이트·카타르·바레인은 의존."
+      }
+     ],
+     "sources": [
+      "MOD-S01",
+      "MOD-S11"
+     ],
+     "subtitle_ko": "우회 송유관 350~550만 b/d뿐",
+     "narration_ko": "다른 길이 있긴 합니다. 하루 350만에서 550만 배럴. 호르무즈를 지나는 양의 4분의 1도 안 됩니다.",
+     "caution_ko": "우회 용량은 '명목 여력'이며 실제 가동률·정치적 제약은 별개다. 20.9 Mb/d와 직접 빼서 '대체 가능량'으로 단정하지 말 것."
+    }
+   ],
+   "geo": [
+    {
+     "name_ko": "호르무즈 해협",
+     "lat": 26.6,
+     "lon": 56.5,
+     "coord_source": "approx. (해협 중앙)",
+     "note_ko": "최협 39km"
+    },
+    {
+     "name_ko": "반다르아바스",
+     "lat": 27.18,
+     "lon": 56.27,
+     "coord_source": "approx.",
+     "note_ko": "이란 측 항구"
+    },
+    {
+     "name_ko": "무산담 반도",
+     "lat": 26.2,
+     "lon": 56.25,
+     "coord_source": "approx.",
+     "note_ko": "오만 측"
+    },
+    {
+     "name_ko": "라스타누라",
+     "lat": 26.65,
+     "lon": 50.16,
+     "coord_source": "approx.",
+     "note_ko": "사우디 최대 원유 수출항"
+    }
+   ],
+   "beats_ko": [
+    "페르시아만의 목구멍, 호르무즈. 폭 39킬로미터.",
+    "하루 2,090만 배럴의 원유가 지난다. 세계 소비의 20%.",
+    "LNG도 하루 114억 큐빅피트. 카타르에서 아시아로.",
+    "항로는 11킬로미터. 배 한 척이 멈추면 뒤가 막힌다.",
+    "대안은 있지만, 호르무즈만큼은 아니다."
+   ],
+   "avoid_ko": [
+    "'호르무즈가 봉쇄되면 유가 300달러' — 시나리오이지 사실이 아니다.",
+    "'세계 원유의 30%' — EIA 기준 약 20%(석유액체 소비).",
+    "해협 폭을 '최협 39km'만 말하기.",
+    "이란의 위협을 '호르무즈 폐쇄 능력'으로 단정 — 실제 봉쇄 여부는 별개."
+   ],
+   "open_questions_ko": [
+    "우회 송유관의 실제 가동률·정치적 제약(IEA는 명목 용량만 제시).",
+    "2026년 통항량(분쟁 영향, 최신 EIA 개정 전)."
+   ]
+  },
+  {
+   "id": "taiwan_strait",
+   "order": 3,
+   "title_ko": "대만 해협 — 126km의 폭, 92%의 칩",
+   "period_ko": "2025년 기준 (기관별 관측일)",
+   "period": {
+    "start": 2025,
+    "end": 2025
+   },
+   "hook_ko": "폭 126km의 해협이 세계 최첨단 칩의 92%를 지고 있다",
+   "logline_ko": "지리(폭·중간선)와 산업(파운드리 점유율)을 분리해 놓는다. 두 숫자는 서로 다른 출처, 다른 연도다.",
+   "guide_ko": [
+    "'대만 해협은 국제수역'이라는 주장과 '중국 내해'라는 주장이 충돌한다. 다큐는 양측 주장을 병기하고 어느 쪽도 법적 결론으로 제시하지 않는다.",
+    "'침공 임박' 류의 전망은 수치가 아니다. 이 뱅크는 능력·지리·공급망 수치만 담는다.",
+    "대만을 '국가'로 부를지 '체제'로 부를지는 정치적 선택이다. 영상에서는 '대만'으로 지칭하고 법적 지위는 서술하지 않는다."
+   ],
+   "facts": [
+    {
+     "id": "tw.width",
+     "claim_ko": "대만 해협은 평균 폭 180km, 최협 126~130km, 길이 약 330~370km다",
+     "value_ko": "평균 180km · 최협 126~130km · 길이 약 330~370km",
+     "status": "attested",
+     "scripture": [],
+     "evidence": [
+      {
+       "kind": "government",
+       "ref": "대만 GIO 연감",
+       "note_ko": "'최폭 약 220km, 최협 약 130km'."
+      },
+      {
+       "kind": "reference",
+       "ref": "Wikipedia — Taiwan Strait",
+       "note_ko": "'평균 180km, 최협 126km, 길이 370km'."
+      }
+     ],
+     "sources": [
+      "MOD-S12",
+      "MOD-S13"
+     ],
+     "subtitle_ko": "대만해협 평균 180km, 최협 126~130km",
+     "narration_ko": "대만 해협의 평균 폭은 180킬로미터. 가장 좁은 곳은 126에서 130킬로미터입니다.",
+     "caution_ko": "최협 수치는 측정 지점에 따라 126~130km로 갈린다. 범위로 표기할 것."
+    },
+    {
+     "id": "tw.median",
+     "claim_ko": "'중간선'은 1955년 미 공군이 그은 비공식선으로, 중국은 인정하지 않는다",
+     "value_ko": "데이비스 라인(1955) · 대만 국방부 좌표 27°N 122°E ~ 23°N 118°E · 중국 2020년 부존재 주장",
+     "sort_year": 1955,
+     "status": "attested",
+     "scripture": [],
+     "evidence": [
+      {
+       "kind": "reference",
+       "ref": "Wikipedia — Taiwan Strait, Median line",
+       "note_ko": "'1955년 미 공군 벤저민 데이비스가 설정, 법적 지위 없음. 2019년 대만 국방부가 좌표 공개. 2020년 중국 외교부가 존재 부정'."
+      }
+     ],
+     "sources": [
+      "MOD-S13"
+     ],
+     "subtitle_ko": "중간선은 1955년 비공식선, 중국 부인",
+     "narration_ko": "해협 한가운데를 가로긋는 선이 있습니다. 1955년 미국 공군이 그은 비공식선이고, 중국은 인정하지 않습니다.",
+     "caution_ko": "'국경선'이 아니다. 법적 효력이 없는 사실상의 이해다."
+    },
+    {
+     "id": "tw.advanced_capacity",
+     "claim_ko": "10nm 미만 최첨단 로직 생산능력의 92%가 대만에 있다",
+     "value_ko": "대만 92% · 한국 8% · 2019년 데이터, SIA/BCG 2021년 보고서",
+     "sort_year": 2019,
+     "status": "attested",
+     "scripture": [],
+     "evidence": [
+      {
+       "kind": "industry_report",
+       "ref": "SIA/BCG (2021)",
+       "note_ko": "'10nm 미만 최첨단 반도체 생산능력 100%가 대만(92%)과 한국(8%)에 있다'."
+      }
+     ],
+     "sources": [
+      "MOD-S16"
+     ],
+     "subtitle_ko": "최첨단 칩 92%가 대만에서 나온다",
+     "narration_ko": "10나노미터 이하 최첨단 칩 생산능력의 92%가 대만에 있습니다.",
+     "caution_ko": "2019년 데이터다. 이후 미국·일본·한국 증설로 비중이 변했을 수 있다. '현재 92%'로 말하지 말 것."
+    },
+    {
+     "id": "tw.tsmc_share",
+     "claim_ko": "TSMC는 세계 파운드리 매출의 70.2%를 차지한다",
+     "value_ko": "70.2% (2025년 2분기 매출 기준) · 삼성 7.3% · SMIC 5.1%",
+     "sort_year": 2025,
+     "status": "attested",
+     "scripture": [],
+     "evidence": [
+      {
+       "kind": "market_research",
+       "ref": "TrendForce (2025-09-01)",
+       "note_ko": "'TSMC 매출 302억 4천만 달러, 점유율 70.2%로 사상 최고'."
+      }
+     ],
+     "sources": [
+      "MOD-S14"
+     ],
+     "subtitle_ko": "TSMC 점유율 70.2% — 사상 최고",
+     "narration_ko": "세계 파운드리 매출의 70.2%가 한 회사에서 나옵니다. TSMC입니다.",
+     "caution_ko": "매출 기준 점유율이다. 생산량·첨단노드만 보면 비중이 더 높다."
+    },
+    {
+     "id": "tw.tsmc_advanced",
+     "claim_ko": "TSMC 매출의 74%가 7nm 이하 첨단 공정에서 나온다",
+     "value_ko": "2025년 웨이퍼 매출의 74%가 7nm 이하 (2024년 69%)",
+     "sort_year": 2025,
+     "status": "attested",
+     "scripture": [],
+     "evidence": [
+      {
+       "kind": "company_filing",
+       "ref": "TSMC 2025 Annual Report",
+       "note_ko": "'2025년 웨이퍼 매출의 74%가 7nm 이하 첨단 공정, 2024년 69%'."
+      }
+     ],
+     "sources": [
+      "MOD-S15"
+     ],
+     "subtitle_ko": "TSMC 매출 74%가 7nm 이하",
+     "narration_ko": "TSMC 매출의 74%가 7나노미터 이하 첨단 공정에서 나옵니다.",
+     "caution_ko": "'7nm 이하'는 회사 정의다. 인텔·삼성의 노드 명칭과 1:1 비교되지 않는다."
+    },
+    {
+     "id": "tw.first_island",
+     "claim_ko": "대만은 '제1도련선'의 중심에 위치한다고 평가된다",
+     "value_ko": "제1도련선: 일본~류큐~대만~필리핀",
+     "status": "consensus",
+     "scripture": [],
+     "evidence": [
+      {
+       "kind": "peer_reviewed",
+       "ref": "Journal for Peace and Nuclear Disarmament (2022)",
+       "note_ko": "'대만은 동중국해 제1도련선의 전략적 위치에 있다'."
+      }
+     ],
+     "sources": [
+      "MOD-S25"
+     ],
+     "subtitle_ko": "대만은 제1도련선의 중심",
+     "narration_ko": "대만은 일본에서 필리핀으로 이어지는 제1도련선의 한가운데에 있습니다.",
+     "caution_ko": "지정학적 개념이지 행정구역이 아니다. 지도에 선을 그을 때 임의 작도임을 밝힐 것."
+    }
+   ],
+   "geo": [
+    {
+     "name_ko": "대만 해협",
+     "lat": 24.8111,
+     "lon": 119.9283,
+     "coord_source": "Wikipedia infobox (24°48′40″N 119°55′42″E)",
+     "note_ko": "평균 폭 180km"
+    },
+    {
+     "name_ko": "타이베이",
+     "lat": 25.033,
+     "lon": 121.5654,
+     "coord_source": "approx.",
+     "note_ko": "대만 북부"
+    },
+    {
+     "name_ko": "신주",
+     "lat": 24.8138,
+     "lon": 120.9675,
+     "coord_source": "approx.",
+     "note_ko": "TSMC 본사·주요 팹"
+    },
+    {
+     "name_ko": "핑탄섬",
+     "lat": 25.5,
+     "lon": 119.75,
+     "coord_source": "approx.",
+     "note_ko": "최협부 인접"
+    },
+    {
+     "name_ko": "타이난",
+     "lat": 22.9999,
+     "lon": 120.2269,
+     "coord_source": "approx.",
+     "note_ko": "TSMC 첨단 팹"
+    }
+   ],
+   "beats_ko": [
+    "대만 해협. 폭 180킬로미터, 가장 좁은 곳 126킬로미터.",
+    "1955년 그어진 중간선. 중국은 인정하지 않는다.",
+    "이 섬에서 나오는 10나노 이하 칩이 세계의 92%.",
+    "파운드리 매출 70.2%. 한 회사, TSMC.",
+    "바다 폭과 공장 숫자가 같은 지도 위에 놓인다."
+   ],
+   "avoid_ko": [
+    "'대만은 세계 최첨단 칩의 92%를 생산한다'를 현재형으로 — 2019년 데이터다.",
+    "'중간선이 국경' — 법적 효력 없다.",
+    "'대만 해협 봉쇄 시 세계 경제 붕괴' — 시나리오.",
+    "대만의 법적 지위를 단정하는 표현."
+   ],
+   "open_questions_ko": [
+    "최신 첨단노드 생산능력 비중(2019년 이후 변화).",
+    "대만 해협 통과 선박·물동량 공식 통계."
+   ]
+  },
+  {
+   "id": "ukraine_war",
+   "order": 4,
+   "title_ko": "우크라이나 전선 — 드론·미사일·흑해",
+   "period_ko": "2022 ~ 2026년 (관측 기준일별)",
+   "period": {
+    "start": 2022,
+    "end": 2026
+   },
+   "hook_ko": "하루 200대의 드론, 1,200km의 전선, 2억 톤의 곡물",
+   "logline_ko": "전선 길이·점유율·곡물 수송·공습량은 각각 다른 기관이 센다. 이 에피소드는 '누가 센 숫자인지'를 화면에 붙이는 것을 기본 규칙으로 한다.",
+   "guide_ko": [
+    "러시아·우크라이나 양측 발표는 모두 전쟁 당사자 자료다. 검증 주체(ISW, UN, 위성)가 없으면 '당국 발표'로 표기한다.",
+    "점유 면적·사상자는 집계 방법이 다르면 값이 크게 달라진다(DeepState 대 ISW).",
+    "곡물 수송은 '수송량'이지 '수출액'이 아니다. 톤과 달러를 섞지 않는다.",
+    "민간 피해 수치는 UN 인권사무소(OHCHR)가 별도 집계한다. 이 뱅크에는 미포함 — 필요하면 별도 확인."
+   ],
+   "facts": [
+    {
+     "id": "ua.front_length",
+     "claim_ko": "활성 전선은 약 1,200km, 국경 포함 총 전선은 약 2,100km다",
+     "value_ko": "활성 전선 약 1,200km(시르스키, 2026-02) · 트래커 1,000~1,100km · 총 전선 2,100km(ISW)",
+     "sort_year": 2026,
+     "status": "debated",
+     "scripture": [],
+     "evidence": [
+      {
+       "kind": "tracker_aggregate",
+       "ref": "militaryspend.org (2026-11)",
+       "note_ko": "'활성 전선 약 1,200km — 우크라이나 총사령관 시르스키 2026년 2월 발언. 다른 트래커는 1,000~1,100km'."
+      },
+      {
+       "kind": "news_analysis",
+       "ref": "Euromaidan Press (ISW 인용, 2025-03)",
+       "note_ko": "'현 전선 2,100km 방어' — 국경·비활성 구간 포함."
+      }
+     ],
+     "sources": [
+      "MOD-S18",
+      "MOD-S26"
+     ],
+     "subtitle_ko": "활성 전선 1,200km, 총 2,100km",
+     "narration_ko": "싸우고 있는 전선은 약 1,200킬로미터. 국경까지 포함하면 2,100킬로미터입니다.",
+     "caution_ko": "두 수치는 다른 것을 잰다. '전선 2,100km'와 '활성 전선 1,200km'를 구분해 말할 것."
+    },
+    {
+     "id": "ua.occupied",
+     "claim_ko": "러시아 점유지는 우크라이나 영토의 약 19~20%다",
+     "value_ko": "19.25%(116,165km², 2026-01-01 DeepState) · 약 20%(ISW, 2025-02)",
+     "sort_year": 2026,
+     "status": "consensus",
+     "scripture": [],
+     "evidence": [
+      {
+       "kind": "tracker_aggregate",
+       "ref": "DeepState (2026-01-01)",
+       "note_ko": "116,165km² = 19.25%. 2022년 3월 최대 27%까지 점유."
+      },
+      {
+       "kind": "think_tank",
+       "ref": "ISW (2025-02)",
+       "note_ko": "'러시아군이 우크라이나 영토 약 20%를 점유'."
+      }
+     ],
+     "sources": [
+      "MOD-S18",
+      "MOD-S19"
+     ],
+     "subtitle_ko": "러시아 점유지 약 19~20%",
+     "narration_ko": "러시아가 점유한 땅은 우크라이나의 19~20%. 크림반도를 포함한 숫자입니다.",
+     "caution_ko": "크림 포함 여부와 회색지대 처리 방식에 따라 달라진다. '20%'는 근사치."
+    },
+    {
+     "id": "ua.gains_2025",
+     "claim_ko": "2025년 러시아는 4,800km² 안팎을 얻었다 — 영토의 0.8%",
+     "value_ko": "ISW 4,831km²(+쿠르스크 473km²) · DeepState 4,336km² · 우크라이나 영토의 0.8% · 일평균 13.24km²",
+     "sort_year": 2025,
+     "status": "attested",
+     "scripture": [],
+     "evidence": [
+      {
+       "kind": "think_tank",
+       "ref": "ISW (2025-12-31)",
+       "note_ko": "'2025년 러시아 점령 4,831km², 쿠르스크 회복 473km², 우크라이나 영토의 0.8%. 일평균 13.24km², 2024년 9.87km²'."
+      }
+     ],
+     "sources": [
+      "MOD-S17",
+      "MOD-S18"
+     ],
+     "subtitle_ko": "2025년 러시아 점령 4,800km², 0.8%",
+     "narration_ko": "2025년 한 해 동안 러시아가 얻은 땅은 4,800제곱킬로미터. 우크라이나 영토의 0.8%입니다.",
+     "caution_ko": "ISW와 DeepState 값이 다르다(4,831 대 4,336). 어느 쪽인지 밝힐 것."
+    },
+    {
+     "id": "ua.casualties",
+     "claim_ko": "우크라이나 총참모부는 2025년 러시아 사상자를 41만 6,570명으로 집계한다",
+     "value_ko": "416,570명(2025) · km²당 78명 · 우크라이나 측 발표",
+     "sort_year": 2025,
+     "status": "attested",
+     "scripture": [],
+     "evidence": [
+      {
+       "kind": "think_tank",
+       "ref": "ISW (2025-12-31), 우크라이나 총참모부 인용",
+       "note_ko": "'우크라이나 총참모부 자료: 2025년 러시아 사상자 416,570명, 점령 km²당 78명'."
+      }
+     ],
+     "sources": [
+      "MOD-S17"
+     ],
+     "subtitle_ko": "러시아 사상자 41.6만 명(우크라이나 발표)",
+     "narration_ko": "우크라이나 총참모부는 지난 한 해 러시아 사상자를 41만 6,570명으로 발표합니다.",
+     "caution_ko": "전쟁 당사국 발표다. 독립 검증 수치가 아니다. '확인된 사망'으로 표현하지 말 것."
+    },
+    {
+     "id": "ua.grain",
+     "claim_ko": "우크라이나 해상 회랑으로 2억 톤의 화물이 나갔다",
+     "value_ko": "200백만 톤(2023-08~2026-06) · 농산물 117.5백만 톤 · 56개국",
+     "sort_year": 2026,
+     "status": "attested",
+     "scripture": [],
+     "evidence": [
+      {
+       "kind": "official",
+       "ref": "USPA (2026-06-04)",
+       "note_ko": "'2023년 8월 이후 오데사 항만 2억 톤, 그중 농산물 1억 1,750만 톤, 56개국'."
+      },
+      {
+       "kind": "news_official_statements",
+       "ref": "Interfax-Ukraine (2026-01-23)",
+       "note_ko": "'곡물 1억 톤 돌파, 전체 화물 1억 6,890만 톤'."
+      }
+     ],
+     "sources": [
+      "MOD-S20",
+      "MOD-S21"
+     ],
+     "subtitle_ko": "흑해 회랑 2억 톤, 농산물 1.17억 톤",
+     "narration_ko": "2023년 8월부터 이 회랑으로 2억 톤이 나갔습니다. 그중 1억 1,750만 톤이 농산물입니다.",
+     "caution_ko": "'2억 톤'은 누적 화물량이고 곡물만은 아니다. 곡물은 1억 톤(2026-01) 또는 1억 1,750만 톤(2026-06)."
+    },
+    {
+     "id": "ua.drones_oct2025",
+     "claim_ko": "2025년 10월 러시아는 드론 5,312대와 미사일 270발을 발사했다",
+     "value_ko": "드론 5,312대(요격·교란 4,242, 약 80%) · 미사일 270발(146, 54%) — 우크라이나 공군 발표",
+     "sort_year": 2025,
+     "status": "attested",
+     "scripture": [],
+     "evidence": [
+      {
+       "kind": "news_analysis",
+       "ref": "ABC News (2025-11-12)",
+       "note_ko": "'10월 드론 5,312대 중 4,242대 요격·교란(80%), 미사일 270발 중 146발(54%)'."
+      },
+      {
+       "kind": "think_tank",
+       "ref": "CSIS (2025-11-14)",
+       "note_ko": "'샤헤드 약 5,300대, 순항미사일 74발, 탄도미사일 148발'."
+      }
+     ],
+     "sources": [
+      "MOD-S22",
+      "MOD-S23"
+     ],
+     "subtitle_ko": "10월 드론 5,312대·미사일 270발",
+     "narration_ko": "지난해 10월 한 달에만 드론 5,312대, 미사일 270발이 날아왔습니다.",
+     "caution_ko": "우크라이나 공군의 일일 보고 집계다. 드론에는 유인·기만용이 섞여 있다."
+    },
+    {
+     "id": "ua.air_2025",
+     "claim_ko": "2025년 우크라이나 민간 대상 공습은 5만 6,700회로, 2024년의 4배가 넘는다",
+     "value_ko": "약 56,700회(2025) vs 약 13,300회(2024) · 드론 공격 약 54,700회 vs 11,000회 · 전체 공중무기의 96%가 드론",
+     "sort_year": 2025,
+     "status": "attested",
+     "scripture": [],
+     "evidence": [
+      {
+       "kind": "monitoring_project",
+       "ref": "Kyiv Dialogue Air War Monitor Vol. XII",
+       "note_ko": "'2025년 민간 대상 공습 약 56,700회, 2024년 13,300회의 4배 이상. 드론 공격 54,700회. 2022년 가을엔 드론이 30%, 지금은 96%'."
+      }
+     ],
+     "sources": [
+      "MOD-S24"
+     ],
+     "subtitle_ko": "2025년 공습 5.67만 회 — 4배",
+     "narration_ko": "2025년 한 해 민간 지역에 대한 공습은 5만 6,700회. 1년 전의 네 배가 넘습니다.",
+     "caution_ko": "집계 기관(우크라이나 공군 보고 기반 모니터링)마다 값이 다르다. '공습'의 정의도 기관별로 다르다."
+    },
+    {
+     "id": "ua.largest_attack",
+     "claim_ko": "최대 규모 공습은 2025년 9월 6~7일 밤, 드론 810대와 탄도미사일 13발이었다",
+     "value_ko": "810대 드론 + 13발 탄도미사일 (2025-09-06/07)",
+     "sort_year": 2025,
+     "status": "attested",
+     "scripture": [],
+     "evidence": [
+      {
+       "kind": "monitoring_project",
+       "ref": "Kyiv Dialogue Air War Monitor Vol. XII",
+       "note_ko": "'지금까지 최대 공격은 2025년 9월 6~7일 밤 드론 810대와 탄도미사일 13발'."
+      }
+     ],
+     "sources": [
+      "MOD-S24"
+     ],
+     "subtitle_ko": "최대 공습 — 드론 810대, 9월 6~7일",
+     "narration_ko": "가장 큰 공습은 2025년 9월 6일 밤이었습니다. 드론 810대와 탄도미사일 13발.",
+     "caution_ko": "'최대'는 2025년 말 기준이다. 이후 기록이 갱신될 수 있다."
+    }
+   ],
+   "geo": [
+    {
+     "name_ko": "키이우",
+     "lat": 50.4501,
+     "lon": 30.5234,
+     "coord_source": "approx.",
+     "note_ko": "수도"
+    },
+    {
+     "name_ko": "오데사",
+     "lat": 46.4825,
+     "lon": 30.7233,
+     "coord_source": "approx.",
+     "note_ko": "해상 회랑 출발항"
+    },
+    {
+     "name_ko": "크림반도",
+     "lat": 45.3,
+     "lon": 34.4,
+     "coord_source": "approx. (반도 중앙)",
+     "note_ko": "2014년 합병"
+    },
+    {
+     "name_ko": "케르치 해협",
+     "lat": 45.3,
+     "lon": 36.5,
+     "coord_source": "approx.",
+     "note_ko": "아조프해 입구"
+    },
+    {
+     "name_ko": "도네츠크",
+     "lat": 48.0,
+     "lon": 37.8,
+     "coord_source": "approx.",
+     "note_ko": "주요 전선"
+    },
+    {
+     "name_ko": "포크롭스크",
+     "lat": 48.28,
+     "lon": 37.18,
+     "coord_source": "approx.",
+     "note_ko": "2025년 최대 격전지"
+    }
+   ],
+   "beats_ko": [
+    "2022년 2월, 전선은 수도까지 왔다. 2026년, 전선은 동쪽에 고정됐다.",
+    "활성 전선 1,200킬로미터. 점유지는 19~20%.",
+    "2025년 한 해 러시아가 얻은 땅은 0.8%. 대신 드론은 4배가 됐다.",
+    "10월 한 달, 드론 5,312대. 최대 공습은 810대.",
+    "흑해는 다르다. 2억 톤의 화물이 오데사에서 나갔다.",
+    "땅은 거의 안 움직였는데, 하늘과 바다는 완전히 바뀌었다."
+   ],
+   "avoid_ko": [
+    "'러시아 사상자 41.6만 명'을 검증된 사실로 — 우크라이나 발표다.",
+    "'우크라이나 영토 20% 점령'과 '전선 1,200km'를 같은 지도에서 혼용.",
+    "'곡물 2억 톤 수출' — 누적 화물량이고 곡물은 그 절반 정도.",
+    "'드론 810대 격추' — 발사 수와 격추 수를 구분.",
+    "점유지 변화율을 '진격 속도'로만 표현 — 방어선·회색지대 때문."
+   ],
+   "open_questions_ko": [
+    "민간인 사상자(UN OHCHR 집계 별도).",
+    "2026년 전선 변화(최신 ISW/DeepState).",
+    "곡물 회랑의 보험료·운임."
+   ]
+  }
+ ]
+}

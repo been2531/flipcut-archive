@@ -1,0 +1,59 @@
+{
+ "source": "wt-merge/ggt_template/refs_metrics.json (snapshot of the fields used)",
+ "medians": {
+  "ggt": {
+   "cam_moves_per_10s": 3.015,
+   "moving_frac": 0.842,
+   "zoom_pct_s_median": 7.395,
+   "pan_h_s_median": 0.087,
+   "longest_no_camera_s": 2.0,
+   "longest_no_graphic_s": 1.5,
+   "entrances_per_10s": 2.605,
+   "mark_share_approx": 0.315,
+   "median_offset_ms": -109.5,
+   "fast_frac": 0.688,
+   "fast_moves_per_10s": 3.25,
+   "entr_in_fast_share": 0.599,
+   "entr_in_fast_vs_chance": 0.96,
+   "settle_delay_ms": 591.0,
+   "pan_follow_per_min": 4.72,
+   "glide_zoom_med": 15.61,
+   "glide_pan_med": 0.14,
+   "glide_dur_med": 1.33,
+   "hold_zoom_med": 0.265,
+   "hold_ratio_p90": 1.027,
+   "hold_ratio_max": 1.052,
+   "hold_no_entrance_s": 2.83,
+   "n": 22
+  }
+ },
+ "thresholds": {
+  "entrance_min_per_10s": 2.605,
+  "glide_zoom_min_pct_s": 9.37,
+  "glide_pan_min_h_s": 0.084,
+  "hold_zoom_ratio_max": 1.22,
+  "hold_breath_target": 1.12,
+  "glide_min_s": 0.55,
+  "glide_target_s": [
+   0.75,
+   1.85
+  ],
+  "hold_no_entrance_max_s": 2.83,
+  "sync_tol_ms": 80,
+  "sync_share_min": 0.7,
+  "snap_lead_ms": 40,
+  "info": {
+   "cam_still_max_s": 2.0,
+   "gfx_still_max_s": 1.5,
+   "moving_frac_min": 0.758,
+   "zoom_all_frames_median": 7.395,
+   "pan_all_frames_median": 0.087,
+   "hold_zoom_med": 0.265,
+   "hold_ratio_p90_ref": 1.027,
+   "glide_dur_med": 1.33
+  },
+  "gfx_still_max_s": 2.83,
+  "spec": "/workspace/research/ggt_refs/GGT_UNIFIED_SPEC.md",
+  "source": "medians of group ggt (GeoGlobeTales refs), recomputed by refmeasure.py; t901u copy-first bar; speed gate = 0.6 x median (round 2)"
+ }
+}

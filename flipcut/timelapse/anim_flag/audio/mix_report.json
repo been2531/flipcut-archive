@@ -1,0 +1,47 @@
+{
+ "voice": "en-US-GuyNeural",
+ "rate": "-2%",
+ "lines": [
+  "1795. The third partition erases Poland from the map.",
+  "A hundred and twenty-three years later, it returns.",
+  "1939. Germany and the USSR divide it again.",
+  "1945. The border moves west, and a fifth of the country is gone."
+ ],
+ "starts": [
+  0.78,
+  9.45,
+  17.02,
+  24.32
+ ],
+ "line_durs": [
+  4.99,
+  3.86,
+  4.61,
+  5.3
+ ],
+ "speech_s": 18.77,
+ "speech_ratio": 0.67,
+ "trans": [
+  6.0,
+  13.2,
+  20.8
+ ],
+ "lands": [
+  1.1,
+  9.4,
+  16.8,
+  24.2
+ ],
+ "lufs_before_fade": -14.4,
+ "true_peak_before_fade": -1.5,
+ "lufs": -14.4,
+ "true_peak": -1.5,
+ "total_s": 28.0,
+ "sfx": {
+  "whoosh_db": -18.0,
+  "impact_db": -15.5,
+  "bed_db": -31.0,
+  "swell_db": -26.0
+ },
+ "note": "whoosh = 180-4200 Hz band layers, impact = 58/104 Hz thud + 0.9-3.8 kHz grain"
+}

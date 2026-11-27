@@ -1,0 +1,39 @@
+{
+ "playlist": "modern_geo",
+ "coordinate_order": "lon,lat",
+ "sources": [
+  {
+   "id": "natural_earth",
+   "licence": "Public domain",
+   "commercial_ok": true,
+   "used_for": "marine place anchors, port cities, coastline width measurement",
+   "path": "flipcut-archive/ggt_template/data/{marine_places,cities_all_used,ne_rings}.json"
+  },
+  {
+   "id": "eia_chokepoints",
+   "licence": "Public domain (U.S. government work)",
+   "commercial_ok": true,
+   "used_for": "oil flow volumes 2020-1H25, chokepoint widths",
+   "path": "flipcut-archive/ggt_template/data/eia_chokepoints.json",
+   "url": "https://www.eia.gov/international/analysis/special-topics/World_Oil_Transit_Chokepoints"
+  },
+  {
+   "id": "authored",
+   "licence": "Own work",
+   "commercial_ok": true,
+   "used_for": "hotspot boxes, corridor definitions, risk notes"
+  }
+ ],
+ "width_method_note": "Strait widths are EIA-published only. A Natural Earth 10m min-distance measurement was implemented and rejected: island gaps dominate inside the box (Gibraltar 0.0 km through Ceuta, Taiwan 7.6 km through Matsu), so it does not measure the navigable channel.",
+ "coverage_gaps": [
+  "no live AIS traffic (EIA is monthly/annual aggregates)",
+  "no front lines, no control maps",
+  "no sub-national conflict geometry",
+  "Suez/Panama canal width not comparable to a strait width (canal, not a gap)"
+ ],
+ "front_line_availability": {
+  "ukraine": "확보 가능: DeepStateMap 일일 점령지 GeoJSON 미러(cyterat/deepstate-map-data, GPL-3.0; 2024-07-08~, 일 1회). DeepStateMap.live 자체 약관은 출처 표기 시 재사용 허용으로 알려져 있으나 1차 약관 확인 필요. 미러 저장소 라이선스가 GPL-3.0이라 그대로 번들하지 않았다.",
+  "others": "가자·수단·사헬 등은 일 단위 오픈 전선 레이어를 확인하지 못했다.",
+  "decision": "이번 뱅크에는 전선 지오메트리를 넣지 않았다. 우크라이나 편은 렌더 시점에 DeepStateMap 최신 파일을 받아 출처·라이선스를 확인하고 쓰는 것을 권장."
+ }
+}

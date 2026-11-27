@@ -1,0 +1,340 @@
+{
+ "bank": "flipcut_docu_backdrops",
+ "version": "1.0",
+ "canvas": [
+  1080,
+  1920
+ ],
+ "count": 6,
+ "subtitle_safe": [
+  1580,
+  1920
+ ],
+ "assets": [
+  {
+   "id": "bg_temple_interior",
+   "ko": "고대 예루살렘 성전 내부 회랑",
+   "size": [
+    1080,
+    1920
+   ],
+   "mode": "RGB",
+   "opaque": true,
+   "corner_px": [
+    2,
+    2,
+    2
+   ],
+   "luma": 0.165,
+   "band": {
+    "mean": 0.203,
+    "std": 0.1404,
+    "p95": 0.4452,
+    "max": 0.9171
+   },
+   "sub_contrast_plain": 3.87,
+   "band_scrim": {
+    "mean": 0.1257,
+    "std": 0.0848,
+    "p95": 0.2826,
+    "max": 0.5417
+   },
+   "sub_contrast_scrim": 5.58,
+   "stage_y": 1240,
+   "subtitle_safe_y": 1580,
+   "text_free": true,
+   "people_free": true,
+   "visual_note": "석조 주랑·기둥·바닥만. 조각된 글자·부조 인물·그림자 인물 0."
+  },
+  {
+   "id": "bg_ancient_city_wall",
+   "ko": "고대 근동 석조 성벽과 성문 언덕",
+   "size": [
+    1080,
+    1920
+   ],
+   "mode": "RGB",
+   "opaque": true,
+   "corner_px": [
+    99,
+    101,
+    103
+   ],
+   "luma": 0.4322,
+   "band": {
+    "mean": 0.2617,
+    "std": 0.1473,
+    "p95": 0.5106,
+    "max": 0.8836
+   },
+   "sub_contrast_plain": 3.14,
+   "band_scrim": {
+    "mean": 0.1265,
+    "std": 0.0681,
+    "p95": 0.2412,
+    "max": 0.5445
+   },
+   "sub_contrast_scrim": 5.55,
+   "stage_y": 1290,
+   "subtitle_safe_y": 1580,
+   "text_free": true,
+   "people_free": true,
+   "visual_note": "아슬라 석벽·아치 성문·자갈 언덕. 깃발·비문·병사 0."
+  },
+  {
+   "id": "bg_night_encampment",
+   "ko": "밤 구릉지와 멀리 타오르는 군영 횃불",
+   "size": [
+    1080,
+    1920
+   ],
+   "mode": "RGB",
+   "opaque": true,
+   "corner_px": [
+    6,
+    9,
+    15
+   ],
+   "luma": 0.0826,
+   "band": {
+    "mean": 0.0731,
+    "std": 0.0705,
+    "p95": 0.2375,
+    "max": 0.5192
+   },
+   "sub_contrast_plain": 7.96,
+   "band_scrim": {
+    "mean": 0.0608,
+    "std": 0.0558,
+    "p95": 0.1888,
+    "max": 0.447
+   },
+   "sub_contrast_scrim": 8.84,
+   "stage_y": 1420,
+   "subtitle_safe_y": 1580,
+   "text_free": true,
+   "people_free": true,
+   "visual_note": "구릉 실루엣과 원거리 횃불 점광. 횃불 옆 인물 형체 0."
+  },
+  {
+   "id": "bg_stormy_sea",
+   "ko": "폭풍우 지중해·홍해와 갈라지는 구름",
+   "size": [
+    1080,
+    1920
+   ],
+   "mode": "RGB",
+   "opaque": true,
+   "corner_px": [
+    9,
+    12,
+    13
+   ],
+   "luma": 0.2283,
+   "band": {
+    "mean": 0.1465,
+    "std": 0.1268,
+    "p95": 0.4014,
+    "max": 0.9938
+   },
+   "sub_contrast_plain": 4.99,
+   "band_scrim": {
+    "mean": 0.1187,
+    "std": 0.1015,
+    "p95": 0.3221,
+    "max": 0.8036
+   },
+   "sub_contrast_scrim": 5.81,
+   "stage_y": 1180,
+   "subtitle_safe_y": 1580,
+   "text_free": true,
+   "people_free": true,
+   "visual_note": "파도·거품·구름만. 배·사람·새 0."
+  },
+  {
+   "id": "bg_wilderness_desert",
+   "ko": "시내산·가나안 사막 협곡과 황혼",
+   "size": [
+    1080,
+    1920
+   ],
+   "mode": "RGB",
+   "opaque": true,
+   "corner_px": [
+    53,
+    53,
+    68
+   ],
+   "luma": 0.2813,
+   "band": {
+    "mean": 0.1629,
+    "std": 0.0961,
+    "p95": 0.3254,
+    "max": 0.5964
+   },
+   "sub_contrast_plain": 4.6,
+   "band_scrim": {
+    "mean": 0.1258,
+    "std": 0.0712,
+    "p95": 0.2469,
+    "max": 0.4371
+   },
+   "sub_contrast_scrim": 5.57,
+   "stage_y": 1430,
+   "subtitle_safe_y": 1580,
+   "text_free": true,
+   "people_free": true,
+   "visual_note": "암릿지·와디 자갈·관목. 낙타·천막·사람 0."
+  },
+  {
+   "id": "bg_modern_war_room",
+   "ko": "현대 작전실·외교 회담실과 도시 야경",
+   "size": [
+    1080,
+    1920
+   ],
+   "mode": "RGB",
+   "opaque": true,
+   "corner_px": [
+    21,
+    21,
+    18
+   ],
+   "luma": 0.1325,
+   "band": {
+    "mean": 0.075,
+    "std": 0.0233,
+    "p95": 0.1301,
+    "max": 0.3725
+   },
+   "sub_contrast_plain": 7.84,
+   "band_scrim": {
+    "mean": 0.0621,
+    "std": 0.019,
+    "p95": 0.1059,
+    "max": 0.2902
+   },
+   "sub_contrast_scrim": 8.74,
+   "stage_y": 1560,
+   "subtitle_safe_y": 1580,
+   "text_free": true,
+   "people_free": true,
+   "visual_note": "빈 회의 테이블·의자·블랭크 스크린·도시 야경. 화면 글자 0."
+  }
+ ],
+ "cuts": [
+  {
+   "tag": "01",
+   "bg": "bg_temple_interior",
+   "size": [
+    1080,
+    1920
+   ],
+   "units": [
+    {
+     "aid": "unit_ark_covenant_docu",
+     "box": [
+      246,
+      942,
+      746,
+      1252
+     ]
+    }
+   ],
+   "unit_bottom": 1252,
+   "subtitle_boxes": [
+    [
+     141,
+     1596,
+     939,
+     1647
+    ],
+    [
+     228,
+     1672,
+     852,
+     1723
+    ]
+   ],
+   "subtitle_inside_band": true,
+   "scene_below_safe": false,
+   "expects_bg": "bg_temple_interior"
+  },
+  {
+   "tag": "02",
+   "bg": "bg_ancient_city_wall",
+   "size": [
+    1080,
+    1920
+   ],
+   "units": [
+    {
+     "aid": "unit_assyria_docu",
+     "box": [
+      371,
+      976,
+      653,
+      1302
+     ]
+    }
+   ],
+   "unit_bottom": 1302,
+   "subtitle_boxes": [
+    [
+     101,
+     1596,
+     979,
+     1654
+    ],
+    [
+     303,
+     1672,
+     777,
+     1723
+    ]
+   ],
+   "subtitle_inside_band": true,
+   "scene_below_safe": false,
+   "expects_bg": "bg_ancient_city_wall"
+  },
+  {
+   "tag": "03",
+   "bg": "bg_night_encampment",
+   "size": [
+    1080,
+    1920
+   ],
+   "units": [
+    {
+     "aid": "unit_israelite_army_docu",
+     "box": [
+      634,
+      1160,
+      945,
+      1470
+     ]
+    }
+   ],
+   "unit_bottom": 1470,
+   "subtitle_boxes": [
+    [
+     263,
+     1596,
+     817,
+     1654
+    ],
+    [
+     347,
+     1672,
+     733,
+     1723
+    ]
+   ],
+   "subtitle_inside_band": true,
+   "scene_below_safe": false,
+   "expects_bg": "bg_night_encampment"
+  }
+ ],
+ "pass_": true,
+ "convention": "빈 무대 — 인물·글자·배 0. 유닛은 stage_y에 발끝을 맞추고, y≥1580에는 장면 요소를 두지 않는다(2줄 자막 안전대)."
+}

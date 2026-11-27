@@ -1,0 +1,427 @@
+{
+ "speed": 1.7,
+ "voice": "M1",
+ "sample_rate": 48000,
+ "takes": [
+  {
+   "i": 0,
+   "text": "One king, one passport,",
+   "wav": "/workspace/work/ggt_v2/audio/c170/c_000.wav",
+   "dur": 0.479
+  },
+  {
+   "i": 1,
+   "text": "one army and one flag —",
+   "wav": "/workspace/work/ggt_v2/audio/c170/c_001.wav",
+   "dur": 0.708
+  },
+  {
+   "i": 2,
+   "text": "that looks like a single country,",
+   "wav": "/workspace/work/ggt_v2/audio/c170/c_002.wav",
+   "dur": 1.356
+  },
+  {
+   "i": 3,
+   "text": "right?",
+   "wav": "/workspace/work/ggt_v2/audio/c170/c_003.wav",
+   "dur": 0.836
+  },
+  {
+   "i": 4,
+   "text": "But tucked inside that one border",
+   "wav": "/workspace/work/ggt_v2/audio/c170/c_004.wav",
+   "dur": 0.532
+  },
+  {
+   "i": 5,
+   "text": "sit four nations:",
+   "wav": "/workspace/work/ggt_v2/audio/c170/c_005.wav",
+   "dur": 0.614
+  },
+  {
+   "i": 6,
+   "text": "England, Wales, Scotland",
+   "wav": "/workspace/work/ggt_v2/audio/c170/c_006.wav",
+   "dur": 0.503
+  },
+  {
+   "i": 7,
+   "text": "and Northern Ireland,",
+   "wav": "/workspace/work/ggt_v2/audio/c170/c_007.wav",
+   "dur": 0.608
+  },
+  {
+   "i": 8,
+   "text": "and each one",
+   "wav": "/workspace/work/ggt_v2/audio/c170/c_008.wav",
+   "dur": 0.189
+  },
+  {
+   "i": 9,
+   "text": "has its own capital.",
+   "wav": "/workspace/work/ggt_v2/audio/c170/c_009.wav",
+   "dur": 0.589
+  },
+  {
+   "i": 10,
+   "text": "So is it one country,",
+   "wav": "/workspace/work/ggt_v2/audio/c170/c_010.wav",
+   "dur": 0.467
+  },
+  {
+   "i": 11,
+   "text": "or four?",
+   "wav": "/workspace/work/ggt_v2/audio/c170/c_011.wav",
+   "dur": 0.836
+  },
+  {
+   "i": 12,
+   "text": "It started with England,",
+   "wav": "/workspace/work/ggt_v2/audio/c170/c_012.wav",
+   "dur": 0.526
+  },
+  {
+   "i": 13,
+   "text": "and by the thirteenth century,",
+   "wav": "/workspace/work/ggt_v2/audio/c170/c_013.wav",
+   "dur": 1.328
+  },
+  {
+   "i": 14,
+   "text": "Wales had quietly",
+   "wav": "/workspace/work/ggt_v2/audio/c170/c_014.wav",
+   "dur": 0.481
+  },
+  {
+   "i": 15,
+   "text": "been swallowed whole.",
+   "wav": "/workspace/work/ggt_v2/audio/c170/c_015.wav",
+   "dur": 0.364
+  },
+  {
+   "i": 16,
+   "text": "Well, sort of.",
+   "wav": "/workspace/work/ggt_v2/audio/c170/c_016.wav",
+   "dur": 0.133
+  },
+  {
+   "i": 17,
+   "text": "England simply",
+   "wav": "/workspace/work/ggt_v2/audio/c170/c_017.wav",
+   "dur": 0.26
+  },
+  {
+   "i": 18,
+   "text": "conquered it.",
+   "wav": "/workspace/work/ggt_v2/audio/c170/c_018.wav",
+   "dur": 0.906
+  },
+  {
+   "i": 19,
+   "text": "Then, just to be safe,",
+   "wav": "/workspace/work/ggt_v2/audio/c170/c_019.wav",
+   "dur": 0.384
+  },
+  {
+   "i": 20,
+   "text": "it ringed the place",
+   "wav": "/workspace/work/ggt_v2/audio/c170/c_020.wav",
+   "dur": 0.408
+  },
+  {
+   "i": 21,
+   "text": "with enormous castles.",
+   "wav": "/workspace/work/ggt_v2/audio/c170/c_021.wav",
+   "dur": 0.276
+  },
+  {
+   "i": 22,
+   "text": "Scotland came next,",
+   "wav": "/workspace/work/ggt_v2/audio/c170/c_022.wav",
+   "dur": 0.549
+  },
+  {
+   "i": 23,
+   "text": "and this time",
+   "wav": "/workspace/work/ggt_v2/audio/c170/c_023.wav",
+   "dur": 0.906
+  },
+  {
+   "i": 24,
+   "text": "it was nowhere near so easy.",
+   "wav": "/workspace/work/ggt_v2/audio/c170/c_024.wav",
+   "dur": 0.736
+  },
+  {
+   "i": 25,
+   "text": "The Scots fought back for centuries,",
+   "wav": "/workspace/work/ggt_v2/audio/c170/c_025.wav",
+   "dur": 0.791
+  },
+  {
+   "i": 26,
+   "text": "until 1603,",
+   "wav": "/workspace/work/ggt_v2/audio/c170/c_026.wav",
+   "dur": 1.086
+  },
+  {
+   "i": 27,
+   "text": "when their own king",
+   "wav": "/workspace/work/ggt_v2/audio/c170/c_027.wav",
+   "dur": 0.975
+  },
+  {
+   "i": 28,
+   "text": "inherited the English throne,",
+   "wav": "/workspace/work/ggt_v2/audio/c170/c_028.wav",
+   "dur": 0.701
+  },
+  {
+   "i": 29,
+   "text": "and he promptly",
+   "wav": "/workspace/work/ggt_v2/audio/c170/c_029.wav",
+   "dur": 0.156
+  },
+  {
+   "i": 30,
+   "text": "moved to London.",
+   "wav": "/workspace/work/ggt_v2/audio/c170/c_030.wav",
+   "dur": 0.975
+  },
+  {
+   "i": 31,
+   "text": "Scotland, broke and short of money,",
+   "wav": "/workspace/work/ggt_v2/audio/c170/c_031.wav",
+   "dur": 0.864
+  },
+  {
+   "i": 32,
+   "text": "agreed to a full union,",
+   "wav": "/workspace/work/ggt_v2/audio/c170/c_032.wav",
+   "dur": 0.56
+  },
+  {
+   "i": 33,
+   "text": "but bargained hard to keep",
+   "wav": "/workspace/work/ggt_v2/audio/c170/c_033.wav",
+   "dur": 0.573
+  },
+  {
+   "i": 34,
+   "text": "its own laws, its own courts,",
+   "wav": "/workspace/work/ggt_v2/audio/c170/c_034.wav",
+   "dur": 0.871
+  },
+  {
+   "i": 35,
+   "text": "and its own church,",
+   "wav": "/workspace/work/ggt_v2/audio/c170/c_035.wav",
+   "dur": 0.502
+  },
+  {
+   "i": 36,
+   "text": "thank you.",
+   "wav": "/workspace/work/ggt_v2/audio/c170/c_036.wav",
+   "dur": 0.183
+  },
+  {
+   "i": 37,
+   "text": "Wait, that was an option?",
+   "wav": "/workspace/work/ggt_v2/audio/c170/c_037.wav",
+   "dur": 0.385
+  },
+  {
+   "i": 38,
+   "text": "Wales thought.",
+   "wav": "/workspace/work/ggt_v2/audio/c170/c_038.wav",
+   "dur": 0.906
+  },
+  {
+   "i": 39,
+   "text": "But by then",
+   "wav": "/workspace/work/ggt_v2/audio/c170/c_039.wav",
+   "dur": 0.836
+  },
+  {
+   "i": 40,
+   "text": "it was far too late,",
+   "wav": "/workspace/work/ggt_v2/audio/c170/c_040.wav",
+   "dur": 0.515
+  },
+  {
+   "i": 41,
+   "text": "Ireland was conquered as well,",
+   "wav": "/workspace/work/ggt_v2/audio/c170/c_041.wav",
+   "dur": 1.044
+  },
+  {
+   "i": 42,
+   "text": "though it managed to keep",
+   "wav": "/workspace/work/ggt_v2/audio/c170/c_042.wav",
+   "dur": 0.664
+  },
+  {
+   "i": 43,
+   "text": "its own parliament,",
+   "wav": "/workspace/work/ggt_v2/audio/c170/c_043.wav",
+   "dur": 0.881
+  },
+  {
+   "i": 44,
+   "text": "until 1801,",
+   "wav": "/workspace/work/ggt_v2/audio/c170/c_044.wav",
+   "dur": 0.944
+  },
+  {
+   "i": 45,
+   "text": "when that parliament",
+   "wav": "/workspace/work/ggt_v2/audio/c170/c_045.wav",
+   "dur": 0.501
+  },
+  {
+   "i": 46,
+   "text": "was bought",
+   "wav": "/workspace/work/ggt_v2/audio/c170/c_046.wav",
+   "dur": 0.836
+  },
+  {
+   "i": 47,
+   "text": "with titles and money,",
+   "wav": "/workspace/work/ggt_v2/audio/c170/c_047.wav",
+   "dur": 0.75
+  },
+  {
+   "i": 48,
+   "text": "and that is how",
+   "wav": "/workspace/work/ggt_v2/audio/c170/c_048.wav",
+   "dur": 0.222
+  },
+  {
+   "i": 49,
+   "text": "the United Kingdom was formed.",
+   "wav": "/workspace/work/ggt_v2/audio/c170/c_049.wav",
+   "dur": 0.549
+  },
+  {
+   "i": 50,
+   "text": "The Irish",
+   "wav": "/workspace/work/ggt_v2/audio/c170/c_050.wav",
+   "dur": 0.836
+  },
+  {
+   "i": 51,
+   "text": "were not thrilled.",
+   "wav": "/workspace/work/ggt_v2/audio/c170/c_051.wav",
+   "dur": 0.975
+  },
+  {
+   "i": 52,
+   "text": "After the Easter Rising",
+   "wav": "/workspace/work/ggt_v2/audio/c170/c_052.wav",
+   "dur": 0.533
+  },
+  {
+   "i": 53,
+   "text": "and the War of Independence,",
+   "wav": "/workspace/work/ggt_v2/audio/c170/c_053.wav",
+   "dur": 0.684
+  },
+  {
+   "i": 54,
+   "text": "most of the island",
+   "wav": "/workspace/work/ggt_v2/audio/c170/c_054.wav",
+   "dur": 0.501
+  },
+  {
+   "i": 55,
+   "text": "broke away;",
+   "wav": "/workspace/work/ggt_v2/audio/c170/c_055.wav",
+   "dur": 0.836
+  },
+  {
+   "i": 56,
+   "text": "only the north remained.",
+   "wav": "/workspace/work/ggt_v2/audio/c170/c_056.wav",
+   "dur": 0.547
+  },
+  {
+   "i": 57,
+   "text": "which is why",
+   "wav": "/workspace/work/ggt_v2/audio/c170/c_057.wav",
+   "dur": 0.063
+  },
+  {
+   "i": 58,
+   "text": "its full name",
+   "wav": "/workspace/work/ggt_v2/audio/c170/c_058.wav",
+   "dur": 0.233
+  },
+  {
+   "i": 59,
+   "text": "is not just",
+   "wav": "/workspace/work/ggt_v2/audio/c170/c_059.wav",
+   "dur": 0.169
+  },
+  {
+   "i": 60,
+   "text": "the United Kingdom,",
+   "wav": "/workspace/work/ggt_v2/audio/c170/c_060.wav",
+   "dur": 0.242
+  },
+  {
+   "i": 61,
+   "text": "but the United Kingdom",
+   "wav": "/workspace/work/ggt_v2/audio/c170/c_061.wav",
+   "dur": 0.272
+  },
+  {
+   "i": 62,
+   "text": "of Great Britain",
+   "wav": "/workspace/work/ggt_v2/audio/c170/c_062.wav",
+   "dur": 0.486
+  },
+  {
+   "i": 63,
+   "text": "and Northern Ireland.",
+   "wav": "/workspace/work/ggt_v2/audio/c170/c_063.wav",
+   "dur": 0.45
+  },
+  {
+   "i": 64,
+   "text": "So: united,",
+   "wav": "/workspace/work/ggt_v2/audio/c170/c_064.wav",
+   "dur": 0.247
+  },
+  {
+   "i": 65,
+   "text": "but never",
+   "wav": "/workspace/work/ggt_v2/audio/c170/c_065.wav",
+   "dur": 0.836
+  },
+  {
+   "i": 66,
+   "text": "one single nation.",
+   "wav": "/workspace/work/ggt_v2/audio/c170/c_066.wav",
+   "dur": 0.342
+  },
+  {
+   "i": 67,
+   "text": "Four countries,",
+   "wav": "/workspace/work/ggt_v2/audio/c170/c_067.wav",
+   "dur": 0.218
+  },
+  {
+   "i": 68,
+   "text": "but only one",
+   "wav": "/workspace/work/ggt_v2/audio/c170/c_068.wav",
+   "dur": 0.906
+  },
+  {
+   "i": 69,
+   "text": "sovereign state.",
+   "wav": "/workspace/work/ggt_v2/audio/c170/c_069.wav",
+   "dur": 0.29
+  }
+ ]
+}

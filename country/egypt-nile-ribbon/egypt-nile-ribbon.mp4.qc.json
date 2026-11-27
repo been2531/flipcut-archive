@@ -1,0 +1,60 @@
+{
+ "qa_pass": true,
+ "kind": "episode_ready",
+ "reason": "QC PASS",
+ "mp4": "/workspace/next6/eng_test/country/egypt-nile-ribbon/egypt-nile-ribbon.mp4",
+ "video_sha256": "107747fbbf2a21e74a9eeb254fa99549df91688986a96754a5851780024348e3",
+ "video_bytes": 50276368,
+ "video_mtime": 1793829065,
+ "topic_id": "egypt-nile-ribbon",
+ "family": "ggt",
+ "input_sha256": "831174fbbb8d660038095e4c7279afa869e813a7fb5ee815b55d5de6f9b05607",
+ "checks": {
+  "exit": 0,
+  "stages": {
+   "validate": "13 lines, 10 claims, variant=C, type=size, licences ok: 10 files/3 layers/2 credits",
+   "tts": "WER max 0.18",
+   "check": "0 issue(s), 0 blocking",
+   "render": "video.mp4",
+   "mix": "I=-17.0 LUFS TP=-3.0",
+   "mux": "62.81s (range 60-80) streams=['video', 'audio']",
+   "sheet": "qc_sheet_egypt-nile-ribbon.jpg (12 frames)",
+   "layout": "ggt/layout.json",
+   "package": "package.json",
+   "cleanup": "freed 125 MB"
+  },
+  "build_ok": true,
+  "wall_s": 21161.2,
+  "peak_rss_mb": 1002,
+  "hero_cover_t": 1.15,
+  "check_json": {
+   "issues": 0,
+   "blocking": []
+  },
+  "duration_s": 62.81,
+  "streams": [
+   "video",
+   "audio"
+  ],
+  "cover": "/workspace/next6/eng_test/country/egypt-nile-ribbon/thumb/cover_egypt-nile-ribbon.jpg",
+  "layout": {
+   "frames": 143,
+   "out_of_frame": 0,
+   "text_overlaps": 0,
+   "text_overlaps_allowed_by_check_ignore": [],
+   "last_line_end_s": 62.206,
+   "audio_s": 62.806
+  },
+  "captions_srt": "/workspace/next6/eng_test/country/upload/egypt-nile-ribbon.en.srt"
+ },
+ "template": {
+  "commit": "5d3b7aa8adbe1500add47815ffb65a693ad7ee3a",
+  "source": "local remote-tracking origin/box/ggt-template-v2 (/workspace/flipcut-archive)",
+  "branch": "box/ggt-template-v2"
+ },
+ "template_commit": "5d3b7aa8adbe1500add47815ffb65a693ad7ee3a",
+ "render_log": "/home/box/routinizer/logs/globeflip_render/egypt-nile-ribbon_831174fbbb8d_20261105_0058.log",
+ "by": "routinizer globeflip_render_watch",
+ "at": "2026-11-05T06:51:16+09:00",
+ "at_ts": 1793829076.2142031
+}

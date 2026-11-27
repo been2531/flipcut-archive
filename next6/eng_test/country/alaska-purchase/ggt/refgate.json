@@ -1,0 +1,40 @@
+{
+ "file": "/workspace/next6/eng_test/country/alaska-purchase/alaska-purchase.mp4",
+ "duration": 77.17,
+ "cam_moves_per_10s": 2.72,
+ "moving_frac": 0.866,
+ "zoom_pct_s_median": 4.63,
+ "pan_h_s_median": 0.026,
+ "longest_no_camera_s": 2.33,
+ "longest_no_camera_at": 74.67,
+ "longest_no_graphic_s": 1.83,
+ "longest_no_graphic_at": 75.17,
+ "entrances_per_10s": 2.85,
+ "entrance_styles": {
+  "snap_pop": 14,
+  "flash_or_whip": 5,
+  "draw_or_wipe": 3
+ },
+ "transitions": {
+  "zoom_push_in": 8,
+  "zoom_pull_out": 10,
+  "pan_follow": 0,
+  "whip_blur": 0,
+  "dive_zoom_through": 3,
+  "hard_cut": 3
+ },
+ "n_places": 26,
+ "mark_share_approx": 0.5,
+ "median_offset_ms": -275,
+ "thresholds": {
+  "cam_still_max_s": 3.33,
+  "gfx_still_max_s": 2.33,
+  "entrance_min_per_10s": 2.83,
+  "moving_frac_min": 0.761,
+  "sync_tol_ms": 80,
+  "sync_share_min": 0.7,
+  "snap_lead_ms": 40,
+  "source": "medians of group ggt (5 GeoGlobeTales refs), recomputed by refmeasure.py; t901u copy-first bar"
+ },
+ "blocking": []
+}

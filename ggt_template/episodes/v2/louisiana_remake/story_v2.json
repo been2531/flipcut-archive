@@ -1,0 +1,4273 @@
+{
+ "id": "louisiana_1803_remake",
+ "title": "How the republic bought Louisiana",
+ "format": "60s",
+ "cam_range": "authored",
+ "prop_density": 0,
+ "projection": {
+  "xs": 1.35
+ },
+ "grade": {
+  "land": [
+   188,
+   164,
+   114
+  ],
+  "sea": [
+   72,
+   142,
+   150
+  ]
+ },
+ "cam_policy": {
+  "long_hold_s": 8.0,
+  "sub_gap_s": 4.5,
+  "sub_max": 1,
+  "burst_max": 1.2,
+  "burst_min": 0.4,
+  "target_dv": 2.2,
+  "target_zj": 1.0,
+  "size": true
+ },
+ "subjects": [
+  "France",
+  "Canada",
+  "Mexico",
+  "Haiti",
+  "United Kingdom"
+ ],
+ "ref_stats": {
+  "duration": 100.92,
+  "hard_cuts": 14,
+  "zoom_range_x": 60,
+  "wpm_windows": [
+   [
+    0,
+    210
+   ],
+   [
+    10,
+    210
+   ],
+   [
+    20,
+    210
+   ],
+   [
+    30,
+    210
+   ],
+   [
+    40,
+    210
+   ],
+   [
+    50,
+    210
+   ],
+   [
+    60,
+    210
+   ],
+   [
+    70,
+    210
+   ],
+   [
+    80,
+    210
+   ],
+   [
+    90,
+    210
+   ],
+   [
+    100,
+    210
+   ]
+  ],
+  "note": "Windows match SHOTS.md / ref_BmNSUb8HxCA.mp4."
+ },
+ "sources": [
+  "NARA, Louisiana Purchase Treaty, 30 April 1803",
+  "Portrait: David, Napoleon in his study, public domain",
+  "Portrait: Rembrandt Peale, Jefferson, 1800, public domain"
+ ],
+ "basemap": {
+  "plates": [
+   "world_z4",
+   "hispaniola",
+   "hispaniola_s2"
+  ]
+ },
+ "autodirect": {
+  "props": false,
+  "cover": false,
+  "gaps": false
+ },
+ "beats": [
+  {
+   "id": "b01_envoys",
+   "role": "b01",
+   "say": "Jefferson sent two envoys sailing from the coast.",
+   "t": [
+    0.0,
+    2.2
+   ],
+   "clauses": [
+    {
+     "say": "Jefferson sent two envoys sailing from the coast.",
+     "cap": "two envoys sail"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.1,
+      -80,
+      36.2,
+      24,
+      "glide"
+     ],
+     [
+      1.3,
+      -76,
+      37.4,
+      20,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": [
+       [
+        [
+         -81.6,
+         30.8
+        ],
+        [
+         -80.6,
+         32.2
+        ],
+        [
+         -79.2,
+         33.4
+        ],
+        [
+         -77.8,
+         34.4
+        ],
+        [
+         -75.6,
+         35.6
+        ],
+        [
+         -75.4,
+         37.6
+        ],
+        [
+         -74.8,
+         39.2
+        ],
+        [
+         -73.6,
+         40.8
+        ],
+        [
+         -70.8,
+         42.2
+        ],
+        [
+         -69.8,
+         43.8
+        ],
+        [
+         -67.0,
+         45.2
+        ],
+        [
+         -67.6,
+         47.3
+        ],
+        [
+         -70.2,
+         47.2
+        ],
+        [
+         -72.4,
+         45.0
+        ],
+        [
+         -75.2,
+         44.2
+        ],
+        [
+         -78.4,
+         43.6
+        ],
+        [
+         -82.2,
+         45.6
+        ],
+        [
+         -84.8,
+         46.5
+        ],
+        [
+         -89.2,
+         48.0
+        ],
+        [
+         -90.2,
+         46.8
+        ],
+        [
+         -89.6,
+         43.2
+        ],
+        [
+         -91.0,
+         40.2
+        ],
+        [
+         -90.1,
+         37.6
+        ],
+        [
+         -89.3,
+         35.2
+        ],
+        [
+         -89.1,
+         32.6
+        ],
+        [
+         -88.3,
+         30.4
+        ],
+        [
+         -85.4,
+         30.2
+        ],
+        [
+         -83.2,
+         30.4
+        ],
+        [
+         -81.6,
+         30.8
+        ]
+       ]
+      ],
+      "col": "#3EC8D8",
+      "a": 0.1,
+      "b": 4.2,
+      "alpha": 0.66,
+      "why": "the republic they leave",
+      "name": "United States 1803",
+      "ease": 0.6
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "label",
+     "text": "USA",
+     "geo": [
+      -86,
+      32.5
+     ],
+     "a": 0.3,
+     "b": 2.0
+    },
+    {
+     "kind": "medallion",
+     "src": "portraits/jefferson_peale_1800.jpg",
+     "name": "JEFFERSON",
+     "size": 0.2,
+     "crop": [
+      0.08,
+      0.0,
+      0.84,
+      0.7
+     ],
+     "pos": [
+      0.28,
+      0.4
+     ],
+     "a": 0.35,
+     "b": 2.0
+    },
+    {
+     "kind": "prop",
+     "icon": "sailing_ship",
+     "h": 0.16,
+     "pid": "envoy",
+     "sea": true,
+     "enter": "rise",
+     "geo": [
+      -75.2,
+      36.6
+     ],
+     "ride": {
+      "pts": [
+       [
+        -75.2,
+        36.6
+       ],
+       [
+        -73.0,
+        37.6
+       ],
+       [
+        -68.5,
+        40.2
+       ]
+      ],
+      "dur": 1.8,
+      "delay": 0
+     },
+     "a": 0.3,
+     "b": 2.1
+    }
+   ],
+   "t_hint": [
+    0.0,
+    2.2
+   ]
+  },
+  {
+   "id": "b02_arrive",
+   "role": "b02",
+   "say": "The ship comes ashore to meet with Napoleon.",
+   "t": [
+    2.2,
+    4.4
+   ],
+   "clauses": [
+    {
+     "say": "The ship comes ashore to meet with Napoleon.",
+     "cap": "to meet Napoleon"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      1.15,
+      2.2,
+      46.6,
+      16,
+      "cruise"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "France",
+      "col": "#2E5FD6",
+      "a": 0.05,
+      "b": 12.0,
+      "alpha": 0.66,
+      "why": "France, where the offer is made",
+      "ease": 0.55
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "prop",
+     "icon": "sailing_ship",
+     "h": 0.16,
+     "pid": "envoy2",
+     "sea": true,
+     "enter": "rise",
+     "geo": [
+      -68.5,
+      40.2
+     ],
+     "ride": {
+      "pts": [
+       [
+        -68.5,
+        40.2
+       ],
+       [
+        -50.0,
+        44.0
+       ],
+       [
+        -30.0,
+        46.5
+       ],
+       [
+        -12.0,
+        47.0
+       ],
+       [
+        -5.0,
+        45.4
+       ]
+      ],
+      "dur": 1.6,
+      "delay": 0
+     },
+     "a": 0.05,
+     "b": 2.1
+    },
+    {
+     "kind": "medallion",
+     "src": "portraits/napoleon_david_tuileries.jpg",
+     "name": "NAPOLEON",
+     "size": 0.22,
+     "crop": [
+      0.33,
+      0.0,
+      0.34,
+      0.2
+     ],
+     "pos": [
+      0.74,
+      0.4
+     ],
+     "a": 0.4,
+     "b": 8.5,
+     "pid": "napoleon"
+    },
+    {
+     "kind": "label",
+     "text": "France",
+     "region": "France",
+     "a": 0.3,
+     "b": 2.0
+    }
+   ],
+   "t_hint": [
+    2.2,
+    4.4
+   ]
+  },
+  {
+   "id": "b03_board",
+   "role": "b03",
+   "say": "A map board shows the one city they came to buy.",
+   "t": [
+    4.4,
+    7.4
+   ],
+   "clauses": [
+    {
+     "say": "A map board shows the one city they came to buy.",
+     "cap": "one city"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.2,
+      2.6,
+      46.8,
+      15,
+      "glide"
+     ],
+     [
+      1.6,
+      3.4,
+      47.0,
+      13,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": []
+   },
+   "overlays": [
+    {
+     "kind": "card",
+     "face": "board",
+     "pos": [
+      0.48,
+      0.4
+     ],
+     "a": 0.2,
+     "b": 5.8
+    }
+   ],
+   "t_hint": [
+    4.4,
+    7.4
+   ]
+  },
+  {
+   "id": "b04_cutout",
+   "role": "b04",
+   "say": "He sets the whole territory down beside that offer.",
+   "t": [
+    7.4,
+    10.4
+   ],
+   "clauses": [
+    {
+     "say": "He sets the whole territory down beside that offer.",
+     "cap": "the whole territory"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.3,
+      4.2,
+      46.4,
+      15,
+      "glide"
+     ],
+     [
+      1.6,
+      5.0,
+      46.2,
+      14,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": []
+   },
+   "overlays": [
+    {
+     "kind": "compare",
+     "src": [
+      [
+       [
+        -89.4,
+        29.1
+       ],
+       [
+        -89.2,
+        31.2
+       ],
+       [
+        -90.6,
+        33.4
+       ],
+       [
+        -91.3,
+        35.4
+       ],
+       [
+        -90.1,
+        38.2
+       ],
+       [
+        -89.8,
+        42.4
+       ],
+       [
+        -89.4,
+        47.2
+       ],
+       [
+        -97.0,
+        49.0
+       ],
+       [
+        -106.0,
+        49.0
+       ],
+       [
+        -114.0,
+        49.0
+       ],
+       [
+        -111.5,
+        42.5
+       ],
+       [
+        -108.5,
+        37.2
+       ],
+       [
+        -105.5,
+        32.2
+       ],
+       [
+        -102.8,
+        29.2
+       ],
+       [
+        -97.2,
+        25.9
+       ],
+       [
+        -93.6,
+        29.2
+       ],
+       [
+        -91.0,
+        29.0
+       ],
+       [
+        -89.4,
+        29.1
+       ]
+      ]
+     ],
+     "onto": [
+      [
+       [
+        7.2,
+        46.2
+       ],
+       [
+        10.4,
+        46.2
+       ],
+       [
+        8.8,
+        48.6
+       ]
+      ]
+     ],
+     "col": "#2E5FD6",
+     "fit": 0.28,
+     "detach": 0.15,
+     "slide": 0.9,
+     "a": 0.25,
+     "b": 2.8
+    },
+    {
+     "kind": "label",
+     "text": "Louisiana",
+     "geo": [
+      8.8,
+      44.6
+     ],
+     "a": 0.8,
+     "b": 2.6
+    }
+   ],
+   "t_hint": [
+    7.4,
+    10.4
+   ]
+  },
+  {
+   "id": "b05_price",
+   "role": "b05",
+   "say": "The talk is still about one price for one harbour.",
+   "t": [
+    10.4,
+    12.6
+   ],
+   "clauses": [
+    {
+     "say": "The talk is still about one price for one harbour.",
+     "cap": "one price"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.3,
+      3.0,
+      46.6,
+      14,
+      "glide"
+     ],
+     [
+      1.2,
+      2.4,
+      46.8,
+      15,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": []
+   },
+   "overlays": [
+    {
+     "kind": "number",
+     "text": "$10,000,000",
+     "sub": "ONE HARBOUR",
+     "count": {
+      "from": 0,
+      "to": 10000000,
+      "dur": 1.0,
+      "fmt": "money"
+     },
+     "size_h": 0.055,
+     "pos": [
+      0.5,
+      0.18
+     ],
+     "a": 0.2,
+     "b": 2.5
+    }
+   ],
+   "t_hint": [
+    10.4,
+    12.6
+   ]
+  },
+  {
+   "id": "b06_arrows",
+   "role": "b06",
+   "say": "From the beginning the bargain pointed back across the sea.",
+   "t": [
+    12.6,
+    14.6
+   ],
+   "clauses": [
+    {
+     "say": "From the beginning the bargain pointed back across the sea.",
+     "cap": "back across the sea"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.2,
+      0.0,
+      46.0,
+      18,
+      "glide"
+     ],
+     [
+      1.1,
+      -2.0,
+      50.4,
+      13.0,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": []
+   },
+   "overlays": [
+    {
+     "kind": "route",
+     "pts": [
+      [
+       2.2,
+       47.2
+      ],
+      [
+       0.4,
+       50.0
+      ],
+      [
+       -1.6,
+       52.4
+      ]
+     ],
+     "col": "#FFFFFF",
+     "head": true,
+     "reveal": 0.8,
+     "a": 0.0,
+     "b": 4.2
+    }
+   ],
+   "t_hint": [
+    12.6,
+    14.6
+   ]
+  },
+  {
+   "id": "b07_britain",
+   "role": "b07",
+   "say": "Britain is the red land they would rather not fight.",
+   "t": [
+    14.6,
+    17.1
+   ],
+   "clauses": [
+    {
+     "say": "Britain is the red land they would rather not fight.",
+     "cap": "rather not fight"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      1.15,
+      4.0,
+      58.0,
+      11.200000000000001,
+      "cruise"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "United Kingdom",
+      "col": "#D23B3B",
+      "a": 0.1,
+      "b": 2.4,
+      "alpha": 0.66,
+      "why": "Britain, the rival across the channel",
+      "ease": 0.5
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "label",
+     "text": "Britain",
+     "region": "United Kingdom",
+     "a": 0.35,
+     "b": 2.55
+    }
+   ],
+   "t_hint": [
+    14.6,
+    17.1
+   ]
+  },
+  {
+   "id": "b08_empire",
+   "role": "b08",
+   "say": "France itself is the wide blue empire behind the offer.",
+   "t": [
+    17.1,
+    19.6
+   ],
+   "clauses": [
+    {
+     "say": "France itself is the wide blue empire behind the offer.",
+     "cap": "the wide empire"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      1.15,
+      2.5,
+      46.5,
+      18,
+      "cruise"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "France",
+      "col": "#2E5FD6",
+      "a": 0.05,
+      "b": 2.4,
+      "alpha": 0.66,
+      "why": "the empire, pulled wide",
+      "ease": 0.45
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "label",
+     "text": "France",
+     "region": "France",
+     "a": 0.0,
+     "b": 2.2
+    }
+   ],
+   "t_hint": [
+    17.1,
+    19.6
+   ]
+  },
+  {
+   "id": "b09_colors",
+   "role": "b09",
+   "say": "Back across the ocean the four colours fill the continent.",
+   "t": [
+    19.6,
+    22.6
+   ],
+   "clauses": [
+    {
+     "say": "Back across the ocean the four colours fill the continent.",
+     "cap": "four colours"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      1.4,
+      -98,
+      40,
+      48,
+      "cruise"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Canada",
+      "col": "#D23B3B",
+      "a": 0.05,
+      "b": 76.0,
+      "alpha": 0.66,
+      "why": "British North America",
+      "ease": 0.6
+     },
+     {
+      "region": [
+       [
+        [
+         -81.6,
+         30.8
+        ],
+        [
+         -80.6,
+         32.2
+        ],
+        [
+         -79.2,
+         33.4
+        ],
+        [
+         -77.8,
+         34.4
+        ],
+        [
+         -75.6,
+         35.6
+        ],
+        [
+         -75.4,
+         37.6
+        ],
+        [
+         -74.8,
+         39.2
+        ],
+        [
+         -73.6,
+         40.8
+        ],
+        [
+         -70.8,
+         42.2
+        ],
+        [
+         -69.8,
+         43.8
+        ],
+        [
+         -67.0,
+         45.2
+        ],
+        [
+         -67.6,
+         47.3
+        ],
+        [
+         -70.2,
+         47.2
+        ],
+        [
+         -72.4,
+         45.0
+        ],
+        [
+         -75.2,
+         44.2
+        ],
+        [
+         -78.4,
+         43.6
+        ],
+        [
+         -82.2,
+         45.6
+        ],
+        [
+         -84.8,
+         46.5
+        ],
+        [
+         -89.2,
+         48.0
+        ],
+        [
+         -90.2,
+         46.8
+        ],
+        [
+         -89.6,
+         43.2
+        ],
+        [
+         -91.0,
+         40.2
+        ],
+        [
+         -90.1,
+         37.6
+        ],
+        [
+         -89.3,
+         35.2
+        ],
+        [
+         -89.1,
+         32.6
+        ],
+        [
+         -88.3,
+         30.4
+        ],
+        [
+         -85.4,
+         30.2
+        ],
+        [
+         -83.2,
+         30.4
+        ],
+        [
+         -81.6,
+         30.8
+        ]
+       ]
+      ],
+      "col": "#3EC8D8",
+      "a": 0.1,
+      "b": 76.0,
+      "alpha": 0.66,
+      "why": "the United States in 1803",
+      "name": "United States 1803",
+      "ease": 0.6
+     },
+     {
+      "region": "Mexico",
+      "col": "#E08A32",
+      "a": 0.15,
+      "b": 76.0,
+      "alpha": 0.66,
+      "why": "Spanish land to the south",
+      "ease": 0.6
+     },
+     {
+      "region": [
+       [
+        [
+         -89.4,
+         29.1
+        ],
+        [
+         -89.2,
+         31.2
+        ],
+        [
+         -90.6,
+         33.4
+        ],
+        [
+         -91.3,
+         35.4
+        ],
+        [
+         -90.1,
+         38.2
+        ],
+        [
+         -89.8,
+         42.4
+        ],
+        [
+         -89.4,
+         47.2
+        ],
+        [
+         -97.0,
+         49.0
+        ],
+        [
+         -106.0,
+         49.0
+        ],
+        [
+         -114.0,
+         49.0
+        ],
+        [
+         -111.5,
+         42.5
+        ],
+        [
+         -108.5,
+         37.2
+        ],
+        [
+         -105.5,
+         32.2
+        ],
+        [
+         -102.8,
+         29.2
+        ],
+        [
+         -97.2,
+         25.9
+        ],
+        [
+         -93.6,
+         29.2
+        ],
+        [
+         -91.0,
+         29.0
+        ],
+        [
+         -89.4,
+         29.1
+        ]
+       ]
+      ],
+      "col": "#2E5FD6",
+      "a": 0.2,
+      "b": 76.0,
+      "alpha": 0.66,
+      "why": "Louisiana stays French blue until the sale is marked",
+      "name": "Louisiana",
+      "ease": 0.7
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "label",
+     "text": "Britain",
+     "region": "Canada",
+     "a": 0.4,
+     "b": 2.8
+    },
+    {
+     "kind": "label",
+     "text": "USA",
+     "geo": [
+      -80,
+      36.5
+     ],
+     "a": 0.5,
+     "b": 2.8
+    },
+    {
+     "kind": "label",
+     "text": "Spain",
+     "geo": [
+      -102,
+      24
+     ],
+     "a": 0.6,
+     "b": 2.8
+    },
+    {
+     "kind": "label",
+     "text": "Louisiana",
+     "geo": [
+      -100,
+      38
+     ],
+     "a": 0.7,
+     "b": 2.8
+    },
+    {
+     "kind": "card",
+     "face": "compass",
+     "geo": [
+      -96,
+      35
+     ],
+     "a": 0.8,
+     "b": 5.5
+    }
+   ],
+   "t_hint": [
+    19.6,
+    22.6
+   ]
+  },
+  {
+   "id": "b10_compass",
+   "role": "b10",
+   "say": "The compass holds on that huge territory.",
+   "t": [
+    22.6,
+    25.6
+   ],
+   "clauses": [
+    {
+     "say": "The compass holds on that huge territory.",
+     "cap": "a huge territory"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.3,
+      -97,
+      39,
+      46,
+      "glide"
+     ],
+     [
+      1.6,
+      -95,
+      38,
+      44,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": []
+   },
+   "overlays": [],
+   "t_hint": [
+    22.6,
+    25.6
+   ]
+  },
+  {
+   "id": "b11_bubble",
+   "role": "b11",
+   "say": "He pictures the same map, and it is not the key.",
+   "t": [
+    25.6,
+    28.6
+   ],
+   "clauses": [
+    {
+     "say": "He pictures the same map, and it is not the key.",
+     "cap": "not the key"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.3,
+      -90,
+      36,
+      36,
+      "glide"
+     ],
+     [
+      1.5,
+      -88,
+      34,
+      32,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": []
+   },
+   "overlays": [
+    {
+     "kind": "compare",
+     "src": [
+      [
+       [
+        -89.4,
+        29.1
+       ],
+       [
+        -89.2,
+        31.2
+       ],
+       [
+        -90.6,
+        33.4
+       ],
+       [
+        -91.3,
+        35.4
+       ],
+       [
+        -90.1,
+        38.2
+       ],
+       [
+        -89.8,
+        42.4
+       ],
+       [
+        -89.4,
+        47.2
+       ],
+       [
+        -97.0,
+        49.0
+       ],
+       [
+        -106.0,
+        49.0
+       ],
+       [
+        -114.0,
+        49.0
+       ],
+       [
+        -111.5,
+        42.5
+       ],
+       [
+        -108.5,
+        37.2
+       ],
+       [
+        -105.5,
+        32.2
+       ],
+       [
+        -102.8,
+        29.2
+       ],
+       [
+        -97.2,
+        25.9
+       ],
+       [
+        -93.6,
+        29.2
+       ],
+       [
+        -91.0,
+        29.0
+       ],
+       [
+        -89.4,
+        29.1
+       ]
+      ]
+     ],
+     "onto": [
+      [
+       [
+        -92,
+        32
+       ],
+       [
+        -86,
+        32
+       ],
+       [
+        -89,
+        38
+       ]
+      ]
+     ],
+     "col": "#2E5FD6",
+     "fit": 0.22,
+     "detach": 0.1,
+     "slide": 0.6,
+     "a": 0.2,
+     "b": 2.8
+    }
+   ],
+   "t_hint": [
+    25.6,
+    28.6
+   ]
+  },
+  {
+   "id": "b12_push",
+   "role": "b12",
+   "say": "The story pushes south, toward a richer island.",
+   "t": [
+    28.6,
+    31.6
+   ],
+   "clauses": [
+    {
+     "say": "The story pushes south, toward a richer island.",
+     "cap": "a richer island"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.2,
+      -84,
+      28,
+      28,
+      "glide"
+     ],
+     [
+      1.6,
+      -78,
+      26,
+      16,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": []
+   },
+   "overlays": [
+    {
+     "kind": "route",
+     "pts": [
+      [
+       -80,
+       25
+      ],
+      [
+       -74,
+       20
+      ],
+      [
+       -72.3,
+       19
+      ]
+     ],
+     "head": true,
+     "col": "#FFFFFF",
+     "reveal": 0.9,
+     "a": 0.2,
+     "b": 3.15
+    }
+   ],
+   "t_hint": [
+    28.6,
+    31.6
+   ]
+  },
+  {
+   "id": "b13_domingue",
+   "role": "b13",
+   "say": "That island is Saint-Domingue, and it is finally named.",
+   "t": [
+    31.6,
+    34.6
+   ],
+   "clauses": [
+    {
+     "say": "That island is Saint-Domingue, and it is finally named.",
+     "cap": "Saint-Domingue"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.3,
+      -74,
+      20,
+      12,
+      "glide"
+     ],
+     [
+      1.5,
+      -72.6,
+      19.2,
+      8,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Haiti",
+      "col": "#2E5FD6",
+      "a": 0.1,
+      "b": 2.8,
+      "alpha": 0.66,
+      "why": "Saint-Domingue, still French blue",
+      "ease": 0.5
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "label",
+     "text": "Saint-Domingue",
+     "geo": [
+      -72.3,
+      19.0
+     ],
+     "a": 0.0,
+     "b": 2.8
+    }
+   ],
+   "t_hint": [
+    31.6,
+    34.6
+   ]
+  },
+  {
+   "id": "b14_sugar",
+   "role": "b14",
+   "say": "They grew sugar on massive plantations across the island.",
+   "t": [
+    34.6,
+    37.2
+   ],
+   "clauses": [
+    {
+     "say": "They grew sugar on massive plantations across the island.",
+     "cap": "massive plantations"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      1.3,
+      -71.6,
+      18.7,
+      5.920000000000001,
+      "cruise"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "photo",
+    "fills": []
+   },
+   "overlays": [
+    {
+     "kind": "prop",
+     "icon": "palm_a",
+     "h": 0.1,
+     "geo": [
+      -73.4,
+      19.6
+     ],
+     "a": 0.0,
+     "b": 2.4
+    },
+    {
+     "kind": "prop",
+     "icon": "barrel_wood",
+     "h": 0.08,
+     "geo": [
+      -72.2,
+      19.0
+     ],
+     "a": 0.0,
+     "b": 2.4
+    },
+    {
+     "kind": "prop",
+     "icon": "barrel_wood_b",
+     "h": 0.07,
+     "geo": [
+      -70.8,
+      18.7
+     ],
+     "a": 0.0,
+     "b": 2.4
+    }
+   ],
+   "t_hint": [
+    34.6,
+    37.2
+   ]
+  },
+  {
+   "id": "b15_town",
+   "role": "b15",
+   "say": "A town of people sat in the middle of those fields.",
+   "t": [
+    37.2,
+    39.8
+   ],
+   "clauses": [
+    {
+     "say": "A town of people sat in the middle of those fields.",
+     "cap": "a town of people"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.2,
+      -72.0,
+      18.8,
+      5.6,
+      "glide"
+     ],
+     [
+      1.3,
+      -72.4,
+      19.0,
+      5.5,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "photo",
+    "fills": []
+   },
+   "overlays": [
+    {
+     "kind": "prop",
+     "icon": "palm_b",
+     "h": 0.11,
+     "geo": [
+      -72.4,
+      19.1
+     ],
+     "a": 0.15,
+     "b": 2.4
+    },
+    {
+     "kind": "prop",
+     "icon": "barrel_wood_b",
+     "h": 0.09,
+     "geo": [
+      -72.15,
+      18.95
+     ],
+     "a": 0.4,
+     "b": 2.4
+    }
+   ],
+   "t_hint": [
+    37.2,
+    39.8
+   ]
+  },
+  {
+   "id": "b16_field",
+   "role": "b16",
+   "say": "The picture leaves the map for the people in the field.",
+   "t": [
+    39.8,
+    42.8
+   ],
+   "clauses": [
+    {
+     "say": "The picture leaves the map for the people in the field.",
+     "cap": "people in the field"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.06,
+      -72.3,
+      18.9,
+      2.0,
+      "cut"
+     ],
+     [
+      1.5,
+      -72.1,
+      18.85,
+      2.3,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": []
+   },
+   "overlays": [
+    {
+     "kind": "card",
+     "face": "insert",
+     "scene": "field",
+     "a": 0.05,
+     "b": 5.5
+    }
+   ],
+   "t_hint": [
+    39.8,
+    42.8
+   ]
+  },
+  {
+   "id": "b17_field2",
+   "role": "b17",
+   "say": "They were the ones who rose, and the colony slipped.",
+   "t": [
+    42.8,
+    45.4
+   ],
+   "clauses": [
+    {
+     "say": "They were the ones who rose, and the colony slipped.",
+     "cap": "the colony slipped"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.2,
+      -72.3,
+      18.9,
+      2.0,
+      "glide"
+     ],
+     [
+      1.2,
+      -72.2,
+      18.85,
+      1.9,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": []
+   },
+   "overlays": [],
+   "t_hint": [
+    42.8,
+    45.4
+   ]
+  },
+  {
+   "id": "b18_lost",
+   "role": "b18",
+   "say": "France lost control of Saint-Domingue for good.",
+   "t": [
+    45.4,
+    47.8
+   ],
+   "clauses": [
+    {
+     "say": "France lost control of Saint-Domingue for good.",
+     "cap": "lost control"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.06,
+      -72.5,
+      19.0,
+      6,
+      "cut"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Haiti",
+      "col": "#2E5FD6",
+      "a": 0.1,
+      "b": 2.3,
+      "alpha": 0.66,
+      "why": "the island France could not hold",
+      "ease": 0.4
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "label",
+     "text": "Saint-Domingue",
+     "geo": [
+      -72.3,
+      19
+     ],
+     "a": 0.3,
+     "b": 2.2
+    }
+   ],
+   "t_hint": [
+    45.4,
+    47.8
+   ]
+  },
+  {
+   "id": "b19_ocean",
+   "role": "b19",
+   "say": "Napoleon looked at an ocean he could not easily cross.",
+   "t": [
+    47.8,
+    50.2
+   ],
+   "clauses": [
+    {
+     "say": "Napoleon looked at an ocean he could not easily cross.",
+     "cap": "an ocean between"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      1.4,
+      -45,
+      36,
+      45.0,
+      "cruise"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": []
+   },
+   "overlays": [],
+   "t_hint": [
+    47.8,
+    50.2
+   ]
+  },
+  {
+   "id": "b20_fleet",
+   "role": "b20",
+   "say": "A fleet of sailing ships left France for the island.",
+   "t": [
+    50.2,
+    53.2
+   ],
+   "clauses": [
+    {
+     "say": "A fleet of sailing ships left France for the island.",
+     "cap": "a fleet left France"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      1.15,
+      6,
+      42,
+      10.4,
+      "cruise"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "France",
+      "col": "#2E5FD6",
+      "a": 0.05,
+      "b": 2.8,
+      "alpha": 0.66,
+      "why": "the coast the fleet leaves",
+      "ease": 0.4
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "prop",
+     "icon": "sailing_ship",
+     "h": 0.14,
+     "pid": "f1",
+     "sea": true,
+     "enter": "rise",
+     "geo": [
+      -5.2,
+      45.6
+     ],
+     "ride": {
+      "pts": [
+       [
+        -5.2,
+        45.6
+       ],
+       [
+        -12.0,
+        43.0
+       ],
+       [
+        -20.0,
+        39.0
+       ],
+       [
+        -28.0,
+        34.0
+       ]
+      ],
+      "dur": 2.2,
+      "delay": 0
+     },
+     "a": 0.15,
+     "b": 2.8
+    },
+    {
+     "kind": "prop",
+     "icon": "sailing_ship",
+     "h": 0.12,
+     "pid": "f2",
+     "sea": true,
+     "enter": "rise",
+     "geo": [
+      -5.2,
+      45.6
+     ],
+     "ride": {
+      "pts": [
+       [
+        -5.2,
+        45.6
+       ],
+       [
+        -12.0,
+        43.0
+       ],
+       [
+        -20.0,
+        39.0
+       ],
+       [
+        -28.0,
+        34.0
+       ]
+      ],
+      "dur": 2.2,
+      "delay": 0.35
+     },
+     "a": 0.15,
+     "b": 2.8
+    },
+    {
+     "kind": "prop",
+     "icon": "sailing_ship",
+     "h": 0.11,
+     "pid": "f3",
+     "sea": true,
+     "enter": "rise",
+     "geo": [
+      -5.2,
+      45.6
+     ],
+     "ride": {
+      "pts": [
+       [
+        -5.2,
+        45.6
+       ],
+       [
+        -12.0,
+        43.0
+       ],
+       [
+        -20.0,
+        39.0
+       ],
+       [
+        -28.0,
+        34.0
+       ]
+      ],
+      "dur": 2.2,
+      "delay": 0.6
+     },
+     "a": 0.15,
+     "b": 2.8
+    }
+   ],
+   "t_hint": [
+    50.2,
+    53.2
+   ]
+  },
+  {
+   "id": "b21_camp",
+   "role": "b21",
+   "say": "The army met palms, fever, and a fight it could not finish.",
+   "t": [
+    53.2,
+    56.4
+   ],
+   "clauses": [
+    {
+     "say": "The army met palms, fever, and a fight it could not finish.",
+     "cap": "fever and a fight"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.06,
+      -72.3,
+      18.9,
+      2,
+      "cut"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": []
+   },
+   "overlays": [
+    {
+     "kind": "card",
+     "face": "insert",
+     "scene": "camp",
+     "a": 0.05,
+     "b": 3.0
+    }
+   ],
+   "t_hint": [
+    53.2,
+    56.4
+   ]
+  },
+  {
+   "id": "b22_dark",
+   "role": "b22",
+   "say": "The map goes dark while that failure sinks in.",
+   "t": [
+    56.4,
+    59.0
+   ],
+   "clauses": [
+    {
+     "say": "The map goes dark while that failure sinks in.",
+     "cap": "the map goes dark"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.06,
+      -72,
+      19,
+      8,
+      "cut"
+     ],
+     [
+      1.3,
+      -72.4,
+      19.2,
+      9,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "night",
+    "fills": []
+   },
+   "overlays": [],
+   "t_hint": [
+    56.4,
+    59.0
+   ]
+  },
+  {
+   "id": "b23_portrait",
+   "role": "b23",
+   "say": "A portrait of Napoleon, and the island is suddenly lost.",
+   "t": [
+    59.0,
+    62.0
+   ],
+   "clauses": [
+    {
+     "say": "A portrait of Napoleon, and the island is suddenly lost.",
+     "cap": "suddenly lost"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      1.15,
+      -72.2,
+      19.0,
+      7,
+      "cruise"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Haiti",
+      "col": "#3CAA6A",
+      "a": 0.15,
+      "b": 2.8,
+      "alpha": 0.66,
+      "why": "Haiti, no longer a French hold",
+      "ease": 0.5
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "medallion",
+     "src": "portraits/napoleon_david_tuileries.jpg",
+     "name": "NAPOLEON",
+     "size": 0.28,
+     "crop": [
+      0.33,
+      0.0,
+      0.34,
+      0.2
+     ],
+     "pos": [
+      0.32,
+      0.4
+     ],
+     "a": 0.25,
+     "b": 3.4
+    }
+   ],
+   "t_hint": [
+    59.0,
+    62.0
+   ]
+  },
+  {
+   "id": "b24_arrow",
+   "role": "b24",
+   "say": "The four colours return, and an arrow runs the river.",
+   "t": [
+    62.0,
+    65.0
+   ],
+   "clauses": [
+    {
+     "say": "The four colours return, and an arrow runs the river.",
+     "cap": "along the river"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      1.3,
+      -91,
+      35,
+      22,
+      "cruise"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": []
+   },
+   "overlays": [
+    {
+     "kind": "route",
+     "pts": [
+      [
+       -90.2,
+       38.6
+      ],
+      [
+       -90.1,
+       36.2
+      ],
+      [
+       -90.6,
+       33.8
+      ],
+      [
+       -91.1,
+       32.2
+      ]
+     ],
+     "head": true,
+     "col": "#FFFFFF",
+     "reveal": 1.0,
+     "a": 0.0,
+     "b": 5.8
+    },
+    {
+     "kind": "label",
+     "text": "Louisiana",
+     "geo": [
+      -98,
+      36
+     ],
+     "a": 0.4,
+     "b": 2.8
+    },
+    {
+     "kind": "label",
+     "text": "USA",
+     "geo": [
+      -82,
+      34
+     ],
+     "a": 0.5,
+     "b": 2.8
+    }
+   ],
+   "t_hint": [
+    62.0,
+    65.0
+   ]
+  },
+  {
+   "id": "b25_arrow2",
+   "role": "b25",
+   "say": "That water was the western border of the republic.",
+   "t": [
+    65.0,
+    68.0
+   ],
+   "clauses": [
+    {
+     "say": "That water was the western border of the republic.",
+     "cap": "the western border"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      1.2,
+      -90.2,
+      31.5,
+      12,
+      "cruise"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": []
+   },
+   "overlays": [
+    {
+     "kind": "label",
+     "text": "the border",
+     "pos": [
+      0.82,
+      0.62
+     ],
+     "a": 0,
+     "b": 3.2
+    }
+   ],
+   "t_hint": [
+    65.0,
+    68.0
+   ]
+  },
+  {
+   "id": "b26_bolt",
+   "role": "b26",
+   "say": "A lightning stroke runs the river down to the gulf.",
+   "t": [
+    68.0,
+    71.0
+   ],
+   "clauses": [
+    {
+     "say": "A lightning stroke runs the river down to the gulf.",
+     "cap": "down to the gulf"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.2,
+      -90.6,
+      34,
+      18,
+      "glide"
+     ],
+     [
+      1.6,
+      -90.3,
+      31,
+      14,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": []
+   },
+   "overlays": [
+    {
+     "kind": "route",
+     "look": "bolt",
+     "pts": [
+      [
+       -90.2,
+       38.6
+      ],
+      [
+       -90.1,
+       36.2
+      ],
+      [
+       -90.6,
+       33.8
+      ],
+      [
+       -91.1,
+       32.2
+      ],
+      [
+       -90.7,
+       30.4
+      ],
+      [
+       -90.05,
+       29.95
+      ]
+     ],
+     "reveal": 1.3,
+     "a": 0.15,
+     "b": 5.8
+    }
+   ],
+   "t_hint": [
+    68.0,
+    71.0
+   ]
+  },
+  {
+   "id": "b27_orleans",
+   "role": "b27",
+   "say": "The stroke ends at New Orleans, which belonged to France.",
+   "t": [
+    71.0,
+    74.0
+   ],
+   "clauses": [
+    {
+     "say": "The stroke ends at New Orleans, which belonged to France.",
+     "cap": "New Orleans"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.3,
+      -90.2,
+      30.6,
+      8,
+      "glide"
+     ],
+     [
+      1.5,
+      -90.1,
+      29.9,
+      6,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": []
+   },
+   "overlays": [
+    {
+     "kind": "label",
+     "text": "New Orleans",
+     "geo": [
+      -90.07,
+      29.95
+     ],
+     "a": 0.4,
+     "b": 2.8
+    }
+   ],
+   "t_hint": [
+    71.0,
+    74.0
+   ]
+  },
+  {
+   "id": "b28_1803",
+   "role": "b28",
+   "say": "In 1803 President Jefferson still wanted only the port.",
+   "t": [
+    74.0,
+    76.6
+   ],
+   "clauses": [
+    {
+     "say": "In 1803 President Jefferson still wanted only the port.",
+     "cap": "in 1803"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.2,
+      -92,
+      34,
+      24,
+      "glide"
+     ],
+     [
+      1.3,
+      -78,
+      29,
+      22,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": []
+   },
+   "overlays": [
+    {
+     "kind": "number",
+     "text": "1803",
+     "sub": "THE YEAR",
+     "count": {
+      "from": 1790,
+      "to": 1803,
+      "dur": 0.7,
+      "fmt": "year"
+     },
+     "size_h": 0.08,
+     "pos": [
+      0.5,
+      0.16
+     ],
+     "a": 0.15,
+     "b": 2.9
+    },
+    {
+     "kind": "medallion",
+     "src": "portraits/jefferson_peale_1800.jpg",
+     "name": "JEFFERSON",
+     "size": 0.2,
+     "crop": [
+      0.08,
+      0.0,
+      0.84,
+      0.7
+     ],
+     "pos": [
+      0.28,
+      0.42
+     ],
+     "a": 0.35,
+     "b": 2.4
+    }
+   ],
+   "t_hint": [
+    74.0,
+    76.6
+   ]
+  },
+  {
+   "id": "b29_ten",
+   "role": "b29",
+   "say": "He had sent them with ten million dollars for that city.",
+   "t": [
+    76.6,
+    79.2
+   ],
+   "clauses": [
+    {
+     "say": "He had sent them with ten million dollars for that city.",
+     "cap": "ten million dollars"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.2,
+      -94,
+      36,
+      28,
+      "glide"
+     ],
+     [
+      1.3,
+      -96,
+      37,
+      30,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": []
+   },
+   "overlays": [
+    {
+     "kind": "number",
+     "text": "$10,000,000",
+     "sub": "FOR THE PORT",
+     "count": {
+      "from": 0,
+      "to": 10000000,
+      "dur": 1.0,
+      "fmt": "money"
+     },
+     "size_h": 0.05,
+     "pos": [
+      0.55,
+      0.2
+     ],
+     "a": 0.2,
+     "b": 2.4
+    },
+    {
+     "kind": "prop",
+     "icon": "cash_stack",
+     "h": 0.11,
+     "geo": [
+      -88,
+      30
+     ],
+     "a": 0.4,
+     "b": 2.4
+    }
+   ],
+   "t_hint": [
+    76.6,
+    79.2
+   ]
+  },
+  {
+   "id": "b30_world",
+   "role": "b30",
+   "say": "On the world map the territory is far from Paris.",
+   "t": [
+    79.2,
+    81.6
+   ],
+   "clauses": [
+    {
+     "say": "On the world map the territory is far from Paris.",
+     "cap": "far from Paris"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      1.2,
+      -34,
+      32,
+      87.5,
+      "cruise"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "France",
+      "col": "#2E5FD6",
+      "a": 0.1,
+      "b": 2.3,
+      "alpha": 0.66,
+      "why": "France, small, on the world shot",
+      "ease": 0.4
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "label",
+     "text": "France",
+     "region": "France",
+     "a": 0.4,
+     "b": 2.2
+    }
+   ],
+   "t_hint": [
+    79.2,
+    81.6
+   ]
+  },
+  {
+   "id": "b31_far",
+   "role": "b31",
+   "say": "It was too far away to defend, and everyone saw it.",
+   "t": [
+    81.6,
+    84.2
+   ],
+   "clauses": [
+    {
+     "say": "It was too far away to defend, and everyone saw it.",
+     "cap": "too far away"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      1.15,
+      -96,
+      38,
+      42,
+      "cruise"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": []
+   },
+   "overlays": [
+    {
+     "kind": "route",
+     "pts": [
+      [
+       -90,
+       40
+      ],
+      [
+       -70,
+       42
+      ],
+      [
+       -40,
+       45
+      ],
+      [
+       2,
+       47
+      ]
+     ],
+     "head": true,
+     "col": "#F2C14E",
+     "reveal": 1.1,
+     "a": 0.15,
+     "b": 2.4
+    }
+   ],
+   "t_hint": [
+    81.6,
+    84.2
+   ]
+  },
+  {
+   "id": "b32_whole",
+   "role": "b32",
+   "say": "So he offered the entire territory, not the one city.",
+   "t": [
+    84.2,
+    86.8
+   ],
+   "clauses": [
+    {
+     "say": "So he offered the entire territory, not the one city.",
+     "cap": "the entire territory"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.2,
+      -98,
+      39,
+      46,
+      "glide"
+     ],
+     [
+      1.4,
+      -96,
+      38,
+      44,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": []
+   },
+   "overlays": [
+    {
+     "kind": "label",
+     "text": "Louisiana",
+     "geo": [
+      -100,
+      37
+     ],
+     "a": 0.3,
+     "b": 2.4
+    }
+   ],
+   "t_hint": [
+    84.2,
+    86.8
+   ]
+  },
+  {
+   "id": "b33_meet",
+   "role": "b33",
+   "say": "The envoys are back in the room, staring at the shape.",
+   "t": [
+    86.8,
+    89.8
+   ],
+   "clauses": [
+    {
+     "say": "The envoys are back in the room, staring at the shape.",
+     "cap": "back in the room"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      1.15,
+      3.0,
+      46.5,
+      15,
+      "cruise"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "France",
+      "col": "#2E5FD6",
+      "a": 0.05,
+      "b": 5.8,
+      "alpha": 0.66,
+      "why": "Paris, for the second offer",
+      "ease": 0.4
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "compare",
+     "src": [
+      [
+       [
+        -89.4,
+        29.1
+       ],
+       [
+        -89.2,
+        31.2
+       ],
+       [
+        -90.6,
+        33.4
+       ],
+       [
+        -91.3,
+        35.4
+       ],
+       [
+        -90.1,
+        38.2
+       ],
+       [
+        -89.8,
+        42.4
+       ],
+       [
+        -89.4,
+        47.2
+       ],
+       [
+        -97.0,
+        49.0
+       ],
+       [
+        -106.0,
+        49.0
+       ],
+       [
+        -114.0,
+        49.0
+       ],
+       [
+        -111.5,
+        42.5
+       ],
+       [
+        -108.5,
+        37.2
+       ],
+       [
+        -105.5,
+        32.2
+       ],
+       [
+        -102.8,
+        29.2
+       ],
+       [
+        -97.2,
+        25.9
+       ],
+       [
+        -93.6,
+        29.2
+       ],
+       [
+        -91.0,
+        29.0
+       ],
+       [
+        -89.4,
+        29.1
+       ]
+      ]
+     ],
+     "onto": [
+      [
+       [
+        7.2,
+        46.2
+       ],
+       [
+        10.4,
+        46.2
+       ],
+       [
+        8.8,
+        48.6
+       ]
+      ]
+     ],
+     "col": "#2E5FD6",
+     "fit": 0.26,
+     "detach": 0.1,
+     "slide": 0.7,
+     "a": 0.2,
+     "b": 2.8
+    },
+    {
+     "kind": "medallion",
+     "src": "portraits/napoleon_david_tuileries.jpg",
+     "name": "NAPOLEON",
+     "size": 0.2,
+     "crop": [
+      0.33,
+      0.0,
+      0.34,
+      0.2
+     ],
+     "pos": [
+      0.76,
+      0.42
+     ],
+     "a": 0.3,
+     "b": 2.8
+    },
+    {
+     "kind": "prop",
+     "icon": "gold_ingots",
+     "h": 0.09,
+     "geo": [
+      1.2,
+      47.2
+     ],
+     "a": 0.5,
+     "b": 2.8
+    }
+   ],
+   "t_hint": [
+    86.8,
+    89.8
+   ]
+  },
+  {
+   "id": "b34_fifteen",
+   "role": "b34",
+   "say": "Fifteen million dollars for all of it, on the spot.",
+   "t": [
+    89.8,
+    92.8
+   ],
+   "clauses": [
+    {
+     "say": "Fifteen million dollars for all of it, on the spot.",
+     "cap": "fifteen million"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.2,
+      2.8,
+      46.6,
+      14,
+      "glide"
+     ],
+     [
+      1.4,
+      9.2,
+      42.4,
+      10.4,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": []
+   },
+   "overlays": [
+    {
+     "kind": "number",
+     "text": "$15,000,000",
+     "sub": "THE WHOLE TERRITORY",
+     "count": {
+      "from": 0,
+      "to": 15000000,
+      "dur": 1.1,
+      "fmt": "money"
+     },
+     "size_h": 0.05,
+     "pos": [
+      0.5,
+      0.18
+     ],
+     "a": 0.15,
+     "b": 2.8
+    }
+   ],
+   "t_hint": [
+    89.8,
+    92.8
+   ]
+  },
+  {
+   "id": "b35_sold",
+   "role": "b35",
+   "say": "Louisiana stays blue, and a sold card is planted on it.",
+   "t": [
+    92.8,
+    95.6
+   ],
+   "clauses": [
+    {
+     "say": "Louisiana stays blue, and a sold card is planted on it.",
+     "cap": "a sold card"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      1.15,
+      -98,
+      39,
+      46,
+      "cruise"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": []
+   },
+   "overlays": [
+    {
+     "kind": "card",
+     "face": "sold",
+     "text": "SOLD",
+     "geo": [
+      -98,
+      36
+     ],
+     "a": 0.25,
+     "b": 2.6
+    },
+    {
+     "kind": "label",
+     "text": "Louisiana",
+     "geo": [
+      -104,
+      40
+     ],
+     "a": 0.3,
+     "b": 2.6
+    },
+    {
+     "kind": "label",
+     "text": "USA",
+     "geo": [
+      -80,
+      36
+     ],
+     "a": 0.4,
+     "b": 2.6
+    }
+   ],
+   "t_hint": [
+    92.8,
+    95.6
+   ]
+  },
+  {
+   "id": "b36_flash",
+   "role": "b36",
+   "say": "A white flash clears the plate for the last number.",
+   "t": [
+    95.6,
+    97.6
+   ],
+   "clauses": [
+    {
+     "say": "A white flash clears the plate for the last number.",
+     "cap": "a white flash"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.1,
+      -96,
+      38,
+      44,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": []
+   },
+   "overlays": [
+    {
+     "kind": "flash",
+     "a": 0.15,
+     "b": 0.7,
+     "peak": 0.92
+    }
+   ],
+   "t_hint": [
+    95.6,
+    97.6
+   ]
+  },
+  {
+   "id": "b37_cents",
+   "role": "b37",
+   "say": "For just four cents an acre, the country had doubled.",
+   "t": [
+    97.6,
+    100.92
+   ],
+   "clauses": [
+    {
+     "say": "For just four cents an acre, the country had doubled.",
+     "cap": "four cents an acre"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.3,
+      -97,
+      38.5,
+      44,
+      "glide"
+     ],
+     [
+      1.8,
+      -95,
+      37.5,
+      40,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": []
+   },
+   "overlays": [
+    {
+     "kind": "number",
+     "text": "4¢",
+     "sub": "AN ACRE",
+     "count": {
+      "from": 0,
+      "to": 4,
+      "dur": 0.9,
+      "fmt": "cents"
+     },
+     "size_h": 0.09,
+     "pos": [
+      0.5,
+      0.2
+     ],
+     "a": 0.3,
+     "b": 3.2
+    }
+   ],
+   "t_hint": [
+    97.6,
+    100.92
+   ]
+  }
+ ],
+ "framing": [
+  {
+   "id": "b01_envoys",
+   "t": 1.85,
+   "cells": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "box": [
+    0.0,
+    0.0,
+    1.0,
+    0.75
+   ]
+  },
+  {
+   "id": "b02_arrive",
+   "t": 4.05,
+   "cells": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "box": [
+    0.0,
+    0.0,
+    1.0,
+    0.75
+   ]
+  },
+  {
+   "id": "b03_board",
+   "t": 7.05,
+   "cells": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "box": [
+    0.0,
+    0.0,
+    1.0,
+    0.75
+   ]
+  },
+  {
+   "id": "b04_cutout",
+   "t": 10.05,
+   "cells": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "box": [
+    0.0,
+    0.0,
+    1.0,
+    0.75
+   ]
+  },
+  {
+   "id": "b05_price",
+   "t": 12.25,
+   "cells": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "box": [
+    0.0,
+    0.0,
+    1.0,
+    0.75
+   ]
+  },
+  {
+   "id": "b06_arrows",
+   "t": 14.25,
+   "cells": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "box": [
+    0.0,
+    0.0,
+    0.6667,
+    0.5
+   ]
+  },
+  {
+   "id": "b07_britain",
+   "t": 16.75,
+   "cells": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "box": [
+    0.0,
+    0.0,
+    1.0,
+    0.75
+   ]
+  },
+  {
+   "id": "b08_empire",
+   "t": 19.25,
+   "cells": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "box": [
+    0.0,
+    0.0,
+    1.0,
+    0.5
+   ]
+  },
+  {
+   "id": "b09_colors",
+   "t": 22.25,
+   "cells": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "box": [
+    0.0,
+    0.0,
+    1.0,
+    0.75
+   ]
+  },
+  {
+   "id": "b10_compass",
+   "t": 25.25,
+   "cells": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "box": [
+    0.0,
+    0.0,
+    1.0,
+    0.75
+   ]
+  },
+  {
+   "id": "b12_push",
+   "t": 31.25,
+   "cells": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "box": [
+    0.0,
+    0.0,
+    1.0,
+    0.75
+   ]
+  },
+  {
+   "id": "b13_domingue",
+   "t": 34.25,
+   "cells": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "box": [
+    0.3333,
+    0.25,
+    1.0,
+    0.75
+   ]
+  },
+  {
+   "id": "b14_sugar",
+   "t": 36.85,
+   "cells": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "box": [
+    0.3333,
+    0.25,
+    1.0,
+    0.75
+   ]
+  },
+  {
+   "id": "b15_town",
+   "t": 39.45,
+   "cells": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "box": [
+    0.3333,
+    0.25,
+    1.0,
+    0.5
+   ]
+  },
+  {
+   "id": "b17_field2",
+   "t": 45.05,
+   "cells": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "box": [
+    0.0,
+    0.0,
+    1.0,
+    0.75
+   ]
+  },
+  {
+   "id": "b18_lost",
+   "t": 47.45,
+   "cells": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "box": [
+    0.3333,
+    0.25,
+    1.0,
+    0.75
+   ]
+  },
+  {
+   "id": "b19_ocean",
+   "t": 49.85,
+   "cells": [
+    [
+     0,
+     0
+    ]
+   ],
+   "box": [
+    0.0,
+    0.0,
+    0.3333,
+    0.25
+   ]
+  },
+  {
+   "id": "b20_fleet",
+   "t": 52.85,
+   "cells": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "box": [
+    0.0,
+    0.0,
+    1.0,
+    0.75
+   ]
+  },
+  {
+   "id": "b23_portrait",
+   "t": 61.65,
+   "cells": [
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "box": [
+    0.6667,
+    0.25,
+    1.0,
+    0.75
+   ]
+  },
+  {
+   "id": "b24_arrow",
+   "t": 64.65,
+   "cells": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "box": [
+    0.0,
+    0.0,
+    1.0,
+    0.75
+   ]
+  },
+  {
+   "id": "b25_arrow2",
+   "t": 67.65,
+   "cells": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "box": [
+    0.0,
+    0.0,
+    1.0,
+    0.75
+   ]
+  },
+  {
+   "id": "b26_bolt",
+   "t": 70.65,
+   "cells": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "box": [
+    0.0,
+    0.0,
+    1.0,
+    0.75
+   ]
+  },
+  {
+   "id": "b27_orleans",
+   "t": 73.65,
+   "cells": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "box": [
+    0.0,
+    0.0,
+    1.0,
+    0.75
+   ]
+  },
+  {
+   "id": "b28_1803",
+   "t": 76.25,
+   "cells": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "box": [
+    0.0,
+    0.0,
+    1.0,
+    0.5
+   ]
+  },
+  {
+   "id": "b29_ten",
+   "t": 78.85,
+   "cells": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "box": [
+    0.0,
+    0.25,
+    0.6667,
+    0.5
+   ]
+  },
+  {
+   "id": "b30_world",
+   "t": 81.25,
+   "cells": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "box": [
+    0.0,
+    0.25,
+    1.0,
+    0.75
+   ]
+  },
+  {
+   "id": "b31_far",
+   "t": 83.85,
+   "cells": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "box": [
+    0.0,
+    0.0,
+    1.0,
+    0.75
+   ]
+  },
+  {
+   "id": "b32_whole",
+   "t": 86.45,
+   "cells": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "box": [
+    0.0,
+    0.25,
+    1.0,
+    0.75
+   ]
+  },
+  {
+   "id": "b33_meet",
+   "t": 89.45,
+   "cells": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "box": [
+    0.0,
+    0.0,
+    1.0,
+    0.75
+   ]
+  },
+  {
+   "id": "b34_fifteen",
+   "t": 92.45,
+   "cells": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "box": [
+    0.0,
+    0.0,
+    1.0,
+    0.5
+   ]
+  },
+  {
+   "id": "b35_sold",
+   "t": 95.25,
+   "cells": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "box": [
+    0.0,
+    0.0,
+    1.0,
+    0.75
+   ]
+  },
+  {
+   "id": "b36_flash",
+   "t": 97.25,
+   "cells": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "box": [
+    0.0,
+    0.0,
+    1.0,
+    0.75
+   ]
+  },
+  {
+   "id": "b37_cents",
+   "t": 100.57,
+   "cells": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "box": [
+    0.0,
+    0.0,
+    1.0,
+    0.75
+   ]
+  }
+ ]
+}

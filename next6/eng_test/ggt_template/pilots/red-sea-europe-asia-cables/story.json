@@ -1,0 +1,135 @@
+{
+  "id": "red-sea-europe-asia-cables",
+  "playlist": "Hidden Networks",
+  "title": "Why Over 90% of Europe\u2013Asia Internet Still Rides the Red Sea",
+  "total": 45.0,
+  "builder": "pilots/red-sea-europe-asia-cables/scenes.py",
+  "basemap": "satellite",
+  "basemap_reason": "Hidden Networks is modern infrastructure, not history/exploration (parchment reserved for those).",
+  "note": "scenes.py calls Network() directly with a Red Sea subset plus an Africa bypass. compile_story always instantiates the full landing-city graph, so it is not used here. Links are sea-only polylines (modules.searoute + public waterway vias: Red Sea, Suez Canal, Mediterranean, Atlantic Africa bypass). TeleGeography is cited for spoken/on-screen claims only (CC BY-NC-SA geometries are not used). Captions use the approved label/ref4 spec (white, fs=80, y=1288) as one or two lines of ~18 chars. Wording is a complete key phrase from the narration (90% line is “Over 90% of / Europe–Asia capacity”, matching the locked TeleGeography capacity claim, not “data”; no 6,000 km figure). The Jeddah cut marker uses the approved place-label callout (white, 60 px, dark stroke 8). Traveler is a glowing data pulse, not a plane.",
+  "cut": {
+    "id": "jeddah",
+    "t": 28.5,
+    "note": "Cutting the Jeddah node fails suez\u2013jeddah and jeddah\u2013djibouti; cape_town\u2013lisbon\u2013london stays live."
+  },
+  "data": {
+    "cities": "data/landing_cities.json",
+    "mute_countries": [
+      "Egypt",
+      "Saudi Arabia",
+      "Yemen",
+      "Djibouti",
+      "Eritrea",
+      "Sudan"
+    ]
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "role": "hook",
+      "t0": 0.0,
+      "t1": 6.14,
+      "line": "Europe to Asia",
+      "focus": {
+        "lon": 40.0,
+        "lat": 20.0,
+        "hd": 55
+      },
+      "chrome": [
+        "Europe to Asia 0.30\u20137.10"
+      ]
+    },
+    {
+      "id": "corridor",
+      "role": "build",
+      "t0": 6.14,
+      "t1": 11.36,
+      "line": "Over 90% of Europe\u2013Asia capacity",
+      "focus": {
+        "lon": 48.0,
+        "lat": 16.8,
+        "hd": 78
+      },
+      "chrome": [
+        "Over 90% of / Europe\u2013Asia capacity 7.10\u201314.30"
+      ]
+    },
+    {
+      "id": "pinch",
+      "role": "build",
+      "t0": 11.36,
+      "t1": 17.48,
+      "line": "Through the Red Sea",
+      "focus": {
+        "lon": 44.6,
+        "lat": 13.6,
+        "hd": 40
+      },
+      "chrome": [
+        "Through the / Red Sea 14.30\u201320.50"
+      ]
+    },
+    {
+      "id": "land_bridge",
+      "role": "build",
+      "t0": 17.48,
+      "t1": 23.2,
+      "line": "Via the Suez Canal",
+      "focus": {
+        "lon": 32.5,
+        "lat": 28.5,
+        "hd": 22
+      },
+      "chrome": [
+        "Via the / Suez Canal 20.50\u201326.70"
+      ]
+    },
+    {
+      "id": "cut",
+      "role": "twist",
+      "t0": 23.2,
+      "t1": 31.03,
+      "line": "Cables cut near Jeddah",
+      "focus": {
+        "lon": 38.6,
+        "lat": 18.0,
+        "hd": 48
+      },
+      "chrome": [
+        "Cables cut / near Jeddah 26.70\u201333.10",
+        "Stamp+ExplosionGlow on Jeddah at 28.5"
+      ]
+    },
+    {
+      "id": "detour",
+      "role": "twist",
+      "t0": 31.03,
+      "t1": 38.69,
+      "line": "Detour around Africa",
+      "focus": {
+        "lon": 26.0,
+        "lat": 3.0,
+        "hd": 130
+      },
+      "chrome": [
+        "Detour around / Africa 33.10\u201339.10"
+      ]
+    },
+    {
+      "id": "close",
+      "role": "close",
+      "t0": 38.69,
+      "t1": 45.0,
+      "line": "One narrow sea",
+      "focus": {
+        "lon": 40.0,
+        "lat": 16.0,
+        "hd": 235
+      },
+      "chrome": [
+        "One narrow sea 39.10\u201344.95"
+      ],
+      "note": "hd 235 >= 1.8 x previous 130."
+    }
+  ]
+}

@@ -1,0 +1,12795 @@
+{
+"dataset": "CShapes 2.0",
+"file": "data/cshapes/CShapes-2.0.shp",
+"source": "https://icr.ethz.ch/data/cshapes/",
+"citation": "Schvitz, Girardin, Ruegger, Weidmann, Cederman & Gleditsch 2022, Journal of Conflict Resolution 66(1):144-161",
+"licence": "CC BY-NC-SA 4.0",
+"licence_evidence": "Paper: 'available free of charge for academic and other non-commercial purposes'; third-party citations give CC BY-NC-SA 4.0. The ETH download page has an empty License section and the codebook states no licence.",
+"commercial_ok": false,
+"use_policy": "reference/QA only — do not put in a monetised video",
+"coverage": "1886-01-01 .. 2019-12-31, independent states + dependencies, de jure borders",
+"count": 710,
+"countries": 252,
+"periods": [
+{
+"name": "United States of America",
+"gwcode": 2,
+"area_km2": 7940046,
+"capital": "Washington",
+"capital_lonlat": [
+-77.0367,
+38.895
+],
+"start": "1886-01-01",
+"end": "1959-01-02",
+"bbox": [
+-124.714,
+24.946,
+-66.971,
+49.372
+]
+},
+{
+"name": "United States of America",
+"gwcode": 2,
+"area_km2": 9446291,
+"capital": "Washington",
+"capital_lonlat": [
+-77.0367,
+38.895
+],
+"start": "1959-01-03",
+"end": "1959-08-20",
+"bbox": [
+-178.217,
+24.946,
+-66.971,
+71.351
+]
+},
+{
+"name": "United States of America",
+"gwcode": 2,
+"area_km2": 9462976,
+"capital": "Washington",
+"capital_lonlat": [
+-77.0367,
+38.895
+],
+"start": "1959-08-21",
+"end": "2019-12-31",
+"bbox": [
+-178.217,
+18.925,
+-66.971,
+71.351
+]
+},
+{
+"name": "Alaska",
+"gwcode": 3,
+"area_km2": 1506244,
+"capital": "Juneau",
+"capital_lonlat": [
+-134.412,
+58.3043
+],
+"start": "1886-01-01",
+"end": "1959-01-02",
+"bbox": [
+-178.217,
+51.584,
+-129.994,
+71.351
+]
+},
+{
+"name": "Hawaii",
+"gwcode": 4,
+"area_km2": 16686,
+"capital": "Honolulu",
+"capital_lonlat": [
+-157.856,
+21.3075
+],
+"start": "1898-07-06",
+"end": "1959-08-20",
+"bbox": [
+-160.248,
+18.925,
+-154.798,
+22.239
+]
+},
+{
+"name": "Puerto Rico",
+"gwcode": 6,
+"area_km2": 9147,
+"capital": "San Juan",
+"capital_lonlat": [
+-66.1057,
+18.4655
+],
+"start": "1886-01-01",
+"end": "1898-12-09",
+"bbox": [
+-67.266,
+17.922,
+-65.301,
+18.519
+]
+},
+{
+"name": "Puerto Rico",
+"gwcode": 6,
+"area_km2": 9147,
+"capital": "San Juan",
+"capital_lonlat": [
+-66.1057,
+18.4655
+],
+"start": "1898-12-10",
+"end": "2019-12-31",
+"bbox": [
+-67.266,
+17.922,
+-65.301,
+18.519
+]
+},
+{
+"name": "Canada",
+"gwcode": 20,
+"area_km2": 9553560,
+"capital": "Ottawa",
+"capital_lonlat": [
+-75.69,
+45.4208
+],
+"start": "1886-01-01",
+"end": "1948-07-21",
+"bbox": [
+-141.003,
+41.676,
+-57.1,
+83.114
+]
+},
+{
+"name": "Canada",
+"gwcode": 20,
+"area_km2": 9951975,
+"capital": "Ottawa",
+"capital_lonlat": [
+-75.69,
+45.4208
+],
+"start": "1948-07-22",
+"end": "2019-12-31",
+"bbox": [
+-141.003,
+41.676,
+-52.617,
+83.114
+]
+},
+{
+"name": "Newfoundland",
+"gwcode": 21,
+"area_km2": 398416,
+"capital": "St. John's",
+"capital_lonlat": [
+-52.681,
+47.585
+],
+"start": "1886-01-01",
+"end": "1948-07-21",
+"bbox": [
+-67.78,
+46.615,
+-52.617,
+60.373
+]
+},
+{
+"name": "Bahamas",
+"gwcode": 31,
+"area_km2": 12049,
+"capital": "Nassau",
+"capital_lonlat": [
+-77.343,
+25.0773
+],
+"start": "1886-01-01",
+"end": "1973-07-09",
+"bbox": [
+-78.979,
+20.917,
+-72.739,
+26.929
+]
+},
+{
+"name": "Bahamas",
+"gwcode": 31,
+"area_km2": 12049,
+"capital": "Nassau",
+"capital_lonlat": [
+-77.343,
+25.0773
+],
+"start": "1973-07-10",
+"end": "2019-12-31",
+"bbox": [
+-78.979,
+20.917,
+-72.739,
+26.929
+]
+},
+{
+"name": "Cuba",
+"gwcode": 40,
+"area_km2": 109098,
+"capital": "Havana",
+"capital_lonlat": [
+-82.3642,
+23.1319
+],
+"start": "1886-01-01",
+"end": "1898-12-09",
+"bbox": [
+-84.952,
+19.822,
+-74.132,
+23.194
+]
+},
+{
+"name": "Cuba",
+"gwcode": 40,
+"area_km2": 109098,
+"capital": "Havana",
+"capital_lonlat": [
+-82.3642,
+23.1319
+],
+"start": "1898-12-10",
+"end": "1902-05-19",
+"bbox": [
+-84.952,
+19.822,
+-74.132,
+23.194
+]
+},
+{
+"name": "Cuba",
+"gwcode": 40,
+"area_km2": 109098,
+"capital": "Havana",
+"capital_lonlat": [
+-82.3642,
+23.1319
+],
+"start": "1902-05-20",
+"end": "2019-12-31",
+"bbox": [
+-84.952,
+19.822,
+-74.132,
+23.194
+]
+},
+{
+"name": "Haiti",
+"gwcode": 41,
+"area_km2": 27136,
+"capital": "Port-au-Prince",
+"capital_lonlat": [
+-72.335,
+18.5392
+],
+"start": "1886-01-01",
+"end": "1915-07-04",
+"bbox": [
+-74.468,
+18.023,
+-71.629,
+20.089
+]
+},
+{
+"name": "Haiti",
+"gwcode": 41,
+"area_km2": 27136,
+"capital": "Port-au-Prince",
+"capital_lonlat": [
+-72.335,
+18.5392
+],
+"start": "1915-07-05",
+"end": "1934-08-14",
+"bbox": [
+-74.468,
+18.023,
+-71.629,
+20.089
+]
+},
+{
+"name": "Haiti",
+"gwcode": 41,
+"area_km2": 27136,
+"capital": "Port-au-Prince",
+"capital_lonlat": [
+-72.335,
+18.5392
+],
+"start": "1934-08-15",
+"end": "2019-12-31",
+"bbox": [
+-74.468,
+18.023,
+-71.629,
+20.089
+]
+},
+{
+"name": "Dominican Republic",
+"gwcode": 42,
+"area_km2": 48314,
+"capital": "Santo Domingo",
+"capital_lonlat": [
+-69.9,
+18.4667
+],
+"start": "1886-01-01",
+"end": "2019-12-31",
+"bbox": [
+-72.0,
+17.604,
+-68.323,
+19.931
+]
+},
+{
+"name": "Jamaica",
+"gwcode": 51,
+"area_km2": 11028,
+"capital": "Kingston",
+"capital_lonlat": [
+-76.8,
+18.0
+],
+"start": "1886-01-01",
+"end": "1962-08-05",
+"bbox": [
+-78.369,
+17.698,
+-76.221,
+18.522
+]
+},
+{
+"name": "Jamaica",
+"gwcode": 51,
+"area_km2": 11028,
+"capital": "Kingston",
+"capital_lonlat": [
+-76.8,
+18.0
+],
+"start": "1962-08-06",
+"end": "2019-12-31",
+"bbox": [
+-78.369,
+17.698,
+-76.221,
+18.522
+]
+},
+{
+"name": "Trinidad and Tobago",
+"gwcode": 52,
+"area_km2": 4996,
+"capital": "Port-of-Spain",
+"capital_lonlat": [
+-61.5167,
+10.65
+],
+"start": "1886-01-01",
+"end": "1962-08-30",
+"bbox": [
+-61.922,
+10.04,
+-60.525,
+11.338
+]
+},
+{
+"name": "Trinidad and Tobago",
+"gwcode": 52,
+"area_km2": 4996,
+"capital": "Port-of-Spain",
+"capital_lonlat": [
+-61.5167,
+10.65
+],
+"start": "1962-08-31",
+"end": "2019-12-31",
+"bbox": [
+-61.922,
+10.04,
+-60.525,
+11.338
+]
+},
+{
+"name": "Barbados",
+"gwcode": 53,
+"area_km2": 442,
+"capital": "Bridgetown",
+"capital_lonlat": [
+-59.6167,
+13.1
+],
+"start": "1886-01-01",
+"end": "1966-11-29",
+"bbox": [
+-59.659,
+13.051,
+-59.429,
+13.337
+]
+},
+{
+"name": "Barbados",
+"gwcode": 53,
+"area_km2": 442,
+"capital": "Bridgetown",
+"capital_lonlat": [
+-59.6167,
+13.1
+],
+"start": "1966-11-30",
+"end": "2019-12-31",
+"bbox": [
+-59.659,
+13.051,
+-59.429,
+13.337
+]
+},
+{
+"name": "Guadeloupe",
+"gwcode": 65,
+"area_km2": 1652,
+"capital": "Basse-Terre",
+"capital_lonlat": [
+-61.72,
+15.9966
+],
+"start": "1886-01-01",
+"end": "2019-12-31",
+"bbox": [
+-61.796,
+15.87,
+-61.187,
+16.513
+]
+},
+{
+"name": "Martinique",
+"gwcode": 66,
+"area_km2": 1148,
+"capital": "Fort-de-France",
+"capital_lonlat": [
+-61.0588,
+14.6161
+],
+"start": "1886-01-01",
+"end": "2019-12-31",
+"bbox": [
+-61.232,
+14.403,
+-60.817,
+14.88
+]
+},
+{
+"name": "Mexico",
+"gwcode": 70,
+"area_km2": 1956766,
+"capital": "Mexico City",
+"capital_lonlat": [
+-99.1386,
+19.4342
+],
+"start": "1886-01-01",
+"end": "2019-12-31",
+"bbox": [
+-118.404,
+14.552,
+-86.739,
+32.716
+]
+},
+{
+"name": "Belize",
+"gwcode": 80,
+"area_km2": 22092,
+"capital": "Belize City",
+"capital_lonlat": [
+-88.1884,
+17.4987
+],
+"start": "1886-01-01",
+"end": "1970-08-02",
+"bbox": [
+-89.216,
+15.89,
+-87.78,
+18.49
+]
+},
+{
+"name": "Belize",
+"gwcode": 80,
+"area_km2": 22092,
+"capital": "Belmopan",
+"capital_lonlat": [
+-88.7667,
+17.25
+],
+"start": "1970-08-03",
+"end": "1981-09-20",
+"bbox": [
+-89.216,
+15.89,
+-87.78,
+18.49
+]
+},
+{
+"name": "Belize",
+"gwcode": 80,
+"area_km2": 22092,
+"capital": "Belmopan",
+"capital_lonlat": [
+-88.7667,
+17.25
+],
+"start": "1981-09-21",
+"end": "2019-12-31",
+"bbox": [
+-89.216,
+15.89,
+-87.78,
+18.49
+]
+},
+{
+"name": "Guatemala",
+"gwcode": 90,
+"area_km2": 109031,
+"capital": "Guatemala City",
+"capital_lonlat": [
+-90.5269,
+14.6211
+],
+"start": "1886-01-01",
+"end": "2019-12-31",
+"bbox": [
+-92.249,
+13.748,
+-88.221,
+17.821
+]
+},
+{
+"name": "Honduras",
+"gwcode": 91,
+"area_km2": 112227,
+"capital": "Tegucigalpa",
+"capital_lonlat": [
+-87.2167,
+14.1
+],
+"start": "1886-01-01",
+"end": "2019-12-31",
+"bbox": [
+-89.35,
+12.981,
+-83.132,
+16.436
+]
+},
+{
+"name": "El Salvador",
+"gwcode": 92,
+"area_km2": 20556,
+"capital": "San Salvador",
+"capital_lonlat": [
+-89.2031,
+13.7086
+],
+"start": "1886-01-01",
+"end": "2019-12-31",
+"bbox": [
+-90.108,
+13.156,
+-87.701,
+14.432
+]
+},
+{
+"name": "Nicaragua",
+"gwcode": 93,
+"area_km2": 128097,
+"capital": "Managua",
+"capital_lonlat": [
+-86.2683,
+12.1508
+],
+"start": "1886-01-01",
+"end": "2019-12-31",
+"bbox": [
+-87.69,
+10.71,
+-83.157,
+15.022
+]
+},
+{
+"name": "Costa Rica",
+"gwcode": 94,
+"area_km2": 51055,
+"capital": "San Jose",
+"capital_lonlat": [
+-84.0833,
+9.9333
+],
+"start": "1886-01-01",
+"end": "2019-12-31",
+"bbox": [
+-85.911,
+8.099,
+-82.561,
+11.213
+]
+},
+{
+"name": "Panama",
+"gwcode": 95,
+"area_km2": 74108,
+"capital": "Panama City",
+"capital_lonlat": [
+-79.5333,
+8.9667
+],
+"start": "1903-11-03",
+"end": "2019-12-31",
+"bbox": [
+-83.03,
+7.206,
+-77.198,
+9.62
+]
+},
+{
+"name": "Colombia",
+"gwcode": 100,
+"area_km2": 1167417,
+"capital": "Bogota",
+"capital_lonlat": [
+-74.0833,
+4.6
+],
+"start": "1886-01-01",
+"end": "1903-11-02",
+"bbox": [
+-83.03,
+-1.932,
+-66.877,
+12.588
+]
+},
+{
+"name": "Colombia",
+"gwcode": 100,
+"area_km2": 1093308,
+"capital": "Bogota",
+"capital_lonlat": [
+-74.0833,
+4.6
+],
+"start": "1903-11-03",
+"end": "1922-03-23",
+"bbox": [
+-81.72,
+-1.932,
+-66.877,
+12.588
+]
+},
+{
+"name": "Colombia",
+"gwcode": 100,
+"area_km2": 1135126,
+"capital": "Bogota",
+"capital_lonlat": [
+-74.0833,
+4.6
+],
+"start": "1922-03-24",
+"end": "2019-12-31",
+"bbox": [
+-81.72,
+-4.211,
+-66.877,
+12.588
+]
+},
+{
+"name": "Venezuela",
+"gwcode": 101,
+"area_km2": 910834,
+"capital": "Caracas",
+"capital_lonlat": [
+-66.9167,
+10.5
+],
+"start": "1886-01-01",
+"end": "2019-12-31",
+"bbox": [
+-73.378,
+0.649,
+-59.803,
+12.198
+]
+},
+{
+"name": "Guyana",
+"gwcode": 110,
+"area_km2": 210584,
+"capital": "Georgetown",
+"capital_lonlat": [
+-58.1667,
+6.8
+],
+"start": "1886-01-01",
+"end": "1966-05-25",
+"bbox": [
+-61.39,
+1.187,
+-56.471,
+8.535
+]
+},
+{
+"name": "Guyana",
+"gwcode": 110,
+"area_km2": 210584,
+"capital": "Georgetown",
+"capital_lonlat": [
+-58.1667,
+6.8
+],
+"start": "1966-05-26",
+"end": "2019-12-31",
+"bbox": [
+-61.39,
+1.187,
+-56.471,
+8.535
+]
+},
+{
+"name": "Surinam",
+"gwcode": 115,
+"area_km2": 144985,
+"capital": "Paramaribo",
+"capital_lonlat": [
+-55.1667,
+5.8333
+],
+"start": "1886-01-01",
+"end": "1954-12-14",
+"bbox": [
+-58.071,
+1.836,
+-53.986,
+6.002
+]
+},
+{
+"name": "Surinam",
+"gwcode": 115,
+"area_km2": 144985,
+"capital": "Paramaribo",
+"capital_lonlat": [
+-55.1667,
+5.8333
+],
+"start": "1954-12-15",
+"end": "1975-11-24",
+"bbox": [
+-58.071,
+1.836,
+-53.986,
+6.002
+]
+},
+{
+"name": "Surinam",
+"gwcode": 115,
+"area_km2": 144985,
+"capital": "Paramaribo",
+"capital_lonlat": [
+-55.1667,
+5.8333
+],
+"start": "1975-11-25",
+"end": "2019-12-31",
+"bbox": [
+-58.071,
+1.836,
+-53.986,
+6.002
+]
+},
+{
+"name": "French Guyana",
+"gwcode": 120,
+"area_km2": 83711,
+"capital": "Cayenne",
+"capital_lonlat": [
+-52.33,
+4.933
+],
+"start": "1886-01-01",
+"end": "1930-07-05",
+"bbox": [
+-54.598,
+2.113,
+-51.638,
+5.751
+]
+},
+{
+"name": "French Guyana",
+"gwcode": 120,
+"area_km2": 13068,
+"capital": "Cayenne",
+"capital_lonlat": [
+-52.33,
+4.933
+],
+"start": "1930-07-06",
+"end": "1946-03-18",
+"bbox": [
+-54.348,
+4.132,
+-51.638,
+5.751
+]
+},
+{
+"name": "French Guyana",
+"gwcode": 120,
+"area_km2": 83711,
+"capital": "Cayenne",
+"capital_lonlat": [
+-52.33,
+4.933
+],
+"start": "1946-03-19",
+"end": "2019-12-31",
+"bbox": [
+-54.598,
+2.113,
+-51.638,
+5.751
+]
+},
+{
+"name": "Ecuador",
+"gwcode": 130,
+"area_km2": 341770,
+"capital": "Quito",
+"capital_lonlat": [
+-78.5,
+-0.2167
+],
+"start": "1886-01-01",
+"end": "1942-01-28",
+"bbox": [
+-91.664,
+-5.0,
+-73.42,
+1.438
+]
+},
+{
+"name": "Ecuador",
+"gwcode": 130,
+"area_km2": 255275,
+"capital": "Quito",
+"capital_lonlat": [
+-78.5,
+-0.2167
+],
+"start": "1942-01-29",
+"end": "2019-12-31",
+"bbox": [
+-91.664,
+-5.0,
+-75.217,
+1.438
+]
+},
+{
+"name": "Peru",
+"gwcode": 135,
+"area_km2": 1277674,
+"capital": "Lima",
+"capital_lonlat": [
+-77.05,
+-12.05
+],
+"start": "1886-01-01",
+"end": "1909-07-08",
+"bbox": [
+-81.355,
+-18.343,
+-68.544,
+-1.249
+]
+},
+{
+"name": "Peru",
+"gwcode": 135,
+"area_km2": 1246177,
+"capital": "Lima",
+"capital_lonlat": [
+-77.05,
+-12.05
+],
+"start": "1909-07-09",
+"end": "1922-03-23",
+"bbox": [
+-81.355,
+-18.343,
+-68.676,
+-1.249
+]
+},
+{
+"name": "Peru",
+"gwcode": 135,
+"area_km2": 1204359,
+"capital": "Lima",
+"capital_lonlat": [
+-77.05,
+-12.05
+],
+"start": "1922-03-24",
+"end": "1942-01-28",
+"bbox": [
+-81.355,
+-18.343,
+-68.676,
+-1.806
+]
+},
+{
+"name": "Peru",
+"gwcode": 135,
+"area_km2": 1290854,
+"capital": "Lima",
+"capital_lonlat": [
+-77.05,
+-12.05
+],
+"start": "1942-01-29",
+"end": "2019-12-31",
+"bbox": [
+-81.355,
+-18.343,
+-68.676,
+-0.037
+]
+},
+{
+"name": "Brazil",
+"gwcode": 140,
+"area_km2": 8311908,
+"capital": "Rio de Janeiro",
+"capital_lonlat": [
+-43.1964,
+-22.9083
+],
+"start": "1886-01-01",
+"end": "1903-11-16",
+"bbox": [
+-73.744,
+-33.749,
+-34.793,
+5.273
+]
+},
+{
+"name": "Brazil",
+"gwcode": 140,
+"area_km2": 8437308,
+"capital": "Rio de Janeiro",
+"capital_lonlat": [
+-43.1964,
+-22.9083
+],
+"start": "1903-11-17",
+"end": "1909-07-08",
+"bbox": [
+-73.744,
+-33.749,
+-34.793,
+5.273
+]
+},
+{
+"name": "Brazil",
+"gwcode": 140,
+"area_km2": 8472109,
+"capital": "Rio de Janeiro",
+"capital_lonlat": [
+-43.1964,
+-22.9083
+],
+"start": "1909-07-09",
+"end": "1960-04-20",
+"bbox": [
+-74.005,
+-33.749,
+-34.793,
+5.273
+]
+},
+{
+"name": "Brazil",
+"gwcode": 140,
+"area_km2": 8472109,
+"capital": "Brasilia",
+"capital_lonlat": [
+-47.9,
+-15.8
+],
+"start": "1960-04-21",
+"end": "2019-12-31",
+"bbox": [
+-74.005,
+-33.749,
+-34.793,
+5.273
+]
+},
+{
+"name": "Bolivia",
+"gwcode": 145,
+"area_km2": 1320610,
+"capital": "La Paz",
+"capital_lonlat": [
+-68.15,
+-16.5
+],
+"start": "1886-01-01",
+"end": "1903-11-16",
+"bbox": [
+-73.298,
+-22.901,
+-57.521,
+-7.037
+]
+},
+{
+"name": "Bolivia",
+"gwcode": 145,
+"area_km2": 1195211,
+"capital": "La Paz",
+"capital_lonlat": [
+-68.15,
+-16.5
+],
+"start": "1903-11-17",
+"end": "1909-07-08",
+"bbox": [
+-70.329,
+-22.901,
+-57.521,
+-9.679
+]
+},
+{
+"name": "Bolivia",
+"gwcode": 145,
+"area_km2": 1191908,
+"capital": "La Paz",
+"capital_lonlat": [
+-68.15,
+-16.5
+],
+"start": "1909-07-09",
+"end": "1938-07-20",
+"bbox": [
+-69.656,
+-22.901,
+-57.521,
+-9.679
+]
+},
+{
+"name": "Bolivia",
+"gwcode": 145,
+"area_km2": 1086609,
+"capital": "La Paz",
+"capital_lonlat": [
+-68.15,
+-16.5
+],
+"start": "1938-07-21",
+"end": "2019-12-31",
+"bbox": [
+-69.656,
+-22.901,
+-57.521,
+-9.679
+]
+},
+{
+"name": "Paraguay",
+"gwcode": 150,
+"area_km2": 293507,
+"capital": "Asuncion",
+"capital_lonlat": [
+-57.6667,
+-25.2667
+],
+"start": "1886-01-01",
+"end": "1938-07-20",
+"bbox": [
+-62.363,
+-27.585,
+-54.244,
+-20.838
+]
+},
+{
+"name": "Paraguay",
+"gwcode": 150,
+"area_km2": 398806,
+"capital": "Asuncion",
+"capital_lonlat": [
+-57.6667,
+-25.2667
+],
+"start": "1938-07-21",
+"end": "2019-12-31",
+"bbox": [
+-62.65,
+-27.585,
+-54.244,
+-19.297
+]
+},
+{
+"name": "Chile",
+"gwcode": 155,
+"area_km2": 746277,
+"capital": "Santiago",
+"capital_lonlat": [
+-70.6667,
+-33.45
+],
+"start": "1886-01-01",
+"end": "1899-03-23",
+"bbox": [
+-109.446,
+-55.902,
+-66.421,
+-17.505
+]
+},
+{
+"name": "Chile",
+"gwcode": 155,
+"area_km2": 698984,
+"capital": "Santiago",
+"capital_lonlat": [
+-70.6667,
+-33.45
+],
+"start": "1899-03-24",
+"end": "1902-11-19",
+"bbox": [
+-109.446,
+-55.902,
+-66.421,
+-17.505
+]
+},
+{
+"name": "Chile",
+"gwcode": 155,
+"area_km2": 743665,
+"capital": "Santiago",
+"capital_lonlat": [
+-70.6667,
+-33.45
+],
+"start": "1902-11-20",
+"end": "2019-12-31",
+"bbox": [
+-109.446,
+-55.902,
+-66.421,
+-17.505
+]
+},
+{
+"name": "Argentina",
+"gwcode": 160,
+"area_km2": 2778350,
+"capital": "Buenos Aires",
+"capital_lonlat": [
+-58.6725,
+-34.5875
+],
+"start": "1886-01-01",
+"end": "1899-03-23",
+"bbox": [
+-73.582,
+-55.052,
+-53.65,
+-21.781
+]
+},
+{
+"name": "Argentina",
+"gwcode": 160,
+"area_km2": 2825643,
+"capital": "Buenos Aires",
+"capital_lonlat": [
+-58.6725,
+-34.5875
+],
+"start": "1899-03-24",
+"end": "1902-11-19",
+"bbox": [
+-73.582,
+-55.052,
+-53.65,
+-21.781
+]
+},
+{
+"name": "Argentina",
+"gwcode": 160,
+"area_km2": 2780961,
+"capital": "Buenos Aires",
+"capital_lonlat": [
+-58.6725,
+-34.5875
+],
+"start": "1902-11-20",
+"end": "2019-12-31",
+"bbox": [
+-73.582,
+-55.052,
+-53.65,
+-21.781
+]
+},
+{
+"name": "Uruguay",
+"gwcode": 165,
+"area_km2": 177857,
+"capital": "Montevideo",
+"capital_lonlat": [
+-56.1708,
+-34.8581
+],
+"start": "1886-01-01",
+"end": "2019-12-31",
+"bbox": [
+-58.439,
+-34.944,
+-53.098,
+-30.097
+]
+},
+{
+"name": "United Kingdom",
+"gwcode": 200,
+"area_km2": 313670,
+"capital": "London",
+"capital_lonlat": [
+-0.1167,
+51.5
+],
+"start": "1886-01-01",
+"end": "1921-12-05",
+"bbox": [
+-10.474,
+49.956,
+1.749,
+60.843
+]
+},
+{
+"name": "United Kingdom",
+"gwcode": 200,
+"area_km2": 244091,
+"capital": "London",
+"capital_lonlat": [
+-0.1167,
+51.5
+],
+"start": "1921-12-06",
+"end": "2019-12-31",
+"bbox": [
+-8.172,
+49.956,
+1.749,
+60.843
+]
+},
+{
+"name": "Ireland",
+"gwcode": 205,
+"area_km2": 69579,
+"capital": "Dublin",
+"capital_lonlat": [
+-6.2489,
+53.3331
+],
+"start": "1921-12-06",
+"end": "2019-12-31",
+"bbox": [
+-10.474,
+51.446,
+-6.013,
+55.38
+]
+},
+{
+"name": "Netherlands",
+"gwcode": 210,
+"area_km2": 34938,
+"capital": "Amsterdam",
+"capital_lonlat": [
+4.9167,
+52.35
+],
+"start": "1886-01-01",
+"end": "2019-12-31",
+"bbox": [
+3.371,
+50.754,
+7.211,
+53.466
+]
+},
+{
+"name": "Belgium",
+"gwcode": 211,
+"area_km2": 30641,
+"capital": "Brussels",
+"capital_lonlat": [
+4.3333,
+50.8333
+],
+"start": "1886-01-01",
+"end": "2019-12-31",
+"bbox": [
+2.549,
+49.509,
+6.39,
+51.501
+]
+},
+{
+"name": "Luxembourg",
+"gwcode": 212,
+"area_km2": 2582,
+"capital": "Luxembourg",
+"capital_lonlat": [
+6.13,
+49.6117
+],
+"start": "1886-01-01",
+"end": "2019-12-31",
+"bbox": [
+5.734,
+49.448,
+6.524,
+50.182
+]
+},
+{
+"name": "France",
+"gwcode": 220,
+"area_km2": 532308,
+"capital": "Paris",
+"capital_lonlat": [
+2.3333,
+48.8667
+],
+"start": "1886-01-01",
+"end": "1919-06-27",
+"bbox": [
+-4.79,
+41.365,
+9.562,
+51.093
+]
+},
+{
+"name": "France",
+"gwcode": 220,
+"area_km2": 548042,
+"capital": "Paris",
+"capital_lonlat": [
+2.3333,
+48.8667
+],
+"start": "1919-06-28",
+"end": "2019-12-31",
+"bbox": [
+-4.79,
+41.365,
+9.562,
+51.093
+]
+},
+{
+"name": "Switzerland",
+"gwcode": 225,
+"area_km2": 41497,
+"capital": "Bern",
+"capital_lonlat": [
+7.4667,
+46.9167
+],
+"start": "1886-01-01",
+"end": "2019-12-31",
+"bbox": [
+5.967,
+45.829,
+10.488,
+47.807
+]
+},
+{
+"name": "Spain",
+"gwcode": 230,
+"area_km2": 506124,
+"capital": "Madrid",
+"capital_lonlat": [
+-3.6833,
+40.4
+],
+"start": "1886-01-01",
+"end": "2019-12-31",
+"bbox": [
+-18.17,
+27.638,
+4.316,
+43.764
+]
+},
+{
+"name": "Portugal",
+"gwcode": 235,
+"area_km2": 91872,
+"capital": "Lisbon",
+"capital_lonlat": [
+-9.1333,
+38.7167
+],
+"start": "1886-01-01",
+"end": "2019-12-31",
+"bbox": [
+-31.289,
+32.638,
+-6.19,
+42.151
+]
+},
+{
+"name": "Germany (Prussia)",
+"gwcode": 255,
+"area_km2": 540112,
+"capital": "Berlin",
+"capital_lonlat": [
+13.4,
+52.5167
+],
+"start": "1886-01-01",
+"end": "1919-06-27",
+"bbox": [
+5.755,
+47.275,
+22.867,
+55.455
+]
+},
+{
+"name": "Germany (Prussia)",
+"gwcode": 255,
+"area_km2": 474783,
+"capital": "Berlin",
+"capital_lonlat": [
+13.4,
+52.5167
+],
+"start": "1919-06-28",
+"end": "1920-02-09",
+"bbox": [
+5.865,
+47.275,
+22.867,
+55.455
+]
+},
+{
+"name": "Germany (Prussia)",
+"gwcode": 255,
+"area_km2": 470833,
+"capital": "Berlin",
+"capital_lonlat": [
+13.4,
+52.5167
+],
+"start": "1920-02-10",
+"end": "1938-09-29",
+"bbox": [
+5.865,
+47.275,
+22.867,
+55.287
+]
+},
+{
+"name": "Germany (Prussia)",
+"gwcode": 255,
+"area_km2": 496652,
+"capital": "Berlin",
+"capital_lonlat": [
+13.4,
+52.5167
+],
+"start": "1938-09-30",
+"end": "1945-05-07",
+"bbox": [
+5.865,
+47.275,
+22.867,
+55.287
+]
+},
+{
+"name": "German Federal Republic",
+"gwcode": 260,
+"area_km2": 247663,
+"capital": "Bonn",
+"capital_lonlat": [
+7.1,
+50.7333
+],
+"start": "1945-05-08",
+"end": "1949-09-20",
+"bbox": [
+5.865,
+47.275,
+13.834,
+55.057
+]
+},
+{
+"name": "German Federal Republic",
+"gwcode": 260,
+"area_km2": 247663,
+"capital": "Bonn",
+"capital_lonlat": [
+7.1,
+50.7333
+],
+"start": "1949-09-21",
+"end": "1990-10-02",
+"bbox": [
+5.865,
+47.275,
+13.834,
+55.057
+]
+},
+{
+"name": "German Federal Republic",
+"gwcode": 260,
+"area_km2": 356917,
+"capital": "Berlin",
+"capital_lonlat": [
+13.4,
+52.5167
+],
+"start": "1990-10-03",
+"end": "2019-12-31",
+"bbox": [
+5.865,
+47.275,
+15.034,
+55.057
+]
+},
+{
+"name": "German Democratic Republic",
+"gwcode": 265,
+"area_km2": 109255,
+"capital": "East Berlin",
+"capital_lonlat": [
+13.4027,
+52.5178
+],
+"start": "1945-05-08",
+"end": "1949-10-04",
+"bbox": [
+10.14,
+50.207,
+15.034,
+54.682
+]
+},
+{
+"name": "German Democratic Republic",
+"gwcode": 265,
+"area_km2": 109255,
+"capital": "East Berlin",
+"capital_lonlat": [
+13.4027,
+52.5178
+],
+"start": "1949-10-05",
+"end": "1990-10-02",
+"bbox": [
+10.14,
+50.207,
+15.034,
+54.682
+]
+},
+{
+"name": "Poland",
+"gwcode": 290,
+"area_km2": 130204,
+"capital": "Warsaw",
+"capital_lonlat": [
+21.0,
+52.25
+],
+"start": "1918-11-11",
+"end": "1919-06-27",
+"bbox": [
+17.663,
+50.073,
+24.146,
+54.408
+]
+},
+{
+"name": "Poland",
+"gwcode": 290,
+"area_km2": 177762,
+"capital": "Warsaw",
+"capital_lonlat": [
+21.0,
+52.25
+],
+"start": "1919-06-28",
+"end": "1919-09-09",
+"bbox": [
+15.779,
+49.904,
+24.146,
+54.836
+]
+},
+{
+"name": "Poland",
+"gwcode": 290,
+"area_km2": 256573,
+"capital": "Warsaw",
+"capital_lonlat": [
+21.0,
+52.25
+],
+"start": "1919-09-10",
+"end": "1920-10-06",
+"bbox": [
+15.779,
+47.895,
+26.366,
+54.836
+]
+},
+{
+"name": "Poland",
+"gwcode": 290,
+"area_km2": 284598,
+"capital": "Warsaw",
+"capital_lonlat": [
+21.0,
+52.25
+],
+"start": "1920-10-07",
+"end": "1921-03-17",
+"bbox": [
+15.779,
+47.895,
+27.656,
+55.788
+]
+},
+{
+"name": "Poland",
+"gwcode": 290,
+"area_km2": 388378,
+"capital": "Warsaw",
+"capital_lonlat": [
+21.0,
+52.25
+],
+"start": "1921-03-18",
+"end": "1945-05-07",
+"bbox": [
+15.779,
+47.895,
+28.403,
+55.788
+]
+},
+{
+"name": "Poland",
+"gwcode": 290,
+"area_km2": 311677,
+"capital": "Warsaw",
+"capital_lonlat": [
+21.0,
+52.25
+],
+"start": "1945-05-08",
+"end": "2019-12-31",
+"bbox": [
+14.148,
+49.003,
+24.143,
+54.836
+]
+},
+{
+"name": "Danzig",
+"gwcode": 291,
+"area_km2": 2038,
+"capital": "Danzig",
+"capital_lonlat": [
+18.64,
+54.36
+],
+"start": "1919-06-28",
+"end": "1938-08-31",
+"bbox": [
+18.21,
+53.923,
+19.651,
+54.482
+]
+},
+{
+"name": "Austria-Hungary",
+"gwcode": 300,
+"area_km2": 624184,
+"capital": "Vienna",
+"capital_lonlat": [
+16.3667,
+48.2
+],
+"start": "1886-01-01",
+"end": "1908-10-06",
+"bbox": [
+9.537,
+42.4,
+26.512,
+51.052
+]
+},
+{
+"name": "Austria-Hungary",
+"gwcode": 300,
+"area_km2": 675719,
+"capital": "Vienna",
+"capital_lonlat": [
+16.3667,
+48.2
+],
+"start": "1908-10-07",
+"end": "1918-11-02",
+"bbox": [
+9.537,
+42.4,
+26.512,
+51.052
+]
+},
+{
+"name": "Austria",
+"gwcode": 305,
+"area_km2": 211936,
+"capital": "Vienna",
+"capital_lonlat": [
+16.3667,
+48.2
+],
+"start": "1918-11-03",
+"end": "1919-09-09",
+"bbox": [
+9.537,
+42.4,
+26.366,
+50.784
+]
+},
+{
+"name": "Austria",
+"gwcode": 305,
+"area_km2": 83949,
+"capital": "Vienna",
+"capital_lonlat": [
+16.3667,
+48.2
+],
+"start": "1919-09-10",
+"end": "2019-12-31",
+"bbox": [
+9.537,
+46.407,
+17.174,
+49.019
+]
+},
+{
+"name": "Hungary",
+"gwcode": 310,
+"area_km2": 323100,
+"capital": "Budapest",
+"capital_lonlat": [
+19.0833,
+47.5
+],
+"start": "1918-11-03",
+"end": "1918-11-30",
+"bbox": [
+14.275,
+42.569,
+26.512,
+48.672
+]
+},
+{
+"name": "Hungary",
+"gwcode": 310,
+"area_km2": 270454,
+"capital": "Budapest",
+"capital_lonlat": [
+19.0833,
+47.5
+],
+"start": "1918-12-01",
+"end": "1919-09-09",
+"bbox": [
+14.445,
+44.102,
+26.512,
+48.672
+]
+},
+{
+"name": "Hungary",
+"gwcode": 310,
+"area_km2": 257705,
+"capital": "Budapest",
+"capital_lonlat": [
+19.0833,
+47.5
+],
+"start": "1919-09-10",
+"end": "1920-06-03",
+"bbox": [
+14.445,
+44.102,
+26.468,
+48.576
+]
+},
+{
+"name": "Hungary",
+"gwcode": 310,
+"area_km2": 92991,
+"capital": "Budapest",
+"capital_lonlat": [
+19.0833,
+47.5
+],
+"start": "1920-06-04",
+"end": "1938-11-01",
+"bbox": [
+16.112,
+45.748,
+22.895,
+48.576
+]
+},
+{
+"name": "Hungary",
+"gwcode": 310,
+"area_km2": 108785,
+"capital": "Budapest",
+"capital_lonlat": [
+19.0833,
+47.5
+],
+"start": "1938-11-02",
+"end": "1947-02-09",
+"bbox": [
+16.112,
+45.748,
+22.895,
+48.97
+]
+},
+{
+"name": "Hungary",
+"gwcode": 310,
+"area_km2": 92991,
+"capital": "Budapest",
+"capital_lonlat": [
+19.0833,
+47.5
+],
+"start": "1947-02-10",
+"end": "2019-12-31",
+"bbox": [
+16.112,
+45.748,
+22.895,
+48.576
+]
+},
+{
+"name": "Czechoslovakia",
+"gwcode": 315,
+"area_km2": 140397,
+"capital": "Prague",
+"capital_lonlat": [
+14.4667,
+50.0833
+],
+"start": "1918-11-11",
+"end": "1938-09-29",
+"bbox": [
+12.099,
+47.738,
+24.578,
+51.052
+]
+},
+{
+"name": "Czechoslovakia",
+"gwcode": 315,
+"area_km2": 116616,
+"capital": "Prague",
+"capital_lonlat": [
+14.4667,
+50.0833
+],
+"start": "1938-09-30",
+"end": "1938-11-01",
+"bbox": [
+13.09,
+47.738,
+24.578,
+50.734
+]
+},
+{
+"name": "Czechoslovakia",
+"gwcode": 315,
+"area_km2": 100821,
+"capital": "Prague",
+"capital_lonlat": [
+14.4667,
+50.0833
+],
+"start": "1938-11-02",
+"end": "1945-05-07",
+"bbox": [
+13.09,
+47.904,
+24.578,
+50.734
+]
+},
+{
+"name": "Czechoslovakia",
+"gwcode": 315,
+"area_km2": 111885,
+"capital": "Prague",
+"capital_lonlat": [
+14.4667,
+50.0833
+],
+"start": "1945-05-08",
+"end": "1947-02-09",
+"bbox": [
+12.099,
+48.017,
+22.563,
+51.052
+]
+},
+{
+"name": "Czechoslovakia",
+"gwcode": 315,
+"area_km2": 127680,
+"capital": "Prague",
+"capital_lonlat": [
+14.4667,
+50.0833
+],
+"start": "1947-02-10",
+"end": "1992-12-31",
+"bbox": [
+12.099,
+47.738,
+22.563,
+51.052
+]
+},
+{
+"name": "Czech Republic",
+"gwcode": 316,
+"area_km2": 78752,
+"capital": "Prague",
+"capital_lonlat": [
+14.4667,
+50.0833
+],
+"start": "1993-01-01",
+"end": "2019-12-31",
+"bbox": [
+12.099,
+48.583,
+18.852,
+51.052
+]
+},
+{
+"name": "Slovakia",
+"gwcode": 317,
+"area_km2": 48927,
+"capital": "Bratislava",
+"capital_lonlat": [
+17.1167,
+48.15
+],
+"start": "1993-01-01",
+"end": "2019-12-31",
+"bbox": [
+16.845,
+47.738,
+22.563,
+49.601
+]
+},
+{
+"name": "Italy/Sardinia",
+"gwcode": 325,
+"area_km2": 284653,
+"capital": "Rome",
+"capital_lonlat": [
+12.4833,
+41.9
+],
+"start": "1886-01-01",
+"end": "1919-09-09",
+"bbox": [
+6.63,
+36.65,
+18.514,
+46.691
+]
+},
+{
+"name": "Italy/Sardinia",
+"gwcode": 325,
+"area_km2": 300051,
+"capital": "Rome",
+"capital_lonlat": [
+12.4833,
+41.9
+],
+"start": "1919-09-10",
+"end": "2019-12-31",
+"bbox": [
+6.63,
+36.65,
+18.514,
+47.095
+]
+},
+{
+"name": "Malta",
+"gwcode": 338,
+"area_km2": 292,
+"capital": "Valletta",
+"capital_lonlat": [
+14.5147,
+35.8997
+],
+"start": "1886-01-01",
+"end": "1964-09-20",
+"bbox": [
+14.329,
+35.8,
+14.567,
+35.991
+]
+},
+{
+"name": "Malta",
+"gwcode": 338,
+"area_km2": 292,
+"capital": "Valletta",
+"capital_lonlat": [
+14.5147,
+35.8997
+],
+"start": "1964-09-21",
+"end": "2019-12-31",
+"bbox": [
+14.329,
+35.8,
+14.567,
+35.991
+]
+},
+{
+"name": "Albania",
+"gwcode": 339,
+"area_km2": 28656,
+"capital": "Vlore",
+"capital_lonlat": [
+19.4982,
+40.4774
+],
+"start": "1913-01-01",
+"end": "1914-03-06",
+"bbox": [
+19.289,
+39.645,
+21.053,
+42.66
+]
+},
+{
+"name": "Albania",
+"gwcode": 339,
+"area_km2": 28656,
+"capital": "Durres",
+"capital_lonlat": [
+19.455,
+41.3205
+],
+"start": "1914-03-07",
+"end": "1920-02-10",
+"bbox": [
+19.289,
+39.645,
+21.053,
+42.66
+]
+},
+{
+"name": "Albania",
+"gwcode": 339,
+"area_km2": 28656,
+"capital": "Tirane",
+"capital_lonlat": [
+19.8189,
+41.3275
+],
+"start": "1920-02-11",
+"end": "2019-12-31",
+"bbox": [
+19.289,
+39.645,
+21.053,
+42.66
+]
+},
+{
+"name": "Serbia",
+"gwcode": 340,
+"area_km2": 52534,
+"capital": "Belgrade",
+"capital_lonlat": [
+20.4681,
+44.8186
+],
+"start": "1886-01-01",
+"end": "1913-08-09",
+"bbox": [
+19.104,
+42.403,
+22.997,
+44.941
+]
+},
+{
+"name": "Serbia",
+"gwcode": 340,
+"area_km2": 90640,
+"capital": "Belgrade",
+"capital_lonlat": [
+20.4681,
+44.8186
+],
+"start": "1913-08-10",
+"end": "1915-10-01",
+"bbox": [
+19.104,
+40.856,
+23.031,
+44.941
+]
+},
+{
+"name": "Serbia",
+"gwcode": 340,
+"area_km2": 90640,
+"capital": "Belgrade",
+"capital_lonlat": [
+20.4681,
+44.8186
+],
+"start": "1915-10-02",
+"end": "1918-11-30",
+"bbox": [
+19.104,
+40.856,
+23.031,
+44.941
+]
+},
+{
+"name": "Serbia",
+"gwcode": 340,
+"area_km2": 87921,
+"capital": "Belgrade",
+"capital_lonlat": [
+20.4681,
+44.8186
+],
+"start": "2006-06-06",
+"end": "2008-02-16",
+"bbox": [
+18.813,
+41.856,
+22.997,
+46.181
+]
+},
+{
+"name": "Serbia",
+"gwcode": 340,
+"area_km2": 77183,
+"capital": "Belgrade",
+"capital_lonlat": [
+20.4681,
+44.8186
+],
+"start": "2008-02-17",
+"end": "2019-12-31",
+"bbox": [
+18.813,
+42.232,
+22.997,
+46.181
+]
+},
+{
+"name": "Montenegro",
+"gwcode": 341,
+"area_km2": 9950,
+"capital": "Cetinje",
+"capital_lonlat": [
+18.9116,
+42.3931
+],
+"start": "1886-01-01",
+"end": "1913-08-09",
+"bbox": [
+18.453,
+41.849,
+19.961,
+43.357
+]
+},
+{
+"name": "Montenegro",
+"gwcode": 341,
+"area_km2": 15907,
+"capital": "Cetinje",
+"capital_lonlat": [
+18.9116,
+42.3931
+],
+"start": "1913-08-10",
+"end": "1915-07-01",
+"bbox": [
+18.453,
+41.849,
+20.68,
+43.556
+]
+},
+{
+"name": "Montenegro",
+"gwcode": 341,
+"area_km2": 15907,
+"capital": "Cetinje",
+"capital_lonlat": [
+18.9116,
+42.3931
+],
+"start": "1915-07-02",
+"end": "1918-11-30",
+"bbox": [
+18.453,
+41.849,
+20.68,
+43.556
+]
+},
+{
+"name": "Montenegro",
+"gwcode": 341,
+"area_km2": 14010,
+"capital": "Podgorica",
+"capital_lonlat": [
+19.2636,
+42.4411
+],
+"start": "2006-06-12",
+"end": "2019-12-31",
+"bbox": [
+18.453,
+41.849,
+20.363,
+43.556
+]
+},
+{
+"name": "Macedonia (FYROM/North Macedonia)",
+"gwcode": 343,
+"area_km2": 25461,
+"capital": "Skopje",
+"capital_lonlat": [
+21.428,
+41.9973
+],
+"start": "1991-11-20",
+"end": "2019-12-31",
+"bbox": [
+20.459,
+40.856,
+23.031,
+42.359
+]
+},
+{
+"name": "Croatia",
+"gwcode": 344,
+"area_km2": 55834,
+"capital": "Zagreb",
+"capital_lonlat": [
+15.9819,
+45.815
+],
+"start": "1992-04-27",
+"end": "2019-12-31",
+"bbox": [
+13.505,
+42.4,
+19.425,
+46.536
+]
+},
+{
+"name": "Yugoslavia",
+"gwcode": 345,
+"area_km2": 157994,
+"capital": "Belgrade",
+"capital_lonlat": [
+20.4681,
+44.8186
+],
+"start": "1918-12-01",
+"end": "1919-09-09",
+"bbox": [
+15.741,
+40.856,
+23.031,
+45.266
+]
+},
+{
+"name": "Yugoslavia",
+"gwcode": 345,
+"area_km2": 191964,
+"capital": "Belgrade",
+"capital_lonlat": [
+20.4681,
+44.8186
+],
+"start": "1919-09-10",
+"end": "1920-06-03",
+"bbox": [
+13.383,
+40.856,
+23.031,
+46.755
+]
+},
+{
+"name": "Yugoslavia",
+"gwcode": 345,
+"area_km2": 255186,
+"capital": "Belgrade",
+"capital_lonlat": [
+20.4681,
+44.8186
+],
+"start": "1920-06-04",
+"end": "1991-11-19",
+"bbox": [
+13.383,
+40.856,
+23.031,
+46.876
+]
+},
+{
+"name": "Yugoslavia",
+"gwcode": 345,
+"area_km2": 229725,
+"capital": "Belgrade",
+"capital_lonlat": [
+20.4681,
+44.8186
+],
+"start": "1991-11-20",
+"end": "1992-04-26",
+"bbox": [
+13.383,
+41.849,
+22.997,
+46.876
+]
+},
+{
+"name": "Yugoslavia",
+"gwcode": 345,
+"area_km2": 101930,
+"capital": "Belgrade",
+"capital_lonlat": [
+20.4681,
+44.8186
+],
+"start": "1992-04-27",
+"end": "2006-06-02",
+"bbox": [
+18.453,
+41.849,
+22.997,
+46.181
+]
+},
+{
+"name": "Bosnia-Herzegovina",
+"gwcode": 346,
+"area_km2": 51535,
+"capital": "Sarajevo",
+"capital_lonlat": [
+18.3833,
+43.85
+],
+"start": "1992-04-27",
+"end": "2019-12-31",
+"bbox": [
+15.741,
+42.569,
+19.62,
+45.266
+]
+},
+{
+"name": "Kosovo",
+"gwcode": 347,
+"area_km2": 10737,
+"capital": "Pristina",
+"capital_lonlat": [
+21.1667,
+42.6667
+],
+"start": "2008-02-20",
+"end": "2019-12-31",
+"bbox": [
+20.042,
+41.856,
+21.77,
+43.273
+]
+},
+{
+"name": "Slovenia",
+"gwcode": 349,
+"area_km2": 20427,
+"capital": "Ljubljana",
+"capital_lonlat": [
+14.5144,
+46.0553
+],
+"start": "1992-04-27",
+"end": "2019-12-31",
+"bbox": [
+13.383,
+45.426,
+16.6,
+46.876
+]
+},
+{
+"name": "Greece",
+"gwcode": 350,
+"area_km2": 63754,
+"capital": "Athens",
+"capital_lonlat": [
+23.7333,
+37.9833
+],
+"start": "1886-01-01",
+"end": "1913-08-09",
+"bbox": [
+19.641,
+36.141,
+25.6,
+39.975
+]
+},
+{
+"name": "Greece",
+"gwcode": 350,
+"area_km2": 121697,
+"capital": "Athens",
+"capital_lonlat": [
+23.7333,
+37.9833
+],
+"start": "1913-08-10",
+"end": "1919-11-26",
+"bbox": [
+19.641,
+34.931,
+28.236,
+41.57
+]
+},
+{
+"name": "Greece",
+"gwcode": 350,
+"area_km2": 129913,
+"capital": "Athens",
+"capital_lonlat": [
+23.7333,
+37.9833
+],
+"start": "1919-11-27",
+"end": "2019-12-31",
+"bbox": [
+19.641,
+34.931,
+28.236,
+41.748
+]
+},
+{
+"name": "Cyprus",
+"gwcode": 352,
+"area_km2": 9128,
+"capital": "Nicosia",
+"capital_lonlat": [
+33.3667,
+35.1667
+],
+"start": "1914-11-05",
+"end": "1960-08-15",
+"bbox": [
+32.27,
+34.641,
+34.586,
+35.689
+]
+},
+{
+"name": "Cyprus",
+"gwcode": 352,
+"area_km2": 9128,
+"capital": "Nicosia",
+"capital_lonlat": [
+33.3667,
+35.1667
+],
+"start": "1960-08-16",
+"end": "2019-12-31",
+"bbox": [
+32.27,
+34.641,
+34.586,
+35.689
+]
+},
+{
+"name": "Bulgaria",
+"gwcode": 355,
+"area_km2": 93162,
+"capital": "Sofia",
+"capital_lonlat": [
+23.3167,
+42.6833
+],
+"start": "1886-01-01",
+"end": "1913-08-09",
+"bbox": [
+22.367,
+41.643,
+28.605,
+44.221
+]
+},
+{
+"name": "Bulgaria",
+"gwcode": 355,
+"area_km2": 111549,
+"capital": "Sofia",
+"capital_lonlat": [
+23.3167,
+42.6833
+],
+"start": "1913-08-10",
+"end": "1918-05-06",
+"bbox": [
+22.365,
+40.735,
+28.085,
+44.221
+]
+},
+{
+"name": "Bulgaria",
+"gwcode": 355,
+"area_km2": 119236,
+"capital": "Sofia",
+"capital_lonlat": [
+23.3167,
+42.6833
+],
+"start": "1918-05-07",
+"end": "1919-11-26",
+"bbox": [
+22.365,
+40.735,
+28.605,
+44.221
+]
+},
+{
+"name": "Bulgaria",
+"gwcode": 355,
+"area_km2": 103333,
+"capital": "Sofia",
+"capital_lonlat": [
+23.3167,
+42.6833
+],
+"start": "1919-11-27",
+"end": "1940-09-06",
+"bbox": [
+22.365,
+41.243,
+28.085,
+44.221
+]
+},
+{
+"name": "Bulgaria",
+"gwcode": 355,
+"area_km2": 111020,
+"capital": "Sofia",
+"capital_lonlat": [
+23.3167,
+42.6833
+],
+"start": "1940-09-07",
+"end": "2019-12-31",
+"bbox": [
+22.365,
+41.243,
+28.605,
+44.221
+]
+},
+{
+"name": "Moldova",
+"gwcode": 359,
+"area_km2": 33682,
+"capital": "Chisinau",
+"capital_lonlat": [
+28.8575,
+47.0055
+],
+"start": "1991-08-25",
+"end": "2019-12-31",
+"bbox": [
+26.636,
+45.456,
+30.13,
+48.468
+]
+},
+{
+"name": "Rumania",
+"gwcode": 360,
+"area_km2": 128499,
+"capital": "Bucharest",
+"capital_lonlat": [
+26.1,
+44.4333
+],
+"start": "1886-01-01",
+"end": "1913-08-09",
+"bbox": [
+22.46,
+43.623,
+29.672,
+48.265
+]
+},
+{
+"name": "Rumania",
+"gwcode": 360,
+"area_km2": 136186,
+"capital": "Bucharest",
+"capital_lonlat": [
+26.1,
+44.4333
+],
+"start": "1913-08-10",
+"end": "1916-12-05",
+"bbox": [
+22.46,
+43.357,
+29.672,
+48.265
+]
+},
+{
+"name": "Rumania",
+"gwcode": 360,
+"area_km2": 136186,
+"capital": "Iasi",
+"capital_lonlat": [
+27.5749,
+47.1683
+],
+"start": "1916-12-06",
+"end": "1918-05-06",
+"bbox": [
+22.46,
+43.357,
+29.672,
+48.265
+]
+},
+{
+"name": "Rumania",
+"gwcode": 360,
+"area_km2": 128499,
+"capital": "Iasi",
+"capital_lonlat": [
+27.5749,
+47.1683
+],
+"start": "1918-05-07",
+"end": "1918-10-31",
+"bbox": [
+22.46,
+43.623,
+29.672,
+48.265
+]
+},
+{
+"name": "Rumania",
+"gwcode": 360,
+"area_km2": 128499,
+"capital": "Bukarest",
+"capital_lonlat": [
+26.1,
+44.4333
+],
+"start": "1918-11-01",
+"end": "1919-09-09",
+"bbox": [
+22.46,
+43.623,
+29.672,
+48.265
+]
+},
+{
+"name": "Rumania",
+"gwcode": 360,
+"area_km2": 141248,
+"capital": "Bukarest",
+"capital_lonlat": [
+26.1,
+44.4333
+],
+"start": "1919-09-10",
+"end": "1919-11-26",
+"bbox": [
+22.46,
+43.623,
+29.672,
+48.672
+]
+},
+{
+"name": "Rumania",
+"gwcode": 360,
+"area_km2": 148935,
+"capital": "Bukarest",
+"capital_lonlat": [
+26.1,
+44.4333
+],
+"start": "1919-11-27",
+"end": "1920-06-03",
+"bbox": [
+22.46,
+43.357,
+29.672,
+48.672
+]
+},
+{
+"name": "Rumania",
+"gwcode": 360,
+"area_km2": 251720,
+"capital": "Bukarest",
+"capital_lonlat": [
+26.1,
+44.4333
+],
+"start": "1920-06-04",
+"end": "1920-10-27",
+"bbox": [
+20.26,
+43.357,
+29.672,
+48.672
+]
+},
+{
+"name": "Rumania",
+"gwcode": 360,
+"area_km2": 296086,
+"capital": "Bukarest",
+"capital_lonlat": [
+26.1,
+44.4333
+],
+"start": "1920-10-28",
+"end": "1940-06-27",
+"bbox": [
+20.26,
+43.357,
+30.509,
+48.672
+]
+},
+{
+"name": "Rumania",
+"gwcode": 360,
+"area_km2": 245067,
+"capital": "Bukarest",
+"capital_lonlat": [
+26.1,
+44.4333
+],
+"start": "1940-06-28",
+"end": "1940-09-06",
+"bbox": [
+20.26,
+43.357,
+29.672,
+48.265
+]
+},
+{
+"name": "Rumania",
+"gwcode": 360,
+"area_km2": 237379,
+"capital": "Bukarest",
+"capital_lonlat": [
+26.1,
+44.4333
+],
+"start": "1940-09-07",
+"end": "2019-12-31",
+"bbox": [
+20.26,
+43.623,
+29.672,
+48.265
+]
+},
+{
+"name": "Russia (Soviet Union)",
+"gwcode": 365,
+"area_km2": 22016250,
+"capital": "Saint Petersburg (Petrograd)",
+"capital_lonlat": [
+30.316,
+59.939
+],
+"start": "1886-01-01",
+"end": "1905-09-04",
+"bbox": [
+-180.0,
+35.146,
+180.0,
+77.732
+]
+},
+{
+"name": "Russia (Soviet Union)",
+"gwcode": 365,
+"area_km2": 21984144,
+"capital": "Saint Petersburg (Petrograd)",
+"capital_lonlat": [
+30.316,
+59.939
+],
+"start": "1905-09-05",
+"end": "1914-04-16",
+"bbox": [
+-180.0,
+35.146,
+180.0,
+77.732
+]
+},
+{
+"name": "Russia (Soviet Union)",
+"gwcode": 365,
+"area_km2": 22149198,
+"capital": "Saint Petersburg (Petrograd)",
+"capital_lonlat": [
+30.316,
+59.939
+],
+"start": "1914-04-17",
+"end": "1917-12-05",
+"bbox": [
+-180.0,
+35.146,
+180.0,
+77.732
+]
+},
+{
+"name": "Russia (Soviet Union)",
+"gwcode": 365,
+"area_km2": 21760440,
+"capital": "Saint Petersburg (Petrograd)",
+"capital_lonlat": [
+30.316,
+59.939
+],
+"start": "1917-12-06",
+"end": "1918-02-15",
+"bbox": [
+-180.0,
+35.146,
+180.0,
+77.732
+]
+},
+{
+"name": "Russia (Soviet Union)",
+"gwcode": 365,
+"area_km2": 21676558,
+"capital": "Saint Petersburg (Petrograd)",
+"capital_lonlat": [
+30.316,
+59.939
+],
+"start": "1918-02-16",
+"end": "1918-03-02",
+"bbox": [
+-180.0,
+35.146,
+180.0,
+77.732
+]
+},
+{
+"name": "Russia (Soviet Union)",
+"gwcode": 365,
+"area_km2": 21650558,
+"capital": "Saint Petersburg (Petrograd)",
+"capital_lonlat": [
+30.316,
+59.939
+],
+"start": "1918-03-03",
+"end": "1918-03-10",
+"bbox": [
+-180.0,
+35.146,
+180.0,
+77.732
+]
+},
+{
+"name": "Russia (Soviet Union)",
+"gwcode": 365,
+"area_km2": 21650558,
+"capital": "Moscow",
+"capital_lonlat": [
+37.6155,
+55.7522
+],
+"start": "1918-03-11",
+"end": "1918-11-10",
+"bbox": [
+-180.0,
+35.146,
+180.0,
+77.732
+]
+},
+{
+"name": "Russia (Soviet Union)",
+"gwcode": 365,
+"area_km2": 21405092,
+"capital": "Moscow",
+"capital_lonlat": [
+37.6155,
+55.7522
+],
+"start": "1918-11-11",
+"end": "1920-02-01",
+"bbox": [
+-180.0,
+35.146,
+180.0,
+77.732
+]
+},
+{
+"name": "Russia (Soviet Union)",
+"gwcode": 365,
+"area_km2": 21506692,
+"capital": "Moscow",
+"capital_lonlat": [
+37.6155,
+55.7522
+],
+"start": "1920-02-02",
+"end": "1920-09-01",
+"bbox": [
+-180.0,
+35.146,
+180.0,
+77.732
+]
+},
+{
+"name": "Russia (Soviet Union)",
+"gwcode": 365,
+"area_km2": 21700808,
+"capital": "Moscow",
+"capital_lonlat": [
+37.6155,
+55.7522
+],
+"start": "1920-09-02",
+"end": "1920-10-27",
+"bbox": [
+-180.0,
+35.146,
+180.0,
+77.732
+]
+},
+{
+"name": "Russia (Soviet Union)",
+"gwcode": 365,
+"area_km2": 21656440,
+"capital": "Moscow",
+"capital_lonlat": [
+37.6155,
+55.7522
+],
+"start": "1920-10-28",
+"end": "1921-03-17",
+"bbox": [
+-180.0,
+35.146,
+180.0,
+77.732
+]
+},
+{
+"name": "Russia (Soviet Union)",
+"gwcode": 365,
+"area_km2": 21552660,
+"capital": "Moscow",
+"capital_lonlat": [
+37.6155,
+55.7522
+],
+"start": "1921-03-18",
+"end": "1940-03-11",
+"bbox": [
+-180.0,
+35.146,
+180.0,
+77.732
+]
+},
+{
+"name": "Russia (Soviet Union)",
+"gwcode": 365,
+"area_km2": 21606338,
+"capital": "Moscow",
+"capital_lonlat": [
+37.6155,
+55.7522
+],
+"start": "1940-03-12",
+"end": "1940-06-01",
+"bbox": [
+-180.0,
+35.146,
+180.0,
+77.732
+]
+},
+{
+"name": "Russia (Soviet Union)",
+"gwcode": 365,
+"area_km2": 21777456,
+"capital": "Moscow",
+"capital_lonlat": [
+37.6155,
+55.7522
+],
+"start": "1940-06-02",
+"end": "1940-06-27",
+"bbox": [
+-180.0,
+35.146,
+180.0,
+77.732
+]
+},
+{
+"name": "Russia (Soviet Union)",
+"gwcode": 365,
+"area_km2": 21828476,
+"capital": "Moscow",
+"capital_lonlat": [
+37.6155,
+55.7522
+],
+"start": "1940-06-28",
+"end": "1945-05-07",
+"bbox": [
+-180.0,
+35.146,
+180.0,
+77.732
+]
+},
+{
+"name": "Russia (Soviet Union)",
+"gwcode": 365,
+"area_km2": 22033848,
+"capital": "Moscow",
+"capital_lonlat": [
+37.6155,
+55.7522
+],
+"start": "1945-05-08",
+"end": "1945-08-14",
+"bbox": [
+-180.0,
+35.146,
+180.0,
+77.732
+]
+},
+{
+"name": "Russia (Soviet Union)",
+"gwcode": 365,
+"area_km2": 22065956,
+"capital": "Moscow",
+"capital_lonlat": [
+37.6155,
+55.7522
+],
+"start": "1945-08-15",
+"end": "1991-08-24",
+"bbox": [
+-180.0,
+35.146,
+180.0,
+77.732
+]
+},
+{
+"name": "Russia (Soviet Union)",
+"gwcode": 365,
+"area_km2": 21824562,
+"capital": "Moscow",
+"capital_lonlat": [
+37.6155,
+55.7522
+],
+"start": "1991-08-25",
+"end": "1991-08-31",
+"bbox": [
+-180.0,
+35.146,
+180.0,
+77.732
+]
+},
+{
+"name": "Russia (Soviet Union)",
+"gwcode": 365,
+"area_km2": 21178320,
+"capital": "Moscow",
+"capital_lonlat": [
+37.6155,
+55.7522
+],
+"start": "1991-09-01",
+"end": "1991-09-05",
+"bbox": [
+-180.0,
+35.146,
+180.0,
+77.732
+]
+},
+{
+"name": "Russia (Soviet Union)",
+"gwcode": 365,
+"area_km2": 20790128,
+"capital": "Moscow",
+"capital_lonlat": [
+37.6155,
+55.7522
+],
+"start": "1991-09-06",
+"end": "1991-10-26",
+"bbox": [
+-180.0,
+35.146,
+180.0,
+77.732
+]
+},
+{
+"name": "Russia (Soviet Union)",
+"gwcode": 365,
+"area_km2": 20317882,
+"capital": "Moscow",
+"capital_lonlat": [
+37.6155,
+55.7522
+],
+"start": "1991-10-27",
+"end": "1991-11-30",
+"bbox": [
+-180.0,
+38.389,
+180.0,
+77.732
+]
+},
+{
+"name": "Russia (Soviet Union)",
+"gwcode": 365,
+"area_km2": 19721124,
+"capital": "Moscow",
+"capital_lonlat": [
+37.6155,
+55.7522
+],
+"start": "1991-12-01",
+"end": "1991-12-20",
+"bbox": [
+-180.0,
+38.389,
+180.0,
+77.732
+]
+},
+{
+"name": "Russia (Soviet Union)",
+"gwcode": 365,
+"area_km2": 16882562,
+"capital": "Moscow",
+"capital_lonlat": [
+37.6155,
+55.7522
+],
+"start": "1991-12-21",
+"end": "2014-03-17",
+"bbox": [
+-180.0,
+41.197,
+180.0,
+77.732
+]
+},
+{
+"name": "Russia (Soviet Union)",
+"gwcode": 365,
+"area_km2": 16908398,
+"capital": "Moscow",
+"capital_lonlat": [
+37.6155,
+55.7522
+],
+"start": "2014-03-18",
+"end": "2019-12-31",
+"bbox": [
+-180.0,
+41.197,
+180.0,
+77.732
+]
+},
+{
+"name": "Estonia",
+"gwcode": 366,
+"area_km2": 49295,
+"capital": "Tallinn",
+"capital_lonlat": [
+24.7281,
+59.4339
+],
+"start": "1918-11-11",
+"end": "1940-06-01",
+"bbox": [
+21.837,
+57.418,
+28.53,
+59.665
+]
+},
+{
+"name": "Estonia",
+"gwcode": 366,
+"area_km2": 45911,
+"capital": "Tallinn",
+"capital_lonlat": [
+24.7281,
+59.4339
+],
+"start": "1991-09-06",
+"end": "2019-12-31",
+"bbox": [
+21.837,
+57.523,
+28.194,
+59.665
+]
+},
+{
+"name": "Latvia",
+"gwcode": 367,
+"area_km2": 65966,
+"capital": "Riga",
+"capital_lonlat": [
+24.1333,
+56.9667
+],
+"start": "1918-11-18",
+"end": "1940-06-01",
+"bbox": [
+20.969,
+55.683,
+28.236,
+58.083
+]
+},
+{
+"name": "Latvia",
+"gwcode": 367,
+"area_km2": 64644,
+"capital": "Riga",
+"capital_lonlat": [
+24.1333,
+56.9667
+],
+"start": "1991-09-06",
+"end": "2019-12-31",
+"bbox": [
+20.969,
+55.676,
+28.236,
+58.083
+]
+},
+{
+"name": "Lithuania",
+"gwcode": 368,
+"area_km2": 83882,
+"capital": "Vilnius",
+"capital_lonlat": [
+25.3167,
+54.6833
+],
+"start": "1918-02-16",
+"end": "1920-10-06",
+"bbox": [
+20.943,
+53.412,
+27.656,
+56.45
+]
+},
+{
+"name": "Lithuania",
+"gwcode": 368,
+"area_km2": 55858,
+"capital": "Vilnius",
+"capital_lonlat": [
+25.3167,
+54.6833
+],
+"start": "1920-10-07",
+"end": "1922-04-17",
+"bbox": [
+20.943,
+53.924,
+26.506,
+56.45
+]
+},
+{
+"name": "Lithuania",
+"gwcode": 368,
+"area_km2": 55858,
+"capital": "Kaunas",
+"capital_lonlat": [
+23.88,
+54.9504
+],
+"start": "1922-04-18",
+"end": "1939-09-30",
+"bbox": [
+20.943,
+53.924,
+26.506,
+56.45
+]
+},
+{
+"name": "Lithuania",
+"gwcode": 368,
+"area_km2": 55858,
+"capital": "Kaunas",
+"capital_lonlat": [
+23.88,
+54.9504
+],
+"start": "1939-10-01",
+"end": "1940-06-01",
+"bbox": [
+20.943,
+53.924,
+26.506,
+56.45
+]
+},
+{
+"name": "Lithuania",
+"gwcode": 368,
+"area_km2": 65024,
+"capital": "Vilnius",
+"capital_lonlat": [
+25.3167,
+54.6833
+],
+"start": "1991-09-06",
+"end": "2019-12-31",
+"bbox": [
+20.943,
+53.89,
+26.813,
+56.45
+]
+},
+{
+"name": "Ukraine",
+"gwcode": 369,
+"area_km2": 597503,
+"capital": "Kiev",
+"capital_lonlat": [
+30.5167,
+50.4333
+],
+"start": "1991-12-26",
+"end": "2014-03-17",
+"bbox": [
+22.151,
+44.379,
+40.179,
+52.379
+]
+},
+{
+"name": "Ukraine",
+"gwcode": 369,
+"area_km2": 571667,
+"capital": "Kiev",
+"capital_lonlat": [
+30.5167,
+50.4333
+],
+"start": "2014-03-18",
+"end": "2019-12-31",
+"bbox": [
+22.151,
+45.211,
+40.179,
+52.379
+]
+},
+{
+"name": "Belarus (Byelorussia)",
+"gwcode": 370,
+"area_km2": 207712,
+"capital": "Minsk",
+"capital_lonlat": [
+27.5667,
+53.9
+],
+"start": "1991-08-25",
+"end": "2019-12-31",
+"bbox": [
+23.165,
+51.252,
+32.74,
+56.167
+]
+},
+{
+"name": "Armenia",
+"gwcode": 371,
+"area_km2": 29664,
+"capital": "Yerevan",
+"capital_lonlat": [
+44.5136,
+40.1811
+],
+"start": "1991-12-26",
+"end": "2019-12-31",
+"bbox": [
+43.454,
+38.843,
+46.621,
+41.297
+]
+},
+{
+"name": "Georgia",
+"gwcode": 372,
+"area_km2": 69957,
+"capital": "T'bilisi",
+"capital_lonlat": [
+44.7908,
+41.725
+],
+"start": "1991-09-06",
+"end": "2019-12-31",
+"bbox": [
+40.003,
+41.048,
+46.711,
+43.585
+]
+},
+{
+"name": "Azerbaijan",
+"gwcode": 373,
+"area_km2": 85951,
+"capital": "Baku",
+"capital_lonlat": [
+49.8822,
+40.3953
+],
+"start": "1991-12-26",
+"end": "2019-12-31",
+"bbox": [
+44.787,
+38.389,
+50.375,
+41.9
+]
+},
+{
+"name": "Finland",
+"gwcode": 375,
+"area_km2": 388757,
+"capital": "Helsinki",
+"capital_lonlat": [
+24.9342,
+60.1756
+],
+"start": "1917-12-06",
+"end": "1940-03-11",
+"bbox": [
+19.511,
+59.807,
+32.833,
+70.089
+]
+},
+{
+"name": "Finland",
+"gwcode": 375,
+"area_km2": 335248,
+"capital": "Helsinki",
+"capital_lonlat": [
+24.9342,
+60.1756
+],
+"start": "1940-03-12",
+"end": "2019-12-31",
+"bbox": [
+19.511,
+59.807,
+31.582,
+70.089
+]
+},
+{
+"name": "Sweden",
+"gwcode": 380,
+"area_km2": 766624,
+"capital": "Stockholm",
+"capital_lonlat": [
+18.0745,
+59.3399
+],
+"start": "1886-01-01",
+"end": "1905-08-25",
+"bbox": [
+4.79,
+55.339,
+31.074,
+71.155
+]
+},
+{
+"name": "Sweden",
+"gwcode": 380,
+"area_km2": 445983,
+"capital": "Stockholm",
+"capital_lonlat": [
+18.0745,
+59.3399
+],
+"start": "1905-08-26",
+"end": "2019-12-31",
+"bbox": [
+11.113,
+55.339,
+24.167,
+69.061
+]
+},
+{
+"name": "Norway",
+"gwcode": 385,
+"area_km2": 320641,
+"capital": "Oslo",
+"capital_lonlat": [
+10.7522,
+59.9139
+],
+"start": "1905-08-26",
+"end": "2019-12-31",
+"bbox": [
+4.79,
+57.988,
+31.074,
+71.155
+]
+},
+{
+"name": "Denmark",
+"gwcode": 390,
+"area_km2": 38680,
+"capital": "Copenhagen",
+"capital_lonlat": [
+12.567,
+55.677
+],
+"start": "1886-01-01",
+"end": "1920-02-09",
+"bbox": [
+8.093,
+54.566,
+15.149,
+57.746
+]
+},
+{
+"name": "Denmark",
+"gwcode": 390,
+"area_km2": 42630,
+"capital": "Copenhagen",
+"capital_lonlat": [
+12.567,
+55.677
+],
+"start": "1920-02-10",
+"end": "2019-12-31",
+"bbox": [
+8.093,
+54.566,
+15.149,
+57.746
+]
+},
+{
+"name": "Iceland",
+"gwcode": 395,
+"area_km2": 102889,
+"capital": "Reykjavik",
+"capital_lonlat": [
+-21.95,
+64.15
+],
+"start": "1886-01-01",
+"end": "1918-11-30",
+"bbox": [
+-24.538,
+63.39,
+-13.499,
+66.536
+]
+},
+{
+"name": "Iceland",
+"gwcode": 395,
+"area_km2": 102889,
+"capital": "Reykjavik",
+"capital_lonlat": [
+-21.95,
+64.15
+],
+"start": "1918-12-01",
+"end": "1942-04-21",
+"bbox": [
+-24.538,
+63.39,
+-13.499,
+66.536
+]
+},
+{
+"name": "Iceland",
+"gwcode": 395,
+"area_km2": 102889,
+"capital": "Reykjavik",
+"capital_lonlat": [
+-21.95,
+64.15
+],
+"start": "1942-04-22",
+"end": "1944-06-16",
+"bbox": [
+-24.538,
+63.39,
+-13.499,
+66.536
+]
+},
+{
+"name": "Iceland",
+"gwcode": 395,
+"area_km2": 102889,
+"capital": "Reykjavik",
+"capital_lonlat": [
+-21.95,
+64.15
+],
+"start": "1944-06-17",
+"end": "2019-12-31",
+"bbox": [
+-24.538,
+63.39,
+-13.499,
+66.536
+]
+},
+{
+"name": "Cape Verde",
+"gwcode": 402,
+"area_km2": 3997,
+"capital": "Praia",
+"capital_lonlat": [
+-23.5167,
+14.9167
+],
+"start": "1886-01-01",
+"end": "1975-07-04",
+"bbox": [
+-25.36,
+14.811,
+-22.666,
+17.192
+]
+},
+{
+"name": "Cape Verde",
+"gwcode": 402,
+"area_km2": 3997,
+"capital": "Praia",
+"capital_lonlat": [
+-23.5167,
+14.9167
+],
+"start": "1975-07-05",
+"end": "2019-12-31",
+"bbox": [
+-25.36,
+14.811,
+-22.666,
+17.192
+]
+},
+{
+"name": "Guinea-Bissau",
+"gwcode": 404,
+"area_km2": 33242,
+"capital": "Bolama",
+"capital_lonlat": [
+-15.4828,
+11.583
+],
+"start": "1886-01-01",
+"end": "1886-05-11",
+"bbox": [
+-16.722,
+10.925,
+-13.644,
+12.685
+]
+},
+{
+"name": "Guinea-Bissau",
+"gwcode": 404,
+"area_km2": 33242,
+"capital": "Bolama",
+"capital_lonlat": [
+-15.4828,
+11.583
+],
+"start": "1886-05-12",
+"end": "1942-06-30",
+"bbox": [
+-16.722,
+10.925,
+-13.644,
+12.685
+]
+},
+{
+"name": "Guinea-Bissau",
+"gwcode": 404,
+"area_km2": 33242,
+"capital": "Bissau",
+"capital_lonlat": [
+-15.58,
+11.8588
+],
+"start": "1942-07-01",
+"end": "1974-09-09",
+"bbox": [
+-16.722,
+10.925,
+-13.644,
+12.685
+]
+},
+{
+"name": "Guinea-Bissau",
+"gwcode": 404,
+"area_km2": 33242,
+"capital": "Bissau",
+"capital_lonlat": [
+-15.58,
+11.8588
+],
+"start": "1974-09-10",
+"end": "2019-12-31",
+"bbox": [
+-16.722,
+10.925,
+-13.644,
+12.685
+]
+},
+{
+"name": "Equatorial Guinea",
+"gwcode": 411,
+"area_km2": 26921,
+"capital": "Malabo",
+"capital_lonlat": [
+8.7371,
+3.7504
+],
+"start": "1886-01-01",
+"end": "1900-06-26",
+"bbox": [
+5.602,
+-1.46,
+11.354,
+3.763
+]
+},
+{
+"name": "Equatorial Guinea",
+"gwcode": 411,
+"area_km2": 26921,
+"capital": "Malabo",
+"capital_lonlat": [
+8.7371,
+3.7504
+],
+"start": "1900-06-27",
+"end": "1968-10-11",
+"bbox": [
+5.602,
+-1.46,
+11.354,
+3.763
+]
+},
+{
+"name": "Equatorial Guinea",
+"gwcode": 411,
+"area_km2": 26921,
+"capital": "Malabo",
+"capital_lonlat": [
+8.7371,
+3.7504
+],
+"start": "1968-10-12",
+"end": "2019-12-31",
+"bbox": [
+5.602,
+-1.46,
+11.354,
+3.763
+]
+},
+{
+"name": "Gambia",
+"gwcode": 420,
+"area_km2": 10722,
+"capital": "Banjul",
+"capital_lonlat": [
+-16.5917,
+13.4539
+],
+"start": "1889-08-10",
+"end": "1965-02-17",
+"bbox": [
+-16.822,
+13.055,
+-13.799,
+13.826
+]
+},
+{
+"name": "Gambia",
+"gwcode": 420,
+"area_km2": 10722,
+"capital": "Banjul",
+"capital_lonlat": [
+-16.5917,
+13.4539
+],
+"start": "1965-02-18",
+"end": "2019-12-31",
+"bbox": [
+-16.822,
+13.055,
+-13.799,
+13.826
+]
+},
+{
+"name": "French West Africa",
+"gwcode": 430,
+"area_km2": 5621748,
+"capital": "Saint-Louis",
+"capital_lonlat": [
+-16.51,
+16.02
+],
+"start": "1895-06-16",
+"end": "1898-06-13",
+"bbox": [
+-17.076,
+9.396,
+15.997,
+32.157
+]
+},
+{
+"name": "French West Africa",
+"gwcode": 430,
+"area_km2": 5585922,
+"capital": "Saint-Louis",
+"capital_lonlat": [
+-16.51,
+16.02
+],
+"start": "1898-06-14",
+"end": "1902-12-24",
+"bbox": [
+-17.076,
+9.396,
+15.997,
+32.157
+]
+},
+{
+"name": "French West Africa",
+"gwcode": 430,
+"area_km2": 3799635,
+"capital": "Saint-Louis",
+"capital_lonlat": [
+-16.51,
+16.02
+],
+"start": "1902-12-25",
+"end": "1904-04-07",
+"bbox": [
+-17.076,
+9.396,
+15.997,
+28.61
+]
+},
+{
+"name": "Mali",
+"gwcode": 432,
+"area_km2": 1736755,
+"capital": "Bamako",
+"capital_lonlat": [
+-7.9749,
+12.6177
+],
+"start": "1905-01-01",
+"end": "1913-04-22",
+"bbox": [
+-12.245,
+9.396,
+4.251,
+26.167
+]
+},
+{
+"name": "Mali",
+"gwcode": 432,
+"area_km2": 1736755,
+"capital": "Bamako",
+"capital_lonlat": [
+-7.9749,
+12.6177
+],
+"start": "1913-04-23",
+"end": "1919-02-28",
+"bbox": [
+-12.245,
+9.396,
+4.251,
+26.167
+]
+},
+{
+"name": "Mali",
+"gwcode": 432,
+"area_km2": 1464416,
+"capital": "Bamako",
+"capital_lonlat": [
+-7.9749,
+12.6177
+],
+"start": "1919-03-01",
+"end": "1932-09-04",
+"bbox": [
+-12.245,
+10.142,
+4.251,
+26.167
+]
+},
+{
+"name": "Mali",
+"gwcode": 432,
+"area_km2": 1513089,
+"capital": "Bamako",
+"capital_lonlat": [
+-7.9749,
+12.6177
+],
+"start": "1932-09-05",
+"end": "1944-07-04",
+"bbox": [
+-12.245,
+10.142,
+4.251,
+26.167
+]
+},
+{
+"name": "Mali",
+"gwcode": 432,
+"area_km2": 1300974,
+"capital": "Bamako",
+"capital_lonlat": [
+-7.9749,
+12.6177
+],
+"start": "1944-07-05",
+"end": "1947-01-03",
+"bbox": [
+-12.245,
+10.142,
+4.251,
+25.003
+]
+},
+{
+"name": "Mali",
+"gwcode": 432,
+"area_km2": 1252301,
+"capital": "Bamako",
+"capital_lonlat": [
+-7.9749,
+12.6177
+],
+"start": "1947-01-04",
+"end": "1959-04-03",
+"bbox": [
+-12.245,
+10.142,
+4.251,
+25.003
+]
+},
+{
+"name": "Mali",
+"gwcode": 432,
+"area_km2": 1448298,
+"capital": "Bamako",
+"capital_lonlat": [
+-7.9749,
+12.6177
+],
+"start": "1959-04-04",
+"end": "1960-06-19",
+"bbox": [
+-17.533,
+10.142,
+4.251,
+25.003
+]
+},
+{
+"name": "Mali",
+"gwcode": 432,
+"area_km2": 1252301,
+"capital": "Bamako",
+"capital_lonlat": [
+-7.9749,
+12.6177
+],
+"start": "1960-06-20",
+"end": "1960-09-21",
+"bbox": [
+-12.245,
+10.142,
+4.251,
+25.003
+]
+},
+{
+"name": "Mali",
+"gwcode": 432,
+"area_km2": 1252301,
+"capital": "Bamako",
+"capital_lonlat": [
+-7.9749,
+12.6177
+],
+"start": "1960-09-22",
+"end": "2019-12-31",
+"bbox": [
+-12.245,
+10.142,
+4.251,
+25.003
+]
+},
+{
+"name": "Senegal",
+"gwcode": 433,
+"area_km2": 195997,
+"capital": "Dakar",
+"capital_lonlat": [
+-17.4553,
+14.7089
+],
+"start": "1886-01-01",
+"end": "1959-04-03",
+"bbox": [
+-17.533,
+12.302,
+-11.37,
+16.691
+]
+},
+{
+"name": "Senegal",
+"gwcode": 433,
+"area_km2": 195997,
+"capital": "Dakar",
+"capital_lonlat": [
+-17.4553,
+14.7089
+],
+"start": "1960-06-21",
+"end": "2019-12-31",
+"bbox": [
+-17.533,
+12.302,
+-11.37,
+16.691
+]
+},
+{
+"name": "Benin",
+"gwcode": 434,
+"area_km2": 36223,
+"capital": "Porto-Novo",
+"capital_lonlat": [
+2.6167,
+6.4833
+],
+"start": "1895-01-01",
+"end": "1897-07-22",
+"bbox": [
+1.554,
+6.227,
+2.782,
+9.009
+]
+},
+{
+"name": "Benin",
+"gwcode": 434,
+"area_km2": 36223,
+"capital": "Porto-Novo",
+"capital_lonlat": [
+2.6167,
+6.4833
+],
+"start": "1897-07-23",
+"end": "1898-06-13",
+"bbox": [
+1.554,
+6.227,
+2.782,
+9.009
+]
+},
+{
+"name": "Benin",
+"gwcode": 434,
+"area_km2": 116189,
+"capital": "Porto-Novo",
+"capital_lonlat": [
+2.6167,
+6.4833
+],
+"start": "1898-06-14",
+"end": "1960-07-31",
+"bbox": [
+0.777,
+6.227,
+3.855,
+12.397
+]
+},
+{
+"name": "Benin",
+"gwcode": 434,
+"area_km2": 116189,
+"capital": "Porto-Novo",
+"capital_lonlat": [
+2.6167,
+6.4833
+],
+"start": "1960-08-01",
+"end": "2019-12-31",
+"bbox": [
+0.777,
+6.227,
+3.855,
+12.397
+]
+},
+{
+"name": "Mauritania",
+"gwcode": 435,
+"area_km2": 947721,
+"capital": "Nouakchott",
+"capital_lonlat": [
+-16.0274,
+18.1194
+],
+"start": "1904-04-08",
+"end": "1904-10-02",
+"bbox": [
+-17.076,
+14.726,
+-6.354,
+28.61
+]
+},
+{
+"name": "Mauritania",
+"gwcode": 435,
+"area_km2": 919032,
+"capital": "Nouakchott",
+"capital_lonlat": [
+-16.0274,
+18.1194
+],
+"start": "1904-10-03",
+"end": "1912-11-26",
+"bbox": [
+-17.076,
+14.726,
+-6.354,
+27.674
+]
+},
+{
+"name": "Mauritania",
+"gwcode": 435,
+"area_km2": 826376,
+"capital": "Nouakchott",
+"capital_lonlat": [
+-16.0274,
+18.1194
+],
+"start": "1912-11-27",
+"end": "1913-04-22",
+"bbox": [
+-17.076,
+14.726,
+-6.354,
+27.29
+]
+},
+{
+"name": "Mauritania",
+"gwcode": 435,
+"area_km2": 826376,
+"capital": "Nouakchott",
+"capital_lonlat": [
+-16.0274,
+18.1194
+],
+"start": "1913-04-23",
+"end": "1920-01-11",
+"bbox": [
+-17.076,
+14.726,
+-6.354,
+27.29
+]
+},
+{
+"name": "Mauritania",
+"gwcode": 435,
+"area_km2": 826376,
+"capital": "Nouakchott",
+"capital_lonlat": [
+-16.0274,
+18.1194
+],
+"start": "1920-01-12",
+"end": "1944-07-04",
+"bbox": [
+-17.076,
+14.726,
+-6.354,
+27.29
+]
+},
+{
+"name": "Mauritania",
+"gwcode": 435,
+"area_km2": 1038491,
+"capital": "Nouakchott",
+"capital_lonlat": [
+-16.0274,
+18.1194
+],
+"start": "1944-07-05",
+"end": "1960-11-27",
+"bbox": [
+-17.076,
+14.726,
+-4.809,
+27.29
+]
+},
+{
+"name": "Mauritania",
+"gwcode": 435,
+"area_km2": 1038491,
+"capital": "Nouakchott",
+"capital_lonlat": [
+-16.0274,
+18.1194
+],
+"start": "1960-11-28",
+"end": "1975-11-13",
+"bbox": [
+-17.076,
+14.726,
+-4.809,
+27.29
+]
+},
+{
+"name": "Mauritania",
+"gwcode": 435,
+"area_km2": 1136294,
+"capital": "Nouakchott",
+"capital_lonlat": [
+-16.0274,
+18.1194
+],
+"start": "1975-11-14",
+"end": "1979-08-04",
+"bbox": [
+-17.102,
+14.726,
+-4.809,
+27.29
+]
+},
+{
+"name": "Mauritania",
+"gwcode": 435,
+"area_km2": 1038491,
+"capital": "Nouakchott",
+"capital_lonlat": [
+-16.0274,
+18.1194
+],
+"start": "1979-08-05",
+"end": "2019-12-31",
+"bbox": [
+-17.076,
+14.726,
+-4.809,
+27.29
+]
+},
+{
+"name": "Niger",
+"gwcode": 436,
+"area_km2": 1182032,
+"capital": "Zinder",
+"capital_lonlat": [
+8.9833,
+13.8
+],
+"start": "1905-01-01",
+"end": "1926-12-27",
+"bbox": [
+0.167,
+11.693,
+15.997,
+23.522
+]
+},
+{
+"name": "Niger",
+"gwcode": 436,
+"area_km2": 1182032,
+"capital": "Niamey",
+"capital_lonlat": [
+2.1167,
+13.5167
+],
+"start": "1926-12-28",
+"end": "1932-09-04",
+"bbox": [
+0.167,
+11.693,
+15.997,
+23.522
+]
+},
+{
+"name": "Niger",
+"gwcode": 436,
+"area_km2": 1259575,
+"capital": "Niamey",
+"capital_lonlat": [
+2.1167,
+13.5167
+],
+"start": "1932-09-05",
+"end": "1947-01-03",
+"bbox": [
+-1.319,
+10.937,
+15.997,
+23.522
+]
+},
+{
+"name": "Niger",
+"gwcode": 436,
+"area_km2": 1182032,
+"capital": "Niamey",
+"capital_lonlat": [
+2.1167,
+13.5167
+],
+"start": "1947-01-04",
+"end": "1960-08-02",
+"bbox": [
+0.167,
+11.693,
+15.997,
+23.522
+]
+},
+{
+"name": "Niger",
+"gwcode": 436,
+"area_km2": 1182032,
+"capital": "Niamey",
+"capital_lonlat": [
+2.1167,
+13.5167
+],
+"start": "1960-08-03",
+"end": "2019-12-31",
+"bbox": [
+0.167,
+11.693,
+15.997,
+23.522
+]
+},
+{
+"name": "Cote D'Ivoire",
+"gwcode": 437,
+"area_km2": 321308,
+"capital": "Grand Bassam",
+"capital_lonlat": [
+-3.75,
+5.2004
+],
+"start": "1889-01-10",
+"end": "1893-03-09",
+"bbox": [
+-8.605,
+4.345,
+-2.488,
+10.735
+]
+},
+{
+"name": "Cote D'Ivoire",
+"gwcode": 437,
+"area_km2": 321308,
+"capital": "Grand Bassam",
+"capital_lonlat": [
+-3.75,
+5.2004
+],
+"start": "1893-03-10",
+"end": "1900-11-14",
+"bbox": [
+-8.605,
+4.345,
+-2.488,
+10.735
+]
+},
+{
+"name": "Cote D'Ivoire",
+"gwcode": 437,
+"area_km2": 321308,
+"capital": "Bingerville",
+"capital_lonlat": [
+-3.9,
+5.35
+],
+"start": "1900-11-15",
+"end": "1902-03-19",
+"bbox": [
+-8.605,
+4.345,
+-2.488,
+10.735
+]
+},
+{
+"name": "Cote D'Ivoire",
+"gwcode": 437,
+"area_km2": 321308,
+"capital": "Bingerville",
+"capital_lonlat": [
+-3.9,
+5.35
+],
+"start": "1902-03-20",
+"end": "1932-09-04",
+"bbox": [
+-8.605,
+4.345,
+-2.488,
+10.735
+]
+},
+{
+"name": "Cote D'Ivoire",
+"gwcode": 437,
+"area_km2": 467431,
+"capital": "Bingerville",
+"capital_lonlat": [
+-3.9,
+5.35
+],
+"start": "1932-09-05",
+"end": "1933-08-09",
+"bbox": [
+-8.605,
+4.345,
+0.05,
+13.937
+]
+},
+{
+"name": "Cote D'Ivoire",
+"gwcode": 437,
+"area_km2": 467431,
+"capital": "Abidjan",
+"capital_lonlat": [
+-4.04,
+5.32
+],
+"start": "1933-08-10",
+"end": "1947-01-03",
+"bbox": [
+-8.605,
+4.345,
+0.05,
+13.937
+]
+},
+{
+"name": "Cote D'Ivoire",
+"gwcode": 437,
+"area_km2": 321308,
+"capital": "Abidjan",
+"capital_lonlat": [
+-4.04,
+5.32
+],
+"start": "1947-01-04",
+"end": "1960-08-06",
+"bbox": [
+-8.605,
+4.345,
+-2.488,
+10.735
+]
+},
+{
+"name": "Cote D'Ivoire",
+"gwcode": 437,
+"area_km2": 321308,
+"capital": "Abidjan",
+"capital_lonlat": [
+-4.04,
+5.32
+],
+"start": "1960-08-07",
+"end": "1983-03-20",
+"bbox": [
+-8.605,
+4.345,
+-2.488,
+10.735
+]
+},
+{
+"name": "Cote D'Ivoire",
+"gwcode": 437,
+"area_km2": 321308,
+"capital": "Yamoussoukro",
+"capital_lonlat": [
+-5.2833,
+6.8167
+],
+"start": "1983-03-21",
+"end": "2019-12-31",
+"bbox": [
+-8.605,
+4.345,
+-2.488,
+10.735
+]
+},
+{
+"name": "Guinea",
+"gwcode": 438,
+"area_km2": 245068,
+"capital": "Conakry",
+"capital_lonlat": [
+-13.6619,
+9.5513
+],
+"start": "1894-01-01",
+"end": "1958-10-01",
+"bbox": [
+-15.081,
+7.201,
+-7.653,
+12.678
+]
+},
+{
+"name": "Guinea",
+"gwcode": 438,
+"area_km2": 245068,
+"capital": "Conakry",
+"capital_lonlat": [
+-13.6619,
+9.5513
+],
+"start": "1958-10-02",
+"end": "2019-12-31",
+"bbox": [
+-15.081,
+7.201,
+-7.653,
+12.678
+]
+},
+{
+"name": "Burkina Faso (Upper Volta)",
+"gwcode": 439,
+"area_km2": 272339,
+"capital": "Ouagadougou",
+"capital_lonlat": [
+-1.5247,
+12.3703
+],
+"start": "1919-03-01",
+"end": "1932-09-04",
+"bbox": [
+-5.52,
+9.396,
+2.395,
+15.083
+]
+},
+{
+"name": "Burkina Faso (Upper Volta)",
+"gwcode": 439,
+"area_km2": 272339,
+"capital": "Ouagadougou",
+"capital_lonlat": [
+-1.5247,
+12.3703
+],
+"start": "1947-01-04",
+"end": "1960-08-04",
+"bbox": [
+-5.52,
+9.396,
+2.395,
+15.083
+]
+},
+{
+"name": "Burkina Faso (Upper Volta)",
+"gwcode": 439,
+"area_km2": 272339,
+"capital": "Ouagadougou",
+"capital_lonlat": [
+-1.5247,
+12.3703
+],
+"start": "1960-08-05",
+"end": "2019-12-31",
+"bbox": [
+-5.52,
+9.396,
+2.395,
+15.083
+]
+},
+{
+"name": "Liberia",
+"gwcode": 450,
+"area_km2": 96000,
+"capital": "Monrovia",
+"capital_lonlat": [
+-10.8047,
+6.3106
+],
+"start": "1886-01-01",
+"end": "1892-12-07",
+"bbox": [
+-11.465,
+4.344,
+-7.368,
+8.513
+]
+},
+{
+"name": "Liberia",
+"gwcode": 450,
+"area_km2": 96000,
+"capital": "Monrovia",
+"capital_lonlat": [
+-10.8047,
+6.3106
+],
+"start": "1892-12-08",
+"end": "2019-12-31",
+"bbox": [
+-11.465,
+4.344,
+-7.368,
+8.513
+]
+},
+{
+"name": "Sierra Leone",
+"gwcode": 451,
+"area_km2": 83201,
+"capital": "Freetown",
+"capital_lonlat": [
+-13.2342,
+8.49
+],
+"start": "1886-01-01",
+"end": "1889-08-09",
+"bbox": [
+-16.822,
+6.916,
+-10.264,
+13.826
+]
+},
+{
+"name": "Sierra Leone",
+"gwcode": 451,
+"area_km2": 72479,
+"capital": "Freetown",
+"capital_lonlat": [
+-13.2342,
+8.49
+],
+"start": "1889-08-10",
+"end": "1895-08-23",
+"bbox": [
+-13.293,
+6.916,
+-10.264,
+9.998
+]
+},
+{
+"name": "Sierra Leone",
+"gwcode": 451,
+"area_km2": 72479,
+"capital": "Freetown",
+"capital_lonlat": [
+-13.2342,
+8.49
+],
+"start": "1895-08-24",
+"end": "1961-04-26",
+"bbox": [
+-13.293,
+6.916,
+-10.264,
+9.998
+]
+},
+{
+"name": "Sierra Leone",
+"gwcode": 451,
+"area_km2": 72479,
+"capital": "Freetown",
+"capital_lonlat": [
+-13.2342,
+8.49
+],
+"start": "1961-04-27",
+"end": "2019-12-31",
+"bbox": [
+-13.293,
+6.916,
+-10.264,
+9.998
+]
+},
+{
+"name": "Ghana",
+"gwcode": 452,
+"area_km2": 68325,
+"capital": "Accra",
+"capital_lonlat": [
+-0.2167,
+5.55
+],
+"start": "1886-01-01",
+"end": "1888-11-30",
+"bbox": [
+-3.249,
+4.727,
+1.201,
+7.225
+]
+},
+{
+"name": "Ghana",
+"gwcode": 452,
+"area_km2": 127938,
+"capital": "Accra",
+"capital_lonlat": [
+-0.2167,
+5.55
+],
+"start": "1888-12-01",
+"end": "1898-06-13",
+"bbox": [
+-3.249,
+4.727,
+1.201,
+8.765
+]
+},
+{
+"name": "Ghana",
+"gwcode": 452,
+"area_km2": 212417,
+"capital": "Accra",
+"capital_lonlat": [
+-0.2167,
+5.55
+],
+"start": "1898-06-14",
+"end": "1956-03-05",
+"bbox": [
+-3.249,
+4.727,
+1.201,
+11.156
+]
+},
+{
+"name": "Ghana",
+"gwcode": 452,
+"area_km2": 239047,
+"capital": "Accra",
+"capital_lonlat": [
+-0.2167,
+5.55
+],
+"start": "1956-03-06",
+"end": "1957-03-05",
+"bbox": [
+-3.249,
+4.727,
+1.201,
+11.156
+]
+},
+{
+"name": "Ghana",
+"gwcode": 452,
+"area_km2": 239047,
+"capital": "Accra",
+"capital_lonlat": [
+-0.2167,
+5.55
+],
+"start": "1957-03-06",
+"end": "2019-12-31",
+"bbox": [
+-3.249,
+4.727,
+1.201,
+11.156
+]
+},
+{
+"name": "German Togoland",
+"gwcode": 460,
+"area_km2": 6818,
+"capital": "Baguida",
+"capital_lonlat": [
+1.3167,
+6.1667
+],
+"start": "1886-01-01",
+"end": "1886-12-31",
+"bbox": [
+0.681,
+6.109,
+1.798,
+6.846
+]
+},
+{
+"name": "German Togoland",
+"gwcode": 460,
+"area_km2": 6818,
+"capital": "Sebe",
+"capital_lonlat": [
+1.5814,
+6.2273
+],
+"start": "1887-01-01",
+"end": "1888-11-30",
+"bbox": [
+0.681,
+6.109,
+1.798,
+6.846
+]
+},
+{
+"name": "German Togoland",
+"gwcode": 460,
+"area_km2": 53341,
+"capital": "Sebe",
+"capital_lonlat": [
+1.5814,
+6.2273
+],
+"start": "1888-12-01",
+"end": "1896-12-31",
+"bbox": [
+-0.174,
+6.109,
+1.798,
+9.001
+]
+},
+{
+"name": "German Togoland",
+"gwcode": 460,
+"area_km2": 53341,
+"capital": "Lome",
+"capital_lonlat": [
+1.2314,
+6.1725
+],
+"start": "1897-01-01",
+"end": "1897-07-08",
+"bbox": [
+-0.174,
+6.109,
+1.798,
+9.001
+]
+},
+{
+"name": "German Togoland",
+"gwcode": 460,
+"area_km2": 83725,
+"capital": "Lome",
+"capital_lonlat": [
+1.2314,
+6.1725
+],
+"start": "1897-07-09",
+"end": "1897-07-22",
+"bbox": [
+-0.174,
+6.109,
+1.798,
+11.131
+]
+},
+{
+"name": "German Togoland",
+"gwcode": 460,
+"area_km2": 83725,
+"capital": "Lome",
+"capital_lonlat": [
+1.2314,
+6.1725
+],
+"start": "1897-07-23",
+"end": "1914-08-30",
+"bbox": [
+-0.174,
+6.109,
+1.798,
+11.131
+]
+},
+{
+"name": "German Togoland",
+"gwcode": 460,
+"area_km2": 83725,
+"capital": "Lome",
+"capital_lonlat": [
+1.2314,
+6.1725
+],
+"start": "1914-08-31",
+"end": "1919-06-27",
+"bbox": [
+-0.174,
+6.109,
+1.798,
+11.131
+]
+},
+{
+"name": "German Togoland",
+"gwcode": 460,
+"area_km2": 26630,
+"capital": "Lome",
+"capital_lonlat": [
+1.2314,
+6.1725
+],
+"start": "1919-06-28",
+"end": "1922-07-19",
+"bbox": [
+-0.174,
+6.212,
+1.067,
+11.102
+]
+},
+{
+"name": "Togo",
+"gwcode": 461,
+"area_km2": 57094,
+"capital": "Lome",
+"capital_lonlat": [
+1.2314,
+6.1725
+],
+"start": "1922-07-20",
+"end": "1960-04-26",
+"bbox": [
+-0.146,
+6.109,
+1.798,
+11.131
+]
+},
+{
+"name": "Togo",
+"gwcode": 461,
+"area_km2": 57094,
+"capital": "Lome",
+"capital_lonlat": [
+1.2314,
+6.1725
+],
+"start": "1960-04-27",
+"end": "2019-12-31",
+"bbox": [
+-0.146,
+6.109,
+1.798,
+11.131
+]
+},
+{
+"name": "British Togoland",
+"gwcode": 462,
+"area_km2": 26630,
+"capital": "Ho",
+"capital_lonlat": [
+0.47,
+6.6004
+],
+"start": "1922-07-20",
+"end": "1955-12-31",
+"bbox": [
+-0.174,
+6.212,
+1.067,
+11.102
+]
+},
+{
+"name": "Kamerun",
+"gwcode": 470,
+"area_km2": 510559,
+"capital": "Duala",
+"capital_lonlat": [
+9.71,
+4.0604
+],
+"start": "1886-01-01",
+"end": "1894-03-14",
+"bbox": [
+8.502,
+1.654,
+16.205,
+13.085
+]
+},
+{
+"name": "Kamerun",
+"gwcode": 470,
+"area_km2": 510559,
+"capital": "Duala",
+"capital_lonlat": [
+9.71,
+4.0604
+],
+"start": "1894-03-15",
+"end": "1900-12-31",
+"bbox": [
+8.502,
+1.654,
+16.205,
+13.085
+]
+},
+{
+"name": "Kamerun",
+"gwcode": 470,
+"area_km2": 510559,
+"capital": "Buea",
+"capital_lonlat": [
+9.231,
+4.155
+],
+"start": "1901-01-01",
+"end": "1912-03-29",
+"bbox": [
+8.502,
+1.654,
+16.205,
+13.085
+]
+},
+{
+"name": "Kamerun",
+"gwcode": 470,
+"area_km2": 799999,
+"capital": "Buea",
+"capital_lonlat": [
+9.231,
+4.155
+],
+"start": "1912-03-30",
+"end": "1916-03-03",
+"bbox": [
+8.502,
+-1.131,
+18.644,
+13.085
+]
+},
+{
+"name": "Kamerun",
+"gwcode": 470,
+"area_km2": 799999,
+"capital": "Buea",
+"capital_lonlat": [
+9.231,
+4.155
+],
+"start": "1916-03-04",
+"end": "1919-06-27",
+"bbox": [
+8.502,
+-1.131,
+18.644,
+13.085
+]
+},
+{
+"name": "Cameroon",
+"gwcode": 471,
+"area_km2": 423069,
+"capital": "Yaounde",
+"capital_lonlat": [
+11.5167,
+3.8667
+],
+"start": "1919-06-28",
+"end": "1922-07-19",
+"bbox": [
+9.457,
+1.654,
+16.205,
+13.085
+]
+},
+{
+"name": "Cameroon",
+"gwcode": 471,
+"area_km2": 423069,
+"capital": "Yaounde",
+"capital_lonlat": [
+11.5167,
+3.8667
+],
+"start": "1922-07-20",
+"end": "1959-12-31",
+"bbox": [
+9.457,
+1.654,
+16.205,
+13.085
+]
+},
+{
+"name": "Cameroon",
+"gwcode": 471,
+"area_km2": 423069,
+"capital": "Yaounde",
+"capital_lonlat": [
+11.5167,
+3.8667
+],
+"start": "1960-01-01",
+"end": "1961-09-30",
+"bbox": [
+9.457,
+1.654,
+16.205,
+13.085
+]
+},
+{
+"name": "Cameroon",
+"gwcode": 471,
+"area_km2": 464748,
+"capital": "Yaounde",
+"capital_lonlat": [
+11.5167,
+3.8667
+],
+"start": "1961-10-01",
+"end": "2019-12-31",
+"bbox": [
+8.502,
+1.654,
+16.205,
+13.085
+]
+},
+{
+"name": "British Cameroons",
+"gwcode": 472,
+"area_km2": 87489,
+"capital": "Buea",
+"capital_lonlat": [
+9.231,
+4.155
+],
+"start": "1919-06-28",
+"end": "1922-07-19",
+"bbox": [
+8.502,
+3.899,
+14.65,
+13.075
+]
+},
+{
+"name": "British Cameroons",
+"gwcode": 472,
+"area_km2": 87489,
+"capital": "Buea",
+"capital_lonlat": [
+9.231,
+4.155
+],
+"start": "1922-07-20",
+"end": "1961-09-30",
+"bbox": [
+8.502,
+3.899,
+14.65,
+13.075
+]
+},
+{
+"name": "Nigeria",
+"gwcode": 475,
+"area_km2": 862504,
+"capital": "Abuja",
+"capital_lonlat": [
+7.5333,
+9.0833
+],
+"start": "1914-01-01",
+"end": "1960-09-30",
+"bbox": [
+2.693,
+4.273,
+14.103,
+13.892
+]
+},
+{
+"name": "Nigeria",
+"gwcode": 475,
+"area_km2": 862504,
+"capital": "Abuja",
+"capital_lonlat": [
+7.5333,
+9.0833
+],
+"start": "1960-10-01",
+"end": "1961-09-30",
+"bbox": [
+2.693,
+4.273,
+14.103,
+13.892
+]
+},
+{
+"name": "Nigeria",
+"gwcode": 475,
+"area_km2": 908496,
+"capital": "Abuja",
+"capital_lonlat": [
+7.5333,
+9.0833
+],
+"start": "1961-10-01",
+"end": "2019-12-31",
+"bbox": [
+2.693,
+4.273,
+14.65,
+13.892
+]
+},
+{
+"name": "Gabon",
+"gwcode": 481,
+"area_km2": 260681,
+"capital": "Libreville",
+"capital_lonlat": [
+9.45,
+0.3833
+],
+"start": "1886-01-01",
+"end": "1903-12-28",
+"bbox": [
+8.701,
+-3.922,
+14.52,
+2.318
+]
+},
+{
+"name": "Gabon",
+"gwcode": 481,
+"area_km2": 260681,
+"capital": "Libreville",
+"capital_lonlat": [
+9.45,
+0.3833
+],
+"start": "1903-12-29",
+"end": "1906-02-10",
+"bbox": [
+8.701,
+-3.922,
+14.52,
+2.318
+]
+},
+{
+"name": "Gabon",
+"gwcode": 481,
+"area_km2": 260681,
+"capital": "Libreville",
+"capital_lonlat": [
+9.45,
+0.3833
+],
+"start": "1906-02-11",
+"end": "1912-03-29",
+"bbox": [
+8.701,
+-3.922,
+14.52,
+2.318
+]
+},
+{
+"name": "Gabon",
+"gwcode": 481,
+"area_km2": 226633,
+"capital": "Libreville",
+"capital_lonlat": [
+9.45,
+0.3833
+],
+"start": "1912-03-30",
+"end": "1919-06-27",
+"bbox": [
+8.701,
+-3.922,
+14.52,
+1.44
+]
+},
+{
+"name": "Gabon",
+"gwcode": 481,
+"area_km2": 260681,
+"capital": "Libreville",
+"capital_lonlat": [
+9.45,
+0.3833
+],
+"start": "1919-06-28",
+"end": "1960-08-16",
+"bbox": [
+8.701,
+-3.922,
+14.52,
+2.318
+]
+},
+{
+"name": "Gabon",
+"gwcode": 481,
+"area_km2": 260681,
+"capital": "Libreville",
+"capital_lonlat": [
+9.45,
+0.3833
+],
+"start": "1960-08-17",
+"end": "2019-12-31",
+"bbox": [
+8.701,
+-3.922,
+14.52,
+2.318
+]
+},
+{
+"name": "Central African Republic",
+"gwcode": 482,
+"area_km2": 618631,
+"capital": "Bangui",
+"capital_lonlat": [
+18.5829,
+4.3681
+],
+"start": "1906-02-11",
+"end": "1912-03-29",
+"bbox": [
+14.419,
+2.218,
+27.46,
+11.001
+]
+},
+{
+"name": "Central African Republic",
+"gwcode": 482,
+"area_km2": 495616,
+"capital": "Bangui",
+"capital_lonlat": [
+18.5829,
+4.3681
+],
+"start": "1912-03-30",
+"end": "1919-06-27",
+"bbox": [
+16.188,
+3.97,
+27.46,
+11.001
+]
+},
+{
+"name": "Central African Republic",
+"gwcode": 482,
+"area_km2": 618631,
+"capital": "Bangui",
+"capital_lonlat": [
+18.5829,
+4.3681
+],
+"start": "1919-06-28",
+"end": "1960-08-12",
+"bbox": [
+14.419,
+2.218,
+27.46,
+11.001
+]
+},
+{
+"name": "Central African Republic",
+"gwcode": 482,
+"area_km2": 618631,
+"capital": "Bangui",
+"capital_lonlat": [
+18.5829,
+4.3681
+],
+"start": "1960-08-13",
+"end": "2019-12-31",
+"bbox": [
+14.419,
+2.218,
+27.46,
+11.001
+]
+},
+{
+"name": "Chad",
+"gwcode": 483,
+"area_km2": 1271911,
+"capital": "N'Djamena",
+"capital_lonlat": [
+15.2167,
+11.7167
+],
+"start": "1900-09-05",
+"end": "1912-03-29",
+"bbox": [
+13.462,
+7.459,
+24.002,
+23.451
+]
+},
+{
+"name": "Chad",
+"gwcode": 483,
+"area_km2": 1220996,
+"capital": "N'Djamena",
+"capital_lonlat": [
+15.2167,
+11.7167
+],
+"start": "1912-03-30",
+"end": "1919-06-27",
+"bbox": [
+13.462,
+7.548,
+24.002,
+23.451
+]
+},
+{
+"name": "Chad",
+"gwcode": 483,
+"area_km2": 1271911,
+"capital": "N'Djamena",
+"capital_lonlat": [
+15.2167,
+11.7167
+],
+"start": "1919-06-28",
+"end": "1920-03-16",
+"bbox": [
+13.462,
+7.459,
+24.002,
+23.451
+]
+},
+{
+"name": "Chad",
+"gwcode": 483,
+"area_km2": 1271911,
+"capital": "N'Djamena",
+"capital_lonlat": [
+15.2167,
+11.7167
+],
+"start": "1920-03-17",
+"end": "1960-08-10",
+"bbox": [
+13.462,
+7.459,
+24.002,
+23.451
+]
+},
+{
+"name": "Chad",
+"gwcode": 483,
+"area_km2": 1271911,
+"capital": "N'Djamena",
+"capital_lonlat": [
+15.2167,
+11.7167
+],
+"start": "1960-08-11",
+"end": "2019-12-31",
+"bbox": [
+13.462,
+7.459,
+24.002,
+23.451
+]
+},
+{
+"name": "Congo",
+"gwcode": 484,
+"area_km2": 344022,
+"capital": "Brazzaville",
+"capital_lonlat": [
+15.2847,
+-4.2592
+],
+"start": "1886-01-01",
+"end": "1898-06-13",
+"bbox": [
+11.141,
+-5.015,
+18.644,
+3.711
+]
+},
+{
+"name": "Congo",
+"gwcode": 484,
+"area_km2": 2234564,
+"capital": "Brazzaville",
+"capital_lonlat": [
+15.2847,
+-4.2592
+],
+"start": "1898-06-14",
+"end": "1900-09-04",
+"bbox": [
+11.141,
+-5.015,
+27.46,
+23.451
+]
+},
+{
+"name": "Congo",
+"gwcode": 484,
+"area_km2": 962653,
+"capital": "Brazzaville",
+"capital_lonlat": [
+15.2847,
+-4.2592
+],
+"start": "1900-09-05",
+"end": "1906-02-10",
+"bbox": [
+11.141,
+-5.015,
+27.46,
+11.001
+]
+},
+{
+"name": "Congo",
+"gwcode": 484,
+"area_km2": 344022,
+"capital": "Brazzaville",
+"capital_lonlat": [
+15.2847,
+-4.2592
+],
+"start": "1906-02-11",
+"end": "1912-03-29",
+"bbox": [
+11.141,
+-5.015,
+18.644,
+3.711
+]
+},
+{
+"name": "Congo",
+"gwcode": 484,
+"area_km2": 262560,
+"capital": "Brazzaville",
+"capital_lonlat": [
+15.2847,
+-4.2592
+],
+"start": "1912-03-30",
+"end": "1919-06-27",
+"bbox": [
+11.141,
+-5.015,
+18.644,
+3.671
+]
+},
+{
+"name": "Congo",
+"gwcode": 484,
+"area_km2": 344022,
+"capital": "Brazzaville",
+"capital_lonlat": [
+15.2847,
+-4.2592
+],
+"start": "1919-06-28",
+"end": "1960-08-14",
+"bbox": [
+11.141,
+-5.015,
+18.644,
+3.711
+]
+},
+{
+"name": "Congo",
+"gwcode": 484,
+"area_km2": 344022,
+"capital": "Brazzaville",
+"capital_lonlat": [
+15.2847,
+-4.2592
+],
+"start": "1960-08-15",
+"end": "2019-12-31",
+"bbox": [
+11.141,
+-5.015,
+18.644,
+3.711
+]
+},
+{
+"name": "Congo, Democratic Republic of (Zaire)",
+"gwcode": 490,
+"area_km2": 2011837,
+"capital": "Boma",
+"capital_lonlat": [
+13.05,
+-5.83
+],
+"start": "1886-01-01",
+"end": "1891-05-24",
+"bbox": [
+12.215,
+-13.458,
+30.768,
+5.151
+]
+},
+{
+"name": "Congo, Democratic Republic of (Zaire)",
+"gwcode": 490,
+"area_km2": 2011837,
+"capital": "Boma",
+"capital_lonlat": [
+13.05,
+-5.83
+],
+"start": "1891-05-25",
+"end": "1891-06-10",
+"bbox": [
+12.215,
+-13.458,
+30.768,
+5.151
+]
+},
+{
+"name": "Congo, Democratic Republic of (Zaire)",
+"gwcode": 490,
+"area_km2": 2221501,
+"capital": "Boma",
+"capital_lonlat": [
+13.05,
+-5.83
+],
+"start": "1891-06-11",
+"end": "1894-08-13",
+"bbox": [
+12.215,
+-13.458,
+30.768,
+5.151
+]
+},
+{
+"name": "Congo, Democratic Republic of (Zaire)",
+"gwcode": 490,
+"area_km2": 2380999,
+"capital": "Boma",
+"capital_lonlat": [
+13.05,
+-5.83
+],
+"start": "1894-08-14",
+"end": "1908-10-17",
+"bbox": [
+12.215,
+-13.458,
+32.232,
+5.631
+]
+},
+{
+"name": "Congo, Democratic Republic of (Zaire)",
+"gwcode": 490,
+"area_km2": 2380999,
+"capital": "Kinshasa (Léopoldville)",
+"capital_lonlat": [
+15.315,
+-4.3297
+],
+"start": "1908-10-18",
+"end": "1910-06-15",
+"bbox": [
+12.215,
+-13.458,
+32.232,
+5.631
+]
+},
+{
+"name": "Congo, Democratic Republic of (Zaire)",
+"gwcode": 490,
+"area_km2": 2326639,
+"capital": "Kinshasa (Léopoldville)",
+"capital_lonlat": [
+15.315,
+-4.3297
+],
+"start": "1910-06-16",
+"end": "1960-06-29",
+"bbox": [
+12.215,
+-13.458,
+31.303,
+5.381
+]
+},
+{
+"name": "Congo, Democratic Republic of (Zaire)",
+"gwcode": 490,
+"area_km2": 2326639,
+"capital": "Kinshasa (Léopoldville)",
+"capital_lonlat": [
+15.315,
+-4.3297
+],
+"start": "1960-06-30",
+"end": "2019-12-31",
+"bbox": [
+12.215,
+-13.458,
+31.303,
+5.381
+]
+},
+{
+"name": "Uganda",
+"gwcode": 500,
+"area_km2": 381361,
+"capital": "Kampala",
+"capital_lonlat": [
+32.5656,
+0.3156
+],
+"start": "1894-06-08",
+"end": "1902-05-14",
+"bbox": [
+29.574,
+-2.114,
+36.722,
+4.622
+]
+},
+{
+"name": "Uganda",
+"gwcode": 500,
+"area_km2": 268931,
+"capital": "Kampala",
+"capital_lonlat": [
+32.5656,
+0.3156
+],
+"start": "1902-05-15",
+"end": "1910-06-15",
+"bbox": [
+29.574,
+-1.476,
+36.219,
+4.622
+]
+},
+{
+"name": "Uganda",
+"gwcode": 500,
+"area_km2": 282510,
+"capital": "Kampala",
+"capital_lonlat": [
+32.5656,
+0.3156
+],
+"start": "1910-06-16",
+"end": "1914-04-20",
+"bbox": [
+29.574,
+-1.476,
+36.219,
+4.622
+]
+},
+{
+"name": "Uganda",
+"gwcode": 500,
+"area_km2": 282510,
+"capital": "Kampala",
+"capital_lonlat": [
+32.5656,
+0.3156
+],
+"start": "1914-04-21",
+"end": "1926-09-26",
+"bbox": [
+29.574,
+-1.476,
+36.219,
+4.622
+]
+},
+{
+"name": "Uganda",
+"gwcode": 500,
+"area_km2": 242081,
+"capital": "Kampala",
+"capital_lonlat": [
+32.5656,
+0.3156
+],
+"start": "1926-09-27",
+"end": "1962-10-08",
+"bbox": [
+29.574,
+-1.476,
+35.01,
+4.223
+]
+},
+{
+"name": "Uganda",
+"gwcode": 500,
+"area_km2": 242081,
+"capital": "Kampala",
+"capital_lonlat": [
+32.5656,
+0.3156
+],
+"start": "1962-10-09",
+"end": "2019-12-31",
+"bbox": [
+29.574,
+-1.476,
+35.01,
+4.223
+]
+},
+{
+"name": "Kenya",
+"gwcode": 501,
+"area_km2": 469658,
+"capital": "Mombasa",
+"capital_lonlat": [
+39.6996,
+-4.0369
+],
+"start": "1888-10-15",
+"end": "1891-03-23",
+"bbox": [
+33.907,
+-4.67,
+42.898,
+2.006
+]
+},
+{
+"name": "Kenya",
+"gwcode": 501,
+"area_km2": 1041484,
+"capital": "Mombasa",
+"capital_lonlat": [
+39.6996,
+-4.0369
+],
+"start": "1891-03-24",
+"end": "1894-06-07",
+"bbox": [
+29.574,
+-4.67,
+42.898,
+6.008
+]
+},
+{
+"name": "Kenya",
+"gwcode": 501,
+"area_km2": 660123,
+"capital": "Mombasa",
+"capital_lonlat": [
+39.6996,
+-4.0369
+],
+"start": "1894-06-08",
+"end": "1902-05-14",
+"bbox": [
+34.989,
+-4.67,
+42.898,
+6.008
+]
+},
+{
+"name": "Kenya",
+"gwcode": 501,
+"area_km2": 772553,
+"capital": "Mombasa",
+"capital_lonlat": [
+39.6996,
+-4.0369
+],
+"start": "1902-05-15",
+"end": "1906-12-31",
+"bbox": [
+33.907,
+-4.67,
+42.898,
+6.008
+]
+},
+{
+"name": "Kenya",
+"gwcode": 501,
+"area_km2": 772553,
+"capital": "Nairobi",
+"capital_lonlat": [
+36.8167,
+-1.2833
+],
+"start": "1907-01-01",
+"end": "1907-12-05",
+"bbox": [
+33.907,
+-4.67,
+42.898,
+6.008
+]
+},
+{
+"name": "Kenya",
+"gwcode": 501,
+"area_km2": 635870,
+"capital": "Nairobi",
+"capital_lonlat": [
+36.8167,
+-1.2833
+],
+"start": "1907-12-06",
+"end": "1914-04-20",
+"bbox": [
+33.907,
+-4.67,
+42.898,
+4.485
+]
+},
+{
+"name": "Kenya",
+"gwcode": 501,
+"area_km2": 635870,
+"capital": "Nairobi",
+"capital_lonlat": [
+36.8167,
+-1.2833
+],
+"start": "1914-04-21",
+"end": "1920-07-22",
+"bbox": [
+33.907,
+-4.67,
+42.898,
+4.485
+]
+},
+{
+"name": "Kenya",
+"gwcode": 501,
+"area_km2": 635870,
+"capital": "Nairobi",
+"capital_lonlat": [
+36.8167,
+-1.2833
+],
+"start": "1920-07-23",
+"end": "1924-06-30",
+"bbox": [
+33.907,
+-4.67,
+42.898,
+4.485
+]
+},
+{
+"name": "Kenya",
+"gwcode": 501,
+"area_km2": 541465,
+"capital": "Nairobi",
+"capital_lonlat": [
+36.8167,
+-1.2833
+],
+"start": "1924-07-01",
+"end": "1926-09-26",
+"bbox": [
+33.907,
+-4.67,
+41.9,
+4.485
+]
+},
+{
+"name": "Kenya",
+"gwcode": 501,
+"area_km2": 581894,
+"capital": "Nairobi",
+"capital_lonlat": [
+36.8167,
+-1.2833
+],
+"start": "1926-09-27",
+"end": "1963-12-11",
+"bbox": [
+33.907,
+-4.67,
+41.9,
+4.622
+]
+},
+{
+"name": "Kenya",
+"gwcode": 501,
+"area_km2": 581894,
+"capital": "Nairobi",
+"capital_lonlat": [
+36.8167,
+-1.2833
+],
+"start": "1963-12-12",
+"end": "2019-12-31",
+"bbox": [
+33.907,
+-4.67,
+41.9,
+4.622
+]
+},
+{
+"name": "Tanzania (Tanganyika)",
+"gwcode": 510,
+"area_km2": 991095,
+"capital": "Dodoma",
+"capital_lonlat": [
+35.7419,
+-6.173
+],
+"start": "1891-01-01",
+"end": "1916-10-08",
+"bbox": [
+28.854,
+-11.74,
+40.442,
+-0.997
+]
+},
+{
+"name": "Tanzania (Tanganyika)",
+"gwcode": 510,
+"area_km2": 991095,
+"capital": "Dodoma",
+"capital_lonlat": [
+35.7419,
+-6.173
+],
+"start": "1916-10-09",
+"end": "1919-06-27",
+"bbox": [
+28.854,
+-11.74,
+40.442,
+-0.997
+]
+},
+{
+"name": "Tanzania (Tanganyika)",
+"gwcode": 510,
+"area_km2": 991095,
+"capital": "Dodoma",
+"capital_lonlat": [
+35.7419,
+-6.173
+],
+"start": "1919-06-28",
+"end": "1920-06-27",
+"bbox": [
+28.854,
+-11.74,
+40.442,
+-0.997
+]
+},
+{
+"name": "Tanzania (Tanganyika)",
+"gwcode": 510,
+"area_km2": 938769,
+"capital": "Dodoma",
+"capital_lonlat": [
+35.7419,
+-6.173
+],
+"start": "1920-06-28",
+"end": "1922-07-19",
+"bbox": [
+29.341,
+-11.74,
+40.442,
+-0.997
+]
+},
+{
+"name": "Tanzania (Tanganyika)",
+"gwcode": 510,
+"area_km2": 938769,
+"capital": "Dodoma",
+"capital_lonlat": [
+35.7419,
+-6.173
+],
+"start": "1922-07-20",
+"end": "1961-12-08",
+"bbox": [
+29.341,
+-11.74,
+40.442,
+-0.997
+]
+},
+{
+"name": "Tanzania (Tanganyika)",
+"gwcode": 510,
+"area_km2": 938769,
+"capital": "Dodoma",
+"capital_lonlat": [
+35.7419,
+-6.173
+],
+"start": "1961-12-09",
+"end": "1964-04-25",
+"bbox": [
+29.341,
+-11.74,
+40.442,
+-0.997
+]
+},
+{
+"name": "Tanzania (Tanganyika)",
+"gwcode": 510,
+"area_km2": 941360,
+"capital": "Dodoma",
+"capital_lonlat": [
+35.7419,
+-6.173
+],
+"start": "1964-04-26",
+"end": "2019-12-31",
+"bbox": [
+29.341,
+-11.74,
+40.442,
+-0.997
+]
+},
+{
+"name": "Zanzibar",
+"gwcode": 511,
+"area_km2": 2591,
+"capital": "Zanzibar City",
+"capital_lonlat": [
+39.1956,
+-6.167
+],
+"start": "1890-07-01",
+"end": "1895-06-30",
+"bbox": [
+39.186,
+-6.47,
+39.871,
+-4.901
+]
+},
+{
+"name": "Zanzibar",
+"gwcode": 511,
+"area_km2": 2591,
+"capital": "Zanzibar City",
+"capital_lonlat": [
+39.1956,
+-6.167
+],
+"start": "1895-07-01",
+"end": "1963-12-18",
+"bbox": [
+39.186,
+-6.47,
+39.871,
+-4.901
+]
+},
+{
+"name": "Zanzibar",
+"gwcode": 511,
+"area_km2": 2591,
+"capital": "Zanzibar City",
+"capital_lonlat": [
+39.1956,
+-6.167
+],
+"start": "1963-12-19",
+"end": "1964-04-25",
+"bbox": [
+39.186,
+-6.47,
+39.871,
+-4.901
+]
+},
+{
+"name": "Rwanda-Urundi",
+"gwcode": 515,
+"area_km2": 52326,
+"capital": "Usumbura",
+"capital_lonlat": [
+29.36,
+-3.3761
+],
+"start": "1920-06-28",
+"end": "1922-07-19",
+"bbox": [
+28.854,
+-4.45,
+30.893,
+-1.054
+]
+},
+{
+"name": "Rwanda-Urundi",
+"gwcode": 515,
+"area_km2": 52326,
+"capital": "Usumbura",
+"capital_lonlat": [
+29.36,
+-3.3761
+],
+"start": "1922-07-20",
+"end": "1962-06-30",
+"bbox": [
+28.854,
+-4.45,
+30.893,
+-1.054
+]
+},
+{
+"name": "Burundi",
+"gwcode": 516,
+"area_km2": 27188,
+"capital": "Bujumbura",
+"capital_lonlat": [
+29.36,
+-3.3761
+],
+"start": "1962-07-01",
+"end": "2019-12-31",
+"bbox": [
+28.985,
+-4.45,
+30.853,
+-2.302
+]
+},
+{
+"name": "Rwanda",
+"gwcode": 517,
+"area_km2": 25138,
+"capital": "Kigali",
+"capital_lonlat": [
+30.0606,
+-1.9536
+],
+"start": "1962-07-01",
+"end": "2019-12-31",
+"bbox": [
+28.854,
+-2.825,
+30.893,
+-1.054
+]
+},
+{
+"name": "Somalia",
+"gwcode": 520,
+"area_km2": 636245,
+"capital": "Mogadishu",
+"capital_lonlat": [
+45.3667,
+2.0667
+],
+"start": "1960-07-01",
+"end": "2019-12-31",
+"bbox": [
+40.989,
+-1.675,
+51.411,
+11.979
+]
+},
+{
+"name": "British Somaliland (Somaliland Republic)",
+"gwcode": 521,
+"area_km2": 171496,
+"capital": "Berbera",
+"capital_lonlat": [
+45.0164,
+10.4355
+],
+"start": "1886-01-01",
+"end": "1897-04-13",
+"bbox": [
+42.665,
+8.001,
+49.038,
+11.47
+]
+},
+{
+"name": "British Somaliland (Somaliland Republic)",
+"gwcode": 521,
+"area_km2": 171496,
+"capital": "Berbera",
+"capital_lonlat": [
+45.0164,
+10.4355
+],
+"start": "1897-04-14",
+"end": "1960-06-30",
+"bbox": [
+42.665,
+8.001,
+49.038,
+11.47
+]
+},
+{
+"name": "Djibouti",
+"gwcode": 522,
+"area_km2": 21433,
+"capital": "Djibouti",
+"capital_lonlat": [
+43.1506,
+11.5704
+],
+"start": "1886-01-01",
+"end": "1900-01-23",
+"bbox": [
+41.76,
+10.942,
+43.42,
+12.708
+]
+},
+{
+"name": "Djibouti",
+"gwcode": 522,
+"area_km2": 21433,
+"capital": "Djibouti",
+"capital_lonlat": [
+43.1506,
+11.5704
+],
+"start": "1900-01-24",
+"end": "1977-06-26",
+"bbox": [
+41.76,
+10.942,
+43.42,
+12.708
+]
+},
+{
+"name": "Djibouti",
+"gwcode": 522,
+"area_km2": 21433,
+"capital": "Djibouti",
+"capital_lonlat": [
+43.1506,
+11.5704
+],
+"start": "1977-06-27",
+"end": "2019-12-31",
+"bbox": [
+41.76,
+10.942,
+43.42,
+12.708
+]
+},
+{
+"name": "Ethiopia",
+"gwcode": 530,
+"area_km2": 280224,
+"capital": "Addis Ababa",
+"capital_lonlat": [
+38.7751,
+9.0139
+],
+"start": "1886-01-01",
+"end": "1889-05-01",
+"bbox": [
+34.933,
+8.488,
+40.804,
+15.698
+]
+},
+{
+"name": "Ethiopia",
+"gwcode": 530,
+"area_km2": 266083,
+"capital": "Addis Ababa",
+"capital_lonlat": [
+38.7751,
+9.0139
+],
+"start": "1889-05-02",
+"end": "1897-05-13",
+"bbox": [
+34.933,
+8.488,
+40.804,
+14.884
+]
+},
+{
+"name": "Ethiopia",
+"gwcode": 530,
+"area_km2": 939229,
+"capital": "Addis Ababa",
+"capital_lonlat": [
+38.7751,
+9.0139
+],
+"start": "1897-05-14",
+"end": "1902-05-14",
+"bbox": [
+34.964,
+4.176,
+47.988,
+14.884
+]
+},
+{
+"name": "Ethiopia",
+"gwcode": 530,
+"area_km2": 990850,
+"capital": "Addis Ababa",
+"capital_lonlat": [
+38.7751,
+9.0139
+],
+"start": "1902-05-15",
+"end": "1907-12-05",
+"bbox": [
+32.992,
+4.176,
+47.988,
+14.884
+]
+},
+{
+"name": "Ethiopia",
+"gwcode": 530,
+"area_km2": 1127556,
+"capital": "Addis Ababa",
+"capital_lonlat": [
+38.7751,
+9.0139
+],
+"start": "1907-12-06",
+"end": "1952-09-14",
+"bbox": [
+32.992,
+3.407,
+47.988,
+14.884
+]
+},
+{
+"name": "Ethiopia",
+"gwcode": 530,
+"area_km2": 1248452,
+"capital": "Addis Ababa",
+"capital_lonlat": [
+38.7751,
+9.0139
+],
+"start": "1952-09-15",
+"end": "1993-05-23",
+"bbox": [
+32.992,
+3.407,
+47.988,
+18.003
+]
+},
+{
+"name": "Ethiopia",
+"gwcode": 530,
+"area_km2": 1127556,
+"capital": "Addis Ababa",
+"capital_lonlat": [
+38.7751,
+9.0139
+],
+"start": "1993-05-24",
+"end": "2019-12-31",
+"bbox": [
+32.992,
+3.407,
+47.988,
+14.884
+]
+},
+{
+"name": "Eritrea",
+"gwcode": 531,
+"area_km2": 19030,
+"capital": "Assab",
+"capital_lonlat": [
+42.6986,
+12.9837
+],
+"start": "1886-01-01",
+"end": "1889-05-01",
+"bbox": [
+40.693,
+12.364,
+43.121,
+14.683
+]
+},
+{
+"name": "Eritrea",
+"gwcode": 531,
+"area_km2": 120897,
+"capital": "Asmara",
+"capital_lonlat": [
+38.9333,
+15.3333
+],
+"start": "1889-05-02",
+"end": "1900-01-23",
+"bbox": [
+36.443,
+12.364,
+43.121,
+18.003
+]
+},
+{
+"name": "Eritrea",
+"gwcode": 531,
+"area_km2": 120897,
+"capital": "Asmara",
+"capital_lonlat": [
+38.9333,
+15.3333
+],
+"start": "1900-01-24",
+"end": "1941-05-18",
+"bbox": [
+36.443,
+12.364,
+43.121,
+18.003
+]
+},
+{
+"name": "Eritrea",
+"gwcode": 531,
+"area_km2": 120897,
+"capital": "Asmara",
+"capital_lonlat": [
+38.9333,
+15.3333
+],
+"start": "1941-05-19",
+"end": "1952-09-14",
+"bbox": [
+36.443,
+12.364,
+43.121,
+18.003
+]
+},
+{
+"name": "Eritrea",
+"gwcode": 531,
+"area_km2": 120897,
+"capital": "Asmara",
+"capital_lonlat": [
+38.9333,
+15.3333
+],
+"start": "1993-05-24",
+"end": "2019-12-31",
+"bbox": [
+36.443,
+12.364,
+43.121,
+18.003
+]
+},
+{
+"name": "Angola",
+"gwcode": 540,
+"area_km2": 409489,
+"capital": "Luanda",
+"capital_lonlat": [
+13.2344,
+-8.8383
+],
+"start": "1886-01-01",
+"end": "1890-08-19",
+"bbox": [
+11.731,
+-17.43,
+16.184,
+-4.391
+]
+},
+{
+"name": "Angola",
+"gwcode": 540,
+"area_km2": 1037122,
+"capital": "Luanda",
+"capital_lonlat": [
+13.2344,
+-8.8383
+],
+"start": "1890-08-20",
+"end": "1891-06-10",
+"bbox": [
+11.731,
+-17.891,
+22.315,
+-4.391
+]
+},
+{
+"name": "Angola",
+"gwcode": 540,
+"area_km2": 1344276,
+"capital": "Luanda",
+"capital_lonlat": [
+13.2344,
+-8.8383
+],
+"start": "1891-06-11",
+"end": "1905-05-29",
+"bbox": [
+11.731,
+-18.016,
+25.358,
+-4.391
+]
+},
+{
+"name": "Angola",
+"gwcode": 540,
+"area_km2": 1247357,
+"capital": "Luanda",
+"capital_lonlat": [
+13.2344,
+-8.8383
+],
+"start": "1905-05-30",
+"end": "1975-11-10",
+"bbox": [
+11.731,
+-18.016,
+24.084,
+-4.391
+]
+},
+{
+"name": "Angola",
+"gwcode": 540,
+"area_km2": 1247357,
+"capital": "Luanda",
+"capital_lonlat": [
+13.2344,
+-8.8383
+],
+"start": "1975-11-11",
+"end": "2019-12-31",
+"bbox": [
+11.731,
+-18.016,
+24.084,
+-4.391
+]
+},
+{
+"name": "Mozambique",
+"gwcode": 541,
+"area_km2": 633863,
+"capital": "Maputo",
+"capital_lonlat": [
+32.5892,
+-25.9653
+],
+"start": "1886-01-01",
+"end": "1891-06-10",
+"bbox": [
+31.302,
+-26.86,
+40.846,
+-10.475
+]
+},
+{
+"name": "Mozambique",
+"gwcode": 541,
+"area_km2": 786318,
+"capital": "Maputo",
+"capital_lonlat": [
+32.5892,
+-25.9653
+],
+"start": "1891-06-11",
+"end": "1975-06-24",
+"bbox": [
+30.213,
+-26.86,
+40.846,
+-10.475
+]
+},
+{
+"name": "Mozambique",
+"gwcode": 541,
+"area_km2": 786318,
+"capital": "Maputo",
+"capital_lonlat": [
+32.5892,
+-25.9653
+],
+"start": "1975-06-25",
+"end": "2019-12-31",
+"bbox": [
+30.213,
+-26.86,
+40.846,
+-10.475
+]
+},
+{
+"name": "Federation of Rhodesia and Nyasaland",
+"gwcode": 550,
+"area_km2": 1260266,
+"capital": "Harare",
+"capital_lonlat": [
+31.0447,
+-17.8178
+],
+"start": "1953-08-01",
+"end": "1964-01-21",
+"bbox": [
+21.996,
+-22.419,
+35.921,
+-8.194
+]
+},
+{
+"name": "Zambia",
+"gwcode": 551,
+"area_km2": 751927,
+"capital": "Lusaka",
+"capital_lonlat": [
+28.2833,
+-15.4167
+],
+"start": "1911-08-18",
+"end": "1953-07-31",
+"bbox": [
+21.996,
+-18.075,
+33.699,
+-8.194
+]
+},
+{
+"name": "Zambia",
+"gwcode": 551,
+"area_km2": 751927,
+"capital": "Lusaka",
+"capital_lonlat": [
+28.2833,
+-15.4167
+],
+"start": "1964-01-22",
+"end": "2019-12-31",
+"bbox": [
+21.996,
+-18.075,
+33.699,
+-8.194
+]
+},
+{
+"name": "Zimbabwe (Rhodesia)",
+"gwcode": 552,
+"area_km2": 389856,
+"capital": "Harare",
+"capital_lonlat": [
+31.0447,
+-17.8178
+],
+"start": "1889-01-01",
+"end": "1891-06-10",
+"bbox": [
+25.238,
+-22.419,
+33.072,
+-15.617
+]
+},
+{
+"name": "Zimbabwe (Rhodesia)",
+"gwcode": 552,
+"area_km2": 1044864,
+"capital": "Harare",
+"capital_lonlat": [
+31.0447,
+-17.8178
+],
+"start": "1891-06-11",
+"end": "1900-01-28",
+"bbox": [
+22.826,
+-22.419,
+33.699,
+-8.194
+]
+},
+{
+"name": "Zimbabwe (Rhodesia)",
+"gwcode": 552,
+"area_km2": 389856,
+"capital": "Harare",
+"capital_lonlat": [
+31.0447,
+-17.8178
+],
+"start": "1900-01-29",
+"end": "1953-07-31",
+"bbox": [
+25.238,
+-22.419,
+33.072,
+-15.617
+]
+},
+{
+"name": "Zimbabwe (Rhodesia)",
+"gwcode": 552,
+"area_km2": 389856,
+"capital": "Harare",
+"capital_lonlat": [
+31.0447,
+-17.8178
+],
+"start": "1964-01-22",
+"end": "1965-11-10",
+"bbox": [
+25.238,
+-22.419,
+33.072,
+-15.617
+]
+},
+{
+"name": "Zimbabwe (Rhodesia)",
+"gwcode": 552,
+"area_km2": 389856,
+"capital": "Harare",
+"capital_lonlat": [
+31.0447,
+-17.8178
+],
+"start": "1965-11-11",
+"end": "2019-12-31",
+"bbox": [
+25.238,
+-22.419,
+33.072,
+-15.617
+]
+},
+{
+"name": "Malawi",
+"gwcode": 553,
+"area_km2": 118483,
+"capital": "Lilongwe",
+"capital_lonlat": [
+33.7833,
+-13.9833
+],
+"start": "1891-06-10",
+"end": "1953-07-31",
+"bbox": [
+32.682,
+-17.135,
+35.921,
+-9.377
+]
+},
+{
+"name": "Malawi",
+"gwcode": 553,
+"area_km2": 118483,
+"capital": "Lilongwe",
+"capital_lonlat": [
+33.7833,
+-13.9833
+],
+"start": "1964-01-22",
+"end": "1964-07-05",
+"bbox": [
+32.682,
+-17.135,
+35.921,
+-9.377
+]
+},
+{
+"name": "Malawi",
+"gwcode": 553,
+"area_km2": 118483,
+"capital": "Lilongwe",
+"capital_lonlat": [
+33.7833,
+-13.9833
+],
+"start": "1964-07-06",
+"end": "2019-12-31",
+"bbox": [
+32.682,
+-17.135,
+35.921,
+-9.377
+]
+},
+{
+"name": "South Africa",
+"gwcode": 560,
+"area_km2": 1220229,
+"capital": "Pretoria",
+"capital_lonlat": [
+28.2294,
+-25.7069
+],
+"start": "1910-05-31",
+"end": "2019-12-31",
+"bbox": [
+16.483,
+-46.969,
+37.892,
+-22.136
+]
+},
+{
+"name": "Cape Colony",
+"gwcode": 561,
+"area_km2": 600802,
+"capital": "Cape Town",
+"capital_lonlat": [
+18.435,
+-33.92
+],
+"start": "1886-01-01",
+"end": "1895-11-15",
+"bbox": [
+16.483,
+-34.821,
+30.436,
+-27.298
+]
+},
+{
+"name": "Cape Colony",
+"gwcode": 561,
+"area_km2": 716102,
+"capital": "Cape Town",
+"capital_lonlat": [
+18.435,
+-33.92
+],
+"start": "1895-11-16",
+"end": "1910-05-29",
+"bbox": [
+16.483,
+-34.821,
+30.436,
+-24.765
+]
+},
+{
+"name": "Natal",
+"gwcode": 562,
+"area_km2": 43596,
+"capital": "Pietermatritzburg",
+"capital_lonlat": [
+30.39,
+-29.61
+],
+"start": "1886-01-01",
+"end": "1895-04-22",
+"bbox": [
+28.903,
+-30.782,
+31.524,
+-27.407
+]
+},
+{
+"name": "Natal",
+"gwcode": 562,
+"area_km2": 72310,
+"capital": "Pietermatritzburg",
+"capital_lonlat": [
+30.39,
+-29.61
+],
+"start": "1895-04-23",
+"end": "1910-05-29",
+"bbox": [
+28.903,
+-30.782,
+32.89,
+-26.807
+]
+},
+{
+"name": "Transvaal",
+"gwcode": 563,
+"area_km2": 301824,
+"capital": "Pretoria",
+"capital_lonlat": [
+28.2294,
+-25.7069
+],
+"start": "1886-01-01",
+"end": "1910-05-29",
+"bbox": [
+24.779,
+-28.649,
+32.034,
+-22.136
+]
+},
+{
+"name": "Orange Free State",
+"gwcode": 564,
+"area_km2": 129711,
+"capital": "Bloemfontein",
+"capital_lonlat": [
+26.2299,
+-29.12
+],
+"start": "1886-01-01",
+"end": "1910-05-29",
+"bbox": [
+24.3,
+-30.73,
+29.873,
+-26.74
+]
+},
+{
+"name": "Namibia",
+"gwcode": 565,
+"area_km2": 699703,
+"capital": "Windhoek",
+"capital_lonlat": [
+17.0836,
+-22.57
+],
+"start": "1886-01-01",
+"end": "1886-12-29",
+"bbox": [
+11.77,
+-28.962,
+20.002,
+-17.994
+]
+},
+{
+"name": "Namibia",
+"gwcode": 565,
+"area_km2": 824758,
+"capital": "Windhoek",
+"capital_lonlat": [
+17.0836,
+-22.57
+],
+"start": "1886-12-30",
+"end": "1915-08-15",
+"bbox": [
+11.716,
+-28.962,
+25.26,
+-16.954
+]
+},
+{
+"name": "Namibia",
+"gwcode": 565,
+"area_km2": 824758,
+"capital": "Windhoek",
+"capital_lonlat": [
+17.0836,
+-22.57
+],
+"start": "1915-08-16",
+"end": "1920-12-16",
+"bbox": [
+11.716,
+-28.962,
+25.26,
+-16.954
+]
+},
+{
+"name": "Namibia",
+"gwcode": 565,
+"area_km2": 824758,
+"capital": "Windhoek",
+"capital_lonlat": [
+17.0836,
+-22.57
+],
+"start": "1920-12-17",
+"end": "1966-10-26",
+"bbox": [
+11.716,
+-28.962,
+25.26,
+-16.954
+]
+},
+{
+"name": "Namibia",
+"gwcode": 565,
+"area_km2": 824758,
+"capital": "Windhoek",
+"capital_lonlat": [
+17.0836,
+-22.57
+],
+"start": "1966-10-27",
+"end": "1990-03-20",
+"bbox": [
+11.716,
+-28.962,
+25.26,
+-16.954
+]
+},
+{
+"name": "Namibia",
+"gwcode": 565,
+"area_km2": 824758,
+"capital": "Windhoek",
+"capital_lonlat": [
+17.0836,
+-22.57
+],
+"start": "1990-03-21",
+"end": "2019-12-31",
+"bbox": [
+11.716,
+-28.962,
+25.26,
+-16.954
+]
+},
+{
+"name": "Lesotho",
+"gwcode": 570,
+"area_km2": 30516,
+"capital": "Maseru",
+"capital_lonlat": [
+27.4833,
+-29.3167
+],
+"start": "1886-01-01",
+"end": "1966-10-03",
+"bbox": [
+27.014,
+-30.651,
+29.456,
+-28.571
+]
+},
+{
+"name": "Lesotho",
+"gwcode": 570,
+"area_km2": 30516,
+"capital": "Maseru",
+"capital_lonlat": [
+27.4833,
+-29.3167
+],
+"start": "1966-10-04",
+"end": "2019-12-31",
+"bbox": [
+27.014,
+-30.651,
+29.456,
+-28.571
+]
+},
+{
+"name": "Botswana",
+"gwcode": 571,
+"area_km2": 308337,
+"capital": "Gaborone",
+"capital_lonlat": [
+25.912,
+-24.6464
+],
+"start": "1886-01-01",
+"end": "1890-06-30",
+"bbox": [
+19.996,
+-28.355,
+29.374,
+-21.995
+]
+},
+{
+"name": "Botswana",
+"gwcode": 571,
+"area_km2": 576505,
+"capital": "Gaborone",
+"capital_lonlat": [
+25.912,
+-24.6464
+],
+"start": "1890-07-01",
+"end": "1895-11-15",
+"bbox": [
+19.996,
+-28.355,
+29.374,
+-17.782
+]
+},
+{
+"name": "Botswana",
+"gwcode": 571,
+"area_km2": 578322,
+"capital": "Gaborone",
+"capital_lonlat": [
+25.912,
+-24.6464
+],
+"start": "1895-11-16",
+"end": "1966-09-29",
+"bbox": [
+19.996,
+-26.876,
+29.374,
+-17.782
+]
+},
+{
+"name": "Botswana",
+"gwcode": 571,
+"area_km2": 578322,
+"capital": "Gaborone",
+"capital_lonlat": [
+25.912,
+-24.6464
+],
+"start": "1966-09-30",
+"end": "2019-12-31",
+"bbox": [
+19.996,
+-26.876,
+29.374,
+-17.782
+]
+},
+{
+"name": "Swaziland (Eswatini)",
+"gwcode": 572,
+"area_km2": 17111,
+"capital": "Mbabane",
+"capital_lonlat": [
+31.1333,
+-26.3167
+],
+"start": "1895-02-21",
+"end": "1902-08-06",
+"bbox": [
+30.798,
+-27.316,
+32.133,
+-25.728
+]
+},
+{
+"name": "Swaziland (Eswatini)",
+"gwcode": 572,
+"area_km2": 17111,
+"capital": "Mbabane",
+"capital_lonlat": [
+31.1333,
+-26.3167
+],
+"start": "1902-08-07",
+"end": "1968-09-05",
+"bbox": [
+30.798,
+-27.316,
+32.133,
+-25.728
+]
+},
+{
+"name": "Swaziland (Eswatini)",
+"gwcode": 572,
+"area_km2": 17111,
+"capital": "Mbabane",
+"capital_lonlat": [
+31.1333,
+-26.3167
+],
+"start": "1968-09-06",
+"end": "2019-12-31",
+"bbox": [
+30.798,
+-27.316,
+32.133,
+-25.728
+]
+},
+{
+"name": "Madagascar (Malagasy)",
+"gwcode": 580,
+"area_km2": 592864,
+"capital": "Antananarivo",
+"capital_lonlat": [
+47.5167,
+-18.9167
+],
+"start": "1886-01-01",
+"end": "1896-08-05",
+"bbox": [
+43.237,
+-25.588,
+50.501,
+-11.946
+]
+},
+{
+"name": "Madagascar (Malagasy)",
+"gwcode": 580,
+"area_km2": 592864,
+"capital": "Antananarivo",
+"capital_lonlat": [
+47.5167,
+-18.9167
+],
+"start": "1896-08-06",
+"end": "1912-07-24",
+"bbox": [
+43.237,
+-25.588,
+50.501,
+-11.946
+]
+},
+{
+"name": "Madagascar (Malagasy)",
+"gwcode": 580,
+"area_km2": 594566,
+"capital": "Antananarivo",
+"capital_lonlat": [
+47.5167,
+-18.9167
+],
+"start": "1912-07-25",
+"end": "1946-10-26",
+"bbox": [
+43.215,
+-25.588,
+50.501,
+-11.368
+]
+},
+{
+"name": "Madagascar (Malagasy)",
+"gwcode": 580,
+"area_km2": 592864,
+"capital": "Antananarivo",
+"capital_lonlat": [
+47.5167,
+-18.9167
+],
+"start": "1946-10-27",
+"end": "1960-06-25",
+"bbox": [
+43.237,
+-25.588,
+50.501,
+-11.946
+]
+},
+{
+"name": "Madagascar (Malagasy)",
+"gwcode": 580,
+"area_km2": 592864,
+"capital": "Antananarivo",
+"capital_lonlat": [
+47.5167,
+-18.9167
+],
+"start": "1960-06-26",
+"end": "2019-12-31",
+"bbox": [
+43.237,
+-25.588,
+50.501,
+-11.946
+]
+},
+{
+"name": "Comoros",
+"gwcode": 581,
+"area_km2": 1701,
+"capital": "Moroni",
+"capital_lonlat": [
+43.2403,
+-11.7042
+],
+"start": "1946-10-27",
+"end": "1975-07-05",
+"bbox": [
+43.215,
+-12.383,
+44.53,
+-11.368
+]
+},
+{
+"name": "Comoros",
+"gwcode": 581,
+"area_km2": 1701,
+"capital": "Moroni",
+"capital_lonlat": [
+43.2403,
+-11.7042
+],
+"start": "1975-07-06",
+"end": "2019-12-31",
+"bbox": [
+43.215,
+-12.383,
+44.53,
+-11.368
+]
+},
+{
+"name": "Reunion",
+"gwcode": 585,
+"area_km2": 2642,
+"capital": "Saint-Denis",
+"capital_lonlat": [
+55.4551,
+-20.8907
+],
+"start": "1886-01-01",
+"end": "2019-12-31",
+"bbox": [
+55.221,
+-21.374,
+55.853,
+-20.857
+]
+},
+{
+"name": "Mauritius",
+"gwcode": 590,
+"area_km2": 2133,
+"capital": "Port Louis",
+"capital_lonlat": [
+57.4989,
+-20.162
+],
+"start": "1886-01-01",
+"end": "1968-03-11",
+"bbox": [
+57.306,
+-20.521,
+63.496,
+-19.674
+]
+},
+{
+"name": "Mauritius",
+"gwcode": 590,
+"area_km2": 2133,
+"capital": "Port Louis",
+"capital_lonlat": [
+57.4989,
+-20.162
+],
+"start": "1968-03-12",
+"end": "2019-12-31",
+"bbox": [
+57.306,
+-20.521,
+63.496,
+-19.674
+]
+},
+{
+"name": "Morocco",
+"gwcode": 600,
+"area_km2": 374439,
+"capital": "Rabat",
+"capital_lonlat": [
+-6.83,
+34.02
+],
+"start": "1886-01-01",
+"end": "1902-12-24",
+"bbox": [
+-11.2,
+28.226,
+-1.012,
+35.918
+]
+},
+{
+"name": "Morocco",
+"gwcode": 600,
+"area_km2": 374439,
+"capital": "Rabat",
+"capital_lonlat": [
+-6.83,
+34.02
+],
+"start": "1902-12-25",
+"end": "1904-01-01",
+"bbox": [
+-11.2,
+28.226,
+-1.012,
+35.918
+]
+},
+{
+"name": "Morocco",
+"gwcode": 600,
+"area_km2": 374439,
+"capital": "Rabat",
+"capital_lonlat": [
+-6.83,
+34.02
+],
+"start": "1904-01-02",
+"end": "1904-10-02",
+"bbox": [
+-11.2,
+28.226,
+-1.012,
+35.918
+]
+},
+{
+"name": "Morocco",
+"gwcode": 600,
+"area_km2": 350332,
+"capital": "Rabat",
+"capital_lonlat": [
+-6.83,
+34.02
+],
+"start": "1904-10-03",
+"end": "1912-11-26",
+"bbox": [
+-11.2,
+28.226,
+-1.012,
+35.107
+]
+},
+{
+"name": "Morocco",
+"gwcode": 600,
+"area_km2": 350332,
+"capital": "Rabat",
+"capital_lonlat": [
+-6.83,
+34.02
+],
+"start": "1912-11-27",
+"end": "1956-03-01",
+"bbox": [
+-11.2,
+28.226,
+-1.012,
+35.107
+]
+},
+{
+"name": "Morocco",
+"gwcode": 600,
+"area_km2": 350332,
+"capital": "Rabat",
+"capital_lonlat": [
+-6.83,
+34.02
+],
+"start": "1956-03-02",
+"end": "1956-04-06",
+"bbox": [
+-11.2,
+28.226,
+-1.012,
+35.107
+]
+},
+{
+"name": "Morocco",
+"gwcode": 600,
+"area_km2": 374439,
+"capital": "Rabat",
+"capital_lonlat": [
+-6.83,
+34.02
+],
+"start": "1956-04-07",
+"end": "1958-04-09",
+"bbox": [
+-11.2,
+28.226,
+-1.012,
+35.918
+]
+},
+{
+"name": "Morocco",
+"gwcode": 600,
+"area_km2": 403128,
+"capital": "Rabat",
+"capital_lonlat": [
+-6.83,
+34.02
+],
+"start": "1958-04-10",
+"end": "1975-11-13",
+"bbox": [
+-13.171,
+27.664,
+-1.012,
+35.918
+]
+},
+{
+"name": "Morocco",
+"gwcode": 600,
+"area_km2": 574397,
+"capital": "Rabat",
+"capital_lonlat": [
+-6.83,
+34.02
+],
+"start": "1975-11-14",
+"end": "1979-08-04",
+"bbox": [
+-15.228,
+23.115,
+-1.012,
+35.918
+]
+},
+{
+"name": "Morocco",
+"gwcode": 600,
+"area_km2": 672200,
+"capital": "Rabat",
+"capital_lonlat": [
+-6.83,
+34.02
+],
+"start": "1979-08-05",
+"end": "2019-12-31",
+"bbox": [
+-17.102,
+20.765,
+-1.012,
+35.918
+]
+},
+{
+"name": "Spanish Morocco",
+"gwcode": 602,
+"area_km2": 52796,
+"capital": "Tetuan",
+"capital_lonlat": [
+-5.3667,
+35.5667
+],
+"start": "1912-11-27",
+"end": "1956-04-06",
+"bbox": [
+-13.171,
+27.664,
+-2.31,
+35.918
+]
+},
+{
+"name": "Spanish Sahara",
+"gwcode": 609,
+"area_km2": 269072,
+"capital": "El Aaiun",
+"capital_lonlat": [
+-13.2,
+27.15
+],
+"start": "1958-10-10",
+"end": "1975-11-13",
+"bbox": [
+-17.102,
+20.765,
+-8.666,
+27.674
+]
+},
+{
+"name": "Spanish West Africa",
+"gwcode": 610,
+"area_km2": 176416,
+"capital": "Villa Cisneros",
+"capital_lonlat": [
+-15.9368,
+23.7141
+],
+"start": "1886-01-01",
+"end": "1900-06-26",
+"bbox": [
+-17.102,
+20.765,
+-12.0,
+26.0
+]
+},
+{
+"name": "Spanish West Africa",
+"gwcode": 610,
+"area_km2": 176416,
+"capital": "Villa Cisneros",
+"capital_lonlat": [
+-15.9368,
+23.7141
+],
+"start": "1900-06-27",
+"end": "1912-11-26",
+"bbox": [
+-17.102,
+20.765,
+-12.0,
+26.0
+]
+},
+{
+"name": "Spanish West Africa",
+"gwcode": 610,
+"area_km2": 269072,
+"capital": "Villa Cisneros",
+"capital_lonlat": [
+-15.9368,
+23.7141
+],
+"start": "1912-11-27",
+"end": "1958-10-09",
+"bbox": [
+-17.102,
+20.765,
+-8.666,
+27.674
+]
+},
+{
+"name": "Algeria",
+"gwcode": 615,
+"area_km2": 655481,
+"capital": "Algiers",
+"capital_lonlat": [
+3.0506,
+36.763
+],
+"start": "1886-01-01",
+"end": "1901-02-06",
+"bbox": [
+-2.213,
+29.996,
+9.536,
+37.09
+]
+},
+{
+"name": "Algeria",
+"gwcode": 615,
+"area_km2": 655481,
+"capital": "Algiers",
+"capital_lonlat": [
+3.0506,
+36.763
+],
+"start": "1901-02-07",
+"end": "1902-12-24",
+"bbox": [
+-2.213,
+29.996,
+9.536,
+37.09
+]
+},
+{
+"name": "Algeria",
+"gwcode": 615,
+"area_km2": 2441767,
+"capital": "Algiers",
+"capital_lonlat": [
+3.0506,
+36.763
+],
+"start": "1902-12-25",
+"end": "1919-09-11",
+"bbox": [
+-8.667,
+18.976,
+14.129,
+37.09
+]
+},
+{
+"name": "Algeria",
+"gwcode": 615,
+"area_km2": 2317488,
+"capital": "Algiers",
+"capital_lonlat": [
+3.0506,
+36.763
+],
+"start": "1919-09-12",
+"end": "1962-07-04",
+"bbox": [
+-8.667,
+18.976,
+11.986,
+37.09
+]
+},
+{
+"name": "Algeria",
+"gwcode": 615,
+"area_km2": 2317488,
+"capital": "Algiers",
+"capital_lonlat": [
+3.0506,
+36.763
+],
+"start": "1962-07-05",
+"end": "2019-12-31",
+"bbox": [
+-8.667,
+18.976,
+11.986,
+37.09
+]
+},
+{
+"name": "Tunisia",
+"gwcode": 616,
+"area_km2": 155358,
+"capital": "Tunis",
+"capital_lonlat": [
+10.1797,
+36.8028
+],
+"start": "1886-01-01",
+"end": "1955-12-31",
+"bbox": [
+7.492,
+30.241,
+11.582,
+37.34
+]
+},
+{
+"name": "Tunisia",
+"gwcode": 616,
+"area_km2": 155358,
+"capital": "Tunis",
+"capital_lonlat": [
+10.1797,
+36.8028
+],
+"start": "1956-01-01",
+"end": "2019-12-31",
+"bbox": [
+7.492,
+30.241,
+11.582,
+37.34
+]
+},
+{
+"name": "Libya",
+"gwcode": 620,
+"area_km2": 881852,
+"capital": "Tripoli",
+"capital_lonlat": [
+13.18,
+32.8925
+],
+"start": "1912-10-18",
+"end": "1919-09-11",
+"bbox": [
+9.311,
+22.614,
+25.151,
+33.171
+]
+},
+{
+"name": "Libya",
+"gwcode": 620,
+"area_km2": 1006131,
+"capital": "Tripoli",
+"capital_lonlat": [
+13.18,
+32.8925
+],
+"start": "1919-09-12",
+"end": "1925-12-05",
+"bbox": [
+9.311,
+22.614,
+25.151,
+33.171
+]
+},
+{
+"name": "Libya",
+"gwcode": 620,
+"area_km2": 1524956,
+"capital": "Tripoli",
+"capital_lonlat": [
+13.18,
+32.8925
+],
+"start": "1925-12-06",
+"end": "1934-07-19",
+"bbox": [
+9.311,
+21.996,
+25.151,
+33.171
+]
+},
+{
+"name": "Libya",
+"gwcode": 620,
+"area_km2": 1617537,
+"capital": "Tripoli",
+"capital_lonlat": [
+13.18,
+32.8925
+],
+"start": "1934-07-20",
+"end": "1943-05-12",
+"bbox": [
+9.311,
+19.507,
+25.151,
+33.171
+]
+},
+{
+"name": "Libya",
+"gwcode": 620,
+"area_km2": 1617537,
+"capital": "Tripoli",
+"capital_lonlat": [
+13.18,
+32.8925
+],
+"start": "1943-05-13",
+"end": "1949-11-20",
+"bbox": [
+9.311,
+19.507,
+25.151,
+33.171
+]
+},
+{
+"name": "Libya",
+"gwcode": 620,
+"area_km2": 1617537,
+"capital": "Tripoli",
+"capital_lonlat": [
+13.18,
+32.8925
+],
+"start": "1949-11-21",
+"end": "1951-12-23",
+"bbox": [
+9.311,
+19.507,
+25.151,
+33.171
+]
+},
+{
+"name": "Libya",
+"gwcode": 620,
+"area_km2": 1617537,
+"capital": "Tripoli",
+"capital_lonlat": [
+13.18,
+32.8925
+],
+"start": "1951-12-24",
+"end": "2019-12-31",
+"bbox": [
+9.311,
+19.507,
+25.151,
+33.171
+]
+},
+{
+"name": "Sudan",
+"gwcode": 625,
+"area_km2": 2590388,
+"capital": "Khartoum",
+"capital_lonlat": [
+32.5342,
+15.5881
+],
+"start": "1899-01-19",
+"end": "1902-05-14",
+"bbox": [
+19.071,
+3.631,
+38.604,
+22.232
+]
+},
+{
+"name": "Sudan",
+"gwcode": 625,
+"area_km2": 2538744,
+"capital": "Khartoum",
+"capital_lonlat": [
+32.5342,
+15.5881
+],
+"start": "1902-05-15",
+"end": "1910-06-15",
+"bbox": [
+19.071,
+3.631,
+38.604,
+22.232
+]
+},
+{
+"name": "Sudan",
+"gwcode": 625,
+"area_km2": 2579525,
+"capital": "Khartoum",
+"capital_lonlat": [
+32.5342,
+15.5881
+],
+"start": "1910-06-16",
+"end": "1914-04-20",
+"bbox": [
+19.071,
+3.493,
+38.604,
+22.232
+]
+},
+{
+"name": "Sudan",
+"gwcode": 625,
+"area_km2": 2579525,
+"capital": "Khartoum",
+"capital_lonlat": [
+32.5342,
+15.5881
+],
+"start": "1914-04-21",
+"end": "1934-07-19",
+"bbox": [
+19.071,
+3.493,
+38.604,
+22.232
+]
+},
+{
+"name": "Sudan",
+"gwcode": 625,
+"area_km2": 2486943,
+"capital": "Khartoum",
+"capital_lonlat": [
+32.5342,
+15.5881
+],
+"start": "1934-07-20",
+"end": "1955-12-31",
+"bbox": [
+21.829,
+3.493,
+38.604,
+22.232
+]
+},
+{
+"name": "Sudan",
+"gwcode": 625,
+"area_km2": 2486943,
+"capital": "Khartoum",
+"capital_lonlat": [
+32.5342,
+15.5881
+],
+"start": "1956-01-01",
+"end": "2011-07-08",
+"bbox": [
+21.829,
+3.493,
+38.604,
+22.232
+]
+},
+{
+"name": "Sudan",
+"gwcode": 625,
+"area_km2": 1859618,
+"capital": "Khartoum",
+"capital_lonlat": [
+32.5342,
+15.5881
+],
+"start": "2011-07-09",
+"end": "2019-12-31",
+"bbox": [
+21.829,
+8.629,
+38.604,
+22.232
+]
+},
+{
+"name": "South Sudan",
+"gwcode": 626,
+"area_km2": 627325,
+"capital": "Juba",
+"capital_lonlat": [
+31.6,
+4.85
+],
+"start": "2011-07-09",
+"end": "2019-12-31",
+"bbox": [
+24.14,
+3.493,
+35.933,
+12.177
+]
+},
+{
+"name": "Iran (Persia)",
+"gwcode": 630,
+"area_km2": 1621542,
+"capital": "Tehran",
+"capital_lonlat": [
+51.4245,
+35.6719
+],
+"start": "1886-01-01",
+"end": "2019-12-31",
+"bbox": [
+44.036,
+25.076,
+63.33,
+39.779
+]
+},
+{
+"name": "Turkey (Ottoman Empire)",
+"gwcode": 640,
+"area_km2": 2823075,
+"capital": "Istanbul",
+"capital_lonlat": [
+28.9795,
+41.0151
+],
+"start": "1886-01-01",
+"end": "1912-10-17",
+"bbox": [
+9.311,
+12.815,
+50.643,
+43.584
+]
+},
+{
+"name": "Turkey (Ottoman Empire)",
+"gwcode": 640,
+"area_km2": 1941223,
+"capital": "Istanbul",
+"capital_lonlat": [
+28.9795,
+41.0151
+],
+"start": "1912-10-18",
+"end": "1912-12-31",
+"bbox": [
+18.95,
+12.815,
+50.643,
+43.584
+]
+},
+{
+"name": "Turkey (Ottoman Empire)",
+"gwcode": 640,
+"area_km2": 1912566,
+"capital": "Istanbul",
+"capital_lonlat": [
+28.9795,
+41.0151
+],
+"start": "1913-01-01",
+"end": "1913-05-29",
+"bbox": [
+18.95,
+12.815,
+50.643,
+43.584
+]
+},
+{
+"name": "Turkey (Ottoman Empire)",
+"gwcode": 640,
+"area_km2": 1784486,
+"capital": "Istanbul",
+"capital_lonlat": [
+28.9795,
+41.0151
+],
+"start": "1913-05-30",
+"end": "1914-11-02",
+"bbox": [
+25.666,
+12.815,
+50.643,
+42.11
+]
+},
+{
+"name": "Turkey (Ottoman Empire)",
+"gwcode": 640,
+"area_km2": 1705783,
+"capital": "Istanbul",
+"capital_lonlat": [
+28.9795,
+41.0151
+],
+"start": "1914-11-03",
+"end": "1918-03-02",
+"bbox": [
+25.666,
+12.815,
+48.561,
+42.11
+]
+},
+{
+"name": "Turkey (Ottoman Empire)",
+"gwcode": 640,
+"area_km2": 1731860,
+"capital": "Istanbul",
+"capital_lonlat": [
+28.9795,
+41.0151
+],
+"start": "1918-03-03",
+"end": "1918-10-29",
+"bbox": [
+25.666,
+12.815,
+48.561,
+42.11
+]
+},
+{
+"name": "Turkey (Ottoman Empire)",
+"gwcode": 640,
+"area_km2": 1657472,
+"capital": "Istanbul",
+"capital_lonlat": [
+28.9795,
+41.0151
+],
+"start": "1918-10-30",
+"end": "1920-04-25",
+"bbox": [
+25.666,
+16.378,
+48.561,
+42.11
+]
+},
+{
+"name": "Turkey (Ottoman Empire)",
+"gwcode": 640,
+"area_km2": 779964,
+"capital": "Istanbul",
+"capital_lonlat": [
+28.9795,
+41.0151
+],
+"start": "1920-04-26",
+"end": "1923-10-13",
+"bbox": [
+25.666,
+35.819,
+44.821,
+42.11
+]
+},
+{
+"name": "Turkey (Ottoman Empire)",
+"gwcode": 640,
+"area_km2": 779964,
+"capital": "Ankara",
+"capital_lonlat": [
+32.8644,
+39.9272
+],
+"start": "1923-10-14",
+"end": "2019-12-31",
+"bbox": [
+25.666,
+35.819,
+44.821,
+42.11
+]
+},
+{
+"name": "Iraq",
+"gwcode": 645,
+"area_km2": 274750,
+"capital": "Baghdad",
+"capital_lonlat": [
+44.3939,
+33.3386
+],
+"start": "1920-04-26",
+"end": "1920-12-23",
+"bbox": [
+39.946,
+29.925,
+48.561,
+37.384
+]
+},
+{
+"name": "Iraq",
+"gwcode": 645,
+"area_km2": 436180,
+"capital": "Baghdad",
+"capital_lonlat": [
+44.3939,
+33.3386
+],
+"start": "1920-12-24",
+"end": "1922-12-01",
+"bbox": [
+38.802,
+29.062,
+48.561,
+37.384
+]
+},
+{
+"name": "Iraq",
+"gwcode": 645,
+"area_km2": 436180,
+"capital": "Baghdad",
+"capital_lonlat": [
+44.3939,
+33.3386
+],
+"start": "1922-12-02",
+"end": "1932-09-22",
+"bbox": [
+38.802,
+29.062,
+48.561,
+37.384
+]
+},
+{
+"name": "Iraq",
+"gwcode": 645,
+"area_km2": 436180,
+"capital": "Baghdad",
+"capital_lonlat": [
+44.3939,
+33.3386
+],
+"start": "1932-09-23",
+"end": "1932-10-02",
+"bbox": [
+38.802,
+29.062,
+48.561,
+37.384
+]
+},
+{
+"name": "Iraq",
+"gwcode": 645,
+"area_km2": 436180,
+"capital": "Baghdad",
+"capital_lonlat": [
+44.3939,
+33.3386
+],
+"start": "1932-10-03",
+"end": "2019-12-31",
+"bbox": [
+38.802,
+29.062,
+48.561,
+37.384
+]
+},
+{
+"name": "Egypt",
+"gwcode": 651,
+"area_km2": 1167778,
+"capital": "Cairo",
+"capital_lonlat": [
+31.25,
+30.05
+],
+"start": "1886-01-01",
+"end": "1899-01-18",
+"bbox": [
+23.31,
+17.664,
+38.604,
+31.641
+]
+},
+{
+"name": "Egypt",
+"gwcode": 651,
+"area_km2": 1517213,
+"capital": "Cairo",
+"capital_lonlat": [
+31.25,
+30.05
+],
+"start": "1899-01-19",
+"end": "1914-12-17",
+"bbox": [
+16.001,
+21.994,
+36.896,
+31.641
+]
+},
+{
+"name": "Egypt",
+"gwcode": 651,
+"area_km2": 1517213,
+"capital": "Cairo",
+"capital_lonlat": [
+31.25,
+30.05
+],
+"start": "1914-12-18",
+"end": "1922-02-27",
+"bbox": [
+16.001,
+21.994,
+36.896,
+31.641
+]
+},
+{
+"name": "Egypt",
+"gwcode": 651,
+"area_km2": 1517213,
+"capital": "Cairo",
+"capital_lonlat": [
+31.25,
+30.05
+],
+"start": "1922-02-28",
+"end": "1925-12-05",
+"bbox": [
+16.001,
+21.994,
+36.896,
+31.641
+]
+},
+{
+"name": "Egypt",
+"gwcode": 651,
+"area_km2": 998389,
+"capital": "Cairo",
+"capital_lonlat": [
+31.25,
+30.05
+],
+"start": "1925-12-06",
+"end": "1967-06-09",
+"bbox": [
+24.707,
+21.994,
+36.896,
+31.641
+]
+},
+{
+"name": "Egypt",
+"gwcode": 651,
+"area_km2": 937821,
+"capital": "Cairo",
+"capital_lonlat": [
+31.25,
+30.05
+],
+"start": "1967-06-10",
+"end": "1979-05-25",
+"bbox": [
+24.707,
+21.994,
+36.896,
+31.641
+]
+},
+{
+"name": "Egypt",
+"gwcode": 651,
+"area_km2": 998389,
+"capital": "Cairo",
+"capital_lonlat": [
+31.25,
+30.05
+],
+"start": "1979-05-26",
+"end": "2019-12-31",
+"bbox": [
+24.707,
+21.994,
+36.896,
+31.641
+]
+},
+{
+"name": "Syria",
+"gwcode": 652,
+"area_km2": 182444,
+"capital": "Damascus",
+"capital_lonlat": [
+36.3,
+33.5
+],
+"start": "1920-04-26",
+"end": "1920-12-23",
+"bbox": [
+35.621,
+32.314,
+42.372,
+37.291
+]
+},
+{
+"name": "Syria",
+"gwcode": 652,
+"area_km2": 187993,
+"capital": "Damascus",
+"capital_lonlat": [
+36.3,
+33.5
+],
+"start": "1920-12-24",
+"end": "1922-12-01",
+"bbox": [
+35.621,
+32.314,
+42.372,
+37.291
+]
+},
+{
+"name": "Syria",
+"gwcode": 652,
+"area_km2": 187993,
+"capital": "Damascus",
+"capital_lonlat": [
+36.3,
+33.5
+],
+"start": "1922-12-02",
+"end": "1945-12-31",
+"bbox": [
+35.621,
+32.314,
+42.372,
+37.291
+]
+},
+{
+"name": "Syria",
+"gwcode": 652,
+"area_km2": 187993,
+"capital": "Damascus",
+"capital_lonlat": [
+36.3,
+33.5
+],
+"start": "1946-01-01",
+"end": "1967-06-09",
+"bbox": [
+35.621,
+32.314,
+42.372,
+37.291
+]
+},
+{
+"name": "Syria",
+"gwcode": 652,
+"area_km2": 186881,
+"capital": "Damascus",
+"capital_lonlat": [
+36.3,
+33.5
+],
+"start": "1967-06-10",
+"end": "2019-12-31",
+"bbox": [
+35.734,
+32.314,
+42.372,
+37.291
+]
+},
+{
+"name": "Lebanon",
+"gwcode": 660,
+"area_km2": 10209,
+"capital": "Beirut",
+"capital_lonlat": [
+35.5097,
+33.8719
+],
+"start": "1920-04-26",
+"end": "1920-12-23",
+"bbox": [
+35.103,
+33.062,
+36.624,
+34.648
+]
+},
+{
+"name": "Lebanon",
+"gwcode": 660,
+"area_km2": 10209,
+"capital": "Beirut",
+"capital_lonlat": [
+35.5097,
+33.8719
+],
+"start": "1920-12-24",
+"end": "1944-11-21",
+"bbox": [
+35.103,
+33.062,
+36.624,
+34.648
+]
+},
+{
+"name": "Lebanon",
+"gwcode": 660,
+"area_km2": 10209,
+"capital": "Beirut",
+"capital_lonlat": [
+35.5097,
+33.8719
+],
+"start": "1944-11-22",
+"end": "2019-12-31",
+"bbox": [
+35.103,
+33.062,
+36.624,
+34.648
+]
+},
+{
+"name": "Jordan",
+"gwcode": 663,
+"area_km2": 45148,
+"capital": "Amman",
+"capital_lonlat": [
+35.9333,
+31.95
+],
+"start": "1920-04-26",
+"end": "1920-12-23",
+"bbox": [
+34.956,
+29.189,
+37.96,
+32.937
+]
+},
+{
+"name": "Jordan",
+"gwcode": 663,
+"area_km2": 45148,
+"capital": "Amman",
+"capital_lonlat": [
+35.9333,
+31.95
+],
+"start": "1920-12-24",
+"end": "1923-09-28",
+"bbox": [
+34.956,
+29.189,
+37.96,
+32.937
+]
+},
+{
+"name": "Jordan",
+"gwcode": 663,
+"area_km2": 89262,
+"capital": "Amman",
+"capital_lonlat": [
+35.9333,
+31.95
+],
+"start": "1923-09-29",
+"end": "1925-11-01",
+"bbox": [
+34.956,
+29.189,
+39.301,
+33.38
+]
+},
+{
+"name": "Jordan",
+"gwcode": 663,
+"area_km2": 89262,
+"capital": "Amman",
+"capital_lonlat": [
+35.9333,
+31.95
+],
+"start": "1925-11-02",
+"end": "1946-05-24",
+"bbox": [
+34.956,
+29.189,
+39.301,
+33.38
+]
+},
+{
+"name": "Jordan",
+"gwcode": 663,
+"area_km2": 89262,
+"capital": "Amman",
+"capital_lonlat": [
+35.9333,
+31.95
+],
+"start": "1946-05-25",
+"end": "2019-12-31",
+"bbox": [
+34.956,
+29.189,
+39.301,
+33.38
+]
+},
+{
+"name": "Palestine",
+"gwcode": 665,
+"area_km2": 26964,
+"capital": "(East) Jerusalem",
+"capital_lonlat": [
+35.2066,
+31.7784
+],
+"start": "1920-04-26",
+"end": "1920-12-23",
+"bbox": [
+34.217,
+29.487,
+35.681,
+33.27
+]
+},
+{
+"name": "Palestine",
+"gwcode": 665,
+"area_km2": 26964,
+"capital": "(East) Jerusalem",
+"capital_lonlat": [
+35.2066,
+31.7784
+],
+"start": "1920-12-24",
+"end": "1923-09-28",
+"bbox": [
+34.217,
+29.487,
+35.681,
+33.27
+]
+},
+{
+"name": "Palestine",
+"gwcode": 665,
+"area_km2": 26964,
+"capital": "(East) Jerusalem",
+"capital_lonlat": [
+35.2066,
+31.7784
+],
+"start": "1923-09-29",
+"end": "1948-05-13",
+"bbox": [
+34.217,
+29.487,
+35.681,
+33.27
+]
+},
+{
+"name": "Israel",
+"gwcode": 666,
+"area_km2": 20719,
+"capital": "Jerusalem",
+"capital_lonlat": [
+35.2066,
+31.7784
+],
+"start": "1948-05-14",
+"end": "1967-06-09",
+"bbox": [
+34.268,
+29.487,
+35.681,
+33.27
+]
+},
+{
+"name": "Israel",
+"gwcode": 666,
+"area_km2": 88643,
+"capital": "Jerusalem",
+"capital_lonlat": [
+35.2066,
+31.7784
+],
+"start": "1967-06-10",
+"end": "1979-05-25",
+"bbox": [
+32.215,
+27.729,
+35.884,
+33.349
+]
+},
+{
+"name": "Israel",
+"gwcode": 666,
+"area_km2": 28076,
+"capital": "Jerusalem",
+"capital_lonlat": [
+35.2066,
+31.7784
+],
+"start": "1979-05-26",
+"end": "2019-12-31",
+"bbox": [
+34.217,
+29.487,
+35.884,
+33.349
+]
+},
+{
+"name": "Saudi Arabia",
+"gwcode": 670,
+"area_km2": 1954454,
+"capital": "Riyadh",
+"capital_lonlat": [
+46.7728,
+24.6408
+],
+"start": "1932-09-23",
+"end": "1934-12-31",
+"bbox": [
+34.577,
+15.617,
+55.666,
+32.155
+]
+},
+{
+"name": "Saudi Arabia",
+"gwcode": 670,
+"area_km2": 1954454,
+"capital": "Riyadh",
+"capital_lonlat": [
+46.7728,
+24.6408
+],
+"start": "1935-01-01",
+"end": "2000-06-11",
+"bbox": [
+34.577,
+15.617,
+55.666,
+32.155
+]
+},
+{
+"name": "Saudi Arabia",
+"gwcode": 670,
+"area_km2": 1924608,
+"capital": "Riyadh",
+"capital_lonlat": [
+46.7728,
+24.6408
+],
+"start": "2000-06-12",
+"end": "2019-12-31",
+"bbox": [
+34.577,
+16.378,
+55.666,
+32.155
+]
+},
+{
+"name": "Yemen (Arab Republic of Yemen)",
+"gwcode": 678,
+"area_km2": 136558,
+"capital": "Sana'a",
+"capital_lonlat": [
+44.1833,
+15.2833
+],
+"start": "1918-10-30",
+"end": "1934-06-13",
+"bbox": [
+42.561,
+12.815,
+46.333,
+17.526
+]
+},
+{
+"name": "Yemen (Arab Republic of Yemen)",
+"gwcode": 678,
+"area_km2": 136558,
+"capital": "Sana'a",
+"capital_lonlat": [
+44.1833,
+15.2833
+],
+"start": "1934-06-14",
+"end": "1990-05-21",
+"bbox": [
+42.561,
+12.815,
+46.333,
+17.526
+]
+},
+{
+"name": "Yemen (Arab Republic of Yemen)",
+"gwcode": 678,
+"area_km2": 423785,
+"capital": "Sana'a",
+"capital_lonlat": [
+44.1833,
+15.2833
+],
+"start": "1990-05-22",
+"end": "2000-06-11",
+"bbox": [
+42.561,
+12.145,
+54.473,
+18.999
+]
+},
+{
+"name": "Yemen (Arab Republic of Yemen)",
+"gwcode": 678,
+"area_km2": 453631,
+"capital": "Sana'a",
+"capital_lonlat": [
+44.1833,
+15.2833
+],
+"start": "2000-06-12",
+"end": "2019-12-31",
+"bbox": [
+42.561,
+12.145,
+54.473,
+18.999
+]
+},
+{
+"name": "Yemen, People's Republic of",
+"gwcode": 680,
+"area_km2": 287228,
+"capital": "Aden",
+"capital_lonlat": [
+45.0333,
+12.8
+],
+"start": "1967-11-30",
+"end": "1990-05-21",
+"bbox": [
+43.462,
+12.145,
+54.473,
+18.999
+]
+},
+{
+"name": "Aden",
+"gwcode": 681,
+"area_km2": 46416,
+"capital": "Aden",
+"capital_lonlat": [
+45.0333,
+12.8
+],
+"start": "1937-04-01",
+"end": "1962-04-03",
+"bbox": [
+43.462,
+12.595,
+47.394,
+16.03
+]
+},
+{
+"name": "Kuwait",
+"gwcode": 690,
+"area_km2": 16751,
+"capital": "Kuwait",
+"capital_lonlat": [
+47.9783,
+29.3697
+],
+"start": "1961-06-19",
+"end": "2019-12-31",
+"bbox": [
+46.548,
+28.538,
+48.421,
+30.084
+]
+},
+{
+"name": "Bahrain",
+"gwcode": 692,
+"area_km2": 629,
+"capital": "Manama",
+"capital_lonlat": [
+50.5831,
+26.2361
+],
+"start": "1971-08-15",
+"end": "2019-12-31",
+"bbox": [
+50.454,
+25.572,
+50.796,
+26.285
+]
+},
+{
+"name": "Qatar",
+"gwcode": 694,
+"area_km2": 11089,
+"capital": "Doha",
+"capital_lonlat": [
+51.5333,
+25.2867
+],
+"start": "1916-11-03",
+"end": "1971-09-02",
+"bbox": [
+50.752,
+24.556,
+51.616,
+26.153
+]
+},
+{
+"name": "Qatar",
+"gwcode": 694,
+"area_km2": 11089,
+"capital": "Doha",
+"capital_lonlat": [
+51.5333,
+25.2867
+],
+"start": "1971-09-03",
+"end": "2019-12-31",
+"bbox": [
+50.752,
+24.556,
+51.616,
+26.153
+]
+},
+{
+"name": "United Arab Emirates",
+"gwcode": 696,
+"area_km2": 70228,
+"capital": "Abu Dhabi",
+"capital_lonlat": [
+54.3667,
+24.4667
+],
+"start": "1892-03-08",
+"end": "1913-07-28",
+"bbox": [
+51.582,
+22.633,
+56.382,
+26.084
+]
+},
+{
+"name": "United Arab Emirates",
+"gwcode": 696,
+"area_km2": 70228,
+"capital": "Abu Dhabi",
+"capital_lonlat": [
+54.3667,
+24.4667
+],
+"start": "1913-07-29",
+"end": "1971-12-01",
+"bbox": [
+51.582,
+22.633,
+56.382,
+26.084
+]
+},
+{
+"name": "United Arab Emirates",
+"gwcode": 696,
+"area_km2": 70228,
+"capital": "Abu Dhabi",
+"capital_lonlat": [
+54.3667,
+24.4667
+],
+"start": "1971-12-02",
+"end": "2019-12-31",
+"bbox": [
+51.582,
+22.633,
+56.382,
+26.084
+]
+},
+{
+"name": "Oman",
+"gwcode": 698,
+"area_km2": 308791,
+"capital": "Masqat",
+"capital_lonlat": [
+58.5933,
+23.6133
+],
+"start": "1886-01-01",
+"end": "1990-02-22",
+"bbox": [
+51.999,
+16.643,
+59.847,
+26.369
+]
+},
+{
+"name": "Oman",
+"gwcode": 698,
+"area_km2": 308791,
+"capital": "Masqat",
+"capital_lonlat": [
+58.5933,
+23.6133
+],
+"start": "1990-02-23",
+"end": "2019-12-31",
+"bbox": [
+51.999,
+16.643,
+59.847,
+26.369
+]
+},
+{
+"name": "Afghanistan",
+"gwcode": 700,
+"area_km2": 808993,
+"capital": "Kabul",
+"capital_lonlat": [
+69.1833,
+34.5167
+],
+"start": "1886-01-01",
+"end": "1888-12-30",
+"bbox": [
+60.504,
+29.406,
+75.384,
+38.472
+]
+},
+{
+"name": "Afghanistan",
+"gwcode": 700,
+"area_km2": 808993,
+"capital": "Kabul",
+"capital_lonlat": [
+69.1833,
+34.5167
+],
+"start": "1888-12-31",
+"end": "1893-11-11",
+"bbox": [
+60.504,
+29.406,
+75.384,
+38.472
+]
+},
+{
+"name": "Afghanistan",
+"gwcode": 700,
+"area_km2": 641908,
+"capital": "Kabul",
+"capital_lonlat": [
+69.1833,
+34.5167
+],
+"start": "1893-11-12",
+"end": "1919-04-30",
+"bbox": [
+60.504,
+29.406,
+74.916,
+38.472
+]
+},
+{
+"name": "Afghanistan",
+"gwcode": 700,
+"area_km2": 641908,
+"capital": "Kabul",
+"capital_lonlat": [
+69.1833,
+34.5167
+],
+"start": "1919-05-01",
+"end": "2019-12-31",
+"bbox": [
+60.504,
+29.406,
+74.916,
+38.472
+]
+},
+{
+"name": "Turkmenistan",
+"gwcode": 701,
+"area_km2": 471677,
+"capital": "Ashgabat",
+"capital_lonlat": [
+58.3833,
+37.95
+],
+"start": "1991-10-27",
+"end": "2019-12-31",
+"bbox": [
+52.445,
+35.146,
+66.668,
+42.796
+]
+},
+{
+"name": "Tajikistan",
+"gwcode": 702,
+"area_km2": 142405,
+"capital": "Dushanbe",
+"capital_lonlat": [
+68.7739,
+38.56
+],
+"start": "1991-09-06",
+"end": "2019-12-31",
+"bbox": [
+67.365,
+36.672,
+75.187,
+41.049
+]
+},
+{
+"name": "Kyrgyz Republic",
+"gwcode": 703,
+"area_km2": 199565,
+"capital": "Bishkek",
+"capital_lonlat": [
+74.6003,
+42.873
+],
+"start": "1991-09-01",
+"end": "2019-12-31",
+"bbox": [
+69.25,
+39.195,
+80.282,
+43.217
+]
+},
+{
+"name": "Uzbekistan",
+"gwcode": 704,
+"area_km2": 446675,
+"capital": "Tashkent",
+"capital_lonlat": [
+69.25,
+41.3167
+],
+"start": "1991-09-01",
+"end": "2019-12-31",
+"bbox": [
+55.997,
+37.185,
+73.168,
+45.57
+]
+},
+{
+"name": "Kazakhstan",
+"gwcode": 705,
+"area_km2": 2723025,
+"capital": "Almaty",
+"capital_lonlat": [
+76.915,
+43.325
+],
+"start": "1991-12-26",
+"end": "1997-12-09",
+"bbox": [
+46.499,
+40.594,
+87.343,
+55.443
+]
+},
+{
+"name": "Kazakhstan",
+"gwcode": 705,
+"area_km2": 2723025,
+"capital": "Astana",
+"capital_lonlat": [
+71.4278,
+51.1811
+],
+"start": "1997-12-10",
+"end": "2019-12-31",
+"bbox": [
+46.499,
+40.594,
+87.343,
+55.443
+]
+},
+{
+"name": "China",
+"gwcode": 710,
+"area_km2": 11146801,
+"capital": "Beijing",
+"capital_lonlat": [
+116.3883,
+39.9289
+],
+"start": "1886-01-01",
+"end": "1895-04-16",
+"bbox": [
+73.62,
+18.169,
+134.768,
+53.729
+]
+},
+{
+"name": "China",
+"gwcode": 710,
+"area_km2": 11110811,
+"capital": "Beijing",
+"capital_lonlat": [
+116.3883,
+39.9289
+],
+"start": "1895-04-17",
+"end": "1898-12-31",
+"bbox": [
+73.62,
+18.169,
+134.768,
+53.729
+]
+},
+{
+"name": "China",
+"gwcode": 710,
+"area_km2": 11110811,
+"capital": "Beijing",
+"capital_lonlat": [
+116.3883,
+39.9289
+],
+"start": "1899-01-01",
+"end": "1912-12-31",
+"bbox": [
+73.62,
+18.169,
+134.768,
+53.729
+]
+},
+{
+"name": "China",
+"gwcode": 710,
+"area_km2": 9224556,
+"capital": "Beijing",
+"capital_lonlat": [
+116.3883,
+39.9289
+],
+"start": "1913-01-01",
+"end": "1914-04-16",
+"bbox": [
+73.62,
+18.169,
+134.768,
+53.729
+]
+},
+{
+"name": "China",
+"gwcode": 710,
+"area_km2": 9059503,
+"capital": "Beijing",
+"capital_lonlat": [
+116.3883,
+39.9289
+],
+"start": "1914-04-17",
+"end": "1921-03-12",
+"bbox": [
+73.62,
+18.169,
+134.768,
+53.554
+]
+},
+{
+"name": "China",
+"gwcode": 710,
+"area_km2": 7496584,
+"capital": "Beijing",
+"capital_lonlat": [
+116.3883,
+39.9289
+],
+"start": "1921-03-13",
+"end": "1945-08-14",
+"bbox": [
+73.62,
+18.169,
+134.768,
+53.554
+]
+},
+{
+"name": "China",
+"gwcode": 710,
+"area_km2": 7532574,
+"capital": "Beijing",
+"capital_lonlat": [
+116.3883,
+39.9289
+],
+"start": "1945-08-15",
+"end": "1947-08-14",
+"bbox": [
+73.62,
+18.169,
+134.768,
+53.554
+]
+},
+{
+"name": "China",
+"gwcode": 710,
+"area_km2": 7593661,
+"capital": "Beijing",
+"capital_lonlat": [
+116.3883,
+39.9289
+],
+"start": "1947-08-15",
+"end": "1949-12-07",
+"bbox": [
+73.62,
+18.169,
+134.768,
+53.554
+]
+},
+{
+"name": "China",
+"gwcode": 710,
+"area_km2": 7557672,
+"capital": "Beijing",
+"capital_lonlat": [
+116.3883,
+39.9289
+],
+"start": "1949-12-08",
+"end": "1950-10-01",
+"bbox": [
+73.62,
+18.169,
+134.768,
+53.554
+]
+},
+{
+"name": "China",
+"gwcode": 710,
+"area_km2": 9369266,
+"capital": "Beijing",
+"capital_lonlat": [
+116.3883,
+39.9289
+],
+"start": "1950-10-02",
+"end": "2019-12-31",
+"bbox": [
+73.62,
+18.169,
+134.768,
+53.554
+]
+},
+{
+"name": "Tibet",
+"gwcode": 711,
+"area_km2": 1886255,
+"capital": "Lhasa",
+"capital_lonlat": [
+91.1,
+29.645
+],
+"start": "1913-01-01",
+"end": "1914-07-02",
+"bbox": [
+78.397,
+26.744,
+101.754,
+39.257
+]
+},
+{
+"name": "Tibet",
+"gwcode": 711,
+"area_km2": 1811594,
+"capital": "Lhasa",
+"capital_lonlat": [
+91.1,
+29.645
+],
+"start": "1914-07-03",
+"end": "1950-10-01",
+"bbox": [
+78.397,
+27.32,
+101.754,
+39.257
+]
+},
+{
+"name": "Mongolia",
+"gwcode": 712,
+"area_km2": 1562919,
+"capital": "Ulan Bator",
+"capital_lonlat": [
+106.9167,
+47.9167
+],
+"start": "1921-03-13",
+"end": "2019-12-31",
+"bbox": [
+87.761,
+41.587,
+119.932,
+52.142
+]
+},
+{
+"name": "Taiwan",
+"gwcode": 713,
+"area_km2": 35990,
+"capital": "Taipei",
+"capital_lonlat": [
+121.525,
+25.0392
+],
+"start": "1895-04-17",
+"end": "1945-08-14",
+"bbox": [
+120.049,
+21.928,
+121.998,
+25.284
+]
+},
+{
+"name": "Taiwan",
+"gwcode": 713,
+"area_km2": 35990,
+"capital": "Taipei",
+"capital_lonlat": [
+121.525,
+25.0392
+],
+"start": "1949-12-08",
+"end": "2019-12-31",
+"bbox": [
+120.049,
+21.928,
+121.998,
+25.284
+]
+},
+{
+"name": "Korea",
+"gwcode": 730,
+"area_km2": 219399,
+"capital": "Seoul",
+"capital_lonlat": [
+126.9997,
+37.5664
+],
+"start": "1886-01-01",
+"end": "1910-08-22",
+"bbox": [
+124.324,
+33.192,
+130.697,
+43.006
+]
+},
+{
+"name": "Korea",
+"gwcode": 730,
+"area_km2": 219399,
+"capital": "Seoul",
+"capital_lonlat": [
+126.9997,
+37.5664
+],
+"start": "1910-08-23",
+"end": "1945-08-14",
+"bbox": [
+124.324,
+33.192,
+130.697,
+43.006
+]
+},
+{
+"name": "Korea, People's Republic of",
+"gwcode": 731,
+"area_km2": 122204,
+"capital": "Pyongyang",
+"capital_lonlat": [
+125.7547,
+39.0194
+],
+"start": "1945-08-15",
+"end": "1948-09-08",
+"bbox": [
+124.324,
+37.676,
+130.697,
+43.006
+]
+},
+{
+"name": "Korea, People's Republic of",
+"gwcode": 731,
+"area_km2": 122204,
+"capital": "Pyongyang",
+"capital_lonlat": [
+125.7547,
+39.0194
+],
+"start": "1948-09-09",
+"end": "2019-12-31",
+"bbox": [
+124.324,
+37.676,
+130.697,
+43.006
+]
+},
+{
+"name": "Korea, Republic of",
+"gwcode": 732,
+"area_km2": 97196,
+"capital": "Seoul",
+"capital_lonlat": [
+126.9997,
+37.5664
+],
+"start": "1945-08-15",
+"end": "1948-08-14",
+"bbox": [
+126.1,
+33.192,
+129.587,
+38.625
+]
+},
+{
+"name": "Korea, Republic of",
+"gwcode": 732,
+"area_km2": 97196,
+"capital": "Seoul",
+"capital_lonlat": [
+126.9997,
+37.5664
+],
+"start": "1948-08-15",
+"end": "2019-12-31",
+"bbox": [
+126.1,
+33.192,
+129.587,
+38.625
+]
+},
+{
+"name": "Japan",
+"gwcode": 740,
+"area_km2": 370951,
+"capital": "Tokyo",
+"capital_lonlat": [
+139.7514,
+35.685
+],
+"start": "1886-01-01",
+"end": "2019-12-31",
+"bbox": [
+123.679,
+24.253,
+145.812,
+45.486
+]
+},
+{
+"name": "India",
+"gwcode": 750,
+"area_km2": 4652716,
+"capital": "Calcutta",
+"capital_lonlat": [
+88.3247,
+22.495
+],
+"start": "1886-01-01",
+"end": "1893-11-11",
+"bbox": [
+60.868,
+6.746,
+101.169,
+37.461
+]
+},
+{
+"name": "India",
+"gwcode": 750,
+"area_km2": 4819801,
+"capital": "Calcutta",
+"capital_lonlat": [
+88.3247,
+22.495
+],
+"start": "1893-11-12",
+"end": "1898-12-31",
+"bbox": [
+60.868,
+6.746,
+101.169,
+37.461
+]
+},
+{
+"name": "India",
+"gwcode": 750,
+"area_km2": 4819801,
+"capital": "Calcutta",
+"capital_lonlat": [
+88.3247,
+22.495
+],
+"start": "1899-01-01",
+"end": "1914-07-02",
+"bbox": [
+60.868,
+6.746,
+101.169,
+37.461
+]
+},
+{
+"name": "India",
+"gwcode": 750,
+"area_km2": 4894462,
+"capital": "Calcutta",
+"capital_lonlat": [
+88.3247,
+22.495
+],
+"start": "1914-07-03",
+"end": "1931-02-12",
+"bbox": [
+60.868,
+6.746,
+101.169,
+37.461
+]
+},
+{
+"name": "India",
+"gwcode": 750,
+"area_km2": 4894462,
+"capital": "New Delhi (Delhi)",
+"capital_lonlat": [
+77.2,
+28.6
+],
+"start": "1931-02-13",
+"end": "1937-03-31",
+"bbox": [
+60.868,
+6.746,
+101.169,
+37.461
+]
+},
+{
+"name": "India",
+"gwcode": 750,
+"area_km2": 4227514,
+"capital": "New Delhi (Delhi)",
+"capital_lonlat": [
+77.2,
+28.6
+],
+"start": "1937-04-01",
+"end": "1947-08-14",
+"bbox": [
+60.868,
+6.746,
+97.381,
+37.461
+]
+},
+{
+"name": "India",
+"gwcode": 750,
+"area_km2": 3046197,
+"capital": "New Delhi (Delhi)",
+"capital_lonlat": [
+77.2,
+28.6
+],
+"start": "1947-08-15",
+"end": "1949-01-04",
+"bbox": [
+68.144,
+6.746,
+97.381,
+33.228
+]
+},
+{
+"name": "India",
+"gwcode": 750,
+"area_km2": 3152041,
+"capital": "New Delhi (Delhi)",
+"capital_lonlat": [
+77.2,
+28.6
+],
+"start": "1949-01-05",
+"end": "2019-12-31",
+"bbox": [
+68.144,
+6.746,
+97.381,
+35.506
+]
+},
+{
+"name": "Bhutan",
+"gwcode": 760,
+"area_km2": 39840,
+"capital": "Thimphu",
+"capital_lonlat": [
+89.6,
+27.4833
+],
+"start": "1886-01-01",
+"end": "1947-08-14",
+"bbox": [
+88.753,
+26.704,
+92.114,
+28.325
+]
+},
+{
+"name": "Bhutan",
+"gwcode": 760,
+"area_km2": 39840,
+"capital": "Thimphu",
+"capital_lonlat": [
+89.6,
+27.4833
+],
+"start": "1947-08-15",
+"end": "1948-12-31",
+"bbox": [
+88.753,
+26.704,
+92.114,
+28.325
+]
+},
+{
+"name": "Bhutan",
+"gwcode": 760,
+"area_km2": 39840,
+"capital": "Thimphu",
+"capital_lonlat": [
+89.6,
+27.4833
+],
+"start": "1949-01-01",
+"end": "2019-12-31",
+"bbox": [
+88.753,
+26.704,
+92.114,
+28.325
+]
+},
+{
+"name": "Pakistan",
+"gwcode": 770,
+"area_km2": 932698,
+"capital": "Karachi",
+"capital_lonlat": [
+66.99,
+24.87
+],
+"start": "1947-08-15",
+"end": "1949-01-04",
+"bbox": [
+60.868,
+20.745,
+92.668,
+36.901
+]
+},
+{
+"name": "Pakistan",
+"gwcode": 770,
+"area_km2": 1014387,
+"capital": "Karachi",
+"capital_lonlat": [
+66.99,
+24.87
+],
+"start": "1949-01-05",
+"end": "1959-09-30",
+"bbox": [
+60.868,
+20.745,
+92.668,
+37.061
+]
+},
+{
+"name": "Pakistan",
+"gwcode": 770,
+"area_km2": 1014387,
+"capital": "Rawalpindi",
+"capital_lonlat": [
+73.04,
+33.6
+],
+"start": "1959-10-01",
+"end": "1967-08-13",
+"bbox": [
+60.868,
+20.745,
+92.668,
+37.061
+]
+},
+{
+"name": "Pakistan",
+"gwcode": 770,
+"area_km2": 1014387,
+"capital": "Islamabad",
+"capital_lonlat": [
+73.1667,
+33.7
+],
+"start": "1967-08-14",
+"end": "1971-12-15",
+"bbox": [
+60.868,
+20.745,
+92.668,
+37.061
+]
+},
+{
+"name": "Pakistan",
+"gwcode": 770,
+"area_km2": 876539,
+"capital": "Islamabad",
+"capital_lonlat": [
+73.1667,
+33.7
+],
+"start": "1971-12-16",
+"end": "2019-12-31",
+"bbox": [
+60.868,
+23.688,
+77.826,
+37.061
+]
+},
+{
+"name": "Bangladesh",
+"gwcode": 771,
+"area_km2": 137848,
+"capital": "Dhaka",
+"capital_lonlat": [
+90.4086,
+23.7231
+],
+"start": "1971-12-16",
+"end": "2019-12-31",
+"bbox": [
+88.044,
+20.745,
+92.668,
+26.626
+]
+},
+{
+"name": "Myanmar (Burma)",
+"gwcode": 775,
+"area_km2": 666947,
+"capital": "Rangoon",
+"capital_lonlat": [
+96.1667,
+16.7833
+],
+"start": "1937-04-01",
+"end": "1948-01-03",
+"bbox": [
+92.205,
+9.84,
+101.169,
+28.547
+]
+},
+{
+"name": "Myanmar (Burma)",
+"gwcode": 775,
+"area_km2": 666947,
+"capital": "Rangoon",
+"capital_lonlat": [
+96.1667,
+16.7833
+],
+"start": "1948-01-04",
+"end": "2005-11-05",
+"bbox": [
+92.205,
+9.84,
+101.169,
+28.547
+]
+},
+{
+"name": "Myanmar (Burma)",
+"gwcode": 775,
+"area_km2": 666947,
+"capital": "Naypyidaw",
+"capital_lonlat": [
+96.1186,
+19.7666
+],
+"start": "2005-11-06",
+"end": "2019-12-31",
+"bbox": [
+92.205,
+9.84,
+101.169,
+28.547
+]
+},
+{
+"name": "Sri Lanka (Ceylon)",
+"gwcode": 780,
+"area_km2": 65983,
+"capital": "Colombo",
+"capital_lonlat": [
+79.8478,
+6.9319
+],
+"start": "1886-01-01",
+"end": "1948-02-03",
+"bbox": [
+79.698,
+5.918,
+81.891,
+9.824
+]
+},
+{
+"name": "Sri Lanka (Ceylon)",
+"gwcode": 780,
+"area_km2": 65983,
+"capital": "Colombo",
+"capital_lonlat": [
+79.8478,
+6.9319
+],
+"start": "1948-02-04",
+"end": "2019-12-31",
+"bbox": [
+79.698,
+5.918,
+81.891,
+9.824
+]
+},
+{
+"name": "Maldives",
+"gwcode": 781,
+"area_km2": 34,
+"capital": "Male",
+"capital_lonlat": [
+73.5,
+4.1667
+],
+"start": "1887-12-16",
+"end": "1965-05-25",
+"bbox": [
+72.863,
+-0.642,
+73.637,
+7.028
+]
+},
+{
+"name": "Maldives",
+"gwcode": 781,
+"area_km2": 34,
+"capital": "Male",
+"capital_lonlat": [
+73.5,
+4.1667
+],
+"start": "1965-05-26",
+"end": "2019-12-31",
+"bbox": [
+72.863,
+-0.642,
+73.637,
+7.028
+]
+},
+{
+"name": "Nepal",
+"gwcode": 790,
+"area_km2": 147167,
+"capital": "Kathmandu",
+"capital_lonlat": [
+85.3167,
+27.7167
+],
+"start": "1886-01-01",
+"end": "2019-12-31",
+"bbox": [
+80.052,
+26.368,
+88.195,
+30.425
+]
+},
+{
+"name": "Thailand",
+"gwcode": 800,
+"area_km2": 778579,
+"capital": "Bangkok",
+"capital_lonlat": [
+100.5167,
+13.75
+],
+"start": "1886-01-01",
+"end": "1893-10-02",
+"bbox": [
+97.347,
+3.916,
+107.695,
+20.826
+]
+},
+{
+"name": "Thailand",
+"gwcode": 800,
+"area_km2": 604305,
+"capital": "Bangkok",
+"capital_lonlat": [
+100.5167,
+13.75
+],
+"start": "1893-10-03",
+"end": "1904-02-17",
+"bbox": [
+97.347,
+3.916,
+105.928,
+20.455
+]
+},
+{
+"name": "Thailand",
+"gwcode": 800,
+"area_km2": 585590,
+"capital": "Bangkok",
+"capital_lonlat": [
+100.5167,
+13.75
+],
+"start": "1904-02-18",
+"end": "1907-03-22",
+"bbox": [
+97.347,
+3.916,
+105.639,
+20.455
+]
+},
+{
+"name": "Thailand",
+"gwcode": 800,
+"area_km2": 552813,
+"capital": "Bangkok",
+"capital_lonlat": [
+100.5167,
+13.75
+],
+"start": "1907-03-23",
+"end": "1909-03-09",
+"bbox": [
+97.347,
+3.916,
+105.639,
+20.455
+]
+},
+{
+"name": "Thailand",
+"gwcode": 800,
+"area_km2": 512205,
+"capital": "Bangkok",
+"capital_lonlat": [
+100.5167,
+13.75
+],
+"start": "1909-03-10",
+"end": "2019-12-31",
+"bbox": [
+97.347,
+5.633,
+105.639,
+20.455
+]
+},
+{
+"name": "Cambodia (Kampuchea)",
+"gwcode": 811,
+"area_km2": 130258,
+"capital": "Phnom Penh",
+"capital_lonlat": [
+104.9167,
+11.55
+],
+"start": "1886-01-01",
+"end": "1893-10-02",
+"bbox": [
+102.976,
+10.423,
+107.633,
+14.706
+]
+},
+{
+"name": "Cambodia (Kampuchea)",
+"gwcode": 811,
+"area_km2": 130258,
+"capital": "Phnom Penh",
+"capital_lonlat": [
+104.9167,
+11.55
+],
+"start": "1893-10-03",
+"end": "1904-02-17",
+"bbox": [
+102.976,
+10.423,
+107.633,
+14.706
+]
+},
+{
+"name": "Cambodia (Kampuchea)",
+"gwcode": 811,
+"area_km2": 148974,
+"capital": "Phnom Penh",
+"capital_lonlat": [
+104.9167,
+11.55
+],
+"start": "1904-02-18",
+"end": "1907-03-22",
+"bbox": [
+102.717,
+10.423,
+107.633,
+14.706
+]
+},
+{
+"name": "Cambodia (Kampuchea)",
+"gwcode": 811,
+"area_km2": 181751,
+"capital": "Phnom Penh",
+"capital_lonlat": [
+104.9167,
+11.55
+],
+"start": "1907-03-23",
+"end": "1953-11-08",
+"bbox": [
+102.347,
+10.423,
+107.633,
+14.706
+]
+},
+{
+"name": "Cambodia (Kampuchea)",
+"gwcode": 811,
+"area_km2": 181751,
+"capital": "Phnom Penh",
+"capital_lonlat": [
+104.9167,
+11.55
+],
+"start": "1953-11-09",
+"end": "2019-12-31",
+"bbox": [
+102.347,
+10.423,
+107.633,
+14.706
+]
+},
+{
+"name": "Laos",
+"gwcode": 812,
+"area_km2": 229905,
+"capital": "Vientiane",
+"capital_lonlat": [
+102.6,
+17.9667
+],
+"start": "1893-10-03",
+"end": "1896-01-14",
+"bbox": [
+100.088,
+13.926,
+107.695,
+22.5
+]
+},
+{
+"name": "Laos",
+"gwcode": 812,
+"area_km2": 229905,
+"capital": "Vientiane",
+"capital_lonlat": [
+102.6,
+17.9667
+],
+"start": "1896-01-15",
+"end": "1954-04-30",
+"bbox": [
+100.088,
+13.926,
+107.695,
+22.5
+]
+},
+{
+"name": "Laos",
+"gwcode": 812,
+"area_km2": 229905,
+"capital": "Vientiane",
+"capital_lonlat": [
+102.6,
+17.9667
+],
+"start": "1954-05-01",
+"end": "2019-12-31",
+"bbox": [
+100.088,
+13.926,
+107.695,
+22.5
+]
+},
+{
+"name": "Vietnam (Annam/Cochin China/Tonkin)",
+"gwcode": 815,
+"area_km2": 379848,
+"capital": "Hue",
+"capital_lonlat": [
+107.58,
+16.47
+],
+"start": "1886-01-01",
+"end": "1887-05-31",
+"bbox": [
+100.521,
+8.559,
+109.465,
+23.324
+]
+},
+{
+"name": "Vietnam (Annam/Cochin China/Tonkin)",
+"gwcode": 815,
+"area_km2": 379848,
+"capital": "Hue",
+"capital_lonlat": [
+107.58,
+16.47
+],
+"start": "1887-06-01",
+"end": "1893-01-01",
+"bbox": [
+100.521,
+8.559,
+109.465,
+23.324
+]
+},
+{
+"name": "Vietnam (Annam/Cochin China/Tonkin)",
+"gwcode": 815,
+"area_km2": 379848,
+"capital": "Hue",
+"capital_lonlat": [
+107.58,
+16.47
+],
+"start": "1893-01-02",
+"end": "1893-10-02",
+"bbox": [
+100.521,
+8.559,
+109.465,
+23.324
+]
+},
+{
+"name": "Vietnam (Annam/Cochin China/Tonkin)",
+"gwcode": 815,
+"area_km2": 324217,
+"capital": "Hue",
+"capital_lonlat": [
+107.58,
+16.47
+],
+"start": "1893-10-03",
+"end": "1954-04-30",
+"bbox": [
+102.147,
+8.559,
+109.465,
+23.324
+]
+},
+{
+"name": "Vietnam, Democratic Republic of",
+"gwcode": 816,
+"area_km2": 155654,
+"capital": "Hanoi",
+"capital_lonlat": [
+105.85,
+21.0333
+],
+"start": "1954-05-01",
+"end": "1975-04-30",
+"bbox": [
+102.147,
+16.944,
+108.064,
+23.324
+]
+},
+{
+"name": "Vietnam, Democratic Republic of",
+"gwcode": 816,
+"area_km2": 324217,
+"capital": "Hanoi",
+"capital_lonlat": [
+105.85,
+21.0333
+],
+"start": "1975-05-01",
+"end": "2019-12-31",
+"bbox": [
+102.147,
+8.559,
+109.465,
+23.324
+]
+},
+{
+"name": "Vietnam, Republic of",
+"gwcode": 817,
+"area_km2": 168563,
+"capital": "Saigon",
+"capital_lonlat": [
+106.6667,
+10.75
+],
+"start": "1954-05-01",
+"end": "1975-04-30",
+"bbox": [
+103.846,
+8.559,
+109.465,
+17.012
+]
+},
+{
+"name": "Malaysia",
+"gwcode": 820,
+"area_km2": 131495,
+"capital": "Kuala Lumpur",
+"capital_lonlat": [
+101.7,
+3.1667
+],
+"start": "1946-04-01",
+"end": "1957-08-30",
+"bbox": [
+99.642,
+1.27,
+104.293,
+6.71
+]
+},
+{
+"name": "Malaysia",
+"gwcode": 820,
+"area_km2": 131495,
+"capital": "Kuala Lumpur",
+"capital_lonlat": [
+101.7,
+3.1667
+],
+"start": "1957-08-31",
+"end": "1963-09-15",
+"bbox": [
+99.642,
+1.27,
+104.293,
+6.71
+]
+},
+{
+"name": "Malaysia",
+"gwcode": 820,
+"area_km2": 328936,
+"capital": "Kuala Lumpur",
+"capital_lonlat": [
+101.7,
+3.1667
+],
+"start": "1963-09-16",
+"end": "1965-08-08",
+"bbox": [
+99.642,
+0.853,
+119.276,
+7.353
+]
+},
+{
+"name": "Malaysia",
+"gwcode": 820,
+"area_km2": 328392,
+"capital": "Kuala Lumpur",
+"capital_lonlat": [
+101.7,
+3.1667
+],
+"start": "1965-08-09",
+"end": "2019-12-31",
+"bbox": [
+99.642,
+0.853,
+119.276,
+7.353
+]
+},
+{
+"name": "Federated Malay States",
+"gwcode": 821,
+"area_km2": 68720,
+"capital": "Kuala Lumpur",
+"capital_lonlat": [
+101.7,
+3.1667
+],
+"start": "1896-07-01",
+"end": "1909-03-09",
+"bbox": [
+100.362,
+2.396,
+104.218,
+5.589
+]
+},
+{
+"name": "Federated Malay States",
+"gwcode": 821,
+"area_km2": 71415,
+"capital": "Kuala Lumpur",
+"capital_lonlat": [
+101.7,
+3.1667
+],
+"start": "1909-03-10",
+"end": "1946-03-31",
+"bbox": [
+100.362,
+2.396,
+104.218,
+5.915
+]
+},
+{
+"name": "Unfederated Malay States",
+"gwcode": 822,
+"area_km2": 19112,
+"capital": "Johor Bahru",
+"capital_lonlat": [
+103.7414,
+1.4927
+],
+"start": "1886-01-01",
+"end": "1909-03-09",
+"bbox": [
+102.492,
+1.27,
+104.293,
+2.848
+]
+},
+{
+"name": "Unfederated Malay States",
+"gwcode": 822,
+"area_km2": 57024,
+"capital": "Johor Bahru",
+"capital_lonlat": [
+103.7414,
+1.4927
+],
+"start": "1909-03-10",
+"end": "1946-03-31",
+"bbox": [
+99.642,
+1.27,
+104.293,
+6.71
+]
+},
+{
+"name": "Sabah (North Borneo)",
+"gwcode": 823,
+"area_km2": 72620,
+"capital": "Sandakan (Elopura)",
+"capital_lonlat": [
+118.108,
+5.843
+],
+"start": "1888-05-12",
+"end": "1889-06-19",
+"bbox": [
+115.36,
+4.168,
+119.276,
+7.353
+]
+},
+{
+"name": "Sabah (North Borneo)",
+"gwcode": 823,
+"area_km2": 72620,
+"capital": "Sandakan (Elopura)",
+"capital_lonlat": [
+118.108,
+5.843
+],
+"start": "1889-06-20",
+"end": "1946-07-14",
+"bbox": [
+115.36,
+4.168,
+119.276,
+7.353
+]
+},
+{
+"name": "Sabah (North Borneo)",
+"gwcode": 823,
+"area_km2": 72620,
+"capital": "Sandakan (Elopura)",
+"capital_lonlat": [
+118.108,
+5.843
+],
+"start": "1946-07-15",
+"end": "1963-09-15",
+"bbox": [
+115.36,
+4.168,
+119.276,
+7.353
+]
+},
+{
+"name": "Sarawak",
+"gwcode": 824,
+"area_km2": 124276,
+"capital": "Kuching",
+"capital_lonlat": [
+110.33,
+1.53
+],
+"start": "1888-06-14",
+"end": "1889-06-19",
+"bbox": [
+109.547,
+0.853,
+115.779,
+5.042
+]
+},
+{
+"name": "Sarawak",
+"gwcode": 824,
+"area_km2": 124276,
+"capital": "Kuching",
+"capital_lonlat": [
+110.33,
+1.53
+],
+"start": "1889-06-20",
+"end": "1946-06-30",
+"bbox": [
+109.547,
+0.853,
+115.779,
+5.042
+]
+},
+{
+"name": "Sarawak",
+"gwcode": 824,
+"area_km2": 124276,
+"capital": "Kuching",
+"capital_lonlat": [
+110.33,
+1.53
+],
+"start": "1946-07-01",
+"end": "1963-09-15",
+"bbox": [
+109.547,
+0.853,
+115.779,
+5.042
+]
+},
+{
+"name": "Straits Settlements",
+"gwcode": 827,
+"area_km2": 3601,
+"capital": "Singapore City",
+"capital_lonlat": [
+103.852,
+1.2903
+],
+"start": "1886-01-01",
+"end": "1946-03-31",
+"bbox": [
+100.18,
+1.259,
+103.994,
+5.584
+]
+},
+{
+"name": "Singapore",
+"gwcode": 830,
+"area_km2": 545,
+"capital": "Singapore City",
+"capital_lonlat": [
+103.8558,
+1.2931
+],
+"start": "1946-04-01",
+"end": "1962-12-31",
+"bbox": [
+103.642,
+1.259,
+103.994,
+1.445
+]
+},
+{
+"name": "Singapore",
+"gwcode": 830,
+"area_km2": 545,
+"capital": "Singapore City",
+"capital_lonlat": [
+103.8558,
+1.2931
+],
+"start": "1965-08-09",
+"end": "2019-12-31",
+"bbox": [
+103.642,
+1.259,
+103.994,
+1.445
+]
+},
+{
+"name": "Brunei",
+"gwcode": 835,
+"area_km2": 5729,
+"capital": "Bandar Seri Begawan",
+"capital_lonlat": [
+114.9333,
+4.8833
+],
+"start": "1888-09-17",
+"end": "1983-12-31",
+"bbox": [
+114.16,
+4.02,
+115.358,
+5.053
+]
+},
+{
+"name": "Brunei",
+"gwcode": 835,
+"area_km2": 5729,
+"capital": "Bandar Seri Begawan",
+"capital_lonlat": [
+114.9333,
+4.8833
+],
+"start": "1984-01-01",
+"end": "2019-12-31",
+"bbox": [
+114.16,
+4.02,
+115.358,
+5.053
+]
+},
+{
+"name": "Philippines",
+"gwcode": 840,
+"area_km2": 292049,
+"capital": "Manila",
+"capital_lonlat": [
+120.9822,
+14.6042
+],
+"start": "1886-01-01",
+"end": "1898-12-10",
+"bbox": [
+116.952,
+5.049,
+126.598,
+19.391
+]
+},
+{
+"name": "Philippines",
+"gwcode": 840,
+"area_km2": 292049,
+"capital": "Manila",
+"capital_lonlat": [
+120.9822,
+14.6042
+],
+"start": "1898-12-11",
+"end": "1946-07-03",
+"bbox": [
+116.952,
+5.049,
+126.598,
+19.391
+]
+},
+{
+"name": "Philippines",
+"gwcode": 840,
+"area_km2": 292049,
+"capital": "Manila",
+"capital_lonlat": [
+120.9822,
+14.6042
+],
+"start": "1946-07-04",
+"end": "1948-07-16",
+"bbox": [
+116.952,
+5.049,
+126.598,
+19.391
+]
+},
+{
+"name": "Philippines",
+"gwcode": 840,
+"area_km2": 292049,
+"capital": "Quezon City",
+"capital_lonlat": [
+121.03,
+14.6504
+],
+"start": "1948-07-17",
+"end": "1976-05-28",
+"bbox": [
+116.952,
+5.049,
+126.598,
+19.391
+]
+},
+{
+"name": "Philippines",
+"gwcode": 840,
+"area_km2": 292049,
+"capital": "Manila",
+"capital_lonlat": [
+120.9822,
+14.6042
+],
+"start": "1976-05-29",
+"end": "2019-12-31",
+"bbox": [
+116.952,
+5.049,
+126.598,
+19.391
+]
+},
+{
+"name": "Indonesia",
+"gwcode": 850,
+"area_km2": 1877244,
+"capital": "Jakarta",
+"capital_lonlat": [
+106.8294,
+-6.1744
+],
+"start": "1886-01-01",
+"end": "1889-06-19",
+"bbox": [
+95.214,
+-10.93,
+141.009,
+5.913
+]
+},
+{
+"name": "Indonesia",
+"gwcode": 850,
+"area_km2": 1877244,
+"capital": "Jakarta",
+"capital_lonlat": [
+106.8294,
+-6.1744
+],
+"start": "1889-06-20",
+"end": "1945-08-16",
+"bbox": [
+95.214,
+-10.93,
+141.009,
+5.913
+]
+},
+{
+"name": "Indonesia",
+"gwcode": 850,
+"area_km2": 1877244,
+"capital": "Jakarta",
+"capital_lonlat": [
+106.8294,
+-6.1744
+],
+"start": "1945-08-17",
+"end": "1949-12-28",
+"bbox": [
+95.214,
+-10.93,
+141.009,
+5.913
+]
+},
+{
+"name": "Indonesia",
+"gwcode": 850,
+"area_km2": 1466883,
+"capital": "Jakarta",
+"capital_lonlat": [
+106.8294,
+-6.1744
+],
+"start": "1949-12-29",
+"end": "1969-09-16",
+"bbox": [
+95.214,
+-10.93,
+134.888,
+5.913
+]
+},
+{
+"name": "Indonesia",
+"gwcode": 850,
+"area_km2": 1877244,
+"capital": "Jakarta",
+"capital_lonlat": [
+106.8294,
+-6.1744
+],
+"start": "1969-09-17",
+"end": "1976-07-16",
+"bbox": [
+95.214,
+-10.93,
+141.009,
+5.913
+]
+},
+{
+"name": "Indonesia",
+"gwcode": 850,
+"area_km2": 1892270,
+"capital": "Jakarta",
+"capital_lonlat": [
+106.8294,
+-6.1744
+],
+"start": "1976-07-17",
+"end": "2002-05-19",
+"bbox": [
+95.214,
+-10.93,
+141.009,
+5.913
+]
+},
+{
+"name": "Indonesia",
+"gwcode": 850,
+"area_km2": 1877244,
+"capital": "Jakarta",
+"capital_lonlat": [
+106.8294,
+-6.1744
+],
+"start": "2002-05-20",
+"end": "2019-12-31",
+"bbox": [
+95.214,
+-10.93,
+141.009,
+5.913
+]
+},
+{
+"name": "West Irian (Dutch New Guinea)",
+"gwcode": 851,
+"area_km2": 410361,
+"capital": "Hollandia",
+"capital_lonlat": [
+140.7,
+-2.533
+],
+"start": "1949-12-29",
+"end": "1962-08-14",
+"bbox": [
+129.722,
+-9.131,
+141.009,
+-0.009
+]
+},
+{
+"name": "West Irian (Dutch New Guinea)",
+"gwcode": 851,
+"area_km2": 410361,
+"capital": "Hollandia",
+"capital_lonlat": [
+140.7,
+-2.533
+],
+"start": "1962-08-15",
+"end": "1963-04-30",
+"bbox": [
+129.722,
+-9.131,
+141.009,
+-0.009
+]
+},
+{
+"name": "West Irian (Dutch New Guinea)",
+"gwcode": 851,
+"area_km2": 410361,
+"capital": "Hollandia",
+"capital_lonlat": [
+140.7,
+-2.533
+],
+"start": "1963-05-01",
+"end": "1969-09-16",
+"bbox": [
+129.722,
+-9.131,
+141.009,
+-0.009
+]
+},
+{
+"name": "East Timor",
+"gwcode": 860,
+"area_km2": 15024,
+"capital": "Dili",
+"capital_lonlat": [
+125.5736,
+-8.5586
+],
+"start": "1886-01-01",
+"end": "1976-07-16",
+"bbox": [
+124.046,
+-9.464,
+127.307,
+-8.14
+]
+},
+{
+"name": "East Timor",
+"gwcode": 860,
+"area_km2": 15024,
+"capital": "Dili",
+"capital_lonlat": [
+125.5736,
+-8.5586
+],
+"start": "2002-05-20",
+"end": "2019-12-31",
+"bbox": [
+124.046,
+-9.464,
+127.307,
+-8.14
+]
+},
+{
+"name": "Australia",
+"gwcode": 900,
+"area_km2": 7686693,
+"capital": "Melbourne",
+"capital_lonlat": [
+144.975,
+-37.82
+],
+"start": "1901-01-01",
+"end": "1927-05-08",
+"bbox": [
+112.907,
+-54.754,
+158.96,
+-10.136
+]
+},
+{
+"name": "Australia",
+"gwcode": 900,
+"area_km2": 7686693,
+"capital": "Canberra",
+"capital_lonlat": [
+149.2167,
+-35.2833
+],
+"start": "1927-05-09",
+"end": "2019-12-31",
+"bbox": [
+112.907,
+-54.754,
+158.96,
+-10.136
+]
+},
+{
+"name": "New South Wales",
+"gwcode": 901,
+"area_km2": 796177,
+"capital": "Sydney",
+"capital_lonlat": [
+151.1852,
+-33.92
+],
+"start": "1886-01-01",
+"end": "1900-12-31",
+"bbox": [
+140.835,
+-37.437,
+153.624,
+-28.206
+]
+},
+{
+"name": "Western Australia",
+"gwcode": 902,
+"area_km2": 2521926,
+"capital": "Perth",
+"capital_lonlat": [
+115.84,
+-31.955
+],
+"start": "1886-01-01",
+"end": "1900-12-31",
+"bbox": [
+112.907,
+-35.138,
+128.997,
+-13.728
+]
+},
+{
+"name": "South Australia",
+"gwcode": 903,
+"area_km2": 2313358,
+"capital": "Adelaide",
+"capital_lonlat": [
+138.6,
+-34.935
+],
+"start": "1886-01-01",
+"end": "1900-12-31",
+"bbox": [
+128.946,
+-38.069,
+141.052,
+-11.022
+]
+},
+{
+"name": "Victoria",
+"gwcode": 904,
+"area_km2": 238068,
+"capital": "Melbourne",
+"capital_lonlat": [
+144.975,
+-37.82
+],
+"start": "1886-01-01",
+"end": "1900-12-31",
+"bbox": [
+140.679,
+-39.147,
+149.977,
+-33.962
+]
+},
+{
+"name": "Queensland",
+"gwcode": 905,
+"area_km2": 1748615,
+"capital": "Brisbane",
+"capital_lonlat": [
+153.0351,
+-27.455
+],
+"start": "1886-01-01",
+"end": "1900-12-31",
+"bbox": [
+137.89,
+-29.181,
+153.575,
+-10.136
+]
+},
+{
+"name": "Tasmania",
+"gwcode": 906,
+"area_km2": 68138,
+"capital": "Hobart",
+"capital_lonlat": [
+147.295,
+-42.85
+],
+"start": "1886-01-01",
+"end": "1900-12-31",
+"bbox": [
+143.838,
+-43.648,
+148.471,
+-39.575
+]
+},
+{
+"name": "Papua New Guinea",
+"gwcode": 910,
+"area_km2": 461689,
+"capital": "Port Moresby",
+"capital_lonlat": [
+147.1925,
+-9.4647
+],
+"start": "1949-07-01",
+"end": "1975-09-15",
+"bbox": [
+140.859,
+-11.642,
+155.967,
+-1.355
+]
+},
+{
+"name": "Papua New Guinea",
+"gwcode": 910,
+"area_km2": 461689,
+"capital": "Port Moresby",
+"capital_lonlat": [
+147.1925,
+-9.4647
+],
+"start": "1975-09-16",
+"end": "2019-12-31",
+"bbox": [
+140.859,
+-11.642,
+155.967,
+-1.355
+]
+},
+{
+"name": "Papua",
+"gwcode": 911,
+"area_km2": 223928,
+"capital": "Port Moresby",
+"capital_lonlat": [
+147.1925,
+-9.4647
+],
+"start": "1886-01-01",
+"end": "1887-12-31",
+"bbox": [
+140.859,
+-11.642,
+154.298,
+-5.157
+]
+},
+{
+"name": "Papua",
+"gwcode": 911,
+"area_km2": 223928,
+"capital": "Port Moresby",
+"capital_lonlat": [
+147.1925,
+-9.4647
+],
+"start": "1888-01-01",
+"end": "1905-11-15",
+"bbox": [
+140.859,
+-11.642,
+154.298,
+-5.157
+]
+},
+{
+"name": "Papua",
+"gwcode": 911,
+"area_km2": 223928,
+"capital": "Port Moresby",
+"capital_lonlat": [
+147.1925,
+-9.4647
+],
+"start": "1905-11-16",
+"end": "1920-12-16",
+"bbox": [
+140.859,
+-11.642,
+154.298,
+-5.157
+]
+},
+{
+"name": "Papua",
+"gwcode": 911,
+"area_km2": 223928,
+"capital": "Port Moresby",
+"capital_lonlat": [
+147.1925,
+-9.4647
+],
+"start": "1920-12-17",
+"end": "1949-06-30",
+"bbox": [
+140.859,
+-11.642,
+154.298,
+-5.157
+]
+},
+{
+"name": "New Guinea (German New Guinea) (Kaiser Wilhelmsland)",
+"gwcode": 912,
+"area_km2": 228300,
+"capital": "Finschhafen",
+"capital_lonlat": [
+147.85,
+-6.6
+],
+"start": "1886-01-01",
+"end": "1890-12-31",
+"bbox": [
+141.004,
+-8.053,
+153.133,
+-1.355
+]
+},
+{
+"name": "New Guinea (German New Guinea) (Kaiser Wilhelmsland)",
+"gwcode": 912,
+"area_km2": 228300,
+"capital": "Friedrich-Wilhelmshafen",
+"capital_lonlat": [
+145.7852,
+-5.2248
+],
+"start": "1891-01-01",
+"end": "1899-12-31",
+"bbox": [
+141.004,
+-8.053,
+153.133,
+-1.355
+]
+},
+{
+"name": "New Guinea (German New Guinea) (Kaiser Wilhelmsland)",
+"gwcode": 912,
+"area_km2": 228300,
+"capital": "Kokopo",
+"capital_lonlat": [
+152.2736,
+-4.35
+],
+"start": "1900-01-01",
+"end": "1909-12-31",
+"bbox": [
+141.004,
+-8.053,
+153.133,
+-1.355
+]
+},
+{
+"name": "New Guinea (German New Guinea) (Kaiser Wilhelmsland)",
+"gwcode": 912,
+"area_km2": 228300,
+"capital": "Rabaul (Simpsonhafen)",
+"capital_lonlat": [
+152.1434,
+-4.2055
+],
+"start": "1910-01-01",
+"end": "1914-11-10",
+"bbox": [
+141.004,
+-8.053,
+153.133,
+-1.355
+]
+},
+{
+"name": "New Guinea (German New Guinea) (Kaiser Wilhelmsland)",
+"gwcode": 912,
+"area_km2": 228300,
+"capital": "Rabaul (Simpsonhafen)",
+"capital_lonlat": [
+152.1434,
+-4.2055
+],
+"start": "1914-11-11",
+"end": "1920-06-27",
+"bbox": [
+141.004,
+-8.053,
+153.133,
+-1.355
+]
+},
+{
+"name": "New Guinea (German New Guinea) (Kaiser Wilhelmsland)",
+"gwcode": 912,
+"area_km2": 237756,
+"capital": "Rabaul (Simpsonhafen)",
+"capital_lonlat": [
+152.1434,
+-4.2055
+],
+"start": "1920-06-28",
+"end": "1949-06-30",
+"bbox": [
+141.004,
+-8.053,
+155.967,
+-1.355
+]
+},
+{
+"name": "New Zealand",
+"gwcode": 920,
+"area_km2": 268491,
+"capital": "Wellington",
+"capital_lonlat": [
+174.7833,
+-41.3
+],
+"start": "1886-01-01",
+"end": "1907-08-31",
+"bbox": [
+-176.846,
+-52.578,
+178.838,
+-34.415
+]
+},
+{
+"name": "New Zealand",
+"gwcode": 920,
+"area_km2": 268491,
+"capital": "Wellington",
+"capital_lonlat": [
+174.7833,
+-41.3
+],
+"start": "1907-09-01",
+"end": "2019-12-31",
+"bbox": [
+-176.846,
+-52.578,
+178.838,
+-34.415
+]
+},
+{
+"name": "New Caledonia and Dependencies",
+"gwcode": 930,
+"area_km2": 23883,
+"capital": "Nouméa",
+"capital_lonlat": [
+166.458,
+-22.2758
+],
+"start": "1886-01-01",
+"end": "2019-12-31",
+"bbox": [
+164.03,
+-22.818,
+167.865,
+-19.81
+]
+},
+{
+"name": "Solomon Islands",
+"gwcode": 940,
+"area_km2": 19641,
+"capital": "Tulaghi",
+"capital_lonlat": [
+160.1476,
+-9.0856
+],
+"start": "1893-03-15",
+"end": "1899-11-13",
+"bbox": [
+156.496,
+-11.846,
+166.932,
+-7.571
+]
+},
+{
+"name": "Solomon Islands",
+"gwcode": 940,
+"area_km2": 26861,
+"capital": "Tulaghi",
+"capital_lonlat": [
+160.1476,
+-9.0856
+],
+"start": "1899-11-14",
+"end": "1951-12-31",
+"bbox": [
+155.671,
+-11.846,
+166.932,
+-6.606
+]
+},
+{
+"name": "Solomon Islands",
+"gwcode": 940,
+"area_km2": 26861,
+"capital": "Honiara",
+"capital_lonlat": [
+159.95,
+-9.4333
+],
+"start": "1952-01-01",
+"end": "1978-07-06",
+"bbox": [
+155.671,
+-11.846,
+166.932,
+-6.606
+]
+},
+{
+"name": "Solomon Islands",
+"gwcode": 940,
+"area_km2": 26861,
+"capital": "Honiara",
+"capital_lonlat": [
+159.95,
+-9.4333
+],
+"start": "1978-07-07",
+"end": "2019-12-31",
+"bbox": [
+155.671,
+-11.846,
+166.932,
+-6.606
+]
+},
+{
+"name": "Fiji",
+"gwcode": 950,
+"area_km2": 18031,
+"capital": "Suva",
+"capital_lonlat": [
+178.4303,
+-18.1341
+],
+"start": "1886-01-01",
+"end": "1970-10-09",
+"bbox": [
+-180.0,
+-19.161,
+180.0,
+-16.153
+]
+},
+{
+"name": "Fiji",
+"gwcode": 950,
+"area_km2": 18031,
+"capital": "Suva",
+"capital_lonlat": [
+178.4303,
+-18.1341
+],
+"start": "1970-10-10",
+"end": "2019-12-31",
+"bbox": [
+-180.0,
+-19.161,
+180.0,
+-16.153
+]
+},
+{
+"name": "French Polynesia",
+"gwcode": 960,
+"area_km2": 12558,
+"capital": "Pape'ete",
+"capital_lonlat": [
+-149.5665,
+-17.5373
+],
+"start": "1903-05-19",
+"end": "2019-12-31",
+"bbox": [
+-152.222,
+-23.842,
+-135.453,
+-8.02
+]
+},
+{
+"name": "Inini",
+"gwcode": 1201,
+"area_km2": 70643,
+"capital": "Saint-Elie",
+"capital_lonlat": [
+-53.2764,
+4.8227
+],
+"start": "1930-07-06",
+"end": "1946-03-18",
+"bbox": [
+-54.598,
+2.113,
+-51.645,
+5.264
+]
+},
+{
+"name": "Bosnia",
+"gwcode": 3461,
+"area_km2": 41446,
+"capital": "Sarajevo",
+"capital_lonlat": [
+18.383,
+43.85
+],
+"start": "1886-01-01",
+"end": "1908-10-06",
+"bbox": [
+15.741,
+43.232,
+19.62,
+45.266
+]
+},
+{
+"name": "Herzegovina",
+"gwcode": 3462,
+"area_km2": 10089,
+"capital": "Mostar",
+"capital_lonlat": [
+17.8,
+43.3333
+],
+"start": "1886-01-01",
+"end": "1908-10-06",
+"bbox": [
+17.107,
+42.569,
+18.69,
+43.859
+]
+},
+{
+"name": "Lagos",
+"gwcode": 4781,
+"area_km2": 71585,
+"capital": "Lagos",
+"capital_lonlat": [
+3.3859,
+6.5072
+],
+"start": "1886-01-01",
+"end": "1906-02-15",
+"bbox": [
+2.693,
+5.858,
+5.496,
+9.16
+]
+},
+{
+"name": "Oil Rivers Protectorate",
+"gwcode": 4782,
+"area_km2": 130337,
+"capital": "Old Calabar (Calabar)",
+"capital_lonlat": [
+8.3167,
+4.95
+],
+"start": "1886-01-01",
+"end": "1898-12-31",
+"bbox": [
+5.0,
+4.273,
+10.354,
+7.338
+]
+},
+{
+"name": "Southern Nigeria",
+"gwcode": 4783,
+"area_km2": 130337,
+"capital": "Old Calabar (Calabar)",
+"capital_lonlat": [
+8.3167,
+4.95
+],
+"start": "1899-01-01",
+"end": "1906-02-15",
+"bbox": [
+5.0,
+4.273,
+10.354,
+7.338
+]
+},
+{
+"name": "Southern Nigeria",
+"gwcode": 4783,
+"area_km2": 202104,
+"capital": "Old Calabar (Calabar)",
+"capital_lonlat": [
+8.3167,
+4.95
+],
+"start": "1906-02-16",
+"end": "1913-12-31",
+"bbox": [
+2.693,
+4.273,
+10.354,
+9.16
+]
+},
+{
+"name": "Northern Nigeria",
+"gwcode": 4784,
+"area_km2": 727266,
+"capital": "Lokoja",
+"capital_lonlat": [
+6.7399,
+7.8004
+],
+"start": "1899-01-01",
+"end": "1902-12-31",
+"bbox": [
+2.755,
+7.086,
+14.103,
+14.568
+]
+},
+{
+"name": "Northern Nigeria",
+"gwcode": 4784,
+"area_km2": 727266,
+"capital": "Zungeru",
+"capital_lonlat": [
+6.15,
+9.8
+],
+"start": "1903-01-01",
+"end": "1904-04-07",
+"bbox": [
+2.755,
+7.086,
+14.103,
+14.568
+]
+},
+{
+"name": "Northern Nigeria",
+"gwcode": 4784,
+"area_km2": 660582,
+"capital": "Zungeru",
+"capital_lonlat": [
+6.15,
+9.8
+],
+"start": "1904-04-08",
+"end": "1913-12-31",
+"bbox": [
+2.755,
+7.086,
+14.103,
+13.892
+]
+},
+{
+"name": "Italian Somaliland",
+"gwcode": 5200,
+"area_km2": 370343,
+"capital": "Mogadishu",
+"capital_lonlat": [
+45.3182,
+2.0469
+],
+"start": "1889-11-19",
+"end": "1897-03-19",
+"bbox": [
+42.055,
+-0.303,
+51.411,
+11.979
+]
+},
+{
+"name": "Italian Somaliland",
+"gwcode": 5200,
+"area_km2": 370343,
+"capital": "Mogadishu",
+"capital_lonlat": [
+45.3182,
+2.0469
+],
+"start": "1897-03-20",
+"end": "1908-04-29",
+"bbox": [
+42.055,
+-0.303,
+51.411,
+11.979
+]
+},
+{
+"name": "Italian Somaliland",
+"gwcode": 5200,
+"area_km2": 370343,
+"capital": "Mogadishu",
+"capital_lonlat": [
+45.3667,
+2.0469
+],
+"start": "1908-04-30",
+"end": "1924-06-30",
+"bbox": [
+42.055,
+-0.303,
+51.411,
+11.979
+]
+},
+{
+"name": "Italian Somaliland",
+"gwcode": 5200,
+"area_km2": 464748,
+"capital": "Mogadishu",
+"capital_lonlat": [
+45.3667,
+2.0469
+],
+"start": "1924-07-01",
+"end": "1941-03-19",
+"bbox": [
+40.989,
+-1.675,
+51.411,
+11.979
+]
+},
+{
+"name": "Italian Somaliland",
+"gwcode": 5200,
+"area_km2": 464748,
+"capital": "Mogadishu",
+"capital_lonlat": [
+45.3667,
+2.0469
+],
+"start": "1941-03-20",
+"end": "1950-03-31",
+"bbox": [
+40.989,
+-1.675,
+51.411,
+11.979
+]
+},
+{
+"name": "Italian Somaliland",
+"gwcode": 5200,
+"area_km2": 464748,
+"capital": "Mogadishu",
+"capital_lonlat": [
+45.3667,
+2.0469
+],
+"start": "1950-04-01",
+"end": "1960-06-30",
+"bbox": [
+40.989,
+-1.675,
+51.411,
+11.979
+]
+},
+{
+"name": "Northeastern Rhodesia",
+"gwcode": 5518,
+"area_km2": 285474,
+"capital": "Chipata (Fort Jameson)",
+"capital_lonlat": [
+32.6333,
+-13.65
+],
+"start": "1900-01-29",
+"end": "1911-08-17",
+"bbox": [
+28.357,
+-14.878,
+33.699,
+-8.194
+]
+},
+{
+"name": "Northwestern Rhodesia",
+"gwcode": 5519,
+"area_km2": 369534,
+"capital": "Livingstone",
+"capital_lonlat": [
+25.86,
+-17.86
+],
+"start": "1900-01-29",
+"end": "1905-05-29",
+"bbox": [
+22.826,
+-18.075,
+30.622,
+-11.194
+]
+},
+{
+"name": "Northwestern Rhodesia",
+"gwcode": 5519,
+"area_km2": 466453,
+"capital": "Livingstone",
+"capital_lonlat": [
+25.86,
+-17.86
+],
+"start": "1905-05-30",
+"end": "1911-08-17",
+"bbox": [
+21.996,
+-18.075,
+30.622,
+-10.87
+]
+},
+{
+"name": "British Bechuanaland",
+"gwcode": 5612,
+"area_km2": 117117,
+"capital": "Vryburg",
+"capital_lonlat": [
+24.73,
+-26.96
+],
+"start": "1886-01-01",
+"end": "1890-06-29",
+"bbox": [
+20.681,
+-28.527,
+25.765,
+-25.308
+]
+},
+{
+"name": "British Bechuanaland",
+"gwcode": 5612,
+"area_km2": 117117,
+"capital": "Vryburg",
+"capital_lonlat": [
+24.73,
+-26.96
+],
+"start": "1890-06-30",
+"end": "1895-11-15",
+"bbox": [
+20.681,
+-28.527,
+25.765,
+-25.308
+]
+},
+{
+"name": "Southern zone of Spanish Morocco",
+"gwcode": 6021,
+"area_km2": 28689,
+"capital": "Tarfaya",
+"capital_lonlat": [
+-12.9222,
+27.9389
+],
+"start": "1956-04-07",
+"end": "1958-04-09",
+"bbox": [
+-13.171,
+27.664,
+-8.667,
+28.61
+]
+},
+{
+"name": "Gaza",
+"gwcode": 6511,
+"area_km2": 373,
+"capital": "Gaza",
+"capital_lonlat": [
+34.4668,
+31.5017
+],
+"start": "1948-05-14",
+"end": "1967-06-09",
+"bbox": [
+34.217,
+31.217,
+34.559,
+31.6
+]
+},
+{
+"name": "West Bank",
+"gwcode": 6631,
+"area_km2": 5871,
+"capital": "East Jerusalem",
+"capital_lonlat": [
+35.2339,
+31.7834
+],
+"start": "1948-05-14",
+"end": "1967-06-09",
+"bbox": [
+34.888,
+31.351,
+35.571,
+32.546
+]
+},
+{
+"name": "Federation of South Arabia",
+"gwcode": 6801,
+"area_km2": 287228,
+"capital": "Aden",
+"capital_lonlat": [
+45.0333,
+12.8
+],
+"start": "1962-04-04",
+"end": "1967-11-29",
+"bbox": [
+43.462,
+12.145,
+54.473,
+18.999
+]
+},
+{
+"name": "East Aden Protectorate",
+"gwcode": 6812,
+"area_km2": 240812,
+"capital": "Mukalla",
+"capital_lonlat": [
+49.1259,
+14.5412
+],
+"start": "1937-04-01",
+"end": "1962-04-03",
+"bbox": [
+46.712,
+12.145,
+54.473,
+18.999
+]
+},
+{
+"name": "Bokhara",
+"gwcode": 7020,
+"area_km2": 194115,
+"capital": "Bukhara",
+"capital_lonlat": [
+64.43,
+39.78
+],
+"start": "1886-01-01",
+"end": "1920-09-01",
+"bbox": [
+62.006,
+36.672,
+72.734,
+41.355
+]
+},
+{
+"name": "Khiva",
+"gwcode": 7030,
+"area_km2": 101600,
+"capital": "Khiva",
+"capital_lonlat": [
+60.3557,
+41.3911
+],
+"start": "1886-01-01",
+"end": "1920-02-01",
+"bbox": [
+57.071,
+37.533,
+65.772,
+44.152
+]
+},
+{
+"name": "Southern Sakhalin Island",
+"gwcode": 7351,
+"area_km2": 32106,
+"capital": "Toyohara",
+"capital_lonlat": [
+142.74,
+46.965
+],
+"start": "1905-09-05",
+"end": "1945-08-14",
+"bbox": [
+141.814,
+45.892,
+144.741,
+49.897
+]
+},
+{
+"name": "Jammu and Kashmir",
+"gwcode": 7506,
+"area_km2": 105844,
+"capital": "Srinagar",
+"capital_lonlat": [
+74.7973,
+34.0837
+],
+"start": "1947-08-15",
+"end": "1949-01-04",
+"bbox": [
+73.8,
+32.289,
+79.53,
+35.506
+]
+},
+{
+"name": "Kashmir (North, Azad)",
+"gwcode": 7708,
+"area_km2": 81689,
+"capital": "Gilgit",
+"capital_lonlat": [
+74.4643,
+35.8819
+],
+"start": "1947-08-15",
+"end": "1949-01-04",
+"bbox": [
+72.506,
+32.815,
+77.826,
+37.061
+]
+},
+{
+"name": "Perak",
+"gwcode": 8201,
+"area_km2": 18100,
+"capital": "Taiping",
+"capital_lonlat": [
+100.72,
+4.865
+],
+"start": "1886-01-01",
+"end": "1896-06-30",
+"bbox": [
+100.362,
+3.668,
+101.645,
+5.589
+]
+},
+{
+"name": "Selangore",
+"gwcode": 8202,
+"area_km2": 6856,
+"capital": "Kuala Lumpur",
+"capital_lonlat": [
+101.7,
+3.1667
+],
+"start": "1886-01-01",
+"end": "1896-06-30",
+"bbox": [
+100.808,
+2.655,
+101.816,
+3.856
+]
+},
+{
+"name": "Pahang",
+"gwcode": 8203,
+"area_km2": 36294,
+"capital": "Pekan",
+"capital_lonlat": [
+103.3895,
+3.4921
+],
+"start": "1888-01-01",
+"end": "1896-06-30",
+"bbox": [
+101.347,
+2.467,
+104.218,
+4.775
+]
+},
+{
+"name": "German Solomon Islands",
+"gwcode": 9401,
+"area_km2": 16676,
+"capital": "Kieta",
+"capital_lonlat": [
+155.6239,
+-6.2297
+],
+"start": "1886-01-01",
+"end": "1899-11-13",
+"bbox": [
+154.531,
+-8.558,
+159.89,
+-5.019
+]
+}
+]
+}

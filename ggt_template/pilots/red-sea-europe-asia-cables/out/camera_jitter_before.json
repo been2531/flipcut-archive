@@ -1,0 +1,11 @@
+{
+  "reversals_lon": 20,
+  "reversals_lat": 20,
+  "reversals_hd": 9,
+  "reversals_sum": 49,
+  "lon_zcr": 20,
+  "lon_zcr_per_s": 0.4444444444444444,
+  "n_keys": 43,
+  "n_holds": 2,
+  "total": 45.0
+}

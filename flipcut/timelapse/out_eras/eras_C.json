@@ -1,0 +1,159 @@
+{
+ "cut": "C",
+ "overlaps": [],
+ "off_frame": [],
+ "arrow_text_hits": [],
+ "arrow_unit_hits": [],
+ "rects": 20,
+ "era": "modern_geo",
+ "header": {
+  "band_luma": 0.126,
+  "scrim_strength": 96.0,
+  "title_rect": [
+   180.7,
+   149.7,
+   902.0,
+   223.7
+  ]
+ },
+ "units": [
+  {
+   "asset": "unit_carrier_docu",
+   "rect": [
+    684.0,
+    1056.7,
+    819.3,
+    1136.7
+   ],
+   "h": 120.0,
+   "bg_luma": 0.135,
+   "figure_luma": 0.415,
+   "delta_l": 0.28,
+   "edge_luma": 0.221,
+   "edge_delta": 0.086,
+   "edge_p90": 0.378,
+   "edge_peak_delta": 0.243,
+   "scrim_alpha": 0.0,
+   "rim_alpha": 84.4,
+   "cr": 3.26,
+   "edge_cr": 2.25
+  },
+  {
+   "asset": "unit_fpv_drone_docu",
+   "rect": [
+    430.7,
+    904.7,
+    541.3,
+    998.0
+   ],
+   "h": 140.0,
+   "bg_luma": 0.211,
+   "figure_luma": 0.24,
+   "delta_l": 0.029,
+   "edge_luma": 0.25,
+   "edge_delta": 0.039,
+   "edge_p90": 0.306,
+   "edge_peak_delta": 0.095,
+   "scrim_alpha": 0.0,
+   "rim_alpha": 87.7,
+   "cr": 1.14,
+   "edge_cr": 1.04
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    674.4666666666667,
+    1336.8610576267479,
+    839.1333333333333,
+    1359.5277242934146
+   ],
+   "luma_before": 0.143,
+   "luma_after": 0.143,
+   "scrim_alpha": 0.0,
+   "cr_before": 13.33,
+   "cr_after": 13.33
+  },
+  {
+   "rect": [
+    433.6041025641027,
+    815.5270653576413,
+    498.27076923076936,
+    828.1937320243079
+   ],
+   "luma_before": 0.237,
+   "luma_after": 0.237,
+   "scrim_alpha": 0.0,
+   "cr_before": 8.86,
+   "cr_after": 8.86
+  },
+  {
+   "rect": [
+    171.93333333333345,
+    998.3012676898753,
+    261.26666666666677,
+    1012.3012676898753
+   ],
+   "luma_before": 0.261,
+   "luma_after": 0.261,
+   "scrim_alpha": 0.0,
+   "cr_before": 7.97,
+   "cr_after": 7.97
+  },
+  {
+   "rect": [
+    744.3679487179489,
+    696.5883975771841,
+    951.7012820512823,
+    710.5883975771841
+   ],
+   "luma_before": 0.22,
+   "luma_after": 0.22,
+   "scrim_alpha": 0.0,
+   "cr_before": 9.57,
+   "cr_after": 9.57
+  },
+  {
+   "rect": [
+    247.90387782858582,
+    817.9737329415808,
+    310.5705444952525,
+    829.3070662749142
+   ],
+   "luma_before": 0.23,
+   "luma_after": 0.23,
+   "scrim_alpha": 0.0,
+   "cr_before": 6.76,
+   "cr_after": 6.76
+  },
+  {
+   "rect": [
+    316.5549136773239,
+    1085.5329364395734,
+    379.8882470106572,
+    1096.8662697729067
+   ],
+   "luma_before": 0.27,
+   "luma_after": 0.27,
+   "scrim_alpha": 0.0,
+   "cr_before": 5.65,
+   "cr_after": 5.65
+  }
+ ],
+ "banners": [
+  {
+   "text": "SUEZ CANAL",
+   "rect": [
+    197.5,
+    570.2,
+    384.0,
+    601.5
+   ],
+   "bg_luma": 0.117,
+   "cr": 16.31
+  }
+ ],
+ "ring250_px": 215.4,
+ "ring500_px": 430.9,
+ "mean_luma": 0.191
+}

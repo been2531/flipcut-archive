@@ -1,0 +1,40 @@
+{
+ "file": "/workspace/next6/eng_test/country/spain-africa-cities/spain-africa-cities.mp4",
+ "duration": 70.47,
+ "cam_moves_per_10s": 3.12,
+ "moving_frac": 0.822,
+ "zoom_pct_s_median": 2.56,
+ "pan_h_s_median": 0.015,
+ "longest_no_camera_s": 0.83,
+ "longest_no_camera_at": 57.5,
+ "longest_no_graphic_s": 0.83,
+ "longest_no_graphic_at": 67.0,
+ "entrances_per_10s": 3.97,
+ "entrance_styles": {
+  "snap_pop": 12,
+  "draw_or_wipe": 7,
+  "flash_or_whip": 9
+ },
+ "transitions": {
+  "zoom_push_in": 8,
+  "zoom_pull_out": 8,
+  "pan_follow": 0,
+  "whip_blur": 0,
+  "dive_zoom_through": 0,
+  "hard_cut": 2
+ },
+ "n_places": 23,
+ "mark_share_approx": 0.65,
+ "median_offset_ms": -131,
+ "thresholds": {
+  "cam_still_max_s": 3.33,
+  "gfx_still_max_s": 2.33,
+  "entrance_min_per_10s": 2.83,
+  "moving_frac_min": 0.761,
+  "sync_tol_ms": 80,
+  "sync_share_min": 0.7,
+  "snap_lead_ms": 40,
+  "source": "medians of group ggt (5 GeoGlobeTales refs), recomputed by refmeasure.py; t901u copy-first bar"
+ },
+ "blocking": []
+}

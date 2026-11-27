@@ -1,0 +1,199 @@
+{
+ "pack": "flipcut_horizon_pack",
+ "canvas": [
+  512,
+  512
+ ],
+ "subtitle_safe": [
+  1580,
+  1920
+ ],
+ "ships": [
+  {
+   "id": "ship_horizon_galley_docu",
+   "ko": "고대 갤리선 — 수평 측면(해수면 시점)",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "fit": 470,
+   "figure_h": 211,
+   "foot": [
+    256,
+    487
+   ],
+   "waterline": 487,
+   "base": 0,
+   "view": "side_elevation_sea_level",
+   "alpha_top": 277,
+   "alpha_bottom": 487,
+   "waterline_row_ink_px": 351,
+   "waterline_row_span": [
+    102,
+    469
+   ],
+   "corner_px": 0.0,
+   "edge_pink": -16.65,
+   "halo_ratio": 0.0,
+   "edge_bright": 82.1,
+   "soft_ratio": 0.0129,
+   "cover": 0.1563,
+   "corner_alpha": 0.0,
+   "edge_key": 0.0009,
+   "key": [
+    251,
+    3,
+    250
+   ],
+   "halo_ok": true
+  },
+  {
+   "id": "ship_horizon_tanker_docu",
+   "ko": "현대 VLCC 원유 유조선 — 수평 측면",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "fit": 492,
+   "figure_h": 75,
+   "foot": [
+    256,
+    487
+   ],
+   "waterline": 487,
+   "base": 0,
+   "view": "side_elevation_sea_level",
+   "alpha_top": 413,
+   "alpha_bottom": 487,
+   "waterline_row_ink_px": 481,
+   "waterline_row_span": [
+    14,
+    494
+   ],
+   "corner_px": 0.0,
+   "edge_pink": -4.51,
+   "halo_ratio": 0.0,
+   "edge_bright": 123.6,
+   "soft_ratio": 0.0065,
+   "cover": 0.0738,
+   "corner_alpha": 0.0,
+   "edge_key": 0.0024,
+   "key": [
+    251,
+    4,
+    249
+   ],
+   "halo_ok": true
+  },
+  {
+   "id": "ship_horizon_warship_docu",
+   "ko": "현대 이지스 구축함 — 수평 측면",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "fit": 492,
+   "figure_h": 127,
+   "foot": [
+    256,
+    487
+   ],
+   "waterline": 487,
+   "base": 0,
+   "view": "side_elevation_sea_level",
+   "alpha_top": 361,
+   "alpha_bottom": 487,
+   "waterline_row_ink_px": 458,
+   "waterline_row_span": [
+    39,
+    496
+   ],
+   "corner_px": 0.0,
+   "edge_pink": -3.74,
+   "halo_ratio": 0.0,
+   "edge_bright": 127.6,
+   "soft_ratio": 0.0055,
+   "cover": 0.0833,
+   "corner_alpha": 0.0,
+   "edge_key": 0.0019,
+   "key": [
+    248,
+    4,
+    229
+   ],
+   "halo_ok": true
+  }
+ ],
+ "char": {
+  "id": "char_leader_modern_docu",
+  "ko": "현대 외교관 2인 — 3/4 반후면",
+  "size": [
+   512,
+   512
+  ],
+  "mode": "RGBA",
+  "base": 0,
+  "figure_h": 452,
+  "foot": [
+   256,
+   485
+  ],
+  "alpha_top": 36,
+  "alpha_bottom": 487,
+  "corner_px": 0.0,
+  "edge_pink": -2.64,
+  "halo_ratio": 0.0,
+  "edge_bright": 51.4,
+  "soft_ratio": 0.0121,
+  "cover": 0.2706,
+  "corner_alpha": 0.0,
+  "edge_key": 0.0019,
+  "key": [
+   251,
+   3,
+   249
+  ],
+  "halo_ok": true
+ },
+ "cut": {
+  "tag": "01",
+  "bg": "bg_stormy_sea",
+  "size": [
+   1080,
+   1920
+  ],
+  "unit": {
+   "aid": "ship_horizon_galley_docu",
+   "box": [
+    150,
+    848,
+    890,
+    1180
+   ]
+  },
+  "unit_bottom": 1180,
+  "waterline_y": 1180,
+  "scene_below_safe": false,
+  "subtitle_boxes": [
+   [
+    54,
+    1596,
+    1026,
+    1647
+   ],
+   [
+    188,
+    1672,
+    892,
+    1730
+   ]
+  ],
+  "subtitle_inside_band": true,
+  "unit_overlaps_subtitle": false,
+  "bottom_band_scene_elements": 0
+ },
+ "pass_": true
+}

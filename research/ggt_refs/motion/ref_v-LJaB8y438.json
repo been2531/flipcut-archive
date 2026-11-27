@@ -1,0 +1,157 @@
+{
+ "file": "ref_v-LJaB8y438.mp4",
+ "duration": 94.37,
+ "camera": {
+  "moves_per_10s": 1.81,
+  "n_move_segments": 17,
+  "moving_frac": 0.846,
+  "zoom_pct_s_median": 8.69,
+  "pan_h_s_median": 0.086,
+  "longest_no_camera_s": 6.5,
+  "longest_no_camera_at": 32.83,
+  "move_segments": [
+   [
+    0.17,
+    12.5
+   ],
+   [
+    12.67,
+    14.33
+   ],
+   [
+    14.5,
+    15.17
+   ],
+   [
+    15.33,
+    30.83
+   ],
+   [
+    31.33,
+    32.83
+   ],
+   [
+    39.33,
+    39.67
+   ],
+   [
+    40.5,
+    47.17
+   ],
+   [
+    48.5,
+    49.0
+   ],
+   [
+    49.17,
+    49.33
+   ],
+   [
+    51.83,
+    52.0
+   ],
+   [
+    52.67,
+    53.33
+   ],
+   [
+    53.5,
+    53.67
+   ],
+   [
+    53.83,
+    54.83
+   ],
+   [
+    55.0,
+    55.17
+   ],
+   [
+    55.5,
+    55.67
+   ],
+   [
+    56.0,
+    78.67
+   ],
+   [
+    79.0,
+    94.17
+   ]
+  ]
+ },
+ "graphics": {
+  "entrances_per_10s": 1.38,
+  "n_entrances": 13,
+  "median_gap_s": 6.5,
+  "p90_gap_s": 13.77,
+  "max_gap_s": 29.3,
+  "style_counts": {
+   "draw_or_wipe": 7,
+   "flash_or_whip": 3,
+   "snap_pop": 3
+  },
+  "longest_no_graphic_s": 5.83,
+  "longest_no_graphic_at": 32.83,
+  "event_times": [
+   0.5,
+   0.9,
+   6.9,
+   12.5,
+   21.7,
+   24.0,
+   31.0,
+   39.0,
+   39.4,
+   68.7,
+   78.6,
+   92.8,
+   93.2
+  ]
+ },
+ "region_marks": {
+  "narrated_places": [
+   {
+    "t": 2.4,
+    "name": "Canada"
+   },
+   {
+    "t": 3.04,
+    "name": "Canada"
+   },
+   {
+    "t": 4.08,
+    "name": "Texas"
+   }
+  ],
+  "n_places": 3,
+  "n_marked_approx": 0,
+  "mark_share_approx": 0.0,
+  "note": "approx=local-event within 1.0s of place mention; ours also get scene-audit below"
+ },
+ "beat_sync": {
+  "n_place_mentions": 3,
+  "median_offset_ms": -1499,
+  "share_within_m80_p350": 0.0,
+  "offsets": [
+   {
+    "place": "Canada",
+    "word_t": 2.399,
+    "event_t": 0.9,
+    "offset_ms": -1499
+   },
+   {
+    "place": "Canada",
+    "word_t": 3.04,
+    "event_t": 0.9,
+    "offset_ms": -2140
+   },
+   {
+    "place": "Texas",
+    "word_t": 4.08,
+    "event_t": 6.9,
+    "offset_ms": 2820
+   }
+  ]
+ }
+}

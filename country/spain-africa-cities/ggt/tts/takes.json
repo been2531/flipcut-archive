@@ -1,0 +1,80 @@
+{
+ "L01": {
+  "hash": "3de811ed9a",
+  "wer": 0.0,
+  "heard": "Why does Spain still own two cities in Africa, right here, on Morocco's coast?",
+  "take": 0
+ },
+ "L02": {
+  "hash": "0e372c8525",
+  "wer": 0.0,
+  "heard": "They are called Ceuta and Melilla, and the story starts over 500 years ago.",
+  "take": 2
+ },
+ "L03": {
+  "hash": "296ff33483",
+  "wer": 0.0,
+  "heard": "Melilla fell to Spain way back in 1497, and it has stayed Spanish ever since.",
+  "take": 0
+ },
+ "L04": {
+  "hash": "de7b94cf43",
+  "wer": 0.09090909090909091,
+  "heard": "Suda was captured by Portugal in 1415, then passed to Spain in 1580.",
+  "take": 0
+ },
+ "L05": {
+  "hash": "06fb87937a",
+  "wer": 0.0,
+  "heard": "When Morocco became independent in 1956, Spain kept both cities.",
+  "take": 0
+ },
+ "L06": {
+  "hash": "c0d4e22e68",
+  "wer": 0.0,
+  "heard": "Today they are autonomous cities, part of Spain and part of the European Union.",
+  "take": 0
+ },
+ "L07": {
+  "hash": "105d97ffad",
+  "wer": 0.0,
+  "heard": "And both are sealed off from Morocco by border fences 6 meters high.",
+  "take": 0
+ },
+ "L08": {
+  "hash": "f43704f0ea",
+  "wer": 0.058823529411764705,
+  "heard": "But here is the crazy part. They are tiny. Souda is just 18 and a half square kilometers.",
+  "take": 0
+ },
+ "L09": {
+  "hash": "ac5ed73d85",
+  "wer": 0.0,
+  "heard": "Drop it on New York, and it covers only about a third of Manhattan.",
+  "take": 0
+ },
+ "L10": {
+  "hash": "befc067bca",
+  "wer": 0.0,
+  "heard": "Melilla is even smaller, about 12 square kilometers, yet over 80,000 people live there.",
+  "take": 0
+ },
+ "L11": {
+  "hash": "66d51e78ef",
+  "wer": 0.0,
+  "heard": "Morocco says both cities belong to Morocco, and it still claims them today.",
+  "take": 0
+ },
+ "L12": {
+  "hash": "8593b38734",
+  "wer": 0.0,
+  "heard": "Spain says they have been Spanish for centuries.",
+  "take": 0
+ },
+ "L13": {
+  "hash": "a65cb27c59",
+  "wer": 0.0,
+  "heard": "So, are they really Africa or Europe?  Tell me what you think!",
+  "take": 0
+ }
+}

@@ -1,0 +1,3539 @@
+{
+ "about": "GlobeFlip premium prop catalogue: every sprite here passed a by-eye check on a satellite plate at 120-220 px (see asset_catalog.jpg). props3d = CC0/MIT models baked with one light rig; fl:* = Fluent Emoji 3D (MIT).",
+ "rejected": {
+  "props3d": {
+   "barrel_spill": "odd shape, reads as a toy",
+   "bushes": "tiny blobs at map scale",
+   "dam": "reads as a broken box",
+   "factory": "pale toy look",
+   "port_crane": "too thin, disappears",
+   "shipping_port": "wooden hut, not a port",
+   "soldier_q": "chibi proportions",
+   "tree_round": "lollipop clip-art",
+   "tree_cluster": "lollipop toy trees",
+   "mountains": "grey spikes, cheap",
+   "mountain_group": "grey spikes, cheap",
+   "coins": "flat orange discs",
+   "container_red": "washed-out pink",
+   "person_hooded": "fantasy costume",
+   "submarine": "pale toy blue (original navy one kept)",
+   "warship": "washed-out (original one kept)",
+   "cargo_ship": "source CC-BY excluded by license policy (original CC0/Fluent used instead)",
+   "battleship": "source CC-BY excluded by license policy (original CC0/Fluent used instead)",
+   "pumpjack": "source CC-BY excluded by license policy (original CC0/Fluent used instead)",
+   "helicopter": "source CC-BY excluded by license policy (original CC0/Fluent used instead)"
+  },
+  "original": {
+   "road": "flat strip, the route line already does this",
+   "cable": "crude, the line device already does this",
+   "fighter_jet (build_map_primitives)": "primitive ellipsoid jet, replaced by the OpenGameArt CC0 F-15 bake"
+  },
+  "fluent": [
+   "barber_pole",
+   "busts_in_silhouette",
+   "deciduous_tree",
+   "evergreen_tree",
+   "palm_tree",
+   "people_hugging",
+   "person walking/running/standing variants"
+  ],
+  "fluent_reason": "emoji trees/crowd figures read as clip-art next to the baked models (real 3D trees/people used instead)",
+  "legacy_replaced": {
+   "models3d tree_palm/tree_oak/tree_pine/tree_cone/tree_pine_default": "white-matte tint, amateur",
+   "models3d character": "white blob",
+   "comp._figure crowd": "procedural stick figure",
+   "prop_white warning/no_entry/ban": "flattened to plain coloured disc"
+  },
+  "fluent_items": {
+   "office_worker": "emoji bust, reads as a face sticker at map scale",
+   "older_person": "emoji bust",
+   "guard": "emoji bust",
+   "pilot": "emoji bust",
+   "police_officer": "emoji bust",
+   "farmer": "emoji bust",
+   "firefighter": "emoji bust",
+   "construction_worker": "emoji bust",
+   "drop_of_blood": "gore read, off-tone",
+   "fog": "flat emoji tile",
+   "national_park": "flat emoji tile",
+   "desert": "flat emoji tile",
+   "backpack": "cartoon pink; baked backpack kept",
+   "airplane": "emoji-style, weak next to baked models (replaced by airliner / helicopter / rocket bakes, 2026-11-17)",
+   "small_airplane": "emoji-style, weak next to baked models (replaced by airliner / helicopter / rocket bakes, 2026-11-17)",
+   "airplane_departure": "emoji-style, weak next to baked models (replaced by airliner / helicopter / rocket bakes, 2026-11-17)",
+   "airplane_arrival": "emoji-style, weak next to baked models (replaced by airliner / helicopter / rocket bakes, 2026-11-17)",
+   "helicopter": "emoji-style, weak next to baked models (replaced by airliner / helicopter / rocket bakes, 2026-11-17)",
+   "rocket": "emoji-style, weak next to baked models (replaced by airliner / helicopter / rocket bakes, 2026-11-17)"
+  }
+ },
+ "props": {
+  "palm_a": {
+   "category": "nature",
+   "files": [
+    "assets/props3d/palm_a.png"
+   ],
+   "source": "poly.pizza",
+   "source_url": "https://poly.pizza/m/A6cKJYFsIb",
+   "author": "Quaternius",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "bake_pbr.py + bake_post.py (own materials, AgX, key upper-left, contact shadow)"
+  },
+  "palm_b": {
+   "category": "nature",
+   "files": [
+    "assets/props3d/palm_b.png"
+   ],
+   "source": "poly.pizza",
+   "source_url": "https://poly.pizza/m/P0tgwyXBgr",
+   "author": "Quaternius",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "bake_pbr.py + bake_post.py (own materials, AgX, key upper-left, contact shadow)"
+  },
+  "palm_c": {
+   "category": "nature",
+   "files": [
+    "assets/props3d/palm_c.png"
+   ],
+   "source": "poly.pizza",
+   "source_url": "https://poly.pizza/m/DsrrAYmucG",
+   "author": "Quaternius",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "bake_pbr.py + bake_post.py (own materials, AgX, key upper-left, contact shadow)"
+  },
+  "palm_lean": {
+   "category": "nature",
+   "files": [
+    "assets/props3d/palm_lean.png"
+   ],
+   "source": "poly.pizza",
+   "source_url": "https://poly.pizza/m/nr1B5DbICA",
+   "author": "Quaternius",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "bake_pbr.py + bake_post.py (own materials, AgX, key upper-left, contact shadow)"
+  },
+  "tree_broadleaf_a": {
+   "category": "nature",
+   "files": [
+    "assets/props3d/tree_broadleaf_a.png"
+   ],
+   "source": "poly.pizza",
+   "source_url": "https://poly.pizza/m/qZtx0AHhcy",
+   "author": "Quaternius",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "bake_pbr.py + bake_post.py (own materials, AgX, key upper-left, contact shadow)"
+  },
+  "tree_broadleaf_b": {
+   "category": "nature",
+   "files": [
+    "assets/props3d/tree_broadleaf_b.png"
+   ],
+   "source": "poly.pizza",
+   "source_url": "https://poly.pizza/m/aVOxaHRPWe",
+   "author": "Quaternius",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "bake_pbr.py + bake_post.py (own materials, AgX, key upper-left, contact shadow)"
+  },
+  "tree_tall": {
+   "category": "nature",
+   "files": [
+    "assets/props3d/tree_tall.png"
+   ],
+   "source": "poly.pizza",
+   "source_url": "https://poly.pizza/m/YWjGDJ9F7g",
+   "author": "Quaternius",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "bake_pbr.py + bake_post.py (own materials, AgX, key upper-left, contact shadow)"
+  },
+  "jungle_leaf_plant": {
+   "category": "nature",
+   "files": [
+    "assets/props3d/jungle_leaf_plant.png"
+   ],
+   "source": "poly.pizza",
+   "source_url": "https://poly.pizza/m/aKIm5k6l5F",
+   "author": "reyshapes",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "bake_pbr.py + bake_post.py (own materials, AgX, key upper-left, contact shadow)"
+  },
+  "fern": {
+   "category": "nature",
+   "files": [
+    "assets/props3d/fern.png"
+   ],
+   "source": "poly.pizza",
+   "source_url": "https://poly.pizza/m/jqcanvH7D6",
+   "author": "Quaternius",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "bake_pbr.py + bake_post.py (own materials, AgX, key upper-left, contact shadow)"
+  },
+  "person_hiker_a": {
+   "category": "people",
+   "files": [
+    "assets/props3d/person_hiker_a.png",
+    "assets/props3d/person_hiker_a_y030.png"
+   ],
+   "source": "poly.pizza",
+   "source_url": "https://poly.pizza/m/5EGWBMpuXq",
+   "author": "Quaternius",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "bake_pbr.py + bake_post.py (own materials, AgX, key upper-left, contact shadow)"
+  },
+  "person_hiker_b": {
+   "category": "people",
+   "files": [
+    "assets/props3d/person_hiker_b.png",
+    "assets/props3d/person_hiker_b_y030.png"
+   ],
+   "source": "poly.pizza",
+   "source_url": "https://poly.pizza/m/ZwF0K7WBmu",
+   "author": "Quaternius",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "bake_pbr.py + bake_post.py (own materials, AgX, key upper-left, contact shadow)"
+  },
+  "person_casual_a": {
+   "category": "people",
+   "files": [
+    "assets/props3d/person_casual_a.png",
+    "assets/props3d/person_casual_a_y030.png"
+   ],
+   "source": "poly.pizza",
+   "source_url": "https://poly.pizza/m/kZ3DmIoGip",
+   "author": "Quaternius",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "bake_pbr.py + bake_post.py (own materials, AgX, key upper-left, contact shadow)"
+  },
+  "person_hoodie": {
+   "category": "people",
+   "files": [
+    "assets/props3d/person_hoodie.png",
+    "assets/props3d/person_hoodie_y030.png"
+   ],
+   "source": "poly.pizza",
+   "source_url": "https://poly.pizza/m/gKLBoRsyKe",
+   "author": "Quaternius",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "bake_pbr.py + bake_post.py (own materials, AgX, key upper-left, contact shadow)"
+  },
+  "person_man": {
+   "category": "people",
+   "files": [
+    "assets/props3d/person_man.png",
+    "assets/props3d/person_man_y030.png"
+   ],
+   "source": "poly.pizza",
+   "source_url": "https://poly.pizza/m/HMnuH5geEG",
+   "author": "Quaternius",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "bake_pbr.py + bake_post.py (own materials, AgX, key upper-left, contact shadow)"
+  },
+  "person_woman": {
+   "category": "people",
+   "files": [
+    "assets/props3d/person_woman.png",
+    "assets/props3d/person_woman_y030.png"
+   ],
+   "source": "poly.pizza",
+   "source_url": "https://poly.pizza/m/9kF7eTDbhO",
+   "author": "Quaternius",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "bake_pbr.py + bake_post.py (own materials, AgX, key upper-left, contact shadow)"
+  },
+  "person_worker": {
+   "category": "people",
+   "files": [
+    "assets/props3d/person_worker.png",
+    "assets/props3d/person_worker_y030.png"
+   ],
+   "source": "poly.pizza",
+   "source_url": "https://poly.pizza/m/Yg2bQZO6Hj",
+   "author": "Quaternius",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "bake_pbr.py + bake_post.py (own materials, AgX, key upper-left, contact shadow)"
+  },
+  "armed_figure": {
+   "category": "military",
+   "files": [
+    "assets/props3d/armed_figure.png",
+    "assets/props3d/armed_figure_y030.png"
+   ],
+   "source": "poly.pizza",
+   "source_url": "https://poly.pizza/m/Btfn3G5Xv4",
+   "author": "Quaternius",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "bake_pbr.py + bake_post.py (own materials, AgX, key upper-left, contact shadow)"
+  },
+  "tank_mbt": {
+   "category": "military",
+   "files": [
+    "assets/props3d/tank_mbt.png",
+    "assets/props3d/tank_mbt_y045.png",
+    "assets/props3d/tank_mbt_y090.png"
+   ],
+   "source": "poly.pizza",
+   "source_url": "https://poly.pizza/m/FA5daiyZQq",
+   "author": "Quaternius",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "bake_pbr.py + bake_post.py (own materials, AgX, key upper-left, contact shadow)"
+  },
+  "tank_b": {
+   "category": "military",
+   "files": [
+    "assets/props3d/tank_b.png",
+    "assets/props3d/tank_b_y045.png",
+    "assets/props3d/tank_b_y090.png"
+   ],
+   "source": "poly.pizza",
+   "source_url": "https://poly.pizza/m/cW3zvvkMOM",
+   "author": "Quaternius",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "bake_pbr.py + bake_post.py (own materials, AgX, key upper-left, contact shadow)"
+  },
+  "tank_c": {
+   "category": "military",
+   "files": [
+    "assets/props3d/tank_c.png",
+    "assets/props3d/tank_c_y045.png",
+    "assets/props3d/tank_c_y090.png"
+   ],
+   "source": "poly.pizza",
+   "source_url": "https://poly.pizza/m/jWS1CLA0RO",
+   "author": "Quaternius",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "bake_pbr.py + bake_post.py (own materials, AgX, key upper-left, contact shadow)"
+  },
+  "armored_pickup": {
+   "category": "military",
+   "files": [
+    "assets/props3d/armored_pickup.png",
+    "assets/props3d/armored_pickup_y045.png",
+    "assets/props3d/armored_pickup_y090.png"
+   ],
+   "source": "poly.pizza",
+   "source_url": "https://poly.pizza/m/RUwMItmU4B",
+   "author": "Quaternius",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "bake_pbr.py + bake_post.py (own materials, AgX, key upper-left, contact shadow)"
+  },
+  "rifle": {
+   "category": "military",
+   "files": [
+    "assets/props3d/rifle.png"
+   ],
+   "source": "poly.pizza",
+   "source_url": "https://poly.pizza/m/Bgvuu4CUMV",
+   "author": "Quaternius",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "bake_pbr.py + bake_post.py (own materials, AgX, key upper-left, contact shadow)"
+  },
+  "pistol": {
+   "category": "military",
+   "files": [
+    "assets/props3d/pistol.png"
+   ],
+   "source": "poly.pizza",
+   "source_url": "https://poly.pizza/m/J3i9KDQ3kt",
+   "author": "Quaternius",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "bake_pbr.py + bake_post.py (own materials, AgX, key upper-left, contact shadow)"
+  },
+  "cruise_ship": {
+   "category": "ships",
+   "files": [
+    "assets/props3d/cruise_ship.png",
+    "assets/props3d/cruise_ship_y045.png",
+    "assets/props3d/cruise_ship_y090.png"
+   ],
+   "source": "poly.pizza",
+   "source_url": "https://poly.pizza/m/yq9EKmEmfC",
+   "author": "Quaternius",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "bake_pbr.py + bake_post.py (own materials, AgX, key upper-left, contact shadow)"
+  },
+  "dinghy": {
+   "category": "ships",
+   "files": [
+    "assets/props3d/dinghy.png",
+    "assets/props3d/dinghy_y045.png"
+   ],
+   "source": "poly.pizza",
+   "source_url": "https://poly.pizza/m/Bkd4KKQA4O",
+   "author": "Quaternius",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "bake_pbr.py + bake_post.py (own materials, AgX, key upper-left, contact shadow)"
+  },
+  "oil_drum": {
+   "category": "oil",
+   "files": [
+    "assets/props3d/oil_drum.png"
+   ],
+   "source": "poly.pizza",
+   "source_url": "https://poly.pizza/m/MraIiFnpAY",
+   "author": "Quaternius",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "bake_pbr.py + bake_post.py (own materials, AgX, key upper-left, contact shadow)"
+  },
+  "barrel_wood": {
+   "category": "oil",
+   "files": [
+    "assets/props3d/barrel_wood.png"
+   ],
+   "source": "poly.pizza",
+   "source_url": "https://poly.pizza/m/ONdghDBByN",
+   "author": "Quaternius",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "bake_pbr.py + bake_post.py (own materials, AgX, key upper-left, contact shadow)"
+  },
+  "barrel_wood_b": {
+   "category": "oil",
+   "files": [
+    "assets/props3d/barrel_wood_b.png"
+   ],
+   "source": "poly.pizza",
+   "source_url": "https://poly.pizza/m/zjCQP1TAci",
+   "author": "Quaternius",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "bake_pbr.py + bake_post.py (own materials, AgX, key upper-left, contact shadow)"
+  },
+  "pipe_stack": {
+   "category": "oil",
+   "files": [
+    "assets/props3d/pipe_stack.png"
+   ],
+   "source": "poly.pizza",
+   "source_url": "https://poly.pizza/m/LqinclZKTn",
+   "author": "Quaternius",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "bake_pbr.py + bake_post.py (own materials, AgX, key upper-left, contact shadow)"
+  },
+  "container_green": {
+   "category": "trade",
+   "files": [
+    "assets/props3d/container_green.png",
+    "assets/props3d/container_green_y045.png"
+   ],
+   "source": "poly.pizza",
+   "source_url": "https://poly.pizza/m/h5RUr3vlcS",
+   "author": "Quaternius",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "bake_pbr.py + bake_post.py (own materials, AgX, key upper-left, contact shadow)"
+  },
+  "container_red": {
+   "category": "trade",
+   "files": [
+    "assets/props3d/container_red.png"
+   ],
+   "source": "poly.pizza",
+   "source_url": "https://poly.pizza/m/vzzCNUB6Zn",
+   "author": "Quaternius",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "bake_pbr.py + bake_post.py (own materials, AgX, key upper-left, contact shadow)"
+  },
+  "truck": {
+   "category": "trade",
+   "files": [
+    "assets/props3d/truck.png",
+    "assets/props3d/truck_y045.png",
+    "assets/props3d/truck_y090.png"
+   ],
+   "source": "poly.pizza",
+   "source_url": "https://poly.pizza/m/cXw6oiFtZ8",
+   "author": "Quaternius",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "bake_pbr.py + bake_post.py (own materials, AgX, key upper-left, contact shadow)"
+  },
+  "cargo_train": {
+   "category": "trade",
+   "files": [
+    "assets/props3d/cargo_train.png",
+    "assets/props3d/cargo_train_y045.png"
+   ],
+   "source": "poly.pizza",
+   "source_url": "https://poly.pizza/m/CdAKX30G6x",
+   "author": "Quaternius",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "bake_pbr.py + bake_post.py (own materials, AgX, key upper-left, contact shadow)"
+  },
+  "coin_piles": {
+   "category": "money",
+   "files": [
+    "assets/props3d/coin_piles.png"
+   ],
+   "source": "poly.pizza",
+   "source_url": "https://poly.pizza/m/9OWkKczINo",
+   "author": "Quaternius",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "bake_pbr.py + bake_post.py (own materials, AgX, key upper-left, contact shadow)"
+  },
+  "gold_ingots": {
+   "category": "money",
+   "files": [
+    "assets/props3d/gold_ingots.png"
+   ],
+   "source": "poly.pizza",
+   "source_url": "https://poly.pizza/m/3jRhAgbc6t",
+   "author": "Quaternius",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "bake_pbr.py + bake_post.py (own materials, AgX, key upper-left, contact shadow)"
+  },
+  "gold_bag": {
+   "category": "money",
+   "files": [
+    "assets/props3d/gold_bag.png"
+   ],
+   "source": "poly.pizza",
+   "source_url": "https://poly.pizza/m/vFFblhnHtb",
+   "author": "Quaternius",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "bake_pbr.py + bake_post.py (own materials, AgX, key upper-left, contact shadow)"
+  },
+  "bridge_truss": {
+   "category": "infra",
+   "files": [
+    "assets/props3d/bridge_truss.png"
+   ],
+   "source": "poly.pizza",
+   "source_url": "https://poly.pizza/m/orI7eNSB38",
+   "author": "CreativeTrio",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "bake_pbr.py + bake_post.py (own materials, AgX, key upper-left, contact shadow)"
+  },
+  "bridge_small": {
+   "category": "infra",
+   "files": [
+    "assets/props3d/bridge_small.png"
+   ],
+   "source": "poly.pizza",
+   "source_url": "https://poly.pizza/m/j4KsIuJYnq",
+   "author": "Quaternius",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "bake_pbr.py + bake_post.py (own materials, AgX, key upper-left, contact shadow)"
+  },
+  "backpack": {
+   "category": "people",
+   "files": [
+    "assets/props3d/backpack.png"
+   ],
+   "source": "poly.pizza",
+   "source_url": "https://poly.pizza/m/vF7TuXCPDH",
+   "author": "Quaternius",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "bake_pbr.py + bake_post.py (own materials, AgX, key upper-left, contact shadow)"
+  },
+  "carrier": {
+   "category": "ships",
+   "files": [
+    "assets/props3d/carrier.png",
+    "assets/props3d/carrier_y045.png",
+    "assets/props3d/carrier_y090.png"
+   ],
+   "source": "GlobeFlip original (build_map_primitives.py)",
+   "source_url": null,
+   "author": "GlobeFlip",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "bake_pbr.py + bake_post.py"
+  },
+  "cash_stack": {
+   "category": "money",
+   "files": [
+    "assets/props3d/cash_stack.png",
+    "assets/props3d/cash_stack_y045.png",
+    "assets/props3d/cash_stack_y090.png"
+   ],
+   "source": "GlobeFlip original (build_map_primitives.py)",
+   "source_url": null,
+   "author": "GlobeFlip",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "bake_pbr.py + bake_post.py"
+  },
+  "container_ship": {
+   "category": "ships",
+   "files": [
+    "assets/props3d/container_ship.png",
+    "assets/props3d/container_ship_y045.png",
+    "assets/props3d/container_ship_y090.png"
+   ],
+   "source": "GlobeFlip original (build_map_primitives.py)",
+   "source_url": null,
+   "author": "GlobeFlip",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "bake_pbr.py + bake_post.py"
+  },
+  "fighter_jet": {
+   "category": "aircraft",
+   "files": [
+    "assets/props3d/fighter_jet.png",
+    "assets/props3d/fighter_jet_y045.png",
+    "assets/props3d/fighter_jet_y090.png"
+   ],
+   "source_url": "https://opengameart.org/content/fighter-jets",
+   "model": "F-15 Eagle (pack object f15_eagle)",
+   "source": "OpenGameArt (Captain_Ahab_62 YSFlight jet packs)",
+   "author": "Captain_Ahab_62",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "attribution": "Captain_Ahab_62 (OpenGameArt) \u2014 CC0, courtesy credit requested",
+   "bake": "import_cc0.py (recolour to house palette) -> bake_pbr.py + bake_post.py"
+  },
+  "landing_craft": {
+   "category": "ships",
+   "files": [
+    "assets/props3d/landing_craft.png",
+    "assets/props3d/landing_craft_y045.png",
+    "assets/props3d/landing_craft_y090.png"
+   ],
+   "source": "GlobeFlip original (build_map_primitives.py)",
+   "source_url": null,
+   "author": "GlobeFlip",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "bake_pbr.py + bake_post.py"
+  },
+  "oil_rig": {
+   "category": "oil",
+   "files": [
+    "assets/props3d/oil_rig.png",
+    "assets/props3d/oil_rig_y045.png",
+    "assets/props3d/oil_rig_y090.png"
+   ],
+   "source": "GlobeFlip original (build_map_primitives.py)",
+   "source_url": null,
+   "author": "GlobeFlip",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "bake_pbr.py + bake_post.py"
+  },
+  "pipeline": {
+   "category": "oil",
+   "files": [
+    "assets/props3d/pipeline.png",
+    "assets/props3d/pipeline_y045.png",
+    "assets/props3d/pipeline_y090.png"
+   ],
+   "source": "GlobeFlip original (build_map_primitives.py)",
+   "source_url": null,
+   "author": "GlobeFlip",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "bake_pbr.py + bake_post.py"
+  },
+  "port_crane": {
+   "category": "trade",
+   "files": [
+    "assets/props3d/port_crane.png",
+    "assets/props3d/port_crane_y045.png",
+    "assets/props3d/port_crane_y090.png"
+   ],
+   "source": "GlobeFlip original (build_map_primitives.py)",
+   "source_url": null,
+   "author": "GlobeFlip",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "bake_pbr.py + bake_post.py"
+  },
+  "rail": {
+   "category": "infra",
+   "files": [
+    "assets/props3d/rail.png",
+    "assets/props3d/rail_y045.png",
+    "assets/props3d/rail_y090.png"
+   ],
+   "source": "GlobeFlip original (build_map_primitives.py)",
+   "source_url": null,
+   "author": "GlobeFlip",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "bake_pbr.py + bake_post.py"
+  },
+  "refinery": {
+   "category": "oil",
+   "files": [
+    "assets/props3d/refinery.png",
+    "assets/props3d/refinery_y045.png",
+    "assets/props3d/refinery_y090.png"
+   ],
+   "source": "GlobeFlip original (build_map_primitives.py)",
+   "source_url": null,
+   "author": "GlobeFlip",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "bake_pbr.py + bake_post.py"
+  },
+  "submarine": {
+   "category": "ships",
+   "files": [
+    "assets/props3d/submarine.png",
+    "assets/props3d/submarine_y045.png",
+    "assets/props3d/submarine_y090.png"
+   ],
+   "source": "GlobeFlip original (build_map_primitives.py)",
+   "source_url": null,
+   "author": "GlobeFlip",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "bake_pbr.py + bake_post.py"
+  },
+  "tanker": {
+   "category": "ships",
+   "files": [
+    "assets/props3d/tanker.png",
+    "assets/props3d/tanker_y045.png",
+    "assets/props3d/tanker_y090.png"
+   ],
+   "source": "GlobeFlip original (build_map_primitives.py)",
+   "source_url": null,
+   "author": "GlobeFlip",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "bake_pbr.py + bake_post.py"
+  },
+  "tide_gauge": {
+   "category": "infra",
+   "files": [
+    "assets/props3d/tide_gauge.png",
+    "assets/props3d/tide_gauge_y045.png",
+    "assets/props3d/tide_gauge_y090.png"
+   ],
+   "source": "GlobeFlip original (build_map_primitives.py)",
+   "source_url": null,
+   "author": "GlobeFlip",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "bake_pbr.py + bake_post.py"
+  },
+  "warship": {
+   "category": "ships",
+   "files": [
+    "assets/props3d/warship.png",
+    "assets/props3d/warship_y045.png",
+    "assets/props3d/warship_y090.png"
+   ],
+   "source": "GlobeFlip original (build_map_primitives.py)",
+   "source_url": null,
+   "author": "GlobeFlip",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "bake_pbr.py + bake_post.py"
+  },
+  "jungle_canopy_a": {
+   "category": "nature",
+   "files": [
+    "assets/props3d/jungle_canopy_a.png"
+   ],
+   "source": "composite of props3d trees/palms/ferns (Quaternius CC0)",
+   "source_url": "https://poly.pizza/u/Quaternius",
+   "author": "Quaternius / GlobeFlip",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "composite"
+  },
+  "jungle_canopy_b": {
+   "category": "nature",
+   "files": [
+    "assets/props3d/jungle_canopy_b.png"
+   ],
+   "source": "composite of props3d trees/palms/ferns (Quaternius CC0)",
+   "source_url": "https://poly.pizza/u/Quaternius",
+   "author": "Quaternius / GlobeFlip",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "composite"
+  },
+  "jungle_canopy_c": {
+   "category": "nature",
+   "files": [
+    "assets/props3d/jungle_canopy_c.png"
+   ],
+   "source": "composite of props3d trees/palms/ferns (Quaternius CC0)",
+   "source_url": "https://poly.pizza/u/Quaternius",
+   "author": "Quaternius / GlobeFlip",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "composite"
+  },
+  "fl:dollar_banknote": {
+   "category": "money",
+   "files": [
+    "assets/icons/fluent3d/dollar_banknote.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Dollar banknote",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:money_bag": {
+   "category": "money",
+   "files": [
+    "assets/icons/fluent3d/money_bag.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Money bag",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:money_with_wings": {
+   "category": "money",
+   "files": [
+    "assets/icons/fluent3d/money_with_wings.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Money with wings",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:coin": {
+   "category": "money",
+   "files": [
+    "assets/icons/fluent3d/coin.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Coin",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:heavy_dollar_sign": {
+   "category": "money",
+   "files": [
+    "assets/icons/fluent3d/heavy_dollar_sign.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Heavy dollar sign",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:euro_banknote": {
+   "category": "money",
+   "files": [
+    "assets/icons/fluent3d/euro_banknote.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Euro banknote",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:yen_banknote": {
+   "category": "money",
+   "files": [
+    "assets/icons/fluent3d/yen_banknote.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Yen banknote",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:pound_banknote": {
+   "category": "money",
+   "files": [
+    "assets/icons/fluent3d/pound_banknote.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Pound banknote",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:chart_increasing": {
+   "category": "money",
+   "files": [
+    "assets/icons/fluent3d/chart_increasing.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Chart increasing",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:chart_decreasing": {
+   "category": "money",
+   "files": [
+    "assets/icons/fluent3d/chart_decreasing.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Chart decreasing",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:bar_chart": {
+   "category": "money",
+   "files": [
+    "assets/icons/fluent3d/bar_chart.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Bar chart",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:bank": {
+   "category": "money",
+   "files": [
+    "assets/icons/fluent3d/bank.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Bank",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:credit_card": {
+   "category": "money",
+   "files": [
+    "assets/icons/fluent3d/credit_card.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Credit card",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:gem_stone": {
+   "category": "money",
+   "files": [
+    "assets/icons/fluent3d/gem_stone.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Gem stone",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:balance_scale": {
+   "category": "money",
+   "files": [
+    "assets/icons/fluent3d/balance_scale.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Balance scale",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:oil_drum": {
+   "category": "oil",
+   "files": [
+    "assets/icons/fluent3d/oil_drum.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Oil drum",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:fuel_pump": {
+   "category": "oil",
+   "files": [
+    "assets/icons/fluent3d/fuel_pump.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Fuel pump",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:factory": {
+   "category": "oil",
+   "files": [
+    "assets/icons/fluent3d/factory.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Factory",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:droplet": {
+   "category": "oil",
+   "files": [
+    "assets/icons/fluent3d/droplet.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Droplet",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:package": {
+   "category": "transport",
+   "files": [
+    "assets/icons/fluent3d/package.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Package",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:ship": {
+   "category": "transport",
+   "files": [
+    "assets/icons/fluent3d/ship.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Ship",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:passenger_ship": {
+   "category": "transport",
+   "files": [
+    "assets/icons/fluent3d/passenger_ship.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Passenger ship",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:ferry": {
+   "category": "transport",
+   "files": [
+    "assets/icons/fluent3d/ferry.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Ferry",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:motor_boat": {
+   "category": "transport",
+   "files": [
+    "assets/icons/fluent3d/motor_boat.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Motor boat",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:speedboat": {
+   "category": "transport",
+   "files": [
+    "assets/icons/fluent3d/speedboat.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Speedboat",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:canoe": {
+   "category": "transport",
+   "files": [
+    "assets/icons/fluent3d/canoe.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Canoe",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:sailboat": {
+   "category": "transport",
+   "files": [
+    "assets/icons/fluent3d/sailboat.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Sailboat",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:anchor": {
+   "category": "transport",
+   "files": [
+    "assets/icons/fluent3d/anchor.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Anchor",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:delivery_truck": {
+   "category": "transport",
+   "files": [
+    "assets/icons/fluent3d/delivery_truck.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Delivery truck",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:articulated_lorry": {
+   "category": "transport",
+   "files": [
+    "assets/icons/fluent3d/articulated_lorry.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Articulated lorry",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:locomotive": {
+   "category": "transport",
+   "files": [
+    "assets/icons/fluent3d/locomotive.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Locomotive",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:railway_car": {
+   "category": "transport",
+   "files": [
+    "assets/icons/fluent3d/railway_car.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Railway car",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:high_speed_train": {
+   "category": "transport",
+   "files": [
+    "assets/icons/fluent3d/high_speed_train.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/High-speed train",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:bullet_train": {
+   "category": "transport",
+   "files": [
+    "assets/icons/fluent3d/bullet_train.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Bullet train",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:train": {
+   "category": "transport",
+   "files": [
+    "assets/icons/fluent3d/train.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Train",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:satellite": {
+   "category": "transport",
+   "files": [
+    "assets/icons/fluent3d/satellite.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Satellite",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:satellite_antenna": {
+   "category": "transport",
+   "files": [
+    "assets/icons/fluent3d/satellite_antenna.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Satellite antenna",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:pickup_truck": {
+   "category": "transport",
+   "files": [
+    "assets/icons/fluent3d/pickup_truck.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Pickup truck",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:automobile": {
+   "category": "transport",
+   "files": [
+    "assets/icons/fluent3d/automobile.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Automobile",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:bus": {
+   "category": "transport",
+   "files": [
+    "assets/icons/fluent3d/bus.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Bus",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:tractor": {
+   "category": "transport",
+   "files": [
+    "assets/icons/fluent3d/tractor.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Tractor",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:desert_island": {
+   "category": "nature",
+   "files": [
+    "assets/icons/fluent3d/desert_island.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Desert island",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:cactus": {
+   "category": "nature",
+   "files": [
+    "assets/icons/fluent3d/cactus.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Cactus",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:mountain": {
+   "category": "nature",
+   "files": [
+    "assets/icons/fluent3d/mountain.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Mountain",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:snow_capped_mountain": {
+   "category": "nature",
+   "files": [
+    "assets/icons/fluent3d/snow_capped_mountain.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Snow-capped mountain",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:volcano": {
+   "category": "nature",
+   "files": [
+    "assets/icons/fluent3d/volcano.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Volcano",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:water_wave": {
+   "category": "nature",
+   "files": [
+    "assets/icons/fluent3d/water_wave.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Water wave",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:cloud_with_rain": {
+   "category": "nature",
+   "files": [
+    "assets/icons/fluent3d/cloud_with_rain.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Cloud with rain",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:cloud_with_lightning_and_rain": {
+   "category": "nature",
+   "files": [
+    "assets/icons/fluent3d/cloud_with_lightning_and_rain.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Cloud with lightning and rain",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:cloud_with_lightning": {
+   "category": "nature",
+   "files": [
+    "assets/icons/fluent3d/cloud_with_lightning.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Cloud with lightning",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:cloud_with_snow": {
+   "category": "nature",
+   "files": [
+    "assets/icons/fluent3d/cloud_with_snow.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Cloud with snow",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:cloud": {
+   "category": "nature",
+   "files": [
+    "assets/icons/fluent3d/cloud.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Cloud",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:snowflake": {
+   "category": "nature",
+   "files": [
+    "assets/icons/fluent3d/snowflake.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Snowflake",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:sun": {
+   "category": "nature",
+   "files": [
+    "assets/icons/fluent3d/sun.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Sun",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:sun_behind_rain_cloud": {
+   "category": "nature",
+   "files": [
+    "assets/icons/fluent3d/sun_behind_rain_cloud.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Sun behind rain cloud",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:tornado": {
+   "category": "nature",
+   "files": [
+    "assets/icons/fluent3d/tornado.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Tornado",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:cyclone": {
+   "category": "nature",
+   "files": [
+    "assets/icons/fluent3d/cyclone.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Cyclone",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:ice": {
+   "category": "nature",
+   "files": [
+    "assets/icons/fluent3d/ice.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Ice",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:rock": {
+   "category": "nature",
+   "files": [
+    "assets/icons/fluent3d/rock.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Rock",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:wood": {
+   "category": "nature",
+   "files": [
+    "assets/icons/fluent3d/wood.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Wood",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:seedling": {
+   "category": "nature",
+   "files": [
+    "assets/icons/fluent3d/seedling.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Seedling",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:herb": {
+   "category": "nature",
+   "files": [
+    "assets/icons/fluent3d/herb.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Herb",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:sheaf_of_rice": {
+   "category": "nature",
+   "files": [
+    "assets/icons/fluent3d/sheaf_of_rice.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Sheaf of rice",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:ear_of_corn": {
+   "category": "nature",
+   "files": [
+    "assets/icons/fluent3d/ear_of_corn.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Ear of corn",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:crocodile": {
+   "category": "nature",
+   "files": [
+    "assets/icons/fluent3d/crocodile.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Crocodile",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:mosquito": {
+   "category": "nature",
+   "files": [
+    "assets/icons/fluent3d/mosquito.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Mosquito",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:snake": {
+   "category": "nature",
+   "files": [
+    "assets/icons/fluent3d/snake.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Snake",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:monkey": {
+   "category": "nature",
+   "files": [
+    "assets/icons/fluent3d/monkey.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Monkey",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:parrot": {
+   "category": "nature",
+   "files": [
+    "assets/icons/fluent3d/parrot.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Parrot",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:leopard": {
+   "category": "nature",
+   "files": [
+    "assets/icons/fluent3d/leopard.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Leopard",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:tiger": {
+   "category": "nature",
+   "files": [
+    "assets/icons/fluent3d/tiger.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Tiger",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:rainbow": {
+   "category": "nature",
+   "files": [
+    "assets/icons/fluent3d/rainbow.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Rainbow",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:thermometer": {
+   "category": "nature",
+   "files": [
+    "assets/icons/fluent3d/thermometer.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Thermometer",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:fire": {
+   "category": "nature",
+   "files": [
+    "assets/icons/fluent3d/fire.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Fire",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:warning": {
+   "category": "danger",
+   "files": [
+    "assets/icons/fluent3d/warning.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Warning",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:no_entry": {
+   "category": "danger",
+   "files": [
+    "assets/icons/fluent3d/no_entry.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/No entry",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:prohibited": {
+   "category": "danger",
+   "files": [
+    "assets/icons/fluent3d/prohibited.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Prohibited",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:stop_sign": {
+   "category": "danger",
+   "files": [
+    "assets/icons/fluent3d/stop_sign.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Stop sign",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:skull": {
+   "category": "danger",
+   "files": [
+    "assets/icons/fluent3d/skull.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Skull",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:skull_and_crossbones": {
+   "category": "danger",
+   "files": [
+    "assets/icons/fluent3d/skull_and_crossbones.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Skull and crossbones",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:bomb": {
+   "category": "danger",
+   "files": [
+    "assets/icons/fluent3d/bomb.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Bomb",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:collision": {
+   "category": "danger",
+   "files": [
+    "assets/icons/fluent3d/collision.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Collision",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:crossed_swords": {
+   "category": "danger",
+   "files": [
+    "assets/icons/fluent3d/crossed_swords.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Crossed swords",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:dagger": {
+   "category": "danger",
+   "files": [
+    "assets/icons/fluent3d/dagger.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Dagger",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:shield": {
+   "category": "danger",
+   "files": [
+    "assets/icons/fluent3d/shield.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Shield",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:military_helmet": {
+   "category": "danger",
+   "files": [
+    "assets/icons/fluent3d/military_helmet.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Military helmet",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:police_car_light": {
+   "category": "danger",
+   "files": [
+    "assets/icons/fluent3d/police_car_light.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Police car light",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:sos_button": {
+   "category": "danger",
+   "files": [
+    "assets/icons/fluent3d/sos_button.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Sos button",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:radioactive": {
+   "category": "danger",
+   "files": [
+    "assets/icons/fluent3d/radioactive.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Radioactive",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:pirate_flag": {
+   "category": "danger",
+   "files": [
+    "assets/icons/fluent3d/pirate_flag.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Pirate flag",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:chains": {
+   "category": "danger",
+   "files": [
+    "assets/icons/fluent3d/chains.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Chains",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:broken_chain": {
+   "category": "danger",
+   "files": [
+    "assets/icons/fluent3d/broken_chain.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Broken chain",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:locked": {
+   "category": "danger",
+   "files": [
+    "assets/icons/fluent3d/locked.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Locked",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:construction": {
+   "category": "infra",
+   "files": [
+    "assets/icons/fluent3d/construction.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Construction",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:cross_mark": {
+   "category": "danger",
+   "files": [
+    "assets/icons/fluent3d/cross_mark.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Cross mark",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:police_car": {
+   "category": "danger",
+   "files": [
+    "assets/icons/fluent3d/police_car.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Police car",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:ambulance": {
+   "category": "danger",
+   "files": [
+    "assets/icons/fluent3d/ambulance.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Ambulance",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:bridge_at_night": {
+   "category": "infra",
+   "files": [
+    "assets/icons/fluent3d/bridge_at_night.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Bridge at night",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:motorway": {
+   "category": "infra",
+   "files": [
+    "assets/icons/fluent3d/motorway.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Motorway",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:railway_track": {
+   "category": "infra",
+   "files": [
+    "assets/icons/fluent3d/railway_track.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Railway track",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:building_construction": {
+   "category": "infra",
+   "files": [
+    "assets/icons/fluent3d/building_construction.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Building construction",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:electric_plug": {
+   "category": "infra",
+   "files": [
+    "assets/icons/fluent3d/electric_plug.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Electric plug",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:light_bulb": {
+   "category": "infra",
+   "files": [
+    "assets/icons/fluent3d/light_bulb.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Light bulb",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:battery": {
+   "category": "infra",
+   "files": [
+    "assets/icons/fluent3d/battery.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Battery",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:link": {
+   "category": "infra",
+   "files": [
+    "assets/icons/fluent3d/link.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Link",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:hut": {
+   "category": "infra",
+   "files": [
+    "assets/icons/fluent3d/hut.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Hut",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:house": {
+   "category": "infra",
+   "files": [
+    "assets/icons/fluent3d/house.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/House",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:houses": {
+   "category": "infra",
+   "files": [
+    "assets/icons/fluent3d/houses.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Houses",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:derelict_house": {
+   "category": "infra",
+   "files": [
+    "assets/icons/fluent3d/derelict_house.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Derelict house",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:office_building": {
+   "category": "infra",
+   "files": [
+    "assets/icons/fluent3d/office_building.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Office building",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:stadium": {
+   "category": "infra",
+   "files": [
+    "assets/icons/fluent3d/stadium.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Stadium",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:tent": {
+   "category": "infra",
+   "files": [
+    "assets/icons/fluent3d/tent.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Tent",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:camping": {
+   "category": "infra",
+   "files": [
+    "assets/icons/fluent3d/camping.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Camping",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:mountain_railway": {
+   "category": "infra",
+   "files": [
+    "assets/icons/fluent3d/mountain_railway.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Mountain railway",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:vertical_traffic_light": {
+   "category": "infra",
+   "files": [
+    "assets/icons/fluent3d/vertical_traffic_light.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Vertical traffic light",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:ladder": {
+   "category": "infra",
+   "files": [
+    "assets/icons/fluent3d/ladder.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Ladder",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:hammer_and_wrench": {
+   "category": "infra",
+   "files": [
+    "assets/icons/fluent3d/hammer_and_wrench.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Hammer and wrench",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:gear": {
+   "category": "infra",
+   "files": [
+    "assets/icons/fluent3d/gear.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Gear",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:statue_of_liberty": {
+   "category": "landmark",
+   "files": [
+    "assets/icons/fluent3d/statue_of_liberty.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Statue of liberty",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:tokyo_tower": {
+   "category": "landmark",
+   "files": [
+    "assets/icons/fluent3d/tokyo_tower.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Tokyo tower",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:classical_building": {
+   "category": "landmark",
+   "files": [
+    "assets/icons/fluent3d/classical_building.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Classical building",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:castle": {
+   "category": "landmark",
+   "files": [
+    "assets/icons/fluent3d/castle.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Castle",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:japanese_castle": {
+   "category": "landmark",
+   "files": [
+    "assets/icons/fluent3d/japanese_castle.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Japanese castle",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:mosque": {
+   "category": "landmark",
+   "files": [
+    "assets/icons/fluent3d/mosque.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Mosque",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:church": {
+   "category": "landmark",
+   "files": [
+    "assets/icons/fluent3d/church.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Church",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:kaaba": {
+   "category": "landmark",
+   "files": [
+    "assets/icons/fluent3d/kaaba.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Kaaba",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:moai": {
+   "category": "landmark",
+   "files": [
+    "assets/icons/fluent3d/moai.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Moai",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:place_of_worship": {
+   "category": "landmark",
+   "files": [
+    "assets/icons/fluent3d/place_of_worship.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Place of worship",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:scroll": {
+   "category": "docs",
+   "files": [
+    "assets/icons/fluent3d/scroll.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Scroll",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:page_facing_up": {
+   "category": "docs",
+   "files": [
+    "assets/icons/fluent3d/page_facing_up.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Page facing up",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:page_with_curl": {
+   "category": "docs",
+   "files": [
+    "assets/icons/fluent3d/page_with_curl.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Page with curl",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:newspaper": {
+   "category": "docs",
+   "files": [
+    "assets/icons/fluent3d/newspaper.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Newspaper",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:ledger": {
+   "category": "docs",
+   "files": [
+    "assets/icons/fluent3d/ledger.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Ledger",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:clipboard": {
+   "category": "docs",
+   "files": [
+    "assets/icons/fluent3d/clipboard.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Clipboard",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:spiral_calendar": {
+   "category": "docs",
+   "files": [
+    "assets/icons/fluent3d/spiral_calendar.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Spiral calendar",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:calendar": {
+   "category": "docs",
+   "files": [
+    "assets/icons/fluent3d/calendar.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Calendar",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:tear_off_calendar": {
+   "category": "docs",
+   "files": [
+    "assets/icons/fluent3d/tear_off_calendar.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Tear-off calendar",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:alarm_clock": {
+   "category": "docs",
+   "files": [
+    "assets/icons/fluent3d/alarm_clock.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Alarm clock",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:hourglass_not_done": {
+   "category": "docs",
+   "files": [
+    "assets/icons/fluent3d/hourglass_not_done.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Hourglass not done",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:hourglass_done": {
+   "category": "docs",
+   "files": [
+    "assets/icons/fluent3d/hourglass_done.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Hourglass done",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:stopwatch": {
+   "category": "docs",
+   "files": [
+    "assets/icons/fluent3d/stopwatch.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Stopwatch",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:timer_clock": {
+   "category": "docs",
+   "files": [
+    "assets/icons/fluent3d/timer_clock.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Timer clock",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:mantelpiece_clock": {
+   "category": "docs",
+   "files": [
+    "assets/icons/fluent3d/mantelpiece_clock.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Mantelpiece clock",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:handshake": {
+   "category": "docs",
+   "files": [
+    "assets/icons/fluent3d/handshake.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Handshake",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:pen": {
+   "category": "docs",
+   "files": [
+    "assets/icons/fluent3d/pen.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Pen",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:fountain_pen": {
+   "category": "docs",
+   "files": [
+    "assets/icons/fluent3d/fountain_pen.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Fountain pen",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:key": {
+   "category": "docs",
+   "files": [
+    "assets/icons/fluent3d/key.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Key",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:old_key": {
+   "category": "docs",
+   "files": [
+    "assets/icons/fluent3d/old_key.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Old key",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:megaphone": {
+   "category": "docs",
+   "files": [
+    "assets/icons/fluent3d/megaphone.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Megaphone",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:radio": {
+   "category": "docs",
+   "files": [
+    "assets/icons/fluent3d/radio.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Radio",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:television": {
+   "category": "docs",
+   "files": [
+    "assets/icons/fluent3d/television.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Television",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:mobile_phone": {
+   "category": "docs",
+   "files": [
+    "assets/icons/fluent3d/mobile_phone.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Mobile phone",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:compass": {
+   "category": "docs",
+   "files": [
+    "assets/icons/fluent3d/compass.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Compass",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:world_map": {
+   "category": "docs",
+   "files": [
+    "assets/icons/fluent3d/world_map.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/World map",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:globe_showing_americas": {
+   "category": "docs",
+   "files": [
+    "assets/icons/fluent3d/globe_showing_americas.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Globe showing americas",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:globe_showing_europe_africa": {
+   "category": "docs",
+   "files": [
+    "assets/icons/fluent3d/globe_showing_europe_africa.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Globe showing europe-africa",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:globe_showing_asia_australia": {
+   "category": "docs",
+   "files": [
+    "assets/icons/fluent3d/globe_showing_asia_australia.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Globe showing asia-australia",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:round_pushpin": {
+   "category": "docs",
+   "files": [
+    "assets/icons/fluent3d/round_pushpin.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Round pushpin",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:pushpin": {
+   "category": "docs",
+   "files": [
+    "assets/icons/fluent3d/pushpin.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Pushpin",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:triangular_flag": {
+   "category": "docs",
+   "files": [
+    "assets/icons/fluent3d/triangular_flag.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Triangular flag",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:white_flag": {
+   "category": "docs",
+   "files": [
+    "assets/icons/fluent3d/white_flag.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/White flag",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:chequered_flag": {
+   "category": "docs",
+   "files": [
+    "assets/icons/fluent3d/chequered_flag.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Chequered flag",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:crossed_flags": {
+   "category": "docs",
+   "files": [
+    "assets/icons/fluent3d/crossed_flags.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Crossed flags",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:crown": {
+   "category": "docs",
+   "files": [
+    "assets/icons/fluent3d/crown.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Crown",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:trophy": {
+   "category": "docs",
+   "files": [
+    "assets/icons/fluent3d/trophy.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Trophy",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:stop_button": {
+   "category": "docs",
+   "files": [
+    "assets/icons/fluent3d/stop_button.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Stop button",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:check_mark_button": {
+   "category": "docs",
+   "files": [
+    "assets/icons/fluent3d/check_mark_button.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Check mark button",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:magnifying_glass_tilted_left": {
+   "category": "docs",
+   "files": [
+    "assets/icons/fluent3d/magnifying_glass_tilted_left.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Magnifying glass tilted left",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:straight_ruler": {
+   "category": "docs",
+   "files": [
+    "assets/icons/fluent3d/straight_ruler.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Straight ruler",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "fl:fire_engine": {
+   "category": "transport",
+   "files": [
+    "assets/icons/fluent3d/fire_engine.png"
+   ],
+   "source": "Microsoft Fluent Emoji (3D)",
+   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Fire engine",
+   "author": "Microsoft",
+   "license": "MIT",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "as published (256 px 3D render)"
+  },
+  "jet_f86": {
+   "category": "aircraft",
+   "files": [
+    "assets/props3d/jet_f86.png",
+    "assets/props3d/jet_f86_y045.png",
+    "assets/props3d/jet_f86_y090.png"
+   ],
+   "source_url": "https://opengameart.org/content/fighter-jets",
+   "model": "F-86 Sabre (Korean War era, US)",
+   "source": "OpenGameArt (Captain_Ahab_62 YSFlight jet packs)",
+   "author": "Captain_Ahab_62",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "attribution": "Captain_Ahab_62 (OpenGameArt) \u2014 CC0, courtesy credit requested",
+   "bake": "import_cc0.py (recolour to house palette) -> bake_pbr.py + bake_post.py"
+  },
+  "jet_mig15": {
+   "category": "aircraft",
+   "files": [
+    "assets/props3d/jet_mig15.png",
+    "assets/props3d/jet_mig15_y045.png",
+    "assets/props3d/jet_mig15_y090.png"
+   ],
+   "source_url": "https://opengameart.org/content/adversary-aircraft",
+   "model": "MiG-15 (Korean War era, Soviet/Chinese/NK)",
+   "source": "OpenGameArt (Captain_Ahab_62 YSFlight jet packs)",
+   "author": "Captain_Ahab_62",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "attribution": "Captain_Ahab_62 (OpenGameArt) \u2014 CC0, courtesy credit requested",
+   "bake": "import_cc0.py (recolour to house palette) -> bake_pbr.py + bake_post.py"
+  },
+  "rocket": {
+   "category": "aircraft",
+   "files": [
+    "assets/props3d/rocket.png",
+    "assets/props3d/rocket_y045.png",
+    "assets/props3d/rocket_y090.png"
+   ],
+   "source": "NASA 3D Resources",
+   "source_url": "https://github.com/nasa/NASA-3D-Resources/tree/master/3D%20Models/Saturn%20V",
+   "author": "NASA",
+   "license": "NASA media usage guidelines (public domain, no endorsement implied)",
+   "commercial_ok": true,
+   "credit_required": false,
+   "model": "Saturn V",
+   "bake": "import_cc0.py -> bake_pbr.py + bake_post.py"
+  },
+  "airliner": {
+   "category": "aircraft",
+   "files": [
+    "assets/props3d/airliner.png",
+    "assets/props3d/airliner_y045.png",
+    "assets/props3d/airliner_y090.png"
+   ],
+   "model": "twin-engine airliner",
+   "source": "GlobeFlip original (build_aircraft.py)",
+   "source_url": null,
+   "author": "GlobeFlip",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "build_aircraft.py -> bake_pbr.py + bake_post.py (house palette, AgX, key upper-left, contact shadow)"
+  },
+  "bomber_b29": {
+   "category": "aircraft",
+   "files": [
+    "assets/props3d/bomber_b29.png",
+    "assets/props3d/bomber_b29_y045.png",
+    "assets/props3d/bomber_b29_y090.png"
+   ],
+   "model": "B-29 Superfortress style four-engine bomber (Korean War era)",
+   "source": "GlobeFlip original (build_aircraft.py)",
+   "source_url": null,
+   "author": "GlobeFlip",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "build_aircraft.py -> bake_pbr.py + bake_post.py (house palette, AgX, key upper-left, contact shadow)"
+  },
+  "helicopter": {
+   "category": "aircraft",
+   "files": [
+    "assets/props3d/helicopter.png",
+    "assets/props3d/helicopter_y045.png",
+    "assets/props3d/helicopter_y090.png"
+   ],
+   "model": "UH-1 style utility helicopter, olive drab",
+   "source": "GlobeFlip original (build_aircraft.py)",
+   "source_url": null,
+   "author": "GlobeFlip",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "build_aircraft.py -> bake_pbr.py + bake_post.py (house palette, AgX, key upper-left, contact shadow)"
+  },
+  "ballistic_missile": {
+   "category": "military",
+   "files": [
+    "assets/props3d/ballistic_missile.png",
+    "assets/props3d/ballistic_missile_y045.png",
+    "assets/props3d/ballistic_missile_y090.png"
+   ],
+   "model": "Scud/Redstone style ballistic missile on pad",
+   "source": "GlobeFlip original (build_aircraft.py)",
+   "source_url": null,
+   "author": "GlobeFlip",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "build_aircraft.py -> bake_pbr.py + bake_post.py (house palette, AgX, key upper-left, contact shadow)"
+  },
+  "cruise_missile": {
+   "category": "military",
+   "files": [
+    "assets/props3d/cruise_missile.png",
+    "assets/props3d/cruise_missile_y045.png",
+    "assets/props3d/cruise_missile_y090.png"
+   ],
+   "model": "Tomahawk style cruise missile",
+   "source": "GlobeFlip original (build_aircraft.py)",
+   "source_url": null,
+   "author": "GlobeFlip",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "build_aircraft.py -> bake_pbr.py + bake_post.py (house palette, AgX, key upper-left, contact shadow)"
+  },
+  "sailing_ship": {
+   "category": "transport",
+   "files": [
+    "assets/props3d/sailing_ship.png",
+    "assets/props3d/sailing_ship_y045.png",
+    "assets/props3d/sailing_ship_y090.png"
+   ],
+   "source": "kenney",
+   "source_url": "https://kenney.nl/assets/pirate-kit",
+   "author": "Kenney",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "ship-large.glb via bake_pbr.py + bake_post.py (own materials, AgX, key upper-left, contact shadow)"
+  },
+  "knight_medieval": {
+   "category": "period",
+   "files": [
+    "assets/props3d/knight_medieval.png"
+   ],
+   "source": "original",
+   "source_url": "",
+   "author": "GlobeFlip",
+   "license": "original (generated for this engine, same lit low-poly rig as the CC0 bakes)",
+   "commercial_ok": true,
+   "credit_required": false,
+   "note": "Low-poly plate knight, original bake in the house lit style (2026-11-17)."
+  },
+  "king_medieval": {
+   "category": "period",
+   "files": [
+    "assets/props3d/king_medieval.png"
+   ],
+   "source": "original",
+   "source_url": "",
+   "author": "GlobeFlip",
+   "license": "original (generated for this engine, same lit low-poly rig as the CC0 bakes)",
+   "commercial_ok": true,
+   "credit_required": false,
+   "note": "Low-poly crowned king, original bake in the house lit style."
+  },
+  "longbowman": {
+   "category": "period",
+   "files": [
+    "assets/props3d/longbowman.png"
+   ],
+   "source": "original",
+   "source_url": "",
+   "author": "GlobeFlip",
+   "license": "original (generated for this engine, same lit low-poly rig as the CC0 bakes)",
+   "commercial_ok": true,
+   "credit_required": false,
+   "note": "Low-poly longbowman, original bake in the house lit style."
+  },
+  "joan_peasant": {
+   "category": "period",
+   "files": [
+    "assets/illustrated/joan_peasant.png"
+   ],
+   "source": "original",
+   "author": "GlobeFlip",
+   "license": "original (generated for this engine)",
+   "commercial_ok": true,
+   "credit_required": false,
+   "note": "Illustrated character. The bake is not used while this PNG is present."
+  },
+  "joan_mounted": {
+   "category": "period",
+   "files": [
+    "assets/illustrated/joan_mounted.png"
+   ],
+   "source": "original",
+   "source_url": "",
+   "author": "GlobeFlip",
+   "license": "original (generated for this engine, same lit low-poly rig as the CC0 bakes)",
+   "commercial_ok": true,
+   "credit_required": false,
+   "note": "Illustrated character. The bake is not used while this PNG is present."
+  },
+  "cog_ship": {
+   "category": "period",
+   "files": [
+    "assets/props3d/cog_ship.png"
+   ],
+   "source": "original",
+   "source_url": "",
+   "author": "GlobeFlip",
+   "license": "original (generated for this engine, same lit low-poly rig as the CC0 bakes)",
+   "commercial_ok": true,
+   "credit_required": false,
+   "note": "Low-poly medieval cog, original bake in the house lit style."
+  },
+  "whitehouse_simple": {
+   "category": "period",
+   "files": [
+    "assets/props3d/whitehouse_simple.png"
+   ],
+   "source": "original",
+   "source_url": "",
+   "author": "GlobeFlip",
+   "license": "original (generated for this engine, same lit low-poly rig as the CC0 bakes)",
+   "commercial_ok": true,
+   "credit_required": false,
+   "note": "Low-poly portico house, original bake in the house lit style."
+  },
+  "easel_chair": {
+   "category": "period",
+   "files": [
+    "assets/props3d/easel_chair.png"
+   ],
+   "source": "original",
+   "source_url": "",
+   "author": "GlobeFlip",
+   "license": "original (generated for this engine, same lit low-poly rig as the CC0 bakes)",
+   "commercial_ok": true,
+   "credit_required": false,
+   "note": "Low-poly easel and chair, original bake, no person."
+  },
+  "king_map": {
+   "category": "period",
+   "files": [
+    "assets/props3d/king_map.png"
+   ],
+   "source": "original",
+   "author": "GlobeFlip",
+   "license": "original (generated for this engine)",
+   "commercial_ok": true,
+   "credit_required": false,
+   "note": "Big-head map king, original low-poly, lit like the house figures."
+  },
+  "crown_blue": {
+   "category": "period",
+   "files": [
+    "assets/props3d/crown_blue.png"
+   ],
+   "source": "original",
+   "author": "GlobeFlip",
+   "license": "original (generated for this engine)",
+   "commercial_ok": true,
+   "credit_required": false,
+   "note": "Big-head crowned figure in blue, original low-poly."
+  },
+  "knight_map": {
+   "category": "period",
+   "files": [
+    "assets/props3d/knight_map.png"
+   ],
+   "source": "original",
+   "author": "GlobeFlip",
+   "license": "original (generated for this engine)",
+   "commercial_ok": true,
+   "credit_required": false,
+   "note": "Chunky map knight, original low-poly."
+  },
+  "joan_map": {
+   "category": "period",
+   "files": [
+    "assets/props3d/joan_map.png"
+   ],
+   "source": "original",
+   "author": "GlobeFlip",
+   "license": "original (generated for this engine)",
+   "commercial_ok": true,
+   "credit_required": false,
+   "note": "Big-head map figure in a plain dress, original, not a portrait."
+  },
+  "king_england": {
+   "category": "period",
+   "files": [
+    "assets/illustrated/king_england.png"
+   ],
+   "source": "original",
+   "author": "GlobeFlip",
+   "license": "original (generated for this engine)",
+   "commercial_ok": true,
+   "credit_required": false,
+   "note": "Illustrated character. The bake is not used while this PNG is present."
+  },
+  "king_france": {
+   "category": "period",
+   "files": [
+    "assets/illustrated/king_france.png"
+   ],
+   "source": "original",
+   "author": "GlobeFlip",
+   "license": "original (generated for this engine)",
+   "commercial_ok": true,
+   "credit_required": false,
+   "note": "Illustrated character. The bake is not used while this PNG is present."
+  },
+  "knight_banner": {
+   "category": "period",
+   "files": [
+    "assets/illustrated/knight_banner.png"
+   ],
+   "source": "original",
+   "author": "GlobeFlip",
+   "license": "original (generated for this engine)",
+   "commercial_ok": true,
+   "credit_required": false,
+   "note": "Illustrated character. The bake is not used while this PNG is present."
+  },
+  "joan_armor": {
+   "category": "period",
+   "files": [
+    "assets/illustrated/joan_armor.png"
+   ],
+   "source": "original",
+   "author": "GlobeFlip",
+   "license": "original (generated for this engine)",
+   "commercial_ok": true,
+   "credit_required": false,
+   "note": "Illustrated character. The bake is not used while this PNG is present."
+  },
+  "archer": {
+   "category": "period",
+   "files": [
+    "assets/illustrated/archer.png"
+   ],
+   "source": "original",
+   "author": "GlobeFlip",
+   "license": "original (generated for this engine)",
+   "commercial_ok": true,
+   "credit_required": false,
+   "note": "Illustrated character. The bake is not used while this PNG is present."
+  },
+  "judge": {
+   "category": "period",
+   "files": [
+    "assets/illustrated/judge.png"
+   ],
+   "source": "original",
+   "author": "GlobeFlip",
+   "license": "original (generated for this engine)",
+   "commercial_ok": true,
+   "credit_required": false,
+   "note": "Illustrated character. The bake is not used while this PNG is present."
+  },
+  "dingo": {
+   "category": "animal",
+   "files": [
+    "assets/props3d/dingo.png"
+   ],
+   "source": "original",
+   "author": "GlobeFlip",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "build_fauna.py mesh, bake_pbr.py Cycles AgX, key upper-left, contact shadow. standing dingo, long snout, pointed ears, bushy tail"
+  },
+  "dingo_run": {
+   "category": "animal",
+   "files": [
+    "assets/props3d/dingo_run.png"
+   ],
+   "source": "original",
+   "author": "GlobeFlip",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "build_fauna.py mesh, bake_pbr.py Cycles AgX. the same dingo reaching forward"
+  },
+  "sheep": {
+   "category": "animal",
+   "files": [
+    "assets/props3d/sheep.png"
+   ],
+   "source": "original",
+   "author": "GlobeFlip",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "build_fauna.py mesh, bake_pbr.py Cycles AgX, key upper-left, contact shadow"
+  },
+  "kangaroo": {
+   "category": "animal",
+   "files": [
+    "assets/props3d/kangaroo.png"
+   ],
+   "source": "original",
+   "author": "GlobeFlip",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "build_fauna.py mesh, bake_pbr.py Cycles AgX, key upper-left, contact shadow"
+  },
+  "galleon": {
+   "category": "ship",
+   "files": [
+    "assets/props3d/galleon.png"
+   ],
+   "source": "original",
+   "author": "GlobeFlip",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "build_fauna.py mesh, bake_pbr.py Cycles AgX, key upper-left, contact shadow"
+  },
+  "hand": {
+   "category": "person",
+   "files": [
+    "assets/props3d/hand_loupe.png"
+   ],
+   "source": "original",
+   "author": "GlobeFlip",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "build_fauna.py mesh, bake_pbr.py Cycles AgX, key upper-left, contact shadow. right hand for the loupe handle",
+   "note": "Dingo-fence loupe hand (build_fauna.py writes hand.png; renamed on merge because the flight branch's marks.hand_sprite owns assets/props3d/hand.png)."
+  },
+  "treadmill": {
+   "category": "object",
+   "files": [
+    "assets/props3d/treadmill.png"
+   ],
+   "source": "original",
+   "author": "GlobeFlip",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "build_fauna.py mesh, bake_pbr.py Cycles AgX, key upper-left, contact shadow. running deck"
+  },
+  "settler": {
+   "category": "person",
+   "files": [
+    "assets/props3d/settler.png"
+   ],
+   "source": "original",
+   "author": "GlobeFlip",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "build_fauna.py mesh, bake_pbr.py Cycles AgX, key upper-left, contact shadow. tricorn and coat"
+  },
+  "trap": {
+   "category": "object",
+   "files": [
+    "assets/props3d/trap.png"
+   ],
+   "source": "original",
+   "author": "GlobeFlip",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "build_fauna.py mesh, bake_pbr.py Cycles AgX, key upper-left, contact shadow. jaw trap"
+  }
+ }
+}

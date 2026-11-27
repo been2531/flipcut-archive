@@ -1,0 +1,2500 @@
+{
+  "schema": "flipcut.geoglobetales_presets/1.0",
+  "generator": "flipcut/timelapse/ggt_learning/extract_ggt_presets.py",
+  "sources": {
+    "catalog_168": "flipcut/research/ggt_recent_analysis/meta_all168_full.json",
+    "precision_raw_2": "flipcut/research/ggt_precision/raw/",
+    "local_ref_mp4s_measured": 4,
+    "refs_metrics_json": "flipcut/timelapse/ggt_learning/inputs/refs_metrics_summary.json",
+    "playlist_presets_json": "flipcut/timelapse/ggt_learning/inputs/playlist_presets.json",
+    "channel": {
+      "name": "coggnize",
+      "url": "https://www.youtube.com/@Coggnize",
+      "n": 4
+    }
+  },
+  "catalog_168_summary": {
+    "total_episodes": 168,
+    "date_range": [
+      "2023-11-20",
+      "2026-11-12"
+    ],
+    "all_168": {
+      "count": 168,
+      "duration_s": {
+        "n": 168,
+        "min": 30.0,
+        "p10": 55.2,
+        "p25": 60.0,
+        "median": 60.0,
+        "p75": 76.0,
+        "p90": 93.0,
+        "max": 114.0
+      },
+      "views": {
+        "n": 168,
+        "min": 254779.0,
+        "p10": 1091269.8,
+        "p25": 2069345.25,
+        "median": 5879916.5,
+        "p75": 14443755.5,
+        "p90": 24309696.5,
+        "max": 61188862.0
+      },
+      "exact_60s_count": 87
+    },
+    "pre_2025_10_era": {
+      "count": 112,
+      "duration_s": {
+        "n": 112,
+        "min": 30.0,
+        "p10": 33.1,
+        "p25": 60.0,
+        "median": 60.0,
+        "p75": 60.0,
+        "p90": 60.0,
+        "max": 103.0
+      },
+      "views": {
+        "n": 112,
+        "min": 254779.0,
+        "p10": 1009347.9,
+        "p25": 1809194.75,
+        "median": 6292927.5,
+        "p75": 14686945.75,
+        "p90": 23448675.1,
+        "max": 61188862.0
+      },
+      "exact_60s_count": 87
+    },
+    "post_2025_10_era": {
+      "count": 56,
+      "duration_s": {
+        "n": 56,
+        "min": 41.0,
+        "p10": 67.0,
+        "p25": 73.0,
+        "median": 81.0,
+        "p75": 93.25,
+        "p90": 101.0,
+        "max": 114.0
+      },
+      "views": {
+        "n": 56,
+        "min": 450240.0,
+        "p10": 1435727.0,
+        "p25": 2568023.75,
+        "median": 4617121.0,
+        "p75": 12722251.75,
+        "p90": 24516585.5,
+        "max": 34988796.0
+      },
+      "exact_60s_count": 0
+    },
+    "by_theme_proxy": {
+      "biblical": {
+        "count": 0,
+        "duration_s": null,
+        "views": null,
+        "exact_60s_count": 0
+      },
+      "historical_war": {
+        "count": 27,
+        "duration_s": {
+          "n": 27,
+          "min": 34.0,
+          "p10": 60.0,
+          "p25": 60.0,
+          "median": 63.0,
+          "p75": 90.5,
+          "p90": 101.0,
+          "max": 107.0
+        },
+        "views": {
+          "n": 27,
+          "min": 898872.0,
+          "p10": 1218216.6,
+          "p25": 1857861.5,
+          "median": 4540022.0,
+          "p75": 8934580.5,
+          "p90": 17237964.8,
+          "max": 27185217.0
+        },
+        "exact_60s_count": 11
+      },
+      "modern_geo": {
+        "count": 141,
+        "duration_s": {
+          "n": 141,
+          "min": 30.0,
+          "p10": 51.0,
+          "p25": 60.0,
+          "median": 60.0,
+          "p75": 73.0,
+          "p90": 86.0,
+          "max": 114.0
+        },
+        "views": {
+          "n": 141,
+          "min": 254779.0,
+          "p10": 1056176.0,
+          "p25": 2125065.0,
+          "median": 6484243.0,
+          "p75": 14839549.0,
+          "p90": 28275002.0,
+          "max": 61188862.0
+        },
+        "exact_60s_count": 76
+      }
+    },
+    "title_patterns": {
+      "difference": {
+        "count": 8,
+        "views": {
+          "n": 8,
+          "min": 2408159.0,
+          "p10": 2589965.8,
+          "p25": 2899675.0,
+          "median": 14921753.5,
+          "p75": 18323098.0,
+          "p90": 24009448.3,
+          "max": 29052935.0
+        },
+        "duration_s": {
+          "n": 8,
+          "min": 60.0,
+          "p10": 60.0,
+          "p25": 69.75,
+          "median": 78.5,
+          "p75": 89.0,
+          "p90": 102.8,
+          "max": 114.0
+        }
+      },
+      "vs": {
+        "count": 15,
+        "views": {
+          "n": 15,
+          "min": 1052356.0,
+          "p10": 1259258.8,
+          "p25": 2545104.0,
+          "median": 3906518.0,
+          "p75": 9088351.0,
+          "p90": 12989592.6,
+          "max": 16304230.0
+        },
+        "duration_s": {
+          "n": 15,
+          "min": 31.0,
+          "p10": 60.0,
+          "p25": 63.5,
+          "median": 80.0,
+          "p75": 98.0,
+          "p90": 102.6,
+          "max": 114.0
+        }
+      },
+      "why_start": {
+        "count": 58,
+        "views": {
+          "n": 58,
+          "min": 888046.0,
+          "p10": 1689035.5,
+          "p25": 2496815.5,
+          "median": 4945641.5,
+          "p75": 14761439.75,
+          "p90": 28916861.9,
+          "max": 34988796.0
+        },
+        "duration_s": {
+          "n": 58,
+          "min": 30.0,
+          "p10": 60.0,
+          "p25": 60.0,
+          "median": 62.0,
+          "p75": 81.0,
+          "p90": 91.3,
+          "max": 102.0
+        }
+      },
+      "how_start": {
+        "count": 13,
+        "views": {
+          "n": 13,
+          "min": 565808.0,
+          "p10": 1130882.4,
+          "p25": 1229991.0,
+          "median": 1824859.0,
+          "p75": 8380485.0,
+          "p90": 13430511.2,
+          "max": 18638567.0
+        },
+        "duration_s": {
+          "n": 13,
+          "min": 30.0,
+          "p10": 32.2,
+          "p25": 42.0,
+          "median": 63.0,
+          "p75": 81.0,
+          "p90": 100.4,
+          "max": 107.0
+        }
+      },
+      "superlative": {
+        "count": 22,
+        "views": {
+          "n": 22,
+          "min": 668719.0,
+          "p10": 1018914.2,
+          "p25": 3683277.0,
+          "median": 11994983.0,
+          "p75": 21631636.0,
+          "p90": 34653714.7,
+          "max": 61188862.0
+        },
+        "duration_s": {
+          "n": 22,
+          "min": 32.0,
+          "p10": 60.0,
+          "p25": 60.0,
+          "median": 60.0,
+          "p75": 81.0,
+          "p90": 95.8,
+          "max": 103.0
+        }
+      },
+      "has_number": {
+        "count": 43,
+        "views": {
+          "n": 43,
+          "min": 254779.0,
+          "p10": 1131046.2,
+          "p25": 2494366.5,
+          "median": 6101612.0,
+          "p75": 15357205.5,
+          "p90": 28679391.4,
+          "max": 61188862.0
+        },
+        "duration_s": {
+          "n": 43,
+          "min": 32.0,
+          "p10": 60.0,
+          "p25": 60.0,
+          "median": 60.0,
+          "p75": 84.0,
+          "p90": 98.0,
+          "max": 103.0
+        }
+      }
+    }
+  },
+  "precision_720p_2vid_summary": {
+    "aud_uk": {
+      "dur_s": 83.55,
+      "loudness": {
+        "mean_db": -26.2,
+        "p95_db": -11.8,
+        "p5_db": -45.9,
+        "floor_db": -45.9
+      },
+      "n_silence_runs": 30,
+      "onsets_per_s": null
+    },
+    "aud_darien": {
+      "dur_s": 60.29,
+      "loudness": {
+        "mean_db": -25.5,
+        "p95_db": -12.5,
+        "p5_db": -42.6,
+        "floor_db": -42.6
+      },
+      "n_silence_runs": 19,
+      "onsets_per_s": null
+    },
+    "uk_whisper2": {
+      "dur_s": 83.55,
+      "segments": 25,
+      "words": 0,
+      "overall_wpm": 0.0
+    },
+    "darien_whisper": {
+      "dur_s": 60.29,
+      "segments": 13,
+      "words": 0,
+      "overall_wpm": 0.0
+    }
+  },
+  "refs_metrics_summary": {
+    "ggt_medians_n22": {
+      "cam_moves_per_10s": 3.015,
+      "moving_frac": 0.842,
+      "zoom_pct_s_median": 7.395,
+      "pan_h_s_median": 0.087,
+      "longest_no_camera_s": 2.0,
+      "longest_no_graphic_s": 1.5,
+      "entrances_per_10s": 2.605,
+      "mark_share_approx": 0.315,
+      "median_offset_ms": -109.5,
+      "fast_frac": 0.688,
+      "fast_moves_per_10s": 3.25,
+      "entr_in_fast_share": 0.599,
+      "entr_in_fast_vs_chance": 0.96,
+      "settle_delay_ms": 591.0,
+      "pan_follow_per_min": 4.72,
+      "glide_zoom_med": 15.61,
+      "glide_pan_med": 0.14,
+      "glide_dur_med": 1.33,
+      "hold_zoom_med": 0.265,
+      "hold_ratio_p90": 1.027,
+      "hold_ratio_max": 1.052,
+      "hold_no_entrance_s": 2.83,
+      "n": 22
+    },
+    "thresholds": {
+      "entrance_min_per_10s": 2.605,
+      "glide_zoom_min_pct_s": 9.37,
+      "glide_pan_min_h_s": 0.084,
+      "hold_zoom_ratio_max": 1.22,
+      "hold_breath_target": 1.12,
+      "glide_min_s": 0.55,
+      "glide_target_s": [
+        0.75,
+        1.85
+      ],
+      "hold_no_entrance_max_s": 2.83,
+      "sync_tol_ms": 80,
+      "sync_share_min": 0.7,
+      "snap_lead_ms": 40,
+      "info": {
+        "cam_still_max_s": 2.0,
+        "gfx_still_max_s": 1.5,
+        "moving_frac_min": 0.758,
+        "zoom_all_frames_median": 7.395,
+        "pan_all_frames_median": 0.087,
+        "hold_zoom_med": 0.265,
+        "hold_ratio_p90_ref": 1.027,
+        "glide_dur_med": 1.33
+      },
+      "gfx_still_max_s": 2.83,
+      "spec": "/workspace/research/ggt_refs/GGT_UNIFIED_SPEC.md",
+      "source": "medians of group ggt (GeoGlobeTales refs), recomputed by refmeasure.py; t901u copy-first bar; speed gate = 0.6 x median (round 2)"
+    }
+  },
+  "measured_mp4s_overall": {
+    "n": 4,
+    "duration_s": {
+      "n": 4,
+      "min": 35.48,
+      "p10": 40.145,
+      "p25": 47.1425,
+      "median": 58.88,
+      "p75": 68.29,
+      "p90": 71.098,
+      "max": 72.97
+    },
+    "n_truncated_downloads": 0,
+    "hook_0_3s": {
+      "burst_count": {
+        "n": 4,
+        "min": 12.0,
+        "p10": 12.9,
+        "p25": 14.25,
+        "median": 15.0,
+        "p75": 15.0,
+        "p90": 15.0,
+        "max": 15.0
+      },
+      "caption_present_rate": 1.0,
+      "max_zoom_pct_s": {
+        "n": 4,
+        "min": 61.11,
+        "p10": 67.326,
+        "p25": 76.65,
+        "median": 98.055,
+        "p75": 175.89,
+        "p90": 286.788,
+        "max": 360.72
+      },
+      "max_pan_h_s": {
+        "n": 4,
+        "min": 0.3142,
+        "p10": 0.3366,
+        "p25": 0.3701,
+        "median": 0.463,
+        "p75": 0.8297,
+        "p90": 1.3563,
+        "max": 1.7074
+      }
+    },
+    "tempo_and_camera": {
+      "cut_interval_median_s": {
+        "n": 4,
+        "min": 0.5,
+        "p10": 0.5,
+        "p25": 0.5,
+        "median": 0.75,
+        "p75": 1.0,
+        "p90": 1.0,
+        "max": 1.0
+      },
+      "burst_interval_median_s": {
+        "n": 4,
+        "min": 0.5,
+        "p10": 0.5,
+        "p25": 0.5,
+        "median": 0.5,
+        "p75": 0.5,
+        "p90": 0.5,
+        "max": 0.5
+      },
+      "moving_frac": {
+        "n": 4,
+        "min": 0.6244,
+        "p10": 0.7112,
+        "p25": 0.8415,
+        "median": 0.9366,
+        "p75": 0.9601,
+        "p90": 0.9615,
+        "max": 0.9624
+      },
+      "zoom_pct_s_median": {
+        "n": 4,
+        "min": 0.94,
+        "p10": 1.753,
+        "p25": 2.9725,
+        "median": 3.665,
+        "p75": 3.6875,
+        "p90": 3.701,
+        "max": 3.71
+      },
+      "zoom_pct_s_p90": {
+        "n": 4,
+        "min": 14.46,
+        "p10": 14.772,
+        "p25": 15.24,
+        "median": 19.435,
+        "p75": 24.78,
+        "p90": 27.318,
+        "max": 29.01
+      },
+      "pan_h_s_median": {
+        "n": 4,
+        "min": 0.0356,
+        "p10": 0.0363,
+        "p25": 0.0373,
+        "median": 0.0433,
+        "p75": 0.0509,
+        "p90": 0.0546,
+        "max": 0.0571
+      },
+      "pan_h_s_p90": {
+        "n": 4,
+        "min": 0.0708,
+        "p10": 0.0757,
+        "p25": 0.083,
+        "median": 0.1068,
+        "p75": 0.1287,
+        "p90": 0.1327,
+        "max": 0.1354
+      },
+      "hold_median_s": {
+        "n": 4,
+        "min": 0.5,
+        "p10": 0.5,
+        "p25": 0.5,
+        "median": 0.75,
+        "p75": 1.125,
+        "p90": 1.35,
+        "max": 1.5
+      },
+      "hold_max_s": {
+        "n": 4,
+        "min": 0.5,
+        "p10": 0.65,
+        "p25": 0.875,
+        "median": 1.25,
+        "p75": 1.75,
+        "p90": 2.2,
+        "max": 2.5
+      },
+      "glide_median_s": {
+        "n": 4,
+        "min": 0.5,
+        "p10": 0.53,
+        "p25": 0.575,
+        "median": 0.9,
+        "p75": 1.375,
+        "p90": 1.69,
+        "max": 1.9
+      },
+      "glide_p90_s": {
+        "n": 4,
+        "min": 1.15,
+        "p10": 1.255,
+        "p25": 1.4125,
+        "median": 1.75,
+        "p75": 2.275,
+        "p90": 2.77,
+        "max": 3.1
+      },
+      "glide_max_s": {
+        "n": 4,
+        "min": 1.5,
+        "p10": 1.5,
+        "p25": 1.5,
+        "median": 2.25,
+        "p75": 3.125,
+        "p90": 3.35,
+        "max": 3.5
+      },
+      "easing_front_to_back_ratio": {
+        "n": 4,
+        "min": 0.87,
+        "p10": 0.9171,
+        "p25": 0.9877,
+        "median": 1.1105,
+        "p75": 1.218,
+        "p90": 1.2612,
+        "max": 1.29
+      }
+    },
+    "palette": {
+      "ocean_frac_median": {
+        "n": 4,
+        "min": 0.2386,
+        "p10": 0.2695,
+        "p25": 0.3159,
+        "median": 0.4316,
+        "p75": 0.53,
+        "p90": 0.5453,
+        "max": 0.5554
+      },
+      "land_frac_median": {
+        "n": 4,
+        "min": 0.1632,
+        "p10": 0.1926,
+        "p25": 0.2368,
+        "median": 0.3409,
+        "p75": 0.4475,
+        "p90": 0.4961,
+        "max": 0.5285
+      },
+      "sat_hi_frac_median": {
+        "n": 4,
+        "min": 0.1118,
+        "p10": 0.1326,
+        "p25": 0.1637,
+        "median": 0.2663,
+        "p75": 0.3772,
+        "p90": 0.4232,
+        "max": 0.4539
+      },
+      "red_accent_frac_median": {
+        "n": 4,
+        "min": 0.001,
+        "p10": 0.0098,
+        "p25": 0.0229,
+        "median": 0.0427,
+        "p75": 0.095,
+        "p90": 0.1666,
+        "max": 0.2144
+      },
+      "yellow_accent_frac_median": {
+        "n": 4,
+        "min": 0.0003,
+        "p10": 0.0011,
+        "p25": 0.0023,
+        "median": 0.0129,
+        "p75": 0.0515,
+        "p90": 0.1034,
+        "max": 0.138
+      },
+      "sample_ocean_hexes": [
+        "#0f3c4b",
+        "#245c6a",
+        "#09364a",
+        "#021524"
+      ],
+      "sample_land_hexes": [
+        "#535937",
+        "#7c7046",
+        "#9d9019",
+        "#6d6951"
+      ]
+    },
+    "composition": {
+      "top_header_ink_median": {
+        "n": 4,
+        "min": 0.0014,
+        "p10": 0.0085,
+        "p25": 0.0191,
+        "median": 0.0261,
+        "p75": 0.0276,
+        "p90": 0.0286,
+        "max": 0.0292
+      },
+      "caption_band_ink_median": {
+        "n": 4,
+        "min": 0.0181,
+        "p10": 0.0186,
+        "p25": 0.0193,
+        "median": 0.0208,
+        "p75": 0.0363,
+        "p90": 0.0625,
+        "max": 0.0799
+      },
+      "bottom_margin_ink_median": {
+        "n": 4,
+        "min": 0.0,
+        "p10": 0.0,
+        "p25": 0.0,
+        "median": 0.0,
+        "p75": 0.0002,
+        "p90": 0.0006,
+        "max": 0.0008
+      },
+      "map_label_proxy_median": {
+        "n": 4,
+        "min": 3.0,
+        "p10": 3.9,
+        "p25": 5.25,
+        "median": 7.75,
+        "p75": 9.5,
+        "p90": 9.5,
+        "max": 9.5
+      },
+      "map_label_proxy_p90": {
+        "n": 4,
+        "min": 14.0,
+        "p10": 14.0,
+        "p25": 14.0,
+        "median": 14.2,
+        "p75": 14.85,
+        "p90": 15.66,
+        "max": 16.2
+      },
+      "map_label_proxy_max": {
+        "n": 4,
+        "min": 17.0,
+        "p10": 17.6,
+        "p25": 18.5,
+        "median": 20.0,
+        "p75": 21.5,
+        "p90": 22.4,
+        "max": 23.0
+      }
+    },
+    "audio": {
+      "rms_mean_db": {
+        "n": 4,
+        "min": -27.68,
+        "p10": -26.156,
+        "p25": -23.87,
+        "median": -21.725,
+        "p75": -20.8125,
+        "p90": -20.745,
+        "max": -20.7
+      },
+      "rms_p95_db": {
+        "n": 4,
+        "min": -17.64,
+        "p10": -16.785,
+        "p25": -15.5025,
+        "median": -13.995,
+        "p75": -13.1575,
+        "p90": -13.081,
+        "max": -13.03
+      },
+      "speech_band_p5_db": {
+        "n": 4,
+        "min": -70.7,
+        "p10": -70.274,
+        "p25": -69.635,
+        "median": -68.52,
+        "p75": -67.5875,
+        "p90": -67.277,
+        "max": -67.07
+      },
+      "speech_active_frac": {
+        "n": 4,
+        "min": 0.8186,
+        "p10": 0.8536,
+        "p25": 0.9061,
+        "median": 0.9443,
+        "p75": 0.9535,
+        "p90": 0.9539,
+        "max": 0.9542
+      },
+      "pause_median_ms": {
+        "n": 4,
+        "min": 210.0,
+        "p10": 213.0,
+        "p25": 217.5,
+        "median": 245.0,
+        "p75": 275.0,
+        "p90": 284.0,
+        "max": 290.0
+      },
+      "pause_max_ms": {
+        "n": 4,
+        "min": 230.0,
+        "p10": 263.0,
+        "p25": 312.5,
+        "median": 415.0,
+        "p75": 500.0,
+        "p90": 518.0,
+        "max": 530.0
+      },
+      "onsets_per_s": {
+        "n": 4,
+        "min": 1.153,
+        "p10": 1.198,
+        "p25": 1.2655,
+        "median": 1.3845,
+        "p75": 1.4962,
+        "p90": 1.5507,
+        "max": 1.587
+      }
+    }
+  },
+  "playlists": {
+    "biblical": {
+      "label": "Bible — five empires / places & journeys",
+      "ko": "성경·5대 제국 / 지명·경로",
+      "ggt_analog_sample": {
+        "n": 0,
+        "note": "GeoGlobeTales 168편 카탈로그에 성경 소재 0편 — 리듬/카메라/자막 규격은 GGT 전체 중앙값·범위에서 상속하고, 색감·연대 레일·지리 DB는 playlist_presets.json을 사용."
+      },
+      "recommended_ranges": {
+        "duration_s_range": [
+          55,
+          85
+        ],
+        "post_2025_10_ggt_duration_p10_p90": [
+          67.0,
+          101.0
+        ],
+        "target_wpm_range": [
+          175,
+          210
+        ],
+        "caption_band_y_pct_range": [
+          70.0,
+          76.0
+        ],
+        "caption_font_px_1080_range": [
+          40,
+          66
+        ],
+        "beat_duration_s_range": [
+          2.5,
+          4.5
+        ],
+        "max_still_hold_s": 2.0,
+        "min_hold_s": 0.45,
+        "max_concurrent_map_labels": 4,
+        "hook_0_3s_min_bursts": 2,
+        "bgm_bed_default": false,
+        "terrain_basemap_mode": "dem_hillshade_plus_chaikin_borders"
+      },
+      "visual_and_geo_from_playlist_presets": {
+        "map_plate": {
+          "name": "warm_sand_teal_satellite (bible_empires.grade)",
+          "base": "NASA Blue Marble z8 crop (plate_crop) + land_mask",
+          "grading": {
+            "luminance_gamma": 0.8,
+            "unsharp_amount": 0.6,
+            "unsharp_blur_px": 9,
+            "land_tint": {
+              "r": [
+                0.85,
+                0.14
+              ],
+              "g": [
+                0.8,
+                0.13
+              ],
+              "b": [
+                0.68,
+                0.1
+              ],
+              "note": "warm sand — y = L*k + c, L은 0.8 감마 휘도"
+            },
+            "sea_tint": {
+              "r": [
+                0.35,
+                0.09
+              ],
+              "g": [
+                0.55,
+                0.17
+              ],
+              "b": [
+                0.75,
+                0.25
+              ],
+              "note": "deep teal — 육지와 채도 대비를 만들어 제국 채움색이 뜨게 한다"
+            },
+            "vignette": {
+              "amount": 0.12,
+              "power": 2.2,
+              "radius_x": 0.82,
+              "clip": [
+                0.78,
+                1.0
+              ]
+            },
+            "grain_sigma": 0.004,
+            "daylight": "5500K 중립, 그림자 청색 없음"
+          },
+          "grading_alternatives": {
+            "docu_muted": {
+              "impl": "docu_sheet.plate",
+              "desaturation": 0.34,
+              "relief_amount": 0.7,
+              "relief_blur_px": 11,
+              "relief_clip": [
+                0.45,
+                1.95
+              ],
+              "contrast": 1.16,
+              "black_point": 0.455,
+              "land_tint": [
+                1.03,
+                1.0,
+                0.95
+              ],
+              "sea_tint": [
+                0.94,
+                0.99,
+                1.02
+              ],
+              "water_slate_mix": 0.55,
+              "water_floor": 0.04,
+              "s_curve_mix": 0.34,
+              "vignette": {
+                "amount": 0.26,
+                "radius": [
+                  1.55,
+                  1.25
+                ],
+                "start": 0.34,
+                "power": 1.7,
+                "clip": [
+                  0.55,
+                  1.0
+                ]
+              }
+            },
+            "illustrated_sand": {
+              "impl": "modules/basemap_style.paint_sand",
+              "land_rgb": [
+                211,
+                189,
+                143
+              ],
+              "sea_rgb": [
+                58,
+                108,
+                152
+              ],
+              "relief": 0.3,
+              "hillshade": 0.55,
+              "dune_lip": 0.14,
+              "tooth": 0.028,
+              "vignette": 0.22,
+              "grain": 0.075
+            },
+            "parchment": {
+              "impl": "modules/basemap_style.paint_parchment",
+              "land_rgb": [
+                157,
+                149,
+                115
+              ],
+              "sea_rgb": [
+                93,
+                125,
+                127
+              ]
+            }
+          },
+          "overlays": {
+            "modern_borders": {
+              "style": "dotted",
+              "dash": [
+                9,
+                7
+              ],
+              "light_rgba": [
+                238,
+                244,
+                250,
+                40
+              ],
+              "dark_rgba": [
+                0,
+                0,
+                0,
+                24
+              ],
+              "dark_offset_px": 1.0,
+              "width_px": 1.3,
+              "alpha_pct": 15
+            },
+            "coastline": {
+              "style": "hairline",
+              "rgba": [
+                236,
+                232,
+                214,
+                92
+              ],
+              "width_px": 0.9
+            },
+            "territory": {
+              "fill_alpha": 152,
+              "relief_preserve": "multiply wash",
+              "inner_edge_shade": true,
+              "border": {
+                "underline_2x": [
+                  8,
+                  10,
+                  14,
+                  150
+                ],
+                "hairline": [
+                  251,
+                  244,
+                  231,
+                  235
+                ],
+                "width_px": 1.8,
+                "super_sample": 2,
+                "smoothing": "Chaikin 2회"
+              }
+            },
+            "city_banner": {
+              "style": "dark_slate pill",
+              "bg_rgba": [
+                18,
+                22,
+                28,
+                216
+              ],
+              "faction_stripe_px": 6,
+              "accent": "empire colour",
+              "leader_line": true,
+              "pointer": "triangle",
+              "capital_mark": "star",
+              "church_mark": "cross"
+            },
+            "route_arrow": {
+              "style": "tapered campaign vector",
+              "tail_scale": 0.72,
+              "head_scale": 2.05,
+              "glow": {
+                "colour": "#F0BF64",
+                "alpha": 0.35,
+                "blur_px": 8
+              },
+              "chevrons": false,
+              "dash_option": "점선 항로(해로)"
+            },
+            "pin": {
+              "style": "thin ring",
+              "ring_rgba": [
+                240,
+                191,
+                100,
+                235
+              ],
+              "core_rgba": [
+                251,
+                244,
+                231,
+                255
+              ],
+              "label_font": "Cinzel",
+              "tracking": 0.19,
+              "box": false
+            },
+            "labels": {
+              "state_name": {
+                "font": "Cinzel Bold",
+                "case": "upper",
+                "tracking": 0.12,
+                "colour": "#FBF4E7"
+              },
+              "sea_name": {
+                "font": "PlayfairDisplay Italic",
+                "alpha": 0.62,
+                "tracking": 0.22
+              }
+            },
+            "grain_overlay": {
+              "opacity": 0.05,
+              "scale": 1.0
+            }
+          }
+        },
+        "palette": {
+          "base": {
+            "cream": "#FBF4E7",
+            "ink": "#11141A",
+            "ink_soft": "#2B3039",
+            "shadow": "#030509",
+            "gold": "#F0BF64"
+          },
+          "empires": {
+            "egypt": "#34847A",
+            "israel": "#6C883A",
+            "judah": "#BE8A38",
+            "assyria": "#566270",
+            "babylon": "#384A88",
+            "persia": "#683658",
+            "rome": "#7A483E",
+            "macedon": "#4E6A8A"
+          },
+          "civ_accent_pairs": {
+            "assyria": [
+              "#56687C",
+              "#98C2E8"
+            ],
+            "babylon": [
+              "#364A8C",
+              "#7EAAF8"
+            ],
+            "persia": [
+              "#682E50",
+              "#802E4E"
+            ],
+            "rome": [
+              "#70423A",
+              "#AC5E4E"
+            ]
+          },
+          "unit_accent": {
+            "army": "#7A483E",
+            "people": "#9A7A4A",
+            "apostle": "#F0BF64",
+            "merchant": "#8A6A3A"
+          },
+          "treaty_or_modern_line": "#EEF4FA"
+        },
+        "geo_primary": {
+          "id": "cliopatria",
+          "path": "data/cliopatria/cliopatria_polities_only_v021.geojson",
+          "licence": "CC BY 4.0",
+          "commercial_ok": true,
+          "extracts": "data/bible/*.geojson (egypt_1400, israel_950, judah_900, assyria_722, babylon_586, persia_539, macedon_332, rome_100, rome_70)",
+          "attribution": "Borders: Cliopatria v0.21 (Seshat) — CC BY 4.0"
+        },
+        "audio_bank_ref": {
+          "beds": {
+            "default": "bib_temple_sub_60",
+            "patriarchs": "bib_desert_wind_16",
+            "exodus": "bib_march_dust_96",
+            "kingdom": "bib_lyre_dorian_72",
+            "exile": "bib_desert_wind_16",
+            "gospels": "bib_lyre_dorian_72",
+            "revelation": "bib_temple_sub_60"
+          },
+          "sfx_map": {
+            "arrival_year": [
+              "bib_stone_stamp"
+            ],
+            "scene_change": [
+              "bib_scroll"
+            ],
+            "army_move": [
+              "bib_stone_stamp",
+              "bib_crowd"
+            ],
+            "proclamation": [
+              "bib_shofar"
+            ],
+            "crowd": [
+              "bib_crowd"
+            ],
+            "sea_crossing": [
+              "bib_arrow"
+            ],
+            "oasis": [
+              "bib_water_drop"
+            ]
+          },
+          "bed_rel_db": -22.0,
+          "sfx_peak_dbfs": -6.0,
+          "lufs_final": -14.5,
+          "narration": "en-US-BrianNeural, +0%, 4~7줄, 줄당 8~14단어"
+        }
+      }
+    },
+    "historical_war": {
+      "label": "Historical wars — territory timelapse",
+      "ko": "이후 과거 전쟁 — 영토 타임랩스",
+      "ggt_analog_sample": {
+        "n": 0
+      },
+      "recommended_ranges": {
+        "duration_s_range": [
+          62,
+          101
+        ],
+        "post_2025_10_ggt_duration_p10_p90": [
+          67.0,
+          101.0
+        ],
+        "target_wpm_range": [
+          175,
+          210
+        ],
+        "caption_band_y_pct_range": [
+          70.0,
+          76.0
+        ],
+        "caption_font_px_1080_range": [
+          40,
+          66
+        ],
+        "beat_duration_s_range": [
+          2.5,
+          4.5
+        ],
+        "max_still_hold_s": 2.0,
+        "min_hold_s": 0.45,
+        "max_concurrent_map_labels": 4,
+        "hook_0_3s_min_bursts": 2,
+        "bgm_bed_default": false,
+        "terrain_basemap_mode": "dem_hillshade_plus_chaikin_borders"
+      },
+      "visual_and_geo_from_playlist_presets": {
+        "map_plate": {
+          "name": "cold_slate_tactical (modules/basemap_style.paint_mute + satellite_finish)",
+          "base": "NASA Blue Marble mercator crop, z7–z8 (국가 1~2개 프레이밍), 또는 국기채움 모드에서는 위성 릴리프를 영토 채움에 직접 굽는다",
+          "grading": {
+            "impl": "paint_mute(land_rgb=(46,48,50), sea_rgb=(26,32,38), sat=0.16, contrast=1.04, brightness=0.62, land_mix=0.42, sea_mix=0.48)",
+            "desaturation": 0.16,
+            "contrast": 1.04,
+            "brightness": 0.62,
+            "land_rgb": [
+              46,
+              48,
+              50
+            ],
+            "sea_rgb": [
+              26,
+              32,
+              38
+            ],
+            "land_mix": 0.42,
+            "sea_mix": 0.48,
+            "ocean_mask": "(b > r+10 && g > r+2) || (lum < 78 && b+8 >= r)",
+            "tone": "차가운 슬레이트 — 채움색(국기)만 채도가 살아 있게 남긴다",
+            "optional_warm_grain": {
+              "amount": 0.02,
+              "note": "지도 인쇄 느낌이 필요할 때만"
+            }
+          },
+          "flag_fill_relief": {
+            "impl": "anim_flag.flag_fill_relief",
+            "multiply": 0.2,
+            "dark_wash": 0.1,
+            "blur_px": 6.0,
+            "mapping": "shade=(blur-lo)/(hi-lo) 2~98 percentile, out = flag*(1-0.20*(1-shade))",
+            "note": "영토 채움에 위성 릴리프를 20%만 굽는다(측정 레퍼런스 18~25% 범위)"
+          },
+          "overlays": {
+            "borders": {
+              "style": "solid national border",
+              "rgba": [
+                238,
+                244,
+                250,
+                40
+              ],
+              "width_px": 1.3,
+              "source": "Cliopatria snapshot year",
+              "under_shadow": [
+                0,
+                0,
+                0,
+                24
+              ]
+            },
+            "treaty_line": {
+              "style": "hand-drawn treaty line",
+              "rgba": [
+                226,
+                74,
+                60,
+                235
+              ],
+              "width_px": 3,
+              "dash": "none",
+              "draw": "north→south 1.25 s",
+              "use": "28 Sep 1939 등 조약선"
+            },
+            "front_arrow": {
+              "style": "wide tactical arrow",
+              "fill_rgba": [
+                226,
+                74,
+                60,
+                200
+              ],
+              "outline": [
+                12,
+                10,
+                10,
+                220
+              ],
+              "tail_scale": 0.55,
+              "head_scale": 2.6,
+              "glow": {
+                "alpha": 0.18,
+                "blur_px": 6
+              },
+              "chevrons": true,
+              "chevron_gap_px": 14
+            },
+            "split_arrow": {
+              "style": "two-front split",
+              "fill_rgba": [
+                226,
+                74,
+                60,
+                190
+              ],
+              "second": [
+                240,
+                191,
+                100,
+                190
+              ]
+            },
+            "occupation_hatch": {
+              "style": "diagonal hatch",
+              "rgba": [
+                226,
+                74,
+                60,
+                70
+              ],
+              "spacing_px": 7,
+              "angle_deg": 45
+            },
+            "year_counter": {
+              "style": "odometer roll",
+              "font": "Montserrat 700",
+              "px": 92,
+              "colour": "#F2EFE6",
+              "placement": "upper-left",
+              "no_rolling_on_hold": true
+            },
+            "state_label": {
+              "font": "Montserrat 800",
+              "case": "upper",
+              "tracking": 0.1,
+              "colour": "#F2EFE6",
+              "placement": "pole of inaccessibility (territory visual centre)"
+            },
+            "territory_gauge": {
+              "style": "bottom bar",
+              "track_px": 4,
+              "fill": "#E24A3C",
+              "label": "AREA GAIN/LOSS %"
+            },
+            "grain_overlay": {
+              "opacity": 0.03
+            }
+          },
+          "color_warning": "적색(E24A3C)은 '상실/진군' 한 의미로만 쓴다. 같은 컷에 두 의미를 겹치지 않는다."
+        },
+        "palette": {
+          "base": {
+            "cream": "#FCF7EE",
+            "ink": "#0E0B09",
+            "plate_land": "#2E3032",
+            "plate_sea": "#1A2026"
+          },
+          "accent": {
+            "loss_advance": "#E24A3C",
+            "ally_hold": "#F0BF64",
+            "neutral_hold": "#9AA6B2",
+            "year": "#F2EFE6"
+          },
+          "flag_fill_base_rgb": {
+            "prussia": [
+              43,
+              48,
+              56
+            ],
+            "russia": [
+              40,
+              60,
+              96
+            ],
+            "austria": [
+              140,
+              60,
+              50
+            ],
+            "germany": [
+              58,
+              58,
+              60
+            ],
+            "ussr": [
+              96,
+              34,
+              34
+            ],
+            "poland": [
+              190,
+              60,
+              68
+            ]
+          },
+          "note": "국기채움 모드는 국기 원색을 base_rgb로 두고 릴리프 20%를 굽는다. 도시·국가명은 크림 헤어라인 위에 얹는다."
+        },
+        "geo_primary": {
+          "id": "cliopatria",
+          "path": "geo_bank/historical_war/cliopatria_snapshots/<year>.geojson",
+          "index": "geo_bank/historical_war/cliopatria_index.json",
+          "licence": "CC BY 4.0",
+          "commercial_ok": true,
+          "attribution": "Borders: Cliopatria v0.21 (Seshat) — CC BY 4.0",
+          "years_precut": [
+            1886,
+            1900,
+            1914,
+            1918,
+            1920,
+            1939,
+            1945,
+            1960,
+            1989,
+            1994,
+            2019
+          ]
+        },
+        "audio_bank_ref": {
+          "beds": {
+            "default": "his_drum_78",
+            "ww1": "his_drum_113",
+            "ww2": "his_drum_113",
+            "cold_war": "his_ticks_8",
+            "partitions": "his_steel_drone_16"
+          },
+          "sfx_map": {
+            "year_landing": [
+              "his_thud"
+            ],
+            "transition": [
+              "his_fabric"
+            ],
+            "battle": [
+              "his_cannon"
+            ],
+            "clash": [
+              "his_metal_clash"
+            ],
+            "radio": [
+              "his_radio_click"
+            ],
+            "alert": [
+              "his_alarm"
+            ]
+          },
+          "bed_rel_db": -22.0,
+          "sfx_peak_dbfs": -6.0,
+          "lufs_final": -14.5,
+          "narration": "기본 없음(@histomex 규격: 내레이션 0, 초저역 드럼 + 비트 스냅). 내레이션이 필요한 변형만 Brian +0%.",
+          "beat_sync": {
+            "crossfade_s": 0.15,
+            "snap_tolerance_s": 0.15,
+            "note": "실측 레퍼런스 평균 0.76~0.94초마다 0.15초 크로스디졸브"
+          }
+        }
+      }
+    },
+    "modern_geo": {
+      "label": "Modern geopolitics — chokepoints & conflict",
+      "ko": "현재 지정학 — 요충지·분쟁",
+      "ggt_analog_sample": {
+        "n": 4,
+        "duration_s": {
+          "n": 4,
+          "min": 35.48,
+          "p10": 40.145,
+          "p25": 47.1425,
+          "median": 58.88,
+          "p75": 68.29,
+          "p90": 71.098,
+          "max": 72.97
+        },
+        "n_truncated_downloads": 0,
+        "hook_0_3s": {
+          "burst_count": {
+            "n": 4,
+            "min": 12.0,
+            "p10": 12.9,
+            "p25": 14.25,
+            "median": 15.0,
+            "p75": 15.0,
+            "p90": 15.0,
+            "max": 15.0
+          },
+          "caption_present_rate": 1.0,
+          "max_zoom_pct_s": {
+            "n": 4,
+            "min": 61.11,
+            "p10": 67.326,
+            "p25": 76.65,
+            "median": 98.055,
+            "p75": 175.89,
+            "p90": 286.788,
+            "max": 360.72
+          },
+          "max_pan_h_s": {
+            "n": 4,
+            "min": 0.3142,
+            "p10": 0.3366,
+            "p25": 0.3701,
+            "median": 0.463,
+            "p75": 0.8297,
+            "p90": 1.3563,
+            "max": 1.7074
+          }
+        },
+        "tempo_and_camera": {
+          "cut_interval_median_s": {
+            "n": 4,
+            "min": 0.5,
+            "p10": 0.5,
+            "p25": 0.5,
+            "median": 0.75,
+            "p75": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "burst_interval_median_s": {
+            "n": 4,
+            "min": 0.5,
+            "p10": 0.5,
+            "p25": 0.5,
+            "median": 0.5,
+            "p75": 0.5,
+            "p90": 0.5,
+            "max": 0.5
+          },
+          "moving_frac": {
+            "n": 4,
+            "min": 0.6244,
+            "p10": 0.7112,
+            "p25": 0.8415,
+            "median": 0.9366,
+            "p75": 0.9601,
+            "p90": 0.9615,
+            "max": 0.9624
+          },
+          "zoom_pct_s_median": {
+            "n": 4,
+            "min": 0.94,
+            "p10": 1.753,
+            "p25": 2.9725,
+            "median": 3.665,
+            "p75": 3.6875,
+            "p90": 3.701,
+            "max": 3.71
+          },
+          "zoom_pct_s_p90": {
+            "n": 4,
+            "min": 14.46,
+            "p10": 14.772,
+            "p25": 15.24,
+            "median": 19.435,
+            "p75": 24.78,
+            "p90": 27.318,
+            "max": 29.01
+          },
+          "pan_h_s_median": {
+            "n": 4,
+            "min": 0.0356,
+            "p10": 0.0363,
+            "p25": 0.0373,
+            "median": 0.0433,
+            "p75": 0.0509,
+            "p90": 0.0546,
+            "max": 0.0571
+          },
+          "pan_h_s_p90": {
+            "n": 4,
+            "min": 0.0708,
+            "p10": 0.0757,
+            "p25": 0.083,
+            "median": 0.1068,
+            "p75": 0.1287,
+            "p90": 0.1327,
+            "max": 0.1354
+          },
+          "hold_median_s": {
+            "n": 4,
+            "min": 0.5,
+            "p10": 0.5,
+            "p25": 0.5,
+            "median": 0.75,
+            "p75": 1.125,
+            "p90": 1.35,
+            "max": 1.5
+          },
+          "hold_max_s": {
+            "n": 4,
+            "min": 0.5,
+            "p10": 0.65,
+            "p25": 0.875,
+            "median": 1.25,
+            "p75": 1.75,
+            "p90": 2.2,
+            "max": 2.5
+          },
+          "glide_median_s": {
+            "n": 4,
+            "min": 0.5,
+            "p10": 0.53,
+            "p25": 0.575,
+            "median": 0.9,
+            "p75": 1.375,
+            "p90": 1.69,
+            "max": 1.9
+          },
+          "glide_p90_s": {
+            "n": 4,
+            "min": 1.15,
+            "p10": 1.255,
+            "p25": 1.4125,
+            "median": 1.75,
+            "p75": 2.275,
+            "p90": 2.77,
+            "max": 3.1
+          },
+          "glide_max_s": {
+            "n": 4,
+            "min": 1.5,
+            "p10": 1.5,
+            "p25": 1.5,
+            "median": 2.25,
+            "p75": 3.125,
+            "p90": 3.35,
+            "max": 3.5
+          },
+          "easing_front_to_back_ratio": {
+            "n": 4,
+            "min": 0.87,
+            "p10": 0.9171,
+            "p25": 0.9877,
+            "median": 1.1105,
+            "p75": 1.218,
+            "p90": 1.2612,
+            "max": 1.29
+          }
+        },
+        "palette": {
+          "ocean_frac_median": {
+            "n": 4,
+            "min": 0.2386,
+            "p10": 0.2695,
+            "p25": 0.3159,
+            "median": 0.4316,
+            "p75": 0.53,
+            "p90": 0.5453,
+            "max": 0.5554
+          },
+          "land_frac_median": {
+            "n": 4,
+            "min": 0.1632,
+            "p10": 0.1926,
+            "p25": 0.2368,
+            "median": 0.3409,
+            "p75": 0.4475,
+            "p90": 0.4961,
+            "max": 0.5285
+          },
+          "sat_hi_frac_median": {
+            "n": 4,
+            "min": 0.1118,
+            "p10": 0.1326,
+            "p25": 0.1637,
+            "median": 0.2663,
+            "p75": 0.3772,
+            "p90": 0.4232,
+            "max": 0.4539
+          },
+          "red_accent_frac_median": {
+            "n": 4,
+            "min": 0.001,
+            "p10": 0.0098,
+            "p25": 0.0229,
+            "median": 0.0427,
+            "p75": 0.095,
+            "p90": 0.1666,
+            "max": 0.2144
+          },
+          "yellow_accent_frac_median": {
+            "n": 4,
+            "min": 0.0003,
+            "p10": 0.0011,
+            "p25": 0.0023,
+            "median": 0.0129,
+            "p75": 0.0515,
+            "p90": 0.1034,
+            "max": 0.138
+          },
+          "sample_ocean_hexes": [
+            "#0f3c4b",
+            "#245c6a",
+            "#09364a",
+            "#021524"
+          ],
+          "sample_land_hexes": [
+            "#535937",
+            "#7c7046",
+            "#9d9019",
+            "#6d6951"
+          ]
+        },
+        "composition": {
+          "top_header_ink_median": {
+            "n": 4,
+            "min": 0.0014,
+            "p10": 0.0085,
+            "p25": 0.0191,
+            "median": 0.0261,
+            "p75": 0.0276,
+            "p90": 0.0286,
+            "max": 0.0292
+          },
+          "caption_band_ink_median": {
+            "n": 4,
+            "min": 0.0181,
+            "p10": 0.0186,
+            "p25": 0.0193,
+            "median": 0.0208,
+            "p75": 0.0363,
+            "p90": 0.0625,
+            "max": 0.0799
+          },
+          "bottom_margin_ink_median": {
+            "n": 4,
+            "min": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "median": 0.0,
+            "p75": 0.0002,
+            "p90": 0.0006,
+            "max": 0.0008
+          },
+          "map_label_proxy_median": {
+            "n": 4,
+            "min": 3.0,
+            "p10": 3.9,
+            "p25": 5.25,
+            "median": 7.75,
+            "p75": 9.5,
+            "p90": 9.5,
+            "max": 9.5
+          },
+          "map_label_proxy_p90": {
+            "n": 4,
+            "min": 14.0,
+            "p10": 14.0,
+            "p25": 14.0,
+            "median": 14.2,
+            "p75": 14.85,
+            "p90": 15.66,
+            "max": 16.2
+          },
+          "map_label_proxy_max": {
+            "n": 4,
+            "min": 17.0,
+            "p10": 17.6,
+            "p25": 18.5,
+            "median": 20.0,
+            "p75": 21.5,
+            "p90": 22.4,
+            "max": 23.0
+          }
+        },
+        "audio": {
+          "rms_mean_db": {
+            "n": 4,
+            "min": -27.68,
+            "p10": -26.156,
+            "p25": -23.87,
+            "median": -21.725,
+            "p75": -20.8125,
+            "p90": -20.745,
+            "max": -20.7
+          },
+          "rms_p95_db": {
+            "n": 4,
+            "min": -17.64,
+            "p10": -16.785,
+            "p25": -15.5025,
+            "median": -13.995,
+            "p75": -13.1575,
+            "p90": -13.081,
+            "max": -13.03
+          },
+          "speech_band_p5_db": {
+            "n": 4,
+            "min": -70.7,
+            "p10": -70.274,
+            "p25": -69.635,
+            "median": -68.52,
+            "p75": -67.5875,
+            "p90": -67.277,
+            "max": -67.07
+          },
+          "speech_active_frac": {
+            "n": 4,
+            "min": 0.8186,
+            "p10": 0.8536,
+            "p25": 0.9061,
+            "median": 0.9443,
+            "p75": 0.9535,
+            "p90": 0.9539,
+            "max": 0.9542
+          },
+          "pause_median_ms": {
+            "n": 4,
+            "min": 210.0,
+            "p10": 213.0,
+            "p25": 217.5,
+            "median": 245.0,
+            "p75": 275.0,
+            "p90": 284.0,
+            "max": 290.0
+          },
+          "pause_max_ms": {
+            "n": 4,
+            "min": 230.0,
+            "p10": 263.0,
+            "p25": 312.5,
+            "median": 415.0,
+            "p75": 500.0,
+            "p90": 518.0,
+            "max": 530.0
+          },
+          "onsets_per_s": {
+            "n": 4,
+            "min": 1.153,
+            "p10": 1.198,
+            "p25": 1.2655,
+            "median": 1.3845,
+            "p75": 1.4962,
+            "p90": 1.5507,
+            "max": 1.587
+          }
+        }
+      },
+      "recommended_ranges": {
+        "duration_s_range": [
+          40,
+          71
+        ],
+        "post_2025_10_ggt_duration_p10_p90": [
+          67.0,
+          101.0
+        ],
+        "target_wpm_range": [
+          175,
+          210
+        ],
+        "caption_band_y_pct_range": [
+          70.0,
+          76.0
+        ],
+        "caption_font_px_1080_range": [
+          40,
+          66
+        ],
+        "beat_duration_s_range": [
+          2.5,
+          4.5
+        ],
+        "max_still_hold_s": 2.0,
+        "min_hold_s": 0.45,
+        "max_concurrent_map_labels": 4,
+        "hook_0_3s_min_bursts": 2,
+        "bgm_bed_default": false,
+        "terrain_basemap_mode": "dem_hillshade_plus_chaikin_borders"
+      },
+      "visual_and_geo_from_playlist_presets": {
+        "map_plate": {
+          "name": "dark_navy_briefing (satellite_finish + navy tint)",
+          "base": "NASA Blue Marble mercator crop z6–z9 (해협 단위는 z8~z9, 세계 지도는 z4~z5)",
+          "grading": {
+            "impl": "modules/basemap_style.satellite_finish + 아래 navy tint 단계",
+            "land_saturation": 0.86,
+            "land_brightness": 0.9,
+            "shelf": {
+              "amount": 0.18,
+              "sea_rgb": [
+                26,
+                92,
+                112
+              ],
+              "radius_px": "max(9, W*0.018)"
+            },
+            "despeckle": {
+              "rule": "land && b > r+14 && b > g+6",
+              "mix_to_land_median": 0.75
+            },
+            "navy_charcoal_tint": {
+              "shadow_lift": [
+                0.02,
+                0.03,
+                0.05
+              ],
+              "land_mix": 0.24,
+              "sea_mix": 0.34,
+              "land_target_rgb": [
+                24,
+                30,
+                40
+              ],
+              "sea_target_rgb": [
+                10,
+                18,
+                30
+              ],
+              "note": "'다크 네이비/차콜 위성 브리핑' — 위성 질감은 남기고 밝기만 브리핑 톤으로 내린다"
+            },
+            "contrast": 1.08,
+            "vignette": {
+              "amount": 0.1,
+              "power": 1.4
+            },
+            "coast_ink": {
+              "rgba": [
+                240,
+                247,
+                243,
+                112
+              ],
+              "width_px": 1.7,
+              "echo_alpha": 0.15,
+              "ink_mix": 0.66
+            }
+          },
+          "overlays": {
+            "modern_borders": {
+              "style": "solid hairline",
+              "rgba": [
+                214,
+                226,
+                238,
+                90
+              ],
+              "width_px": 1.1,
+              "source": "Natural Earth 10m admin-0",
+              "no_dash": true
+            },
+            "chokepoint_ring": {
+              "style": "range ring",
+              "rings": [
+                1,
+                2
+              ],
+              "radii_km": [
+                250,
+                500
+              ],
+              "rgba": [
+                240,
+                191,
+                100,
+                150
+              ],
+              "width_px": 1.2,
+              "dash": [
+                6,
+                6
+              ],
+              "pulse": {
+                "period_s": 2.4,
+                "alpha_range": [
+                  0.25,
+                  0.55
+                ]
+              }
+            },
+            "shipping_route": {
+              "style": "tapered sea lane",
+              "rgba": [
+                86,
+                196,
+                214,
+                210
+              ],
+              "width_px": 2.4,
+              "glow": {
+                "alpha": 0.22,
+                "blur_px": 6
+              },
+              "arrowheads": "at chokepoint crossings",
+              "dash_when_alternative": [
+                8,
+                6
+              ]
+            },
+            "hotspot_box": {
+              "style": "soft area wash",
+              "fill_rgba": [
+                226,
+                74,
+                60,
+                26
+              ],
+              "edge_rgba": [
+                226,
+                74,
+                60,
+                120
+              ],
+              "edge_dash": [
+                5,
+                5
+              ],
+              "label": "corner tag, Cinzel 20px"
+            },
+            "flow_gauge": {
+              "style": "mb/d counter",
+              "font": "Montserrat 700",
+              "px": 64,
+              "colour": "#F0BF64",
+              "placement": "right of the chokepoint label"
+            },
+            "city_banner": {
+              "style": "outline pill (no dark box)",
+              "border_rgba": [
+                214,
+                226,
+                238,
+                180
+              ],
+              "text": "#E8EEF4",
+              "font": "Cinzel"
+            },
+            "grain_overlay": {
+              "opacity": 0.02
+            }
+          }
+        },
+        "palette": {
+          "base": {
+            "navy": "#0A1220",
+            "charcoal": "#181E28",
+            "paper": "#E8EEF4",
+            "muted": "#94A6B8"
+          },
+          "accent": {
+            "chokepoint": "#F0BF64",
+            "route": "#56C4D6",
+            "hotspot": "#E24A3C",
+            "data": "#8AE2A0"
+          },
+          "flow_gradient": [
+            "#F0BF64",
+            "#E2763C"
+          ],
+          "note": "어센트는 한 컷에 하나만. 해협=금, 항로=청록, 분쟁=적색."
+        },
+        "geo_primary": null,
+        "audio_bank_ref": {
+          "beds": {
+            "default": "mod_omen_16",
+            "route": "mod_engine_12",
+            "data": "mod_data_ticks_8",
+            "breaking": "mod_pulse_130"
+          },
+          "sfx_map": {
+            "chokepoint_reveal": [
+              "mod_sonar"
+            ],
+            "data_appear": [
+              "mod_data_blip"
+            ],
+            "warning": [
+              "mod_beep"
+            ],
+            "stamp": [
+              "mod_stamp_thud"
+            ],
+            "military": [
+              "mod_heli"
+            ],
+            "glitch_transition": [
+              "mod_glitch"
+            ]
+          },
+          "bed_rel_db": -22.0,
+          "sfx_peak_dbfs": -6.0,
+          "lufs_final": -14.5,
+          "narration": "en-US-BrianNeural, +0%, 5~7줄"
+        }
+      }
+    }
+  },
+  "qc_thresholds": {
+    "duration_s": {
+      "min": 45.0,
+      "post_2025_10_ggt_p10": 67.0,
+      "post_2025_10_ggt_p90": 101.0,
+      "max": 115.0
+    },
+    "hook_first_3s": {
+      "caption_present_at_t0_4s": true,
+      "min_motion_bursts": 2,
+      "max_empty_intro_s": 0.0
+    },
+    "camera_presets": {
+      "allow_1to1_flight_copying": false,
+      "moving_frac_range": [
+        0.7112,
+        0.9615
+      ],
+      "zoom_pct_s_median_range": [
+        1.753,
+        3.701
+      ],
+      "zoom_pct_s_p90_cap": 27.318,
+      "pan_h_s_median_range": [
+        0.0363,
+        0.0546
+      ],
+      "min_hold_s": 0.45,
+      "max_hold_s": 2.5,
+      "preferred_easing": "exp_out",
+      "measured_easing_front_to_back_ratio": {
+        "n": 4,
+        "min": 0.87,
+        "p10": 0.9171,
+        "p25": 0.9877,
+        "median": 1.1105,
+        "p75": 1.218,
+        "p90": 1.2612,
+        "max": 1.29
+      }
+    },
+    "caption_and_labels": {
+      "caption_y_pct_720p_measured": 71.4,
+      "caption_cap_h_pct_measured": 2.42,
+      "caption_1080p_y_range": [
+        1340,
+        1465
+      ],
+      "caption_1080p_font_px_range": [
+        40,
+        66
+      ],
+      "top_header_ink_max": 0.0286,
+      "max_labels_on_screen": 4,
+      "min_label_dwell_s": 1.0,
+      "simultaneous_conflicting_numbers": 0
+    },
+    "palette": {
+      "ocean_frac_range": [
+        0.2695,
+        0.5453
+      ],
+      "sat_hi_frac_max": 0.4232,
+      "sample_ocean_hexes": [
+        "#0f3c4b",
+        "#245c6a",
+        "#09364a",
+        "#021524"
+      ],
+      "sample_land_hexes": [
+        "#535937",
+        "#7c7046",
+        "#9d9019",
+        "#6d6951"
+      ]
+    },
+    "audio": {
+      "bgm_bed_default": false,
+      "max_pause_s": 0.52,
+      "median_pause_ms_range": [
+        213.0,
+        284.0
+      ],
+      "onsets_per_s_range": [
+        1.198,
+        1.5507
+      ]
+    },
+    "side_by_side_qc_required": true
+  },
+  "camera_policy": {
+    "target_and_timing_binding": "event_bound_only",
+    "fixed_timers_or_fixed_coords_allowed": false,
+    "description": "Camera destinations and timing are NEVER fixed timers. They are computed dynamically from each scene's emphasized asset bbox/coordinates (territory polygon, advancing route/arrow tip, or key number label). Presets provide ONLY (a) easing curve shape and (b) QC bounds.",
+    "easing_curve_shape": {
+      "type": "exp_out",
+      "k": 0.75,
+      "measured_front_to_back_ratio_median": 1.1105,
+      "measured_front_to_back_ratio_p10_p90": [
+        0.9171,
+        1.2612
+      ]
+    },
+    "qc_bounds": {
+      "hold_min_s": 0.5,
+      "hold_readability_target_s": [
+        0.5,
+        1.0
+      ],
+      "hold_max_s": 2.5,
+      "hold_trigger": "key_number_or_label_only",
+      "static_ratio_target": 0.063,
+      "static_ratio_bounds": [
+        0.038,
+        0.289
+      ],
+      "zoom_pct_s_p90_upper_bound": 27.318,
+      "max_single_glide_s": 3.35,
+      "single_glide_s_warn": 2.25,
+      "single_glide_s_p90_reference": 1.75,
+      "pan_h_s_p90_upper_bound": 0.1327,
+      "max_labels_on_screen": 4,
+      "top_14pct_clear": true,
+      "top_header_ink_upper_bound": 0.0286
+    }
+  },
+  "per_video_measurements": [
+    {
+      "id": "DB7JrTfqbpE",
+      "title": "Most RIDICULOUS Thing Ever Done By Countries #shorts",
+      "views": 8331415,
+      "pub": "20241203",
+      "theme_proxy": "modern_geo",
+      "source_file": "DB7JrTfqbpE.mp4",
+      "truncated": false,
+      "video": {
+        "orig_res": "608x1080",
+        "fps": 30.0,
+        "dur_s": 51.03,
+        "hook_0_3s": {
+          "burst_count": 12,
+          "caption_present_opening": true,
+          "max_zoom_pct_s": 81.83,
+          "max_pan_h_s": 0.3888
+        },
+        "cuts_detected": 32,
+        "cut_interval_median_s": 1.0,
+        "burst_interval_median_s": 0.5,
+        "moving_frac": 0.9139,
+        "zoom_pct_s_median": 3.68,
+        "zoom_pct_s_p90": 29.01,
+        "pan_h_s_median": 0.0379,
+        "pan_h_s_p90": 0.1264,
+        "hold_count": 4,
+        "hold_median_s": 0.5,
+        "hold_max_s": 1.5,
+        "glide_count": 18,
+        "glide_median_s": 0.6,
+        "glide_max_s": 1.5,
+        "glide_p90_s": 1.15,
+        "easing_front_to_back_ratio": 1.29,
+        "palette": {
+          "ocean_hex": "#0f3c4b",
+          "ocean_rgb": [
+            15,
+            60,
+            75
+          ],
+          "ocean_frac_median": 0.3417,
+          "land_hex": "#535937",
+          "land_rgb": [
+            83,
+            89,
+            55
+          ],
+          "land_frac_median": 0.4205,
+          "sat_hi_frac_median": 0.181,
+          "red_accent_frac_median": 0.001,
+          "yellow_accent_frac_median": 0.003
+        },
+        "composition": {
+          "top_header_ink_median": 0.00138,
+          "caption_band_ink_median": 0.01972,
+          "bottom_margin_ink_median": 0.0,
+          "map_label_proxy_median": 6.0,
+          "map_label_proxy_p90": 14.0,
+          "map_label_proxy_max": 23
+        }
+      },
+      "audio": {
+        "dur_s": 51.04,
+        "rms_mean_db": -22.6,
+        "rms_p95_db": -14.79,
+        "rms_p5_db": -35.04,
+        "speech_band_p5_db": -69.28,
+        "speech_active_frac": 0.9353,
+        "pause_count_ge_180ms": 3,
+        "pause_total_s": 0.64,
+        "pause_median_ms": 210.0,
+        "pause_p90_ms": 226.0,
+        "pause_max_ms": 230.0,
+        "onsets_per_s": 1.587,
+        "low_to_speech_ratio": 8.917,
+        "high_to_speech_ratio": 0.208
+      },
+      "channel": "coggnize"
+    },
+    {
+      "id": "LCHCTQCA7YY",
+      "title": "Most POWERFUL Nuclear Bomb Ever Tested Tsar Bomba #shorts",
+      "views": 6011148,
+      "pub": "20250605",
+      "theme_proxy": "modern_geo",
+      "source_file": "LCHCTQCA7YY.mp4",
+      "truncated": false,
+      "video": {
+        "orig_res": "608x1080",
+        "fps": 30.0,
+        "dur_s": 66.73,
+        "hook_0_3s": {
+          "burst_count": 15,
+          "caption_present_opening": true,
+          "max_zoom_pct_s": 114.28,
+          "max_pan_h_s": 0.5372
+        },
+        "cuts_detected": 35,
+        "cut_interval_median_s": 0.5,
+        "burst_interval_median_s": 0.5,
+        "moving_frac": 0.9593,
+        "zoom_pct_s_median": 3.65,
+        "zoom_pct_s_p90": 14.46,
+        "pan_h_s_median": 0.0488,
+        "pan_h_s_p90": 0.0871,
+        "hold_count": 4,
+        "hold_median_s": 0.5,
+        "hold_max_s": 0.5,
+        "glide_count": 21,
+        "glide_median_s": 0.5,
+        "glide_max_s": 3.0,
+        "glide_p90_s": 2.0,
+        "easing_front_to_back_ratio": 1.027,
+        "palette": {
+          "ocean_hex": "#245c6a",
+          "ocean_rgb": [
+            36,
+            92,
+            106
+          ],
+          "ocean_frac_median": 0.5216,
+          "land_hex": "#7c7046",
+          "land_rgb": [
+            124,
+            112,
+            70
+          ],
+          "land_frac_median": 0.1632,
+          "sat_hi_frac_median": 0.4539,
+          "red_accent_frac_median": 0.2144,
+          "yellow_accent_frac_median": 0.0227
+        },
+        "composition": {
+          "top_header_ink_median": 0.02919,
+          "caption_band_ink_median": 0.01809,
+          "bottom_margin_ink_median": 0.0,
+          "map_label_proxy_median": 9.5,
+          "map_label_proxy_p90": 14.0,
+          "map_label_proxy_max": 21
+        }
+      },
+      "audio": {
+        "dur_s": 66.76,
+        "rms_mean_db": -20.7,
+        "rms_p95_db": -13.2,
+        "rms_p5_db": -33.61,
+        "speech_band_p5_db": -67.07,
+        "speech_active_frac": 0.9532,
+        "pause_count_ge_180ms": 3,
+        "pause_total_s": 0.8,
+        "pause_median_ms": 270.0,
+        "pause_p90_ms": 326.0,
+        "pause_max_ms": 340.0,
+        "onsets_per_s": 1.303,
+        "low_to_speech_ratio": 7.651,
+        "high_to_speech_ratio": 0.185
+      },
+      "channel": "coggnize"
+    },
+    {
+      "id": "OwwIxhPXheI",
+      "title": "Japan Surrendered For Something Far More Terrifying Than Nukes! #shorts",
+      "views": 12452642,
+      "pub": "20260106",
+      "theme_proxy": "modern_geo",
+      "source_file": "OwwIxhPXheI.mp4",
+      "truncated": false,
+      "video": {
+        "orig_res": "1080x1920",
+        "fps": 60.0,
+        "dur_s": 72.97,
+        "hook_0_3s": {
+          "burst_count": 15,
+          "caption_present_opening": true,
+          "max_zoom_pct_s": 360.72,
+          "max_pan_h_s": 1.7074
+        },
+        "cuts_detected": 40,
+        "cut_interval_median_s": 1.0,
+        "burst_interval_median_s": 0.5,
+        "moving_frac": 0.9624,
+        "zoom_pct_s_median": 3.71,
+        "zoom_pct_s_p90": 23.37,
+        "pan_h_s_median": 0.0571,
+        "pan_h_s_p90": 0.1354,
+        "hold_count": 2,
+        "hold_median_s": 1.0,
+        "hold_max_s": 1.0,
+        "glide_count": 19,
+        "glide_median_s": 1.9,
+        "glide_max_s": 3.5,
+        "glide_p90_s": 3.1,
+        "easing_front_to_back_ratio": 0.87,
+        "palette": {
+          "ocean_hex": "#09364a",
+          "ocean_rgb": [
+            9,
+            54,
+            74
+          ],
+          "ocean_frac_median": 0.5554,
+          "land_hex": "#9d9019",
+          "land_rgb": [
+            157,
+            144,
+            25
+          ],
+          "land_frac_median": 0.2613,
+          "sat_hi_frac_median": 0.3516,
+          "red_accent_frac_median": 0.0302,
+          "yellow_accent_frac_median": 0.138
+        },
+        "composition": {
+          "top_header_ink_median": 0.02507,
+          "caption_band_ink_median": 0.02181,
+          "bottom_margin_ink_median": 0.0,
+          "map_label_proxy_median": 3.0,
+          "map_label_proxy_p90": 14.4,
+          "map_label_proxy_max": 17
+        }
+      },
+      "audio": {
+        "dur_s": 72.99,
+        "rms_mean_db": -20.85,
+        "rms_p95_db": -13.03,
+        "rms_p5_db": -33.54,
+        "speech_band_p5_db": -67.76,
+        "speech_active_frac": 0.9542,
+        "pause_count_ge_180ms": 3,
+        "pause_total_s": 0.96,
+        "pause_median_ms": 290.0,
+        "pause_p90_ms": 450.0,
+        "pause_max_ms": 490.0,
+        "onsets_per_s": 1.466,
+        "low_to_speech_ratio": 9.429,
+        "high_to_speech_ratio": 0.193
+      },
+      "channel": "coggnize"
+    },
+    {
+      "id": "sBbMTPhw91U",
+      "title": "Why Does Pakistan Have Horrible Geography? #shorts #geography",
+      "views": 16205986,
+      "pub": "20231203",
+      "theme_proxy": "modern_geo",
+      "source_file": "sBbMTPhw91U.mp4",
+      "truncated": false,
+      "video": {
+        "orig_res": "1080x1920",
+        "fps": 25.0,
+        "dur_s": 35.48,
+        "hook_0_3s": {
+          "burst_count": 15,
+          "caption_present_opening": true,
+          "max_zoom_pct_s": 61.11,
+          "max_pan_h_s": 0.3142
+        },
+        "cuts_detected": 31,
+        "cut_interval_median_s": 0.5,
+        "burst_interval_median_s": 0.5,
+        "moving_frac": 0.6244,
+        "zoom_pct_s_median": 0.94,
+        "zoom_pct_s_p90": 15.5,
+        "pan_h_s_median": 0.0356,
+        "pan_h_s_p90": 0.0708,
+        "hold_count": 5,
+        "hold_median_s": 1.5,
+        "hold_max_s": 2.5,
+        "glide_count": 6,
+        "glide_median_s": 1.2,
+        "glide_max_s": 1.5,
+        "glide_p90_s": 1.5,
+        "easing_front_to_back_ratio": 1.194,
+        "palette": {
+          "ocean_hex": "#021524",
+          "ocean_rgb": [
+            2,
+            21,
+            36
+          ],
+          "ocean_frac_median": 0.2386,
+          "land_hex": "#6d6951",
+          "land_rgb": [
+            109,
+            105,
+            81
+          ],
+          "land_frac_median": 0.5285,
+          "sat_hi_frac_median": 0.1118,
+          "red_accent_frac_median": 0.0552,
+          "yellow_accent_frac_median": 0.0003
+        },
+        "composition": {
+          "top_header_ink_median": 0.02709,
+          "caption_band_ink_median": 0.07994,
+          "bottom_margin_ink_median": 0.00082,
+          "map_label_proxy_median": 9.5,
+          "map_label_proxy_p90": 16.2,
+          "map_label_proxy_max": 19
+        }
+      },
+      "audio": {
+        "dur_s": 35.55,
+        "rms_mean_db": -27.68,
+        "rms_p95_db": -17.64,
+        "rms_p5_db": -44.13,
+        "speech_band_p5_db": -70.7,
+        "speech_active_frac": 0.8186,
+        "pause_count_ge_180ms": 7,
+        "pause_total_s": 1.88,
+        "pause_median_ms": 220.0,
+        "pause_p90_ms": 368.0,
+        "pause_max_ms": 530.0,
+        "onsets_per_s": 1.153,
+        "low_to_speech_ratio": 4.249,
+        "high_to_speech_ratio": 0.119
+      },
+      "channel": "coggnize"
+    }
+  ]
+}

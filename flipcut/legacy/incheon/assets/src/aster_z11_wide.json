@@ -1,0 +1,14 @@
+{
+ "name": "aster_z11_wide",
+ "layer": "ASTER_GDEM_Color_Shaded_Relief",
+ "zoom": 11,
+ "time": "default",
+ "lon0": 126.0,
+ "lat0": 36.5,
+ "lon1": 128.0,
+ "lat1": 38.3,
+ "px_x0": 445644.8,
+ "px_y0": 201677.3260495083,
+ "w": 2913,
+ "h": 3300
+}

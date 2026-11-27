@@ -1,0 +1,451 @@
+{
+  "gate": {
+    "ssim": 0.8,
+    "mae": 0.08,
+    "coast_chamfer_med_px": 8.64,
+    "coast_chamfer_p90_px": 24.0,
+    "coast_chamfer_p90_floor_slack_px": 6.0,
+    "coast_chamfer_p90_rule": "max(24, NE-structural-floor p90 + 6)",
+    "coast_chamfer_mean_reported": true,
+    "coast_chamfer_px": 8.64,
+    "coast_chamfer_frac": 0.008,
+    "caption_iou": 0.8,
+    "coverage_tol": 0.05,
+    "cloud_contrast_tol": 0.2,
+    "cloud_spec_tol": 0.2,
+    "cloud_hist_corr": 0.85,
+    "cloud_dark_p2_slack_L": 10.0,
+    "cloud_grad_p99_mult": 1.3
+  },
+  "modules": {
+    "network": [
+      {
+        "module": "network",
+        "t": 4.0,
+        "ref": "ggt_6yqQ_corridor_t5.jpg",
+        "ssim": 0.522131943333075,
+        "hist": 0.4823180077550712,
+        "mae": 0.23560331761837006,
+        "pass": false,
+        "caption_iou": 0.7096247960848288,
+        "coast_chamfer": 60.65212373898782,
+        "coast_chamfer_med": 48.2274832442081,
+        "coast_chamfer_p90": 135.49724247153836,
+        "coast_chamfer_worst": 295.584167370311,
+        "edge_iou": 0.14558492905155548,
+        "land_iou": 0.09944833188083292,
+        "cam": [
+          -32.0,
+          12.0,
+          260.0
+        ]
+      },
+      {
+        "module": "network",
+        "t": 6.8,
+        "ref": "ggt_6yqQ_corridor_t12.jpg",
+        "ssim": 0.5872394657176632,
+        "hist": 0.38272534394861135,
+        "mae": 0.19349293410778046,
+        "pass": false,
+        "caption_iou": 0.0,
+        "coast_chamfer": 79.79612125843484,
+        "coast_chamfer_med": 62.48735780164777,
+        "coast_chamfer_p90": 176.9181825072817,
+        "coast_chamfer_worst": 368.89700459613385,
+        "edge_iou": 0.08201930345699382,
+        "land_iou": 0.37372416798550423,
+        "cam": [
+          164.0,
+          -8.0,
+          210.0
+        ],
+        "tilt": 48.0,
+        "fov": 28.0,
+        "azi": 0.0,
+        "north_clip_lat": 72.0
+      }
+    ],
+    "flow": [
+      {
+        "module": "flow",
+        "t": 4.0,
+        "ref": "ggt_brazil_cape_t25.jpg",
+        "ssim": 0.8711217401608214,
+        "hist": 0.9625545643688499,
+        "mae": 0.05666260048747063,
+        "pass": false,
+        "caption_iou": 0.9452907355817676,
+        "fog_frac_ref": 0.7071894290123457,
+        "fog_frac_copy": 0.6897048611111111,
+        "puff_scale_px": 193.33756064097608,
+        "cloud_contrast_ref": 3.663477659225464,
+        "cloud_contrast_copy": 3.9994254112243652,
+        "cloud_spec_ref": 0.3410643556235229,
+        "cloud_spec_copy": 0.24547133182929712,
+        "hole_turn_ok": true,
+        "hole_min_turn_deg": 16.604594907623294,
+        "hole_min_interior_deg": 147.3882073039133,
+        "hole_ramp_ref": 102.14298938959837,
+        "hole_ramp_copy": 89.93687026575208,
+        "hole_min_radius_px": 110.05144386325233,
+        "hole_min_radius_ok": true,
+        "alpha_smooth_ok": true,
+        "alpha_grad_p999": 0.011091870416309005,
+        "alpha_grad_ramp_mean": 0.007785455420361572,
+        "alpha_isoline_ok": true,
+        "cloud_hist_corr": 0.9960977057555315,
+        "cloud_dark_p2_ref": 24.077939823861165,
+        "cloud_dark_p2_copy": 25.05805617428338,
+        "cloud_grad_p99_ref": 3.6055564880371094,
+        "cloud_grad_p99_copy": 2.697901487350464,
+        "coast_chamfer": 16.471012459665637,
+        "coast_chamfer_med": 7.655125593091808,
+        "coast_chamfer_p90": 39.20936386853744,
+        "coast_chamfer_worst": 189.4887859478761,
+        "edge_iou": 0.27708633842008557,
+        "land_iou": 0.6949548744526852,
+        "cloud_ssim": 0.9468058538370278,
+        "cam": [
+          81.592,
+          36.296,
+          358.87
+        ]
+      },
+      {
+        "module": "flow",
+        "t": 6.8,
+        "ref": "ggt_brazil_cape_t30.jpg",
+        "ssim": 0.8400861492406175,
+        "hist": 0.8448266129788312,
+        "mae": 0.0635356456041336,
+        "pass": false,
+        "caption_iou": 0.938202736860455,
+        "fog_frac_ref": 0.5821108217592592,
+        "fog_frac_copy": 0.5591898148148148,
+        "puff_scale_px": 268.72695849222913,
+        "cloud_contrast_ref": 5.482969284057617,
+        "cloud_contrast_copy": 4.8517746925354,
+        "cloud_spec_ref": 0.17967540520716951,
+        "cloud_spec_copy": 0.2456082745636188,
+        "hole_turn_ok": true,
+        "hole_min_turn_deg": 21.338715043157613,
+        "hole_min_interior_deg": 145.27901922824736,
+        "hole_ramp_ref": 84.05973161756992,
+        "hole_ramp_copy": 100.31446868181229,
+        "hole_min_radius_px": 105.20207892448187,
+        "hole_min_radius_ok": true,
+        "alpha_smooth_ok": true,
+        "alpha_grad_p999": 0.011091870416309005,
+        "alpha_grad_ramp_mean": 0.007795921752406259,
+        "alpha_isoline_ok": true,
+        "cloud_hist_corr": 0.9676887777483315,
+        "cloud_dark_p2_ref": 24.077939823861165,
+        "cloud_dark_p2_copy": 26.39432223965418,
+        "cloud_grad_p99_ref": 2.5,
+        "cloud_grad_p99_copy": 3.3538317680358887,
+        "coast_chamfer": 12.584222706028244,
+        "coast_chamfer_med": 8.393459529062941,
+        "coast_chamfer_p90": 29.507661696395992,
+        "coast_chamfer_worst": 139.5564401953561,
+        "edge_iou": 0.2610938269322147,
+        "land_iou": 0.5826433649825652,
+        "cloud_ssim": 0.9513186539883368,
+        "cam": [
+          -93.376,
+          19.68,
+          177.15
+        ]
+      }
+    ],
+    "heatmap": [
+      {
+        "module": "heatmap",
+        "t": 4.0,
+        "ref": "f_0025.jpg",
+        "ssim": 0.6671443479798546,
+        "hist": 0.8089437532082041,
+        "mae": 0.09468599408864975,
+        "pass": false,
+        "caption_iou": 0.0,
+        "coast_chamfer": 66.61491227034388,
+        "coast_chamfer_med": 17.360022573334675,
+        "coast_chamfer_p90": 260.7265268858564,
+        "coast_chamfer_worst": 618.2184080080438,
+        "edge_iou": 0.13237250368816914,
+        "land_iou": 0.02300564490361061,
+        "cam": [
+          130.94,
+          33.56,
+          11.3
+        ]
+      },
+      {
+        "module": "heatmap",
+        "t": 6.8,
+        "ref": "f_0055.jpg",
+        "ssim": 0.06581622601235614,
+        "hist": 0.9171784775471599,
+        "mae": 0.2496621459722519,
+        "pass": true,
+        "caption_iou": 1.0,
+        "coast_chamfer": 4.649004451684972,
+        "coast_chamfer_med": 2.995352392457285,
+        "coast_chamfer_p90": 11.543477797989778,
+        "coast_chamfer_worst": 55.14526271584895,
+        "street_floor_ssim": 0.06589746986299204,
+        "edge_iou": 0.5689064337843414,
+        "land_iou": 0.0794602435229418,
+        "cam": [
+          129.862,
+          32.7734,
+          0.01325
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "module": "timeline",
+        "t": 4.0,
+        "ref": "ref3_year_t5.5.jpg",
+        "ssim": 0.5324335070418308,
+        "hist": 0.49571380221137223,
+        "mae": 0.1536937654018402,
+        "pass": false,
+        "caption_iou": 0.6778919746337196,
+        "coast_chamfer": 16.21168951131596,
+        "coast_chamfer_med": 8.45996280683079,
+        "coast_chamfer_p90": 43.2955205729067,
+        "coast_chamfer_worst": 162.5207679036744,
+        "edge_iou": 0.27945323807904116,
+        "land_iou": 0.3624750308231943,
+        "cam": [
+          56.3,
+          33.1,
+          180.0
+        ]
+      },
+      {
+        "module": "timeline",
+        "t": 6.8,
+        "ref": "ref3_year_t8.jpg",
+        "ssim": 0.3603757173636133,
+        "hist": 0.5603091610662535,
+        "mae": 0.21310192346572876,
+        "pass": false,
+        "caption_iou": 0.17111135299880265,
+        "coast_chamfer": 16.390031043417174,
+        "coast_chamfer_med": 7.531128874149275,
+        "coast_chamfer_p90": 41.615931919634974,
+        "coast_chamfer_worst": 205.71825392998065,
+        "edge_iou": 0.2910306299088685,
+        "land_iou": 0.4291607710715536,
+        "cam": [
+          66.3,
+          35.0,
+          20.0
+        ]
+      },
+      {
+        "module": "timeline",
+        "t": 9.2,
+        "ref": "ref3_year_t8.jpg",
+        "ssim": 0.3603757173636133,
+        "hist": 0.5603091610662535,
+        "mae": 0.21310192346572876,
+        "pass": false,
+        "caption_iou": 0.17111135299880265,
+        "coast_chamfer": 16.390031043417174,
+        "coast_chamfer_med": 7.531128874149275,
+        "coast_chamfer_p90": 41.615931919634974,
+        "coast_chamfer_worst": 205.71825392998065,
+        "edge_iou": 0.2910306299088685,
+        "land_iou": 0.4291607710715536,
+        "cam": [
+          66.3,
+          35.0,
+          20.0
+        ]
+      }
+    ],
+    "boundary": [
+      {
+        "module": "boundary",
+        "t": 4.0,
+        "ref": "f_0169.jpg",
+        "ssim": 0.6086864098457305,
+        "hist": 0.2692347959952977,
+        "mae": 0.17286346852779388,
+        "pass": false,
+        "caption_iou": 0.0,
+        "coast_chamfer": 25.746564753924897,
+        "coast_chamfer_med": 9.0,
+        "coast_chamfer_p90": 74.72001872658765,
+        "coast_chamfer_worst": 364.67108467768594,
+        "edge_iou": 0.2787077368841022,
+        "land_iou": 0.47944997479014795,
+        "cam": [
+          127.5,
+          45.0,
+          32.0
+        ]
+      },
+      {
+        "module": "boundary",
+        "t": 6.8,
+        "ref": "f_0169.jpg",
+        "ssim": 0.6084725749763582,
+        "hist": 0.2693209020431048,
+        "mae": 0.17294925451278687,
+        "pass": false,
+        "caption_iou": 0.0,
+        "coast_chamfer": 25.740036106425364,
+        "coast_chamfer_med": 9.0,
+        "coast_chamfer_p90": 74.72001872658765,
+        "coast_chamfer_worst": 364.67108467768594,
+        "edge_iou": 0.2787399244564066,
+        "land_iou": 0.479398044909836,
+        "cam": [
+          127.5,
+          45.0,
+          32.0
+        ]
+      }
+    ],
+    "label": [
+      {
+        "module": "label",
+        "t": 4.0,
+        "ref": "f_0055.jpg",
+        "ssim": 0.06606284506566903,
+        "hist": 0.9172064529588955,
+        "mae": 0.2509396970272064,
+        "pass": true,
+        "caption_iou": 1.0,
+        "coast_chamfer": 4.795553048813307,
+        "coast_chamfer_med": 3.08113883008419,
+        "coast_chamfer_p90": 12.02268050859363,
+        "coast_chamfer_worst": 58.25804665451803,
+        "street_floor_ssim": 0.06589746986299204,
+        "edge_iou": 0.5610341098882845,
+        "land_iou": 0.07441011346236896,
+        "cam": [
+          129.862,
+          32.7734,
+          0.01325
+        ]
+      },
+      {
+        "module": "label",
+        "t": 6.8,
+        "ref": "f_0121.jpg",
+        "ssim": 0.6009834541895039,
+        "hist": 0.46646363281381187,
+        "mae": 0.13270089030265808,
+        "pass": false,
+        "caption_iou": 0.82277318640955,
+        "coast_chamfer": 19.27268653868812,
+        "coast_chamfer_med": 8.0,
+        "coast_chamfer_p90": 52.85907342684822,
+        "coast_chamfer_worst": 517.8764331382536,
+        "edge_iou": 0.3185979109662119,
+        "land_iou": 0.0755314075979365,
+        "cam": [
+          143.23,
+          21.58,
+          71.76
+        ]
+      }
+    ],
+    "camera": [
+      {
+        "module": "camera",
+        "t": 4.0,
+        "ref": "ref4_dive_t1.0.jpg",
+        "ssim": 0.684217181830239,
+        "hist": 0.6491077914470168,
+        "mae": 0.12993842363357544,
+        "pass": false,
+        "caption_iou": 0.0,
+        "coast_chamfer": 44.25715670802683,
+        "coast_chamfer_med": 20.728002668066168,
+        "coast_chamfer_p90": 124.24694745211067,
+        "coast_chamfer_worst": 364.01785670486004,
+        "edge_iou": 0.1488960944331099,
+        "land_iou": 0.08414877683474788,
+        "cam": [
+          135.2,
+          35.2,
+          31.4
+        ]
+      },
+      {
+        "module": "camera",
+        "t": 9.2,
+        "ref": "ref4_dive_t8.50.jpg",
+        "ssim": 0.06825830324356204,
+        "hist": 0.9258166621435757,
+        "mae": 0.2520598769187927,
+        "pass": true,
+        "caption_iou": 1.0,
+        "coast_chamfer": 4.852622753465592,
+        "coast_chamfer_med": 3.0,
+        "coast_chamfer_p90": 12.076473218982953,
+        "coast_chamfer_worst": 68.54195795277518,
+        "street_floor_ssim": 0.06919214775507955,
+        "edge_iou": 0.5648919825121325,
+        "land_iou": 0.08171302472971051,
+        "cam": [
+          129.862,
+          32.7734,
+          0.01325
+        ]
+      }
+    ],
+    "story": [
+      {
+        "module": "story",
+        "t": 4.0,
+        "ref": "f_0055.jpg",
+        "ssim": 0.06649445167170112,
+        "hist": 0.935923882754779,
+        "mae": 0.2365313619375229,
+        "pass": true,
+        "caption_iou": 1.0,
+        "coast_chamfer": 4.0177807268425605,
+        "coast_chamfer_med": 2.5,
+        "coast_chamfer_p90": 9.801162633521313,
+        "coast_chamfer_worst": 48.093658625644196,
+        "street_floor_ssim": 0.06675521270647813,
+        "edge_iou": 0.6181986649615914,
+        "land_iou": 0.10070733312819634,
+        "cam": [
+          129.86245,
+          32.77295,
+          0.0175
+        ]
+      },
+      {
+        "module": "story",
+        "t": 6.8,
+        "ref": "f_0169.jpg",
+        "ssim": 0.6084725749763582,
+        "hist": 0.2693209020431048,
+        "mae": 0.17294925451278687,
+        "pass": false,
+        "caption_iou": 0.0,
+        "coast_chamfer": 25.740036106425364,
+        "coast_chamfer_med": 9.0,
+        "coast_chamfer_p90": 74.72001872658765,
+        "coast_chamfer_worst": 364.67108467768594,
+        "edge_iou": 0.2787399244564066,
+        "land_iou": 0.479398044909836,
+        "cam": [
+          127.5,
+          45.0,
+          32.0
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,126 @@
+{
+ "slug": "spain-africa-cities",
+ "checked_kst": "2026-11-04 18:20 KST",
+ "ref": "ggt",
+ "lines_sha": "0574748d9000",
+ "status_note": "L07 changed from 'double fences' to '6 m high' (Melilla is a triple fence). | v2 hook: L01 now speaks the title question; L02 reworded, same facts.",
+ "claims": [
+  {
+   "id": "L01_two_cities",
+   "claim": "Spain owns two cities on Morocco's coast (Ceuta, Melilla)",
+   "verdict": "verified",
+   "detail": "Ceuta and Melilla are Spanish autonomous cities on the North African coast bordering Morocco.",
+   "sources": [
+    "https://www.britannica.com/place/Ceuta",
+    "https://www.britannica.com/place/Melilla"
+   ]
+  },
+  {
+   "id": "L03_1497",
+   "claim": "Melilla taken by Spain in 1497, Spanish ever since",
+   "verdict": "verified",
+   "detail": "Britannica: Melilla was captured by Spain in 1497 and has been Spanish since.",
+   "sources": [
+    "https://www.britannica.com/place/Melilla"
+   ]
+  },
+  {
+   "id": "L04_1415_1580",
+   "claim": "Ceuta captured by Portugal 1415, passed to Spain 1580",
+   "verdict": "approx",
+   "detail": "Portugal took Ceuta 1415; it came under the Spanish crown with the Iberian Union in 1580, chose to stay Spanish after 1640, formally ceded by the Treaty of Lisbon 1668.",
+   "sources": [
+    "https://www.britannica.com/place/Ceuta"
+   ]
+  },
+  {
+   "id": "L05_1956",
+   "claim": "Morocco independent 1956; Spain kept both cities",
+   "verdict": "verified",
+   "detail": "Morocco gained independence from France/Spain in 1956; Ceuta and Melilla stayed Spanish.",
+   "sources": [
+    "https://www.britannica.com/place/Morocco/Independence",
+    "https://www.britannica.com/place/Ceuta"
+   ]
+  },
+  {
+   "id": "L06_autonomous_EU",
+   "claim": "Autonomous cities, part of Spain and of the EU",
+   "verdict": "verified",
+   "detail": "Statutes of autonomy 1995; part of Spain and the EU (special customs status).",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Autonomous_communities_of_Spain",
+    "https://www.britannica.com/place/Ceuta"
+   ]
+  },
+  {
+   "id": "L07_fences_6m",
+   "claim": "Both sealed off from Morocco by border fences six meters high",
+   "verdict": "verified",
+   "detail": "Ceuta: parallel 6 m fences; Melilla: two 6 m fences plus a 3 m middle barrier (raised to 6 m in 2005).",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Ceuta_border_fence",
+    "https://en.wikipedia.org/wiki/Melilla_border_fence",
+    "https://www.thelocal.es/20170126/what-donald-trump-can-learn-from-spains-two-border-fences"
+   ]
+  },
+  {
+   "id": "L08_ceuta_18.5",
+   "claim": "Ceuta is 18.5 km²",
+   "verdict": "verified",
+   "detail": "Ceuta area 18.5 km² (INE / Britannica 7.5 sq mi).",
+   "sources": [
+    "https://www.britannica.com/place/Ceuta",
+    "https://en.wikipedia.org/wiki/Ceuta"
+   ]
+  },
+  {
+   "id": "L09_third_manhattan",
+   "claim": "Ceuta ≈ one third of Manhattan",
+   "verdict": "verified",
+   "detail": "Manhattan land area 59.1 km² (22.83 sq mi, Census); 18.5/59.1 = 0.31. Overlay drawn at true scale (km-projected outline).",
+   "sources": [
+    "https://www.census.gov/quickfacts/newyorkcountymanhattanboroughnewyork",
+    "https://en.wikipedia.org/wiki/Manhattan"
+   ]
+  },
+  {
+   "id": "L10_melilla",
+   "claim": "Melilla ≈ 12 km², over 80,000 people",
+   "verdict": "verified",
+   "detail": "Area 12.3 km²; population ~85,000 (INE 2023).",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Melilla",
+    "https://www.ine.es/"
+   ]
+  },
+  {
+   "id": "L11_morocco_claim",
+   "claim": "Morocco claims both cities",
+   "verdict": "verified",
+   "detail": "Morocco does not recognize Spanish sovereignty and claims both.",
+   "sources": [
+    "https://www.britannica.com/place/Melilla",
+    "https://en.wikipedia.org/wiki/Ceuta_border_fence"
+   ]
+  },
+  {
+   "id": "L12_spanish_centuries",
+   "claim": "Spain says they have been Spanish for centuries",
+   "verdict": "verified",
+   "detail": "Spanish position: Spanish since 1497 (Melilla) and 1580/1668 (Ceuta), before Morocco existed as a modern state.",
+   "sources": [
+    "https://www.britannica.com/place/Melilla"
+   ]
+  },
+  {
+   "id": "L02_500yrs",
+   "claim": "the story starts over five hundred years ago",
+   "verdict": "verified",
+   "detail": "Melilla taken by Spain in 1497 (529 years before 2026); Ceuta taken by Portugal 1415.",
+   "sources": [
+    "https://www.britannica.com/place/Melilla"
+   ]
+  }
+ ]
+}

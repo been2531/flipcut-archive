@@ -1,0 +1,39 @@
+{
+ "sheet": [
+  3480,
+  5651
+ ],
+ "text_overlaps": 0,
+ "text_overlap_pairs": [],
+ "out_of_bounds": 0,
+ "oob": [],
+ "cut_units": [
+  [
+   "01:UNIT:char_engineer_analyst_docu",
+   [
+    230,
+    1230,
+    407,
+    1530
+   ]
+  ],
+  [
+   "01:UNIT:unit_euv_lithography_docu",
+   [
+    386,
+    1100,
+    1053,
+    1570
+   ]
+  ],
+  [
+   "02:UNIT:unit_oil_tanker_docu",
+   [
+    184,
+    1200,
+    677,
+    1500
+   ]
+  ]
+ ]
+}

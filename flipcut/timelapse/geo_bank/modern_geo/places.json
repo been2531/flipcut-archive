@@ -1,0 +1,182 @@
+{
+ "schema": "pickle-geoplaces/1.0",
+ "playlist": "modern_geo",
+ "purpose": "시나리오 큐가 pins/카메라에 쓰는 지명 좌표. 해협·항로 좌표는 여기 넣지 않는다(geo_bank/modern_geo/chokepoints.json·shipping_routes.json이 원본).",
+ "coordinate_order": "lon,lat",
+ "licence": "Mixed: rows marked OpenStreetMap are ODbL 1.0 data; rows marked fact_bank reuse that bank's coord_source. Coordinates are facts; attribution is kept per row.",
+ "attribution": "© OpenStreetMap contributors (ODbL 1.0) · fact_bank geo entries",
+ "count": 9,
+ "places": [
+  {
+   "key": "odesa",
+   "name_en": "Odesa",
+   "name_ko": "오데사",
+   "coords": [
+    30.73229,
+    46.4843
+   ],
+   "coord_source": "OpenStreetMap Nominatim lookup (ODbL 1.0) — osm_type=relation, osm_id=1413934",
+   "osm": {
+    "type": "relation",
+    "id": 1413934,
+    "class": null,
+    "type_name": "city",
+    "query": "Odesa, Ukraine",
+    "display_name": "Одеса, Одеська міська громада, Одеський район, Одеська область, Україна"
+   },
+   "note_ko": "2023년 8월 이후 흑해 회랑의 출발 항만"
+  },
+  {
+   "key": "novorossiysk",
+   "name_en": "Novorossiysk",
+   "name_ko": "노보로시스크",
+   "coords": [
+    37.76907,
+    44.72396
+   ],
+   "coord_source": "OpenStreetMap Nominatim lookup (ODbL 1.0) — osm_type=relation, osm_id=1477110",
+   "osm": {
+    "type": "relation",
+    "id": 1477110,
+    "class": null,
+    "type_name": "city",
+    "query": "Novorossiysk, Krasnodar Krai, Russia",
+    "display_name": "Новороссийск, городской округ Новороссийск, Краснодарский край, Южный федеральный округ, 353900, Россия"
+   },
+   "note_ko": "흑해함대 기지·러시아 곡물 수출항 대체지"
+  },
+  {
+   "key": "sevastopol",
+   "name_en": "Sevastopol",
+   "name_ko": "세바스토폴",
+   "coords": [
+    33.52208,
+    44.60544
+   ],
+   "coord_source": "OpenStreetMap Nominatim lookup (ODbL 1.0) — osm_type=relation, osm_id=3030976",
+   "osm": {
+    "type": "relation",
+    "id": 3030976,
+    "class": null,
+    "type_name": "city",
+    "query": "Sevastopol",
+    "display_name": "Севастополь, 299000-299699, Україна"
+   },
+   "note_ko": "흑해함대 주기지"
+  },
+  {
+   "key": "mariupol",
+   "name_en": "Mariupol",
+   "name_ko": "마리우폴",
+   "coords": [
+    37.54996,
+    47.09576
+   ],
+   "coord_source": "OpenStreetMap Nominatim lookup (ODbL 1.0) — osm_type=relation, osm_id=1748539",
+   "osm": {
+    "type": "relation",
+    "id": 1748539,
+    "class": null,
+    "type_name": "administrative",
+    "query": "Mariupol, Donetsk Oblast, Ukraine",
+    "display_name": "Маріуполь, Центральний район, Маріупольська міська громада, Маріупольський район, Донецька область, 87500-87590, Україна"
+   },
+   "note_ko": "2022년 5월 함락 — 아조프해 항만 상실"
+  },
+  {
+   "key": "taipei",
+   "name_en": "Taipei",
+   "name_ko": "타이베이",
+   "coords": [
+    121.56368,
+    25.03752
+   ],
+   "coord_source": "OpenStreetMap Nominatim lookup (ODbL 1.0) — osm_type=relation, osm_id=1293250",
+   "osm": {
+    "type": "relation",
+    "id": 1293250,
+    "class": null,
+    "type_name": "administrative",
+    "query": "Taipei, Taiwan",
+    "display_name": "臺北市, 臺灣"
+   },
+   "note_ko": "대만 행정 중심"
+  },
+  {
+   "key": "hsinchu",
+   "name_en": "Hsinchu",
+   "name_ko": "신주",
+   "coords": [
+    120.96868,
+    24.80663
+   ],
+   "coord_source": "OpenStreetMap Nominatim lookup (ODbL 1.0) — osm_type=relation, osm_id=2849488",
+   "osm": {
+    "type": "relation",
+    "id": 2849488,
+    "class": null,
+    "type_name": "administrative",
+    "query": "Hsinchu, Taiwan",
+    "display_name": "新竹市, 臺灣"
+   },
+   "note_ko": "TSMC 본사·주요 팹 밀집지"
+  },
+  {
+   "key": "kaohsiung",
+   "name_en": "Kaohsiung",
+   "name_ko": "가오슝",
+   "coords": [
+    120.31204,
+    22.62033
+   ],
+   "coord_source": "OpenStreetMap Nominatim lookup (ODbL 1.0) — osm_type=relation, osm_id=2127079",
+   "osm": {
+    "type": "relation",
+    "id": 2127079,
+    "class": null,
+    "type_name": "administrative",
+    "query": "Kaohsiung, Taiwan",
+    "display_name": "高雄市, 臺灣"
+   },
+   "note_ko": "대만 최대 컨테이너 항만"
+  },
+  {
+   "key": "ras_tanura",
+   "name_en": "Ras Tanura",
+   "name_ko": "라스타누라",
+   "coords": [
+    50.06735,
+    26.70742
+   ],
+   "coord_source": "OpenStreetMap Nominatim lookup (ODbL 1.0) — osm_type=node, osm_id=1237805652",
+   "osm": {
+    "type": "node",
+    "id": 1237805652,
+    "class": null,
+    "type_name": "town",
+    "query": "Ras Tanura, Saudi Arabia",
+    "display_name": "رأس تنورة, محافظة رأس تنوره, المنطقة الشرقية, 32811, السعودية"
+   },
+   "note_ko": "걸프 최대 원유 수출 터미널 — 희망봉 우회 거리 계산의 출발점"
+  },
+  {
+   "key": "yanbu",
+   "name_en": "Yanbu",
+   "name_ko": "얀부",
+   "coords": [
+    38.06871,
+    24.08902
+   ],
+   "coord_source": "OpenStreetMap Nominatim lookup (ODbL 1.0) — osm_type=node, osm_id=3148037089",
+   "osm": {
+    "type": "node",
+    "id": 3148037089,
+    "class": null,
+    "type_name": "city",
+    "query": "Yanbu, Saudi Arabia",
+    "display_name": "ينبع, محافظة ينبع, منطقة المدينة المنورة, 46424, السعودية"
+   },
+   "note_ko": "홍해 측 원유 터미널 — 동서 송유관 종점"
+  }
+ ]
+}

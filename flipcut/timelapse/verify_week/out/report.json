@@ -1,0 +1,824 @@
+{
+ "de": {
+  "title": "Germany 1871-1990",
+  "cam": {
+   "lon0": 5.0,
+   "lon1": 19.0,
+   "lat_top": 54.9,
+   "lat_bottom": 40.75,
+   "w": 1080,
+   "h": 1640
+  },
+  "cuts": [
+   {
+    "year": "1880",
+    "src": "hb1880",
+    "names": [
+     "Germany"
+    ],
+    "found": [
+     "Germany"
+    ],
+    "missing": [],
+    "km2": 485,
+    "vertices": 18,
+    "db_area": null
+   },
+   {
+    "year": "1914",
+    "src": "cs:1914-06-01",
+    "names": [
+     "Germany (Prussia)"
+    ],
+    "found": [
+     "Germany (Prussia)"
+    ],
+    "missing": [],
+    "km2": 538093,
+    "vertices": 2004,
+    "db_area": null
+   },
+   {
+    "year": "1920",
+    "src": "cs:1920-06-01",
+    "names": [
+     "Germany (Prussia)"
+    ],
+    "found": [
+     "Germany (Prussia)"
+    ],
+    "missing": [],
+    "km2": 469079,
+    "vertices": 1895,
+    "db_area": null
+   },
+   {
+    "year": "1938",
+    "src": "hb1938",
+    "names": [
+     "Germany"
+    ],
+    "found": [
+     "Germany"
+    ],
+    "missing": [],
+    "km2": 560417,
+    "vertices": 363,
+    "db_area": null
+   },
+   {
+    "year": "1945",
+    "src": "hb1945",
+    "names": [
+     "Germany (Soviet)",
+     "Germany (UK)",
+     "Germany (USA)",
+     "Germany (France)"
+    ],
+    "found": [
+     "Germany (Soviet)",
+     "Germany (UK)",
+     "Germany (USA)",
+     "Germany (France)"
+    ],
+    "missing": [],
+    "km2": 347402,
+    "vertices": 377,
+    "db_area": null
+   },
+   {
+    "year": "1949",
+    "src": "cs:1955-06-01",
+    "names": [
+     "German Federal Republic",
+     "German Democratic Republic"
+    ],
+    "found": [
+     "German Federal Republic",
+     "German Democratic Republic"
+    ],
+    "missing": [],
+    "km2": 355625,
+    "vertices": 1520,
+    "db_area": null
+   },
+   {
+    "year": "1990",
+    "src": "cs:1995-06-01",
+    "names": [
+     "German Federal Republic"
+    ],
+    "found": [
+     "German Federal Republic"
+    ],
+    "missing": [],
+    "km2": 355625,
+    "vertices": 1369,
+    "db_area": null
+   }
+  ],
+  "contact": "/workspace/work/timelapse/verify_week/out/ep_de_contact.png"
+ },
+ "ah": {
+  "title": "Austria-Hungary 1914-1920",
+  "cam": {
+   "lon0": 9.0,
+   "lon1": 27.0,
+   "lat_top": 51.6,
+   "lat_bottom": 31.4,
+   "w": 1080,
+   "h": 1640
+  },
+  "cuts": [
+   {
+    "year": "1914",
+    "src": "hb1914",
+    "names": [
+     "Austro-Hungarian Empire"
+    ],
+    "found": [
+     "Austro-Hungarian Empire"
+    ],
+    "missing": [],
+    "km2": 650549,
+    "vertices": 403,
+    "db_area": null
+   },
+   {
+    "year": "1918",
+    "src": "cs:1918-11-20",
+    "names": [
+     "Hungary",
+     "Austria"
+    ],
+    "found": [
+     "Austria",
+     "Hungary"
+    ],
+    "missing": [],
+    "km2": 533622,
+    "vertices": 1887,
+    "db_area": null
+   },
+   {
+    "year": "1919",
+    "src": "cs:1919-10-01",
+    "names": [
+     "Hungary",
+     "Austria"
+    ],
+    "found": [
+     "Austria",
+     "Hungary"
+    ],
+    "missing": [],
+    "km2": 340759,
+    "vertices": 869,
+    "db_area": null
+   },
+   {
+    "year": "1920",
+    "src": "cs:1921-06-01",
+    "names": [
+     "Hungary"
+    ],
+    "found": [
+     "Hungary"
+    ],
+    "missing": [],
+    "km2": 92738,
+    "vertices": 298,
+    "db_area": null
+   },
+   {
+    "year": "1939",
+    "src": "cs:1939-06-01",
+    "names": [
+     "Hungary"
+    ],
+    "found": [
+     "Hungary"
+    ],
+    "missing": [],
+    "km2": 108485,
+    "vertices": 272,
+    "db_area": null
+   },
+   {
+    "year": "1947",
+    "src": "cs:1950-01-01",
+    "names": [
+     "Hungary"
+    ],
+    "found": [
+     "Hungary"
+    ],
+    "missing": [],
+    "km2": 92738,
+    "vertices": 298,
+    "db_area": null
+   }
+  ],
+  "contact": "/workspace/work/timelapse/verify_week/out/ep_ah_contact.png"
+ },
+ "ot": {
+  "title": "Ottoman Empire 1700-1923",
+  "cam": {
+   "lon0": 14.0,
+   "lon1": 52.0,
+   "lat_top": 50.0,
+   "lat_bottom": 0.2,
+   "w": 1080,
+   "h": 1640
+  },
+  "cuts": [
+   {
+    "year": "1700",
+    "src": "hb1700",
+    "names": [
+     "Ottoman Empire"
+    ],
+    "found": [
+     "Ottoman Empire"
+    ],
+    "missing": [],
+    "km2": 4282182,
+    "vertices": 1101,
+    "db_area": null
+   },
+   {
+    "year": "1800",
+    "src": "hb1800",
+    "names": [
+     "Ottoman Empire"
+    ],
+    "found": [
+     "Ottoman Empire"
+    ],
+    "missing": [],
+    "km2": 3089141,
+    "vertices": 1196,
+    "db_area": null
+   },
+   {
+    "year": "1886",
+    "src": "cs:1900-01-01",
+    "names": [
+     "Turkey (Ottoman Empire)"
+    ],
+    "found": [
+     "Turkey (Ottoman Empire)"
+    ],
+    "missing": [],
+    "km2": 2824850,
+    "vertices": 3900,
+    "db_area": null
+   },
+   {
+    "year": "1913",
+    "src": "cs:1913-06-01",
+    "names": [
+     "Turkey (Ottoman Empire)"
+    ],
+    "found": [
+     "Turkey (Ottoman Empire)"
+    ],
+    "missing": [],
+    "km2": 1785219,
+    "vertices": 2585,
+    "db_area": null
+   },
+   {
+    "year": "1914",
+    "src": "cs:1914-06-01",
+    "names": [
+     "Turkey (Ottoman Empire)"
+    ],
+    "found": [
+     "Turkey (Ottoman Empire)"
+    ],
+    "missing": [],
+    "km2": 1785219,
+    "vertices": 2585,
+    "db_area": null
+   },
+   {
+    "year": "1920",
+    "src": "cs:1920-06-01",
+    "names": [
+     "Turkey (Ottoman Empire)"
+    ],
+    "found": [
+     "Turkey (Ottoman Empire)"
+    ],
+    "missing": [],
+    "km2": 779311,
+    "vertices": 1164,
+    "db_area": null
+   },
+   {
+    "year": "1923",
+    "src": "cs:1925-01-01",
+    "names": [
+     "Turkey (Ottoman Empire)"
+    ],
+    "found": [
+     "Turkey (Ottoman Empire)"
+    ],
+    "missing": [],
+    "km2": 779311,
+    "vertices": 1164,
+    "db_area": null
+   }
+  ],
+  "contact": "/workspace/work/timelapse/verify_week/out/ep_ot_contact.png"
+ },
+ "mx": {
+  "title": "Mexico 1821-1853",
+  "cam": {
+   "lon0": -120.0,
+   "lon1": -88.0,
+   "lat_top": 38.0,
+   "lat_bottom": -7.43,
+   "w": 1080,
+   "h": 1640
+  },
+  "cuts": [
+   {
+    "year": "1821",
+    "src": "hb1800",
+    "names": [
+     "Viceroyalty of New Spain"
+    ],
+    "found": [
+     "Viceroyalty of New Spain"
+    ],
+    "missing": [],
+    "km2": 4051850,
+    "vertices": 537,
+    "db_area": null
+   },
+   {
+    "year": "1848",
+    "src": "hb1880",
+    "names": [
+     "Mexico"
+    ],
+    "found": [
+     "Mexico"
+    ],
+    "missing": [],
+    "km2": 1923654,
+    "vertices": 350,
+    "db_area": null
+   }
+  ],
+  "contact": "/workspace/work/timelapse/verify_week/out/ep_mx_contact.png"
+ },
+ "bo": {
+  "title": "Bolivia-Paraguay 1900-1938",
+  "cam": {
+   "lon0": -74.0,
+   "lon1": -54.0,
+   "lat_top": 0.0,
+   "lat_bottom": -29.04,
+   "w": 1080,
+   "h": 1640
+  },
+  "cuts": [
+   {
+    "year": "1900",
+    "src": "cs:1900-01-01",
+    "names": [
+     "Bolivia",
+     "Paraguay"
+    ],
+    "found": [
+     "Bolivia",
+     "Paraguay"
+    ],
+    "missing": [],
+    "km2": 1619421,
+    "vertices": 813,
+    "db_area": null
+   },
+   {
+    "year": "1903",
+    "src": "cs:1904-06-01",
+    "names": [
+     "Bolivia",
+     "Paraguay"
+    ],
+    "found": [
+     "Bolivia",
+     "Paraguay"
+    ],
+    "missing": [],
+    "km2": 1493333,
+    "vertices": 888,
+    "db_area": null
+   },
+   {
+    "year": "1932",
+    "src": "cs:1932-06-01",
+    "names": [
+     "Bolivia",
+     "Paraguay"
+    ],
+    "found": [
+     "Bolivia",
+     "Paraguay"
+    ],
+    "missing": [],
+    "km2": 1490011,
+    "vertices": 941,
+    "db_area": null
+   },
+   {
+    "year": "1938",
+    "src": "cs:1940-06-01",
+    "names": [
+     "Bolivia",
+     "Paraguay"
+    ],
+    "found": [
+     "Bolivia",
+     "Paraguay"
+    ],
+    "missing": [],
+    "km2": 1490011,
+    "vertices": 1007,
+    "db_area": null
+   },
+   {
+    "year": "2020",
+    "src": "cs:2015-06-01",
+    "names": [
+     "Bolivia",
+     "Paraguay"
+    ],
+    "found": [
+     "Bolivia",
+     "Paraguay"
+    ],
+    "missing": [],
+    "km2": 1490011,
+    "vertices": 1007,
+    "db_area": null
+   }
+  ],
+  "contact": "/workspace/work/timelapse/verify_week/out/ep_bo_contact.png"
+ },
+ "cn": {
+  "title": "China 1800-1994 (wide plate)",
+  "cam": {
+   "lon0": 73.0,
+   "lon1": 135.0,
+   "lat_top": 53.0,
+   "lat_bottom": 18.76,
+   "w": 1080,
+   "h": 760
+  },
+  "cuts": [
+   {
+    "year": "1800",
+    "src": "hb1800",
+    "names": [
+     "Qing Empire"
+    ],
+    "found": [
+     "Qing Empire"
+    ],
+    "missing": [],
+    "km2": 12202395,
+    "vertices": 728,
+    "db_area": null
+   },
+   {
+    "year": "1880",
+    "src": "hb1880",
+    "names": [
+     "Manchu Empire"
+    ],
+    "found": [
+     "Manchu Empire"
+    ],
+    "missing": [],
+    "km2": 11012191,
+    "vertices": 781,
+    "db_area": null
+   },
+   {
+    "year": "1914",
+    "src": "hb1914",
+    "names": [
+     "Manchu Empire"
+    ],
+    "found": [
+     "Manchu Empire"
+    ],
+    "missing": [],
+    "km2": 6574410,
+    "vertices": 587,
+    "db_area": null
+   },
+   {
+    "year": "1920",
+    "src": "cs:1921-06-01",
+    "names": [
+     "China"
+    ],
+    "found": [
+     "China"
+    ],
+    "missing": [],
+    "km2": 7493915,
+    "vertices": 4548,
+    "db_area": null
+   },
+   {
+    "year": "1945",
+    "src": "hb1945",
+    "names": [
+     "China"
+    ],
+    "found": [
+     "China"
+    ],
+    "missing": [],
+    "km2": 5452867,
+    "vertices": 434,
+    "db_area": null
+   },
+   {
+    "year": "1960",
+    "src": "hb1960",
+    "names": [
+     "China"
+    ],
+    "found": [
+     "China"
+    ],
+    "missing": [],
+    "km2": 8198913,
+    "vertices": 769,
+    "db_area": null
+   },
+   {
+    "year": "1994",
+    "src": "cs:2015-06-01",
+    "names": [
+     "China"
+    ],
+    "found": [
+     "China"
+    ],
+    "missing": [],
+    "km2": 9367449,
+    "vertices": 4649,
+    "db_area": null
+   }
+  ],
+  "contact": "/workspace/work/timelapse/verify_week/out/ep_cn_contact.png"
+ },
+ "yu": {
+  "title": "Yugoslavia 1918-2008",
+  "cam": {
+   "lon0": 12.5,
+   "lon1": 24.5,
+   "lat_top": 47.6,
+   "lat_bottom": 33.88,
+   "w": 1080,
+   "h": 1640
+  },
+  "cuts": [
+   {
+    "year": "1920",
+    "src": "hb1920",
+    "names": [
+     "Yugoslavia"
+    ],
+    "found": [
+     "Yugoslavia"
+    ],
+    "missing": [],
+    "km2": 243236,
+    "vertices": 130,
+    "db_area": null
+   },
+   {
+    "year": "1938",
+    "src": "hb1938",
+    "names": [
+     "Yugoslavia"
+    ],
+    "found": [
+     "Yugoslavia"
+    ],
+    "missing": [],
+    "km2": 242875,
+    "vertices": 130,
+    "db_area": null
+   },
+   {
+    "year": "1945",
+    "src": "hb1945",
+    "names": [
+     "Yugoslavia"
+    ],
+    "found": [
+     "Yugoslavia"
+    ],
+    "missing": [],
+    "km2": 244094,
+    "vertices": 136,
+    "db_area": null
+   },
+   {
+    "year": "1991",
+    "src": "cs:1991-09-15",
+    "names": [
+     "Yugoslavia"
+    ],
+    "found": [
+     "Yugoslavia"
+    ],
+    "missing": [],
+    "km2": 254671,
+    "vertices": 886,
+    "db_area": null
+   },
+   {
+    "year": "1992",
+    "src": "cs:1992-06-01",
+    "names": [
+     "Yugoslavia"
+    ],
+    "found": [
+     "Yugoslavia"
+    ],
+    "missing": [],
+    "km2": 101731,
+    "vertices": 381,
+    "db_area": null
+   },
+   {
+    "year": "2006",
+    "src": "cs:2010-01-01",
+    "names": [
+     "Serbia",
+     "Montenegro"
+    ],
+    "found": [
+     "Serbia",
+     "Montenegro"
+    ],
+    "missing": [],
+    "km2": 91012,
+    "vertices": 500,
+    "db_area": null
+   }
+  ],
+  "contact": "/workspace/work/timelapse/verify_week/out/ep_yu_contact.png"
+ },
+ "su": {
+  "title": "USSR 1922-1991 (wide plate)",
+  "cam": {
+   "lon0": 19.0,
+   "lon1": 180.0,
+   "lat_top": 62.0,
+   "lat_bottom": -47.82,
+   "w": 1080,
+   "h": 900
+  },
+  "cuts": [
+   {
+    "year": "1922",
+    "src": "cs:1925-06-01",
+    "names": [
+     "Russia (Soviet Union)"
+    ],
+    "found": [
+     "Russia (Soviet Union)"
+    ],
+    "missing": [],
+    "km2": 18946906,
+    "vertices": 8869,
+    "db_area": null
+   },
+   {
+    "year": "1940",
+    "src": "cs:1940-08-01",
+    "names": [
+     "Russia (Soviet Union)"
+    ],
+    "found": [
+     "Russia (Soviet Union)"
+    ],
+    "missing": [],
+    "km2": 19210593,
+    "vertices": 9495,
+    "db_area": null
+   },
+   {
+    "year": "1945",
+    "src": "cs:1946-06-01",
+    "names": [
+     "Russia (Soviet Union)"
+    ],
+    "found": [
+     "Russia (Soviet Union)"
+    ],
+    "missing": [],
+    "km2": 19447153,
+    "vertices": 9587,
+    "db_area": null
+   },
+   {
+    "year": "1991",
+    "src": "cs:1992-06-01",
+    "names": [
+     "Russia (Soviet Union)"
+    ],
+    "found": [
+     "Russia (Soviet Union)"
+    ],
+    "missing": [],
+    "km2": 14277070,
+    "vertices": 8627,
+    "db_area": null
+   },
+   {
+    "year": "1992",
+    "src": "cs:1992-06-01",
+    "names": [
+     "Russia (Soviet Union)"
+    ],
+    "found": [
+     "Russia (Soviet Union)"
+    ],
+    "missing": [],
+    "km2": 14277070,
+    "vertices": 8627,
+    "db_area": null
+   }
+  ],
+  "contact": "/workspace/work/timelapse/verify_week/out/ep_su_contact.png"
+ },
+ "fr": {
+  "title": "France 1783-1815",
+  "cam": {
+   "lon0": -6.0,
+   "lon1": 12.0,
+   "lat_top": 52.0,
+   "lat_bottom": 31.95,
+   "w": 1080,
+   "h": 1640
+  },
+  "cuts": [
+   {
+    "year": "1783",
+    "src": "hb1783",
+    "names": [
+     "France"
+    ],
+    "found": [
+     "France"
+    ],
+    "missing": [],
+    "km2": 534152,
+    "vertices": 267,
+    "db_area": null
+   },
+   {
+    "year": "1800",
+    "src": "hb1800",
+    "names": [
+     "France"
+    ],
+    "found": [
+     "France"
+    ],
+    "missing": [],
+    "km2": 543089,
+    "vertices": 331,
+    "db_area": null
+   },
+   {
+    "year": "1815",
+    "src": "hb1815",
+    "names": [
+     "France"
+    ],
+    "found": [
+     "France"
+    ],
+    "missing": [],
+    "km2": 539064,
+    "vertices": 305,
+    "db_area": null
+   }
+  ],
+  "contact": "/workspace/work/timelapse/verify_week/out/ep_fr_contact.png"
+ }
+}

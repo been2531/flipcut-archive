@@ -1,0 +1,632 @@
+{
+  "id": "red-sea-europe-asia-cables",
+  "playlist": "Hidden Networks",
+  "title": "Why Over 90% of Europe–Asia Internet Still Rides the Red Sea",
+  "title_ko": "홍해 케이블 1편",
+  "total": 45.0,
+  "builder": "compile_story",
+  "basemap": "satellite",
+  "basemap_reason": "Hidden Networks is modern infrastructure; parchment is reserved for history/exploration. Plate is NASA Blue Marble (Wikimedia Whole world - land and oceans, 24000×12000, public domain) composited with Natural Earth 10m bathymetry (public domain) — the same recipe as the network_ours corridor refs — then graded with ge_teal to match that proof look.",
+  "cut": {
+    "id": "jeddah",
+    "on_word": "cut",
+    "note": "Word-synced to TTS “cut”; fails suez–jeddah and jeddah–djibouti; cape_town–lisbon–london stays live."
+  },
+  "data": {
+    "cities": "landing_cities.json",
+    "network_links": [
+      [
+        "mumbai",
+        "aden"
+      ],
+      [
+        "aden",
+        "djibouti"
+      ],
+      [
+        "djibouti",
+        "jeddah"
+      ],
+      [
+        "jeddah",
+        "suez"
+      ],
+      [
+        "suez",
+        "alexandria"
+      ],
+      [
+        "alexandria",
+        "marseille"
+      ],
+      [
+        "marseille",
+        "london"
+      ],
+      [
+        "mumbai",
+        "cape_town"
+      ],
+      [
+        "cape_town",
+        "lisbon"
+      ],
+      [
+        "lisbon",
+        "london"
+      ]
+    ]
+  },
+  "reference": {
+    "not_applicable": {
+      "2": "Hook is a 1.7× regional fly-in to the Red Sea, not a street-scale city dive.",
+      "4": "No dated landing or target-ring moment; this is a cable corridor.",
+      "5": "Corridor countries keep natural satellite colour; they are not opposing faction fills.",
+      "6": "No war front or opposing border pins.",
+      "9": "This is a cable network, not a flow that lights countries as a ship crosses them.",
+      "12": "The Africa bypass is an alternate network path, not a gold threat arrow.",
+      "13": "No people or unit-count grid.",
+      "15": "February 2024 is spoken in the narration, not a gold date title over rings.",
+      "16": "No historical figure, so no medallion.",
+      "17": "Uses the caption-band KineticTrail (row J), not a separate yellow mid-frame sentence.",
+      "19": "No measured gap figure; a kilometre detour is not in the sources.",
+      "20": "The traveler is a data pulse on the cable, not a library ship.",
+      "C": "No national flag pin; the cut uses a place-label callout.",
+      "D": "No good/bad choice sign.",
+      "E": "No detached country polygon.",
+      "H": "No forbidden-zone hatch.",
+      "GGT-2b": "Satellite infrastructure plate; Brazil parchment/cloud grade does not fit this corridor.",
+      "GGT-2c": "No cumulus overlay on this corridor.",
+      "GGT-3": "No historic meridian.",
+      "GGT-4": "No date-line shot.",
+      "GGT-6": "No two-colour political split.",
+      "EXIST-4": "This episode is a Network graph, not an EIA Flow.",
+      "EXIST-5": "No heatmap; this episode is a cable-network corridor, not a density plate.",
+      "REF3-1": "No medallion, so no charcoal name pill.",
+      "REF2-1": "No people or portrait badge.",
+      "3": "Same-kind corridor ref (network_ours_t4.0.jpg) keeps full-colour satellite worldwide; it does not desaturate the globe around a corridor.",
+      "EXIST-9": "Network/corridor refs show a full-colour satellite plate without a muted surround or faction wash (network_ours_t4.0.jpg).",
+      "REF1-1": "Surroundings mute is a heatmap/river treatment; network_ours_t4.0.jpg does not mute the world around the corridor.",
+      "1": "Dwell and corridor shots use the locked-camera house default; tilt-roll is opt-in and this episode does not request it."
+    },
+    "shot_type_refs": {
+      "hook": "QA/refs/ggt_6yqQ_corridor_t5.jpg",
+      "country": "QA/refs/ggt_spain_hook_f3DnZlduEoE.jpg",
+      "cut": "QA/refs/ref4_stamp_t40.3.jpg",
+      "number": "QA/refs/ref3_year_t8.jpg",
+      "detour": "QA/refs/ggt_brazil_cape_t25.jpg",
+      "close": "QA/refs/ref4_dive_t8.50.jpg",
+      "corridor": "QA/refs/ggt_6yqQ_corridor_t5.jpg",
+      "stamp": "QA/refs/ref4_stamp_t40.3.jpg",
+      "caption": "QA/refs/ggt_6yqQ_corridor_t5.jpg"
+    },
+    "basemap_ref": "QA/harvest_proof/network_ours_t4.0.jpg"
+  },
+  "beats": [
+    {
+      "id": "hook_number",
+      "role": "hook",
+      "shot_type": "hook",
+      "narration": "Over ninety percent of Europe–Asia internet capacity runs through one sea.",
+      "line": "Over 90% of Europe–Asia capacity",
+      "caption": "Over 90% of\nEurope–Asia capacity",
+      "focus": {
+        "lon": 40.0,
+        "lat": 20.0,
+        "hd": 55.0
+      },
+      "techniques": [
+        "EXIST-8",
+        "J",
+        "EXIST-7",
+        "EXIST-2",
+        "A",
+        "GGT-2",
+        "10",
+        "I",
+        "G"
+      ],
+      "modules": [
+        {
+          "engine": "network",
+          "action": "show",
+          "cut_id": "jeddah",
+          "links": [
+            [
+              "mumbai",
+              "aden"
+            ],
+            [
+              "aden",
+              "djibouti"
+            ],
+            [
+              "djibouti",
+              "jeddah"
+            ],
+            [
+              "jeddah",
+              "suez"
+            ],
+            [
+              "suez",
+              "alexandria"
+            ],
+            [
+              "alexandria",
+              "marseille"
+            ],
+            [
+              "marseille",
+              "london"
+            ],
+            [
+              "mumbai",
+              "cape_town"
+            ],
+            [
+              "cape_town",
+              "lisbon"
+            ],
+            [
+              "lisbon",
+              "london"
+            ]
+          ],
+          "sea_only": true,
+          "traveler": "pulse",
+          "orthogonal": true,
+          "faction_fill": false,
+          "mute": false,
+          "cut_label_size": 60,
+          "cut_label_col": [
+            255,
+            255,
+            255
+          ],
+          "cut_label_stroke": 8,
+          "draw_dur": 2.8,
+          "labels": [
+            "jeddah",
+            "aden",
+            "suez"
+          ]
+        },
+        {
+          "engine": "countup",
+          "action": "countup",
+          "value": 90,
+          "suffix": "%",
+          "label": "Europe–Asia capacity",
+          "fs": 168,
+          "xy": [
+            540,
+            520
+          ]
+        }
+      ],
+      "t0": 0.0,
+      "t1": 1.0
+    },
+    {
+      "id": "crossroads",
+      "role": "hook",
+      "shot_type": "corridor",
+      "narration": "The Red Sea is a key cable crossroads.",
+      "line": "A key cable crossroads",
+      "caption": "A key cable\ncrossroads",
+      "focus": {
+        "lon": 40.0,
+        "lat": 20.0,
+        "hd": 55.0
+      },
+      "techniques": [
+        "J",
+        "EXIST-3"
+      ],
+      "t0": 2.0,
+      "t1": 3.0,
+      "modules": [
+        {
+          "engine": "extras",
+          "action": "maplabel",
+          "text": "Red Sea",
+          "lon": 38.6,
+          "lat": 20.0
+        }
+      ]
+    },
+    {
+      "id": "not_backup",
+      "role": "build",
+      "shot_type": "corridor",
+      "narration": "Not a backup path.",
+      "line": "Not a backup",
+      "caption": "Not a backup",
+      "focus": {
+        "lon": 40.0,
+        "lat": 20.0,
+        "hd": 55.0
+      },
+      "techniques": [
+        "J"
+      ],
+      "t0": 3.0,
+      "t1": 4.0,
+      "modules": []
+    },
+    {
+      "id": "highway",
+      "role": "build",
+      "shot_type": "corridor",
+      "narration": "The highway.",
+      "line": "The highway",
+      "caption": "The highway",
+      "focus": {
+        "lon": 40.0,
+        "lat": 20.0,
+        "hd": 55.0
+      },
+      "techniques": [
+        "J",
+        "10",
+        "A"
+      ],
+      "t0": 4.0,
+      "t1": 5.0,
+      "modules": []
+    },
+    {
+      "id": "indian_ocean",
+      "role": "build",
+      "shot_type": "corridor",
+      "narration": "The lines come out of the Indian Ocean.",
+      "line": "From the Indian Ocean",
+      "caption": "From the\nIndian Ocean",
+      "focus": {
+        "lon": 48.0,
+        "lat": 14.0,
+        "hd": 52.0
+      },
+      "techniques": [
+        "J",
+        "GGT-2",
+        "EXIST-1"
+      ],
+      "t0": 5.0,
+      "t1": 6.0,
+      "modules": [
+        {
+          "engine": "extras",
+          "action": "maplabel",
+          "text": "Indian Ocean",
+          "lon": 62.0,
+          "lat": 8.0
+        }
+      ]
+    },
+    {
+      "id": "yemen",
+      "role": "build",
+      "shot_type": "corridor",
+      "narration": "They hug the coast of Yemen.",
+      "line": "Along Yemen’s coast",
+      "caption": "Along Yemen’s\ncoast",
+      "focus": {
+        "lon": 48.0,
+        "lat": 14.0,
+        "hd": 52.0
+      },
+      "techniques": [
+        "J",
+        "GGT-1",
+        "GGT-5"
+      ],
+      "t0": 6.0,
+      "t1": 7.0,
+      "modules": [
+        {
+          "engine": "extras",
+          "action": "country_pack",
+          "country": "Yemen"
+        }
+      ]
+    },
+    {
+      "id": "egypt",
+      "role": "build",
+      "shot_type": "corridor",
+      "narration": "Then they cross Egypt to the Mediterranean.",
+      "line": "Across Egypt",
+      "caption": "Across Egypt",
+      "focus": {
+        "lon": 32.5,
+        "lat": 28.5,
+        "hd": 32.0
+      },
+      "techniques": [
+        "J",
+        "GGT-1",
+        "GGT-5"
+      ],
+      "t0": 7.0,
+      "t1": 8.0,
+      "modules": [
+        {
+          "engine": "extras",
+          "action": "country_pack",
+          "country": "Egypt"
+        },
+        {
+          "engine": "extras",
+          "action": "maplabel",
+          "text": "Mediterranean",
+          "lon": 28.0,
+          "lat": 33.5
+        }
+      ]
+    },
+    {
+      "id": "cut",
+      "role": "twist",
+      "shot_type": "cut",
+      "narration": "In February twenty twenty-four, multiple Red Sea cables were cut.",
+      "line": "Cables cut February 2024",
+      "caption": "Cables cut\nFebruary 2024",
+      "focus": {
+        "lon": 38.6,
+        "lat": 18.0,
+        "hd": 48.0
+      },
+      "techniques": [
+        "J",
+        "8",
+        "10",
+        "14",
+        "B",
+        "7",
+        "GGT-5",
+        "REF1-2",
+        "EXIST-6"
+      ],
+      "modules": [
+        {
+          "engine": "stamp",
+          "action": "stamp",
+          "at": "jeddah",
+          "d": 180
+        },
+        {
+          "engine": "explosion",
+          "action": "explosion",
+          "at": "jeddah",
+          "r": 160
+        },
+        {
+          "engine": "extras",
+          "action": "maplabel",
+          "text": "Jeddah",
+          "lon": 39.217252,
+          "lat": 21.518835
+        }
+      ],
+      "t0": 8.0,
+      "t1": 9.0
+    },
+    {
+      "id": "three_systems",
+      "role": "twist",
+      "shot_type": "cut",
+      "narration": "Three systems failed: AAE-1, EIG, and SEACOM.",
+      "line": "Three systems failed",
+      "caption": "Three systems\nfailed",
+      "focus": {
+        "lon": 38.6,
+        "lat": 18.0,
+        "hd": 48.0
+      },
+      "techniques": [
+        "J",
+        "10",
+        "F"
+      ],
+      "t0": 9.0,
+      "t1": 10.0,
+      "modules": [
+        {
+          "engine": "inset",
+          "action": "inset",
+          "title": "Three systems",
+          "rows": [
+            [
+              "AAE-1",
+              "cut"
+            ],
+            [
+              "EIG",
+              "cut"
+            ],
+            [
+              "SEACOM",
+              "cut"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traffic_hit",
+      "role": "twist",
+      "shot_type": "cut",
+      "narration": "About twenty-five percent of Asia–Europe traffic was affected.",
+      "line": "25% of Asia–Europe traffic",
+      "caption": "25% of\nAsia–Europe traffic",
+      "focus": {
+        "lon": 38.6,
+        "lat": 18.0,
+        "hd": 48.0
+      },
+      "techniques": [
+        "J",
+        "G"
+      ],
+      "t0": 10.0,
+      "t1": 11.0,
+      "modules": [
+        {
+          "engine": "countup",
+          "action": "countup",
+          "value": 25,
+          "suffix": "%",
+          "label": "Asia–Europe traffic",
+          "fs": 168,
+          "xy": [
+            540,
+            520
+          ]
+        }
+      ]
+    },
+    {
+      "id": "detour",
+      "role": "twist",
+      "shot_type": "detour",
+      "narration": "Operators rushed traffic onto longer detours.",
+      "line": "Longer detours",
+      "caption": "Longer detours",
+      "focus": {
+        "lon": 26.0,
+        "lat": 3.0,
+        "hd": 130.0
+      },
+      "techniques": [
+        "J",
+        "11",
+        "GGT-2",
+        "EXIST-1"
+      ],
+      "t0": 11.0,
+      "t1": 12.0,
+      "modules": [
+        {
+          "engine": "extras",
+          "action": "maplabel",
+          "text": "Cape",
+          "lon": 18.433042,
+          "lat": -33.918065
+        }
+      ]
+    },
+    {
+      "id": "cannot_reroute",
+      "role": "twist",
+      "shot_type": "detour",
+      "narration": "You cannot quickly reroute all of that traffic onto other paths.",
+      "line": "Cannot fully reroute",
+      "caption": "Cannot fully\nreroute",
+      "focus": {
+        "lon": 26.0,
+        "lat": 3.0,
+        "hd": 130.0
+      },
+      "techniques": [
+        "J",
+        "11"
+      ],
+      "t0": 12.0,
+      "t1": 13.0,
+      "modules": []
+    },
+    {
+      "id": "satellites",
+      "role": "twist",
+      "shot_type": "detour",
+      "narration": "Satellites look modern.",
+      "line": "Satellites look modern",
+      "caption": "Satellites\nlook modern",
+      "focus": {
+        "lon": 26.0,
+        "lat": 3.0,
+        "hd": 130.0
+      },
+      "techniques": [
+        "J",
+        "EXIST-3"
+      ],
+      "t0": 13.0,
+      "t1": 14.0,
+      "modules": []
+    },
+    {
+      "id": "narrow_sea",
+      "role": "close",
+      "shot_type": "close",
+      "narration": "The internet still depends on hair-thin glass fibers on one narrow sea floor.",
+      "line": "Hair-thin glass fibers",
+      "caption": "Hair-thin\nglass fibers",
+      "focus": {
+        "lon": 40.0,
+        "lat": 16.0,
+        "hd": 235.0
+      },
+      "techniques": [
+        "J",
+        "18",
+        "EXIST-2"
+      ],
+      "t0": 14.0,
+      "t1": 15.0,
+      "modules": [
+        {
+          "engine": "extras",
+          "action": "image_inset",
+          "title": "Glass fiber",
+          "image": "assets/graphics/fiber_cross_section.png",
+          "xy": [
+            540,
+            640
+          ],
+          "max_w": 460
+        }
+      ]
+    },
+    {
+      "id": "loop",
+      "role": "close",
+      "shot_type": "close",
+      "narration": "Still this sea.",
+      "line": "Still this sea",
+      "caption": "Still this sea",
+      "focus": {
+        "lon": 40.0,
+        "lat": 20.0,
+        "hd": 55.0
+      },
+      "techniques": [
+        "J",
+        "18",
+        "EXIST-3",
+        "I"
+      ],
+      "t0": 15.0,
+      "t1": 16.0,
+      "modules": [
+        {
+          "engine": "countup",
+          "action": "countup",
+          "value": 90,
+          "suffix": "%",
+          "label": "Europe–Asia capacity",
+          "fs": 168,
+          "xy": [
+            540,
+            520
+          ]
+        }
+      ]
+    }
+  ],
+  "basemap_src": "/workspace/research/basemap/bm_land_ne_bathy_24000.jpg",
+  "basemap_merc_size": 19200,
+  "color_grade": "ge_teal"
+}

@@ -1,0 +1,1484 @@
+{
+  "ok": true,
+  "pass": true,
+  "checks": [
+    {
+      "name": "caption_overlap",
+      "detail": "ok",
+      "pass": true,
+      "beat": "",
+      "t": null,
+      "metric": 0,
+      "limit": 0,
+      "fix": null
+    },
+    {
+      "name": "inset_overlap",
+      "detail": "ok",
+      "pass": true,
+      "beat": "",
+      "t": null,
+      "metric": 0,
+      "limit": 0,
+      "fix": null
+    },
+    {
+      "name": "dup_toponym",
+      "detail": "ok",
+      "pass": true,
+      "beat": "",
+      "t": null,
+      "metric": 0,
+      "limit": 0,
+      "fix": null
+    },
+    {
+      "name": "hero_hold",
+      "detail": "ok",
+      "pass": true,
+      "beat": "",
+      "t": null,
+      "metric": 0,
+      "limit": 0,
+      "fix": null
+    },
+    {
+      "name": "stamp_lifetime",
+      "detail": "ok",
+      "pass": true,
+      "beat": "",
+      "t": null,
+      "metric": 0,
+      "limit": 0,
+      "fix": null
+    },
+    {
+      "name": "geo_lock",
+      "detail": "ok",
+      "pass": true,
+      "beat": "",
+      "t": null,
+      "metric": 0,
+      "limit": 0,
+      "fix": null
+    },
+    {
+      "name": "loop_hd",
+      "detail": "ok",
+      "pass": true,
+      "beat": "",
+      "t": null,
+      "metric": 0,
+      "limit": 0,
+      "fix": null
+    },
+    {
+      "name": "camera_jerk",
+      "detail": "ok",
+      "pass": true,
+      "beat": "",
+      "t": null,
+      "metric": 0,
+      "limit": 0,
+      "fix": null
+    },
+    {
+      "name": "btr_stamp",
+      "beat": "",
+      "t": null,
+      "metric": 0,
+      "limit": 0,
+      "detail": "cut ref QA/refs/ref4_stamp_t40.3.jpg",
+      "fix": null,
+      "pass": true
+    },
+    {
+      "name": "btr_stamp",
+      "beat": "",
+      "t": null,
+      "metric": 0,
+      "limit": 0,
+      "detail": "stamp ref QA/refs/ref4_stamp_t40.3.jpg",
+      "fix": null,
+      "pass": true
+    },
+    {
+      "name": "btr_filmstrip",
+      "beat": "",
+      "t": null,
+      "metric": 0.5625,
+      "limit": 2.2,
+      "detail": "hook QA/refs/ggt_6yqQ_corridor_t5.jpg 1080×1920",
+      "fix": null,
+      "pass": true
+    },
+    {
+      "name": "btr_filmstrip",
+      "beat": "",
+      "t": null,
+      "metric": 0.5625,
+      "limit": 2.2,
+      "detail": "country QA/refs/ggt_spain_hook_f3DnZlduEoE.jpg 270×480",
+      "fix": null,
+      "pass": true
+    },
+    {
+      "name": "btr_filmstrip",
+      "beat": "",
+      "t": null,
+      "metric": 0.5625,
+      "limit": 2.2,
+      "detail": "cut QA/refs/ref4_stamp_t40.3.jpg 1080×1920",
+      "fix": null,
+      "pass": true
+    },
+    {
+      "name": "btr_filmstrip",
+      "beat": "",
+      "t": null,
+      "metric": 0.5625,
+      "limit": 2.2,
+      "detail": "number QA/refs/ref3_year_t8.jpg 1080×1920",
+      "fix": null,
+      "pass": true
+    },
+    {
+      "name": "btr_filmstrip",
+      "beat": "",
+      "t": null,
+      "metric": 0.5625,
+      "limit": 2.2,
+      "detail": "detour QA/refs/ggt_brazil_cape_t25.jpg 1080×1920",
+      "fix": null,
+      "pass": true
+    },
+    {
+      "name": "btr_filmstrip",
+      "beat": "",
+      "t": null,
+      "metric": 0.5625,
+      "limit": 2.2,
+      "detail": "close QA/refs/ref4_dive_t8.50.jpg 1080×1920",
+      "fix": null,
+      "pass": true
+    },
+    {
+      "name": "btr_filmstrip",
+      "beat": "",
+      "t": null,
+      "metric": 0.5625,
+      "limit": 2.2,
+      "detail": "corridor QA/refs/ggt_6yqQ_corridor_t5.jpg 1080×1920",
+      "fix": null,
+      "pass": true
+    },
+    {
+      "name": "btr_filmstrip",
+      "beat": "",
+      "t": null,
+      "metric": 0.5625,
+      "limit": 2.2,
+      "detail": "stamp QA/refs/ref4_stamp_t40.3.jpg 1080×1920",
+      "fix": null,
+      "pass": true
+    },
+    {
+      "name": "btr_filmstrip",
+      "beat": "",
+      "t": null,
+      "metric": 0.5625,
+      "limit": 2.2,
+      "detail": "caption QA/refs/ggt_6yqQ_corridor_t5.jpg 1080×1920",
+      "fix": null,
+      "pass": true
+    },
+    {
+      "name": "streaks",
+      "beat": "hook_number",
+      "t": 2.61,
+      "metric": 18.80374199083337,
+      "limit": 22.0,
+      "detail": "peak=18.8 rms=5.77",
+      "fix": null,
+      "pass": true
+    },
+    {
+      "name": "streaks",
+      "beat": "yemen",
+      "t": 12.34,
+      "metric": 21.074585641814952,
+      "limit": 22.0,
+      "detail": "peak=21.1 rms=6.36",
+      "fix": null,
+      "pass": true
+    },
+    {
+      "name": "streaks",
+      "beat": "egypt",
+      "t": 14.28,
+      "metric": 11.82336166407923,
+      "limit": 22.0,
+      "detail": "peak=11.8 rms=4.03",
+      "fix": null,
+      "pass": true
+    },
+    {
+      "name": "geo_pin",
+      "pass": true,
+      "beat": "",
+      "t": null,
+      "metric": 0.0,
+      "limit": 25.0,
+      "detail": "GEO_PIN mumbai 0.0 km from NE (NE populated places)",
+      "fix": null,
+      "place": "mumbai",
+      "ref": [
+        72.855043,
+        19.018936
+      ]
+    },
+    {
+      "name": "geo_country",
+      "pass": true,
+      "beat": "",
+      "t": null,
+      "metric": 0,
+      "limit": 0,
+      "detail": "GEO_COUNTRY mumbai inside NE India",
+      "fix": null,
+      "place": "mumbai"
+    },
+    {
+      "name": "geo_pin",
+      "pass": true,
+      "beat": "",
+      "t": null,
+      "metric": 0.0,
+      "limit": 25.0,
+      "detail": "GEO_PIN aden 0.0 km from NE (NE populated places)",
+      "fix": null,
+      "place": "aden",
+      "ref": [
+        45.00949,
+        12.779723
+      ]
+    },
+    {
+      "name": "geo_country",
+      "pass": true,
+      "beat": "",
+      "t": null,
+      "metric": 0,
+      "limit": 0,
+      "detail": "GEO_COUNTRY aden inside NE Yemen",
+      "fix": null,
+      "place": "aden"
+    },
+    {
+      "name": "geo_pin",
+      "pass": true,
+      "beat": "",
+      "t": null,
+      "metric": 0.0,
+      "limit": 25.0,
+      "detail": "GEO_PIN djibouti 0.0 km from NE (NE populated places)",
+      "fix": null,
+      "place": "djibouti",
+      "ref": [
+        43.148002,
+        11.595015
+      ]
+    },
+    {
+      "name": "geo_country",
+      "pass": true,
+      "beat": "",
+      "t": null,
+      "metric": 0,
+      "limit": 0,
+      "detail": "GEO_COUNTRY djibouti inside NE Djibouti",
+      "fix": null,
+      "place": "djibouti"
+    },
+    {
+      "name": "geo_pin",
+      "pass": true,
+      "beat": "",
+      "t": null,
+      "metric": 0.0,
+      "limit": 25.0,
+      "detail": "GEO_PIN jeddah 0.0 km from NE (NE populated places)",
+      "fix": null,
+      "place": "jeddah",
+      "ref": [
+        39.217252,
+        21.518835
+      ]
+    },
+    {
+      "name": "geo_country",
+      "pass": true,
+      "beat": "",
+      "t": null,
+      "metric": 0,
+      "limit": 0,
+      "detail": "GEO_COUNTRY jeddah inside NE Saudi Arabia",
+      "fix": null,
+      "place": "jeddah"
+    },
+    {
+      "name": "geo_pin",
+      "pass": true,
+      "beat": "",
+      "t": null,
+      "metric": 0.0,
+      "limit": 25.0,
+      "detail": "GEO_PIN suez 0.0 km from NE (NE populated places)",
+      "fix": null,
+      "place": "suez",
+      "ref": [
+        32.549941,
+        30.004976
+      ]
+    },
+    {
+      "name": "geo_country",
+      "pass": true,
+      "beat": "",
+      "t": null,
+      "metric": 0,
+      "limit": 0,
+      "detail": "GEO_COUNTRY suez inside NE Egypt",
+      "fix": null,
+      "place": "suez"
+    },
+    {
+      "name": "geo_pin",
+      "pass": true,
+      "beat": "",
+      "t": null,
+      "metric": 0.0,
+      "limit": 25.0,
+      "detail": "GEO_PIN alexandria 0.0 km from NE (NE populated places)",
+      "fix": null,
+      "place": "alexandria",
+      "ref": [
+        29.94805,
+        31.201965
+      ]
+    },
+    {
+      "name": "geo_country",
+      "pass": true,
+      "beat": "",
+      "t": null,
+      "metric": 0,
+      "limit": 0,
+      "detail": "GEO_COUNTRY alexandria inside NE Egypt",
+      "fix": null,
+      "place": "alexandria"
+    },
+    {
+      "name": "geo_pin",
+      "pass": true,
+      "beat": "",
+      "t": null,
+      "metric": 0.0,
+      "limit": 25.0,
+      "detail": "GEO_PIN marseille 0.0 km from NE (NE populated places)",
+      "fix": null,
+      "place": "marseille",
+      "ref": [
+        5.373064,
+        43.291925
+      ]
+    },
+    {
+      "name": "geo_country",
+      "pass": true,
+      "beat": "",
+      "t": null,
+      "metric": 0,
+      "limit": 0,
+      "detail": "GEO_COUNTRY marseille inside NE France",
+      "fix": null,
+      "place": "marseille"
+    },
+    {
+      "name": "geo_pin",
+      "pass": true,
+      "beat": "",
+      "t": null,
+      "metric": 0.0,
+      "limit": 25.0,
+      "detail": "GEO_PIN london 0.0 km from NE (NE populated places)",
+      "fix": null,
+      "place": "london",
+      "ref": [
+        -0.118668,
+        51.501941
+      ]
+    },
+    {
+      "name": "geo_country",
+      "pass": true,
+      "beat": "",
+      "t": null,
+      "metric": 0,
+      "limit": 0,
+      "detail": "GEO_COUNTRY london inside NE United Kingdom",
+      "fix": null,
+      "place": "london"
+    },
+    {
+      "name": "geo_pin",
+      "pass": true,
+      "beat": "",
+      "t": null,
+      "metric": 0.0,
+      "limit": 25.0,
+      "detail": "GEO_PIN cape_town 0.0 km from NE (NE populated places)",
+      "fix": null,
+      "place": "cape_town",
+      "ref": [
+        18.433042,
+        -33.918065
+      ]
+    },
+    {
+      "name": "geo_country",
+      "pass": true,
+      "beat": "",
+      "t": null,
+      "metric": 0,
+      "limit": 0,
+      "detail": "GEO_COUNTRY cape_town inside NE South Africa",
+      "fix": null,
+      "place": "cape_town"
+    },
+    {
+      "name": "geo_pin",
+      "pass": true,
+      "beat": "",
+      "t": null,
+      "metric": 0.0,
+      "limit": 25.0,
+      "detail": "GEO_PIN lisbon 0.0 km from NE (NE populated places)",
+      "fix": null,
+      "place": "lisbon",
+      "ref": [
+        -9.146812,
+        38.724669
+      ]
+    },
+    {
+      "name": "geo_country",
+      "pass": true,
+      "beat": "",
+      "t": null,
+      "metric": 0,
+      "limit": 0,
+      "detail": "GEO_COUNTRY lisbon inside NE Portugal",
+      "fix": null,
+      "place": "lisbon"
+    },
+    {
+      "name": "geo_pin",
+      "pass": true,
+      "beat": "",
+      "t": null,
+      "metric": 0.0,
+      "limit": 25.0,
+      "detail": "GEO_PIN label 'Jeddah' 0.0 km from NE (NE populated places)",
+      "fix": null,
+      "place": "Jeddah",
+      "ref": [
+        39.217252,
+        21.518835
+      ]
+    },
+    {
+      "name": "geo_border",
+      "pass": true,
+      "beat": "",
+      "t": null,
+      "metric": 0.9933,
+      "limit": 0.9,
+      "detail": "GEO_BORDER Yemen IoU=0.993 vs NE admin-0",
+      "fix": null,
+      "country": "Yemen"
+    },
+    {
+      "name": "geo_border",
+      "pass": true,
+      "beat": "",
+      "t": null,
+      "metric": 0.9988,
+      "limit": 0.9,
+      "detail": "GEO_BORDER Egypt IoU=0.999 vs NE admin-0",
+      "fix": null,
+      "country": "Egypt"
+    },
+    {
+      "name": "geo_cable",
+      "pass": true,
+      "beat": "",
+      "t": null,
+      "metric": 1.06,
+      "limit": 1.35,
+      "detail": "GEO_CABLE mumbai-aden length 3237 km = 1.06× shortest sea path",
+      "fix": null
+    },
+    {
+      "name": "geo_cable",
+      "pass": true,
+      "beat": "",
+      "t": null,
+      "metric": 0.0,
+      "limit": 0.15,
+      "detail": "GEO_CABLE mumbai-aden land fraction 0.00 (sea-only cable)",
+      "fix": null
+    },
+    {
+      "name": "geo_cable",
+      "pass": true,
+      "beat": "",
+      "t": null,
+      "metric": 1.592,
+      "limit": 1.35,
+      "detail": "GEO_CABLE aden-djibouti length 384 km = 1.59× shortest sea path",
+      "fix": null
+    },
+    {
+      "name": "geo_cable",
+      "pass": true,
+      "beat": "",
+      "t": null,
+      "metric": 0.0,
+      "limit": 0.15,
+      "detail": "GEO_CABLE aden-djibouti land fraction 0.00 (sea-only cable)",
+      "fix": null
+    },
+    {
+      "name": "geo_cable",
+      "pass": true,
+      "beat": "",
+      "t": null,
+      "metric": 1.092,
+      "limit": 1.35,
+      "detail": "GEO_CABLE djibouti-jeddah length 1491 km = 1.09× shortest sea path",
+      "fix": null
+    },
+    {
+      "name": "geo_cable",
+      "pass": true,
+      "beat": "",
+      "t": null,
+      "metric": 0.0,
+      "limit": 0.15,
+      "detail": "GEO_CABLE djibouti-jeddah land fraction 0.00 (sea-only cable)",
+      "fix": null
+    },
+    {
+      "name": "geo_cable",
+      "pass": true,
+      "beat": "",
+      "t": null,
+      "metric": 0.999,
+      "limit": 1.35,
+      "detail": "GEO_CABLE jeddah-suez length 1221 km = 1.00× shortest sea path",
+      "fix": null
+    },
+    {
+      "name": "geo_cable",
+      "pass": true,
+      "beat": "",
+      "t": null,
+      "metric": 0.003,
+      "limit": 0.15,
+      "detail": "GEO_CABLE jeddah-suez land fraction 0.00 (sea-only cable)",
+      "fix": null
+    },
+    {
+      "name": "geo_cable",
+      "pass": true,
+      "beat": "",
+      "t": null,
+      "metric": 1.616,
+      "limit": 2.6,
+      "detail": "GEO_CABLE suez-alexandria length 456 km = 1.62× great circle",
+      "fix": null
+    },
+    {
+      "name": "geo_cable",
+      "pass": true,
+      "beat": "",
+      "t": null,
+      "metric": 1.164,
+      "limit": 1.35,
+      "detail": "GEO_CABLE alexandria-marseille length 2960 km = 1.16× shortest sea path",
+      "fix": null
+    },
+    {
+      "name": "geo_cable",
+      "pass": true,
+      "beat": "",
+      "t": null,
+      "metric": 0.0,
+      "limit": 0.15,
+      "detail": "GEO_CABLE alexandria-marseille land fraction 0.00 (sea-only cable)",
+      "fix": null
+    },
+    {
+      "name": "geo_cable",
+      "pass": true,
+      "beat": "",
+      "t": null,
+      "metric": 1.108,
+      "limit": 1.35,
+      "detail": "GEO_CABLE marseille-london length 4130 km = 1.11× shortest sea path",
+      "fix": null
+    },
+    {
+      "name": "geo_cable",
+      "pass": true,
+      "beat": "",
+      "t": null,
+      "metric": 0.002,
+      "limit": 0.15,
+      "detail": "GEO_CABLE marseille-london land fraction 0.00 (sea-only cable)",
+      "fix": null
+    },
+    {
+      "name": "geo_cable",
+      "pass": true,
+      "beat": "",
+      "t": null,
+      "metric": 1.123,
+      "limit": 1.35,
+      "detail": "GEO_CABLE mumbai-cape_town length 9847 km = 1.12× shortest sea path",
+      "fix": null
+    },
+    {
+      "name": "geo_cable",
+      "pass": true,
+      "beat": "",
+      "t": null,
+      "metric": 0.001,
+      "limit": 0.15,
+      "detail": "GEO_CABLE mumbai-cape_town land fraction 0.00 (sea-only cable)",
+      "fix": null
+    },
+    {
+      "name": "geo_cable",
+      "pass": true,
+      "beat": "",
+      "t": null,
+      "metric": 1.244,
+      "limit": 1.35,
+      "detail": "GEO_CABLE cape_town-lisbon length 10652 km = 1.24× shortest sea path",
+      "fix": null
+    },
+    {
+      "name": "geo_cable",
+      "pass": true,
+      "beat": "",
+      "t": null,
+      "metric": 0.003,
+      "limit": 0.15,
+      "detail": "GEO_CABLE cape_town-lisbon land fraction 0.00 (sea-only cable)",
+      "fix": null
+    },
+    {
+      "name": "geo_cable",
+      "pass": true,
+      "beat": "",
+      "t": null,
+      "metric": 1.271,
+      "limit": 1.35,
+      "detail": "GEO_CABLE lisbon-london length 2405 km = 1.27× shortest sea path",
+      "fix": null
+    },
+    {
+      "name": "geo_cable",
+      "pass": true,
+      "beat": "",
+      "t": null,
+      "metric": 0.004,
+      "limit": 0.15,
+      "detail": "GEO_CABLE lisbon-london land fraction 0.00 (sea-only cable)",
+      "fix": null
+    },
+    {
+      "name": "fact_number",
+      "pass": true,
+      "beat": "hook_number",
+      "t": null,
+      "metric": 90.0,
+      "limit": 0,
+      "detail": "FACT_NUMBER hook_number: spoken 90 in sources.json",
+      "fix": null
+    },
+    {
+      "name": "fact_number",
+      "pass": true,
+      "beat": "cut",
+      "t": null,
+      "metric": 2024.0,
+      "limit": 0,
+      "detail": "FACT_NUMBER cut: spoken 2024 in sources.json",
+      "fix": null
+    },
+    {
+      "name": "fact_number",
+      "pass": true,
+      "beat": "three_systems",
+      "t": null,
+      "metric": 3.0,
+      "limit": 0,
+      "detail": "FACT_NUMBER three_systems: spoken 3 in sources.json",
+      "fix": null
+    },
+    {
+      "name": "fact_number",
+      "pass": true,
+      "beat": "traffic_hit",
+      "t": null,
+      "metric": 25.0,
+      "limit": 0,
+      "detail": "FACT_NUMBER traffic_hit: spoken 25 in sources.json",
+      "fix": null
+    },
+    {
+      "name": "dup_number",
+      "detail": "ok: every number emphasised once",
+      "pass": true,
+      "beat": "",
+      "t": null,
+      "metric": 0,
+      "limit": 0,
+      "fix": null
+    },
+    {
+      "name": "flag_fill",
+      "beat": "yemen",
+      "t": 12.65,
+      "metric": 0.989,
+      "limit": 0.8,
+      "detail": "FLAG_FILL Yemen cover=0.99 leak=0.00 rect=0.50 mode=tint",
+      "fix": null,
+      "pass": true
+    },
+    {
+      "name": "flag_fill",
+      "beat": "egypt",
+      "t": 14.73,
+      "metric": 0.988,
+      "limit": 0.8,
+      "detail": "FLAG_FILL Egypt cover=0.99 leak=0.00 rect=0.78 mode=tint",
+      "fix": null,
+      "pass": true
+    },
+    {
+      "name": "label_density",
+      "beat": "",
+      "t": null,
+      "metric": 4.0,
+      "limit": 5.4,
+      "direction": null,
+      "metric_key": "labels_per_frame",
+      "detail": "LABEL_DENSITY labels_per_frame=4.00 ref band 3.60–5.40",
+      "fix": null,
+      "pass": true
+    },
+    {
+      "name": "route_on_land",
+      "detail": "ok: worst link 4.5% of line px on land",
+      "pass": true,
+      "beat": "",
+      "t": null,
+      "metric": 0,
+      "limit": 0,
+      "fix": null
+    },
+    {
+      "name": "label_overlap",
+      "detail": "ok: no label/card overlap",
+      "pass": true,
+      "beat": "",
+      "t": null,
+      "metric": 0,
+      "limit": 0,
+      "fix": null
+    },
+    {
+      "name": "fingerprint_cut_rate_per_10s",
+      "pass": false,
+      "beat": "",
+      "t": null,
+      "metric": 0.0,
+      "limit": [
+        0.3668,
+        1.0002
+      ],
+      "detail": "FINGERPRINT cut_rate_per_10s=0.0 target 0.3668–1.0002 (route, n=4)",
+      "fix": null,
+      "direction": "up",
+      "metric_key": "cut_rate_per_10s",
+      "soft": true
+    },
+    {
+      "name": "fingerprint_text_h_frac",
+      "pass": false,
+      "beat": "",
+      "t": null,
+      "metric": 0.0292,
+      "limit": [
+        0.0179,
+        0.0237
+      ],
+      "detail": "FINGERPRINT text_h_frac=0.0292 target 0.0179–0.0237 (route, n=4)",
+      "fix": "caption_scale",
+      "direction": "down",
+      "metric_key": "text_h_frac",
+      "soft": true
+    },
+    {
+      "name": "fingerprint_first_text_t",
+      "pass": true,
+      "beat": "",
+      "t": null,
+      "metric": 0.25,
+      "limit": [
+        0.25,
+        0.25
+      ],
+      "detail": "FINGERPRINT first_text_t=0.25 target 0.25–0.25 (route, n=4)",
+      "fix": null,
+      "direction": null,
+      "metric_key": "first_text_t",
+      "soft": true
+    },
+    {
+      "name": "fingerprint_first_graphic_t",
+      "pass": true,
+      "beat": "",
+      "t": null,
+      "metric": 0.25,
+      "limit": [
+        0.25,
+        0.25
+      ],
+      "detail": "FINGERPRINT first_graphic_t=0.25 target 0.25–0.25 (route, n=4)",
+      "fix": null,
+      "direction": null,
+      "metric_key": "first_graphic_t",
+      "soft": true
+    },
+    {
+      "name": "fingerprint_hook_big_text_t",
+      "pass": true,
+      "beat": "",
+      "t": null,
+      "metric": 0.5,
+      "limit": [
+        8.5,
+        23.25
+      ],
+      "detail": "FINGERPRINT hook_big_text_t=0.5 target 8.5–23.25 (route, n=4)",
+      "fix": null,
+      "direction": null,
+      "metric_key": "hook_big_text_t",
+      "soft": true
+    },
+    {
+      "name": "fingerprint_big_text_cards_per_min",
+      "pass": true,
+      "beat": "",
+      "t": null,
+      "metric": 5.614,
+      "limit": [
+        2.6,
+        7.8
+      ],
+      "detail": "FINGERPRINT big_text_cards_per_min=5.614 target 2.6–7.8 (route, n=4)",
+      "fix": null,
+      "direction": null,
+      "metric_key": "big_text_cards_per_min",
+      "soft": true
+    },
+    {
+      "name": "fingerprint_pan_h_s_median",
+      "pass": false,
+      "beat": "",
+      "t": null,
+      "metric": 0.004,
+      "limit": [
+        0.101,
+        0.1416
+      ],
+      "detail": "FINGERPRINT pan_h_s_median=0.004 target 0.101–0.1416 (route, n=4)",
+      "fix": null,
+      "direction": "up",
+      "metric_key": "pan_h_s_median",
+      "soft": true
+    },
+    {
+      "name": "fingerprint_zoom_pct_s_median",
+      "pass": false,
+      "beat": "",
+      "t": null,
+      "metric": 0.39,
+      "limit": [
+        7.386,
+        15.502
+      ],
+      "detail": "FINGERPRINT zoom_pct_s_median=0.39 target 7.386–15.502 (route, n=4)",
+      "fix": null,
+      "direction": "up",
+      "metric_key": "zoom_pct_s_median",
+      "soft": true
+    },
+    {
+      "name": "fingerprint_cam_moves_per_10s",
+      "pass": true,
+      "beat": "",
+      "t": null,
+      "metric": 2.11,
+      "limit": [
+        1.284,
+        2.986
+      ],
+      "detail": "FINGERPRINT cam_moves_per_10s=2.11 target 1.284–2.986 (route, n=4)",
+      "fix": null,
+      "direction": null,
+      "metric_key": "cam_moves_per_10s",
+      "soft": true
+    },
+    {
+      "name": "fingerprint_entrances_per_10s",
+      "pass": false,
+      "beat": "",
+      "t": null,
+      "metric": 7.01,
+      "limit": [
+        1.084,
+        3.0
+      ],
+      "detail": "FINGERPRINT entrances_per_10s=7.01 target 1.084–3.0 (route, n=4)",
+      "fix": null,
+      "direction": "down",
+      "metric_key": "entrances_per_10s",
+      "soft": true
+    }
+  ],
+  "findings": [],
+  "blocking": [],
+  "n_block": 0,
+  "auto_fixable": [],
+  "needs_human": [],
+  "checklist": [
+    {
+      "id": "hook_number",
+      "t": 2.61,
+      "checks": [
+        {
+          "name": "caption_clear",
+          "ok": true
+        },
+        {
+          "name": "inset_clear",
+          "ok": true
+        },
+        {
+          "name": "no_overlap",
+          "ok": true
+        },
+        {
+          "name": "no_clip",
+          "ok": true
+        },
+        {
+          "name": "hero_ok",
+          "ok": true
+        },
+        {
+          "name": "stamp_ok",
+          "ok": true
+        }
+      ],
+      "findings": [],
+      "ok": true
+    },
+    {
+      "id": "crossroads",
+      "t": 6.27,
+      "checks": [
+        {
+          "name": "caption_clear",
+          "ok": true
+        },
+        {
+          "name": "inset_clear",
+          "ok": true
+        },
+        {
+          "name": "no_overlap",
+          "ok": true
+        },
+        {
+          "name": "no_clip",
+          "ok": true
+        },
+        {
+          "name": "hero_ok",
+          "ok": true
+        },
+        {
+          "name": "stamp_ok",
+          "ok": true
+        }
+      ],
+      "findings": [],
+      "ok": true
+    },
+    {
+      "id": "not_backup",
+      "t": 8.07,
+      "checks": [
+        {
+          "name": "caption_clear",
+          "ok": true
+        },
+        {
+          "name": "inset_clear",
+          "ok": true
+        },
+        {
+          "name": "no_overlap",
+          "ok": true
+        },
+        {
+          "name": "no_clip",
+          "ok": true
+        },
+        {
+          "name": "hero_ok",
+          "ok": true
+        },
+        {
+          "name": "stamp_ok",
+          "ok": true
+        }
+      ],
+      "findings": [],
+      "ok": true
+    },
+    {
+      "id": "highway",
+      "t": 9.08,
+      "checks": [
+        {
+          "name": "caption_clear",
+          "ok": true
+        },
+        {
+          "name": "inset_clear",
+          "ok": true
+        },
+        {
+          "name": "no_overlap",
+          "ok": true
+        },
+        {
+          "name": "no_clip",
+          "ok": true
+        },
+        {
+          "name": "hero_ok",
+          "ok": true
+        },
+        {
+          "name": "stamp_ok",
+          "ok": true
+        }
+      ],
+      "findings": [],
+      "ok": true
+    },
+    {
+      "id": "indian_ocean",
+      "t": 10.55,
+      "checks": [
+        {
+          "name": "caption_clear",
+          "ok": true
+        },
+        {
+          "name": "inset_clear",
+          "ok": true
+        },
+        {
+          "name": "no_overlap",
+          "ok": true
+        },
+        {
+          "name": "no_clip",
+          "ok": true
+        },
+        {
+          "name": "hero_ok",
+          "ok": true
+        },
+        {
+          "name": "stamp_ok",
+          "ok": true
+        }
+      ],
+      "findings": [],
+      "ok": true
+    },
+    {
+      "id": "yemen",
+      "t": 12.34,
+      "checks": [
+        {
+          "name": "caption_clear",
+          "ok": true
+        },
+        {
+          "name": "inset_clear",
+          "ok": true
+        },
+        {
+          "name": "no_overlap",
+          "ok": true
+        },
+        {
+          "name": "no_clip",
+          "ok": true
+        },
+        {
+          "name": "hero_ok",
+          "ok": true
+        },
+        {
+          "name": "stamp_ok",
+          "ok": true
+        }
+      ],
+      "findings": [],
+      "ok": true
+    },
+    {
+      "id": "egypt",
+      "t": 14.28,
+      "checks": [
+        {
+          "name": "caption_clear",
+          "ok": true
+        },
+        {
+          "name": "inset_clear",
+          "ok": true
+        },
+        {
+          "name": "no_overlap",
+          "ok": true
+        },
+        {
+          "name": "no_clip",
+          "ok": true
+        },
+        {
+          "name": "hero_ok",
+          "ok": true
+        },
+        {
+          "name": "stamp_ok",
+          "ok": true
+        }
+      ],
+      "findings": [],
+      "ok": true
+    },
+    {
+      "id": "cut",
+      "t": 17.62,
+      "checks": [
+        {
+          "name": "caption_clear",
+          "ok": true
+        },
+        {
+          "name": "inset_clear",
+          "ok": true
+        },
+        {
+          "name": "no_overlap",
+          "ok": true
+        },
+        {
+          "name": "no_clip",
+          "ok": true
+        },
+        {
+          "name": "hero_ok",
+          "ok": true
+        },
+        {
+          "name": "stamp_ok",
+          "ok": true
+        }
+      ],
+      "findings": [],
+      "ok": true
+    },
+    {
+      "id": "three_systems",
+      "t": 21.95,
+      "checks": [
+        {
+          "name": "caption_clear",
+          "ok": true
+        },
+        {
+          "name": "inset_clear",
+          "ok": true
+        },
+        {
+          "name": "no_overlap",
+          "ok": true
+        },
+        {
+          "name": "no_clip",
+          "ok": true
+        },
+        {
+          "name": "hero_ok",
+          "ok": true
+        },
+        {
+          "name": "stamp_ok",
+          "ok": true
+        }
+      ],
+      "findings": [],
+      "ok": true
+    },
+    {
+      "id": "traffic_hit",
+      "t": 26.17,
+      "checks": [
+        {
+          "name": "caption_clear",
+          "ok": true
+        },
+        {
+          "name": "inset_clear",
+          "ok": true
+        },
+        {
+          "name": "no_overlap",
+          "ok": true
+        },
+        {
+          "name": "no_clip",
+          "ok": true
+        },
+        {
+          "name": "hero_ok",
+          "ok": true
+        },
+        {
+          "name": "stamp_ok",
+          "ok": true
+        }
+      ],
+      "findings": [],
+      "ok": true
+    },
+    {
+      "id": "detour",
+      "t": 29.66,
+      "checks": [
+        {
+          "name": "caption_clear",
+          "ok": true
+        },
+        {
+          "name": "inset_clear",
+          "ok": true
+        },
+        {
+          "name": "no_overlap",
+          "ok": true
+        },
+        {
+          "name": "no_clip",
+          "ok": true
+        },
+        {
+          "name": "hero_ok",
+          "ok": true
+        },
+        {
+          "name": "stamp_ok",
+          "ok": true
+        }
+      ],
+      "findings": [],
+      "ok": true
+    },
+    {
+      "id": "cannot_reroute",
+      "t": 33.04,
+      "checks": [
+        {
+          "name": "caption_clear",
+          "ok": true
+        },
+        {
+          "name": "inset_clear",
+          "ok": true
+        },
+        {
+          "name": "no_overlap",
+          "ok": true
+        },
+        {
+          "name": "no_clip",
+          "ok": true
+        },
+        {
+          "name": "hero_ok",
+          "ok": true
+        },
+        {
+          "name": "stamp_ok",
+          "ok": true
+        }
+      ],
+      "findings": [],
+      "ok": true
+    },
+    {
+      "id": "satellites",
+      "t": 35.66,
+      "checks": [
+        {
+          "name": "caption_clear",
+          "ok": true
+        },
+        {
+          "name": "inset_clear",
+          "ok": true
+        },
+        {
+          "name": "no_overlap",
+          "ok": true
+        },
+        {
+          "name": "no_clip",
+          "ok": true
+        },
+        {
+          "name": "hero_ok",
+          "ok": true
+        },
+        {
+          "name": "stamp_ok",
+          "ok": true
+        }
+      ],
+      "findings": [],
+      "ok": true
+    },
+    {
+      "id": "narrow_sea",
+      "t": 38.97,
+      "checks": [
+        {
+          "name": "caption_clear",
+          "ok": true
+        },
+        {
+          "name": "inset_clear",
+          "ok": true
+        },
+        {
+          "name": "no_overlap",
+          "ok": true
+        },
+        {
+          "name": "no_clip",
+          "ok": true
+        },
+        {
+          "name": "hero_ok",
+          "ok": true
+        },
+        {
+          "name": "stamp_ok",
+          "ok": true
+        }
+      ],
+      "findings": [],
+      "ok": true
+    },
+    {
+      "id": "loop",
+      "t": 42.22,
+      "checks": [
+        {
+          "name": "caption_clear",
+          "ok": true
+        },
+        {
+          "name": "inset_clear",
+          "ok": true
+        },
+        {
+          "name": "no_overlap",
+          "ok": true
+        },
+        {
+          "name": "no_clip",
+          "ok": true
+        },
+        {
+          "name": "hero_ok",
+          "ok": true
+        },
+        {
+          "name": "stamp_ok",
+          "ok": true
+        }
+      ],
+      "findings": [],
+      "ok": true
+    }
+  ],
+  "advisories": [
+    "FINGERPRINT cut_rate_per_10s=0.0 target 0.3668–1.0002 (route, n=4)",
+    "FINGERPRINT text_h_frac=0.0292 target 0.0179–0.0237 (route, n=4)",
+    "FINGERPRINT pan_h_s_median=0.004 target 0.101–0.1416 (route, n=4)",
+    "FINGERPRINT zoom_pct_s_median=0.39 target 7.386–15.502 (route, n=4)",
+    "FINGERPRINT entrances_per_10s=7.01 target 1.084–3.0 (route, n=4)"
+  ],
+  "mp4": "/workspace/wt-ggt-factory-ready/ggt_template/pilots/red-sea-europe-asia-cables/out/red-sea-europe-asia-cables.mp4",
+  "fingerprint_metrics": {
+    "duration": 42.75,
+    "cut_rate_per_10s": 0.0,
+    "text_h_frac": 0.0292,
+    "labels_per_frame": 4.0,
+    "first_text_t": 0.25,
+    "first_graphic_t": 0.25,
+    "hook_big_text_t": 0.5,
+    "big_text_cards_per_min": 5.614,
+    "zoom_pct_s_median": 0.39,
+    "pan_h_s_median": 0.004,
+    "cam_moves_per_10s": 2.11,
+    "entrances_per_10s": 7.01
+  }
+}

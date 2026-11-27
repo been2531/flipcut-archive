@@ -1,0 +1,30 @@
+{
+  "slug": "red-sea-europe-asia-cables",
+  "playlist": "Hidden Networks",
+  "claims": [
+    {
+      "claim": "Over 90% of all Europe\u2013Asia capacity is carried by cables in the Red Sea.",
+      "source": "TeleGeography \u2014 Alan Mauldin, The Red Sea: A Key Subsea Cable Crossroads Under Siege (2024-01-17)",
+      "url": "https://resources.telegeography.com/the-red-sea-a-key-subsea-cable-crossroads-under-siege",
+      "used_in": "HOOK"
+    },
+    {
+      "claim": "February 2024: multiple Red Sea submarine cables cut; HGC estimated ~25% of Asia\u2013Europe traffic affected.",
+      "source": "BBC News (2024-02-26) citing HGC Global Communications",
+      "url": "https://www.bbc.com/news/world-middle-east-68478828",
+      "used_in": "TWIST"
+    },
+    {
+      "claim": "Three systems reported faulted (AAE-1, EIG, SEACOM/Tata TGN-Eurasia); TeleGeography context on Red Sea importance.",
+      "source": "TeleGeography \u2014 What We Know (And Don't) About Multiple Cable Faults in the Red Sea",
+      "url": "https://resources.telegeography.com/what-we-know-and-dont-about-multiple-cable-faults-in-the-red-sea",
+      "used_in": "TWIST (supporting)"
+    },
+    {
+      "claim": "You cannot quickly and completely reroute all existing traffic along other paths.",
+      "source": "TeleGeography Red Sea article (reroute section)",
+      "url": "https://resources.telegeography.com/the-red-sea-a-key-subsea-cable-crossroads-under-siege",
+      "used_in": "TWIST/CLOSE"
+    }
+  ]
+}

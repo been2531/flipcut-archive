@@ -1,0 +1,32 @@
+{
+  "id": "fundy_tide",
+  "claims": [
+    {"claim": "tidal range about 16 m (highest in the world)",
+     "source": "NOAA JetStream Max — Bay of Fundy: The Highest Tides in the World (53 ft / 16 m at Wolfville, Minas Basin)",
+     "url": "https://www.noaa.gov/ocean/fundy-max"},
+    {"claim": "about 100,000,000,000 tonnes (100 billion) of water flows in and out in one half-day cycle",
+     "source": "Wikipedia, Bay of Fundy (citing Tourism New Brunswick / bayfundy.net)",
+     "url": "https://en.wikipedia.org/wiki/Bay_of_Fundy"},
+    {"claim": "semidiurnal: two high tides a day, about 12 h 25 m apart",
+     "source": "Cliffs of Fundy Geopark — Tides (Dr. Roy Bishop)",
+     "url": "https://www.fundygeopark.ca/tides"},
+    {"claim": "about six hours between high water and low water",
+     "source": "Cliffs of Fundy Geopark — Tides (semidiurnal cycle of 12 h 25 m split between flood and ebb)",
+     "url": "https://www.fundygeopark.ca/tides"},
+    {"claim": "at Burntcoat Head the 16 m range is about the height of a four storey house",
+     "source": "NOAA JetStream Max — Bay of Fundy (16 m / 53 ft range; a storey is about 4 m, so four storeys ≈ 16 m)",
+     "url": "https://www.noaa.gov/ocean/fundy-max"},
+    {"claim": "Hopewell Rocks: sea floor walkable at low tide, flooded at high tide",
+     "source": "NOAA JetStream Max — Bay of Fundy",
+     "url": "https://www.noaa.gov/ocean/fundy-max"},
+    {"claim": "Champlain charted the Acadian coast in 1604 (sixteen oh four)",
+     "source": "Port-Royal / Acadia settlement history, 1604–1605 (widely published; not re-verified here)",
+     "url": "https://en.wikipedia.org/wiki/Pierre_Dugua,_sieur_de_Monts"}
+  ],
+  "assets": [
+    {"file": "assets/graphics/fundy_minas_nasa.jpg",
+     "licence": "Public domain — NASA Blue Marble Next Generation via NASA GIBS, cropped from data/basemap_cache/regions/fundy_bm8.jpg",
+     "credit_required": false}
+  ],
+  "notes": "The '1604 Champlain' beat uses a national-historical date, not a measured value. Figures on screen: 16 m, 100 (billion tonnes), 1604, 200 km (measure arrow, derived from its own coordinates)."
+}

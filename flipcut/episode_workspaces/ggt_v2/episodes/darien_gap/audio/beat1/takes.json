@@ -1,0 +1,85 @@
+{
+ "speed": 0.92,
+ "voice": "M1",
+ "sample_rate": 48000,
+ "takes": [
+  {
+   "i": 0,
+   "text": "You can drive from Alaska to Panama, and from Colombia to Chile. But not across this.",
+   "wav": "/workspace/work/ggt_v2/episodes/darien_gap/audio/beat1/c_000.wav",
+   "dur": 5.567
+  },
+  {
+   "i": 1,
+   "text": "This is the Darien Gap. A hundred and sixty kilometres of jungle and swamp.",
+   "wav": "/workspace/work/ggt_v2/episodes/darien_gap/audio/beat1/c_001.wav",
+   "dur": 5.106
+  },
+  {
+   "i": 2,
+   "text": "It is the only break in the Pan-American Highway, the longest road on Earth.",
+   "wav": "/workspace/work/ggt_v2/episodes/darien_gap/audio/beat1/c_002.wav",
+   "dur": 4.741
+  },
+  {
+   "i": 3,
+   "text": "So why was this road never built here?",
+   "wav": "/workspace/work/ggt_v2/episodes/darien_gap/audio/beat1/c_003.wav",
+   "dur": 1.823
+  },
+  {
+   "i": 4,
+   "text": "A hundred and sixty kilometres of forest, rivers and swamps, between Panama and Colombia.",
+   "wav": "/workspace/work/ggt_v2/episodes/darien_gap/audio/beat1/c_004.wav",
+   "dur": 6.246
+  },
+  {
+   "i": 5,
+   "text": "It rains almost every day, and every track turns to mud.",
+   "wav": "/workspace/work/ggt_v2/episodes/darien_gap/audio/beat1/c_005.wav",
+   "dur": 3.685
+  },
+  {
+   "i": 6,
+   "text": "The cost runs into the billions, and no one can keep a road there.",
+   "wav": "/workspace/work/ggt_v2/episodes/darien_gap/audio/beat1/c_006.wav",
+   "dur": 3.986
+  },
+  {
+   "i": 7,
+   "text": "In 1972 the highway stopped here. It still stops here.",
+   "wav": "/workspace/work/ggt_v2/episodes/darien_gap/audio/beat1/c_007.wav",
+   "dur": 4.434
+  },
+  {
+   "i": 8,
+   "text": "For migrants it is the only land route north.",
+   "wav": "/workspace/work/ggt_v2/episodes/darien_gap/audio/beat1/c_008.wav",
+   "dur": 2.503
+  },
+  {
+   "i": 9,
+   "text": "They walk for days, and not all of them arrive.",
+   "wav": "/workspace/work/ggt_v2/episodes/darien_gap/audio/beat1/c_009.wav",
+   "dur": 2.696
+  },
+  {
+   "i": 10,
+   "text": "Armed gangs control much of the route.",
+   "wav": "/workspace/work/ggt_v2/episodes/darien_gap/audio/beat1/c_010.wav",
+   "dur": 1.842
+  },
+  {
+   "i": 11,
+   "text": "That is why the Gap is still a gap.",
+   "wav": "/workspace/work/ggt_v2/episodes/darien_gap/audio/beat1/c_011.wav",
+   "dur": 1.826
+  },
+  {
+   "i": 12,
+   "text": "No road. No bridge. Just jungle, a border, and the people who cross it.",
+   "wav": "/workspace/work/ggt_v2/episodes/darien_gap/audio/beat1/c_012.wav",
+   "dur": 5.158
+  }
+ ]
+}

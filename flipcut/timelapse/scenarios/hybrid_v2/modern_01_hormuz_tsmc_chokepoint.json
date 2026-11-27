@@ -1,0 +1,691 @@
+{
+ "schema": "flipcut-hybrid/2.0",
+ "episode_id": "modern_01_hormuz_tsmc_chokepoint",
+ "order": 3,
+ "playlist": "modern_geo",
+ "channel": "@globeflipx",
+ "title_en": "TWO STRAITS, ONE CHAIN",
+ "title_ko": "두 개의 해협, 하나의 사슬",
+ "logline_ko": "호르무즈는 최협 33.8km, 실제 항로는 11km. 하루 2,090만 배럴이 지난다. 대만 해협은 126km이고, 최첨단 칩 92%가 그 뒤에서 나온다. 두 병목 모두 우회로가 없다.",
+ "hook_question_en": "What do a 33.8-kilometre strait and a 126-kilometre one have in common?",
+ "loop_bridge_en": "One carries a fifth of the world's oil, the other most of its advanced chips, and neither has a backup lane. What do a 33.8-kilometre strait and a 126-kilometre one have in common?",
+ "era_span": {
+  "start_year": 2025,
+  "end_year": 2026,
+  "label_en": "2025 – 2026",
+  "label_ko": "2025~2026",
+  "status": "attested",
+  "basis_ko": "EIA 1H25 흐름·IEA 2026-02 팩트시트·TSMC 2Q25/TrendForce — 팩트 뱅크 hz.*·tw.*."
+ },
+ "audio": {
+  "bed": "mod_engine_12",
+  "sfx_palette": [
+   "mod_sonar",
+   "sfx_cyber_alert",
+   "sfx_sea_parting",
+   "sfx_breath_hold",
+   "mod_stamp_thud"
+  ],
+  "mix_note_ko": "배드는 mod_engine_12. 해협 컷에 소나, 작전실 컷인에 sfx_cyber_alert 한 번, 컷 끝 여운은 sfx_breath_hold -24 dB."
+ },
+ "preset": {
+  "file": "playlist_presets.json",
+  "key": "playlists.modern_geo",
+  "map_plate": "satellite_finish",
+  "grading": "satellite + sea_glow (chokepoint ring in red)"
+ },
+ "fact_episodes": [
+  "hormuz",
+  "taiwan_strait"
+ ],
+ "story_arc_ko": "호르무즈(폭·항로·물량·우회로) → 대만(폭·칩 점유) → 다시 호르무즈로 착지. 숫자는 지도 컷, 사람·설비는 컷인.",
+ "qc_notes_ko": "호르무즈 폭은 EIA 21마일(33.8km)을 기준으로 하고 IEA 21해리(39km)와의 단위 차이를 note에 적었다. 92%는 2019년 데이터, 70.2%는 2025년 2분기 매출 기준 — 두 해를 자막에 함께 표기하지 않고 각 컷 note에 남겼다. 봉쇄 시나리오의 결과 수치(유가 등)는 쓰지 않았다.",
+ "attribution": "Courtesy: Natural Earth; U.S. Energy Information Administration · Satellite: NASA Blue Marble · AI voice",
+ "duration_target_s": 55.5,
+ "metadata": {
+  "youtube_title": "TWO STRAITS, ONE CHAIN — What do a 33.8-kilometre strait and a 126-kilometre one have in common?",
+  "hashtags": [
+   "#geopolitics",
+   "#hormuz",
+   "#taiwan",
+   "#semiconductors",
+   "#supplychain",
+   "#oil",
+   "#documentary",
+   "#map"
+  ],
+  "playlist": "modern_geo",
+  "pinned_sources_comment": "Sources (fact bank read 2026-11-23):\n• International Energy Agency (IEA) — Strait of Hormuz — Oil and LNG Trade Facts — https://www.iea.org/about/strait-of-hormuz\n• U.S. Energy Information Administration (EIA) — World Oil Transit Chokepoints — https://www.eia.gov/international/analysis/special-topics/World_Oil_Transit_Chokepoints\n• Taiwan Government Information Office (archived Yearbook) — Geography — Taiwan Strait — https://web.archive.org/web/20101229223825/www.gio.gov.tw/taiwan-website/5-gp/yearbook/2001/chpt01-1.htm\n• Wikipedia — Taiwan Strait — https://en.wikipedia.org/wiki/Taiwan_Strait\n• Semiconductor Industry Association (SIA) / Boston Consulting Group — Strengthening the Global Semiconductor Supply Chain in an Uncertain Era — https://www.semiconductors.org/strengthening-the-global-semiconductor-supply-chain-in-an-uncertain-era/\n• TrendForce — 2Q25 Foundry Revenue Surges 14.6% to Record High, TSMC's Market Share Hits 70% — https://www.trendforce.com/presscenter/news/20250901-12691.html\nCourtesy: Natural Earth; U.S. Energy Information Administration · Satellite: NASA Blue Marble · AI voice"
+ },
+ "cuts": [
+  {
+   "n": 1,
+   "scene": "map",
+   "title": "THIRTY-THREE KILOMETRES",
+   "title_ko": "33킬로미터",
+   "year_label": "2025",
+   "year_num": 2025,
+   "year_status": "attested",
+   "narration_1line": "At its narrowest, the Strait of Hormuz is 21 miles across: 33.8 kilometres.",
+   "narration_1line_ko": "호르무즈 해협의 가장 좁은 곳은 21마일, 33.8킬로미터입니다.",
+   "subtitle_1line": "HORMUZ — 33.8 KM (21 MILES)",
+   "subtitle_1line_ko": "호르무즈 — 33.8km (21마일)",
+   "seconds": 6.1,
+   "narration_est_s": 5.2,
+   "tail_s": 0.6,
+   "transition_in": "cut",
+   "fact_refs": [
+    "hz.width"
+   ],
+   "data_refs": [
+    {
+     "ref": "chokepoint:hormuz",
+     "field": "width_km",
+     "value": 33.8
+    }
+   ],
+   "zoom": "close",
+   "pins": [
+    {
+     "ref": "chokepoint:hormuz",
+     "coords": [
+      57.20357,
+      26.10014
+     ],
+     "label_en": "HORMUZ",
+     "role": "target",
+     "label_side": "right"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_oil_tanker_docu",
+     "anchor_ref": "chokepoint:hormuz",
+     "coords": [
+      57.20357,
+      26.10014
+     ],
+     "offset": [
+      0.0,
+      0.42
+     ],
+     "h": 0.85,
+     "era": "modern",
+     "category": "naval_trade"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 7,
+    "window": {
+     "lon0": 55.504,
+     "lon1": 58.904,
+     "top_lat": 28.782,
+     "bottom_lat": 23.355,
+     "aspect": "9:16"
+    },
+    "motion": "push_in",
+    "note_ko": "EIA 21마일=33.8km를 자막·나레이션 기준으로. IEA는 21해리=39km로 적는다 — 단위 차이이며 fact hz.width의 39km는 그 값이다. 한 컷에 두 단위를 섞지 않는다."
+   },
+   "geo_refs": {
+    "places": [],
+    "chokepoints": [
+     "hormuz"
+    ],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": []
+   },
+   "year_rail": "off"
+  },
+  {
+   "n": 2,
+   "scene": "map",
+   "title": "ELEVEN KILOMETRES",
+   "title_ko": "11킬로미터",
+   "year_label": "2025",
+   "year_num": 2025,
+   "year_status": "attested",
+   "narration_1line": "Inside that width, tankers use two lanes and a buffer: about eleven kilometres.",
+   "narration_1line_ko": "그 폭 안에서 탱커가 쓰는 길은 진입·진출 차선과 완충지대를 합쳐 11킬로미터입니다.",
+   "subtitle_1line": "11 KM OF LANE",
+   "subtitle_1line_ko": "항로는 11km",
+   "seconds": 6.1,
+   "narration_est_s": 5.2,
+   "tail_s": 0.55,
+   "transition_in": "cut",
+   "fact_refs": [
+    "hz.width"
+   ],
+   "zoom": "close",
+   "pins": [
+    {
+     "ref": "chokepoint:hormuz",
+     "coords": [
+      57.20357,
+      26.10014
+     ],
+     "label_en": "HORMUZ",
+     "role": "target",
+     "label_side": "right"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_oil_tanker_docu",
+     "anchor_ref": "chokepoint:hormuz",
+     "coords": [
+      57.20357,
+      26.10014
+     ],
+     "offset": [
+      -0.45,
+      0.3
+     ],
+     "h": 0.85,
+     "era": "modern",
+     "category": "naval_trade"
+    },
+    {
+     "asset_id": "unit_container_ship_docu",
+     "anchor_ref": "chokepoint:hormuz",
+     "coords": [
+      57.20357,
+      26.10014
+     ],
+     "offset": [
+      0.5,
+      0.34
+     ],
+     "h": 0.85,
+     "era": "modern",
+     "category": "naval_trade"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 7,
+    "window": {
+     "lon0": 55.504,
+     "lon1": 58.904,
+     "top_lat": 28.782,
+     "bottom_lat": 23.355,
+     "aspect": "9:16"
+    },
+    "motion": "push_in",
+    "note_ko": "폭이 아니라 '쓸 수 있는 물'을 보여주는 컷. 차선 폭 2해리×2 + 완충 2해리 = 약 11km."
+   },
+   "geo_refs": {
+    "places": [],
+    "chokepoints": [
+     "hormuz"
+    ],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": []
+   },
+   "year_rail": "off"
+  },
+  {
+   "n": 3,
+   "scene": "map",
+   "title": "TWENTY MILLION BARRELS",
+   "title_ko": "2,090만 배럴",
+   "year_label": "2025",
+   "year_num": 2025,
+   "year_status": "attested",
+   "narration_1line": "In the first half of 2025, 20.9 million barrels a day pass through it, and most go east.",
+   "narration_1line_ko": "2025년 상반기, 하루 2,090만 배럴이 이곳을 지납니다. 대부분 동쪽으로 갑니다.",
+   "subtitle_1line": "20.9 MILLION BARRELS A DAY",
+   "subtitle_1line_ko": "하루 2,090만 배럴",
+   "seconds": 8.2,
+   "narration_est_s": 7.2,
+   "tail_s": 0.6,
+   "transition_in": "cut",
+   "fact_refs": [
+    "hz.oil"
+   ],
+   "data_refs": [
+    {
+     "ref": "chokepoint:hormuz",
+     "field": "eia_flows.1H25",
+     "value": 20.9
+    }
+   ],
+   "zoom": "close",
+   "pins": [
+    {
+     "ref": "chokepoint:hormuz",
+     "coords": [
+      57.20357,
+      26.10014
+     ],
+     "label_en": "HORMUZ",
+     "role": "origin",
+     "label_side": "left"
+    },
+    {
+     "ref": "port:gulf_to_east_asia/muscat",
+     "coords": [
+      58.59331,
+      23.61332
+     ],
+     "label_en": "MUSCAT",
+     "role": "arrival",
+     "label_side": "right"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_oil_tanker_docu",
+     "anchor_ref": "port:gulf_to_east_asia/muscat",
+     "coords": [
+      58.59331,
+      23.61332
+     ],
+     "offset": [
+      0.6,
+      0.35
+     ],
+     "h": 0.85,
+     "era": "modern",
+     "category": "naval_trade"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 7,
+    "window": {
+     "lon0": 56.198,
+     "lon1": 59.598,
+     "top_lat": 27.574,
+     "bottom_lat": 22.091,
+     "aspect": "9:16"
+    },
+    "motion": "push_in",
+    "note_ko": "EIA 1H25 2,090만 b/d. '세계 석유 소비의 약 20%'는 분모가 석유액체 전체라 자막에 쓰지 않는다."
+   },
+   "geo_refs": {
+    "places": [],
+    "chokepoints": [
+     "hormuz"
+    ],
+    "hotspots": [],
+    "ports": [
+     "gulf_to_east_asia/muscat"
+    ],
+    "shipping_routes": [
+     "gulf_to_east_asia"
+    ]
+   },
+   "year_rail": "off"
+  },
+  {
+   "n": 4,
+   "scene": "vignette",
+   "title": "THE SAME WATER",
+   "title_ko": "같은 물길",
+   "year_label": "2025",
+   "year_num": 2025,
+   "year_status": "attested",
+   "narration_1line": "The same water carries 11.4 billion cubic feet a day of liquefied gas.",
+   "narration_1line_ko": "같은 물길이 하루 114억 큐빅피트의 액화가스를 나릅니다.",
+   "subtitle_1line": "AND 11.4 Bcf A DAY OF LNG",
+   "subtitle_1line_ko": "그리고 LNG 하루 114억 ft³",
+   "seconds": 6.1,
+   "narration_est_s": 5.2,
+   "tail_s": 0.6,
+   "transition_in": "cut",
+   "fact_refs": [
+    "hz.lng"
+   ],
+   "backdrop": "bg_modern_strait_port",
+   "stage": {
+    "y": 1400,
+    "scale": 1.0
+   },
+   "units": [
+    {
+     "asset_id": "unit_oil_tanker_docu",
+     "x": 300,
+     "foot_y": 1252,
+     "h": 0.17,
+     "era": "modern",
+     "category": "naval_trade",
+     "depth": "mid"
+    },
+    {
+     "asset_id": "unit_lng_carrier_docu",
+     "x": 770,
+     "foot_y": 1322,
+     "h": 0.12,
+     "era": "modern",
+     "category": "naval_trade",
+     "depth": "far"
+    }
+   ],
+   "fx": [
+    {
+     "fx": "fx_day_night_dawn",
+     "from": 0.0,
+     "to": 0.22,
+     "params": {
+      "dawn_angle_deg": 90
+     }
+    }
+   ],
+   "camera": {
+    "motion": "drift_right",
+    "note_ko": "부감 항만 위 수면에만 배를 얹는다(스프라이트가 3/4 부감이라 수평 시점에서는 뜬다). 해질녘 그레이딩은 t 0.5까지만."
+   }
+  },
+  {
+   "n": 5,
+   "scene": "map",
+   "title": "THE BYPASS",
+   "title_ko": "우회로",
+   "year_label": "2025",
+   "year_num": 2025,
+   "year_status": "attested",
+   "narration_1line": "The pipelines that skip the strait carry 3.5 to 5.5 million barrels a day.",
+   "narration_1line_ko": "해협을 피하는 송유관은 하루 350만~550만 배럴을 나릅니다.",
+   "subtitle_1line": "BYPASS: 3.5–5.5 MILLION b/d",
+   "subtitle_1line_ko": "우회 송유관 350~550만 b/d",
+   "seconds": 6.5,
+   "narration_est_s": 5.6,
+   "tail_s": 0.6,
+   "transition_in": "cut",
+   "fact_refs": [
+    "hz.alternatives"
+   ],
+   "zoom": "wide",
+   "pins": [
+    {
+     "ref": "place:ras_tanura",
+     "coords": [
+      50.06735,
+      26.70742
+     ],
+     "label_en": "RAS TANURA",
+     "role": "origin",
+     "label_side": "left"
+    },
+    {
+     "ref": "place:yanbu",
+     "coords": [
+      38.06871,
+      24.08902
+     ],
+     "label_en": "YANBU",
+     "role": "arrival",
+     "label_side": "right"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_oil_tanker_docu",
+     "anchor_ref": "place:yanbu",
+     "coords": [
+      38.06871,
+      24.08902
+     ],
+     "offset": [
+      0.6,
+      0.3
+     ],
+     "h": 0.85,
+     "era": "modern",
+     "category": "naval_trade"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 6,
+    "window": {
+     "lon0": 36.389,
+     "lon1": 51.747,
+     "top_lat": 37.045,
+     "bottom_lat": 12.528,
+     "aspect": "9:16"
+    },
+    "motion": "push_in",
+    "note_ko": "사우디 횡단 송유관 동·서 끝(라스타누라·얀부). 명목 여력이며 실제 가동률과 다르다."
+   },
+   "geo_refs": {
+    "places": [
+     "ras_tanura",
+     "yanbu"
+    ],
+    "chokepoints": [],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": []
+   },
+   "year_rail": "off"
+  },
+  {
+   "n": 6,
+   "scene": "map",
+   "title": "THE SECOND STRAIT",
+   "title_ko": "두 번째 해협",
+   "year_label": "2025",
+   "year_num": 2025,
+   "year_status": "attested",
+   "narration_1line": "The second chokepoint is 126 kilometres wide, and 92 per cent of the most advanced chips are made behind it.",
+   "narration_1line_ko": "두 번째 병목은 폭 126킬로미터. 최첨단 칩 92%가 그 뒤에서 만들어집니다.",
+   "subtitle_1line": "126 KM — 92% OF ADVANCED CHIPS",
+   "subtitle_1line_ko": "126km — 최첨단 칩 92%",
+   "seconds": 9.0,
+   "narration_est_s": 8.0,
+   "tail_s": 0.65,
+   "transition_in": "cut",
+   "fact_refs": [
+    "tw.width",
+    "tw.advanced_capacity"
+   ],
+   "zoom": "close",
+   "pins": [
+    {
+     "ref": "chokepoint:taiwan_strait",
+     "coords": [
+      119.5,
+      24.5
+     ],
+     "label_en": "TAIWAN STRAIT",
+     "role": "target",
+     "label_side": "left"
+    },
+    {
+     "ref": "place:hsinchu",
+     "coords": [
+      120.96868,
+      24.80663
+     ],
+     "label_en": "HSINCHU",
+     "role": "marker",
+     "label_side": "right"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_semiconductor_fab_docu",
+     "anchor_ref": "place:hsinchu",
+     "coords": [
+      120.96868,
+      24.80663
+     ],
+     "offset": [
+      0.7,
+      -0.3
+     ],
+     "h": 0.5,
+     "era": "modern",
+     "category": "tech"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 7,
+    "window": {
+     "lon0": 118.534,
+     "lon1": 121.934,
+     "top_lat": 27.369,
+     "bottom_lat": 21.877,
+     "aspect": "9:16"
+    },
+    "motion": "push_in",
+    "note_ko": "최협 126~130km 범위 중 126만 자막에 쓴다. 92%는 2019년 SIA/BCG 수치 — '현재'로 말하지 않는다."
+   },
+   "geo_refs": {
+    "places": [
+     "hsinchu"
+    ],
+    "chokepoints": [
+     "taiwan_strait"
+    ],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": []
+   },
+   "year_rail": "off"
+  },
+  {
+   "n": 7,
+   "scene": "vignette",
+   "title": "SEVENTY POINT TWO",
+   "title_ko": "70.2퍼센트",
+   "year_label": "2025",
+   "year_num": 2025,
+   "year_status": "attested",
+   "narration_1line": "One company, TSMC, takes 70.2 per cent of the world's foundry revenue.",
+   "narration_1line_ko": "한 회사, TSMC가 세계 파운드리 매출의 70.2%를 가져갑니다.",
+   "subtitle_1line": "TSMC: 70.2% OF FOUNDRY REVENUE",
+   "subtitle_1line_ko": "TSMC — 파운드리 매출 70.2%",
+   "seconds": 5.7,
+   "narration_est_s": 4.8,
+   "tail_s": 0.6,
+   "transition_in": "cut",
+   "fact_refs": [
+    "tw.tsmc_share"
+   ],
+   "backdrop": "bg_semiconductor_fab",
+   "stage": {
+    "y": 1470,
+    "scale": 1.0
+   },
+   "units": [
+    {
+     "asset_id": "unit_euv_lithography_docu",
+     "x": 380,
+     "foot_y": 1452,
+     "h": 0.18,
+     "era": "modern",
+     "category": "tech",
+     "depth": "mid"
+    },
+    {
+     "asset_id": "unit_semiconductor_fab_docu",
+     "x": 800,
+     "foot_y": 1462,
+     "h": 0.16,
+     "era": "modern",
+     "category": "tech",
+     "depth": "far"
+    }
+   ],
+   "fx": [
+    {
+     "fx": "fx_scroll_callout",
+     "from": 0.28,
+     "to": 1.0,
+     "params": {
+      "x": 540,
+      "y": 660,
+      "speaker": "TRENDFORCE · 2Q25",
+      "quote": "70.2% of foundry revenue — a record",
+      "preset": "dark",
+      "source": "TrendForce 2025-09-01"
+     }
+    }
+   ],
+   "camera": {
+    "motion": "push_in",
+    "note_ko": "클린룸 무대. 데이터 카드는 dark 프리셋(양피지 아님), 출처는 카드 하단에만."
+   }
+  },
+  {
+   "n": 8,
+   "scene": "map",
+   "title": "NO SECOND LANE",
+   "title_ko": "두 번째 차선은 없다",
+   "year_label": "2025",
+   "year_num": 2025,
+   "year_status": "attested",
+   "narration_1line": "One strait moves the oil, the other moves the chips — and neither has a second lane.",
+   "narration_1line_ko": "한 해협은 기름을, 다른 해협은 칩을 옮깁니다. 둘 다 두 번째 차선이 없습니다.",
+   "subtitle_1line": "TWO STRAITS, NO SECOND LANE",
+   "subtitle_1line_ko": "두 해협, 두 번째 차선 없음",
+   "seconds": 7.8,
+   "narration_est_s": 6.8,
+   "tail_s": 0.7,
+   "transition_in": "cut",
+   "fact_refs": [
+    "hz.oil",
+    "tw.advanced_capacity"
+   ],
+   "zoom": "close",
+   "pins": [
+    {
+     "ref": "chokepoint:hormuz",
+     "coords": [
+      57.20357,
+      26.10014
+     ],
+     "label_en": "HORMUZ",
+     "role": "target",
+     "label_side": "right"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_oil_tanker_docu",
+     "anchor_ref": "chokepoint:hormuz",
+     "coords": [
+      57.20357,
+      26.10014
+     ],
+     "offset": [
+      0.0,
+      0.42
+     ],
+     "h": 0.85,
+     "era": "modern",
+     "category": "naval_trade"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 7,
+    "window": {
+     "lon0": 55.504,
+     "lon1": 58.904,
+     "top_lat": 28.782,
+     "bottom_lat": 23.355,
+     "aspect": "9:16"
+    },
+    "motion": "hold",
+    "note_ko": "루프 착지 컷. 두 해협을 한 프레임에 담지 않고(지구 반대편) 말로 연결한다."
+   },
+   "geo_refs": {
+    "places": [],
+    "chokepoints": [
+     "hormuz"
+    ],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": []
+   },
+   "year_rail": "off"
+  }
+ ]
+}

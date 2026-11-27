@@ -1,0 +1,393 @@
+{
+ "name": "flipcut_docu_backdrops",
+ "version": "1.0",
+ "canvas": [
+  1080,
+  1920
+ ],
+ "aspect": "9:16",
+ "convention": "빈 무대 — 인물·글자·배 0. 유닛은 stage_y에 발끝을 맞추고, y≥1580에는 장면 요소를 두지 않는다(2줄 자막 안전대).",
+ "grade": "docu bank tone (chroma 0.52–0.66, gentle S, soft vignette)",
+ "generator": "docu_backdrops.py (images → cover → grade)",
+ "count": 10,
+ "subtitle_safe": [
+  1580,
+  1920
+ ],
+ "assets": [
+  {
+   "id": "bg_temple_interior",
+   "ko": "고대 예루살렘 성전 내부 회랑",
+   "use": "기도·계시·서사 클라이맥스 — 언약궤·제사장·선지자",
+   "file": "assets_docu/backdrops/bg_temple_interior.png",
+   "raw": "assets_docu/backdrops/raw/bg_temple_interior.png",
+   "raw_size": [
+    941,
+    1672
+   ],
+   "size": [
+    1080,
+    1920
+   ],
+   "stage_y": 1240,
+   "horizon_y": 1010,
+   "light": [
+    1.07,
+    1.0,
+    0.9
+   ],
+   "subtitle_safe_y": 1580,
+   "sub_scrim": 140,
+   "grade": {
+    "chroma": 0.6,
+    "contrast": 1.04,
+    "lift": -2.0,
+    "vig": 0.16
+   },
+   "prompt": "cinematic documentary matte painting, photorealistic lighting, muted desaturated earth palette, matte surfaces with no glossy highlights, fine film grain, deep natural shadows, no lens flare, no HDR glow, vertical 9:16 portrait composition, absolutely empty stage — no people, no human figures, no silhouettes of people, no soldiers, no animals, no ships, no text, no letters, no numbers, no inscriptions, no writing, no symbols, no signage, no banners, no watermark, no border, interior of the ancient Jerusalem temple: a long stone colonnade of massive limestone pillars with worn bases receding into darkness, faint pale light falling in shafts from high narrow windows on the left, worn flagstone floor in the foreground, dust motes in the light, soot-dark ceiling beams.",
+   "qc": {
+    "opaque": true,
+    "text_free": true,
+    "people_free": true,
+    "note": "석조 주랑·기둥·바닥만. 조각된 글자·부조 인물·그림자 인물 0."
+   }
+  },
+  {
+   "id": "bg_ancient_city_wall",
+   "ko": "고대 근동 석조 성벽과 성문 언덕",
+   "use": "선전포고·협상·포위 대치 — 군단·공성 병기",
+   "file": "assets_docu/backdrops/bg_ancient_city_wall.png",
+   "raw": "assets_docu/backdrops/raw/bg_ancient_city_wall.png",
+   "raw_size": [
+    941,
+    1672
+   ],
+   "size": [
+    1080,
+    1920
+   ],
+   "stage_y": 1290,
+   "horizon_y": 760,
+   "light": [
+    0.99,
+    1.0,
+    1.05
+   ],
+   "subtitle_safe_y": 1580,
+   "sub_scrim": 180,
+   "grade": {
+    "chroma": 0.58,
+    "contrast": 1.05,
+    "lift": -3.0,
+    "vig": 0.15
+   },
+   "prompt": "cinematic documentary matte painting, photorealistic lighting, muted desaturated earth palette, matte surfaces with no glossy highlights, fine film grain, deep natural shadows, no lens flare, no HDR glow, vertical 9:16 portrait composition, absolutely empty stage — no people, no human figures, no silhouettes of people, no soldiers, no animals, no ships, no text, no letters, no numbers, no inscriptions, no writing, no symbols, no signage, no banners, no watermark, no border, exterior of a vast ancient Near Eastern stone city wall on a low hill: massive ashlar limestone blocks with a battered sloping glacis, two square towers flanking a dark arched gate, a rutted dirt track curving toward the gate, dry grass and scattered rubble on the slope in the foreground, dusty pale overcast sky.",
+   "qc": {
+    "opaque": true,
+    "text_free": true,
+    "people_free": true,
+    "note": "아슬라 석벽·아치 성문·자갈 언덕. 깃발·비문·병사 0."
+   }
+  },
+  {
+   "id": "bg_night_encampment",
+   "ko": "밤 구릉지와 멀리 타오르는 군영 횃불",
+   "use": "야간 정적·잠든 군대·밤의 반전 — 야습·배신·기습",
+   "file": "assets_docu/backdrops/bg_night_encampment.png",
+   "raw": "assets_docu/backdrops/raw/bg_night_encampment.png",
+   "raw_size": [
+    941,
+    1672
+   ],
+   "size": [
+    1080,
+    1920
+   ],
+   "stage_y": 1420,
+   "horizon_y": 700,
+   "light": [
+    0.92,
+    0.98,
+    1.1
+   ],
+   "subtitle_safe_y": 1580,
+   "sub_scrim": 70,
+   "grade": {
+    "chroma": 0.66,
+    "contrast": 1.02,
+    "lift": 4.0,
+    "vig": 0.18,
+    "gamma": 0.94
+   },
+   "prompt": "cinematic documentary matte painting, photorealistic lighting, muted desaturated earth palette, matte surfaces with no glossy highlights, fine film grain, deep natural shadows, no lens flare, no HDR glow, vertical 9:16 portrait composition, absolutely empty stage — no people, no human figures, no silhouettes of people, no soldiers, no animals, no ships, no text, no letters, no numbers, no inscriptions, no writing, no symbols, no signage, no banners, no watermark, no border, dark rolling ancient Judaean hills at night: layered low ridges receding into deep blue-black darkness, a scattered line of small orange campfires burning far away across the valley like points of light, one nearer fire glow low behind a ridge, dry grass and pale limestone rocks in the shadowed foreground, faint stars.",
+   "qc": {
+    "opaque": true,
+    "text_free": true,
+    "people_free": true,
+    "note": "구릉 실루엣과 원거리 횃불 점광. 횃불 옆 인물 형체 0."
+   }
+  },
+  {
+   "id": "bg_stormy_sea",
+   "ko": "폭풍우 지중해·홍해와 갈라지는 구름",
+   "use": "항해·난파·기적 — 갤리선·상선·구름 갈라짐",
+   "file": "assets_docu/backdrops/bg_stormy_sea.png",
+   "raw": "assets_docu/backdrops/raw/bg_stormy_sea.png",
+   "raw_size": [
+    941,
+    1672
+   ],
+   "size": [
+    1080,
+    1920
+   ],
+   "stage_y": 1180,
+   "horizon_y": 905,
+   "light": [
+    0.88,
+    0.96,
+    1.06
+   ],
+   "subtitle_safe_y": 1580,
+   "sub_scrim": 70,
+   "grade": {
+    "chroma": 0.62,
+    "contrast": 1.03,
+    "lift": -2.0,
+    "vig": 0.15
+   },
+   "prompt": "cinematic documentary matte painting, photorealistic lighting, muted desaturated earth palette, matte surfaces with no glossy highlights, fine film grain, deep natural shadows, no lens flare, no HDR glow, vertical 9:16 portrait composition, absolutely empty stage — no people, no human figures, no silhouettes of people, no soldiers, no animals, no ships, no text, no letters, no numbers, no inscriptions, no writing, no symbols, no signage, no banners, no watermark, no border, an ancient sea under a violent storm: dark heaving slate-green water with broken white crests rolling toward the foreground, rain haze and wind-torn spray, storm clouds parting above the horizon with one pale column of light breaking through, no coastline.",
+   "qc": {
+    "opaque": true,
+    "text_free": true,
+    "people_free": true,
+    "note": "파도·거품·구름만. 배·사람·새 0."
+   }
+  },
+  {
+   "id": "bg_wilderness_desert",
+   "ko": "시내산·가나안 사막 협곡과 황혼",
+   "use": "출애굽·광야 여정·족장 — 성막·이주민·양떼",
+   "file": "assets_docu/backdrops/bg_wilderness_desert.png",
+   "raw": "assets_docu/backdrops/raw/bg_wilderness_desert.png",
+   "raw_size": [
+    941,
+    1672
+   ],
+   "size": [
+    1080,
+    1920
+   ],
+   "stage_y": 1430,
+   "horizon_y": 930,
+   "light": [
+    1.05,
+    1.0,
+    0.96
+   ],
+   "subtitle_safe_y": 1580,
+   "sub_scrim": 85,
+   "grade": {
+    "chroma": 0.56,
+    "contrast": 1.03,
+    "lift": -1.0,
+    "vig": 0.14
+   },
+   "prompt": "cinematic documentary matte painting, photorealistic lighting, muted desaturated earth palette, matte surfaces with no glossy highlights, fine film grain, deep natural shadows, no lens flare, no HDR glow, vertical 9:16 portrait composition, absolutely empty stage — no people, no human figures, no silhouettes of people, no soldiers, no animals, no ships, no text, no letters, no numbers, no inscriptions, no writing, no symbols, no signage, no banners, no watermark, no border, the vast Sinai and Canaan wilderness at dusk: layered bare rocky ridges and granite cliffs receding into haze, a dry wadi bed of pale gravel in the foreground, sparse thorn scrub, a wide desert sky graded from dusty amber at the horizon to violet and deep blue overhead.",
+   "qc": {
+    "opaque": true,
+    "text_free": true,
+    "people_free": true,
+    "note": "암릿지·와디 자갈·관목. 낙타·천막·사람 0."
+   }
+  },
+  {
+   "id": "bg_modern_war_room",
+   "ko": "현대 작전실·외교 회담실과 도시 야경",
+   "use": "현대 지정학·외교·기술 — 회담·작전 브리핑·위기",
+   "file": "assets_docu/backdrops/bg_modern_war_room.png",
+   "raw": "assets_docu/backdrops/raw/bg_modern_war_room.png",
+   "raw_size": [
+    941,
+    1672
+   ],
+   "size": [
+    1080,
+    1920
+   ],
+   "stage_y": 1560,
+   "horizon_y": 980,
+   "light": [
+    0.94,
+    0.99,
+    1.06
+   ],
+   "subtitle_safe_y": 1580,
+   "sub_scrim": 70,
+   "grade": {
+    "chroma": 0.52,
+    "contrast": 1.0,
+    "lift": 8.0,
+    "vig": 0.12,
+    "gamma": 0.82
+   },
+   "prompt": "cinematic documentary matte painting, photorealistic lighting, muted desaturated earth palette, matte surfaces with no glossy highlights, fine film grain, deep natural shadows, no lens flare, no HDR glow, vertical 9:16 portrait composition, absolutely empty stage — no people, no human figures, no silhouettes of people, no soldiers, no animals, no ships, no text, no letters, no numbers, no inscriptions, no writing, no symbols, no signage, no banners, no watermark, no border, a dark modern military operations and diplomatic situation room at night: a long empty conference table in the foreground with plain dark chairs, matte concrete and dark panelled walls, one large floor-to-ceiling window showing a distant city skyline at night as soft points of light, a few wall displays glowing faint teal but completely blank and dark.",
+   "qc": {
+    "opaque": true,
+    "text_free": true,
+    "people_free": true,
+    "note": "빈 회의 테이블·의자·블랭크 스크린·도시 야경. 화면 글자 0."
+   }
+  },
+  {
+   "id": "bg_medieval_battlefield",
+   "ko": "안개 낀 중세·근대 평원 전장",
+   "use": "중세·근세 전쟁 — 진군·대치·패주. 기사·후사르·전열보병·야전포",
+   "file": "assets_docu/backdrops/bg_medieval_battlefield.png",
+   "raw": "assets_docu/backdrops/raw/bg_medieval_battlefield.png",
+   "raw_size": [
+    941,
+    1672
+   ],
+   "size": [
+    1080,
+    1920
+   ],
+   "stage_y": 1450,
+   "horizon_y": 980,
+   "light": [
+    1.0,
+    1.0,
+    1.01
+   ],
+   "subtitle_safe_y": 1580,
+   "sub_scrim": 70,
+   "grade": {
+    "chroma": 0.5,
+    "contrast": 1.04,
+    "lift": -3.0,
+    "vig": 0.16
+   },
+   "prompt": "cinematic documentary matte painting, photorealistic lighting, muted desaturated earth palette, matte surfaces with no glossy highlights, fine film grain, deep natural shadows, no lens flare, no HDR glow, vertical 9:16 portrait composition, absolutely empty stage — no people, no human figures, no silhouettes of people, no soldiers, no animals, no ships, no text, no letters, no numbers, no inscriptions, no writing, no symbols, no signage, no banners, no watermark, no border, a wide empty battlefield on a flat misty plain at dawn after rain, seen from a slightly raised eye level: wet churned earth with deep cart ruts and shallow puddles reflecting the pale sky in the foreground, trampled winter grass and mud, a line of leaning broken wooden fence stakes along a shallow ditch in the middle distance, thin ground mist lying in flat layers across the plain, a bare distant treeline dissolving into haze, low heavy grey clouds with no break in them.",
+   "qc": {
+    "opaque": true,
+    "text_free": true,
+    "people_free": true,
+    "note": "젖은 흙길·고랑·물웅덩이·부러진 말뚝·안개. 병사·말·깃발·무기 0."
+   }
+  },
+  {
+   "id": "bg_ww2_landing_beach",
+   "ko": "2차대전 상륙 해변과 콘크리트 방벽",
+   "use": "2차대전 상륙전 — 상륙정·보병·전차. 노르망디·태평양 상륙",
+   "file": "assets_docu/backdrops/bg_ww2_landing_beach.png",
+   "raw": "assets_docu/backdrops/raw/bg_ww2_landing_beach.png",
+   "raw_size": [
+    941,
+    1672
+   ],
+   "size": [
+    1080,
+    1920
+   ],
+   "stage_y": 1520,
+   "horizon_y": 760,
+   "light": [
+    0.98,
+    1.0,
+    1.04
+   ],
+   "subtitle_safe_y": 1580,
+   "sub_scrim": 95,
+   "grade": {
+    "chroma": 0.44,
+    "contrast": 1.05,
+    "lift": -2.0,
+    "vig": 0.15
+   },
+   "prompt": "cinematic documentary matte painting, photorealistic lighting, muted desaturated earth palette, matte surfaces with no glossy highlights, fine film grain, deep natural shadows, no lens flare, no HDR glow, vertical 9:16 portrait composition, absolutely empty stage — no people, no human figures, no silhouettes of people, no soldiers, no animals, no ships, no text, no letters, no numbers, no inscriptions, no writing, no symbols, no signage, no banners, no watermark, no border, a Second World War landing beach in northern France under a heavy overcast sky: wet grey-brown sand scored with tyre ruts in the foreground, rough grey surf breaking in long low lines diagonally across the middle distance, a tall concrete anti-tank wall with a sloped face running along the far side of the sand, coils of rusted barbed wire and angled steel hedgehog obstacles half-buried in the wet sand, wet shingle and dune grass beyond the wall, rain haze, no landing craft, no boats, no wreckage.",
+   "qc": {
+    "opaque": true,
+    "text_free": true,
+    "people_free": true,
+    "note": "젖은 모래·파도·콘크리트 방벽·철조망·대전차 장애물. 인물·상륙정·난파선 0."
+   }
+  },
+  {
+   "id": "bg_semiconductor_fab",
+   "ko": "현대 반도체 클린룸 내부",
+   "use": "반도체·공급망 — 클린룸 브리핑. EUV 장비·웨이퍼·기술자",
+   "file": "assets_docu/backdrops/bg_semiconductor_fab.png",
+   "raw": "assets_docu/backdrops/raw/bg_semiconductor_fab.png",
+   "raw_size": [
+    941,
+    1672
+   ],
+   "size": [
+    1080,
+    1920
+   ],
+   "stage_y": 1470,
+   "horizon_y": 880,
+   "light": [
+    1.02,
+    1.0,
+    0.96
+   ],
+   "subtitle_safe_y": 1580,
+   "sub_scrim": 220,
+   "grade": {
+    "chroma": 0.46,
+    "contrast": 1.02,
+    "lift": 1.0,
+    "vig": 0.13
+   },
+   "prompt": "cinematic documentary matte painting, photorealistic lighting, muted desaturated earth palette, matte surfaces with no glossy highlights, fine film grain, deep natural shadows, no lens flare, no HDR glow, vertical 9:16 portrait composition, absolutely empty stage — no people, no human figures, no silhouettes of people, no soldiers, no animals, no ships, no text, no letters, no numbers, no inscriptions, no writing, no symbols, no signage, no banners, no watermark, no border, interior of a modern semiconductor cleanroom seen from a raised eye level: a long sterile corridor of cream-white wall panels and a polished grey epoxy floor running away from the camera, a row of large sealed process machines along the right side with blank dark service panels and thick cable trays overhead, a ceiling of recessed rectangular light fixtures, a wide glass partition at the far end with an amber-lit lithography bay behind it, two stainless steel wafer-transport carts parked against the wall, faint reflections on the floor, every screen blank and dark.",
+   "qc": {
+    "opaque": true,
+    "text_free": true,
+    "people_free": true,
+    "note": "클린룸 복도·설비 라인·빈 스크린·웨이퍼 카트. 인물·장비 각인 문자 0."
+   }
+  },
+  {
+   "id": "bg_modern_strait_port",
+   "ko": "황혼의 현대 컨테이너 항만과 좁은 해협(항공 부감)",
+   "use": "현대 지정학 — 해협·공급망·봉쇄. 배 유닛은 수면 y1200~1650에, 인물 스케일 컷에는 쓰지 않는다",
+   "file": "assets_docu/backdrops/bg_modern_strait_port.png",
+   "raw": "assets_docu/backdrops/raw/bg_modern_strait_port.png",
+   "raw_size": [
+    941,
+    1672
+   ],
+   "size": [
+    1080,
+    1920
+   ],
+   "stage_y": 1400,
+   "horizon_y": 110,
+   "light": [
+    0.96,
+    1.0,
+    1.06
+   ],
+   "subtitle_safe_y": 1580,
+   "sub_scrim": 70,
+   "grade": {
+    "chroma": 0.52,
+    "contrast": 1.02,
+    "lift": 2.0,
+    "vig": 0.14,
+    "gamma": 0.96
+   },
+   "prompt": "cinematic documentary matte painting, photorealistic lighting, muted desaturated earth palette, matte surfaces with no glossy highlights, fine film grain, deep natural shadows, no lens flare, no HDR glow, vertical 9:16 portrait composition, absolutely empty stage — no people, no human figures, no silhouettes of people, no soldiers, no animals, no ships, no text, no letters, no numbers, no inscriptions, no writing, no symbols, no signage, no banners, no watermark, no border, a documentary aerial photograph of a large container port terminal on a narrow strait at dusk, camera high above the channel looking down at about seventy degrees: dark grey-green water with fine ripple texture occupying the left and lower part of the frame, a long quay with stacked blue, rust red and grey containers and three rail-mounted gantry cranes along the upper right, the far shore a narrow dark band at the top, everything seen clearly from above with long soft shadows, empty water, no ships, no boats.",
+   "qc": {
+    "opaque": true,
+    "text_free": true,
+    "people_free": true,
+    "note": "컨테이너 열·갠트리 크레인·황혼 해협. 배·사람·항만 표지판 문자 0."
+   },
+   "raw_note": "선박 스프라이트는 3/4 부감이라 수평 시점 항만 사진에서는 배가 뜬 것처럼 보인다. 수면과 시점이 맞는 항공 부감(v5)을 채택하고, 같은 날 만든 v1·v2·v3·v4는 raw/bg_modern_strait_port_v*.png로 남겼다(v3는 우측 끝에 걸린 다른 배를 잘라낸 원판)."
+  }
+ ]
+}

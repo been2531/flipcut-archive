@@ -1,0 +1,2525 @@
+{
+ "total": 100.92,
+ "beats": [
+  {
+   "id": "b01_envoys",
+   "role": "b01",
+   "say": "Jefferson sent two envoys sailing from the coast.",
+   "t0": 0.0,
+   "t1": 2.2,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "Jefferson sent two envoys sailing from the coast.",
+     "cap": "two envoys sail",
+     "t0": 0.08,
+     "t1": 1.92,
+     "words": [
+      {
+       "w": "Jefferson",
+       "a": 0.08,
+       "b": 0.31
+      },
+      {
+       "w": "sent",
+       "a": 0.31,
+       "b": 0.54
+      },
+      {
+       "w": "two",
+       "a": 0.54,
+       "b": 0.77
+      },
+      {
+       "w": "envoys",
+       "a": 0.77,
+       "b": 1.0
+      },
+      {
+       "w": "sailing",
+       "a": 1.0,
+       "b": 1.23
+      },
+      {
+       "w": "from",
+       "a": 1.23,
+       "b": 1.46
+      },
+      {
+       "w": "the",
+       "a": 1.46,
+       "b": 1.69
+      },
+      {
+       "w": "coast.",
+       "a": 1.69,
+       "b": 1.92
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b02_arrive",
+   "role": "b02",
+   "say": "The ship comes ashore to meet with Napoleon.",
+   "t0": 2.2,
+   "t1": 4.4,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "The ship comes ashore to meet with Napoleon.",
+     "cap": "to meet Napoleon",
+     "t0": 2.2,
+     "t1": 4.12,
+     "words": [
+      {
+       "w": "The",
+       "a": 2.2,
+       "b": 2.44
+      },
+      {
+       "w": "ship",
+       "a": 2.44,
+       "b": 2.68
+      },
+      {
+       "w": "comes",
+       "a": 2.68,
+       "b": 2.92
+      },
+      {
+       "w": "ashore",
+       "a": 2.92,
+       "b": 3.16
+      },
+      {
+       "w": "to",
+       "a": 3.16,
+       "b": 3.4
+      },
+      {
+       "w": "meet",
+       "a": 3.4,
+       "b": 3.64
+      },
+      {
+       "w": "with",
+       "a": 3.64,
+       "b": 3.88
+      },
+      {
+       "w": "Napoleon.",
+       "a": 3.88,
+       "b": 4.12
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b03_board",
+   "role": "b03",
+   "say": "A map board shows the one city they came to buy.",
+   "t0": 4.4,
+   "t1": 7.4,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "A map board shows the one city they came to buy.",
+     "cap": "one city",
+     "t0": 4.4,
+     "t1": 7.12,
+     "words": [
+      {
+       "w": "A",
+       "a": 4.4,
+       "b": 4.647
+      },
+      {
+       "w": "map",
+       "a": 4.647,
+       "b": 4.895
+      },
+      {
+       "w": "board",
+       "a": 4.895,
+       "b": 5.142
+      },
+      {
+       "w": "shows",
+       "a": 5.142,
+       "b": 5.389
+      },
+      {
+       "w": "the",
+       "a": 5.389,
+       "b": 5.636
+      },
+      {
+       "w": "one",
+       "a": 5.636,
+       "b": 5.884
+      },
+      {
+       "w": "city",
+       "a": 5.884,
+       "b": 6.131
+      },
+      {
+       "w": "they",
+       "a": 6.131,
+       "b": 6.378
+      },
+      {
+       "w": "came",
+       "a": 6.378,
+       "b": 6.625
+      },
+      {
+       "w": "to",
+       "a": 6.625,
+       "b": 6.873
+      },
+      {
+       "w": "buy.",
+       "a": 6.873,
+       "b": 7.12
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b04_cutout",
+   "role": "b04",
+   "say": "He sets the whole territory down beside that offer.",
+   "t0": 7.4,
+   "t1": 10.4,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "He sets the whole territory down beside that offer.",
+     "cap": "the whole territory",
+     "t0": 7.4,
+     "t1": 10.12,
+     "words": [
+      {
+       "w": "He",
+       "a": 7.4,
+       "b": 7.702
+      },
+      {
+       "w": "sets",
+       "a": 7.702,
+       "b": 8.004
+      },
+      {
+       "w": "the",
+       "a": 8.004,
+       "b": 8.307
+      },
+      {
+       "w": "whole",
+       "a": 8.307,
+       "b": 8.609
+      },
+      {
+       "w": "territory",
+       "a": 8.609,
+       "b": 8.911
+      },
+      {
+       "w": "down",
+       "a": 8.911,
+       "b": 9.213
+      },
+      {
+       "w": "beside",
+       "a": 9.213,
+       "b": 9.516
+      },
+      {
+       "w": "that",
+       "a": 9.516,
+       "b": 9.818
+      },
+      {
+       "w": "offer.",
+       "a": 9.818,
+       "b": 10.12
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b05_price",
+   "role": "b05",
+   "say": "The talk is still about one price for one harbour.",
+   "t0": 10.4,
+   "t1": 12.6,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "The talk is still about one price for one harbour.",
+     "cap": "one price",
+     "t0": 10.4,
+     "t1": 12.32,
+     "words": [
+      {
+       "w": "The",
+       "a": 10.4,
+       "b": 10.592
+      },
+      {
+       "w": "talk",
+       "a": 10.592,
+       "b": 10.784
+      },
+      {
+       "w": "is",
+       "a": 10.784,
+       "b": 10.976
+      },
+      {
+       "w": "still",
+       "a": 10.976,
+       "b": 11.168
+      },
+      {
+       "w": "about",
+       "a": 11.168,
+       "b": 11.36
+      },
+      {
+       "w": "one",
+       "a": 11.36,
+       "b": 11.552
+      },
+      {
+       "w": "price",
+       "a": 11.552,
+       "b": 11.744
+      },
+      {
+       "w": "for",
+       "a": 11.744,
+       "b": 11.936
+      },
+      {
+       "w": "one",
+       "a": 11.936,
+       "b": 12.128
+      },
+      {
+       "w": "harbour.",
+       "a": 12.128,
+       "b": 12.32
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b06_arrows",
+   "role": "b06",
+   "say": "From the beginning the bargain pointed back across the sea.",
+   "t0": 12.6,
+   "t1": 14.6,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "From the beginning the bargain pointed back across the sea.",
+     "cap": "back across the sea",
+     "t0": 12.6,
+     "t1": 14.32,
+     "words": [
+      {
+       "w": "From",
+       "a": 12.6,
+       "b": 12.772
+      },
+      {
+       "w": "the",
+       "a": 12.772,
+       "b": 12.944
+      },
+      {
+       "w": "beginning",
+       "a": 12.944,
+       "b": 13.116
+      },
+      {
+       "w": "the",
+       "a": 13.116,
+       "b": 13.288
+      },
+      {
+       "w": "bargain",
+       "a": 13.288,
+       "b": 13.46
+      },
+      {
+       "w": "pointed",
+       "a": 13.46,
+       "b": 13.632
+      },
+      {
+       "w": "back",
+       "a": 13.632,
+       "b": 13.804
+      },
+      {
+       "w": "across",
+       "a": 13.804,
+       "b": 13.976
+      },
+      {
+       "w": "the",
+       "a": 13.976,
+       "b": 14.148
+      },
+      {
+       "w": "sea.",
+       "a": 14.148,
+       "b": 14.32
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b07_britain",
+   "role": "b07",
+   "say": "Britain is the red land they would rather not fight.",
+   "t0": 14.6,
+   "t1": 17.1,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "Britain is the red land they would rather not fight.",
+     "cap": "rather not fight",
+     "t0": 14.6,
+     "t1": 16.82,
+     "words": [
+      {
+       "w": "Britain",
+       "a": 14.6,
+       "b": 14.822
+      },
+      {
+       "w": "is",
+       "a": 14.822,
+       "b": 15.044
+      },
+      {
+       "w": "the",
+       "a": 15.044,
+       "b": 15.266
+      },
+      {
+       "w": "red",
+       "a": 15.266,
+       "b": 15.488
+      },
+      {
+       "w": "land",
+       "a": 15.488,
+       "b": 15.71
+      },
+      {
+       "w": "they",
+       "a": 15.71,
+       "b": 15.932
+      },
+      {
+       "w": "would",
+       "a": 15.932,
+       "b": 16.154
+      },
+      {
+       "w": "rather",
+       "a": 16.154,
+       "b": 16.376
+      },
+      {
+       "w": "not",
+       "a": 16.376,
+       "b": 16.598
+      },
+      {
+       "w": "fight.",
+       "a": 16.598,
+       "b": 16.82
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b08_empire",
+   "role": "b08",
+   "say": "France itself is the wide blue empire behind the offer.",
+   "t0": 17.1,
+   "t1": 19.6,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "France itself is the wide blue empire behind the offer.",
+     "cap": "the wide empire",
+     "t0": 17.1,
+     "t1": 19.32,
+     "words": [
+      {
+       "w": "France",
+       "a": 17.1,
+       "b": 17.322
+      },
+      {
+       "w": "itself",
+       "a": 17.322,
+       "b": 17.544
+      },
+      {
+       "w": "is",
+       "a": 17.544,
+       "b": 17.766
+      },
+      {
+       "w": "the",
+       "a": 17.766,
+       "b": 17.988
+      },
+      {
+       "w": "wide",
+       "a": 17.988,
+       "b": 18.21
+      },
+      {
+       "w": "blue",
+       "a": 18.21,
+       "b": 18.432
+      },
+      {
+       "w": "empire",
+       "a": 18.432,
+       "b": 18.654
+      },
+      {
+       "w": "behind",
+       "a": 18.654,
+       "b": 18.876
+      },
+      {
+       "w": "the",
+       "a": 18.876,
+       "b": 19.098
+      },
+      {
+       "w": "offer.",
+       "a": 19.098,
+       "b": 19.32
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b09_colors",
+   "role": "b09",
+   "say": "Back across the ocean the four colours fill the continent.",
+   "t0": 19.6,
+   "t1": 22.6,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "Back across the ocean the four colours fill the continent.",
+     "cap": "four colours",
+     "t0": 19.6,
+     "t1": 22.32,
+     "words": [
+      {
+       "w": "Back",
+       "a": 19.6,
+       "b": 19.872
+      },
+      {
+       "w": "across",
+       "a": 19.872,
+       "b": 20.144
+      },
+      {
+       "w": "the",
+       "a": 20.144,
+       "b": 20.416
+      },
+      {
+       "w": "ocean",
+       "a": 20.416,
+       "b": 20.688
+      },
+      {
+       "w": "the",
+       "a": 20.688,
+       "b": 20.96
+      },
+      {
+       "w": "four",
+       "a": 20.96,
+       "b": 21.232
+      },
+      {
+       "w": "colours",
+       "a": 21.232,
+       "b": 21.504
+      },
+      {
+       "w": "fill",
+       "a": 21.504,
+       "b": 21.776
+      },
+      {
+       "w": "the",
+       "a": 21.776,
+       "b": 22.048
+      },
+      {
+       "w": "continent.",
+       "a": 22.048,
+       "b": 22.32
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b10_compass",
+   "role": "b10",
+   "say": "The compass holds on that huge territory.",
+   "t0": 22.6,
+   "t1": 25.6,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "The compass holds on that huge territory.",
+     "cap": "a huge territory",
+     "t0": 22.6,
+     "t1": 25.32,
+     "words": [
+      {
+       "w": "The",
+       "a": 22.6,
+       "b": 22.989
+      },
+      {
+       "w": "compass",
+       "a": 22.989,
+       "b": 23.377
+      },
+      {
+       "w": "holds",
+       "a": 23.377,
+       "b": 23.766
+      },
+      {
+       "w": "on",
+       "a": 23.766,
+       "b": 24.154
+      },
+      {
+       "w": "that",
+       "a": 24.154,
+       "b": 24.543
+      },
+      {
+       "w": "huge",
+       "a": 24.543,
+       "b": 24.931
+      },
+      {
+       "w": "territory.",
+       "a": 24.931,
+       "b": 25.32
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b11_bubble",
+   "role": "b11",
+   "say": "He pictures the same map, and it is not the key.",
+   "t0": 25.6,
+   "t1": 28.6,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "He pictures the same map, and it is not the key.",
+     "cap": "not the key",
+     "t0": 25.6,
+     "t1": 28.32,
+     "words": [
+      {
+       "w": "He",
+       "a": 25.6,
+       "b": 25.847
+      },
+      {
+       "w": "pictures",
+       "a": 25.847,
+       "b": 26.095
+      },
+      {
+       "w": "the",
+       "a": 26.095,
+       "b": 26.342
+      },
+      {
+       "w": "same",
+       "a": 26.342,
+       "b": 26.589
+      },
+      {
+       "w": "map,",
+       "a": 26.589,
+       "b": 26.836
+      },
+      {
+       "w": "and",
+       "a": 26.836,
+       "b": 27.084
+      },
+      {
+       "w": "it",
+       "a": 27.084,
+       "b": 27.331
+      },
+      {
+       "w": "is",
+       "a": 27.331,
+       "b": 27.578
+      },
+      {
+       "w": "not",
+       "a": 27.578,
+       "b": 27.825
+      },
+      {
+       "w": "the",
+       "a": 27.825,
+       "b": 28.073
+      },
+      {
+       "w": "key.",
+       "a": 28.073,
+       "b": 28.32
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b12_push",
+   "role": "b12",
+   "say": "The story pushes south, toward a richer island.",
+   "t0": 28.6,
+   "t1": 31.6,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "The story pushes south, toward a richer island.",
+     "cap": "a richer island",
+     "t0": 28.6,
+     "t1": 31.32,
+     "words": [
+      {
+       "w": "The",
+       "a": 28.6,
+       "b": 28.94
+      },
+      {
+       "w": "story",
+       "a": 28.94,
+       "b": 29.28
+      },
+      {
+       "w": "pushes",
+       "a": 29.28,
+       "b": 29.62
+      },
+      {
+       "w": "south,",
+       "a": 29.62,
+       "b": 29.96
+      },
+      {
+       "w": "toward",
+       "a": 29.96,
+       "b": 30.3
+      },
+      {
+       "w": "a",
+       "a": 30.3,
+       "b": 30.64
+      },
+      {
+       "w": "richer",
+       "a": 30.64,
+       "b": 30.98
+      },
+      {
+       "w": "island.",
+       "a": 30.98,
+       "b": 31.32
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b13_domingue",
+   "role": "b13",
+   "say": "That island is Saint-Domingue, and it is finally named.",
+   "t0": 31.6,
+   "t1": 34.6,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "That island is Saint-Domingue, and it is finally named.",
+     "cap": "Saint-Domingue",
+     "t0": 31.6,
+     "t1": 34.32,
+     "words": [
+      {
+       "w": "That",
+       "a": 31.6,
+       "b": 31.902
+      },
+      {
+       "w": "island",
+       "a": 31.902,
+       "b": 32.204
+      },
+      {
+       "w": "is",
+       "a": 32.204,
+       "b": 32.507
+      },
+      {
+       "w": "Saint-Domingue,",
+       "a": 32.507,
+       "b": 32.809
+      },
+      {
+       "w": "and",
+       "a": 32.809,
+       "b": 33.111
+      },
+      {
+       "w": "it",
+       "a": 33.111,
+       "b": 33.413
+      },
+      {
+       "w": "is",
+       "a": 33.413,
+       "b": 33.716
+      },
+      {
+       "w": "finally",
+       "a": 33.716,
+       "b": 34.018
+      },
+      {
+       "w": "named.",
+       "a": 34.018,
+       "b": 34.32
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b14_sugar",
+   "role": "b14",
+   "say": "They grew sugar on massive plantations across the island.",
+   "t0": 34.6,
+   "t1": 37.2,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "They grew sugar on massive plantations across the island.",
+     "cap": "massive plantations",
+     "t0": 34.6,
+     "t1": 36.92,
+     "words": [
+      {
+       "w": "They",
+       "a": 34.6,
+       "b": 34.858
+      },
+      {
+       "w": "grew",
+       "a": 34.858,
+       "b": 35.116
+      },
+      {
+       "w": "sugar",
+       "a": 35.116,
+       "b": 35.373
+      },
+      {
+       "w": "on",
+       "a": 35.373,
+       "b": 35.631
+      },
+      {
+       "w": "massive",
+       "a": 35.631,
+       "b": 35.889
+      },
+      {
+       "w": "plantations",
+       "a": 35.889,
+       "b": 36.147
+      },
+      {
+       "w": "across",
+       "a": 36.147,
+       "b": 36.404
+      },
+      {
+       "w": "the",
+       "a": 36.404,
+       "b": 36.662
+      },
+      {
+       "w": "island.",
+       "a": 36.662,
+       "b": 36.92
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b15_town",
+   "role": "b15",
+   "say": "A town of people sat in the middle of those fields.",
+   "t0": 37.2,
+   "t1": 39.8,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "A town of people sat in the middle of those fields.",
+     "cap": "a town of people",
+     "t0": 37.2,
+     "t1": 39.52,
+     "words": [
+      {
+       "w": "A",
+       "a": 37.2,
+       "b": 37.411
+      },
+      {
+       "w": "town",
+       "a": 37.411,
+       "b": 37.622
+      },
+      {
+       "w": "of",
+       "a": 37.622,
+       "b": 37.833
+      },
+      {
+       "w": "people",
+       "a": 37.833,
+       "b": 38.044
+      },
+      {
+       "w": "sat",
+       "a": 38.044,
+       "b": 38.255
+      },
+      {
+       "w": "in",
+       "a": 38.255,
+       "b": 38.465
+      },
+      {
+       "w": "the",
+       "a": 38.465,
+       "b": 38.676
+      },
+      {
+       "w": "middle",
+       "a": 38.676,
+       "b": 38.887
+      },
+      {
+       "w": "of",
+       "a": 38.887,
+       "b": 39.098
+      },
+      {
+       "w": "those",
+       "a": 39.098,
+       "b": 39.309
+      },
+      {
+       "w": "fields.",
+       "a": 39.309,
+       "b": 39.52
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b16_field",
+   "role": "b16",
+   "say": "The picture leaves the map for the people in the field.",
+   "t0": 39.8,
+   "t1": 42.8,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "The picture leaves the map for the people in the field.",
+     "cap": "people in the field",
+     "t0": 39.8,
+     "t1": 42.52,
+     "words": [
+      {
+       "w": "The",
+       "a": 39.8,
+       "b": 40.047
+      },
+      {
+       "w": "picture",
+       "a": 40.047,
+       "b": 40.295
+      },
+      {
+       "w": "leaves",
+       "a": 40.295,
+       "b": 40.542
+      },
+      {
+       "w": "the",
+       "a": 40.542,
+       "b": 40.789
+      },
+      {
+       "w": "map",
+       "a": 40.789,
+       "b": 41.036
+      },
+      {
+       "w": "for",
+       "a": 41.036,
+       "b": 41.284
+      },
+      {
+       "w": "the",
+       "a": 41.284,
+       "b": 41.531
+      },
+      {
+       "w": "people",
+       "a": 41.531,
+       "b": 41.778
+      },
+      {
+       "w": "in",
+       "a": 41.778,
+       "b": 42.025
+      },
+      {
+       "w": "the",
+       "a": 42.025,
+       "b": 42.273
+      },
+      {
+       "w": "field.",
+       "a": 42.273,
+       "b": 42.52
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b17_field2",
+   "role": "b17",
+   "say": "They were the ones who rose, and the colony slipped.",
+   "t0": 42.8,
+   "t1": 45.4,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "They were the ones who rose, and the colony slipped.",
+     "cap": "the colony slipped",
+     "t0": 42.8,
+     "t1": 45.12,
+     "words": [
+      {
+       "w": "They",
+       "a": 42.8,
+       "b": 43.032
+      },
+      {
+       "w": "were",
+       "a": 43.032,
+       "b": 43.264
+      },
+      {
+       "w": "the",
+       "a": 43.264,
+       "b": 43.496
+      },
+      {
+       "w": "ones",
+       "a": 43.496,
+       "b": 43.728
+      },
+      {
+       "w": "who",
+       "a": 43.728,
+       "b": 43.96
+      },
+      {
+       "w": "rose,",
+       "a": 43.96,
+       "b": 44.192
+      },
+      {
+       "w": "and",
+       "a": 44.192,
+       "b": 44.424
+      },
+      {
+       "w": "the",
+       "a": 44.424,
+       "b": 44.656
+      },
+      {
+       "w": "colony",
+       "a": 44.656,
+       "b": 44.888
+      },
+      {
+       "w": "slipped.",
+       "a": 44.888,
+       "b": 45.12
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b18_lost",
+   "role": "b18",
+   "say": "France lost control of Saint-Domingue for good.",
+   "t0": 45.4,
+   "t1": 47.8,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "France lost control of Saint-Domingue for good.",
+     "cap": "lost control",
+     "t0": 45.4,
+     "t1": 47.52,
+     "words": [
+      {
+       "w": "France",
+       "a": 45.4,
+       "b": 45.703
+      },
+      {
+       "w": "lost",
+       "a": 45.703,
+       "b": 46.006
+      },
+      {
+       "w": "control",
+       "a": 46.006,
+       "b": 46.309
+      },
+      {
+       "w": "of",
+       "a": 46.309,
+       "b": 46.611
+      },
+      {
+       "w": "Saint-Domingue",
+       "a": 46.611,
+       "b": 46.914
+      },
+      {
+       "w": "for",
+       "a": 46.914,
+       "b": 47.217
+      },
+      {
+       "w": "good.",
+       "a": 47.217,
+       "b": 47.52
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b19_ocean",
+   "role": "b19",
+   "say": "Napoleon looked at an ocean he could not easily cross.",
+   "t0": 47.8,
+   "t1": 50.2,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "Napoleon looked at an ocean he could not easily cross.",
+     "cap": "an ocean between",
+     "t0": 47.8,
+     "t1": 49.92,
+     "words": [
+      {
+       "w": "Napoleon",
+       "a": 47.8,
+       "b": 48.012
+      },
+      {
+       "w": "looked",
+       "a": 48.012,
+       "b": 48.224
+      },
+      {
+       "w": "at",
+       "a": 48.224,
+       "b": 48.436
+      },
+      {
+       "w": "an",
+       "a": 48.436,
+       "b": 48.648
+      },
+      {
+       "w": "ocean",
+       "a": 48.648,
+       "b": 48.86
+      },
+      {
+       "w": "he",
+       "a": 48.86,
+       "b": 49.072
+      },
+      {
+       "w": "could",
+       "a": 49.072,
+       "b": 49.284
+      },
+      {
+       "w": "not",
+       "a": 49.284,
+       "b": 49.496
+      },
+      {
+       "w": "easily",
+       "a": 49.496,
+       "b": 49.708
+      },
+      {
+       "w": "cross.",
+       "a": 49.708,
+       "b": 49.92
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b20_fleet",
+   "role": "b20",
+   "say": "A fleet of sailing ships left France for the island.",
+   "t0": 50.2,
+   "t1": 53.2,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "A fleet of sailing ships left France for the island.",
+     "cap": "a fleet left France",
+     "t0": 50.2,
+     "t1": 52.92,
+     "words": [
+      {
+       "w": "A",
+       "a": 50.2,
+       "b": 50.472
+      },
+      {
+       "w": "fleet",
+       "a": 50.472,
+       "b": 50.744
+      },
+      {
+       "w": "of",
+       "a": 50.744,
+       "b": 51.016
+      },
+      {
+       "w": "sailing",
+       "a": 51.016,
+       "b": 51.288
+      },
+      {
+       "w": "ships",
+       "a": 51.288,
+       "b": 51.56
+      },
+      {
+       "w": "left",
+       "a": 51.56,
+       "b": 51.832
+      },
+      {
+       "w": "France",
+       "a": 51.832,
+       "b": 52.104
+      },
+      {
+       "w": "for",
+       "a": 52.104,
+       "b": 52.376
+      },
+      {
+       "w": "the",
+       "a": 52.376,
+       "b": 52.648
+      },
+      {
+       "w": "island.",
+       "a": 52.648,
+       "b": 52.92
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b21_camp",
+   "role": "b21",
+   "say": "The army met palms, fever, and a fight it could not finish.",
+   "t0": 53.2,
+   "t1": 56.4,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "The army met palms, fever, and a fight it could not finish.",
+     "cap": "fever and a fight",
+     "t0": 53.2,
+     "t1": 56.12,
+     "words": [
+      {
+       "w": "The",
+       "a": 53.2,
+       "b": 53.443
+      },
+      {
+       "w": "army",
+       "a": 53.443,
+       "b": 53.687
+      },
+      {
+       "w": "met",
+       "a": 53.687,
+       "b": 53.93
+      },
+      {
+       "w": "palms,",
+       "a": 53.93,
+       "b": 54.173
+      },
+      {
+       "w": "fever,",
+       "a": 54.173,
+       "b": 54.417
+      },
+      {
+       "w": "and",
+       "a": 54.417,
+       "b": 54.66
+      },
+      {
+       "w": "a",
+       "a": 54.66,
+       "b": 54.903
+      },
+      {
+       "w": "fight",
+       "a": 54.903,
+       "b": 55.147
+      },
+      {
+       "w": "it",
+       "a": 55.147,
+       "b": 55.39
+      },
+      {
+       "w": "could",
+       "a": 55.39,
+       "b": 55.633
+      },
+      {
+       "w": "not",
+       "a": 55.633,
+       "b": 55.877
+      },
+      {
+       "w": "finish.",
+       "a": 55.877,
+       "b": 56.12
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b22_dark",
+   "role": "b22",
+   "say": "The map goes dark while that failure sinks in.",
+   "t0": 56.4,
+   "t1": 59.0,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "The map goes dark while that failure sinks in.",
+     "cap": "the map goes dark",
+     "t0": 56.4,
+     "t1": 58.72,
+     "words": [
+      {
+       "w": "The",
+       "a": 56.4,
+       "b": 56.658
+      },
+      {
+       "w": "map",
+       "a": 56.658,
+       "b": 56.916
+      },
+      {
+       "w": "goes",
+       "a": 56.916,
+       "b": 57.173
+      },
+      {
+       "w": "dark",
+       "a": 57.173,
+       "b": 57.431
+      },
+      {
+       "w": "while",
+       "a": 57.431,
+       "b": 57.689
+      },
+      {
+       "w": "that",
+       "a": 57.689,
+       "b": 57.947
+      },
+      {
+       "w": "failure",
+       "a": 57.947,
+       "b": 58.204
+      },
+      {
+       "w": "sinks",
+       "a": 58.204,
+       "b": 58.462
+      },
+      {
+       "w": "in.",
+       "a": 58.462,
+       "b": 58.72
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b23_portrait",
+   "role": "b23",
+   "say": "A portrait of Napoleon, and the island is suddenly lost.",
+   "t0": 59.0,
+   "t1": 62.0,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "A portrait of Napoleon, and the island is suddenly lost.",
+     "cap": "suddenly lost",
+     "t0": 59.0,
+     "t1": 61.72,
+     "words": [
+      {
+       "w": "A",
+       "a": 59.0,
+       "b": 59.272
+      },
+      {
+       "w": "portrait",
+       "a": 59.272,
+       "b": 59.544
+      },
+      {
+       "w": "of",
+       "a": 59.544,
+       "b": 59.816
+      },
+      {
+       "w": "Napoleon,",
+       "a": 59.816,
+       "b": 60.088
+      },
+      {
+       "w": "and",
+       "a": 60.088,
+       "b": 60.36
+      },
+      {
+       "w": "the",
+       "a": 60.36,
+       "b": 60.632
+      },
+      {
+       "w": "island",
+       "a": 60.632,
+       "b": 60.904
+      },
+      {
+       "w": "is",
+       "a": 60.904,
+       "b": 61.176
+      },
+      {
+       "w": "suddenly",
+       "a": 61.176,
+       "b": 61.448
+      },
+      {
+       "w": "lost.",
+       "a": 61.448,
+       "b": 61.72
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b24_arrow",
+   "role": "b24",
+   "say": "The four colours return, and an arrow runs the river.",
+   "t0": 62.0,
+   "t1": 65.0,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "The four colours return, and an arrow runs the river.",
+     "cap": "along the river",
+     "t0": 62.0,
+     "t1": 64.72,
+     "words": [
+      {
+       "w": "The",
+       "a": 62.0,
+       "b": 62.272
+      },
+      {
+       "w": "four",
+       "a": 62.272,
+       "b": 62.544
+      },
+      {
+       "w": "colours",
+       "a": 62.544,
+       "b": 62.816
+      },
+      {
+       "w": "return,",
+       "a": 62.816,
+       "b": 63.088
+      },
+      {
+       "w": "and",
+       "a": 63.088,
+       "b": 63.36
+      },
+      {
+       "w": "an",
+       "a": 63.36,
+       "b": 63.632
+      },
+      {
+       "w": "arrow",
+       "a": 63.632,
+       "b": 63.904
+      },
+      {
+       "w": "runs",
+       "a": 63.904,
+       "b": 64.176
+      },
+      {
+       "w": "the",
+       "a": 64.176,
+       "b": 64.448
+      },
+      {
+       "w": "river.",
+       "a": 64.448,
+       "b": 64.72
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b25_arrow2",
+   "role": "b25",
+   "say": "That water was the western border of the republic.",
+   "t0": 65.0,
+   "t1": 68.0,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "That water was the western border of the republic.",
+     "cap": "the western border",
+     "t0": 65.0,
+     "t1": 67.72,
+     "words": [
+      {
+       "w": "That",
+       "a": 65.0,
+       "b": 65.302
+      },
+      {
+       "w": "water",
+       "a": 65.302,
+       "b": 65.604
+      },
+      {
+       "w": "was",
+       "a": 65.604,
+       "b": 65.907
+      },
+      {
+       "w": "the",
+       "a": 65.907,
+       "b": 66.209
+      },
+      {
+       "w": "western",
+       "a": 66.209,
+       "b": 66.511
+      },
+      {
+       "w": "border",
+       "a": 66.511,
+       "b": 66.813
+      },
+      {
+       "w": "of",
+       "a": 66.813,
+       "b": 67.116
+      },
+      {
+       "w": "the",
+       "a": 67.116,
+       "b": 67.418
+      },
+      {
+       "w": "republic.",
+       "a": 67.418,
+       "b": 67.72
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b26_bolt",
+   "role": "b26",
+   "say": "A lightning stroke runs the river down to the gulf.",
+   "t0": 68.0,
+   "t1": 71.0,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "A lightning stroke runs the river down to the gulf.",
+     "cap": "down to the gulf",
+     "t0": 68.0,
+     "t1": 70.72,
+     "words": [
+      {
+       "w": "A",
+       "a": 68.0,
+       "b": 68.272
+      },
+      {
+       "w": "lightning",
+       "a": 68.272,
+       "b": 68.544
+      },
+      {
+       "w": "stroke",
+       "a": 68.544,
+       "b": 68.816
+      },
+      {
+       "w": "runs",
+       "a": 68.816,
+       "b": 69.088
+      },
+      {
+       "w": "the",
+       "a": 69.088,
+       "b": 69.36
+      },
+      {
+       "w": "river",
+       "a": 69.36,
+       "b": 69.632
+      },
+      {
+       "w": "down",
+       "a": 69.632,
+       "b": 69.904
+      },
+      {
+       "w": "to",
+       "a": 69.904,
+       "b": 70.176
+      },
+      {
+       "w": "the",
+       "a": 70.176,
+       "b": 70.448
+      },
+      {
+       "w": "gulf.",
+       "a": 70.448,
+       "b": 70.72
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b27_orleans",
+   "role": "b27",
+   "say": "The stroke ends at New Orleans, which belonged to France.",
+   "t0": 71.0,
+   "t1": 74.0,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "The stroke ends at New Orleans, which belonged to France.",
+     "cap": "New Orleans",
+     "t0": 71.0,
+     "t1": 73.72,
+     "words": [
+      {
+       "w": "The",
+       "a": 71.0,
+       "b": 71.272
+      },
+      {
+       "w": "stroke",
+       "a": 71.272,
+       "b": 71.544
+      },
+      {
+       "w": "ends",
+       "a": 71.544,
+       "b": 71.816
+      },
+      {
+       "w": "at",
+       "a": 71.816,
+       "b": 72.088
+      },
+      {
+       "w": "New",
+       "a": 72.088,
+       "b": 72.36
+      },
+      {
+       "w": "Orleans,",
+       "a": 72.36,
+       "b": 72.632
+      },
+      {
+       "w": "which",
+       "a": 72.632,
+       "b": 72.904
+      },
+      {
+       "w": "belonged",
+       "a": 72.904,
+       "b": 73.176
+      },
+      {
+       "w": "to",
+       "a": 73.176,
+       "b": 73.448
+      },
+      {
+       "w": "France.",
+       "a": 73.448,
+       "b": 73.72
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b28_1803",
+   "role": "b28",
+   "say": "In 1803 President Jefferson still wanted only the port.",
+   "t0": 74.0,
+   "t1": 76.6,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "In 1803 President Jefferson still wanted only the port.",
+     "cap": "in 1803",
+     "t0": 74.0,
+     "t1": 76.32,
+     "words": [
+      {
+       "w": "In",
+       "a": 74.0,
+       "b": 74.258
+      },
+      {
+       "w": "1803",
+       "a": 74.258,
+       "b": 74.516
+      },
+      {
+       "w": "President",
+       "a": 74.516,
+       "b": 74.773
+      },
+      {
+       "w": "Jefferson",
+       "a": 74.773,
+       "b": 75.031
+      },
+      {
+       "w": "still",
+       "a": 75.031,
+       "b": 75.289
+      },
+      {
+       "w": "wanted",
+       "a": 75.289,
+       "b": 75.547
+      },
+      {
+       "w": "only",
+       "a": 75.547,
+       "b": 75.804
+      },
+      {
+       "w": "the",
+       "a": 75.804,
+       "b": 76.062
+      },
+      {
+       "w": "port.",
+       "a": 76.062,
+       "b": 76.32
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b29_ten",
+   "role": "b29",
+   "say": "He had sent them with ten million dollars for that city.",
+   "t0": 76.6,
+   "t1": 79.2,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "He had sent them with ten million dollars for that city.",
+     "cap": "ten million dollars",
+     "t0": 76.6,
+     "t1": 78.92,
+     "words": [
+      {
+       "w": "He",
+       "a": 76.6,
+       "b": 76.811
+      },
+      {
+       "w": "had",
+       "a": 76.811,
+       "b": 77.022
+      },
+      {
+       "w": "sent",
+       "a": 77.022,
+       "b": 77.233
+      },
+      {
+       "w": "them",
+       "a": 77.233,
+       "b": 77.444
+      },
+      {
+       "w": "with",
+       "a": 77.444,
+       "b": 77.655
+      },
+      {
+       "w": "ten",
+       "a": 77.655,
+       "b": 77.865
+      },
+      {
+       "w": "million",
+       "a": 77.865,
+       "b": 78.076
+      },
+      {
+       "w": "dollars",
+       "a": 78.076,
+       "b": 78.287
+      },
+      {
+       "w": "for",
+       "a": 78.287,
+       "b": 78.498
+      },
+      {
+       "w": "that",
+       "a": 78.498,
+       "b": 78.709
+      },
+      {
+       "w": "city.",
+       "a": 78.709,
+       "b": 78.92
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b30_world",
+   "role": "b30",
+   "say": "On the world map the territory is far from Paris.",
+   "t0": 79.2,
+   "t1": 81.6,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "On the world map the territory is far from Paris.",
+     "cap": "far from Paris",
+     "t0": 79.2,
+     "t1": 81.32,
+     "words": [
+      {
+       "w": "On",
+       "a": 79.2,
+       "b": 79.412
+      },
+      {
+       "w": "the",
+       "a": 79.412,
+       "b": 79.624
+      },
+      {
+       "w": "world",
+       "a": 79.624,
+       "b": 79.836
+      },
+      {
+       "w": "map",
+       "a": 79.836,
+       "b": 80.048
+      },
+      {
+       "w": "the",
+       "a": 80.048,
+       "b": 80.26
+      },
+      {
+       "w": "territory",
+       "a": 80.26,
+       "b": 80.472
+      },
+      {
+       "w": "is",
+       "a": 80.472,
+       "b": 80.684
+      },
+      {
+       "w": "far",
+       "a": 80.684,
+       "b": 80.896
+      },
+      {
+       "w": "from",
+       "a": 80.896,
+       "b": 81.108
+      },
+      {
+       "w": "Paris.",
+       "a": 81.108,
+       "b": 81.32
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b31_far",
+   "role": "b31",
+   "say": "It was too far away to defend, and everyone saw it.",
+   "t0": 81.6,
+   "t1": 84.2,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "It was too far away to defend, and everyone saw it.",
+     "cap": "too far away",
+     "t0": 81.6,
+     "t1": 83.92,
+     "words": [
+      {
+       "w": "It",
+       "a": 81.6,
+       "b": 81.811
+      },
+      {
+       "w": "was",
+       "a": 81.811,
+       "b": 82.022
+      },
+      {
+       "w": "too",
+       "a": 82.022,
+       "b": 82.233
+      },
+      {
+       "w": "far",
+       "a": 82.233,
+       "b": 82.444
+      },
+      {
+       "w": "away",
+       "a": 82.444,
+       "b": 82.655
+      },
+      {
+       "w": "to",
+       "a": 82.655,
+       "b": 82.865
+      },
+      {
+       "w": "defend,",
+       "a": 82.865,
+       "b": 83.076
+      },
+      {
+       "w": "and",
+       "a": 83.076,
+       "b": 83.287
+      },
+      {
+       "w": "everyone",
+       "a": 83.287,
+       "b": 83.498
+      },
+      {
+       "w": "saw",
+       "a": 83.498,
+       "b": 83.709
+      },
+      {
+       "w": "it.",
+       "a": 83.709,
+       "b": 83.92
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b32_whole",
+   "role": "b32",
+   "say": "So he offered the entire territory, not the one city.",
+   "t0": 84.2,
+   "t1": 86.8,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "So he offered the entire territory, not the one city.",
+     "cap": "the entire territory",
+     "t0": 84.2,
+     "t1": 86.52,
+     "words": [
+      {
+       "w": "So",
+       "a": 84.2,
+       "b": 84.432
+      },
+      {
+       "w": "he",
+       "a": 84.432,
+       "b": 84.664
+      },
+      {
+       "w": "offered",
+       "a": 84.664,
+       "b": 84.896
+      },
+      {
+       "w": "the",
+       "a": 84.896,
+       "b": 85.128
+      },
+      {
+       "w": "entire",
+       "a": 85.128,
+       "b": 85.36
+      },
+      {
+       "w": "territory,",
+       "a": 85.36,
+       "b": 85.592
+      },
+      {
+       "w": "not",
+       "a": 85.592,
+       "b": 85.824
+      },
+      {
+       "w": "the",
+       "a": 85.824,
+       "b": 86.056
+      },
+      {
+       "w": "one",
+       "a": 86.056,
+       "b": 86.288
+      },
+      {
+       "w": "city.",
+       "a": 86.288,
+       "b": 86.52
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b33_meet",
+   "role": "b33",
+   "say": "The envoys are back in the room, staring at the shape.",
+   "t0": 86.8,
+   "t1": 89.8,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "The envoys are back in the room, staring at the shape.",
+     "cap": "back in the room",
+     "t0": 86.8,
+     "t1": 89.52,
+     "words": [
+      {
+       "w": "The",
+       "a": 86.8,
+       "b": 87.047
+      },
+      {
+       "w": "envoys",
+       "a": 87.047,
+       "b": 87.295
+      },
+      {
+       "w": "are",
+       "a": 87.295,
+       "b": 87.542
+      },
+      {
+       "w": "back",
+       "a": 87.542,
+       "b": 87.789
+      },
+      {
+       "w": "in",
+       "a": 87.789,
+       "b": 88.036
+      },
+      {
+       "w": "the",
+       "a": 88.036,
+       "b": 88.284
+      },
+      {
+       "w": "room,",
+       "a": 88.284,
+       "b": 88.531
+      },
+      {
+       "w": "staring",
+       "a": 88.531,
+       "b": 88.778
+      },
+      {
+       "w": "at",
+       "a": 88.778,
+       "b": 89.025
+      },
+      {
+       "w": "the",
+       "a": 89.025,
+       "b": 89.273
+      },
+      {
+       "w": "shape.",
+       "a": 89.273,
+       "b": 89.52
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b34_fifteen",
+   "role": "b34",
+   "say": "Fifteen million dollars for all of it, on the spot.",
+   "t0": 89.8,
+   "t1": 92.8,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "Fifteen million dollars for all of it, on the spot.",
+     "cap": "fifteen million",
+     "t0": 89.8,
+     "t1": 92.52,
+     "words": [
+      {
+       "w": "Fifteen",
+       "a": 89.8,
+       "b": 90.072
+      },
+      {
+       "w": "million",
+       "a": 90.072,
+       "b": 90.344
+      },
+      {
+       "w": "dollars",
+       "a": 90.344,
+       "b": 90.616
+      },
+      {
+       "w": "for",
+       "a": 90.616,
+       "b": 90.888
+      },
+      {
+       "w": "all",
+       "a": 90.888,
+       "b": 91.16
+      },
+      {
+       "w": "of",
+       "a": 91.16,
+       "b": 91.432
+      },
+      {
+       "w": "it,",
+       "a": 91.432,
+       "b": 91.704
+      },
+      {
+       "w": "on",
+       "a": 91.704,
+       "b": 91.976
+      },
+      {
+       "w": "the",
+       "a": 91.976,
+       "b": 92.248
+      },
+      {
+       "w": "spot.",
+       "a": 92.248,
+       "b": 92.52
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b35_sold",
+   "role": "b35",
+   "say": "Louisiana stays blue, and a sold card is planted on it.",
+   "t0": 92.8,
+   "t1": 95.6,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "Louisiana stays blue, and a sold card is planted on it.",
+     "cap": "a sold card",
+     "t0": 92.8,
+     "t1": 95.32,
+     "words": [
+      {
+       "w": "Louisiana",
+       "a": 92.8,
+       "b": 93.029
+      },
+      {
+       "w": "stays",
+       "a": 93.029,
+       "b": 93.258
+      },
+      {
+       "w": "blue,",
+       "a": 93.258,
+       "b": 93.487
+      },
+      {
+       "w": "and",
+       "a": 93.487,
+       "b": 93.716
+      },
+      {
+       "w": "a",
+       "a": 93.716,
+       "b": 93.945
+      },
+      {
+       "w": "sold",
+       "a": 93.945,
+       "b": 94.175
+      },
+      {
+       "w": "card",
+       "a": 94.175,
+       "b": 94.404
+      },
+      {
+       "w": "is",
+       "a": 94.404,
+       "b": 94.633
+      },
+      {
+       "w": "planted",
+       "a": 94.633,
+       "b": 94.862
+      },
+      {
+       "w": "on",
+       "a": 94.862,
+       "b": 95.091
+      },
+      {
+       "w": "it.",
+       "a": 95.091,
+       "b": 95.32
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b36_flash",
+   "role": "b36",
+   "say": "A white flash clears the plate for the last number.",
+   "t0": 95.6,
+   "t1": 97.6,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "A white flash clears the plate for the last number.",
+     "cap": "a white flash",
+     "t0": 95.6,
+     "t1": 97.32,
+     "words": [
+      {
+       "w": "A",
+       "a": 95.6,
+       "b": 95.772
+      },
+      {
+       "w": "white",
+       "a": 95.772,
+       "b": 95.944
+      },
+      {
+       "w": "flash",
+       "a": 95.944,
+       "b": 96.116
+      },
+      {
+       "w": "clears",
+       "a": 96.116,
+       "b": 96.288
+      },
+      {
+       "w": "the",
+       "a": 96.288,
+       "b": 96.46
+      },
+      {
+       "w": "plate",
+       "a": 96.46,
+       "b": 96.632
+      },
+      {
+       "w": "for",
+       "a": 96.632,
+       "b": 96.804
+      },
+      {
+       "w": "the",
+       "a": 96.804,
+       "b": 96.976
+      },
+      {
+       "w": "last",
+       "a": 96.976,
+       "b": 97.148
+      },
+      {
+       "w": "number.",
+       "a": 97.148,
+       "b": 97.32
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b37_cents",
+   "role": "b37",
+   "say": "For just four cents an acre, the country had doubled.",
+   "t0": 97.6,
+   "t1": 100.92,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "For just four cents an acre, the country had doubled.",
+     "cap": "four cents an acre",
+     "t0": 97.6,
+     "t1": 100.64,
+     "words": [
+      {
+       "w": "For",
+       "a": 97.6,
+       "b": 97.904
+      },
+      {
+       "w": "just",
+       "a": 97.904,
+       "b": 98.208
+      },
+      {
+       "w": "four",
+       "a": 98.208,
+       "b": 98.512
+      },
+      {
+       "w": "cents",
+       "a": 98.512,
+       "b": 98.816
+      },
+      {
+       "w": "an",
+       "a": 98.816,
+       "b": 99.12
+      },
+      {
+       "w": "acre,",
+       "a": 99.12,
+       "b": 99.424
+      },
+      {
+       "w": "the",
+       "a": 99.424,
+       "b": 99.728
+      },
+      {
+       "w": "country",
+       "a": 99.728,
+       "b": 100.032
+      },
+      {
+       "w": "had",
+       "a": 100.032,
+       "b": 100.336
+      },
+      {
+       "w": "doubled.",
+       "a": 100.336,
+       "b": 100.64
+      }
+     ]
+    }
+   ],
+   "words": []
+  }
+ ],
+ "alignment": {
+  "method": "pinned_shots",
+  "note": "windows taken from the reference shot list"
+ },
+ "wpm": 215.2,
+ "spoken_wpm": 215.2,
+ "first_word_s": 0.08
+}

@@ -1,0 +1,19 @@
+{
+ "name": "bible_east_z8",
+ "z": 8,
+ "bbox": [
+  31.0,
+  17.0,
+  49.5,
+  44.5
+ ],
+ "file": "/workspace/work/timelapse/data/bible_east_z8.jpg",
+ "wp": 65536,
+ "ox": 38411,
+ "oy": 23703,
+ "w": 3368,
+ "h": 5924,
+ "layer": "BlueMarble_ShadedRelief_Bathymetry",
+ "source": "gibs",
+ "licence": "Public domain (NASA Blue Marble Shaded Relief + Bathymetry, via NASA GIBS)"
+}

@@ -1,0 +1,630 @@
+{
+  "schema": "flipcut-scenario/1.0",
+  "episode_id": "10_paul_3rd_to_rome",
+  "order": 10,
+  "playlist": "biblical",
+  "channel": "@globeflipx",
+  "title_en": "THE LAST VOYAGE — EPHESUS TO ROME",
+  "title_ko": "마지막 항해 — 에베소에서 로마까지",
+  "logline_ko": "에베소의 이 년, 예루살렘의 체포, 가이사랴의 이 년, 그리고 배가 부서지는 항해.",
+  "era_span": {
+    "start_year": 52,
+    "end_year": 61,
+    "label_en": "AD 52 – 61",
+    "label_ko": "AD 52~61",
+    "status": "consensus",
+    "basis_ko": "3차 여행 AD 52/53~57, 체포와 가이사랴 2년 AD 57/58~59/60, 로마 도착 AD 60/61. 사도행전 18~28장의 순서를 따른다."
+  },
+  "audio_bed": "bib_desert_wind_16",
+  "sfx_palette": [
+    "bib_water_drop",
+    "bib_scroll",
+    "bib_crowd"
+  ],
+  "preset": {
+    "file": "playlist_presets.json",
+    "key": "playlists.biblical",
+    "rail_preset": "second_temple",
+    "stage": "MED",
+    "plate": "bible_med_z8",
+    "grading": "warm_sand_teal_satellite"
+  },
+  "fact_episodes": [
+    "paul_journeys"
+  ],
+  "territories": [],
+  "routes": [
+    "paul_3",
+    "paul_rome"
+  ],
+  "cuts": [
+    {
+      "n": 1,
+      "title": "THREE YEARS IN EPHESUS",
+      "title_ko": "에베소의 이 년 넘게",
+      "year_label": "AD 54",
+      "year_num": 54,
+      "year_status": "consensus",
+      "narration_1line": "Ephesus holds him more than two years, and the province hears the message.",
+      "narration_1line_ko": "에베소가 그를 이 년 넘게 붙들고, 그동안 아시아 속주 전체가 그 말을 듣습니다.",
+      "subtitle_1line": "EPHESUS — MORE THAN TWO YEARS",
+      "subtitle_1line_ko": "에베소에서 이 년 넘게",
+      "empire_or_route": {
+        "kind": "route",
+        "id": "paul_3",
+        "places": [
+          "ephesus",
+          "colossae",
+          "hierapolis"
+        ],
+        "territory_keys": [],
+        "label_en": "EPHESUS",
+        "label_ko": "에베소"
+      },
+      "pins": [
+        {
+          "place_key": "ephesus",
+          "label_en": "EPHESUS",
+          "role": "capital"
+        },
+        {
+          "place_key": "colossae",
+          "label_en": "COLOSSAE",
+          "role": "marker"
+        },
+        {
+          "place_key": "hierapolis",
+          "label_en": "HIERAPOLIS",
+          "role": "marker"
+        }
+      ],
+      "units": [
+        {
+          "asset_id": "unit_apostle_docu",
+          "place_key": "ephesus",
+          "offset": [
+            0.55,
+            -0.4
+          ],
+          "h": 0.95
+        }
+      ],
+      "camera_mode": {
+        "plate": "bible_med_z8",
+        "stage": "MED",
+        "window": {
+          "lon0": 25.334,
+          "lon1": 31.267,
+          "top_lat": 41.907
+        },
+        "motion": "push_in",
+        "note_ko": "에베소·골로새·히에라폴리스가 20km 안. 라벨 dx 필수."
+      },
+      "fact_refs": [
+        "pj.third"
+      ],
+      "scripture_refs": [
+        "Acts 19:8-10"
+      ],
+      "year_note_ko": "에베소 체류 AD 52/53~55/56."
+    },
+    {
+      "n": 2,
+      "title": "MILETUS — THE FAREWELL",
+      "title_ko": "밀레도, 마지막 고별",
+      "year_label": "AD 57",
+      "year_num": 57,
+      "year_status": "consensus",
+      "narration_1line": "He skips Ephesus and meets the elders at Miletus, then the ship turns south.",
+      "narration_1line_ko": "에베소를 건너뛰고 밀레도에서 장로들을 만난 뒤, 배는 남쪽으로 돕니다.",
+      "subtitle_1line": "MILETUS — THE LAST FAREWELL",
+      "subtitle_1line_ko": "밀레도에서의 마지막 고별",
+      "empire_or_route": {
+        "kind": "route",
+        "id": "paul_3",
+        "places": [
+          "ephesus",
+          "assos",
+          "miletus",
+          "cos",
+          "rhodes",
+          "patara"
+        ],
+        "territory_keys": [],
+        "label_en": "EPHESUS → MILETUS → PATARA",
+        "label_ko": "에베소 → 밀레도 → 바다라"
+      },
+      "pins": [
+        {
+          "place_key": "assos",
+          "label_en": "ASSOS",
+          "role": "marker"
+        },
+        {
+          "place_key": "miletus",
+          "label_en": "MILETUS",
+          "role": "battle"
+        },
+        {
+          "place_key": "cos",
+          "label_en": "COS",
+          "role": "marker"
+        },
+        {
+          "place_key": "rhodes",
+          "label_en": "RHODES",
+          "role": "marker",
+          "candidate": true
+        },
+        {
+          "place_key": "patara",
+          "label_en": "PATARA",
+          "role": "arrival"
+        }
+      ],
+      "units": [
+        {
+          "asset_id": "unit_galley_docu",
+          "place_key": "miletus",
+          "offset": [
+            -0.35,
+            0.35
+          ],
+          "h": 0.5
+        }
+      ],
+      "camera_mode": {
+        "plate": "bible_med_z8",
+        "stage": "MED",
+        "window": {
+          "lon0": 24.859,
+          "lon1": 30.792,
+          "top_lat": 41.936
+        },
+        "motion": "pan_south",
+        "note_ko": "에게해 동해안 남하. 로도스 신뢰도 378 — 후보 핀."
+      },
+      "fact_refs": [
+        "pj.third"
+      ],
+      "scripture_refs": [
+        "Acts 20:16-17",
+        "Acts 20:36-38"
+      ],
+      "year_note_ko": ""
+    },
+    {
+      "n": 3,
+      "title": "TYRE, CAESAREA, UP TO THE CITY",
+      "title_ko": "두로, 가이사랴, 그리고 예루살렘",
+      "year_label": "AD 57",
+      "year_num": 57,
+      "year_status": "consensus",
+      "narration_1line": "By sea to Tyre and Caesarea, then up to Jerusalem for the feast.",
+      "narration_1line_ko": "바다로 두로와 가이사랴에 이르고, 절기를 위해 예루살렘으로 올라갑니다.",
+      "subtitle_1line": "TYRE, CAESAREA, AND UP TO THE CITY",
+      "subtitle_1line_ko": "두로와 가이사랴, 그리고 예루살렘",
+      "empire_or_route": {
+        "kind": "route",
+        "id": "paul_3",
+        "places": [
+          "tyre",
+          "ptolemais",
+          "caesarea",
+          "jerusalem"
+        ],
+        "territory_keys": [],
+        "label_en": "TYRE → CAESAREA → JERUSALEM",
+        "label_ko": "두로 → 가이사랴 → 예루살렘"
+      },
+      "pins": [
+        {
+          "place_key": "tyre",
+          "label_en": "TYRE",
+          "role": "origin"
+        },
+        {
+          "place_key": "ptolemais",
+          "label_en": "PTOLEMAIS",
+          "role": "marker"
+        },
+        {
+          "place_key": "caesarea",
+          "label_en": "CAESAREA",
+          "role": "marker"
+        },
+        {
+          "place_key": "jerusalem",
+          "label_en": "JERUSALEM",
+          "role": "arrival"
+        }
+      ],
+      "units": [
+        {
+          "asset_id": "unit_galley_docu",
+          "place_key": "tyre",
+          "offset": [
+            -0.3,
+            0.3
+          ],
+          "h": 0.45
+        }
+      ],
+      "camera_mode": {
+        "plate": "bible_med_z8",
+        "stage": "MED",
+        "window": {
+          "lon0": 32.097,
+          "lon1": 38.029,
+          "top_lat": 36.861
+        },
+        "motion": "pan_south",
+        "note_ko": "레반트 해안 남하. 네 지점이 160km 안."
+      },
+      "fact_refs": [
+        "pj.arrest"
+      ],
+      "scripture_refs": [
+        "Acts 21:3-4",
+        "Acts 21:17"
+      ],
+      "year_note_ko": ""
+    },
+    {
+      "n": 4,
+      "title": "TWO YEARS AT CAESAREA",
+      "title_ko": "가이사랴에서 이 년",
+      "year_label": "AD 58",
+      "year_num": 58,
+      "year_status": "consensus",
+      "narration_1line": "Arrested in the temple courts, he waits two years at Caesarea for a hearing.",
+      "narration_1line_ko": "성전 뜰에서 붙잡힌 뒤, 재판을 기다리며 가이사랴에서 이 년을 보냅니다.",
+      "subtitle_1line": "TWO YEARS AT CAESAREA",
+      "subtitle_1line_ko": "가이사랴에서 이 년",
+      "empire_or_route": {
+        "kind": "place_chain",
+        "id": null,
+        "places": [
+          "jerusalem",
+          "caesarea"
+        ],
+        "territory_keys": [],
+        "label_en": "JERUSALEM → CAESAREA",
+        "label_ko": "예루살렘 → 가이사랴"
+      },
+      "pins": [
+        {
+          "place_key": "jerusalem",
+          "label_en": "JERUSALEM",
+          "role": "battle"
+        },
+        {
+          "place_key": "caesarea",
+          "label_en": "CAESAREA",
+          "role": "capital"
+        },
+        {
+          "place_key": "joppa",
+          "label_en": "JOPPA",
+          "role": "marker"
+        }
+      ],
+      "units": [
+        {
+          "asset_id": "unit_rome_legion_docu",
+          "place_key": "caesarea",
+          "offset": [
+            0.5,
+            -0.35
+          ],
+          "h": 0.75
+        },
+        {
+          "asset_id": "marker_epistle_scroll_docu",
+          "place_key": "caesarea",
+          "offset": [
+            -0.55,
+            -0.3
+          ],
+          "h": 0.55
+        }
+      ],
+      "camera_mode": {
+        "plate": "bible_med_z8",
+        "stage": "MED",
+        "window": {
+          "lon0": 32.027,
+          "lon1": 37.96,
+          "top_lat": 36.493
+        },
+        "motion": "hold",
+        "note_ko": "예루살렘·가이사랴 90km. 속주 총독 관저가 있는 항구."
+      },
+      "fact_refs": [
+        "pj.arrest"
+      ],
+      "scripture_refs": [
+        "Acts 24:27"
+      ],
+      "year_note_ko": "베스도 부임 AD 59/60년."
+    },
+    {
+      "n": 5,
+      "title": "CAESAREA TO FAIR HAVENS",
+      "title_ko": "가이사랴에서 아름다운 항구로",
+      "year_label": "AD 59",
+      "year_num": 59,
+      "year_status": "consensus",
+      "narration_1line": "The convoy sails to Sidon and Myra, then creeps west toward Fair Havens.",
+      "narration_1line_ko": "호송대가 시돈과 무라를 거쳐, 서쪽 아름다운 항구로 겨우 나아갑니다.",
+      "subtitle_1line": "SIDON, MYRA, FAIR HAVENS",
+      "subtitle_1line_ko": "시돈, 무라, 아름다운 항구",
+      "empire_or_route": {
+        "kind": "route",
+        "id": "paul_rome",
+        "places": [
+          "caesarea",
+          "sidon",
+          "myra",
+          "fair_havens"
+        ],
+        "territory_keys": [],
+        "label_en": "CAESAREA → MYRA → FAIR HAVENS",
+        "label_ko": "가이사랴 → 무라 → 아름다운 항구"
+      },
+      "pins": [
+        {
+          "place_key": "caesarea",
+          "label_en": "CAESAREA",
+          "role": "origin"
+        },
+        {
+          "place_key": "sidon",
+          "label_en": "SIDON",
+          "role": "marker"
+        },
+        {
+          "place_key": "myra",
+          "label_en": "MYRA",
+          "role": "marker"
+        },
+        {
+          "place_key": "fair_havens",
+          "label_en": "FAIR HAVENS",
+          "role": "arrival"
+        }
+      ],
+      "units": [
+        {
+          "asset_id": "unit_merchant_ship_docu",
+          "place_key": "myra",
+          "offset": [
+            -0.3,
+            0.3
+          ],
+          "h": 0.5
+        }
+      ],
+      "camera_mode": {
+        "plate": "bible_med_z8",
+        "stage": "MED",
+        "window": {
+          "lon0": 23.131,
+          "lon1": 37.041,
+          "top_lat": 43.959
+        },
+        "motion": "pan_west",
+        "note_ko": "가이사랴→무라→크레타 남해안. 이 컷까지는 MED 플레이트 안."
+      },
+      "fact_refs": [
+        "pj.rome"
+      ],
+      "scripture_refs": [
+        "Acts 27:1-8"
+      ],
+      "year_note_ko": "출항 AD 59/60년."
+    },
+    {
+      "n": 6,
+      "title": "FOURTEEN DAYS",
+      "title_ko": "십사 일",
+      "year_label": "AD 60",
+      "year_num": 60,
+      "year_status": "consensus",
+      "narration_1line": "A northeaster drives them fourteen days, and the ship breaks on Malta.",
+      "narration_1line_ko": "북동풍이 십사 일 동안 몰아치고, 배가 멜리데에서 부서집니다.",
+      "subtitle_1line": "FOURTEEN DAYS, THEN MALTA",
+      "subtitle_1line_ko": "십사 일, 그리고 멜리데",
+      "empire_or_route": {
+        "kind": "route",
+        "id": "paul_rome",
+        "places": [
+          "fair_havens",
+          "malta"
+        ],
+        "territory_keys": [],
+        "label_en": "FAIR HAVENS → MALTA",
+        "label_ko": "아름다운 항구 → 멜리데"
+      },
+      "pins": [
+        {
+          "place_key": "fair_havens",
+          "label_en": "FAIR HAVENS",
+          "role": "origin"
+        },
+        {
+          "place_key": "malta",
+          "label_en": "MALTA",
+          "role": "arrival"
+        }
+      ],
+      "units": [
+        {
+          "asset_id": "unit_merchant_ship_docu",
+          "place_key": "malta",
+          "offset": [
+            0.45,
+            0.35
+          ],
+          "h": 0.45
+        }
+      ],
+      "camera_mode": {
+        "plate": "bible_west_z8",
+        "stage": "WEST",
+        "window": {
+          "lon0": 12.771,
+          "lon1": 26.441,
+          "top_lat": 46.335
+        },
+        "motion": "pan_west",
+        "note_ko": "서지중해 플레이트 bible_west_z8(6–27E, 27–46.5N)로 렌더. 멜리데(14.4E)가 프레임 안 육지로 들어온다."
+      },
+      "fact_refs": [
+        "pj.rome"
+      ],
+      "scripture_refs": [
+        "Acts 27:14-44",
+        "Acts 28:1"
+      ],
+      "year_note_ko": ""
+    },
+    {
+      "n": 7,
+      "title": "SYRACUSE TO PUTEOLI",
+      "title_ko": "수라쿠사에서 보디올로",
+      "year_label": "AD 60",
+      "year_num": 60,
+      "year_status": "consensus",
+      "narration_1line": "Three months later the ship passes Syracuse, Rhegium and lands at Puteoli.",
+      "narration_1line_ko": "석 달 뒤 배는 수라쿠사와 레기온을 지나 보디올에 닿습니다.",
+      "subtitle_1line": "SYRACUSE, RHEGIUM, PUTEOLI",
+      "subtitle_1line_ko": "수라쿠사, 레기온, 보디올",
+      "empire_or_route": {
+        "kind": "route",
+        "id": "paul_rome",
+        "places": [
+          "syracuse",
+          "rhegium",
+          "puteoli"
+        ],
+        "territory_keys": [],
+        "label_en": "SYRACUSE → PUTEOLI",
+        "label_ko": "수라쿠사 → 보디올"
+      },
+      "pins": [
+        {
+          "place_key": "syracuse",
+          "label_en": "SYRACUSE",
+          "role": "marker"
+        },
+        {
+          "place_key": "rhegium",
+          "label_en": "RHEGIUM",
+          "role": "marker"
+        },
+        {
+          "place_key": "puteoli",
+          "label_en": "PUTEOLI",
+          "role": "arrival"
+        }
+      ],
+      "units": [
+        {
+          "asset_id": "unit_galley_docu",
+          "place_key": "puteoli",
+          "offset": [
+            0.38,
+            -0.23
+          ],
+          "h": 0.45
+        }
+      ],
+      "camera_mode": {
+        "plate": "bible_west_z8",
+        "stage": "WEST",
+        "window": {
+          "lon0": 11.916,
+          "lon1": 17.849,
+          "top_lat": 42.95
+        },
+        "motion": "pan_north",
+        "note_ko": "이탈리아 남단~나폴리만. 시칠리아·칼라브리아가 육지로 들어오는 서지중해 플레이트."
+      },
+      "fact_refs": [
+        "pj.rome"
+      ],
+      "scripture_refs": [
+        "Acts 28:11-13"
+      ],
+      "year_note_ko": ""
+    },
+    {
+      "n": 8,
+      "title": "THE APPIAN WAY",
+      "title_ko": "아비오 가도",
+      "year_label": "AD 60/61",
+      "year_num": 60,
+      "year_status": "consensus",
+      "narration_1line": "The last stretch is on foot: Forum of Appius, then the gates of Rome.",
+      "narration_1line_ko": "마지막 구간은 걸어서입니다. 아비오 광장을 지나 로마 성문으로 들어갑니다.",
+      "subtitle_1line": "THE APPIAN WAY TO ROME",
+      "subtitle_1line_ko": "아비오 가도, 로마로",
+      "empire_or_route": {
+        "kind": "route",
+        "id": "paul_rome",
+        "places": [
+          "puteoli",
+          "forum_of_appius",
+          "rome"
+        ],
+        "territory_keys": [],
+        "label_en": "PUTEOLI → ROME",
+        "label_ko": "보디올 → 로마"
+      },
+      "pins": [
+        {
+          "place_key": "forum_of_appius",
+          "label_en": "FORUM OF APPIUS",
+          "role": "marker"
+        },
+        {
+          "place_key": "rome",
+          "label_en": "ROME",
+          "role": "arrival"
+        }
+      ],
+      "units": [
+        {
+          "asset_id": "unit_rome_legion_docu",
+          "place_key": "rome",
+          "offset": [
+            0.68,
+            0.06
+          ],
+          "h": 0.75
+        }
+      ],
+      "camera_mode": {
+        "plate": "bible_west_z8",
+        "stage": "WEST",
+        "window": {
+          "lon0": 9.775,
+          "lon1": 15.708,
+          "top_lat": 45.497
+        },
+        "motion": "push_in",
+        "note_ko": "로마 도착. 라티움·아펜니노가 육지로 들어오는 서지중해 플레이트."
+      },
+      "fact_refs": [
+        "pj.rome"
+      ],
+      "scripture_refs": [
+        "Acts 28:14-16"
+      ],
+      "year_note_ko": "로마 체류 기간과 순교 여부는 사도행전 밖에서 확인되지 않는다."
+    }
+  ],
+  "notes_ko": "3차 여행과 로마 호송. 컷 1~5는 MED 플레이트(19.8–39.4E), 컷 6~8은 서지중해 플레이트 bible_west_z8(6–27E, 27–46.5N)로 렌더한다.",
+  "attribution": "Bible geocoding data: OpenBible.info (CC BY 4.0) · Borders: Cliopatria v0.21 (Seshat) CC BY 4.0 · Courtesy: Natural Earth · AI voice"
+}

@@ -1,0 +1,17 @@
+{
+ "texts": [
+  "France has eight land borders.",
+  "This one, with Spain, runs 623 kilometres.",
+  "Now cross the Atlantic, to French Guiana.",
+  "Here, the border with Brazil is 730 kilometres.",
+  "Peeled off and straightened: Brazil is a hundred and seven kilometres longer."
+ ],
+ "speed": 1.18,
+ "voice": "M1",
+ "outdir": "/workspace/work/fb_lite/vo15",
+ "force": false,
+ "force_idx": [
+  4
+ ],
+ "seed": 1234
+}

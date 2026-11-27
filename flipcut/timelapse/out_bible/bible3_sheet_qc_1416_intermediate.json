@@ -1,0 +1,189 @@
+{
+ "sheet": "/workspace/downloads/flipcut_bible_5empires_v3_sheet.png",
+ "size": [
+  2160,
+  3900
+ ],
+ "text_overlaps": [],
+ "off_frame": [],
+ "margin_overflow": [],
+ "rects": 133,
+ "cuts": {
+  "01": {
+   "overlaps": [],
+   "off_frame": [],
+   "arrow_hits": [],
+   "sub_band": [],
+   "labels": []
+  },
+  "02": {
+   "overlaps": [],
+   "off_frame": [],
+   "arrow_hits": [],
+   "sub_band": [],
+   "labels": [
+    {
+     "text": "EGYPT",
+     "size": 42,
+     "before": 2.68,
+     "after": 4.91,
+     "bg_before": 0.304,
+     "bg_after": 0.143
+    }
+   ]
+  },
+  "03": {
+   "overlaps": [],
+   "off_frame": [],
+   "arrow_hits": [],
+   "sub_band": [],
+   "labels": [
+    {
+     "text": "ISRAEL",
+     "size": 26,
+     "before": 3.63,
+     "after": 6.0,
+     "bg_before": 0.212,
+     "bg_after": 0.108
+    },
+    {
+     "text": "JUDAH",
+     "size": 22,
+     "before": 1.99,
+     "after": 3.65,
+     "bg_before": 0.427,
+     "bg_after": 0.21
+    }
+   ]
+  },
+  "04": {
+   "overlaps": [],
+   "off_frame": [],
+   "arrow_hits": [],
+   "sub_band": [],
+   "labels": [
+    {
+     "text": "ASSYRIA",
+     "size": 44,
+     "before": 2.4,
+     "after": 4.6,
+     "bg_before": 0.346,
+     "bg_after": 0.156
+    }
+   ]
+  },
+  "05": {
+   "overlaps": [],
+   "off_frame": [],
+   "arrow_hits": [],
+   "sub_band": [],
+   "labels": [
+    {
+     "text": "BABYLONIA",
+     "size": 46,
+     "before": 3.46,
+     "after": 6.17,
+     "bg_before": 0.224,
+     "bg_after": 0.104
+    }
+   ]
+  },
+  "06": {
+   "overlaps": [],
+   "off_frame": [],
+   "arrow_hits": [],
+   "sub_band": [],
+   "labels": [
+    {
+     "text": "PERSIA",
+     "size": 52,
+     "before": 5.65,
+     "after": 8.87,
+     "bg_before": 0.118,
+     "bg_after": 0.057
+    }
+   ]
+  },
+  "07": {
+   "overlaps": [],
+   "off_frame": [],
+   "arrow_hits": [],
+   "sub_band": [],
+   "labels": [
+    {
+     "text": "ALEXANDER'S EMPIRE",
+     "size": 34,
+     "before": 3.52,
+     "after": 6.12,
+     "bg_before": 0.22,
+     "bg_after": 0.105
+    }
+   ]
+  },
+  "08": {
+   "overlaps": [],
+   "off_frame": [],
+   "arrow_hits": [],
+   "sub_band": [],
+   "labels": [
+    {
+     "text": "ROME",
+     "size": 38,
+     "before": 4.05,
+     "after": 6.78,
+     "bg_before": 0.184,
+     "bg_after": 0.09
+    }
+   ]
+  }
+ },
+ "contrast": {
+  "before_min": 1.99,
+  "after_min": 3.65,
+  "labels": 8
+ },
+ "coverage": [
+  [
+   "02",
+   "03",
+   "676",
+   "18",
+   "2.6"
+  ],
+  [
+   "03",
+   "04",
+   "18",
+   "514",
+   "79.0"
+  ],
+  [
+   "04",
+   "05",
+   "514",
+   "724",
+   "90.3"
+  ],
+  [
+   "05",
+   "06",
+   "724",
+   "4455",
+   "100.0"
+  ],
+  [
+   "06",
+   "07",
+   "4455",
+   "646",
+   "8.8"
+  ],
+  [
+   "07",
+   "08",
+   "646",
+   "4699",
+   "99.6"
+  ]
+ ]
+}

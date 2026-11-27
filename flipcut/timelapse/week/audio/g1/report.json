@@ -1,0 +1,54 @@
+{
+ "total_s": 49.71,
+ "silence_ratio": 0.0004,
+ "speech_ratio": 0.9996,
+ "longest_silence_s": 0.02,
+ "n_silent_runs": 1,
+ "peak_dbfs": -2.67,
+ "rms_dbfs": -17.97,
+ "voice_silence_ratio": 0.4596,
+ "words": 85,
+ "words_per_s": 1.71,
+ "lufs": {
+  "I": -15.0,
+  "TP": -0.4,
+  "gain_db": "loudnorm",
+  "pre_ln_I": -16.2,
+  "pre_ln_TP": -0.4,
+  "final_I": -14.5,
+  "final_TP": null
+ },
+ "mix": {
+  "bed_vs_voice_db": -22.58,
+  "bed_vs_voice_gap_db": -13.47,
+  "bed_lift_db": 8.0,
+  "bgm": "present",
+  "bgm_path": "/workspace/flipcut-archive/ggt_template/assets/audio/bgm_docu_suspense_loop_01.wav",
+  "n_sfx": 8,
+  "non_speech_share": 0.376
+ },
+ "lines": [
+  "Thirty-nine states, one empire. In 1871 Prussia takes the middle of Europe.",
+  "After Versailles the map takes it back: Alsace, Posen, a corridor to the sea.",
+  "In 1938 it grows again, swallowing Austria, then the Sudetenland.",
+  "Then it is cut apart. Four armies on German soil, and the east goes to Poland.",
+  "By 1949 there are two Germanys, facing each other across a line of wire.",
+  "In 1990, one country again — but four hundred kilometres further west than the one that started this story."
+ ],
+ "starts": [
+  0.55,
+  9.62,
+  17.82,
+  26.1,
+  34.3,
+  42.78
+ ],
+ "durs": [
+  5.017,
+  4.149,
+  4.229,
+  4.108,
+  4.426,
+  6.43
+ ]
+}

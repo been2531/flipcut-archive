@@ -1,0 +1,74 @@
+{
+ "L01": {
+  "hash": "1e23b98512",
+  "wer": 0.16666666666666666,
+  "heard": "Why did the USA buy Alaska from Russia, for just $7.2 million?",
+  "take": 0
+ },
+ "L02": {
+  "hash": "413fe794f1",
+  "wer": 0.0,
+  "heard": "In 1867, that was about two cents an acre.  So why did Russia sell?",
+  "take": 0
+ },
+ "L03": {
+  "hash": "3d29a7bfa6",
+  "wer": 0.0,
+  "heard": "Russian explorers reached Alaska in the 1700s, and fur traders followed.",
+  "take": 0
+ },
+ "L04": {
+  "hash": "a286974ecb",
+  "wer": 0.0,
+  "heard": "But Russia never had more than about 400 permanent settlers there,  and the capital was half a world away.",
+  "take": 0
+ },
+ "L05": {
+  "hash": "e076b4e969",
+  "wer": 0.0,
+  "heard": "Then Russia lost the Crimean War, and it was deep in debt.",
+  "take": 0
+ },
+ "L06": {
+  "hash": "58da60f7f3",
+  "wer": 0.0,
+  "heard": "Its biggest Pacific rival, Britain, was right next door, in what is now Canada, so Russia  offered Alaska to America.",
+  "take": 0
+ },
+ "L07": {
+  "hash": "4114efce98",
+  "wer": 0.0,
+  "heard": "On March 30, 1867, Secretary of State William Seward signed the deal.",
+  "take": 0
+ },
+ "L08": {
+  "hash": "5897c8c035",
+  "wer": 0.0,
+  "heard": "Critics laughed. They called it Seward's Folly and Seward's Icebox.",
+  "take": 0
+ },
+ "L09": {
+  "hash": "892e7682cd",
+  "wer": 0.0,
+  "heard": "But in 1896, gold was found in the Yukon and Alaska became the gateway to the Klondike.",
+  "take": 0
+ },
+ "L10": {
+  "hash": "b95f71d30b",
+  "wer": 0.0,
+  "heard": "Then, in 1968, oil was found at Prudhoe Bay, North America's largest oil field.",
+  "take": 0
+ },
+ "L12": {
+  "hash": "2c3aa4dfd6",
+  "wer": 0.0,
+  "heard": "And across the Bering Strait, Russia and America are still less than 4 kilometers apart.",
+  "take": 2
+ },
+ "L13": {
+  "hash": "9b9112367d",
+  "wer": 0.05263157894736842,
+  "heard": "So, mistake or smart deal, Russia got 7.2 million dollars, Prudhoe Bay alone has produced  over 10 billion barrels of oil.",
+  "take": 1
+ }
+}

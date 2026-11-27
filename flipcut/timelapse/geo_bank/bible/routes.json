@@ -1,0 +1,1273 @@
+{
+ "licence": "CC BY 4.0",
+ "attribution": "Bible geocoding data: OpenBible.info (CC BY 4.0)",
+ "coordinate_order": "lon,lat",
+ "routes": [
+  {
+   "id": "exodus",
+   "name": "The Exodus (traditional Sinai route)",
+   "ko": "출애굽 노정",
+   "year_bc": 1250,
+   "year_ad": null,
+   "stops": [
+    {
+     "key": "rameses",
+     "label": "RAMESES",
+     "ko": "라암셋",
+     "coords": [
+      31.83422,
+      30.79937
+     ],
+     "label_point": [
+      31.83422,
+      30.79937
+     ],
+     "scripture": "Exod.12.37",
+     "note": "고센 출발",
+     "confidence": 514
+    },
+    {
+     "key": "succoth_2",
+     "label": "SUCCOTH 2",
+     "ko": "숙곳(애굽)",
+     "coords": [
+      32.099,
+      30.5527
+     ],
+     "label_point": [
+      32.099,
+      30.5527
+     ],
+     "scripture": "Exod.12.37",
+     "note": "제1 야영지",
+     "confidence": 278
+    },
+    {
+     "key": "etham",
+     "label": "ETHAM",
+     "ko": "에담",
+     "coords": [
+      31.96361,
+      30.5475
+     ],
+     "label_point": [
+      31.96361,
+      30.5475
+     ],
+     "scripture": "Exod.13.20",
+     "note": "광야 끝",
+     "confidence": 263
+    },
+    {
+     "key": "pi_hahiroth",
+     "label": "PI-HAHIROTH",
+     "ko": "비하히롯",
+     "coords": [
+      32.46951,
+      30.22518
+     ],
+     "label_point": [
+      32.46951,
+      30.22518
+     ],
+     "scripture": "Exod.14.2",
+     "note": "바알스본 앞, 홍해 도하",
+     "confidence": 64
+    },
+    {
+     "key": "marah",
+     "label": "MARAH",
+     "ko": "마라",
+     "coords": [
+      32.94284,
+      29.34604
+     ],
+     "label_point": [
+      32.38687,
+      30.30072
+     ],
+     "scripture": "Exod.15.23",
+     "note": "쓴 물 → 단 물",
+     "confidence": 287
+    },
+    {
+     "key": "elim",
+     "label": "ELIM",
+     "ko": "엘림",
+     "coords": [
+      32.91583,
+      29.25472
+     ],
+     "label_point": [
+      32.91583,
+      29.25472
+     ],
+     "scripture": "Exod.15.27",
+     "note": "12샘",
+     "confidence": 448
+    },
+    {
+     "key": "rephidim",
+     "label": "REPHIDIM",
+     "ko": "르비딤",
+     "coords": [
+      33.88028,
+      28.62306
+     ],
+     "label_point": [
+      33.88028,
+      28.62306
+     ],
+     "scripture": "Exod.17.1",
+     "note": "아말렉 전투",
+     "confidence": 320
+    },
+    {
+     "key": "mount_sinai",
+     "label": "MOUNT SINAI",
+     "ko": "시내산",
+     "coords": [
+      33.97333,
+      28.53972
+     ],
+     "label_point": [
+      33.97333,
+      28.53972
+     ],
+     "scripture": "Exod.19.1",
+     "note": "십계명",
+     "confidence": 463
+    },
+    {
+     "key": "kadesh_barnea",
+     "label": "KADESH-BARNEA",
+     "ko": "가데스 바네아",
+     "coords": [
+      34.42222,
+      30.64833
+     ],
+     "label_point": [
+      34.42222,
+      30.64833
+     ],
+     "scripture": "Num.13.26",
+     "note": "12정탐꾼, 40년 유랑의 거점",
+     "confidence": 773
+    },
+    {
+     "key": "punon",
+     "label": "PUNON",
+     "ko": "부논",
+     "coords": [
+      35.49365,
+      30.62775
+     ],
+     "label_point": [
+      35.49427,
+      30.62728
+     ],
+     "scripture": "Num.33.42",
+     "note": "에돔 우회 노정",
+     "confidence": 650
+    },
+    {
+     "key": "oboth",
+     "label": "OBOTH",
+     "ko": "오봇",
+     "coords": [
+      35.19,
+      30.61667
+     ],
+     "label_point": [
+      35.19,
+      30.61667
+     ],
+     "scripture": "Num.33.43",
+     "note": "모압 국경 접근",
+     "confidence": 205
+    },
+    {
+     "key": "shittim",
+     "label": "SHITTIM",
+     "ko": "싯딤",
+     "coords": [
+      35.67368,
+      31.84018
+     ],
+     "label_point": [
+      35.6742,
+      31.8405
+     ],
+     "scripture": "Num.25.1",
+     "note": "요단 동편 마지막 야영",
+     "confidence": 622
+    },
+    {
+     "key": "jericho_1",
+     "label": "JERICHO 1",
+     "ko": "여리고",
+     "coords": [
+      35.44456,
+      31.87172
+     ],
+     "label_point": [
+      35.44456,
+      31.87172
+     ],
+     "scripture": "Josh.4.19",
+     "note": "요단 도하 후 첫 성",
+     "confidence": 500
+    }
+   ],
+   "n_stops": 13,
+   "bounds": [
+    31.834,
+    28.54,
+    35.674,
+    31.872
+   ],
+   "missing": [],
+   "method": "polyline through OpenBible-identified stations (great-circle legs); not a surveyed road or sea lane",
+   "note": "전승적 시내산 경로. 출애굽 경로는 학술적으로 북로(지중해 연안)·중로·남로 설이 갈리며, 이 폴리라인은 OpenBible.info가 전승지로 채점한 지명들을 순서대로 이은 것이다. 측량된 도로·항로가 아니다."
+  },
+  {
+   "id": "paul_1",
+   "name": "Paul's first missionary journey (Acts 13-14)",
+   "ko": "바울 1차 전도여행",
+   "year_bc": null,
+   "year_ad": 47,
+   "stops": [
+    {
+     "key": "antioch_1",
+     "label": "ANTIOCH 1",
+     "ko": "안디옥(시리아)",
+     "coords": [
+      36.17174,
+      36.22669
+     ],
+     "label_point": [
+      36.17174,
+      36.22669
+     ],
+     "scripture": "Acts.13.1",
+     "note": "파견 교회",
+     "confidence": 500
+    },
+    {
+     "key": "seleucia",
+     "label": "SELEUCIA",
+     "ko": "셀류기아",
+     "coords": [
+      35.922,
+      36.124
+     ],
+     "label_point": [
+      35.922,
+      36.124
+     ],
+     "scripture": "Acts.13.4",
+     "note": "외항",
+     "confidence": 500
+    },
+    {
+     "key": "salamis",
+     "label": "SALAMIS",
+     "ko": "살라미",
+     "coords": [
+      33.90194,
+      35.18494
+     ],
+     "label_point": [
+      33.90194,
+      35.18494
+     ],
+     "scripture": "Acts.13.5",
+     "note": "구브로 첫 설교",
+     "confidence": 500
+    },
+    {
+     "key": "paphos",
+     "label": "PAPHOS",
+     "ko": "바보",
+     "coords": [
+      32.40417,
+      34.75567
+     ],
+     "label_point": [
+      32.40417,
+      34.75567
+     ],
+     "scripture": "Acts.13.6",
+     "note": "총독 회심",
+     "confidence": 500
+    },
+    {
+     "key": "perga",
+     "label": "PERGA",
+     "ko": "버가",
+     "coords": [
+      30.85369,
+      36.96035
+     ],
+     "label_point": [
+      30.85369,
+      36.96035
+     ],
+     "scripture": "Acts.13.13",
+     "note": "요한 마가 이탈",
+     "confidence": 500
+    },
+    {
+     "key": "antioch_2",
+     "label": "ANTIOCH 2",
+     "ko": "안디옥(비시디아)",
+     "coords": [
+      31.18917,
+      38.30611
+     ],
+     "label_point": [
+      31.18917,
+      38.30611
+     ],
+     "scripture": "Acts.13.14",
+     "note": "이방인 선교 전환",
+     "confidence": 500
+    },
+    {
+     "key": "iconium",
+     "label": "ICONIUM",
+     "ko": "이고니온",
+     "coords": [
+      32.49233,
+      37.8722
+     ],
+     "label_point": [
+      32.49233,
+      37.8722
+     ],
+     "scripture": "Acts.13.51",
+     "note": "",
+     "confidence": 500
+    },
+    {
+     "key": "lystra",
+     "label": "LYSTRA",
+     "ko": "루스드라",
+     "coords": [
+      32.3384,
+      37.6017
+     ],
+     "label_point": [
+      32.3384,
+      37.6017
+     ],
+     "scripture": "Acts.14.8",
+     "note": "루스드라 치유",
+     "confidence": 500
+    },
+    {
+     "key": "derbe",
+     "label": "DERBE",
+     "ko": "더베",
+     "coords": [
+      33.36145,
+      37.34857
+     ],
+     "label_point": [
+      33.36145,
+      37.34857
+     ],
+     "scripture": "Acts.14.20",
+     "note": "회항점",
+     "confidence": 570
+    },
+    {
+     "key": "lystra",
+     "label": "LYSTRA",
+     "ko": "루스드라",
+     "coords": [
+      32.3384,
+      37.6017
+     ],
+     "label_point": [
+      32.3384,
+      37.6017
+     ],
+     "scripture": "Acts.14.21",
+     "note": "귀환하며 교회 세움",
+     "confidence": 500
+    },
+    {
+     "key": "iconium",
+     "label": "ICONIUM",
+     "ko": "이고니온",
+     "coords": [
+      32.49233,
+      37.8722
+     ],
+     "label_point": [
+      32.49233,
+      37.8722
+     ],
+     "scripture": "Acts.14.21",
+     "note": "",
+     "confidence": 500
+    },
+    {
+     "key": "antioch_2",
+     "label": "ANTIOCH 2",
+     "ko": "안디옥(비시디아)",
+     "coords": [
+      31.18917,
+      38.30611
+     ],
+     "label_point": [
+      31.18917,
+      38.30611
+     ],
+     "scripture": "Acts.14.21",
+     "note": "",
+     "confidence": 500
+    },
+    {
+     "key": "perga",
+     "label": "PERGA",
+     "ko": "버가",
+     "coords": [
+      30.85369,
+      36.96035
+     ],
+     "label_point": [
+      30.85369,
+      36.96035
+     ],
+     "scripture": "Acts.14.25",
+     "note": "",
+     "confidence": 500
+    },
+    {
+     "key": "attalia",
+     "label": "ATTALIA",
+     "ko": "앗달리아",
+     "coords": [
+      30.70361,
+      36.88127
+     ],
+     "label_point": [
+      30.70361,
+      36.88127
+     ],
+     "scripture": "Acts.14.25",
+     "note": "출항",
+     "confidence": 500
+    },
+    {
+     "key": "antioch_1",
+     "label": "ANTIOCH 1",
+     "ko": "안디옥(시리아)",
+     "coords": [
+      36.17174,
+      36.22669
+     ],
+     "label_point": [
+      36.17174,
+      36.22669
+     ],
+     "scripture": "Acts.14.26",
+     "note": "보고",
+     "confidence": 500
+    }
+   ],
+   "n_stops": 15,
+   "bounds": [
+    30.704,
+    34.756,
+    36.172,
+    38.306
+   ],
+   "missing": [],
+   "method": "polyline through OpenBible-identified stations (great-circle legs); not a surveyed road or sea lane",
+   "note": "역순 구간(더베→루스드라→이고니온→비시디아 안디옥→버가)을 포함한 실제 왕복 순서."
+  },
+  {
+   "id": "paul_2",
+   "name": "Paul's second missionary journey (Acts 15:36-18:22)",
+   "ko": "바울 2차 전도여행",
+   "year_bc": null,
+   "year_ad": 49,
+   "stops": [
+    {
+     "key": "antioch_1",
+     "label": "ANTIOCH 1",
+     "ko": "안디옥(시리아)",
+     "coords": [
+      36.17174,
+      36.22669
+     ],
+     "label_point": [
+      36.17174,
+      36.22669
+     ],
+     "scripture": "Acts.15.36",
+     "note": "",
+     "confidence": 500
+    },
+    {
+     "key": "tarsus",
+     "label": "TARSUS",
+     "ko": "다소",
+     "coords": [
+      34.89206,
+      36.91303
+     ],
+     "label_point": [
+      34.89206,
+      36.91303
+     ],
+     "scripture": "Acts.15.41",
+     "note": "길리기아 경유",
+     "confidence": 500
+    },
+    {
+     "key": "derbe",
+     "label": "DERBE",
+     "ko": "더베",
+     "coords": [
+      33.36145,
+      37.34857
+     ],
+     "label_point": [
+      33.36145,
+      37.34857
+     ],
+     "scripture": "Acts.16.1",
+     "note": "디모데 합류",
+     "confidence": 570
+    },
+    {
+     "key": "lystra",
+     "label": "LYSTRA",
+     "ko": "루스드라",
+     "coords": [
+      32.3384,
+      37.6017
+     ],
+     "label_point": [
+      32.3384,
+      37.6017
+     ],
+     "scripture": "Acts.16.1",
+     "note": "",
+     "confidence": 500
+    },
+    {
+     "key": "iconium",
+     "label": "ICONIUM",
+     "ko": "이고니온",
+     "coords": [
+      32.49233,
+      37.8722
+     ],
+     "label_point": [
+      32.49233,
+      37.8722
+     ],
+     "scripture": "Acts.16.2",
+     "note": "",
+     "confidence": 500
+    },
+    {
+     "key": "troas",
+     "label": "TROAS",
+     "ko": "드로아",
+     "coords": [
+      26.15861,
+      39.75194
+     ],
+     "label_point": [
+      26.15861,
+      39.75194
+     ],
+     "scripture": "Acts.16.8",
+     "note": "마게도냐 환상",
+     "confidence": 500
+    },
+    {
+     "key": "philippi",
+     "label": "PHILIPPI",
+     "ko": "빌립보",
+     "coords": [
+      24.28458,
+      41.01207
+     ],
+     "label_point": [
+      24.28458,
+      41.01207
+     ],
+     "scripture": "Acts.16.12",
+     "note": "유럽 첫 교회",
+     "confidence": 500
+    },
+    {
+     "key": "thessalonica",
+     "label": "THESSALONICA",
+     "ko": "데살로니가",
+     "coords": [
+      22.94577,
+      40.63777
+     ],
+     "label_point": [
+      22.94577,
+      40.63777
+     ],
+     "scripture": "Acts.17.1",
+     "note": "",
+     "confidence": 500
+    },
+    {
+     "key": "berea",
+     "label": "BEREA",
+     "ko": "베레아",
+     "coords": [
+      22.2,
+      40.51833
+     ],
+     "label_point": [
+      22.2,
+      40.51833
+     ],
+     "scripture": "Acts.17.10",
+     "note": "",
+     "confidence": 500
+    },
+    {
+     "key": "athens",
+     "label": "ATHENS",
+     "ko": "아테네",
+     "coords": [
+      23.72674,
+      37.97185
+     ],
+     "label_point": [
+      23.72674,
+      37.97185
+     ],
+     "scripture": "Acts.17.16",
+     "note": "아레오바고",
+     "confidence": 500
+    },
+    {
+     "key": "corinth",
+     "label": "CORINTH",
+     "ko": "고린도",
+     "coords": [
+      22.87874,
+      37.90579
+     ],
+     "label_point": [
+      22.87874,
+      37.90579
+     ],
+     "scripture": "Acts.18.1",
+     "note": "1년 6개월",
+     "confidence": 500
+    },
+    {
+     "key": "ephesus",
+     "label": "EPHESUS",
+     "ko": "에베소",
+     "coords": [
+      27.3407,
+      37.93912
+     ],
+     "label_point": [
+      27.3407,
+      37.93912
+     ],
+     "scripture": "Acts.18.19",
+     "note": "짧은 방문",
+     "confidence": 500
+    },
+    {
+     "key": "caesarea",
+     "label": "CAESAREA",
+     "ko": "가이사랴",
+     "coords": [
+      34.89167,
+      32.5
+     ],
+     "label_point": [
+      34.89167,
+      32.5
+     ],
+     "scripture": "Acts.18.22",
+     "note": "상륙",
+     "confidence": 500
+    },
+    {
+     "key": "antioch_1",
+     "label": "ANTIOCH 1",
+     "ko": "안디옥(시리아)",
+     "coords": [
+      36.17174,
+      36.22669
+     ],
+     "label_point": [
+      36.17174,
+      36.22669
+     ],
+     "scripture": "Acts.18.22",
+     "note": "귀환",
+     "confidence": 500
+    }
+   ],
+   "n_stops": 14,
+   "bounds": [
+    22.2,
+    32.5,
+    36.172,
+    41.012
+   ],
+   "missing": [],
+   "method": "polyline through OpenBible-identified stations (great-circle legs); not a surveyed road or sea lane",
+   "note": ""
+  },
+  {
+   "id": "paul_3",
+   "name": "Paul's third missionary journey (Acts 18:23-21:17)",
+   "ko": "바울 3차 전도여행",
+   "year_bc": null,
+   "year_ad": 53,
+   "stops": [
+    {
+     "key": "antioch_1",
+     "label": "ANTIOCH 1",
+     "ko": "안디옥(시리아)",
+     "coords": [
+      36.17174,
+      36.22669
+     ],
+     "label_point": [
+      36.17174,
+      36.22669
+     ],
+     "scripture": "Acts.18.23",
+     "note": "",
+     "confidence": 500
+    },
+    {
+     "key": "iconium",
+     "label": "ICONIUM",
+     "ko": "이고니온",
+     "coords": [
+      32.49233,
+      37.8722
+     ],
+     "label_point": [
+      32.49233,
+      37.8722
+     ],
+     "scripture": "Acts.18.23",
+     "note": "갈라디아·브루기아 경유",
+     "confidence": 500
+    },
+    {
+     "key": "ephesus",
+     "label": "EPHESUS",
+     "ko": "에베소",
+     "coords": [
+      27.3407,
+      37.93912
+     ],
+     "label_point": [
+      27.3407,
+      37.93912
+     ],
+     "scripture": "Acts.19.1",
+     "note": "3년 사역",
+     "confidence": 500
+    },
+    {
+     "key": "troas",
+     "label": "TROAS",
+     "ko": "드로아",
+     "coords": [
+      26.15861,
+      39.75194
+     ],
+     "label_point": [
+      26.15861,
+      39.75194
+     ],
+     "scripture": "Acts.20.6",
+     "note": "무교절 후",
+     "confidence": 500
+    },
+    {
+     "key": "assos",
+     "label": "ASSOS",
+     "ko": "앗소",
+     "coords": [
+      26.33667,
+      39.49056
+     ],
+     "label_point": [
+      26.33667,
+      39.49056
+     ],
+     "scripture": "Acts.20.13",
+     "note": "육로 재회",
+     "confidence": 500
+    },
+    {
+     "key": "miletus",
+     "label": "MILETUS",
+     "ko": "밀레도",
+     "coords": [
+      27.27556,
+      37.53111
+     ],
+     "label_point": [
+      27.27556,
+      37.53111
+     ],
+     "scripture": "Acts.20.17",
+     "note": "장로 고별",
+     "confidence": 500
+    },
+    {
+     "key": "cos",
+     "label": "COS",
+     "ko": "고스섬",
+     "coords": [
+      27.11028,
+      36.81528
+     ],
+     "label_point": [
+      27.11028,
+      36.81528
+     ],
+     "scripture": "Acts.21.1",
+     "note": "",
+     "confidence": 500
+    },
+    {
+     "key": "rhodes",
+     "label": "RHODES 1",
+     "ko": "로도섬",
+     "coords": [
+      28.2109,
+      36.4402
+     ],
+     "label_point": [
+      28.2109,
+      36.4402
+     ],
+     "scripture": "Acts.21.1",
+     "note": "",
+     "confidence": 378
+    },
+    {
+     "key": "patara",
+     "label": "PATARA",
+     "ko": "바다라",
+     "coords": [
+      29.31417,
+      36.26028
+     ],
+     "label_point": [
+      29.31417,
+      36.26028
+     ],
+     "scripture": "Acts.21.1",
+     "note": "환승",
+     "confidence": 500
+    },
+    {
+     "key": "tyre",
+     "label": "TYRE",
+     "ko": "두로",
+     "coords": [
+      35.19611,
+      33.27083
+     ],
+     "label_point": [
+      35.19611,
+      33.27083
+     ],
+     "scripture": "Acts.21.3",
+     "note": "7일 체류",
+     "confidence": 500
+    },
+    {
+     "key": "ptolemais",
+     "label": "PTOLEMAIS",
+     "ko": "돌레마이(아코)",
+     "coords": [
+      35.0692,
+      32.9214
+     ],
+     "label_point": [
+      35.0692,
+      32.9214
+     ],
+     "scripture": "Acts.21.7",
+     "note": "1일",
+     "confidence": 500
+    },
+    {
+     "key": "caesarea",
+     "label": "CAESAREA",
+     "ko": "가이사랴",
+     "coords": [
+      34.89167,
+      32.5
+     ],
+     "label_point": [
+      34.89167,
+      32.5
+     ],
+     "scripture": "Acts.21.8",
+     "note": "빌립의 집",
+     "confidence": 500
+    },
+    {
+     "key": "jerusalem",
+     "label": "JERUSALEM",
+     "ko": "예루살렘",
+     "coords": [
+      35.23417,
+      31.77667
+     ],
+     "label_point": [
+      35.23417,
+      31.77667
+     ],
+     "scripture": "Acts.21.17",
+     "note": "체포",
+     "confidence": 500
+    }
+   ],
+   "n_stops": 13,
+   "bounds": [
+    26.159,
+    31.777,
+    36.172,
+    39.752
+   ],
+   "missing": [],
+   "method": "polyline through OpenBible-identified stations (great-circle legs); not a surveyed road or sea lane",
+   "note": ""
+  },
+  {
+   "id": "paul_rome",
+   "name": "The voyage to Rome (Acts 27-28)",
+   "ko": "바울의 로마 호송 항해",
+   "year_bc": null,
+   "year_ad": 59,
+   "stops": [
+    {
+     "key": "caesarea",
+     "label": "CAESAREA",
+     "ko": "가이사랴",
+     "coords": [
+      34.89167,
+      32.5
+     ],
+     "label_point": [
+      34.89167,
+      32.5
+     ],
+     "scripture": "Acts.27.1",
+     "note": "출항",
+     "confidence": 500
+    },
+    {
+     "key": "sidon",
+     "label": "SIDON",
+     "ko": "시돈",
+     "coords": [
+      35.37194,
+      33.56099
+     ],
+     "label_point": [
+      35.37194,
+      33.56099
+     ],
+     "scripture": "Acts.27.3",
+     "note": "",
+     "confidence": 500
+    },
+    {
+     "key": "myra",
+     "label": "MYRA",
+     "ko": "무라",
+     "coords": [
+      29.98528,
+      36.25917
+     ],
+     "label_point": [
+      29.98528,
+      36.25917
+     ],
+     "scripture": "Acts.27.5",
+     "note": "알렉산드리아선 환승",
+     "confidence": 500
+    },
+    {
+     "key": "fair_havens",
+     "label": "FAIR HAVENS",
+     "ko": "아름다운 항구",
+     "coords": [
+      24.80031,
+      34.92969
+     ],
+     "label_point": [
+      24.80018,
+      34.92968
+     ],
+     "scripture": "Acts.27.8",
+     "note": "크레타 남안",
+     "confidence": 500
+    },
+    {
+     "key": "malta",
+     "label": "MALTA",
+     "ko": "멜리데섬",
+     "coords": [
+      14.41173,
+      35.93346
+     ],
+     "label_point": [
+      14.41173,
+      35.93346
+     ],
+     "scripture": "Acts.28.1",
+     "note": "난파 후 3개월",
+     "confidence": 500
+    },
+    {
+     "key": "syracuse",
+     "label": "SYRACUSE",
+     "ko": "수라쿠사",
+     "coords": [
+      15.29306,
+      37.06389
+     ],
+     "label_point": [
+      15.29306,
+      37.06389
+     ],
+     "scripture": "Acts.28.12",
+     "note": "3일",
+     "confidence": 500
+    },
+    {
+     "key": "rhegium",
+     "label": "RHEGIUM",
+     "ko": "레기온",
+     "coords": [
+      15.64412,
+      38.1088
+     ],
+     "label_point": [
+      15.64412,
+      38.1088
+     ],
+     "scripture": "Acts.28.13",
+     "note": "",
+     "confidence": 500
+    },
+    {
+     "key": "puteoli",
+     "label": "PUTEOLI",
+     "ko": "보디올",
+     "coords": [
+      14.12056,
+      40.82611
+     ],
+     "label_point": [
+      14.12056,
+      40.82611
+     ],
+     "scripture": "Acts.28.13",
+     "note": "이탈리아 상륙",
+     "confidence": 500
+    },
+    {
+     "key": "forum_of_appius",
+     "label": "FORUM OF APPIUS",
+     "ko": "아비오 광장",
+     "coords": [
+      12.9975,
+      41.46639
+     ],
+     "label_point": [
+      12.9975,
+      41.46639
+     ],
+     "scripture": "Acts.28.15",
+     "note": "로마 형제들과 조우",
+     "confidence": 500
+    },
+    {
+     "key": "rome",
+     "label": "ROME",
+     "ko": "로마",
+     "coords": [
+      12.4852,
+      41.8922
+     ],
+     "label_point": [
+      12.4852,
+      41.8922
+     ],
+     "scripture": "Acts.28.16",
+     "note": "가택 연금 2년",
+     "confidence": 500
+    }
+   ],
+   "n_stops": 10,
+   "bounds": [
+    12.485,
+    32.5,
+    35.372,
+    41.892
+   ],
+   "missing": [],
+   "method": "polyline through OpenBible-identified stations (great-circle legs); not a surveyed road or sea lane",
+   "note": "유라굴로(북동풍) 표류 구간은 실제 항로가 아니라 지명 간 직선 구간이다."
+  },
+  {
+   "id": "rev7",
+   "name": "The seven churches of Revelation",
+   "ko": "계시록 7교회",
+   "year_bc": null,
+   "year_ad": 95,
+   "stops": [
+    {
+     "key": "ephesus",
+     "label": "EPHESUS",
+     "ko": "에베소",
+     "coords": [
+      27.3407,
+      37.93912
+     ],
+     "label_point": [
+      27.3407,
+      37.93912
+     ],
+     "scripture": "Rev.2.1",
+     "note": "첫 사랑을 버린 교회",
+     "confidence": 500
+    },
+    {
+     "key": "smyrna",
+     "label": "SMYRNA",
+     "ko": "서머나",
+     "coords": [
+      27.13778,
+      38.41889
+     ],
+     "label_point": [
+      27.13778,
+      38.41889
+     ],
+     "scripture": "Rev.2.8",
+     "note": "환난과 궁핍, 그러나 부요",
+     "confidence": 500
+    },
+    {
+     "key": "pergamum",
+     "label": "PERGAMUM",
+     "ko": "버가모",
+     "coords": [
+      27.18421,
+      39.13216
+     ],
+     "label_point": [
+      27.18421,
+      39.13216
+     ],
+     "scripture": "Rev.2.12",
+     "note": "사탄의 왕좌가 있는 곳",
+     "confidence": 500
+    },
+    {
+     "key": "thyatira",
+     "label": "THYATIRA",
+     "ko": "두아디라",
+     "coords": [
+      27.83655,
+      38.92021
+     ],
+     "label_point": [
+      27.83655,
+      38.92021
+     ],
+     "scripture": "Rev.2.18",
+     "note": "이세벨을 용납한 교회",
+     "confidence": 500
+    },
+    {
+     "key": "sardis",
+     "label": "SARDIS",
+     "ko": "사데",
+     "coords": [
+      28.04028,
+      38.48833
+     ],
+     "label_point": [
+      28.04028,
+      38.48833
+     ],
+     "scripture": "Rev.3.1",
+     "note": "살았다 하나 죽은 교회",
+     "confidence": 500
+    },
+    {
+     "key": "philadelphia",
+     "label": "PHILADELPHIA",
+     "ko": "빌라델비아",
+     "coords": [
+      28.51667,
+      38.35
+     ],
+     "label_point": [
+      28.51667,
+      38.35
+     ],
+     "scripture": "Rev.3.7",
+     "note": "열린 문",
+     "confidence": 500
+    },
+    {
+     "key": "laodicea",
+     "label": "LAODICEA",
+     "ko": "라오디게아",
+     "coords": [
+      29.1075,
+      37.83583
+     ],
+     "label_point": [
+      29.1075,
+      37.83583
+     ],
+     "scripture": "Rev.3.14",
+     "note": "미지근한 교회",
+     "confidence": 500
+    }
+   ],
+   "n_stops": 7,
+   "bounds": [
+    27.138,
+    37.836,
+    29.108,
+    39.132
+   ],
+   "missing": [],
+   "method": "polyline through OpenBible-identified stations (great-circle legs); not a surveyed road or sea lane",
+   "note": "요한이 밧모섬에서 편지한 순서(Rev.1:11)를 따른 북상 경로."
+  }
+ ]
+}

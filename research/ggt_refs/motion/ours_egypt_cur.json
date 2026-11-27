@@ -1,0 +1,451 @@
+{
+ "file": "ours_egypt_cur.mp4",
+ "duration": 62.81,
+ "camera": {
+  "moves_per_10s": 1.91,
+  "n_move_segments": 12,
+  "moving_frac": 0.766,
+  "zoom_pct_s_median": 1.9,
+  "pan_h_s_median": 0.011,
+  "longest_no_camera_s": 5.5,
+  "longest_no_camera_at": 7.67,
+  "move_segments": [
+   [
+    0.67,
+    1.17
+   ],
+   [
+    5.67,
+    5.83
+   ],
+   [
+    6.33,
+    6.5
+   ],
+   [
+    6.67,
+    6.83
+   ],
+   [
+    7.5,
+    7.67
+   ],
+   [
+    13.17,
+    13.83
+   ],
+   [
+    14.0,
+    20.67
+   ],
+   [
+    20.83,
+    26.5
+   ],
+   [
+    26.67,
+    42.17
+   ],
+   [
+    42.33,
+    53.67
+   ],
+   [
+    53.83,
+    58.83
+   ],
+   [
+    59.83,
+    61.83
+   ]
+  ]
+ },
+ "graphics": {
+  "entrances_per_10s": 4.15,
+  "n_entrances": 26,
+  "median_gap_s": 0.8,
+  "p90_gap_s": 7.16,
+  "max_gap_s": 11.9,
+  "style_counts": {
+   "draw_or_wipe": 6,
+   "flash_or_whip": 2,
+   "snap_pop": 17,
+   "soft": 1
+  },
+  "longest_no_graphic_s": 4.67,
+  "longest_no_graphic_at": 7.67,
+  "event_times": [
+   0.7,
+   12.6,
+   13.0,
+   13.5,
+   20.7,
+   21.2,
+   21.6,
+   26.6,
+   27.0,
+   27.4,
+   34.5,
+   38.7,
+   47.2,
+   47.9,
+   48.3,
+   48.8,
+   49.7,
+   50.5,
+   52.0,
+   53.7,
+   54.3,
+   54.8,
+   56.1,
+   57.6,
+   58.0,
+   60.0
+  ]
+ },
+ "region_marks": {
+  "narrated_places": [
+   {
+    "t": 6.94,
+    "name": "Egypt"
+   },
+   {
+    "t": 7.4,
+    "name": "Egypt"
+   },
+   {
+    "t": 11.02,
+    "name": "Nile"
+   },
+   {
+    "t": 11.84,
+    "name": "Nile"
+   },
+   {
+    "t": 13.22,
+    "name": "Egypt"
+   },
+   {
+    "t": 13.64,
+    "name": "Desert"
+   },
+   {
+    "t": 13.64,
+    "name": "Egypt"
+   },
+   {
+    "t": 14.14,
+    "name": "Desert"
+   },
+   {
+    "t": 20.06,
+    "name": "Nile"
+   },
+   {
+    "t": 21.02,
+    "name": "Nile"
+   },
+   {
+    "t": 24.62,
+    "name": "Egypt"
+   },
+   {
+    "t": 25.2,
+    "name": "Egypt"
+   },
+   {
+    "t": 25.76,
+    "name": "Egypt"
+   },
+   {
+    "t": 27.04,
+    "name": "Cairo"
+   },
+   {
+    "t": 27.46,
+    "name": "Cairo"
+   },
+   {
+    "t": 29.06,
+    "name": "Damietta"
+   },
+   {
+    "t": 30.16,
+    "name": "Damietta"
+   },
+   {
+    "t": 31.06,
+    "name": "Rosetta"
+   },
+   {
+    "t": 31.96,
+    "name": "Delta"
+   },
+   {
+    "t": 32.38,
+    "name": "Delta"
+   },
+   {
+    "t": 38.69,
+    "name": "Nile"
+   },
+   {
+    "t": 39.65,
+    "name": "Nile"
+   },
+   {
+    "t": 39.71,
+    "name": "Valley"
+   },
+   {
+    "t": 39.87,
+    "name": "Delta"
+   },
+   {
+    "t": 40.27,
+    "name": "Delta"
+   },
+   {
+    "t": 40.73,
+    "name": "Delta"
+   },
+   {
+    "t": 45.73,
+    "name": "Belgium"
+   },
+   {
+    "t": 46.15,
+    "name": "Belgium"
+   },
+   {
+    "t": 46.15,
+    "name": "Egypt"
+   },
+   {
+    "t": 46.69,
+    "name": "Egypt"
+   },
+   {
+    "t": 47.29,
+    "name": "Egypt"
+   },
+   {
+    "t": 50.07,
+    "name": "Valley"
+   },
+   {
+    "t": 50.87,
+    "name": "Valley"
+   }
+  ],
+  "n_places": 33,
+  "n_marked_approx": 16,
+  "mark_share_approx": 0.48,
+  "note": "approx=local-event within 1.0s of place mention; ours also get scene-audit below"
+ },
+ "beat_sync": {
+  "n_place_mentions": 33,
+  "median_offset_ms": 9,
+  "share_within_m80_p350": 0.12,
+  "offsets": [
+   {
+    "place": "Egypt",
+    "word_t": 6.939,
+    "event_t": 12.6,
+    "offset_ms": 5661
+   },
+   {
+    "place": "Egypt",
+    "word_t": 7.399,
+    "event_t": 12.6,
+    "offset_ms": 5201
+   },
+   {
+    "place": "Nile",
+    "word_t": 11.019,
+    "event_t": 12.6,
+    "offset_ms": 1581
+   },
+   {
+    "place": "Nile",
+    "word_t": 11.839,
+    "event_t": 12.6,
+    "offset_ms": 761
+   },
+   {
+    "place": "Egypt",
+    "word_t": 13.219,
+    "event_t": 13.0,
+    "offset_ms": -219
+   },
+   {
+    "place": "Desert",
+    "word_t": 13.639,
+    "event_t": 13.5,
+    "offset_ms": -139
+   },
+   {
+    "place": "Egypt",
+    "word_t": 13.639,
+    "event_t": 13.5,
+    "offset_ms": -139
+   },
+   {
+    "place": "Desert",
+    "word_t": 14.139,
+    "event_t": 13.5,
+    "offset_ms": -639
+   },
+   {
+    "place": "Nile",
+    "word_t": 20.063,
+    "event_t": 20.7,
+    "offset_ms": 637
+   },
+   {
+    "place": "Nile",
+    "word_t": 21.021,
+    "event_t": 21.2,
+    "offset_ms": 179
+   },
+   {
+    "place": "Egypt",
+    "word_t": 24.621,
+    "event_t": 26.6,
+    "offset_ms": 1979
+   },
+   {
+    "place": "Egypt",
+    "word_t": 25.201,
+    "event_t": 26.6,
+    "offset_ms": 1399
+   },
+   {
+    "place": "Egypt",
+    "word_t": 25.761,
+    "event_t": 26.6,
+    "offset_ms": 839
+   },
+   {
+    "place": "Cairo",
+    "word_t": 27.045,
+    "event_t": 27.0,
+    "offset_ms": -45
+   },
+   {
+    "place": "Cairo",
+    "word_t": 27.465,
+    "event_t": 27.4,
+    "offset_ms": -65
+   },
+   {
+    "place": "Damietta",
+    "word_t": 29.065,
+    "event_t": 27.4,
+    "offset_ms": -1665
+   },
+   {
+    "place": "Damietta",
+    "word_t": 30.165,
+    "event_t": 27.4,
+    "offset_ms": -2765
+   },
+   {
+    "place": "Rosetta",
+    "word_t": 31.065,
+    "event_t": 34.5,
+    "offset_ms": 3435
+   },
+   {
+    "place": "Delta",
+    "word_t": 31.965,
+    "event_t": 34.5,
+    "offset_ms": 2535
+   },
+   {
+    "place": "Delta",
+    "word_t": 32.385,
+    "event_t": 34.5,
+    "offset_ms": 2115
+   },
+   {
+    "place": "Nile",
+    "word_t": 38.691,
+    "event_t": 38.7,
+    "offset_ms": 9
+   },
+   {
+    "place": "Nile",
+    "word_t": 39.651,
+    "event_t": 38.7,
+    "offset_ms": -951
+   },
+   {
+    "place": "Valley",
+    "word_t": 39.711,
+    "event_t": 38.7,
+    "offset_ms": -1011
+   },
+   {
+    "place": "Delta",
+    "word_t": 39.871,
+    "event_t": 38.7,
+    "offset_ms": -1171
+   },
+   {
+    "place": "Delta",
+    "word_t": 40.271,
+    "event_t": 38.7,
+    "offset_ms": -1571
+   },
+   {
+    "place": "Delta",
+    "word_t": 40.731,
+    "event_t": 38.7,
+    "offset_ms": -2031
+   },
+   {
+    "place": "Belgium",
+    "word_t": 45.73,
+    "event_t": 47.2,
+    "offset_ms": 1470
+   },
+   {
+    "place": "Belgium",
+    "word_t": 46.15,
+    "event_t": 47.2,
+    "offset_ms": 1050
+   },
+   {
+    "place": "Egypt",
+    "word_t": 46.15,
+    "event_t": 47.2,
+    "offset_ms": 1050
+   },
+   {
+    "place": "Egypt",
+    "word_t": 46.694,
+    "event_t": 47.2,
+    "offset_ms": 506
+   },
+   {
+    "place": "Egypt",
+    "word_t": 47.294,
+    "event_t": 47.2,
+    "offset_ms": -94
+   },
+   {
+    "place": "Valley",
+    "word_t": 50.066,
+    "event_t": 49.7,
+    "offset_ms": -366
+   },
+   {
+    "place": "Valley",
+    "word_t": 50.866,
+    "event_t": 50.5,
+    "offset_ms": -366
+   }
+  ]
+ }
+}

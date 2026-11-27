@@ -1,0 +1,36 @@
+{
+ "sheet": [
+  2400,
+  3350
+ ],
+ "bank": 60,
+ "extra": [
+  "unit_carthage_docu",
+  "unit_ww2_infantry_docu",
+  "unit_landing_craft_docu",
+  "unit_ww2_carrier_docu",
+  "unit_oil_tanker_docu",
+  "unit_lng_carrier_docu"
+ ],
+ "cards": 6,
+ "panels": 6,
+ "qc_items": 81,
+ "text_overlaps": 0,
+ "text_overlap_pairs": [],
+ "sprite_overlaps": 0,
+ "sprite_overlap_pairs": [],
+ "sprite_outside_panel": 0,
+ "sprite_outside_pairs": [],
+ "out_of_bounds": 0,
+ "oob_items": [],
+ "halo_all_zero": true,
+ "base_all_zero": true,
+ "panel_h_px": [
+  96,
+  96,
+  96,
+  96,
+  96,
+  96
+ ]
+}

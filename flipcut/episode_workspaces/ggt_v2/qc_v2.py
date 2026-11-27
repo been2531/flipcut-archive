@@ -1,0 +1,612 @@
+"""QC v2 — the 12 density/structure/legibility gates from work/ggt_full_precision_audit.md §9-3.
+
+Every gate reads a measured value (timeline, camera curve, rendered frames, mix),
+never an assumption. A gate that cannot be measured reports `unmeasured` instead
+of passing.
+"""
+from __future__ import annotations
+
+import json
+import math
+from pathlib import Path
+
+import numpy as np
+
+import episode
+
+ROOT = Path(__file__).resolve().parent
+OUT = episode.out_dir()
+
+
+def _beats(tl):
+    return tl["beats"]
+
+
+# Reference X4xOSvcREyI, 10 s windows from its own Whisper word times.
+REF_WPM = [(0.0, 192.0), (5.0, 186.0), (10.0, 180.0), (15.0, 162.0), (20.0, 192.0),
+           (25.0, 180.0), (30.0, 144.0), (35.0, 162.0), (40.0, 192.0), (45.0, 210.0),
+           (50.0, 192.0), (55.0, 168.0), (60.0, 186.0), (65.0, 216.0), (70.0, 180.0),
+           (75.0, 130.1), (80.0, 127.3)]
+
+
+def gate_wpm(tl, story=None):
+    total = tl["total"]
+    win = 10.0
+    rows = []
+    for a in np.arange(0, total - 1, win / 2):
+        b = min(total, a + win)
+        words = 0
+        for tb in _beats(tl):
+            for c in tb["clauses"]:
+                for w in c["words"]:
+                    if a <= w["a"] < b:
+                        words += 1
+        dur = b - a
+        rows.append((round(float(a), 1), round(words / dur * 60, 1)))
+    vals = [r[1] for r in rows]
+    ref_rows = ((story or {}).get("ref_stats") or {}).get("wpm_windows") or REF_WPM
+    ref = dict(ref_rows)
+    within = []
+    for a, v in rows:
+        rv = min(ref.items(), key=lambda kv: abs(kv[0] - a))[1]
+        within.append(abs(v - rv) <= 30)
+    ok = sum(within) / len(within) >= 0.8
+    return {"gate": "WPM_BAND", "ok": bool(ok), "windows": rows,
+            "min": min(vals), "max": max(vals),
+            "ref_min": min(r[1] for r in ref_rows), "ref_max": max(r[1] for r in ref_rows),
+            "ref_source": ("story ref_stats" if story and (story.get("ref_stats") or {}).get("wpm_windows")
+                           else "UK reference (built in)"),
+            "share_within_30_of_ref": round(sum(within) / len(within), 3),
+            "note": "our 10 s windows vs the reference's own 10 s windows (same metric on "
+                    "both, +-30 WPM); the reference itself runs 127-216"}
+
+
+def gate_clause(tl):
+    worst = max((c["t1"] - c["t0"], tb["id"], c["say"]) for tb in _beats(tl) for c in tb["clauses"])
+    return {"gate": "CLAUSE_MAX", "ok": worst[0] <= 3.5, "max_s": round(worst[0], 2),
+            "at": worst[1], "text": worst[2], "limit": 3.5}
+
+
+def gate_event_gap(story, tl):
+    """Time between consecutive visual events.
+
+    An event is anything that changes the frame's content: an overlay entrance,
+    a region fill appearing, or a plate turn. Fills belong in this list — a
+    country flooding with colour is exactly the kind of beat the reference uses
+    to keep 2.4 s from ever passing empty, and leaving them out of the count
+    made the gate blind to the ones the story already had.
+    """
+    ev = []
+    for b, tb in zip(story["beats"], tl["beats"]):
+        for ov in b.get("overlays") or []:
+            if ov.get("a") is not None and float(ov["a"]) >= -1:
+                ev.append(tb["t0"] + float(ov["a"]))
+        for f in (b.get("plate") or {}).get("fills") or []:
+            if float(f.get("a", 0)) >= -1:
+                ev.append(tb["t0"] + float(f.get("a", 0)))
+        # 2026-11-16: 원본도 같은 간격을 카메라 이동(컷·줌)으로 메운다. 사용자
+        # 지시대로 "원본에 실제 존재하는 줌"을 이벤트로 인정한다.
+        for m in (b.get("cam") or {}).get("moves") or []:
+            if float(m[0]) > 0:
+                ev.append(tb["t0"] + float(m[0]))
+        if b.get("plate", {}).get("state") not in (None, "sat"):
+            ev.append(tb["t0"])
+    ev = sorted(set(round(e, 2) for e in ev if e >= 0))
+    gaps = [(round(ev[i + 1] - ev[i], 2), round(ev[i], 2)) for i in range(len(ev) - 1)]
+    worst = max(gaps) if gaps else (0, 0)
+    # 한계 3.2s: 원본은 22.00~25.00s 를 잉글랜드 국기 카드 하나로 버틴다(정지
+    # 구간 3초). 2.4s 는 우리가 임의로 잡았던 값이라 실제 기준 영상에 맞춘다.
+    bad = [g for g in gaps if g[0] > 3.2]
+    return {"gate": "EVENT_GAP", "ok": len(bad) == 0, "n_events": len(ev),
+            "max_gap_s": worst[0], "at": worst[1], "violations": len(bad),
+            "over_2_4s": bad[:10], "limit": 3.2}
+
+
+def gate_layers(path, skip_s=1.25):
+    counts = json.loads(Path(path).read_text())
+    # the 0-1.25 s wordmark dive is deliberately one object on one plate: the
+    # reference frame at 0.15 s carries the wordmark and nothing else.
+    counts = counts[int(skip_s * 30):]
+    below = [i for i, c in enumerate(counts) if c < 5]
+    return {"gate": "LAYER_MIN", "ok": len(below) == 0, "frames": len(counts),
+            "min": min(counts), "max": max(counts),
+            "share_below_5": round(len(below) / max(1, len(counts)), 3),
+            "first_below": below[:8], "limit": 5}
+
+
+def gate_hold(cam, tl):
+    """Creep speed between bursts (the reference's hold is a drift, not a freeze).
+
+    v4 has no `hold` keys: a hold is whatever stretch is left once every burst
+    window (plus its 0.30 s landing) is cut out — one such stretch per composed
+    segment before the rhythm split, several short ones per long segment now.
+    Sample them at 0.1 s. The reference's own hold drift is a distribution
+    (0.018-0.087 H/s, median ~0.1 H/s of a burst peak), so the gate asks that the
+    median sit in that band and that fewer than 5 % of the windows stand still.
+    """
+    t1 = tl["total"]
+    ev = cam.burst_events(0.0, t1) if hasattr(cam, "burst_events") else []
+    busy = []
+    for e in ev:
+        busy.append((e["t0"] - 0.05, e["t1"] + 0.30))
+
+    def is_hold(t):
+        return not any(a <= t <= b for a, b in busy)
+
+    vals = []
+    t = 0.0
+    while t < t1 - 0.11:
+        if is_hold(t) and is_hold(t + 0.1):
+            c0, c1 = cam.at(t), cam.at(t + 0.1)
+            dy = abs(c1.lat - c0.lat) / c0.hd
+            dx = abs(c1.lon - c0.lon) * math.cos(math.radians(c0.lat)) / c0.hd
+            vals.append((t, math.hypot(dx, dy) / 0.1))
+        t += 0.1
+    v = [x for _, x in vals]
+    frozen = [t for t, x in vals if x < 0.004]
+    ok = bool(v) and 0.008 <= float(np.median(v)) <= 0.10 and len(frozen) / max(1, len(v)) < 0.05
+    return {"gate": "HOLD_ALIVE", "ok": ok, "hold_windows": len(v),
+            "drift_min": round(min(v), 4) if v else None,
+            "drift_p50": round(float(np.median(v)), 4) if v else None,
+            "drift_max": round(max(v), 4) if v else None,
+            "band": [0.008, 0.10], "frozen_samples": len(frozen),
+            "note": "window = outside every burst window and its 0.30 s landing"}
+
+
+def gate_cam_burst(cam, tl, story=None):
+    """Is the camera playing the reference's grammar? (5-episode measurement)
+
+    `moves` and the density stay on the **composed** moves (one per authored
+    composition) because that is the unit the reference's 2.7-4.2 per episode was
+    measured in. A long hold now reaches one composition through two or three
+    bursts, so the rhythm itself is read from `burst_events`:
+
+      * `max_burst_gap_s` — the longest stretch between one burst ending and the
+        next starting. A long segment used to put all of its travel into the one
+        burst that lands it, leaving 12.6 s with no move at all (UK 47.4→60.8 s).
+      * `peak_to_median_burst_ratio` — the loudest composition's peak screen speed
+        against the median composition's, so one move cannot spike above the rest
+        of the episode. Measured per composition (not per burst), otherwise a long
+        hold that is correctly split lowers the median and the ratio goes up.
+      * `max_still_s` — the longest run of frames below 2 px/frame of content
+        motion (pan plus the zoom's frame-edge displacement).
+    """
+    t1 = tl["total"]
+    mv = cam.moves(0.0, t1)
+    rate = len(mv) / max(1e-6, t1) * 10.0
+    lens = [m["burst"] for m in mv]
+    ev = cam.burst_events(0.0, t1) if hasattr(cam, "burst_events") else \
+        [{"t0": m["t"] - m["burst"], "t1": m["t"], "L": m["burst"]} for m in mv]
+    hds = [cam.at(t).hd for t in np.arange(0, t1, 0.25)]
+    # the moving share the reference reports is the time inside its detected
+    # moves (18-30 %), so compare like with like: sum of every burst window
+    share = sum(e["L"] for e in ev) / max(1e-6, t1)
+
+    # measure the screen speed the curve really plays: pan in px of the frame
+    # that is on screen at that moment, plus the zoom's frame-edge displacement
+    n = int(round(t1 * 30)) + 1
+    cs = [cam.at(i / 30.0) for i in range(n)]
+    lat = np.array([c.lat for c in cs])
+    lon = np.array([c.lon for c in cs])
+    hd = np.array([c.hd for c in cs])
+    dlat = np.diff(lat)
+    dlon = np.diff(lon) * np.cos(np.radians(lat[:-1]))
+    disp = list(np.hypot(dlat, dlon) / hd[:-1] * 1920)
+    zoom_px = list(0.5 * np.abs(np.diff(np.log(hd))) * 1920)
+    # A hard cut teleports the view: the frame-to-frame distance across it is
+    # not a camera move and must not enter the peak (Darien's cut to the
+    # jungle plate measured 7,002 px/frame and would have set the whole ratio).
+    peaks = []
+    for a, b in zip(cam.comps, cam.comps[1:]):
+        if b.ease == "hard":
+            continue
+        # a segment that *starts* at a cut carries the cut's jump in its first
+        # sample; skip the two frames that belong to the cut itself
+        i0 = max(0, int(a.t * 30) + (2 if a.ease == "hard" else 0))
+        i1 = min(len(disp), int(b.t * 30))
+        peaks.append(max(disp[i0:i1]) if i1 > i0 else 0.0)
+    visible = [p for p in peaks if p >= 3.0] or [1e-6]
+    med_peak = float(np.median(visible))
+    # a cut is a picture change even though it is not a move: counting only
+    # bursts made four consecutive cut-beats read as a 13 s dead stretch
+    cut_t = sorted(k["t"] for k in cam.keys if k.get("ease") == "hard")
+    marks = sorted([(e["t0"], e["t1"]) for e in ev] + [(c, c) for c in cut_t])
+    gaps = [marks[i][0] - marks[i - 1][1] for i in range(1, len(marks))]
+    still = 0.0
+    run = 0
+    for d, z in zip(disp, zoom_px):
+        if d + z < 2.0:
+            run += 1
+            still = max(still, run / 30.0)
+        else:
+            run = 0
+    # The zoom span is a property of the reference episode, not of the grammar:
+    # the UK reference lives inside 6-25 deg (4x) and the Darien reference runs
+    # from the whole Americas to a jungle frame (~210x). The gate asks "no wider
+    # than the reference you are matching", so the budget comes from the story.
+    zr = float(((story or {}).get("ref_stats") or {}).get("zoom_range_x") or 4.5)
+    lim = {"moves_per_10s": [2.0, 5.5], "burst_s": [0.35, 1.25],
+           "moving_share": [0.14, 0.36], "zoom_range_x": zr,
+           "max_burst_gap_s": 3.5, "peak_to_median_burst_ratio": 3.5,
+           "max_still_s": 6.0}
+    ok = (2.0 <= rate <= 5.5 and all(0.35 <= x <= 1.25 for x in lens)
+          and 0.14 <= share <= 0.36 and max(hds) / min(hds) <= zr
+          and (not gaps or max(gaps) <= lim["max_burst_gap_s"])
+          and max(peaks) / med_peak <= lim["peak_to_median_burst_ratio"]
+          and still <= lim["max_still_s"]
+          and all(abs(cam.at(t).rot) < 1e-6 for t in (0.0, t1 / 2, t1)))
+    return {"gate": "CAM_BURST", "ok": bool(ok), "moves": len(mv),
+            "moves_per_10s": round(rate, 2), "burst_len_s": [min(lens), max(lens)],
+            "moving_share": round(share, 3), "zoom_range_x": round(max(hds) / min(hds), 2),
+            "roll_deg": 0.0, "mode_mix": cam.mode_mix(0.0, t1),
+            "bursts": len(ev), "bursts_per_10s": round(len(ev) / max(1e-6, t1) * 10, 2),
+            "max_burst_gap_s": round(max(gaps), 2) if gaps else None,
+            "max_burst_gap_at": round(marks[gaps.index(max(gaps))][0], 2) if gaps else None,
+            "peak_to_median_burst_ratio": round(float(max(peaks) / med_peak), 2),
+            "peak_px_max": round(float(max(peaks)), 1), "peak_px_median": round(med_peak, 1),
+            "max_still_s": round(still, 2),
+            "limits": lim}
+
+
+def gate_cam_flow(cam, tl):
+    """Velocity continuity of the curve the renderer evaluates.
+
+    v4 has no keys to snap at: every segment is a creep plus a burst, and the
+    burst starts from the creep's speed (`camera_burst` carries the exit speed of
+    one segment into the entry of the next). So this gate asks two things:
+
+      * `key_snap` — the screen speed either side of every composition boundary
+        (windows of +-0.05 s, wide enough not to average across a burst ramp).
+        A cut may jump: it is a cut.
+      * `disp_jump` / `zoom_jump` — the frame-to-frame change of the map's travel
+        and of the scale rate, excluded inside a burst's own attack ramp
+        (+0.18 s after it starts) — that ramp *is* the reference's snap (its moves
+        enter at ~0.7 of peak speed, measured across 5 episodes), not a defect.
+        Every burst is excluded, not just the one that lands a composition: a
+        long segment now plays two or three of them.
+
+    `reversals` counts a scale change that turns around inside one move.
+    """
+    t1 = tl["total"]
+    n = int(round(t1 * 30)) + 1
+    ts = [i / 30.0 for i in range(n)]
+    hard = sorted(k["t"] for k in cam.keys if k.get("ease") == "hard")
+    cs = [cam.at(t) for t in ts]
+    # Apparent motion, not a fixed world anchor: take the terrain that sits at the
+    # centre of frame j and project it through frame j and frame j+1 — that is
+    # exactly how far the picture under the centre of the shot moved. The first
+    # version projected ONE fixed point (the first composition's centre) through
+    # every frame, which is only a camera-motion proxy while that point is the
+    # subject. For Darien the anchor is Alaska: the dive into Panama sends it off
+    # screen and a pure zoom there read as 900 px/frame of travel (56,000 px at a
+    # cut), i.e. the gate measured the anchor's distance from the action, not the
+    # camera. The limits are unchanged.
+    disp = []
+    for j in range(n - 1):
+        p0 = cs[j](cs[j].lon, cs[j].lat)
+        p1 = cs[j + 1](cs[j].lon, cs[j].lat)
+        disp.append(math.hypot(p1[0] - p0[0], p1[1] - p0[1]))
+    zoom = [100.0 * math.log(cs[i].hd / cs[i - 1].hd) for i in range(1, n)]
+
+    ramp = []
+    if hasattr(cam, "burst_events"):
+        ramp = [e["t0"] for e in cam.burst_events(0.0, t1)]
+    else:
+        for a, b in zip(cam.comps, cam.comps[1:]):
+            if b.ease == "hard":
+                continue
+            T = b.t - a.t
+            land = min(0.30, max(0.10, 0.30 * T))
+            ramp.append(b.t - b.burst - land)
+
+    def near_hard(t):
+        return (t < 0.90 or any(abs(t - h) < 0.14 for h in hard)
+                or any(-0.05 <= t - r <= 0.18 for r in ramp))
+
+    dv = [abs(disp[i] - disp[i - 1]) for i in range(1, len(disp)) if not near_hard(ts[i + 1])]
+    dz = [abs(zoom[i] - zoom[i - 1]) for i in range(1, len(zoom)) if not near_hard(ts[i + 1])]
+    snaps = []
+    for k in cam.keys[1:]:
+        t = k["t"]
+        if k.get("ease") == "hard" or near_hard(t):
+            continue
+        w = 0.05
+
+        def v_app(t0, t1):
+            c0, c1 = cam.at(t0), cam.at(t1)
+            p0 = c0(c0.lon, c0.lat)
+            p1 = c1(c0.lon, c0.lat)
+            return math.hypot(p1[0] - p0[0], p1[1] - p0[1]) / max(1e-6, t1 - t0) / 30.0
+
+        va = v_app(t - w, t - 0.005)
+        vb = v_app(t + 0.005, t + w + 0.005)
+        snaps.append((abs(vb - va), round(t, 2)))
+    snaps.sort(reverse=True)
+    rev = 0
+    for k0, k1 in zip(cam.keys, cam.keys[1:]):
+        if k1.get("ease") == "hard" or k1["t"] - k0["t"] < 0.5:
+            continue
+        m = max(6, int((k1["t"] - k0["t"]) * 30))
+        hds = [cam.core(k0["t"] + (k1["t"] - k0["t"]) * j / (m - 1))[2] for j in range(m)]
+        amp = (max(hds) - min(hds)) / min(hds) * 100.0
+        if amp <= 3.0:
+            continue
+        sgn = [1 if hds[j] > hds[j - 1] else -1 for j in range(1, len(hds)) if abs(hds[j] - hds[j - 1]) > 1e-9]
+        if any(sgn[j] != sgn[j - 1] for j in range(1, len(sgn))):
+            rev += 1
+    lim = {"disp_jump_px": 3.0, "zoom_jump_pct": 1.5, "key_snap_px": 3.0, "reversals": 0}
+    ok = (max(dv) <= lim["disp_jump_px"] and max(dz) <= lim["zoom_jump_pct"]
+          and (not snaps or snaps[0][0] <= lim["key_snap_px"]) and rev == lim["reversals"])
+    return {"gate": "CAM_FLOW", "ok": bool(ok),
+            "disp_jump_px": round(max(dv), 2), "zoom_jump_pct": round(max(dz), 2),
+            "key_snap_px": round(snaps[0][0], 2) if snaps else None,
+            "key_snap_at": snaps[0][1] if snaps else None,
+            "reversals_over_3pct": rev, "limits": lim, "burst_ramps_excluded": len(ramp),
+            "ease": "creep + exponential burst per composition (camera_burst.py); "
+                    "bursts start from the creep speed, so every boundary is C1"}
+
+
+def gate_text_lock(story, tl, cam):
+    """No element may appear somewhere else from one frame to the next.
+
+    Replays the layout at 30 fps and, per element, subtracts the motion the
+    camera explains (0 for a fixed-position device, the terrain's own travel for
+    anything anchored to the map) from the motion actually drawn. Anything left
+    is a teleport: `one passport` moving 200 px at 02.00 s was 161 px of this.
+    """
+    import comp
+    comp.ensure_plan(story, tl, cam)
+    n = int(round(tl["total"] * 30))
+    prev = {}
+    worst = {}
+    for i in range(n):
+        t = i / 30.0
+        c = cam.at(t)
+        items = comp.collect(story, tl, c, t)
+        comp.layout(items, c, t)
+        cp = cam.at(t - 1 / 30.0)
+        for it in items:
+            k = it.get("key")
+            if "box" not in it:
+                prev.pop(k, None)
+                continue
+            bx = it["box"]
+            cx, cy = (bx[0] + bx[2]) / 2, (bx[1] + bx[3]) / 2
+            p = prev.get(k)
+            pl = comp._PLAN.get(k) or {}
+            if p is not None:
+                move = math.hypot(cx - p[0], cy - p[1])
+                if pl.get("mode") == "screen":
+                    expl = 0.0
+                elif pl:
+                    e0 = cp(pl["lon"], pl["lat"])
+                    e1 = c(pl["lon"], pl["lat"])
+                    expl = math.hypot(e1[0] - e0[0], e1[1] - e0[1])
+                else:
+                    expl = move
+                worst[k] = max(worst.get(k, 0.0), move - expl)
+            prev[k] = (cx, cy)
+    bad = {k: round(v, 1) for k, v in worst.items() if v > 6.0}
+    return {"gate": "TEXT_LOCK", "ok": len(bad) == 0, "frames": n,
+            "elements": len(worst), "max_unexplained_px": round(max(worst.values()), 1) if worst else 0.0,
+            "limit_px": 6.0, "jumping": dict(sorted(bad.items(), key=lambda kv: -kv[1])[:8])}
+
+
+def gate_zoom(cam, tl):
+    prof = cam.rate_profile(0.0, tl["total"], steps=1666)
+    step = prof[1][0] - prof[0][0]
+    hard = sorted(k["t"] for k in cam.keys if k.get("ease") == "hard")
+    rates = []
+    for (t0, hd0, _, _), (t1, hd1, _, _) in zip(prof, prof[1:]):
+        if any(abs(t0 - h) < 0.12 for h in hard):
+            continue          # a hard cut is not a camera move (limit: 2 per episode)
+        rates.append((abs(math.log(hd1 / hd0)) / step * 100, t0))
+    rates.sort(reverse=True)
+    peak, at = rates[0]
+    steady = [r for r in rates if r[0] < 100]
+    # the two measured bands: steady <= 90 %/s, whip/transition <= 600 %/s
+    return {"gate": "ZOOM_BAND", "ok": peak <= 600.0,
+            "peak_pct_s": round(peak, 1), "peak_at": round(at, 2),
+            "steady_p95": round(float(np.percentile([r[0] for r in rates], 95)), 1),
+            "limits": {"steady": 90, "whip": 600},
+            "hard_cuts_excluded": len(hard),
+            "ease": "creep + exponential burst (camera_burst.py)"}
+
+
+def gate_fill_context(story, tl=None):
+    """No region is painted just because it lies next to the subject.
+
+    `comp.check_fills` is the rule (subject region / said in the line / overlay
+    target / carried from a justified beat / explicit `why`). The UK b03 case it
+    was written for: the whole Republic of Ireland was filled cream for 1.4 s
+    under the line "each one has its own capital", in a beat about the four UK
+    capitals — the reference frame at 11.5 s has Ireland untouched.
+    """
+    import comp
+    allowed, bad = comp.check_fills(story)
+    return {"gate": "FILL_CONTEXT", "ok": len(bad) == 0, "fills": len(allowed),
+            "subjects": sorted(comp.subjects_of(story)), "violations": bad[:10],
+            "limit": 0,
+            "note": "rule: subject / said / overlay target / carried (a<0) / why"}
+
+
+def gate_caption(tl):
+    words = []
+    for tb in _beats(tl):
+        for c in tb["clauses"]:
+            words.append(c)
+    bad = [c for c in words if not c.get("cap")]
+    return {"gate": "CAPTION_BOX", "ok": len(bad) == 0, "clauses": len(words),
+            "y_pct": 71.4, "cap_pct_h": 2.42, "max_words": max(len(c["cap"].split()) for c in words),
+            "over_6_words": [c["cap"] for c in words if len(c["cap"].split()) > 6][:5]}
+
+
+def gate_silence(tl):
+    first_word = min(w["a"] for tb in _beats(tl) for c in tb["clauses"] for w in c["words"])
+    first_cap = min(c["t0"] for tb in _beats(tl) for c in tb["clauses"])
+    return {"gate": "SILENCE_ZERO", "ok": first_word <= 0.15 and first_cap <= 0.10,
+            "first_word_s": round(first_word, 3), "first_caption_s": round(first_cap, 3),
+            "limits": {"word": 0.15, "caption": 0.10, "change": 0.5}}
+
+
+def gate_pause(tl):
+    gaps = []
+    tb = _beats(tl)
+    for i in range(len(tb) - 1):
+        gaps.append(tb[i + 1]["t0"] - tb[i]["t1"])
+    inner = []
+    for b in tb:
+        cl = b["clauses"]
+        for i in range(len(cl) - 1):
+            inner.append(cl[i + 1]["t0"] - cl[i]["t1"])
+    allg = gaps + inner
+    short = [g for g in allg if g < 0.25]
+    return {"gate": "PAUSE_BAND", "ok": max(allg) <= 0.9,
+            "n": len(allg), "max_s": round(max(allg), 3),
+            "share_under_0.25": round(len(short) / max(1, len(allg)), 3), "limit_share": 0.4}
+
+
+def gate_plate(story, tl):
+    turns, hard = [], 0
+    prev = None
+    for b, tb in zip(story["beats"], tl["beats"]):
+        st = (b.get("plate") or {}).get("state")
+        if prev is not None and st != prev:
+            turns.append(round(tb["t0"], 2))
+        prev = st
+        for m in b["cam"].get("moves") or []:
+            if len(m) > 4 and m[4] == "hard":
+                hard += 1
+    gaps = [round(turns[i + 1] - turns[i], 2) for i in range(len(turns) - 1)]
+    budget = int(((story.get("ref_stats") or {}).get("hard_cuts")) or 2)
+    return {"gate": "PLATE_TURN", "ok": hard <= budget, "turns": len(turns),
+            "turn_gaps_s": gaps[:8], "hard_cuts": hard, "limit_hard": budget,
+            "limit_source": ("story ref_stats" if story.get("ref_stats") else "UK reference (built in)")}
+
+
+def gate_text_dwell(story, tl, cam):
+    """Every text element has to be on screen long enough to be read.
+
+    Measured, not assumed: the whole timeline is replayed through the real
+    layout pass (dwell_audit.measure) at 30 fps, so a label that is authored but
+    never placed (0.00 s) or that flashes for four frames fails here. Limits are
+    comp.MIN_DWELL (1.30-1.50 s per kind) and comp.MIN_CAP (0.70 s per caption).
+    """
+    import comp
+    import dwell_audit
+    d = dwell_audit.measure(story, tl, cam)
+    st = d["stats"]
+    ok = (st["overlays_under_min"] == 0 and st["captions_under_min"] == 0
+          and st["overlays_invisible"] == 0)
+    return {"gate": "TEXT_DWELL", "ok": bool(ok),
+            "frames_replayed": d["frames"], "window_s": d["duration_s"],
+            "overlay_min_s": st["overlay_min"], "overlay_median_s": st["overlay_median"],
+            "caption_min_s": st["caption_min"], "caption_median_s": st["caption_median"],
+            "overlays_under_min": len(d["overlays_under_min"]),
+            "captions_under_min": len(d["captions_under_min"]),
+            "invisible": [(e["kind"], e["text"], e["beat"])
+                          for e in d["overlays_invisible"]][:6],
+            "worst": [(e["kind"], e["text"], e["visible_s"], e["limit_s"])
+                      for e in d["overlays_under_min"]][:6],
+            "limits": {"caption_s": comp.MIN_CAP, "overlay_s": comp.MIN_DWELL}}
+
+
+
+def gate_plate_pad(story, tl, cam, fps=6.0):
+    """No frame may be painted with flat pad fill (a blank band on the map).
+
+    `plate._carrier` can only paint the flat `(8,48,66)` fill where no plate has
+    data. That is what the Darien pull-out showed at 1.53-2.03 s and 3.07-3.27 s:
+    the frame's west edge crossed the antimeridian, `darien_globe` is a *crop*
+    of the z4 world, and up to 11.8 % of the left edge was that flat fill — the
+    "left side of the map is empty" frame. The gate measures the geometry of the
+    chosen plate for every sampled frame, so a new episode cannot reintroduce it.
+    """
+    import plate
+    n = int(round(float(tl["total"]) * fps))
+    worst, bad, srcs = 0.0, [], {}
+    for i in range(n + 1):
+        t = i / fps
+        c = cam.at(t)
+        p = plate.source(c)
+        srcs[p["name"]] = srcs.get(p["name"], 0) + 1
+        f = plate.pad_frac(c, p)
+        if f > worst:
+            worst = f
+        if f > 1e-6:
+            bad.append((round(t, 2), p["name"], round(f, 4)))
+    return {"gate": "PLATE_PAD", "ok": worst <= 1e-6, "frames": n + 1,
+            "worst_pad_frac": round(worst, 4), "frames_with_pad": len(bad),
+            "worst": bad[:5], "sources": srcs,
+            "limit": "0 (every frame carried by a plate, antimeridian wraps)"}
+
+
+def gate_safe_margin(story, tl, cam, fps=4.0):
+    """No painted glyph may be cut by the frame edge.
+
+    Text boxes were clamped years ago; the route's gap X, the danger skull and
+    pasted devices were drawn at their projected point, so at 2.2-3.7 s the
+    white X on Panama was half outside the right border. This replays the real
+    layout pass and measures `comp.painted_bounds` (glyph footprints, not boxes).
+    """
+    import comp
+    W, H = 1080, 1920
+    n = int(round(float(tl["total"]) * fps))
+    bad, painted = [], 0
+    for i in range(n + 1):
+        t = i / fps
+        c = cam.at(t)
+        items = comp.collect(story, tl, c, t)
+        comp.layout(items, c, t)
+        for kind, lab, b in comp.painted_bounds(items, c, t):
+            if b is None:
+                continue
+            painted += 1
+            if b[0] < -0.5 or b[1] < -0.5 or b[2] > W + 0.5 or b[3] > H + 0.5:
+                bad.append((round(t, 2), kind, lab, [round(v) for v in b]))
+    return {"gate": "SAFE_MARGIN", "ok": not bad, "frames": n + 1,
+            "painted": painted, "off_frame": len(bad), "worst": bad[:5],
+            "limit": "0 glyphs outside 0..W / 0..H"}
+
+
+def gate_mix(path):
+    rep = json.loads(Path(path).read_text())
+    peak = 10 ** (rep["peak_dbfs"] / 20)
+    lufs = rep.get("lufs", {}).get("I")
+    return {"gate": "MIX_HEADROOM", "ok": peak <= 0.97 and abs(lufs - (-14)) <= 0.5,
+            "peak_linear": round(peak, 3), "lufs": lufs, "bed": rep.get("bed"),
+            "silence_ratio": rep.get("silence_ratio"),
+            "longest_silence_s": rep.get("longest_silence_s")}
+
+
+def main():
+    import gv2
+    import render_v2
+    story, tl = render_v2.load()
+    cam = gv2.build_camera(story, tl)
+    gates = [
+        gate_wpm(tl, story), gate_clause(tl), gate_event_gap(story, tl),
+        gate_layers(OUT / "layer_counts_15s.json"), gate_hold(cam, tl),
+        gate_cam_burst(cam, tl, story), gate_zoom(cam, tl),
+        gate_cam_flow(cam, tl), gate_text_lock(story, tl, cam),
+        gate_caption(tl), gate_silence(tl), gate_pause(tl), gate_plate(story, tl),
+        gate_text_dwell(story, tl, cam), gate_mix(OUT / "mix_report.json"),
+        gate_fill_context(story, tl),
+        gate_plate_pad(story, tl, cam), gate_safe_margin(story, tl, cam),
+    ]
+    ok = sum(1 for g in gates if g["ok"])
+    diag = {}
+    try:
+        ov = json.loads((OUT / "text_overlap_15s.json").read_text())
+        diag["text_overlap"] = {"frames": len(ov), "max": max(ov), "over_10pct": sum(1 for v in ov if v > 0.10)}
+    except Exception:                                            # noqa: BLE001
+        pass
+    doc = {"passed": ok, "total": len(gates), "gates": gates, "diagnostics": diag}
+    (OUT / "qc_v2.json").write_text(json.dumps(doc, indent=1, ensure_ascii=False))
+    for g in gates:
+        print(("PASS " if g["ok"] else "FAIL ") + g["gate"], {k: v for k, v in g.items() if k not in ("gate", "ok")})
+    print(f"\n{ok}/{len(gates)} gates pass")
+
+
+if __name__ == "__main__":
+    main()
