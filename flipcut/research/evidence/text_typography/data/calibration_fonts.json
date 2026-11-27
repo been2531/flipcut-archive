@@ -1,0 +1,146 @@
+[
+ {
+  "font": "Anton",
+  "text": "Pacific Ocean",
+  "h_px": 61.0,
+  "stem_over_h": 0.128,
+  "stroke_contrast": 0.8,
+  "width_per_char_over_h": 0.42,
+  "outline_width_px": 1.9
+ },
+ {
+  "font": "Anton",
+  "text": "RED SEA",
+  "h_px": 59.0,
+  "stem_over_h": 0.139,
+  "stroke_contrast": 0.8,
+  "width_per_char_over_h": 0.472,
+  "outline_width_px": 2.9
+ },
+ {
+  "font": "Anton",
+  "text": "26,434",
+  "h_px": 68.0,
+  "stem_over_h": 0.12,
+  "stroke_contrast": 0.755,
+  "width_per_char_over_h": 0.474,
+  "outline_width_px": 2.9
+ },
+ {
+  "font": "Anton",
+  "text": "Hawaii",
+  "h_px": 65.0,
+  "stem_over_h": 0.117,
+  "stroke_contrast": 0.774,
+  "width_per_char_over_h": 0.4,
+  "outline_width_px": 1.9
+ },
+ {
+  "font": "Inter 400",
+  "text": "Pacific Ocean",
+  "h_px": 53.0,
+  "stem_over_h": 0.078,
+  "stroke_contrast": 0.667,
+  "width_per_char_over_h": 0.574,
+  "outline_width_px": 2.9
+ },
+ {
+  "font": "Inter 400",
+  "text": "RED SEA",
+  "h_px": 54.0,
+  "stem_over_h": 0.081,
+  "stroke_contrast": 0.667,
+  "width_per_char_over_h": 0.731,
+  "outline_width_px": 2.9
+ },
+ {
+  "font": "Inter 400",
+  "text": "26,434",
+  "h_px": 63.0,
+  "stem_over_h": 0.066,
+  "stroke_contrast": 0.667,
+  "width_per_char_over_h": 0.624,
+  "outline_width_px": 3.3
+ },
+ {
+  "font": "Inter 400",
+  "text": "Hawaii",
+  "h_px": 55.0,
+  "stem_over_h": 0.075,
+  "stroke_contrast": 0.667,
+  "width_per_char_over_h": 0.555,
+  "outline_width_px": 2.9
+ },
+ {
+  "font": "Inter 800",
+  "text": "Pacific Ocean",
+  "h_px": 54.0,
+  "stem_over_h": 0.132,
+  "stroke_contrast": 0.6,
+  "width_per_char_over_h": 0.586,
+  "outline_width_px": 2.9
+ },
+ {
+  "font": "Inter 800",
+  "text": "REDSEA",
+  "h_px": 50.0,
+  "stem_over_h": 0.156,
+  "stroke_contrast": 0.8,
+  "width_per_char_over_h": 0.79,
+  "outline_width_px": 2.9
+ },
+ {
+  "font": "Inter 800",
+  "text": "26,434",
+  "h_px": 62.0,
+  "stem_over_h": 0.12,
+  "stroke_contrast": 0.687,
+  "width_per_char_over_h": 0.681,
+  "outline_width_px": 3.3
+ },
+ {
+  "font": "Inter 800",
+  "text": "Hawai",
+  "h_px": 58.0,
+  "stem_over_h": 0.12,
+  "stroke_contrast": 0.6,
+  "width_per_char_over_h": 0.666,
+  "outline_width_px": 2.9
+ },
+ {
+  "font": "DejaVu Serif Bold",
+  "text": "Pacific Ocean",
+  "h_px": 53.0,
+  "stem_over_h": 0.107,
+  "stroke_contrast": 0.4,
+  "width_per_char_over_h": 0.67,
+  "outline_width_px": 3.3
+ },
+ {
+  "font": "DejaVu Serif Bold",
+  "text": "RED SEA",
+  "h_px": 53.0,
+  "stem_over_h": 0.112,
+  "stroke_contrast": 0.4,
+  "width_per_char_over_h": 0.903,
+  "outline_width_px": 2.9
+ },
+ {
+  "font": "DejaVu Serif Bold",
+  "text": "26,434",
+  "h_px": 58.0,
+  "stem_over_h": 0.094,
+  "stroke_contrast": 0.4,
+  "width_per_char_over_h": 0.752,
+  "outline_width_px": 3.3
+ },
+ {
+  "font": "DejaVu Serif Bold",
+  "text": "Hawaii",
+  "h_px": 54.0,
+  "stem_over_h": 0.107,
+  "stroke_contrast": 0.4,
+  "width_per_char_over_h": 0.679,
+  "outline_width_px": 2.9
+ }
+]
