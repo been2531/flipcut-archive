@@ -1,7 +1,7 @@
 # FlipCut 배치 QC 리포트
 
-- 실행: 2026-11-26 22:03:37 · 107.6s · 케이스 30건 (오류 0건)
-- 판정 합계: PASS 1099 / WARN 11 / FAIL 0 / SKIP 60
+- 실행: 2026-11-26 23:58:11 · 117.7s · 케이스 30건 (오류 0건)
+- 판정 합계: PASS 1110 / WARN 0 / FAIL 0 / SKIP 60
 - 체크리스트: `QC_CHECKLIST.md` (항목 ID 동일)
 
 ## 1. 카테고리 요약
@@ -9,12 +9,12 @@
 | 카테고리 | PASS | WARN | FAIL | SKIP |
 |---|---|---|---|---|
 | A_script_binding | 120 | 0 | 0 | 0 |
-| B_terrain | 176 | 4 | 0 | 0 |
+| B_terrain | 180 | 0 | 0 | 0 |
 | C_assets_linework | 120 | 0 | 0 | 30 |
 | D_captions | 150 | 0 | 0 | 0 |
 | E_camera_motion | 180 | 0 | 0 | 0 |
 | F_audio | 0 | 0 | 0 | 30 |
-| G_zoom | 53 | 7 | 0 | 0 |
+| G_zoom | 60 | 0 | 0 | 0 |
 | H_asset_motion | 90 | 0 | 0 | 0 |
 | I_script_flow | 120 | 0 | 0 | 0 |
 | J_pacing | 90 | 0 | 0 | 0 |
@@ -32,7 +32,7 @@
 | B3 | DEM 바다 잡티 정리 | 30 | 0 | 0 | 0 |  |
 | B4 | 판 업스케일 한계·국경 두께 | 30 | 0 | 0 | 0 |  |
 | B5 | 엣지 늘어짐(스미어) 없음 | 30 | 0 | 0 | 0 |  |
-| B6 | 가로/세로 주기성 밴딩 없음 (Banding Index) | 26 | 4 | 0 | 0 | BI 0.7 (주기 단차 0.0 luma / limit 2.0, 주기성 진폭 0.07 @ 107.9px / limit 0.1, 단차 후보 2개·최대 1.46 luma) (plate views BI [0.57, 0.7, 0.48]); BI 0.77 (주기 단차 0.0 luma / limit 2.0, 주기성 진폭 0.077  |
+| B6 | 가로/세로 주기성 밴딩 없음 (Banding Index) | 30 | 0 | 0 | 0 |  |
 | C1 | 측정선이 얇은 GGT 클래스 | 30 | 0 | 0 | 0 |  |
 | C2 | 측정선 양끝 눈금 존재 | 30 | 0 | 0 | 0 |  |
 | C3 | 측정선 라벨 겹침 0px | 30 | 0 | 0 | 0 |  |
@@ -51,7 +51,7 @@
 | E6 | 줌 감속 커브(exp_out) | 30 | 0 | 0 | 0 |  |
 | F1 | 음량·페이스·싱크 | 0 | 0 | 0 | 30 |  |
 | G1 | 줌인·줌아웃 혼합 | 30 | 0 | 0 | 0 |  |
-| G2 | 줌 중 해상도·블러 | 23 | 7 | 0 | 0 | plate upscale max 2.06x (cap 1.6); plate upscale max 2.06x (cap 1.6) |
+| G2 | 줌 중 해상도·블러 | 30 | 0 | 0 | 0 |  |
 | H1 | 에셋 이동이 대본 이벤트에 붙음 | 30 | 0 | 0 | 0 |  |
 | H2 | 에셋 이동 속도 상한 | 30 | 0 | 0 | 0 |  |
 | H3 | 에셋-라벨 겹침 0 | 30 | 0 | 0 | 0 |  |
@@ -71,38 +71,67 @@
 
 | 케이스 | span(°) | plate z | static | zoom_p90 | glide max | FAIL | WARN |
 |---|---|---|---|---|---|---|---|
-| redsea/wide_territory | 7.0 | 8 | 0.14 | 27.44 | 4.3 | 0 | 0 |
-| redsea/mid_route | 6.5 | 8 | 0.14 | 29.16 | 4.3 | 0 | 0 |
-| redsea/tight_chokepoint | 5.5 | 8 | 0.14 | 27.34 | 4.3 | 0 | 0 |
-| redsea/mid_number | 6.0 | 8 | 0.184 | 27.36 | 4.3 | 0 | 0 |
-| redsea/hook_pullout | 6.5 | 8 | 0.184 | 29.19 | 4.3 | 0 | 1 |
-| panama/wide_territory | 7.0 | 8 | 0.14 | 27.3 | 4.3 | 0 | 0 |
-| panama/mid_route | 6.5 | 8 | 0.14 | 27.35 | 4.3 | 0 | 0 |
-| panama/tight_chokepoint | 5.5 | 8 | 0.14 | 22.84 | 2.6 | 0 | 0 |
-| panama/mid_number | 6.0 | 8 | 0.184 | 27.3 | 4.3 | 0 | 0 |
-| panama/hook_pullout | 6.5 | 8 | 0.184 | 29.1 | 4.3 | 0 | 1 |
+| redsea/wide_territory | 7.0 | 6 | 0.14 | 27.44 | 4.3 | 0 | 0 |
+| redsea/mid_route | 6.5 | 7 | 0.14 | 29.16 | 4.3 | 0 | 0 |
+| redsea/tight_chokepoint | 5.5 | 7 | 0.14 | 27.34 | 4.3 | 0 | 0 |
+| redsea/mid_number | 6.0 | 7 | 0.184 | 27.36 | 4.3 | 0 | 0 |
+| redsea/hook_pullout | 6.5 | 6 | 0.184 | 29.19 | 4.3 | 0 | 0 |
+| panama/wide_territory | 7.0 | 6 | 0.14 | 27.3 | 4.3 | 0 | 0 |
+| panama/mid_route | 6.5 | 7 | 0.14 | 27.35 | 4.3 | 0 | 0 |
+| panama/tight_chokepoint | 5.5 | 7 | 0.14 | 22.84 | 2.6 | 0 | 0 |
+| panama/mid_number | 6.0 | 7 | 0.184 | 27.3 | 4.3 | 0 | 0 |
+| panama/hook_pullout | 6.5 | 7 | 0.184 | 29.1 | 4.3 | 0 | 0 |
 | baltic/wide_territory | 7.0 | 8 | 0.14 | 27.7 | 4.3 | 0 | 0 |
-| baltic/mid_route | 6.5 | 8 | 0.14 | 29.26 | 4.3 | 0 | 1 |
-| baltic/tight_chokepoint | 5.5 | 8 | 0.14 | 27.41 | 4.3 | 0 | 0 |
+| baltic/mid_route | 6.5 | 8 | 0.14 | 29.26 | 4.3 | 0 | 0 |
+| baltic/tight_chokepoint | 5.5 | 6 | 0.14 | 27.41 | 4.3 | 0 | 0 |
 | baltic/mid_number | 6.0 | 8 | 0.184 | 27.47 | 4.3 | 0 | 0 |
-| baltic/hook_pullout | 6.5 | 8 | 0.184 | 29.34 | 4.3 | 0 | 1 |
-| southchina/wide_territory | 7.0 | 8 | 0.14 | 27.47 | 4.3 | 0 | 0 |
-| southchina/mid_route | 6.5 | 8 | 0.14 | 29.17 | 4.3 | 0 | 1 |
-| southchina/tight_chokepoint | 5.5 | 8 | 0.14 | 27.35 | 4.3 | 0 | 0 |
-| southchina/mid_number | 6.0 | 8 | 0.184 | 27.37 | 4.3 | 0 | 0 |
-| southchina/hook_pullout | 6.5 | 8 | 0.184 | 29.2 | 4.3 | 0 | 1 |
-| nile/wide_territory | 7.0 | 8 | 0.14 | 27.43 | 4.3 | 0 | 0 |
-| nile/mid_route | 6.5 | 8 | 0.14 | 29.15 | 4.3 | 0 | 0 |
-| nile/tight_chokepoint | 5.5 | 8 | 0.14 | 27.34 | 4.3 | 0 | 0 |
-| nile/mid_number | 6.0 | 8 | 0.184 | 27.35 | 4.3 | 0 | 0 |
-| nile/hook_pullout | 6.5 | 8 | 0.184 | 29.18 | 4.3 | 0 | 1 |
-| andes/wide_territory | 7.0 | 8 | 0.14 | 27.48 | 4.3 | 0 | 1 |
-| andes/mid_route | 6.5 | 8 | 0.14 | 29.17 | 4.3 | 0 | 1 |
-| andes/tight_chokepoint | 5.5 | 8 | 0.14 | 27.35 | 4.3 | 0 | 0 |
-| andes/mid_number | 6.0 | 8 | 0.184 | 27.37 | 4.3 | 0 | 1 |
-| andes/hook_pullout | 6.5 | 8 | 0.184 | 29.21 | 4.3 | 0 | 1 |
+| baltic/hook_pullout | 6.5 | 8 | 0.184 | 29.34 | 4.3 | 0 | 0 |
+| southchina/wide_territory | 7.0 | 6 | 0.14 | 27.47 | 4.3 | 0 | 0 |
+| southchina/mid_route | 6.5 | 6 | 0.14 | 29.17 | 4.3 | 0 | 0 |
+| southchina/tight_chokepoint | 5.5 | 7 | 0.14 | 27.35 | 4.3 | 0 | 0 |
+| southchina/mid_number | 6.0 | 6 | 0.184 | 27.37 | 4.3 | 0 | 0 |
+| southchina/hook_pullout | 6.5 | 6 | 0.184 | 29.2 | 4.3 | 0 | 0 |
+| nile/wide_territory | 7.0 | 6 | 0.14 | 27.43 | 4.3 | 0 | 0 |
+| nile/mid_route | 6.5 | 7 | 0.14 | 29.15 | 4.3 | 0 | 0 |
+| nile/tight_chokepoint | 5.5 | 7 | 0.14 | 27.34 | 4.3 | 0 | 0 |
+| nile/mid_number | 6.0 | 7 | 0.184 | 27.35 | 4.3 | 0 | 0 |
+| nile/hook_pullout | 6.5 | 6 | 0.184 | 29.18 | 4.3 | 0 | 0 |
+| andes/wide_territory | 7.0 | 8 | 0.14 | 27.48 | 4.3 | 0 | 0 |
+| andes/mid_route | 6.5 | 6 | 0.14 | 29.17 | 4.3 | 0 | 0 |
+| andes/tight_chokepoint | 5.5 | 7 | 0.14 | 27.35 | 4.3 | 0 | 0 |
+| andes/mid_number | 6.0 | 6 | 0.184 | 27.37 | 4.3 | 0 | 0 |
+| andes/hook_pullout | 6.5 | 6 | 0.184 | 29.21 | 4.3 | 0 | 0 |
 
-## 5. 이번 회차에서 고친 것 — 판 밴딩 (PR #20)
+
+## 5. 이번 회차(PR #21)에서 고친 것 — 넓은 장면 업스케일 · 안데스 밴딩
+
+### 5.1 원인 (실측)
+
+- **G2 7건 (2.06x)**: 케이스마다 판 1장(지역 중심 z8)만 있어, 화면이 그 상자를 벗어나면 z7로
+  떨어져 스팬 5.8°에서 **2.06배** 업스케일. 넓은 샷(스팬 14~15°)은 z7이 위아래로 모자라 z6로
+  떨어져 1.67배까지 갔다.
+- **B6 4건 (안데스 0.70~0.78)**: 케이스 뷰의 **열 방향** 프로파일에서 120px 주기 리플 0.078.
+  판 자체를 1:1 크롭해 재측정해도 같은 값이 나왔고, 해양 기복을 0으로 눌러도 BI가 0.78→0.80으로
+  움직이지 않았다 → 해양 힐셰이드가 아니라 **한 번뿐인 남북 해안선/국경 단차**가 자기상관 없이
+  주기 성분으로 세어지던 게이트 오탐.
+
+### 5.2 수정
+
+| 수정 | 내용 | 실측 |
+|---|---|---|
+| `region_plates.py` (신규) | 지역마다 **z6 1장 + z7 1장 + z8 타일 1~4장** 사다리를 픽셀 예산(9.5 Mpx) 안에서 자동 생성. z8 타일은 그 지역 카메라가 실제로 쓰는 tight 뷰 합집합만 덮고, 판 이름에 bbox 해시를 붙여 예산·마진이 바뀌면 옛 판을 재사용하지 않는다 | G2 **1.46~1.60배** (캡 1.6), 경고 0 |
+| `qc_checklist.banding_metrics` | 주기성(rib)과 주기 단차에 **자기상관(반복) 계수**를 곱했다. 같은 주기로 반복하지 않는 단일 해안선은 0이 된다 | 안데스 B6 0.78 → **0.31**, 캘리브레이션 10항목 그대로 통과 |
+| `prep_terrain_borders.SMALL_ISLET_PX2` | 1500px² 미만 섬은 스플라인 대신 단순화 링을 그대로 쓴다(면적 정확) | panama B1 0.974 FAIL → **0.9996 PASS** |
+| `multi_plate` 틴트 지연 베이킹 | 틴트를 판마다 미리 굽지 않고 처음 쓸 때 굽는다 | 에피소드 렌더 OOM 제거(3틴트×6판×28MB) |
+
+### 5.3 결과
+
+- 30케이스: **PASS 1110 / WARN 0 / FAIL 0 / SKIP 60**
+- G2 최대 업스케일 **1.60배**(캡 경계 = z7↔z8 크로스페이드 상한), B6 최대 **0.31**
+- `pytest -q tests` **113 passed**
+
+
+## 5b. 지난 회차(PR #20)에서 고친 것 — 판 밴딩
 
 ### 5.1 배치 수치 (위 1~4절)
 

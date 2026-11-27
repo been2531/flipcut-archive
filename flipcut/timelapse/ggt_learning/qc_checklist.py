@@ -77,7 +77,7 @@ CHECKLIST: list[dict] = [
      "criterion": "업스케일 ≤1.6배, 화면 국경 두께 0.8~4.5px",
      "source": "multi_plate.UPSCALE_CAP / BORDER_PX_BOUNDS_1080"},
     {"id": "B6", "cat": "B_terrain", "title": "가로/세로 주기성 밴딩 없음 (Banding Index)",
-     "criterion": "BI = max(전폭 행/열 단차/2.0 luma, 주기성 단차 진폭/0.10 × 가시성(밝기 진폭/1.2)) ≤0.6 PASS, ≤1.0 WARN, >1.0 FAIL",
+     "criterion": "BI = max(전폭 행/열 단차/2.0 luma, 주기성 단차 진폭/0.10 × 가시성(밝기 진폭/1.2) × 반복상관) ≤0.6 PASS, ≤1.0 WARN, >1.0 FAIL (반복상관 = 같은 주기에서 프로파일 자기상관, 한 번뿐인 해안선·국경은 제외)",
      "source": "qc_checklist.banding_metrics — 합성 주입 캘리브레이션(2 luma 주기 밴딩 → BI 1.1, 2 luma 타일 단차 → BI 1.0), 30케이스 실측 0.03~0.78"},
     # ---------------- C. assets / linework ----------------
     {"id": "C1", "cat": "C_assets_linework", "title": "측정선이 얇은 GGT 클래스",
@@ -314,6 +314,29 @@ def _band_amp(profile: np.ndarray, per_lo: float, per_hi: float) -> tuple[float,
     return float(spec[band][k]), float(1.0 / freq[band][k])
 
 
+def _rib_coherence(profile: np.ndarray, period: float) -> float:
+    """How much the profile actually repeats at `period` (lag autocorrelation, 0..1).
+
+    A band is periodic by definition: the same luma ripple comes back every period, so the
+    profile correlates with itself shifted by one period. A single hard edge (the Andes coast
+    running north-south, a border) has all of its energy in one place, and its Hanning-windowed
+    spectrum still peaks inside the 3-128px band - without this gate that one edge read as a
+    0.078 rib at 120px and pushed the Andes plate to BI 0.78 (WARN) with no band on screen.
+    """
+    lag = int(round(period))
+    n = len(profile)
+    if lag < 3 or n <= lag + 8:
+        return 0.0
+    a = profile[:-lag].astype(np.float64)
+    b = profile[lag:].astype(np.float64)
+    a = a - a.mean()
+    b = b - b.mean()
+    d = float(a.std() * b.std())
+    if d < 1e-9:
+        return 0.0
+    return max(0.0, float((a * b).mean() / d))
+
+
 def _periodic_steps(profile: np.ndarray, min_abs: float = 1.2, cv_max: float = 0.3) -> dict:
     """Lone coherent steps vs a repeating step grid.
 
@@ -355,8 +378,16 @@ def banding_metrics(img) -> dict:
         lvl, stp = _coherent_profiles(luma, axis)
         level_amp, level_period = _band_amp(lvl, *BAND_LEVEL_RANGE)
         rib_amp, rib_period = _band_amp(stp, *BAND_RIB_RANGE)
+        rib_coh = _rib_coherence(stp, rib_period) if rib_period else 0.0
+        rib_amp *= rib_coh
         step_max = float(np.abs(stp).max()) if stp.size else 0.0
         per_step = _periodic_steps(stp)
+        if per_step["periodic"]:
+            # Three regularly spaced edges are not a grid: require the profile to repeat at the
+            # detected period before the step counts as a stitch grid (same rule as the rib).
+            step_coh = _rib_coherence(stp, per_step["period"])
+            per_step["coherence"] = round(step_coh, 2)
+            per_step["max_abs"] = float(per_step["max_abs"]) * step_coh
         # a stitching seam is a 1px line: the value steps up and straight back down, so the
         # profile shows two opposite spikes side by side. A coastline only steps once (a level
         # shift), so a lone one-sided edge is terrain, not a band.
@@ -372,7 +403,7 @@ def banding_metrics(img) -> dict:
                      "rib_amp": round(rib_amp, 3), "rib_period": round(rib_period, 1),
                      "step_max": round(step_max, 2), "steps": per_step["count"],
                      "periodic_step": round(step_term, 2), "periodic_period": per_step["period"],
-                     "rib_visibility": round(visibility, 2)}
+                     "rib_visibility": round(visibility, 2), "rib_coherence": round(rib_coh, 2)}
         out["bi"] = max(out["bi"], step_term / BAND_STEP_FAIL,
                         rib_amp / BAND_RIB_FAIL * visibility)
     out["bi"] = round(float(out["bi"]), 2)
