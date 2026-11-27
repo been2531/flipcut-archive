@@ -1,0 +1,1034 @@
+{
+ "episode": "bible_01_hezekiah_sennacherib",
+ "file": "/workspace/downloads/flipcut_map_hezekiah_55s.mp4",
+ "probe": {
+  "duration": 55.1,
+  "size_mb": 24.12,
+  "codec": "h264",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30.0,
+  "nframes": 1653,
+  "audio": {
+   "codec": "aac",
+   "sr": 48000,
+   "ch": 2,
+   "bitrate": "190276"
+  }
+ },
+ "grade": {
+  "present": true,
+  "samples": [
+   {
+    "cut": 6,
+    "t": 36.67,
+    "sea_luma": 0.23,
+    "land_luma": 0.464,
+    "sep": 0.234,
+    "clip_hi": 0.0003,
+    "clip_lo": 0.0022,
+    "spread": 0.359
+   },
+   {
+    "cut": 6,
+    "t": 39.47,
+    "sea_luma": 0.24,
+    "land_luma": 0.494,
+    "sep": 0.254,
+    "clip_hi": 0.0003,
+    "clip_lo": 0.0022,
+    "spread": 0.352
+   },
+   {
+    "cut": 7,
+    "t": 43.6,
+    "sea_luma": 0.271,
+    "land_luma": 0.394,
+    "sep": 0.122,
+    "clip_hi": 0.0004,
+    "clip_lo": 0.0022,
+    "spread": 0.338
+   },
+   {
+    "cut": 7,
+    "t": 46.37,
+    "sea_luma": 0.331,
+    "land_luma": 0.604,
+    "sep": 0.273,
+    "clip_hi": 0.0004,
+    "clip_lo": 0.0007,
+    "spread": 0.489
+   }
+  ],
+  "min_sep": 0.122,
+  "max_clip_hi": 0.0004,
+  "max_clip_lo": 0.0022,
+  "min_spread": 0.338
+ },
+ "strip": {
+  "frames": 111,
+  "sheet": "/workspace/downloads/flipcut_map_hezekiah_55s_strip.png",
+  "size": [
+   1944,
+   5330
+  ]
+ },
+ "motion_sheet": {
+  "cells": 29,
+  "fx_in_film": [
+   "fx_prayer_pillar_beam",
+   "fx_scroll_callout",
+   "fx_day_night_dawn"
+  ],
+  "sheet": "/workspace/downloads/flipcut_map_hezekiah_55s_motion_sheet.png",
+  "size": [
+   1620,
+   2520
+  ]
+ },
+ "subtitle": {
+  "band": [
+   1364.0,
+   1520.0
+  ],
+  "size": 59.0,
+  "max_width": 793.5,
+  "max_words_per_line": 4,
+  "chunks_total": 11,
+  "chunks": [
+   {
+    "cut": 1,
+    "n": 2,
+    "words": 3
+   },
+   {
+    "cut": 2,
+    "n": 2,
+    "words": 3
+   },
+   {
+    "cut": 3,
+    "n": 1,
+    "words": 3
+   },
+   {
+    "cut": 4,
+    "n": 1,
+    "words": 3
+   },
+   {
+    "cut": 5,
+    "n": 1,
+    "words": 3
+   },
+   {
+    "cut": 6,
+    "n": 1,
+    "words": 2
+   },
+   {
+    "cut": 7,
+    "n": 2,
+    "words": 3
+   },
+   {
+    "cut": 8,
+    "n": 1,
+    "words": 4
+   }
+  ],
+  "align": [
+   {
+    "cut": 1,
+    "mode": "proportional"
+   },
+   {
+    "cut": 2,
+    "mode": "proportional"
+   },
+   {
+    "cut": 3,
+    "mode": "spoken"
+   },
+   {
+    "cut": 4,
+    "mode": "spoken"
+   },
+   {
+    "cut": 5,
+    "mode": "spoken"
+   },
+   {
+    "cut": 6,
+    "mode": "spoken"
+   },
+   {
+    "cut": 7,
+    "mode": "spoken"
+   },
+   {
+    "cut": 8,
+    "mode": "proportional"
+   }
+  ],
+  "sync": {
+   "mode": "block",
+   "cuts": 8,
+   "ok": 8,
+   "ratio": 1.0,
+   "max_offset_frames": 0,
+   "contrast_min": 10.47,
+   "per_cut": {
+    "1": {
+     "before": 0,
+     "onset": 18470,
+     "mid": 18383,
+     "contrast": 12.1,
+     "late": 9852,
+     "ok": true
+    },
+    "2": {
+     "before": 0,
+     "onset": 11402,
+     "mid": 11207,
+     "contrast": 11.62,
+     "late": 8360,
+     "ok": true
+    },
+    "3": {
+     "before": 0,
+     "onset": 23340,
+     "mid": 23369,
+     "contrast": 14.22,
+     "late": 23018,
+     "ok": true
+    },
+    "4": {
+     "before": 0,
+     "onset": 14174,
+     "mid": 13860,
+     "contrast": 10.47,
+     "late": 13947,
+     "ok": true
+    },
+    "5": {
+     "before": 0,
+     "onset": 21723,
+     "mid": 22305,
+     "contrast": 15.16,
+     "late": 21936,
+     "ok": true
+    },
+    "6": {
+     "before": 0,
+     "onset": 11808,
+     "mid": 11986,
+     "contrast": 14.07,
+     "late": 11978,
+     "ok": true
+    },
+    "7": {
+     "before": 0,
+     "onset": 18062,
+     "mid": 11053,
+     "contrast": 13.81,
+     "late": 8818,
+     "ok": true
+    },
+    "8": {
+     "before": 0,
+     "onset": 19574,
+     "mid": 19370,
+     "contrast": 14.26,
+     "late": 19058,
+     "ok": true
+    }
+   },
+   "samples": [
+    {
+     "cut": 1,
+     "kind": "before",
+     "t": 0.267,
+     "ink_px": 0
+    },
+    {
+     "cut": 1,
+     "kind": "onset",
+     "t": 0.333,
+     "ink_px": 18470
+    },
+    {
+     "cut": 1,
+     "kind": "mid",
+     "t": 3.1,
+     "ink_px": 18383,
+     "contrast": 12.1
+    },
+    {
+     "cut": 1,
+     "kind": "late",
+     "t": 5.8,
+     "ink_px": 9852
+    },
+    {
+     "cut": 2,
+     "kind": "before",
+     "t": 6.767,
+     "ink_px": 0
+    },
+    {
+     "cut": 2,
+     "kind": "onset",
+     "t": 6.833,
+     "ink_px": 11402
+    },
+    {
+     "cut": 2,
+     "kind": "mid",
+     "t": 9.833,
+     "ink_px": 11207,
+     "contrast": 11.62
+    },
+    {
+     "cut": 2,
+     "kind": "late",
+     "t": 12.767,
+     "ink_px": 8360
+    },
+    {
+     "cut": 3,
+     "kind": "before",
+     "t": 14.267,
+     "ink_px": 0
+    },
+    {
+     "cut": 3,
+     "kind": "onset",
+     "t": 14.333,
+     "ink_px": 23340
+    },
+    {
+     "cut": 3,
+     "kind": "mid",
+     "t": 16.8,
+     "ink_px": 23369,
+     "contrast": 14.22
+    },
+    {
+     "cut": 3,
+     "kind": "late",
+     "t": 19.2,
+     "ink_px": 23018
+    },
+    {
+     "cut": 4,
+     "kind": "before",
+     "t": 21.167,
+     "ink_px": 0
+    },
+    {
+     "cut": 4,
+     "kind": "onset",
+     "t": 21.233,
+     "ink_px": 14174
+    },
+    {
+     "cut": 4,
+     "kind": "mid",
+     "t": 23.833,
+     "ink_px": 13860,
+     "contrast": 10.47
+    },
+    {
+     "cut": 4,
+     "kind": "late",
+     "t": 26.367,
+     "ink_px": 13947
+    },
+    {
+     "cut": 5,
+     "kind": "before",
+     "t": 28.067,
+     "ink_px": 0
+    },
+    {
+     "cut": 5,
+     "kind": "onset",
+     "t": 28.133,
+     "ink_px": 21723
+    },
+    {
+     "cut": 5,
+     "kind": "mid",
+     "t": 30.6,
+     "ink_px": 22305,
+     "contrast": 15.16
+    },
+    {
+     "cut": 5,
+     "kind": "late",
+     "t": 33.033,
+     "ink_px": 21936
+    },
+    {
+     "cut": 6,
+     "kind": "before",
+     "t": 35.0,
+     "ink_px": 0
+    },
+    {
+     "cut": 6,
+     "kind": "onset",
+     "t": 35.067,
+     "ink_px": 11808
+    },
+    {
+     "cut": 6,
+     "kind": "mid",
+     "t": 37.767,
+     "ink_px": 11986,
+     "contrast": 14.07
+    },
+    {
+     "cut": 6,
+     "kind": "late",
+     "t": 40.4,
+     "ink_px": 11978
+    },
+    {
+     "cut": 7,
+     "kind": "before",
+     "t": 42.067,
+     "ink_px": 0
+    },
+    {
+     "cut": 7,
+     "kind": "onset",
+     "t": 42.133,
+     "ink_px": 18062
+    },
+    {
+     "cut": 7,
+     "kind": "mid",
+     "t": 44.733,
+     "ink_px": 11053,
+     "contrast": 13.81
+    },
+    {
+     "cut": 7,
+     "kind": "late",
+     "t": 47.233,
+     "ink_px": 8818
+    },
+    {
+     "cut": 8,
+     "kind": "before",
+     "t": 48.967,
+     "ink_px": 0
+    },
+    {
+     "cut": 8,
+     "kind": "onset",
+     "t": 49.033,
+     "ink_px": 19574
+    },
+    {
+     "cut": 8,
+     "kind": "mid",
+     "t": 51.433,
+     "ink_px": 19370,
+     "contrast": 14.26
+    },
+    {
+     "cut": 8,
+     "kind": "late",
+     "t": 53.767,
+     "ink_px": 19058
+    }
+   ]
+  },
+  "word_reveal": {
+   "words": 28,
+   "ok": 28,
+   "ratio": 1.0,
+   "per_word": [
+    {
+     "cut": 1,
+     "word": "SAMARIA",
+     "t": 0.3,
+     "gold": 5163
+    },
+    {
+     "cut": 1,
+     "word": "FALLS",
+     "t": 1.67,
+     "gold": 2959
+    },
+    {
+     "cut": 1,
+     "word": "722",
+     "t": 4.41,
+     "gold": 1929
+    },
+    {
+     "cut": 1,
+     "word": "BC",
+     "t": 5.78,
+     "gold": 1571
+    },
+    {
+     "cut": 2,
+     "word": "46",
+     "t": 6.8,
+     "gold": 1347
+    },
+    {
+     "cut": 2,
+     "word": "CITIES",
+     "t": 8.28,
+     "gold": 3658
+    },
+    {
+     "cut": 2,
+     "word": "701",
+     "t": 11.25,
+     "gold": 2015
+    },
+    {
+     "cut": 2,
+     "word": "BC",
+     "t": 12.73,
+     "gold": 1591
+    },
+    {
+     "cut": 3,
+     "word": "LACHISH:",
+     "t": 14.3,
+     "gold": 4880
+    },
+    {
+     "cut": 3,
+     "word": "THE",
+     "t": 14.95,
+     "gold": 2445
+    },
+    {
+     "cut": 3,
+     "word": "BREACH",
+     "t": 19.2,
+     "gold": 4949
+    },
+    {
+     "cut": 4,
+     "word": "ONE",
+     "t": 21.2,
+     "gold": 2689
+    },
+    {
+     "cut": 4,
+     "word": "CITY",
+     "t": 23.77,
+     "gold": 2382
+    },
+    {
+     "cut": 4,
+     "word": "LEFT",
+     "t": 23.85,
+     "gold": 2650
+    },
+    {
+     "cut": 5,
+     "word": "THE",
+     "t": 28.1,
+     "gold": 2385
+    },
+    {
+     "cut": 5,
+     "word": "LETTER,",
+     "t": 29.41,
+     "gold": 4222
+    },
+    {
+     "cut": 5,
+     "word": "OPENED",
+     "t": 33.01,
+     "gold": 5299
+    },
+    {
+     "cut": 6,
+     "word": "THAT",
+     "t": 35.03,
+     "gold": 2974
+    },
+    {
+     "cut": 6,
+     "word": "NIGHT",
+     "t": 35.29,
+     "gold": 3711
+    },
+    {
+     "cut": 7,
+     "word": "DAWN:",
+     "t": 42.1,
+     "gold": 3340
+    },
+    {
+     "cut": 7,
+     "word": "THE",
+     "t": 42.78,
+     "gold": 1999
+    },
+    {
+     "cut": 7,
+     "word": "CAMP",
+     "t": 42.9,
+     "gold": 2666
+    },
+    {
+     "cut": 7,
+     "word": "IS",
+     "t": 43.26,
+     "gold": 660
+    },
+    {
+     "cut": 7,
+     "word": "EMPTY",
+     "t": 43.43,
+     "gold": 3426
+    },
+    {
+     "cut": 8,
+     "word": "46",
+     "t": 49.0,
+     "gold": 1352
+    },
+    {
+     "cut": 8,
+     "word": "CITIES,",
+     "t": 50.58,
+     "gold": 3566
+    },
+    {
+     "cut": 8,
+     "word": "NO",
+     "t": 52.16,
+     "gold": 1886
+    },
+    {
+     "cut": 8,
+     "word": "FALL",
+     "t": 53.74,
+     "gold": 2220
+    }
+   ]
+  }
+ },
+ "crossings": {
+  "frames": 1653,
+  "count": 0,
+  "examples": []
+ },
+ "bottom": {
+  "render_frame_delta_max": 0,
+  "below_rects": 0,
+  "decoded": {
+   "samples": [
+    {
+     "t": 1.0,
+     "cut": 1,
+     "mean_abs": 1.773,
+     "max_abs": 45.0
+    },
+    {
+     "t": 8.5,
+     "cut": 2,
+     "mean_abs": 1.483,
+     "max_abs": 43.0
+    },
+    {
+     "t": 23.3,
+     "cut": 4,
+     "mean_abs": 1.45,
+     "max_abs": 31.0
+    },
+    {
+     "t": 36.7,
+     "cut": 6,
+     "mean_abs": 2.05,
+     "max_abs": 56.0
+    },
+    {
+     "t": 52.1,
+     "cut": 8,
+     "mean_abs": 1.742,
+     "max_abs": 45.0
+    }
+   ],
+   "band": [
+    1580.0,
+    1920
+   ],
+   "max_mean": 2.05
+  }
+ },
+ "stillness": {
+  "frames": 1653,
+  "min_diff": 0.0019,
+  "median_diff": 0.123,
+  "mean_diff": 0.57,
+  "freeze_frames": 0,
+  "static_frames": 0,
+  "max_static_run_s": 1.3,
+  "min_moved_pct": 0.1647,
+  "cut_boundary_diffs": [
+   1.9,
+   1.7,
+   1.83,
+   1.63,
+   2.13,
+   2.71,
+   2.26
+  ]
+ },
+ "audio": {
+  "lufs": -14.0,
+  "true_peak": -2.7,
+  "lra": 3.9
+ },
+ "render_mode": "map_only",
+ "map_only": {
+  "cuts": [
+   3,
+   5,
+   6
+  ],
+  "vignette_cuts_left": 0,
+  "room_backdrops_used": 0
+ },
+ "units": {
+  "base_h": 196.0,
+  "halo": "luma-adaptive",
+  "min_scale": 0.52,
+  "min_h_px": 102.0,
+  "min_h_pct": 5.31,
+  "min_luma_delta": 0.078,
+  "per_cut": {
+   "1": {
+    "h_px": 156.7,
+    "bg": 0.467,
+    "ink": 0.368,
+    "delta": 0.098
+   },
+   "2": {
+    "h_px": 137.3,
+    "bg": 0.517,
+    "ink": 0.369,
+    "delta": 0.148
+   },
+   "3": {
+    "h_px": 186.0,
+    "bg": 0.49,
+    "ink": 0.368,
+    "delta": 0.122
+   },
+   "4": {
+    "h_px": 146.7,
+    "bg": 0.548,
+    "ink": 0.369,
+    "delta": 0.179
+   },
+   "5": {
+    "h_px": 108.0,
+    "bg": 0.661,
+    "ink": 0.174,
+    "delta": 0.487
+   },
+   "6": {
+    "h_px": 102.0,
+    "bg": 0.29,
+    "ink": 0.368,
+    "delta": 0.078
+   },
+   "7": {
+    "h_px": 117.3,
+    "bg": 0.621,
+    "ink": 0.37,
+    "delta": 0.251
+   },
+   "8": {
+    "h_px": 108.0,
+    "bg": 0.512,
+    "ink": 0.37,
+    "delta": 0.142
+   }
+  },
+  "luma_by_cut": {
+   "1": [
+    0.467
+   ],
+   "2": [
+    0.517
+   ],
+   "3": [
+    0.49
+   ],
+   "4": [
+    0.548
+   ],
+   "5": [
+    0.661
+   ],
+   "6": [
+    0.29
+   ],
+   "7": [
+    0.621
+   ],
+   "8": [
+    0.512
+   ]
+  }
+ },
+ "beats": {
+  "per_cut": {
+   "1": 3,
+   "2": 3,
+   "3": 2,
+   "4": 3,
+   "5": 2,
+   "6": 4,
+   "7": 3,
+   "8": 3
+  },
+  "total": 23,
+  "min_gap": 0.5
+ },
+ "labels": {
+  "labels": 12,
+  "min_ratio": 15.36,
+  "ok": 12,
+  "items": [
+   {
+    "cut": 1,
+    "label": "NINEVEH",
+    "ratio": 15.49,
+    "t": 4.03
+   },
+   {
+    "cut": 1,
+    "label": "SAMARIA",
+    "ratio": 15.82,
+    "t": 4.03
+   },
+   {
+    "cut": 2,
+    "label": "LACHISH",
+    "ratio": 16.59,
+    "t": 10.77
+   },
+   {
+    "cut": 2,
+    "label": "JERUSALEM",
+    "ratio": 15.49,
+    "t": 10.77
+   },
+   {
+    "cut": 3,
+    "label": "LACHISH",
+    "ratio": 17.17,
+    "t": 17.67
+   },
+   {
+    "cut": 4,
+    "label": "JERUSALEM",
+    "ratio": 16.88,
+    "t": 24.57
+   },
+   {
+    "cut": 5,
+    "label": "JERUSALEM",
+    "ratio": 15.36,
+    "t": 31.53
+   },
+   {
+    "cut": 6,
+    "label": "JERUSALEM",
+    "ratio": 16.75,
+    "t": 38.53
+   },
+   {
+    "cut": 7,
+    "label": "JERUSALEM",
+    "ratio": 16.75,
+    "t": 45.47
+   },
+   {
+    "cut": 7,
+    "label": "NINEVEH",
+    "ratio": 15.77,
+    "t": 45.47
+   },
+   {
+    "cut": 8,
+    "label": "NINEVEH",
+    "ratio": 15.96,
+    "t": 52.43
+   },
+   {
+    "cut": 8,
+    "label": "JERUSALEM",
+    "ratio": 16.13,
+    "t": 52.43
+   }
+  ]
+ },
+ "sfx_alignment": {
+  "max_lag": 0.0,
+  "count": 12
+ },
+ "transitions": {
+  "seconds": 0.34,
+  "cuts": 7
+ },
+ "elapsed_s": 214.8,
+ "gates": {
+  "gates": [
+   {
+    "gate": "정지(동일) 프레임",
+    "value": 0,
+    "target": "0",
+    "pass_": true,
+    "note": "연속 디코드 프레임 완전 중복 0 (등속 크리프 + 필름 그레인)"
+   },
+   {
+    "gate": "최장 정체 구간",
+    "value": "1.30s",
+    "target": "≤ 2.0s",
+    "pass_": true,
+    "note": "2 % 미만 변화 구간 — 비트·자막 단어가 그 안에 화면을 바꾼다"
+   },
+   {
+    "gate": "컷 경계 카메라 점프",
+    "value": "max 2.71 (Δ중앙값 0.123 × 22.03)",
+    "target": "디졸브로 흘러 단일 프레임 스파이크 없음",
+    "pass_": true,
+    "note": "전환 0.34s 크로스디졸브 + 줌 스루 · 경계 프레임 차이 최대 2.71"
+   },
+   {
+    "gate": "자막 폰트 크기",
+    "value": "59px",
+    "target": "≥ 56px",
+    "pass_": true,
+    "note": ""
+   },
+   {
+    "gate": "자막 단어/구문",
+    "value": "4 단어 최대 (구문 11개)",
+    "target": "3~5 단어",
+    "pass_": true,
+    "note": "낭독 쉼에서 끊은 구문 단위로 교체"
+   },
+   {
+    "gate": "자막 대비비",
+    "value": "10.5:1",
+    "target": "≥ 7.0:1",
+    "pass_": true,
+    "note": "알약 배경 위 잉크 실측(WCAG)"
+   },
+   {
+    "gate": "자막 y≥1580 침범",
+    "value": "0건",
+    "target": "0",
+    "pass_": true,
+    "note": ""
+   },
+   {
+    "gate": "자막 싱크 오차",
+    "value": "0 프레임",
+    "target": "0 프레임",
+    "pass_": true,
+    "note": "낭독 시작 프레임 = 자막 점등 프레임"
+   },
+   {
+    "gate": "단어 금빛 점등",
+    "value": "28/28",
+    "target": "전 단어",
+    "pass_": true,
+    "note": ""
+   },
+   {
+    "gate": "유닛 최소 표시 높이",
+    "value": "102.0px (5.3% H)",
+    "target": "≥ 96px (5% H)",
+    "pass_": true,
+    "note": ""
+   },
+   {
+    "gate": "유닛·배경 luma 분리",
+    "value": "Δ 0.078",
+    "target": "≥ 0.04 (분리 막 적용 후)",
+    "pass_": true,
+    "note": "밝은 지형 = 먹 그림자 · 어두운 지형 = 금빛 림"
+   },
+   {
+    "gate": "유닛·라벨·자막 교차",
+    "value": "0건",
+    "target": "0",
+    "pass_": true,
+    "note": ""
+   },
+   {
+    "gate": "밤/새벽 바다·지형 분리",
+    "value": "Δluma 0.122",
+    "target": "≥ 0.03",
+    "pass_": true,
+    "note": "해안선 달빛 림 + 물/땅 다른 틴트"
+   },
+   {
+    "gate": "하이라이트 클리핑",
+    "value": "0.04%",
+    "target": "≤ 0.5%",
+    "pass_": true,
+    "note": ""
+   },
+   {
+    "gate": "섀도 클리핑",
+    "value": "0.22%",
+    "target": "≤ 1%",
+    "pass_": true,
+    "note": ""
+   },
+   {
+    "gate": "라우드니스",
+    "value": "-14.00 LUFS",
+    "target": "−14.0 LUFS (±0.1)",
+    "pass_": true,
+    "note": ""
+   },
+   {
+    "gate": "트루피크",
+    "value": "-2.7 dBTP",
+    "target": "≤ −1.0 dBTP",
+    "pass_": true,
+    "note": ""
+   },
+   {
+    "gate": "SFX·사건 정합",
+    "value": "12건 lag 0.0s",
+    "target": "0 s",
+    "pass_": true,
+    "note": "화면 사건 시각에 SFX 트리거"
+   },
+   {
+    "gate": "100% 순수 지도",
+    "value": "컷인 배경 0개",
+    "target": "0",
+    "pass_": true,
+    "note": "컷인 3곳 → 지도 클로즈업"
+   }
+  ],
+  "passed": 19,
+  "total": 19,
+  "all_pass": true
+ }
+}

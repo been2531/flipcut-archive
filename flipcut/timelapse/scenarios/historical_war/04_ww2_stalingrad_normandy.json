@@ -1,0 +1,734 @@
+{
+ "schema": "flipcut-scenario/1.0",
+ "episode_id": "04_ww2_stalingrad_normandy",
+ "order": 4,
+ "playlist": "historical_war",
+ "channel": "@globeflipx",
+ "title_en": "STALINGRAD TO NORMANDY — TWO SUMS",
+ "title_ko": "스탈린그라드에서 노르망디까지 — 두 개의 셈",
+ "logline_ko": "한 도시에 50만, 하루에 15만 6천. 동부전선의 포위와 서부전선의 상륙, 두 숫자가 전쟁의 방향을 바꾼다.",
+ "hook_question_en": "Half a million men for one city. Then 156,000 on five beaches. Which number turned the war?",
+ "loop_bridge_en": "Stalingrad took half a million. Normandy put 156,000 ashore in a single day. So which number turned the war?",
+ "era_span": {
+  "start_year": 1942,
+  "end_year": 1945,
+  "label_en": "1942 – 1945",
+  "label_ko": "1942~1945",
+  "status": "attested",
+  "basis_ko": "스탈린그라드(1942.8.23)~독일 항복(1945.5)."
+ },
+ "duration_target_s": 37.5,
+ "audio_bed": "his_drum_113",
+ "sfx_palette": [
+  "his_cannon",
+  "his_alarm",
+  "his_radio_click"
+ ],
+ "preset": {
+  "file": "playlist_presets.json",
+  "key": "playlists.historical_war",
+  "rail_preset": "ww2",
+  "map_plate": "cold_slate_tactical",
+  "grading": "paint_mute(land 46/48/50, sea 26/32/38, sat 0.16)"
+ },
+ "rail": {
+  "start_year": 1942,
+  "end_year": 1945,
+  "tick_step_years": 1,
+  "label_format": "YYYY"
+ },
+ "fact_episodes": [
+  "ww2"
+ ],
+ "metadata": {
+  "youtube_title": "STALINGRAD TO NORMANDY — TWO SUMS",
+  "hashtags": [
+   "#history",
+   "#ww2",
+   "#stalingrad",
+   "#normandy",
+   "#dday",
+   "#easternfront",
+   "#documentary",
+   "#map"
+  ],
+  "playlist": "historical_war",
+  "pinned_sources_comment": "Sources (fact bank read 2026-11-23):\n• Wikipedia — Battle of Stalingrad — https://en.wikipedia.org/wiki/Battle_of_Stalingrad\n• Imperial War Museums — What You Need To Know About The Battle Of Stalingrad — https://www.iwm.org.uk/history/second-world-war/eastern-front/what-you-need-to-know-about-the-battle-of-stalingrad\n• The National WWII Museum — Fact Sheet: The D-Day Invasion at Normandy – June 6, 1944 — https://www.nationalww2museum.org/sites/default/files/2017-07/normandy-dday-invasion-fact-sheet.pdf\n• UK Government / Royal Military Academy Sandhurst (Dr Stephen Hart) — The D-Day Landings Northern France 6 June 1944 — https://assets.publishing.service.gov.uk/media/5a78d775ed915d07d35b2d91/ww2_dday.pdf\nBorders: Cliopatria v0.21 (Seshat) CC BY 4.0 · Courtesy: Natural Earth · Satellite: NASA Blue Marble · AI voice (when narrated)"
+ },
+ "cuts": [
+  {
+   "n": 1,
+   "title": "FIVE MONTHS FOR ONE NAME",
+   "title_ko": "한 이름에 다섯 달",
+   "year_label": "23 AUG 1942",
+   "year_num": 1942,
+   "year_status": "consensus",
+   "narration_1line": "23 August 1942: the German Sixth Army reaches the Volga at Stalingrad. The fighting lasts five months.",
+   "narration_1line_ko": "1942년 8월 23일, 독일 6군이 스탈린그라드에서 볼가강에 닿습니다. 전투는 다섯 달 이어집니다.",
+   "subtitle_1line": "STALINGRAD — FIVE MONTHS",
+   "subtitle_1line_ko": "스탈린그라드 — 다섯 달",
+   "zoom": "close",
+   "empire_or_route": {
+    "kind": "territory",
+    "id": null,
+    "places": [
+     "stalingrad"
+    ],
+    "territory_keys": [
+     "Nazi Germany",
+     "Union of Soviet Socialist Republics"
+    ],
+    "label_en": "THE VOLGA",
+    "label_ko": "볼가강"
+   },
+   "pins": [
+    {
+     "ref": "place:stalingrad",
+     "coords": [
+      44.517,
+      48.7
+     ],
+     "label_en": "STALINGRAD",
+     "role": "target",
+     "label_side": "right"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_ww2_tank_docu",
+     "anchor_ref": "place:stalingrad",
+     "coords": [
+      44.517,
+      48.7
+     ],
+     "offset": [
+      -0.7,
+      -0.4
+     ],
+     "h": 0.95,
+     "era": "worldwar",
+     "category": "military"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 8,
+    "window": {
+     "lon0": 42.817,
+     "lon1": 46.217,
+     "top_lat": 50.655,
+     "bottom_lat": 46.666,
+     "aspect": "9:16"
+    },
+    "motion": "push_in",
+    "note_ko": "볼가 서안 도시. 강을 등진 방어."
+   },
+   "geo_refs": {
+    "places": [
+     "stalingrad"
+    ],
+    "chokepoints": [],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": [],
+    "cliopatria": {
+     "year": 1942,
+     "snapshot": null,
+     "polities": [
+      "Nazi Germany",
+      "Union of Soviet Socialist Republics"
+     ]
+    }
+   },
+   "fact_refs": [
+    "w2.stalingrad_span"
+   ],
+   "data_refs": [],
+   "year_rail": "land",
+   "seconds": 5.5
+  },
+  {
+   "n": 2,
+   "title": "500,000 GERMAN LOSSES",
+   "title_ko": "독일 50만 손실",
+   "year_label": "1942–43",
+   "year_num": 1943,
+   "year_status": "consensus",
+   "narration_1line": "Germany loses 500,000 men there — dead, missing and captured together.",
+   "narration_1line_ko": "독일군은 그곳에서 50만을 잃습니다. 사망·실종·포로를 모두 합한 수입니다.",
+   "subtitle_1line": "500,000 GERMAN LOSSES",
+   "subtitle_1line_ko": "독일 50만 손실",
+   "zoom": "close",
+   "empire_or_route": {
+    "kind": "territory",
+    "id": null,
+    "places": [
+     "stalingrad"
+    ],
+    "territory_keys": [
+     "Nazi Germany",
+     "Union of Soviet Socialist Republics"
+    ],
+    "label_en": "LOSSES",
+    "label_ko": "손실"
+   },
+   "pins": [
+    {
+     "ref": "place:stalingrad",
+     "coords": [
+      44.517,
+      48.7
+     ],
+     "label_en": "STALINGRAD",
+     "role": "target",
+     "label_side": "right"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_ww2_tank_docu",
+     "anchor_ref": "place:stalingrad",
+     "coords": [
+      44.517,
+      48.7
+     ],
+     "offset": [
+      0.6,
+      -0.35
+     ],
+     "h": 0.9,
+     "era": "worldwar",
+     "category": "military"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 8,
+    "window": {
+     "lon0": 42.817,
+     "lon1": 46.217,
+     "top_lat": 50.655,
+     "bottom_lat": 46.666,
+     "aspect": "9:16"
+    },
+    "motion": "hold",
+    "note_ko": "'50만 전사'가 아니다. 손실 전체 집계."
+   },
+   "geo_refs": {
+    "places": [
+     "stalingrad"
+    ],
+    "chokepoints": [],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": [],
+    "cliopatria": {
+     "year": 1943,
+     "snapshot": null,
+     "polities": [
+      "Nazi Germany",
+      "Union of Soviet Socialist Republics"
+     ]
+    }
+   },
+   "fact_refs": [
+    "w2.stalingrad_losses"
+   ],
+   "data_refs": [],
+   "year_rail": "land",
+   "seconds": 5.0
+  },
+  {
+   "n": 3,
+   "title": "91,000 TAKEN PRISONER",
+   "title_ko": "포로 9만 1천",
+   "year_label": "2 FEB 1943",
+   "year_num": 1943,
+   "year_status": "consensus",
+   "narration_1line": "Ninety-one thousand surrender, including twenty-two generals. The end comes on 2 February 1943.",
+   "narration_1line_ko": "9만 1천 명이 항복하고, 그 안에 장성 22명이 있습니다. 끝은 1943년 2월 2일입니다.",
+   "subtitle_1line": "91,000 TAKEN PRISONER",
+   "subtitle_1line_ko": "포로 9만 1천",
+   "zoom": "close",
+   "empire_or_route": {
+    "kind": "territory",
+    "id": null,
+    "places": [
+     "stalingrad"
+    ],
+    "territory_keys": [
+     "Nazi Germany",
+     "Union of Soviet Socialist Republics"
+    ],
+    "label_en": "THE POCKET",
+    "label_ko": "포위"
+   },
+   "pins": [
+    {
+     "ref": "place:stalingrad",
+     "coords": [
+      44.517,
+      48.7
+     ],
+     "label_en": "STALINGRAD",
+     "role": "target",
+     "label_side": "right"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_ww2_infantry_docu",
+     "anchor_ref": "place:stalingrad",
+     "coords": [
+      44.517,
+      48.7
+     ],
+     "offset": [
+      -0.58,
+      -0.4
+     ],
+     "h": 0.95,
+     "era": "worldwar",
+     "category": "military"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 8,
+    "window": {
+     "lon0": 42.817,
+     "lon1": 46.217,
+     "top_lat": 50.655,
+     "bottom_lat": 46.666,
+     "aspect": "9:16"
+    },
+    "motion": "hold",
+    "note_ko": "포로 수와 손실 총계를 섞지 않는다."
+   },
+   "geo_refs": {
+    "places": [
+     "stalingrad"
+    ],
+    "chokepoints": [],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": [],
+    "cliopatria": {
+     "year": 1943,
+     "snapshot": null,
+     "polities": [
+      "Nazi Germany",
+      "Union of Soviet Socialist Republics"
+     ]
+    }
+   },
+   "fact_refs": [
+    "w2.stalingrad_losses"
+   ],
+   "data_refs": [],
+   "year_rail": "land",
+   "seconds": 4.5
+  },
+  {
+   "n": 4,
+   "title": "D-DAY — 156,000 ON FIVE BEACHES",
+   "title_ko": "D-Day — 다섯 해변에 15만6천",
+   "year_label": "6 JUN 1944",
+   "year_num": 1944,
+   "year_status": "attested",
+   "narration_1line": "6 June 1944. 156,000 men land on five beaches in Normandy, carried by 5,000 to 6,939 ships and 11,000 aircraft.",
+   "narration_1line_ko": "1944년 6월 6일, 15만 6천 명이 노르망디 다섯 해변에 올랐습니다. 배 5,000~6,939척, 항공기 1만 1천 기.",
+   "subtitle_1line": "D-DAY — 156,000 ON FIVE BEACHES",
+   "subtitle_1line_ko": "D-Day — 15만6천, 다섯 해변",
+   "zoom": "close",
+   "empire_or_route": {
+    "kind": "territory",
+    "id": null,
+    "places": [
+     "omaha_beach",
+     "caen"
+    ],
+    "territory_keys": [
+     "Nazi Germany",
+     "United States of America",
+     "Kingdom of Great Britain"
+    ],
+    "label_en": "NORMANDY",
+    "label_ko": "노르망디"
+   },
+   "pins": [
+    {
+     "ref": "place:omaha_beach",
+     "coords": [
+      -0.871,
+      49.369
+     ],
+     "label_en": "OMAHA",
+     "role": "target",
+     "label_side": "right"
+    },
+    {
+     "ref": "place:caen",
+     "coords": [
+      -0.36356,
+      49.18134
+     ],
+     "label_en": "CAEN",
+     "role": "marker",
+     "label_side": "left"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_landing_craft_docu",
+     "anchor_ref": "place:omaha_beach",
+     "coords": [
+      -0.871,
+      49.369
+     ],
+     "offset": [
+      0.68,
+      -0.22
+     ],
+     "h": 0.95,
+     "era": "worldwar",
+     "category": "naval"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 8,
+    "window": {
+     "lon0": -2.317,
+     "lon1": 1.083,
+     "top_lat": 51.208,
+     "bottom_lat": 47.264,
+     "aspect": "9:16"
+    },
+    "motion": "push_in",
+    "note_ko": "오마하 해변과 캉. 1944년 상륙정(히긴스 보트, unit_landing_craft_docu)을 해변에 얹었다."
+   },
+   "geo_refs": {
+    "places": [
+     "omaha_beach",
+     "caen"
+    ],
+    "chokepoints": [],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": [],
+    "cliopatria": {
+     "year": 1944,
+     "snapshot": null,
+     "polities": [
+      "Nazi Germany",
+      "United States of America",
+      "Kingdom of Great Britain"
+     ]
+    }
+   },
+   "fact_refs": [
+    "w2.normandy_forces"
+   ],
+   "data_refs": [],
+   "year_rail": "land",
+   "seconds": 6.0
+  },
+  {
+   "n": 5,
+   "title": "10,000 CASUALTIES, NOT DEATHS",
+   "title_ko": "1만은 사상자, 사망자가 아니다",
+   "year_label": "6 JUN 1944",
+   "year_num": 1944,
+   "year_status": "attested",
+   "narration_1line": "Allied casualties on the first day are about 10,000. American dead are 1,465 — the 6,603 are casualties, not deaths.",
+   "narration_1line_ko": "첫날 연합군 사상자는 약 1만 명입니다. 미군 전사는 1,465명이고, 6,603은 사상자입니다.",
+   "subtitle_1line": "10,000 CASUALTIES, NOT DEATHS",
+   "subtitle_1line_ko": "1만은 사상자",
+   "zoom": "close",
+   "empire_or_route": {
+    "kind": "territory",
+    "id": null,
+    "places": [
+     "omaha_beach"
+    ],
+    "territory_keys": [
+     "Nazi Germany",
+     "United States of America",
+     "Kingdom of Great Britain"
+    ],
+    "label_en": "THE FIRST DAY",
+    "label_ko": "첫날"
+   },
+   "pins": [
+    {
+     "ref": "place:omaha_beach",
+     "coords": [
+      -0.871,
+      49.369
+     ],
+     "label_en": "OMAHA",
+     "role": "target",
+     "label_side": "right"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_ww2_bomber_docu",
+     "anchor_ref": "place:omaha_beach",
+     "coords": [
+      -0.871,
+      49.369
+     ],
+     "offset": [
+      0.55,
+      0.3
+     ],
+     "h": 0.8,
+     "era": "worldwar",
+     "category": "air"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 8,
+    "window": {
+     "lon0": -2.571,
+     "lon1": 0.829,
+     "top_lat": 51.298,
+     "bottom_lat": 47.361,
+     "aspect": "9:16"
+    },
+    "motion": "hold",
+    "note_ko": "사상자와 전사를 혼동하지 않게 두 수치를 함께."
+   },
+   "geo_refs": {
+    "places": [
+     "omaha_beach"
+    ],
+    "chokepoints": [],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": [],
+    "cliopatria": {
+     "year": 1944,
+     "snapshot": null,
+     "polities": [
+      "Nazi Germany",
+      "United States of America",
+      "Kingdom of Great Britain"
+     ]
+    }
+   },
+   "fact_refs": [
+    "w2.normandy_losses"
+   ],
+   "data_refs": [],
+   "year_rail": "land",
+   "seconds": 5.5
+  },
+  {
+   "n": 6,
+   "title": "TWO FRONTS, TWO SUMS",
+   "title_ko": "두 전선, 두 개의 셈",
+   "year_label": "1942 / 1944",
+   "year_num": 1944,
+   "year_status": "consensus",
+   "narration_1line": "One front was broken by encirclement, the other opened by landing craft. Half a million lost, and 156,000 landed in a day.",
+   "narration_1line_ko": "한 전선은 포위로 무너졌고, 다른 전선은 상륙정으로 열렸습니다. 50만을 잃고, 하루에 15만 6천이 올랐습니다.",
+   "subtitle_1line": "TWO FRONTS, TWO SUMS",
+   "subtitle_1line_ko": "두 전선, 두 개의 셈",
+   "zoom": "wide",
+   "empire_or_route": {
+    "kind": "territory",
+    "id": null,
+    "places": [
+     "stalingrad",
+     "omaha_beach"
+    ],
+    "territory_keys": [
+     "Nazi Germany",
+     "Union of Soviet Socialist Republics",
+     "United States of America"
+    ],
+    "label_en": "EAST -> WEST",
+    "label_ko": "동부 → 서부"
+   },
+   "pins": [
+    {
+     "ref": "place:stalingrad",
+     "coords": [
+      44.517,
+      48.7
+     ],
+     "label_en": "STALINGRAD",
+     "role": "marker",
+     "label_side": "right"
+    },
+    {
+     "ref": "place:omaha_beach",
+     "coords": [
+      -0.871,
+      49.369
+     ],
+     "label_en": "NORMANDY",
+     "role": "target",
+     "label_side": "left"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_ww2_tank_docu",
+     "anchor_ref": "place:stalingrad",
+     "coords": [
+      44.517,
+      48.7
+     ],
+     "offset": [
+      -0.6,
+      -0.35
+     ],
+     "h": 0.85,
+     "era": "worldwar",
+     "category": "military"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 6,
+    "window": {
+     "lon0": -7.225,
+     "lon1": 50.871,
+     "top_lat": 72.752,
+     "bottom_lat": 4.775,
+     "aspect": "9:16"
+    },
+    "motion": "pan_west",
+    "note_ko": "루프 착지 컷. 유럽 전체 폭(45° 경도)을 한 화면에."
+   },
+   "geo_refs": {
+    "places": [
+     "stalingrad",
+     "omaha_beach"
+    ],
+    "chokepoints": [],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": [],
+    "cliopatria": {
+     "year": 1944,
+     "snapshot": null,
+     "polities": [
+      "Nazi Germany",
+      "Union of Soviet Socialist Republics",
+      "United States of America"
+     ]
+    }
+   },
+   "fact_refs": [
+    "w2.stalingrad_losses",
+    "w2.normandy_forces"
+   ],
+   "data_refs": [],
+   "year_rail": "land",
+   "seconds": 6.5
+  },
+  {
+   "n": 7,
+   "title": "1945 — BERLIN",
+   "title_ko": "1945 — 베를린",
+   "year_label": "MAY 1945",
+   "year_num": 1945,
+   "year_status": "attested",
+   "narration_1line": "By May 1945 the same armies meet in Berlin, and the war in Europe is over.",
+   "narration_1line_ko": "1945년 5월, 같은 군대들이 베를린에서 만나고 유럽의 전쟁이 끝납니다.",
+   "subtitle_1line": "MAY 1945 — BERLIN",
+   "subtitle_1line_ko": "1945년 5월, 베를린",
+   "zoom": "close",
+   "empire_or_route": {
+    "kind": "territory",
+    "id": null,
+    "places": [
+     "berlin"
+    ],
+    "territory_keys": [
+     "Union of Soviet Socialist Republics",
+     "United States of America",
+     "Kingdom of Great Britain"
+    ],
+    "label_en": "THE END IN EUROPE",
+    "label_ko": "유럽 전쟁의 끝"
+   },
+   "pins": [
+    {
+     "ref": "place:berlin",
+     "coords": [
+      13.39513,
+      52.51739
+     ],
+     "label_en": "BERLIN",
+     "role": "target",
+     "label_side": "right"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_ww2_tank_docu",
+     "anchor_ref": "place:berlin",
+     "coords": [
+      13.39513,
+      52.51739
+     ],
+     "offset": [
+      0.55,
+      -0.35
+     ],
+     "h": 0.9,
+     "era": "worldwar",
+     "category": "military"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 8,
+    "window": {
+     "lon0": 11.695,
+     "lon1": 15.095,
+     "top_lat": 54.318,
+     "bottom_lat": 50.64,
+     "aspect": "9:16"
+    },
+    "motion": "hold",
+    "note_ko": "숫자 없는 연대 컷. 팩트 뱅크에 베를린 수치가 없어 fact_refs를 비웠다(연도만)."
+   },
+   "geo_refs": {
+    "places": [
+     "berlin"
+    ],
+    "chokepoints": [],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": [],
+    "cliopatria": {
+     "year": 1945,
+     "snapshot": 1945,
+     "polities": [
+      "Union of Soviet Socialist Republics",
+      "United States of America",
+      "Kingdom of Great Britain"
+     ]
+    }
+   },
+   "fact_refs": [],
+   "data_refs": [],
+   "year_rail": "land",
+   "seconds": 4.5
+  }
+ ],
+ "qc_notes_ko": "2026-11-23에 2차대전 보병(unit_ww2_infantry_docu)과 1944년 상륙정(unit_landing_craft_docu)을 만들어 포로 행렬과 D-Day 컷을 채웠다 — 이전에는 현대 LCAC 실루엣으로 대신해 시대가 틀렸다. 보병 스프라이트는 야전 회색 외투라 독일군으로 읽히므로 노르망디 연합군 쪽에는 쓰지 않고, 스탈린그라드 항복·포로 컷에만 배치했다. 1945년 베를린 컷은 숫자 없이 연대만 쓰고 fact_refs를 비웠다(unreferenced_cuts 참조).",
+ "unreferenced_cuts": [
+  7
+ ],
+ "unitless_cuts": [],
+ "attribution": "Borders: Cliopatria v0.21 (Seshat) CC BY 4.0 · Courtesy: Natural Earth · Satellite: NASA Blue Marble · AI voice (when narrated)"
+}

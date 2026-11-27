@@ -1,0 +1,36 @@
+{
+ "aud_darien": {
+  "dur_s": 60.29,
+  "loudness": {
+   "floor_db": -42.6,
+   "mean_db": -25.5,
+   "p5_db": -42.6,
+   "p95_db": -12.5
+  },
+  "n_silence_runs": 19,
+  "onsets_per_s": null
+ },
+ "aud_uk": {
+  "dur_s": 83.55,
+  "loudness": {
+   "floor_db": -45.9,
+   "mean_db": -26.2,
+   "p5_db": -45.9,
+   "p95_db": -11.8
+  },
+  "n_silence_runs": 30,
+  "onsets_per_s": null
+ },
+ "darien_whisper": {
+  "dur_s": 60.29,
+  "overall_wpm": 0.0,
+  "segments": 13,
+  "words": 0
+ },
+ "uk_whisper2": {
+  "dur_s": 83.55,
+  "overall_wpm": 0.0,
+  "segments": 25,
+  "words": 0
+ }
+}

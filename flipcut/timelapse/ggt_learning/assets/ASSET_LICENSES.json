@@ -1,0 +1,39 @@
+{
+  "schema": "flipcut.ggt_assets/1.0",
+  "source_repo": "been2531/flipcut-archive@main",
+  "source_dir": "next6/eng_test/geo_template/assets/hero_lib",
+  "assets": {
+    "container_neopanamax_photoreal_3d.png": {
+      "category": "ship_container",
+      "dimensions": [1222, 261],
+      "orientation": "top_down_90deg_bow_+X",
+      "license": "In-house generated asset (Grok Bot GenerateImage + hero_key.py matte, been2531/flipcut-archive)",
+      "commercial_ok": true,
+      "status": "usable_as_is"
+    },
+    "tanker_vlcc_photoreal_3d.png": {
+      "category": "ship_tanker",
+      "dimensions": [1223, 264],
+      "orientation": "top_down_90deg_bow_+X",
+      "license": "In-house generated asset (Grok Bot GenerateImage + hero_key.py matte, been2531/flipcut-archive)",
+      "commercial_ok": true,
+      "status": "usable_as_is"
+    },
+    "wake_photoreal_matte.png": {
+      "category": "ship_wake",
+      "dimensions": [1280, 720],
+      "orientation": "top_down_90deg_apex_+X",
+      "license": "In-house generated asset (Grok Bot GenerateImage + hero_key.py matte, approved t684u)",
+      "commercial_ok": true,
+      "status": "usable_as_is"
+    },
+    "ocean_photo_seamless.jpg": {
+      "category": "ocean_texture",
+      "dimensions": [1024, 1024],
+      "orientation": "top_down_seamless",
+      "license": "In-house generated asset (Grok Bot GenerateImage, approved t684u)",
+      "commercial_ok": true,
+      "status": "usable_as_is"
+    }
+  }
+}

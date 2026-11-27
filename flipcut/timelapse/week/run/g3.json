@@ -1,0 +1,141 @@
+{
+ "key": "g3",
+ "title": "Ottoman Empire 1700–1923",
+ "file": "fx_week_g3_ottoman",
+ "total": 48.66,
+ "acts": [
+  {
+   "i": 0,
+   "year": 1700,
+   "sub": null,
+   "kicker": "AT ITS HEIGHT",
+   "cap": "Budapest to the Red Sea",
+   "src": "BORDERS: HISTORICAL-BASEMAPS (1700) · NATURAL EARTH 10M",
+   "t0": 0.0,
+   "t1": 6.28
+  },
+  {
+   "i": 1,
+   "year": 1800,
+   "sub": null,
+   "kicker": "THE FIRST LOSSES",
+   "cap": "Crimea and the Black Sea coast",
+   "src": "BORDERS: HISTORICAL-BASEMAPS (1800) · NATURAL EARTH 10M",
+   "t0": 9.28,
+   "t1": 14.48
+  },
+  {
+   "i": 2,
+   "year": 1886,
+   "sub": null,
+   "kicker": "THE BALKANS GO",
+   "cap": "Serbia, Romania, Bulgaria",
+   "src": "BORDERS: CShapes 2.0 (1886) · NATURAL EARTH 10M",
+   "t0": 17.48,
+   "t1": 22.72
+  },
+  {
+   "i": 3,
+   "year": 1913,
+   "sub": null,
+   "kicker": "EDIRNE",
+   "cap": "The last European war",
+   "src": "BORDERS: CShapes 2.0 (1913) · NATURAL EARTH 10M",
+   "t0": 25.72,
+   "t1": 32.22
+  },
+  {
+   "i": 4,
+   "year": 1920,
+   "sub": null,
+   "kicker": "SÈVRES",
+   "cap": "A rump in the middle of Anatolia",
+   "src": "BORDERS: CShapes 2.0 (1920) · NATURAL EARTH 10M",
+   "t0": 35.22,
+   "t1": 40.42
+  },
+  {
+   "i": 5,
+   "year": 1923,
+   "sub": null,
+   "kicker": "LAUSANNE",
+   "cap": "One republic; 21 countries behind it",
+   "src": "BORDERS: CShapes 2.0 (1923) · NATURAL EARTH 10M",
+   "t0": 43.02,
+   "t1": 48.66
+  }
+ ],
+ "trans": [
+  {
+   "t0": 6.28,
+   "t1": 9.28,
+   "a": 0,
+   "b": 1,
+   "kind": "twofront",
+   "a_year": 1700,
+   "b_year": 1800,
+   "p_max": 1.52,
+   "band": 0.5
+  },
+  {
+   "t0": 14.48,
+   "t1": 17.48,
+   "a": 1,
+   "b": 2,
+   "kind": "west",
+   "a_year": 1800,
+   "b_year": 1886,
+   "p_max": 1.62,
+   "band": 0.55
+  },
+  {
+   "t0": 22.72,
+   "t1": 25.72,
+   "a": 2,
+   "b": 3,
+   "kind": "west",
+   "a_year": 1886,
+   "b_year": 1913,
+   "p_max": 1.62,
+   "band": 0.55
+  },
+  {
+   "t0": 32.22,
+   "t1": 35.22,
+   "a": 3,
+   "b": 4,
+   "kind": "west",
+   "a_year": 1913,
+   "b_year": 1920,
+   "p_max": 1.62,
+   "band": 0.55
+  },
+  {
+   "t0": 40.42,
+   "t1": 43.02,
+   "a": 4,
+   "b": 5,
+   "kind": "cut",
+   "a_year": 1920,
+   "b_year": 1923,
+   "p_max": 1.62,
+   "band": 0.55
+  }
+ ],
+ "lines": [
+  "At its height this empire rings the Mediterranean: four point seven million square kilometres.",
+  "Then the map begins to peel: Crimea, then Greece, then Egypt.",
+  "The Balkans go at Berlin in 1878, and again in nineteen thirteen.",
+  "By 1914 the empire is a third of what it was, and joins the wrong side of a world war.",
+  "Sèvres leaves a rump in the middle of Anatolia, occupied from every side.",
+  "Lausanne gives Turkey the shape it has today. Everything else became other countries."
+ ],
+ "durs": [
+  5.234,
+  3.041,
+  4.187,
+  5.454,
+  3.806,
+  4.595
+ ]
+}

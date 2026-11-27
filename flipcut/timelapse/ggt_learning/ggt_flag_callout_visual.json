@@ -1,0 +1,42 @@
+{
+  "corpus": "first_16_preset_order",
+  "ref_dir": "/workspace/research/ggt_refs",
+  "videos": [
+    "mtXDt-TJht4", "mB1U5W8nwTg", "v-LJaB8y438", "o4-ZkUMD0eQ",
+    "O96MiXxXz6k", "yMplWGXdA3Q", "b-2lOYwi9q8", "6yqQ2N7Yy1Q",
+    "BmNSUb8HxCA", "-VWk5IDn3CA", "odfKkOyob24", "FmWxPKSGdms",
+    "DjhZuN0woDY", "oGrW_SVy-UI", "DOYcuJz1DJ4", "oTTBp0g4eXw"
+  ],
+  "method": "6-keyframe atlases plus 1080p stills; auto color-block detector over-fired and was not used for policy.",
+  "flags": {
+    "planted_3d_or_plate_flags_observed": false,
+    "flag_fill_on_country_polygon": "historical_war_identity_only (Korea t2: NK/SK flag-striped country fills)",
+    "flag_badge_plus_name": "historical_war_identity: rectangular flag immediately above a dark name plate, centered on the country; later circular alliance discs (Korea t64). Not used in modern_geo route/size/compare shorts.",
+    "modern_geo_route": "country names sit on or near the land (Gibraltar: large italic Spain/Morocco on color fills). No flag, no 3D tack."
+  },
+  "pins": {
+    "style": "simple red teardrop with white center at route points, not a 3D photo map-tack",
+    "example": "swim video t22",
+    "size_px_1080x1920": [53, 72],
+    "height_pct_h": 3.75,
+    "width_pct_w": 4.9
+  },
+  "fast_object_identification": {
+    "camera_zoom_to_area": true,
+    "magnified_inset_pip_for_map_sprites": false,
+    "photo_inset_for_real_world_context": "occasional (Hawaii); not a magnifier over a moving map sprite",
+    "short_name_tag_next_to_icon": true,
+    "implementation": "first appearance of a type: 1.0-1.5s short name tag + brief sprite scale pop; omit on repeats of the same type"
+  },
+  "wakes": {
+    "top_down_kelvin_v_on_ggt_map_ships": "not clearly observed",
+    "note": "Chile short uses a cinematic illustrated tall ship (side view), not a 90-degree Kelvin wake. Policy for our photoreal top-down ships: length scales with speed, fade when stopped, no tiled foam, apex at the stern."
+  },
+  "red_sea_v5_policy": {
+    "playlist": "modern_geo",
+    "flags": "omit entirely",
+    "country_name_pins": "omit 3D tacks; keep simple dots at key points (Suez, Bab el-Mandeb)",
+    "labels": "deterministic collision avoidance vs other labels and assets",
+    "callouts": "CONTAINER SHIP on first Asia-route appearance; GALAXY LEADER already names the tanker; cape container is a repeat so no tag; MISSILE and DRONE once each on the attack beat"
+  }
+}

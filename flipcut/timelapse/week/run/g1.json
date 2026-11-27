@@ -1,0 +1,141 @@
+{
+ "key": "g1",
+ "title": "Germany 1871–1990",
+ "file": "fx_week_g1_germany",
+ "total": 49.71,
+ "acts": [
+  {
+   "i": 0,
+   "year": 1871,
+   "sub": null,
+   "kicker": "ONE EMPIRE",
+   "cap": "39 states, one country",
+   "src": "BORDERS: CShapes 2.0 (1886) · NATURAL EARTH 10M",
+   "t0": 0.0,
+   "t1": 6.07
+  },
+  {
+   "i": 1,
+   "year": 1919,
+   "sub": null,
+   "kicker": "VERSAILLES",
+   "cap": "13% of it, gone",
+   "src": "BORDERS: CShapes 2.0 (1919) · NATURAL EARTH 10M",
+   "t0": 9.07,
+   "t1": 14.27
+  },
+  {
+   "i": 2,
+   "year": 1938,
+   "sub": null,
+   "kicker": "ANNEXED",
+   "cap": "Austria, then the Sudetenland",
+   "src": "BORDERS: CShapes 2.0 (1939) · NATURAL EARTH 10M",
+   "t0": 17.27,
+   "t1": 22.55
+  },
+  {
+   "i": 3,
+   "year": 1945,
+   "sub": null,
+   "kicker": "FOUR ARMIES",
+   "cap": "The east goes to Poland",
+   "src": "BORDERS: HISTORICAL-BASEMAPS (1945) · OCCUPATION ZONES",
+   "t0": 25.55,
+   "t1": 30.75
+  },
+  {
+   "i": 4,
+   "year": 1949,
+   "sub": null,
+   "kicker": "TWO GERMANYS",
+   "cap": "One line of wire",
+   "src": "BORDERS: CShapes 2.0 (1949) · NATURAL EARTH 10M",
+   "t0": 33.75,
+   "t1": 39.23
+  },
+  {
+   "i": 5,
+   "year": 1990,
+   "sub": null,
+   "kicker": "ONE AGAIN",
+   "cap": "24% smaller than 1871",
+   "src": "BORDERS: CShapes 2.0 (1990) · NATURAL EARTH 10M",
+   "t0": 42.23,
+   "t1": 49.71
+  }
+ ],
+ "trans": [
+  {
+   "t0": 6.07,
+   "t1": 9.07,
+   "a": 0,
+   "b": 1,
+   "kind": "west",
+   "a_year": 1871,
+   "b_year": 1919,
+   "p_max": 1.62,
+   "band": 0.55
+  },
+  {
+   "t0": 14.27,
+   "t1": 17.27,
+   "a": 1,
+   "b": 2,
+   "kind": "east",
+   "a_year": 1919,
+   "b_year": 1938,
+   "p_max": 1.62,
+   "band": 0.55
+  },
+  {
+   "t0": 22.55,
+   "t1": 25.55,
+   "a": 2,
+   "b": 3,
+   "kind": "south",
+   "a_year": 1938,
+   "b_year": 1945,
+   "p_max": 1.62,
+   "band": 0.55
+  },
+  {
+   "t0": 30.75,
+   "t1": 33.75,
+   "a": 3,
+   "b": 4,
+   "kind": "west",
+   "a_year": 1945,
+   "b_year": 1949,
+   "p_max": 1.62,
+   "band": 0.55
+  },
+  {
+   "t0": 39.23,
+   "t1": 42.23,
+   "a": 4,
+   "b": 5,
+   "kind": "east",
+   "a_year": 1949,
+   "b_year": 1990,
+   "p_max": 1.62,
+   "band": 0.55
+  }
+ ],
+ "lines": [
+  "Thirty-nine states, one empire. In 1871 Prussia takes the middle of Europe.",
+  "After Versailles the map takes it back: Alsace, Posen, a corridor to the sea.",
+  "In 1938 it grows again, swallowing Austria, then the Sudetenland.",
+  "Then it is cut apart. Four armies on German soil, and the east goes to Poland.",
+  "By 1949 there are two Germanys, facing each other across a line of wire.",
+  "In 1990, one country again — but four hundred kilometres further west than the one that started this story."
+ ],
+ "durs": [
+  5.017,
+  4.149,
+  4.229,
+  4.108,
+  4.426,
+  6.43
+ ]
+}

@@ -420,3 +420,25 @@ These sit on top of stage. They do not ride paths, seat hulls, or solve occlusio
 `fills[].ease` selects the cubic ramp (`FILL_RAMP`).
 
 
+
+## Cutout & straighten (`v2core/cutout_straighten.py`, 2026-11-20)
+
+고정 카메라 포맷 전용 장치. 앞 컷이 지도 위에 **그려 둔 선**을 떼어내 접시 위에서 일자로 펴서
+길이를 비교한다. 설계·게이트·실측은 `v2core/CUTOUT_STRAIGHTEN.md`.
+
+| 필드 | 위치 | 의미 |
+|---|---|---|
+| `cam_lock` | 최상위 | `true`면 `render_v2.frame`이 occlusion 리프레임을 끈다(컷 안 카메라 이동 0) |
+| `beat.cutout` | beat | 보드 하나. 없으면 그 컷은 평소대로 그려진다 |
+| `cutout.x0` | 0–1 또는 px | 모든 리본의 왼쪽 기준점(보드의 0). 행만 다르고 x는 같다 |
+| `cutout.px_per_km` | px/km | 보드 축척. 모든 리본이 이 값을 쓴다(비교가 성립하는 이유) |
+| `cutout.dim` | `[t0, t1, alpha]` | 떼어낸 뒤 지도를 덮는 어두운 베일(로컬 초) |
+| `cutout.diff` | `[짧은이름, 긴이름]` | 골드 차이 구간을 그릴 두 리본 |
+| `cutout.gap_label` | 문자열 | 차이 수치(`107 km`). `CUTOUT_BOARD`가 두 km의 차와 대조한다 |
+| `cutout.ribbons[]` | | `measure: [beat_id, text]`, `km`, `name`, `row`, `cam`, `from_map`, `fly_from_px`, `fly`, `pull`, `lift`, `label_t` |
+
+게이트: **`CUTOUT_BOARD`**(리본 ≥2, 길이 = km×px_per_km ±2 px, 좌단 x 동일, 축척 하나,
+그려진 금색 구간을 되읽어 차이와 대조, gap_label 값), **`CUTOUT_LABEL`**(보드 글자를 프레임 텍스트·캡션과
+겹침 감사에 합류). 단위 테스트: `v2core/tests/test_cutout_straighten.py`.
+
+고정 카메라 렌더: `python3 render_v2.py pipe <t0> <t1> <out.mp4> [audio] [qc.json]`.

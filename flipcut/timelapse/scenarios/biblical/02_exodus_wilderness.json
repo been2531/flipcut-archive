@@ -1,0 +1,567 @@
+{
+  "schema": "flipcut-scenario/1.0",
+  "episode_id": "02_exodus_wilderness",
+  "order": 2,
+  "playlist": "biblical",
+  "channel": "@globeflipx",
+  "title_en": "EXODUS — OUT OF EGYPT",
+  "title_ko": "출애굽 — 이집트에서 나오다",
+  "logline_ko": "430년 체류, 그날의 탈출. 경로는 본문에 남았고, 지도 위의 점들은 아직 확정되지 않았다.",
+  "era_span": {
+    "start_year": -1446,
+    "end_year": -1208,
+    "label_en": "1446 – 1208 BC",
+    "label_ko": "BC 1446~1208",
+    "status": "debated",
+    "basis_ko": "조기 연대(BC 1446, 1 Kgs 6:1의 480년 역산)와 후기 연대(BC 13세기, 라암셋 지명 근거)가 갈린다. 끝 연도는 메르넵타 석비의 BC 1208년."
+  },
+  "audio_bed": "bib_march_dust_96",
+  "sfx_palette": [
+    "bib_shofar",
+    "bib_crowd",
+    "bib_water_drop"
+  ],
+  "preset": {
+    "file": "playlist_presets.json",
+    "key": "playlists.biblical",
+    "rail_preset": "exodus_conquest",
+    "stage": "S2",
+    "plate": "bible_s2_z7",
+    "grading": "warm_sand_teal_satellite"
+  },
+  "fact_episodes": [
+    "exodus"
+  ],
+  "territories": [],
+  "routes": [
+    "exodus"
+  ],
+  "cuts": [
+    {
+      "n": 1,
+      "title": "THE STORE CITIES",
+      "title_ko": "국고성 두 개",
+      "year_label": "1446 BC",
+      "year_num": -1446,
+      "year_status": "debated",
+      "narration_1line": "The text names two store cities, Pithom and Rameses, and that name splits dates.",
+      "narration_1line_ko": "본문은 국고성 두 개를 이름으로 부릅니다. 비돔과 라암셋 — 그 이름이 연대를 둘로 가릅니다.",
+      "subtitle_1line": "PITHOM AND RAMESES — A NAME THAT DATES IT",
+      "subtitle_1line_ko": "비돔과 라암셋, 이름이 연대를 가른다",
+      "empire_or_route": {
+        "kind": "territory",
+        "id": null,
+        "places": [
+          "rameses",
+          "memphis"
+        ],
+        "territory_keys": [
+          "egypt_1400"
+        ],
+        "label_en": "EGYPT",
+        "label_ko": "이집트"
+      },
+      "pins": [
+        {
+          "place_key": "rameses",
+          "label_en": "RAMESES",
+          "role": "battle"
+        },
+        {
+          "place_key": "memphis",
+          "label_en": "MEMPHIS",
+          "role": "capital"
+        }
+      ],
+      "units": [
+        {
+          "asset_id": "unit_egypt_chariot_docu",
+          "place_key": "rameses",
+          "offset": [
+            0.85,
+            -0.55
+          ],
+          "h": 0.86
+        },
+        {
+          "asset_id": "unit_builders_docu",
+          "place_key": "rameses",
+          "offset": [
+            -0.7,
+            -0.62
+          ],
+          "h": 0.94
+        }
+      ],
+      "camera_mode": {
+        "plate": "bible_s2_z7",
+        "stage": "S2",
+        "window": {
+          "lon0": 25.611,
+          "lon1": 37.476,
+          "top_lat": 38.985
+        },
+        "motion": "push_in",
+        "note_ko": "삼각주 근경. 이집트 영토 워시는 egypt_1400(1400 BC 행)이라 1446·1250 어느 쪽과도 정확히 일치하지 않는다 — '제국의 판'으로만."
+      },
+      "fact_refs": [
+        "ex.430",
+        "ex.480_1446",
+        "ex.ramesses"
+      ],
+      "scripture_refs": [
+        "Exod 1:11",
+        "Exod 12:40-41",
+        "1 Kgs 6:1"
+      ],
+      "year_note_ko": "후기 연대설은 BC 1250년 무렵을 택한다. 화면에는 두 값을 나란히 둘 것."
+    },
+    {
+      "n": 2,
+      "title": "OUT OF RAMESES",
+      "title_ko": "라암셋을 떠나",
+      "year_label": "1446 BC",
+      "year_num": -1446,
+      "year_status": "debated",
+      "narration_1line": "Six hundred thousand men on foot leave Rameses, and the road turns south.",
+      "narration_1line_ko": "도보로 걷는 남자 60만 명이 라암셋을 떠나고, 길은 북이 아니라 남으로 꺾입니다.",
+      "subtitle_1line": "600,000 ON FOOT — THE ROAD TURNS SOUTH",
+      "subtitle_1line_ko": "도보 남자 60만, 남쪽으로",
+      "empire_or_route": {
+        "kind": "route",
+        "id": "exodus",
+        "places": [
+          "rameses",
+          "succoth_2",
+          "etham"
+        ],
+        "territory_keys": [],
+        "label_en": "RAMESES → SUCCOTH → ETHAM",
+        "label_ko": "라암셋 → 숙곳 → 에담"
+      },
+      "pins": [
+        {
+          "place_key": "rameses",
+          "label_en": "RAMESES",
+          "role": "origin"
+        },
+        {
+          "place_key": "succoth_2",
+          "label_en": "SUCCOTH",
+          "role": "arrival",
+          "candidate": true
+        },
+        {
+          "place_key": "etham",
+          "label_en": "ETHAM",
+          "role": "marker",
+          "candidate": true
+        }
+      ],
+      "units": [
+        {
+          "asset_id": "unit_exodus_docu",
+          "place_key": "succoth_2",
+          "offset": [
+            -0.55,
+            -0.45
+          ],
+          "h": 1.0
+        },
+        {
+          "asset_id": "unit_camel_caravan_docu",
+          "place_key": "etham",
+          "offset": [
+            0.6,
+            -0.5
+          ],
+          "h": 0.8
+        }
+      ],
+      "camera_mode": {
+        "plate": "bible_s2_z7",
+        "stage": "S2",
+        "window": {
+          "lon0": 26.034,
+          "lon1": 37.899,
+          "top_lat": 39.298
+        },
+        "motion": "pan_south",
+        "note_ko": "숙곳·에담 신뢰도 278·263 — 점선 경로와 후보 핀으로만."
+      },
+      "fact_refs": [
+        "ex.600k",
+        "ex.itinerary"
+      ],
+      "scripture_refs": [
+        "Exod 12:37",
+        "Exod 13:20"
+      ],
+      "year_note_ko": "인구 200만은 사료가 아니라 계산값. '기록된 숫자'와 구분할 것."
+    },
+    {
+      "n": 3,
+      "title": "THE SEA",
+      "title_ko": "바다 앞에서",
+      "year_label": "1446 BC",
+      "year_num": -1446,
+      "year_status": "debated",
+      "narration_1line": "Between Migdol and the sea, the wind opens a path through the water.",
+      "narration_1line_ko": "믹돌과 바다 사이, 바람이 물 가운데 길을 엽니다.",
+      "subtitle_1line": "THE SEA OPENS AT PI-HAHIROTH",
+      "subtitle_1line_ko": "비하히롯, 바다가 갈라지다",
+      "empire_or_route": {
+        "kind": "route",
+        "id": "exodus",
+        "places": [
+          "etham",
+          "pi_hahiroth",
+          "baal_zephon"
+        ],
+        "territory_keys": [],
+        "label_en": "ETHAM → PI-HAHIROTH",
+        "label_ko": "에담 → 비하히롯"
+      },
+      "pins": [
+        {
+          "place_key": "migdol_2",
+          "label_en": "MIGDOL",
+          "role": "marker",
+          "candidate": true
+        },
+        {
+          "place_key": "pi_hahiroth",
+          "label_en": "PI-HAHIROTH",
+          "role": "battle",
+          "candidate": true
+        },
+        {
+          "place_key": "baal_zephon",
+          "label_en": "BAAL-ZEPHON",
+          "role": "marker",
+          "candidate": true
+        }
+      ],
+      "units": [
+        {
+          "asset_id": "unit_exodus_docu",
+          "place_key": "pi_hahiroth",
+          "offset": [
+            -0.42,
+            0.3
+          ],
+          "h": 0.95
+        },
+        {
+          "asset_id": "unit_egypt_chariot_docu",
+          "place_key": "migdol_2",
+          "offset": [
+            0.55,
+            -0.4
+          ],
+          "h": 0.8
+        }
+      ],
+      "camera_mode": {
+        "plate": "bible_s2_z7",
+        "stage": "S2",
+        "window": {
+          "lon0": 26.4,
+          "lon1": 38.265,
+          "top_lat": 39.228
+        },
+        "motion": "hold",
+        "note_ko": "세 지점 신뢰도 64~217. '확정 핀' 금지 — 전부 후보·점선."
+      },
+      "fact_refs": [
+        "ex.itinerary"
+      ],
+      "scripture_refs": [
+        "Exod 14:2",
+        "Exod 14:21-22"
+      ],
+      "year_note_ko": "위치 미확정. 지도에 확정 표기 금지."
+    },
+    {
+      "n": 4,
+      "title": "BITTER WATER, THEN ELIM",
+      "title_ko": "쓴 물, 그리고 엘림",
+      "year_label": "1446 BC",
+      "year_num": -1446,
+      "year_status": "reconstructed",
+      "narration_1line": "Three days of bitter water end at Elim, twelve springs and seventy palms.",
+      "narration_1line_ko": "사흘 동안 쓴 물이 이어지고, 엘림에서 샘 열둘과 종려나무 일흔 그루를 만납니다.",
+      "subtitle_1line": "MARAH, THEN ELIM — TWELVE SPRINGS",
+      "subtitle_1line_ko": "마라를 지나 엘림의 샘 열둘로",
+      "empire_or_route": {
+        "kind": "route",
+        "id": "exodus",
+        "places": [
+          "marah",
+          "elim"
+        ],
+        "territory_keys": [],
+        "label_en": "MARAH → ELIM",
+        "label_ko": "마라 → 엘림"
+      },
+      "pins": [
+        {
+          "place_key": "marah",
+          "label_en": "MARAH",
+          "role": "marker",
+          "candidate": true
+        },
+        {
+          "place_key": "elim",
+          "label_en": "ELIM",
+          "role": "arrival",
+          "candidate": true
+        }
+      ],
+      "units": [
+        {
+          "asset_id": "unit_exodus_docu",
+          "place_key": "elim",
+          "offset": [
+            0.55,
+            -0.35
+          ],
+          "h": 0.85
+        }
+      ],
+      "camera_mode": {
+        "plate": "bible_s2_z7",
+        "stage": "S2",
+        "window": {
+          "lon0": 26.732,
+          "lon1": 38.597,
+          "top_lat": 38.493
+        },
+        "motion": "pan_south",
+        "note_ko": "수원지 후보지. 마라 라벨점은 32.39E 30.30N으로 계산돼 있어 좌표와 다르다 — 라벨점 사용."
+      },
+      "fact_refs": [
+        "ex.itinerary"
+      ],
+      "scripture_refs": [
+        "Exod 15:23-27"
+      ],
+      "year_note_ko": ""
+    },
+    {
+      "n": 5,
+      "title": "THE MOUNTAIN",
+      "title_ko": "그 산",
+      "year_label": "1446 BC",
+      "year_num": -1445,
+      "year_status": "debated",
+      "narration_1line": "Water comes from rock at Rephidim; then the camp reaches the mountain.",
+      "narration_1line_ko": "르비딤에서 바위가 물을 내고, 그다음 진영은 아무도 확정하지 못한 산에 이릅니다.",
+      "subtitle_1line": "A MOUNTAIN NOBODY CAN PLACE",
+      "subtitle_1line_ko": "아무도 확정하지 못한 산",
+      "empire_or_route": {
+        "kind": "route",
+        "id": "exodus",
+        "places": [
+          "rephidim",
+          "mount_sinai"
+        ],
+        "territory_keys": [],
+        "label_en": "REPHIDIM → SINAI",
+        "label_ko": "르비딤 → 시내산"
+      },
+      "pins": [
+        {
+          "place_key": "rephidim",
+          "label_en": "REPHIDIM",
+          "role": "origin",
+          "candidate": true
+        },
+        {
+          "place_key": "mount_sinai",
+          "label_en": "SINAI (TRADITIONAL)",
+          "role": "arrival",
+          "candidate": true
+        }
+      ],
+      "units": [
+        {
+          "asset_id": "unit_exodus_docu",
+          "place_key": "rephidim",
+          "offset": [
+            -0.5,
+            -0.45
+          ],
+          "h": 0.85
+        }
+      ],
+      "camera_mode": {
+        "plate": "bible_s2_z7",
+        "stage": "S2",
+        "window": {
+          "lon0": 27.994,
+          "lon1": 39.859,
+          "top_lat": 37.411
+        },
+        "motion": "push_in",
+        "note_ko": "시내산 신뢰도 463, 제벨 무사는 4세기 이후 전승지 — 라벨에 'TRADITIONAL'을 붙인다."
+      },
+      "fact_refs": [
+        "ex.sinai",
+        "ex.itinerary"
+      ],
+      "scripture_refs": [
+        "Exod 17:6",
+        "Exod 19:1-2"
+      ],
+      "year_note_ko": "산 위치가 미확정이므로 이 컷 연도는 이동 순서만 뜻한다."
+    },
+    {
+      "n": 6,
+      "title": "KADESH-BARNEA",
+      "title_ko": "가데스 바네아",
+      "year_label": "1445 BC",
+      "year_num": -1445,
+      "year_status": "reconstructed",
+      "narration_1line": "Twelve spies return, and forty years pass before the camp moves again.",
+      "narration_1line_ko": "정탐꾼 열둘이 돌아오고, 진영이 다시 움직이기까지 사십 년이 지납니다.",
+      "subtitle_1line": "KADESH-BARNEA — FORTY YEARS",
+      "subtitle_1line_ko": "가데스 바네아, 사십 년",
+      "empire_or_route": {
+        "kind": "route",
+        "id": "exodus",
+        "places": [
+          "mount_sinai",
+          "kadesh_barnea",
+          "paran"
+        ],
+        "territory_keys": [],
+        "label_en": "SINAI → KADESH-BARNEA",
+        "label_ko": "시내산 → 가데스 바네아"
+      },
+      "pins": [
+        {
+          "place_key": "kadesh_barnea",
+          "label_en": "KADESH-BARNEA",
+          "role": "arrival"
+        },
+        {
+          "place_key": "paran",
+          "label_en": "PARAN",
+          "role": "marker"
+        }
+      ],
+      "units": [
+        {
+          "asset_id": "unit_exodus_docu",
+          "place_key": "kadesh_barnea",
+          "offset": [
+            -0.6,
+            -0.5
+          ],
+          "h": 0.9
+        },
+        {
+          "asset_id": "unit_ark_covenant_docu",
+          "place_key": "kadesh_barnea",
+          "offset": [
+            0.65,
+            -0.55
+          ],
+          "h": 0.82
+        }
+      ],
+      "camera_mode": {
+        "plate": "bible_s2_z7",
+        "stage": "S2",
+        "window": {
+          "lon0": 28.573,
+          "lon1": 40.438,
+          "top_lat": 38.891
+        },
+        "motion": "hold",
+        "note_ko": "가데스(773)는 신뢰도 높은 편. 바란 광야 라벨점(34.23E 29.79N) 사용."
+      },
+      "fact_refs": [],
+      "scripture_refs": [
+        "Num 13:26",
+        "Num 14:33-34"
+      ],
+      "year_note_ko": "40년 유랑의 시작점을 1445로 두는 것은 계산값."
+    },
+    {
+      "n": 7,
+      "title": "WHAT THE GROUND SHOWS",
+      "title_ko": "땅이 보여주는 것",
+      "year_label": "1208 BC",
+      "year_num": -1208,
+      "year_status": "attested",
+      "narration_1line": "No Egyptian record mentions the departure, but a stele from 1208 names Israel.",
+      "narration_1line_ko": "출발을 적은 이집트 기록은 없습니다. 그러나 1208년의 석비에는 '이스라엘'이 있습니다.",
+      "subtitle_1line": "NO RECORD — UNTIL 1208 BC",
+      "subtitle_1line_ko": "기록 없음, 그러나 1208년의 석비",
+      "empire_or_route": {
+        "kind": "place_chain",
+        "id": null,
+        "places": [
+          "memphis",
+          "jerusalem"
+        ],
+        "territory_keys": [],
+        "label_en": "THEBES → CANAAN",
+        "label_ko": "테베 → 가나안"
+      },
+      "pins": [
+        {
+          "place_key": "memphis",
+          "label_en": "EGYPT",
+          "role": "origin"
+        },
+        {
+          "place_key": "jerusalem",
+          "label_en": "ISRAEL",
+          "role": "arrival"
+        }
+      ],
+      "units": [
+        {
+          "asset_id": "marker_epistle_scroll_docu",
+          "place_key": "memphis",
+          "offset": [
+            -0.8,
+            0.5
+          ],
+          "h": 0.7
+        },
+        {
+          "asset_id": "unit_israelite_army_docu",
+          "place_key": "jerusalem",
+          "offset": [
+            0.7,
+            -0.45
+          ],
+          "h": 0.85
+        }
+      ],
+      "camera_mode": {
+        "plate": "bible_s2_z7",
+        "stage": "S2",
+        "window": {
+          "lon0": 27.311,
+          "lon1": 39.176,
+          "top_lat": 39.428
+        },
+        "motion": "pan_east",
+        "note_ko": "에필로그. 석비는 테베 소장이지만 화면은 '기록이 없는 땅 → 이름이 남은 땅'의 대비로 쓴다."
+      },
+      "fact_refs": [
+        "ex.no_evidence",
+        "ex.merneptah"
+      ],
+      "scripture_refs": [],
+      "year_note_ko": "메르넵타 5년 = BC 1208 (attested)."
+    }
+  ],
+  "notes_ko": "fact_bank의 exodus 8건을 모두 쓴다. 신뢰도 500 미만 지명(비하히로롯 64, 믹돌·바알스본 217~230, 숙곳·에담 263~278, 마라·르비딤 287~320, 시내산 463)은 전부 candidate로 표시했고, 렌더에서는 점선 핀으로만 찍는다. 카메라는 S2 — 출애굽 무대 전체(나일 삼각주~시내산)가 S1 플레이트 폭(8.8°) 밖이라 S1에서는 이집트 지점이 프레임 왼쪽 끝에 붙는다. 전용 이집트 플레이트(lon 29~38, z8)가 생기면 그때 S1 근경으로 바꾼다.",
+  "attribution": "Bible geocoding data: OpenBible.info (CC BY 4.0) · Borders: Cliopatria v0.21 (Seshat) CC BY 4.0 · Courtesy: Natural Earth · AI voice"
+}

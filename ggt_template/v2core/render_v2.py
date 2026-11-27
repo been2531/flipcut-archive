@@ -81,8 +81,11 @@ def frame(story, tl, cam_obj, t):
     comp.layout(items, cam, t)
     # a globe (Ortho) beat is framed by globe.resolve; occlusion may move
     # text and the caption there but does not reframe the camera
-    cam2, cap_y, again = occlusion.apply(items, cam, story, tl, t,
-                                         allow_reframe=getattr(cam, "proj", None) != "globe")
+    # `cam_lock` (a fixed-camera episode: cuts only, no move inside a beat) turns
+    # the occlusion reframe off — a reframe would be a zoom pulse the format
+    # forbids. Only the type steps aside.
+    allow_reframe = getattr(cam, "proj", None) != "globe" and not story.get("cam_lock")
+    cam2, cap_y, again = occlusion.apply(items, cam, story, tl, t, allow_reframe=allow_reframe)
     if again:
         cam = cam2
         items = comp.collect(story, tl, cam, t)
@@ -99,14 +102,51 @@ def frame(story, tl, cam_obj, t):
         old, _ = comp.frame_plate(cam, prev_state, prev_fills, t)
         fr = Image.blend(old.convert("RGB"), fr.convert("RGB"), u).convert("RGBA")
         layers = layers + ["plate:blend"]
+    # CUTOUT & STRAIGHTEN: a beat may peel lines it measured off the plate and
+    # lay them out on a board. It paints on the plate and under the map's own
+    # type, and its lettering joins the frame's overlap audit below.
+    board, board_t = cutout_at(story, tl, t)
+    cut_boxes = []
+    if board is not None:
+        board.draw(fr, board_t)
+        cut_boxes = list(board.boxes(board_t))
+        layers.append("cutout")
     n, text_boxes = comp.draw_overlays(items, fr, cam, t)
     layers = layers + ["overlay"] * n
     fr, caption_box = _caption(fr, tl, t, y=cap_y, story=story, cam_obj=cam_obj)
     if caption_box:
         layers.append("caption")
     LAST_BOXES.clear()
-    LAST_BOXES.extend(text_boxes + ([caption_box] if caption_box else []))
+    LAST_BOX_NAMES.clear()
+    LAST_BOX_NAMES.extend([nm for nm, _bx in cut_boxes] + ["ov"] * len(text_boxes)
+                          + (["caption"] if caption_box else []))
+    LAST_BOXES.extend([bx for _nm, bx in cut_boxes] + text_boxes
+                      + ([caption_box] if caption_box else []))
     return fr.convert("RGB"), len(layers)
+
+
+_CUTOUT_BOARDS: dict = {}
+
+
+def cutout_board(story, beat):
+    """The board a beat declares, built once per render (the peel is pure math)."""
+    import cutout_straighten
+    key = (id(story), beat.get("id"))
+    b = _CUTOUT_BOARDS.get(key)
+    if b is None:
+        b = cutout_straighten.board_for_beat(story, beat, cam_factory=gv2.Cam)
+        _CUTOUT_BOARDS[key] = b
+    return b
+
+
+def cutout_at(story, tl, t):
+    """(board, local t) of the cutout beat that owns t — else (None, None)."""
+    for b, tb in zip(story["beats"], tl["beats"]):
+        if not b.get("cutout"):
+            continue
+        if tb["t0"] - 1e-6 <= t <= tb["t1"] + 1e-6:
+            return cutout_board(story, b), t - tb["t0"]
+    return None, None
 
 
 def fills_at(story, tl, t):
@@ -136,6 +176,7 @@ def story_hash(story):
 
 LAST_NAMES: list = []
 LAST_BOXES: list = []
+LAST_BOX_NAMES: list = []
 
 
 def _caption(fr, tl, t, y=None, story=None, cam_obj=None):
@@ -221,6 +262,52 @@ def render_mp4(t0, t1, voice, out_path, sr_audio=None):
     return out_path, layer_counts
 
 
+def render_pipe(t0, t1, out_path, audio=None, fps=FPS, qc_path=None, crf=18):
+    """Stream frames straight into x264 (no PNG round-trip) and keep the QC.
+
+    The PNG path above is the reference driver's; a fixed-camera episode is
+    1,900 frames of one plate, and writing each of them to disk costs more than
+    drawing it. Boxes and text overlap are recorded per frame exactly as
+    `render_mp4` records them, so the strip review reads the same numbers.
+    """
+    story, tl = load()
+    cam_obj = build_camera(story, tl)
+    n = int(round((t1 - t0) * fps))
+    cmd = [FFMPEG, "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
+           "-s", f"{comp.W}x{comp.H}", "-r", str(fps), "-i", "-", "-an",
+           "-c:v", "libx264", "-preset", "veryfast", "-crf", str(crf),
+           "-pix_fmt", "yuv420p", "-g", "60", str(out_path)]
+    p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    rows = []
+    for i in range(n):
+        t = t0 + i / fps
+        fr, layers = frame(story, tl, cam_obj, t)
+        p.stdin.write(fr.tobytes())
+        boxes = list(LAST_BOXES)
+        worst, pair = 0.0, None
+        for a in range(len(boxes)):
+            for b in range(a + 1, len(boxes)):
+                o = _ov(boxes[a], boxes[b])
+                if o > worst:
+                    worst, pair = o, (a, b)
+        rows.append({"f": i, "t": round(t, 3), "layers": layers,
+                     "worst": round(worst, 4), "pair": pair, "n_text": len(boxes)})
+        if i % 60 == 0:
+            print("frame", i, "/", n, flush=True)
+    p.stdin.close()
+    p.wait()
+    if qc_path:
+        Path(qc_path).write_text(json.dumps(rows))
+    if audio:
+        muxed = Path(str(out_path).replace(".mp4", "_with_audio.mp4"))
+        subprocess.run([FFMPEG, "-y", "-loglevel", "error", "-i", str(out_path),
+                        "-i", str(audio), "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
+                        "-ar", "48000", "-ac", "2", "-shortest", "-movflags", "+faststart",
+                        str(muxed)], check=True)
+        return muxed, rows
+    return Path(out_path), rows
+
+
 def _ov(a, b):
     ax0, ay0, ax1, ay1 = a
     bx0, by0, bx1, by1 = b
@@ -276,3 +363,11 @@ if __name__ == "__main__":
         a, b = float(sys.argv[2]), float(sys.argv[3])
         p = sys.argv[4] if len(sys.argv) > 4 else str(OUT / "v2_15s_test.mp4")
         print(render_mp4(a, b, OUT / "mix_83s.wav", p))
+    elif cmd == "pipe":
+        a, b = float(sys.argv[2]), float(sys.argv[3])
+        p = sys.argv[4] if len(sys.argv) > 4 else str(OUT / "segment.mp4")
+        audio = sys.argv[5] if len(sys.argv) > 5 else None
+        qc = sys.argv[6] if len(sys.argv) > 6 else str(OUT / f"pipe_{int(a * 30):05d}.json")
+        out, rows = render_pipe(a, b, p, audio=audio, qc_path=qc)
+        print("->", out, "frames", len(rows), "worst overlap",
+              max((r["worst"] for r in rows), default=0.0))

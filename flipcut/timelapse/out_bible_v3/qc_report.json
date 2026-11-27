@@ -1,0 +1,472 @@
+{
+ "video": "/workspace/downloads/flipcut_bible_5empires_v3_1.mp4",
+ "size_mb": 14.7,
+ "duration": 30.167,
+ "frames": 905,
+ "fps": "30/1",
+ "resolution": "1080x1920",
+ "codec": "h264",
+ "audio": {
+  "codec": "aac",
+  "sr": "48000",
+  "ch": 2,
+  "kbps": 188
+ },
+ "loudness": {
+  "lufs": -14.5,
+  "true_peak": null,
+  "lra": 3.8
+ },
+ "word_sync": {
+  "total": 36,
+  "passed": 36,
+  "failed": [],
+  "lines": [
+   {
+    "cut": "01",
+    "word": "ONE",
+    "emph": true,
+    "share": 1.0,
+    "pre_share": null,
+    "pop_ratio": 1.121,
+    "ok": true
+   },
+   {
+    "cut": "01",
+    "word": "CITY.",
+    "emph": false,
+    "share": 1.0,
+    "pre_share": 0.0,
+    "pop_ratio": null,
+    "ok": true
+   },
+   {
+    "cut": "01",
+    "word": "FIVE",
+    "emph": true,
+    "share": 1.0,
+    "pre_share": null,
+    "pop_ratio": 1.065,
+    "ok": true
+   },
+   {
+    "cut": "01",
+    "word": "EMPIRES.",
+    "emph": false,
+    "share": 1.0,
+    "pre_share": 0.0,
+    "pop_ratio": null,
+    "ok": true
+   },
+   {
+    "cut": "01",
+    "word": "1,500",
+    "emph": false,
+    "share": 1.0,
+    "pre_share": 0.0,
+    "pop_ratio": null,
+    "ok": true
+   },
+   {
+    "cut": "01",
+    "word": "YEARS.",
+    "emph": true,
+    "share": 1.0,
+    "pre_share": null,
+    "pop_ratio": 1.067,
+    "ok": true
+   },
+   {
+    "cut": "02",
+    "word": "FIRST",
+    "emph": false,
+    "share": 1.0,
+    "pre_share": 0.0,
+    "pop_ratio": null,
+    "ok": true
+   },
+   {
+    "cut": "02",
+    "word": "CAME",
+    "emph": false,
+    "share": 1.0,
+    "pre_share": 0.0,
+    "pop_ratio": null,
+    "ok": true
+   },
+   {
+    "cut": "02",
+    "word": "PHARAOH'S",
+    "emph": true,
+    "share": 1.0,
+    "pre_share": null,
+    "pop_ratio": 1.069,
+    "ok": true
+   },
+   {
+    "cut": "02",
+    "word": "ARMY.",
+    "emph": false,
+    "share": 1.0,
+    "pre_share": 0.0,
+    "pop_ratio": null,
+    "ok": true
+   },
+   {
+    "cut": "03",
+    "word": "THE",
+    "emph": false,
+    "share": 1.0,
+    "pre_share": 0.0,
+    "pop_ratio": null,
+    "ok": true
+   },
+   {
+    "cut": "03",
+    "word": "HOMELAND",
+    "emph": false,
+    "share": 1.0,
+    "pre_share": 0.0,
+    "pop_ratio": null,
+    "ok": true
+   },
+   {
+    "cut": "03",
+    "word": "SPLIT",
+    "emph": true,
+    "share": 1.0,
+    "pre_share": null,
+    "pop_ratio": 1.129,
+    "ok": true
+   },
+   {
+    "cut": "03",
+    "word": "IN",
+    "emph": false,
+    "share": 1.0,
+    "pre_share": 0.0,
+    "pop_ratio": null,
+    "ok": true
+   },
+   {
+    "cut": "03",
+    "word": "TWO.",
+    "emph": false,
+    "share": 1.0,
+    "pre_share": 0.0,
+    "pop_ratio": null,
+    "ok": true
+   },
+   {
+    "cut": "04",
+    "word": "ASSYRIA",
+    "emph": false,
+    "share": 1.0,
+    "pre_share": 0.0,
+    "pop_ratio": null,
+    "ok": true
+   },
+   {
+    "cut": "04",
+    "word": "WIPED",
+    "emph": true,
+    "share": 1.0,
+    "pre_share": null,
+    "pop_ratio": 1.052,
+    "ok": true
+   },
+   {
+    "cut": "04",
+    "word": "OUT",
+    "emph": true,
+    "share": 1.0,
+    "pre_share": null,
+    "pop_ratio": 1.094,
+    "ok": true
+   },
+   {
+    "cut": "04",
+    "word": "THE",
+    "emph": false,
+    "share": 1.0,
+    "pre_share": 0.0,
+    "pop_ratio": null,
+    "ok": true
+   },
+   {
+    "cut": "04",
+    "word": "NORTH.",
+    "emph": false,
+    "share": 1.0,
+    "pre_share": 0.0,
+    "pop_ratio": null,
+    "ok": true
+   },
+   {
+    "cut": "05",
+    "word": "BABYLON",
+    "emph": false,
+    "share": 1.0,
+    "pre_share": 0.0,
+    "pop_ratio": null,
+    "ok": true
+   },
+   {
+    "cut": "05",
+    "word": "BURNED",
+    "emph": true,
+    "share": 1.0,
+    "pre_share": null,
+    "pop_ratio": 1.126,
+    "ok": true
+   },
+   {
+    "cut": "05",
+    "word": "JERUSALEM.",
+    "emph": false,
+    "share": 1.0,
+    "pre_share": 0.0,
+    "pop_ratio": null,
+    "ok": true
+   },
+   {
+    "cut": "06",
+    "word": "CYRUS",
+    "emph": true,
+    "share": 1.0,
+    "pre_share": null,
+    "pop_ratio": 1.141,
+    "ok": true
+   },
+   {
+    "cut": "06",
+    "word": "SENT",
+    "emph": false,
+    "share": 1.0,
+    "pre_share": 0.0,
+    "pop_ratio": null,
+    "ok": true
+   },
+   {
+    "cut": "06",
+    "word": "THE",
+    "emph": false,
+    "share": 1.0,
+    "pre_share": 0.0,
+    "pop_ratio": null,
+    "ok": true
+   },
+   {
+    "cut": "06",
+    "word": "EXILES",
+    "emph": true,
+    "share": 1.0,
+    "pre_share": null,
+    "pop_ratio": 1.095,
+    "ok": true
+   },
+   {
+    "cut": "06",
+    "word": "HOME.",
+    "emph": false,
+    "share": 1.0,
+    "pre_share": 0.0,
+    "pop_ratio": null,
+    "ok": true
+   },
+   {
+    "cut": "07",
+    "word": "THEN",
+    "emph": false,
+    "share": 1.0,
+    "pre_share": 0.0,
+    "pop_ratio": null,
+    "ok": true
+   },
+   {
+    "cut": "07",
+    "word": "CAME",
+    "emph": false,
+    "share": 1.0,
+    "pre_share": 0.0,
+    "pop_ratio": null,
+    "ok": true
+   },
+   {
+    "cut": "07",
+    "word": "ALEXANDER.",
+    "emph": true,
+    "share": 1.0,
+    "pre_share": null,
+    "pop_ratio": 1.1,
+    "ok": true
+   },
+   {
+    "cut": "08",
+    "word": "AND",
+    "emph": false,
+    "share": 1.0,
+    "pre_share": 0.0,
+    "pop_ratio": null,
+    "ok": true
+   },
+   {
+    "cut": "08",
+    "word": "ROME",
+    "emph": true,
+    "share": 1.0,
+    "pre_share": null,
+    "pop_ratio": 1.116,
+    "ok": true
+   },
+   {
+    "cut": "08",
+    "word": "TOOK",
+    "emph": false,
+    "share": 1.0,
+    "pre_share": 0.0,
+    "pop_ratio": null,
+    "ok": true
+   },
+   {
+    "cut": "08",
+    "word": "IT",
+    "emph": false,
+    "share": 1.0,
+    "pre_share": 0.0,
+    "pop_ratio": null,
+    "ok": true
+   },
+   {
+    "cut": "08",
+    "word": "ALL.",
+    "emph": false,
+    "share": 1.0,
+    "pre_share": 0.0,
+    "pop_ratio": null,
+    "ok": true
+   }
+  ]
+ },
+ "rect_qc": {
+  "frames": 905,
+  "crossings": 0,
+  "examples": [],
+  "band_hits": 0,
+  "per_cut": {
+   "01": 162,
+   "02": 107,
+   "03": 105,
+   "04": 111,
+   "05": 109,
+   "06": 116,
+   "07": 101,
+   "08": 94
+  }
+ },
+ "bottom_band": {
+  "samples": [
+   {
+    "t": 0.4,
+    "mean": 1.9,
+    "p999": 17.0,
+    "max": 49
+   },
+   {
+    "t": 3.0,
+    "mean": 1.65,
+    "p999": 16.0,
+    "max": 44
+   },
+   {
+    "t": 6.0,
+    "mean": 1.72,
+    "p999": 19.0,
+    "max": 44
+   },
+   {
+    "t": 9.5,
+    "mean": 1.68,
+    "p999": 16.0,
+    "max": 42
+   },
+   {
+    "t": 13.0,
+    "mean": 1.67,
+    "p999": 16.0,
+    "max": 43
+   },
+   {
+    "t": 16.8,
+    "mean": 1.67,
+    "p999": 16.0,
+    "max": 42
+   },
+   {
+    "t": 20.5,
+    "mean": 1.68,
+    "p999": 16.0,
+    "max": 42
+   },
+   {
+    "t": 24.5,
+    "mean": 1.67,
+    "p999": 16.0,
+    "max": 41
+   },
+   {
+    "t": 28.5,
+    "mean": 1.67,
+    "p999": 16.0,
+    "max": 43
+   },
+   {
+    "t": 30.0,
+    "mean": 1.47,
+    "p999": 8.0,
+    "max": 17
+   }
+  ],
+  "static_rects": {},
+  "note": "decoded frame vs 같은 시각 '지도만' 렌더 — y≥1580"
+ },
+ "path_qc": {
+  "01": {
+   "samples": 0,
+   "hits": []
+  },
+  "02": {
+   "samples": 201,
+   "hits": []
+  },
+  "03": {
+   "samples": 0,
+   "hits": []
+  },
+  "04": {
+   "samples": 201,
+   "hits": []
+  },
+  "05": {
+   "samples": 199,
+   "hits": []
+  },
+  "06": {
+   "samples": 201,
+   "hits": []
+  },
+  "07": {
+   "samples": 201,
+   "hits": []
+  },
+  "08": {
+   "samples": 201,
+   "hits": []
+  }
+ },
+ "strip": {
+  "path": "/workspace/downloads/flipcut_bible_5empires_v3_1_strip.png",
+  "frames": 61
+ },
+ "motion_sheet": "/workspace/downloads/flipcut_bible_5empires_v3_1_motion_sheet.png"
+}

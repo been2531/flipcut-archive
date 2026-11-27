@@ -1,0 +1,56 @@
+{
+ "total_s": 29.4,
+ "silence_ratio": 0.0027,
+ "speech_ratio": 0.9973,
+ "longest_silence_s": 0.08,
+ "n_silent_runs": 1,
+ "peak_dbfs": -1.51,
+ "rms_dbfs": -18.71,
+ "voice_silence_ratio": 0.5211,
+ "words": 40,
+ "words_per_s": 1.36,
+ "lufs": {
+  "I": -15.4,
+  "TP": -0.4,
+  "gain_db": "loudnorm",
+  "pre_ln_I": -18.0,
+  "pre_ln_TP": -0.4,
+  "final_I": -14.5,
+  "final_TP": -1.4
+ },
+ "mix": {
+  "bed_vs_voice_db": -20.92,
+  "bed_vs_voice_gap_db": -15.97,
+  "bed_lift_db": 8.0,
+  "bgm": "present",
+  "bgm_path": "/workspace/flipcut-archive/ggt_template/assets/audio/bgm_docu_suspense_loop_01.wav",
+  "n_sfx": 12,
+  "non_speech_share": 0.4438
+ },
+ "lines": [
+  "1795. The third partition erases Poland from the map.",
+  "A hundred and twenty-three years later, it comes back.",
+  "1939. Germany and the Soviet Union divide it again.",
+  "1945. The borders shift west, and a fifth of the country is gone."
+ ],
+ "starts": [
+  0.8,
+  8.55,
+  16.55,
+  23.75
+ ],
+ "line_durs": [
+  3.88,
+  2.42,
+  3.72,
+  4.54
+ ],
+ "speech_s": 14.56,
+ "speech_ratio_voice": 0.4952,
+ "paper_hits": [
+  0.0,
+  9.0,
+  17.0,
+  24.2
+ ]
+}

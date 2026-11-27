@@ -1,0 +1,216 @@
+{
+ "voice": "en-US-BrianNeural",
+ "lufs": -14.0,
+ "true_peak": -2.7,
+ "lra": 3.9,
+ "bed": "bib_temple_sub_60",
+ "sfx": [
+  {
+   "id": "sfx_gate_open",
+   "at": 4.45,
+   "db": -17.0,
+   "cut": 1,
+   "event": "fall",
+   "lag_s": 0.0
+  },
+  {
+   "id": "sfx_breath_hold",
+   "at": 5.9,
+   "db": -24.0,
+   "cut": 1,
+   "event": "tail",
+   "lag_s": 0.0
+  },
+  {
+   "id": "sfx_breath_hold",
+   "at": 12.85,
+   "db": -24.0,
+   "cut": 2,
+   "event": "tail",
+   "lag_s": 0.0
+  },
+  {
+   "id": "sfx_breath_hold",
+   "at": 19.315,
+   "db": -24.0,
+   "cut": 3,
+   "event": "tail",
+   "lag_s": 0.0
+  },
+  {
+   "id": "sfx_breath_hold",
+   "at": 26.457,
+   "db": -24.0,
+   "cut": 4,
+   "event": "tail",
+   "lag_s": 0.0
+  },
+  {
+   "id": "sfx_temple_chime",
+   "at": 27.68,
+   "db": -23.0,
+   "cut": 5,
+   "event": "beam",
+   "lag_s": 0.0
+  },
+  {
+   "id": "sfx_scroll_rustle",
+   "at": 30.25,
+   "db": -20.0,
+   "cut": 5,
+   "event": "scroll",
+   "lag_s": 0.0
+  },
+  {
+   "id": "sfx_breath_hold",
+   "at": 33.128,
+   "db": -24.0,
+   "cut": 5,
+   "event": "tail",
+   "lag_s": 0.0
+  },
+  {
+   "id": "sfx_fire_crackle",
+   "at": 36.5,
+   "db": -25.0,
+   "cut": 6,
+   "event": "out",
+   "lag_s": 0.0
+  },
+  {
+   "id": "sfx_breath_hold",
+   "at": 40.5,
+   "db": -24.0,
+   "cut": 6,
+   "event": "tail",
+   "lag_s": 0.0
+  },
+  {
+   "id": "sfx_breath_hold",
+   "at": 47.346,
+   "db": -24.0,
+   "cut": 7,
+   "event": "tail",
+   "lag_s": 0.0
+  },
+  {
+   "id": "sfx_breath_hold",
+   "at": 53.864,
+   "db": -24.0,
+   "cut": 8,
+   "event": "tail",
+   "lag_s": 0.0
+  }
+ ],
+ "tails": [
+  {
+   "cut": 1,
+   "tail_s": 0.6
+  },
+  {
+   "cut": 2,
+   "tail_s": 0.55
+  },
+  {
+   "cut": 3,
+   "tail_s": 0.985
+  },
+  {
+   "cut": 4,
+   "tail_s": 0.743
+  },
+  {
+   "cut": 5,
+   "tail_s": 1.072
+  },
+  {
+   "cut": 6,
+   "tail_s": 0.7
+  },
+  {
+   "cut": 7,
+   "tail_s": 0.754
+  },
+  {
+   "cut": 8,
+   "tail_s": 1.174
+  }
+ ],
+ "speech_windows": [
+  {
+   "cut": 1,
+   "audible0": 0.3,
+   "audible1": 5.9
+  },
+  {
+   "cut": 2,
+   "audible0": 6.8,
+   "audible1": 12.85
+  },
+  {
+   "cut": 3,
+   "audible0": 14.3,
+   "audible1": 19.315
+  },
+  {
+   "cut": 4,
+   "audible0": 21.2,
+   "audible1": 26.457
+  },
+  {
+   "cut": 5,
+   "audible0": 28.1,
+   "audible1": 33.128
+  },
+  {
+   "cut": 6,
+   "audible0": 35.034,
+   "audible1": 40.5
+  },
+  {
+   "cut": 7,
+   "audible0": 42.1,
+   "audible1": 47.346
+  },
+  {
+   "cut": 8,
+   "audible0": 49.0,
+   "audible1": 53.864
+  }
+ ],
+ "rate": [
+  {
+   "cut": 1,
+   "rate": "-13%"
+  },
+  {
+   "cut": 2,
+   "rate": "-13%"
+  },
+  {
+   "cut": 3,
+   "rate": "-13%"
+  },
+  {
+   "cut": 4,
+   "rate": "-13%"
+  },
+  {
+   "cut": 5,
+   "rate": "-13%"
+  },
+  {
+   "cut": 6,
+   "rate": "-13%"
+  },
+  {
+   "cut": 7,
+   "rate": "-13%"
+  },
+  {
+   "cut": 8,
+   "rate": "-13%"
+  }
+ ],
+ "note": "베드 duck -22 dB(발화)/-14 dB(여백), SFX=화면 사건 시각(visual_events) 정합, 컷 끝 sfx_breath_hold -24 dB, -14.0 LUFS"
+}

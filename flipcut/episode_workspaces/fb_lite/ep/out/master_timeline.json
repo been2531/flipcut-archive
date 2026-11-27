@@ -1,0 +1,116 @@
+{
+ "total": 30.0,
+ "voice": "",
+ "speed": null,
+ "gap_s": 0.0,
+ "first_word_s": 0.08,
+ "speech_s": 30.0,
+ "words": 0,
+ "wpm": 0,
+ "spoken_wpm": 0,
+ "alignment": "authored",
+ "beats": [
+  {
+   "id": "c1_europe",
+   "role": "hook",
+   "say": "France has eight land borders. Germany? Spain?",
+   "t0": 0.0,
+   "t1": 4.9,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "France has eight land borders. Germany? Spain?",
+     "cap": "France has eight land borders",
+     "t0": 0.08,
+     "t1": 4.800000000000001,
+     "words": []
+    }
+   ]
+  },
+  {
+   "id": "c2_pyrenees",
+   "role": "setup",
+   "say": "Spain, along the Pyrenees. 623 km.",
+   "t0": 5.0,
+   "t1": 9.9,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "Spain, along the Pyrenees. 623 km.",
+     "cap": "Spain, along the Pyrenees",
+     "t0": 5.08,
+     "t1": 9.8,
+     "words": []
+    }
+   ]
+  },
+  {
+   "id": "c3_atlantic",
+   "role": "turn",
+   "say": "Cross the Atlantic, France to French Guiana.",
+   "t0": 10.0,
+   "t1": 14.9,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "Cross the Atlantic, France to French Guiana.",
+     "cap": "France to French Guiana",
+     "t0": 10.08,
+     "t1": 14.8,
+     "words": []
+    }
+   ]
+  },
+  {
+   "id": "c4_guiana",
+   "role": "turn",
+   "say": "This is French Guiana. Seven hundred and thirty kilometres.",
+   "t0": 15.0,
+   "t1": 19.9,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "This is French Guiana. Seven hundred and thirty kilometres.",
+     "cap": "Seven hundred and thirty kilometres",
+     "t0": 15.08,
+     "t1": 19.799999999999997,
+     "words": []
+    }
+   ]
+  },
+  {
+   "id": "c5_two_legs",
+   "role": "turn",
+   "say": "Four hundred and twenty-seven of river, three hundred and three of watershed.",
+   "t0": 20.0,
+   "t1": 24.9,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "Four hundred and twenty-seven of river, three hundred and three of watershed.",
+     "cap": "River first, then the watershed",
+     "t0": 20.08,
+     "t1": 24.799999999999997,
+     "words": []
+    }
+   ]
+  },
+  {
+   "id": "c6_close",
+   "role": "payoff",
+   "say": "France's longest land border is with Brazil.",
+   "t0": 25.0,
+   "t1": 29.9,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "France's longest land border is with Brazil.",
+     "cap": "France's longest border is with Brazil",
+     "t0": 25.08,
+     "t1": 29.799999999999997,
+     "words": []
+    }
+   ]
+  }
+ ]
+}

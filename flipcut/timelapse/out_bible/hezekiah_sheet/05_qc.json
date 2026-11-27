@@ -1,0 +1,176 @@
+{
+ "cut": "05",
+ "t": "33–39 s",
+ "verse": "2 KINGS 19:35b",
+ "title": "THE DAWN",
+ "cam": {
+  "name": "H5",
+  "span": 5.9,
+  "lon0": 33.05,
+  "lon1": 38.95,
+  "top_lat": 37.09,
+  "bottom_lat": 28.28,
+  "plate": "bible_mid_z8"
+ },
+ "ev": "동쪽에서 번지는 새벽 금빛 그라데이션 · 진영 유닛 30% 잔상 + X · 포위 링 반투명 · 성전 금빛 생존",
+ "narration": [
+  "The angel of the Lord had passed —",
+  "and none of them woke up."
+ ],
+ "script": "When morning broke, the angel of the Lord had passed—and none of them woke up.",
+ "sub": {
+  "rect": [
+   73.5,
+   1457.5,
+   1006.5,
+   1542.5
+  ],
+  "size": 48.0,
+  "lines": [
+   "The angel of the Lord had passed —",
+   "and none of them woke up."
+  ],
+  "widths": [
+   933.0,
+   719.5
+  ]
+ },
+ "overlaps": [],
+ "allowed": [],
+ "off_frame": [],
+ "arrow_hits": [],
+ "band_hits": [],
+ "bottom_hits": [],
+ "in_band": true,
+ "head_bottom": 233.3,
+ "rects": [
+  [
+   "TEMPLE",
+   [
+    322.8,
+    1088.0,
+    476.8,
+    1185.0
+   ]
+  ],
+  [
+   "JERUSALEM",
+   [
+    111.9,
+    1117.7,
+    315.7,
+    1156.0
+   ]
+  ]
+ ],
+ "deco_rects": [
+  [
+   "DECO-RING",
+   [
+    171.8,
+    1110.0,
+    627.8,
+    1250.0
+   ]
+  ],
+  [
+   "DECO-X",
+   [
+    477.4,
+    1088.8,
+    507.4,
+    1118.8
+   ]
+  ],
+  [
+   "DECO-X",
+   [
+    490.2,
+    1174.9,
+    520.2,
+    1204.9
+   ]
+  ],
+  [
+   "DECO-X",
+   [
+    385.9,
+    1247.8,
+    415.9,
+    1277.8
+   ]
+  ],
+  [
+   "DECO-X",
+   [
+    290.7,
+    1217.8,
+    320.7,
+    1247.8
+   ]
+  ],
+  [
+   "DECO-X",
+   [
+    332.8,
+    1030.5,
+    362.8,
+    1060.5
+   ]
+  ],
+  [
+   "DECO-X",
+   [
+    442.6,
+    1000.2,
+    472.6,
+    1030.2
+   ]
+  ],
+  [
+   "DECO-X",
+   [
+    395.0,
+    1125.4,
+    425.0,
+    1155.4
+   ]
+  ],
+  [
+   "DECO-RING",
+   [
+    381.8,
+    1162.0,
+    417.8,
+    1198.0
+   ]
+  ],
+  [
+   "DECO-RING",
+   [
+    365.8,
+    1146.0,
+    433.8,
+    1214.0
+   ]
+  ],
+  [
+   "DECO-RING",
+   [
+    343.8,
+    1124.0,
+    455.8,
+    1236.0
+   ]
+  ],
+  [
+   "DECO-RING",
+   [
+    315.8,
+    1096.0,
+    483.8,
+    1264.0
+   ]
+  ]
+ ]
+}

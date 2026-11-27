@@ -1,0 +1,321 @@
+{
+ "key": "g4",
+ "title": "Bolivia–Paraguay 1886–2020",
+ "camera": {
+  "lon0": -74.0,
+  "lon1": -54.0,
+  "lat_top": 0.0,
+  "map_h": 1640,
+  "lat_bot": -29.04,
+  "mid_lat": -14.520298602426644
+ },
+ "cuts": [
+  {
+   "n": 1,
+   "year": 1886,
+   "sub": null,
+   "kicker": "LANDLOCKED",
+   "cap": "Bolivia already has no coast",
+   "src": "BORDERS: CShapes 2.0 (1886) · NATURAL EARTH 10M",
+   "labels": [
+    {
+     "name": "LA PAZ",
+     "lon": -68.15,
+     "lat": -16.5,
+     "x": 315.9,
+     "y": 903.6,
+     "style": "city",
+     "dx": 16,
+     "dy": 6,
+     "anchor": "la"
+    },
+    {
+     "name": "ASUNCIÓN",
+     "lon": -57.63,
+     "lat": -25.26,
+     "x": 884.0,
+     "y": 1410.5,
+     "style": "city",
+     "dx": -14,
+     "dy": 8,
+     "anchor": "ra"
+    }
+   ],
+   "areas": [
+    {
+     "name": "Bolivia",
+     "km2": 1325221
+    },
+    {
+     "name": "Paraguay",
+     "km2": 294200
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "year": 1903,
+   "sub": null,
+   "kicker": "ACRE",
+   "cap": "191,000 km² of rubber, for £2m",
+   "src": "BORDERS: CShapes 2.0 (1903) · NATURAL EARTH 10M",
+   "labels": [
+    {
+     "name": "LA PAZ",
+     "lon": -68.15,
+     "lat": -16.5,
+     "x": 315.9,
+     "y": 903.6,
+     "style": "city",
+     "dx": 16,
+     "dy": 6,
+     "anchor": "la"
+    },
+    {
+     "name": "ASUNCIÓN",
+     "lon": -57.63,
+     "lat": -25.26,
+     "x": 884.0,
+     "y": 1410.5,
+     "style": "city",
+     "dx": -14,
+     "dy": 8,
+     "anchor": "ra"
+    },
+    {
+     "name": "ACRE",
+     "lon": -70.0,
+     "lat": -9.0,
+     "x": 216.0,
+     "y": 488.0,
+     "style": "city",
+     "dx": 14,
+     "dy": -6,
+     "anchor": "la"
+    }
+   ],
+   "areas": [
+    {
+     "name": "Bolivia",
+     "km2": 1199134
+    },
+    {
+     "name": "Paraguay",
+     "km2": 294200
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "year": 1932,
+   "sub": null,
+   "kicker": "THE CHACO WAR",
+   "cap": "100,000 dead, three years",
+   "src": "BORDERS: CShapes 2.0 (1932) · CONTESTED ZONE HATCHED",
+   "labels": [
+    {
+     "name": "LA PAZ",
+     "lon": -68.15,
+     "lat": -16.5,
+     "x": 315.9,
+     "y": 903.6,
+     "style": "city",
+     "dx": 16,
+     "dy": 6,
+     "anchor": "la"
+    },
+    {
+     "name": "ASUNCIÓN",
+     "lon": -57.63,
+     "lat": -25.26,
+     "x": 884.0,
+     "y": 1410.5,
+     "style": "city",
+     "dx": -14,
+     "dy": 8,
+     "anchor": "ra"
+    },
+    {
+     "name": "CHACO",
+     "lon": -60.3,
+     "lat": -21.2,
+     "x": 739.8,
+     "y": 1171.9,
+     "style": "state",
+     "dx": 0,
+     "dy": -16,
+     "anchor": "ma"
+    }
+   ],
+   "areas": [
+    {
+     "name": "Bolivia",
+     "km2": 1195811
+    },
+    {
+     "name": "Paraguay",
+     "km2": 294200
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "year": 1935,
+   "sub": null,
+   "kicker": "ARMISTICE",
+   "cap": "Paraguay holds the ground",
+   "src": "BORDERS: CShapes 2.0 (1932) · ARMISTICE ≈ 1938 LINE",
+   "labels": [
+    {
+     "name": "LA PAZ",
+     "lon": -68.15,
+     "lat": -16.5,
+     "x": 315.9,
+     "y": 903.6,
+     "style": "city",
+     "dx": 16,
+     "dy": 6,
+     "anchor": "la"
+    },
+    {
+     "name": "ASUNCIÓN",
+     "lon": -57.63,
+     "lat": -25.26,
+     "x": 884.0,
+     "y": 1410.5,
+     "style": "city",
+     "dx": -14,
+     "dy": 8,
+     "anchor": "ra"
+    },
+    {
+     "name": "CHACO",
+     "lon": -60.3,
+     "lat": -21.2,
+     "x": 739.8,
+     "y": 1171.9,
+     "style": "state",
+     "dx": 0,
+     "dy": -16,
+     "anchor": "ma"
+    }
+   ],
+   "areas": [
+    {
+     "name": "Bolivia",
+     "km2": 1195811
+    },
+    {
+     "name": "Paraguay",
+     "km2": 294200
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "year": 1938,
+   "sub": null,
+   "kicker": "THE TREATY",
+   "cap": "Three quarters of the Chaco",
+   "src": "BORDERS: CShapes 2.0 (1938) · NATURAL EARTH 10M",
+   "labels": [
+    {
+     "name": "LA PAZ",
+     "lon": -68.15,
+     "lat": -16.5,
+     "x": 315.9,
+     "y": 903.6,
+     "style": "city",
+     "dx": 16,
+     "dy": 6,
+     "anchor": "la"
+    },
+    {
+     "name": "ASUNCIÓN",
+     "lon": -57.63,
+     "lat": -25.26,
+     "x": 884.0,
+     "y": 1410.5,
+     "style": "city",
+     "dx": -14,
+     "dy": 8,
+     "anchor": "ra"
+    },
+    {
+     "name": "CHACO",
+     "lon": -60.3,
+     "lat": -21.2,
+     "x": 739.8,
+     "y": 1171.9,
+     "style": "state",
+     "dx": 0,
+     "dy": -16,
+     "anchor": "ma"
+    }
+   ],
+   "areas": [
+    {
+     "name": "Bolivia",
+     "km2": 1090248
+    },
+    {
+     "name": "Paraguay",
+     "km2": 399762
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "year": 2020,
+   "sub": null,
+   "kicker": "PUERTO BUSCH",
+   "cap": "A riverbank, and no port",
+   "src": "BORDERS: CShapes 2.0 (2020) · NATURAL EARTH 10M",
+   "labels": [
+    {
+     "name": "LA PAZ",
+     "lon": -68.15,
+     "lat": -16.5,
+     "x": 315.9,
+     "y": 903.6,
+     "style": "city",
+     "dx": 16,
+     "dy": 6,
+     "anchor": "la"
+    },
+    {
+     "name": "ASUNCIÓN",
+     "lon": -57.63,
+     "lat": -25.26,
+     "x": 884.0,
+     "y": 1410.5,
+     "style": "city",
+     "dx": -14,
+     "dy": 8,
+     "anchor": "ra"
+    },
+    {
+     "name": "PUERTO BUSCH",
+     "lon": -58.2,
+     "lat": -20.0,
+     "x": 853.2,
+     "y": 1102.6,
+     "style": "city",
+     "dx": -14,
+     "dy": 6,
+     "anchor": "ra"
+    }
+   ],
+   "areas": [
+    {
+     "name": "Bolivia",
+     "km2": 1090248
+    },
+    {
+     "name": "Paraguay",
+     "km2": 399762
+    }
+   ]
+  }
+ ]
+}

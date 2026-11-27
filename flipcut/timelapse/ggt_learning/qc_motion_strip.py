@@ -1,0 +1,750 @@
+#!/usr/bin/env python3
+"""Dense 0.4s Motion Strip Generator & Numerical Visual-Stability QC (no AI).
+
+Samples frames every 0.4s into a dense contact strip PNG and numerically detects:
+  1) Label/unit scale pops (sudden bbox size jumps across matched persistent labels)
+  2) Subtitle Y jitter between lines / frames
+  3) Subtitle crossfade overlap (two caption lines simultaneously visible)
+  4) Shadow offset mismatch across text clusters (when background contrast allows)
+  5) Bottom-edge dark strip discontinuity (unnatural flat plate/vignette edge)
+
+Thresholds documented in flipcut/timelapse/ggt_learning/rules.yaml (motion_strip_qc).
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import subprocess
+from pathlib import Path
+
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parent))
+import ggt_env as GE  # noqa: E402
+
+import cv2
+import numpy as np
+import yaml
+from PIL import Image, ImageDraw, ImageFont
+
+RULES_DEFAULT = Path(__file__).resolve().parent / "rules.yaml"
+ANALYZE_W, ANALYZE_H = 540, 960  # exact 0.5x of 1080x1920 -> scale_to_1080 = 2.0
+SCALE_TO_1080 = 2.0
+
+
+def load_font(size: int) -> ImageFont.ImageFont:
+    for fp in (
+        GE.font_path("sans_bold") or "", GE.font_path("sans") or "", GE.font_path("inter") or "",
+    ):
+        if Path(fp).is_file():
+            try:
+                return ImageFont.truetype(fp, size)
+            except Exception:
+                pass
+    return ImageFont.load_default()
+
+
+def ffprobe_info(mp4: Path) -> tuple[float, float]:
+    out = subprocess.check_output(
+        [
+            GE.ffprobe(), "-v", "error", "-select_streams", "v:0",
+            "-show_entries", "stream=r_frame_rate,duration:format=duration",
+            "-of", "json", str(mp4),
+        ],
+        text=True,
+        timeout=15,
+    )
+    data = json.loads(out)
+    dur = float(data.get("format", {}).get("duration") or data["streams"][0].get("duration") or 0.0)
+    rfr = data["streams"][0].get("r_frame_rate", "30/1")
+    num, den = rfr.split("/")
+    fps = float(num) / max(1.0, float(den))
+    return dur, fps
+
+
+def sample_frames_interval(mp4: Path, interval_s: float = 0.4) -> list[tuple[float, np.ndarray]]:
+    _, fps = ffprobe_info(mp4)
+    step = max(1, int(round(interval_s * fps)))
+    eff_dt = step / fps
+    cmd = [
+        GE.ffmpeg(), "-nostdin", "-v", "error",
+        "-i", str(mp4),
+        "-vf", f"select='not(mod(n\\,{step}))',scale={ANALYZE_W}:{ANALYZE_H}",
+        "-fps_mode", "passthrough",   # -vsync is gone in ffmpeg 7 (this build); passthrough == -vsync 0
+        "-f", "rawvideo", "-pix_fmt", "rgb24", "-",
+    ]
+    raw = subprocess.check_output(cmd, timeout=60)
+    fbytes = ANALYZE_W * ANALYZE_H * 3
+    n_frames = len(raw) // fbytes
+    frames: list[tuple[float, np.ndarray]] = []
+    for i in range(n_frames):
+        arr = np.frombuffer(raw[i * fbytes : (i + 1) * fbytes], dtype=np.uint8).reshape((ANALYZE_H, ANALYZE_W, 3))
+        frames.append((round(i * eff_dt, 2), arr.copy()))
+    return frames
+
+
+def _stroked_glyph_mask(bgr_roi: np.ndarray, min_h: int = 8, max_h: int = 44, max_w: int = 46) -> np.ndarray:
+    """Isolate crisp dark-stroked character glyphs; rejects terrain sand & long route curves."""
+    hsv = cv2.cvtColor(bgr_roi, cv2.COLOR_BGR2HSV)
+    gray = cv2.cvtColor(bgr_roi, cv2.COLOR_BGR2GRAY)
+    s_ch, v_ch = hsv[:, :, 1], hsv[:, :, 2]
+    white = (v_ch >= 198) & (s_ch <= 75)
+    yellow = (v_ch >= 175) & (s_ch >= 95)
+    raw = ((white | yellow).astype(np.uint8)) * 255
+
+    n, lab, st, _ = cv2.connectedComponentsWithStats(raw)
+    clean = np.zeros_like(raw)
+    H_roi, W_roi = bgr_roi.shape[:2]
+    for i in range(1, n):
+        x, y, w, h, area = st[i]
+        if area < 12 or h < min_h or h > max_h or w > max_w:
+            continue
+        aspect = max(w, h) / max(1, min(w, h))
+        if aspect > 4.8:
+            continue
+        # Require dark stroke/shadow around glyph perimeter (rejects bright desert sand)
+        x0, y0 = max(0, x - 3), max(0, y - 3)
+        x1, y1 = min(W_roi, x + w + 3), min(H_roi, y + h + 3)
+        sub_m = (lab[y0:y1, x0:x1] == i).astype(np.uint8)
+        ring = (cv2.dilate(sub_m, np.ones((5, 5), np.uint8)) > 0) & (sub_m == 0)
+        if np.sum(ring) < 8:
+            continue
+        dark_ring_frac = float(np.mean(gray[y0:y1, x0:x1][ring] < 72))
+        if dark_ring_frac < 0.22:
+            continue
+        clean[lab == i] = 255
+    return clean
+
+
+def extract_map_label_lines(bgr: np.ndarray) -> list[dict]:
+    """Segment horizontal text lines in map region (14%..64% H)."""
+    y0, y1 = int(ANALYZE_H * 0.14), int(ANALYZE_H * 0.64)
+    roi = bgr[y0:y1, :]
+    clean = _stroked_glyph_mask(roi, min_h=8, max_h=46, max_w=46)
+    # Reject saturated yellow/amber route dashes before grouping (same guard as analyze_captions)
+    n_c, lab_c, st_c, _ = cv2.connectedComponentsWithStats(clean)
+    hsv_roi = cv2.cvtColor(roi, cv2.COLOR_BGR2HSV)
+    filt = np.zeros_like(clean)
+    for i in range(1, n_c):
+        cx, cy, cw, ch, carea = st_c[i]
+        extent = carea / max(1, cw * ch)
+        med_sat = float(np.median(hsv_roi[cy : cy + ch, cx : cx + cw, 1][lab_c[cy : cy + ch, cx : cx + cw] == i]))
+        if med_sat > 125 and ch <= 14:
+            continue
+        filt[lab_c == i] = 255
+    clean = filt
+    line_mask = cv2.dilate(clean, np.ones((2, 13), np.uint8))
+    n, lab, st, _ = cv2.connectedComponentsWithStats(line_mask)
+    out = []
+    for i in range(1, n):
+        x, y, w, h, area = st[i]
+        if w < 18 or h < 8 or area < 85:
+            continue
+        if x <= 4 or (x + w) >= (ANALYZE_W - 4):
+            continue
+        ys, xs = np.where(clean[y : y + h, x : x + w] > 0)
+        if ys.size < 25:
+            continue
+        # text lines are >= 2 glyph components laid out horizontally; a lone route dash / map
+        # stroke (whose bbox height changes with its angle) is not a label (t177u false pops)
+        n_glyph = cv2.connectedComponents((clean[y : y + h, x : x + w] > 0).astype(np.uint8))[0] - 1
+        if n_glyph < 2 or w < 1.2 * h:
+            continue
+        tx0, ty0 = x + int(xs.min()), y0 + y + int(ys.min())
+        tx1, ty1 = x + int(xs.max()) + 1, y0 + y + int(ys.max()) + 1
+        tw, th = tx1 - tx0, ty1 - ty0
+        out.append({
+            "bbox": [tx0, ty0, tw, th],
+            "cx": (tx0 + tx1) * 0.5,
+            "cy": (ty0 + ty1) * 0.5,
+            "w": tw,
+            "h": th,
+            "area": int(ys.size),
+        })
+    return out
+
+
+def analyze_captions(bgr: np.ndarray) -> dict:
+    """Measure caption band (68%..80% H): vertical position, line count, crossfade overlap."""
+    y0, y1 = int(ANALYZE_H * 0.68), int(ANALYZE_H * 0.80)
+    roi = bgr[y0:y1, :]
+    clean = _stroked_glyph_mask(roi, min_h=12, max_h=34, max_w=38)
+    # Reject isolated solid route dashes (high extent + small height)
+    n_c, lab_c, st_c, _ = cv2.connectedComponentsWithStats(clean)
+    hsv_roi = cv2.cvtColor(roi, cv2.COLOR_BGR2HSV)
+    filtered = np.zeros_like(clean)
+    for i in range(1, n_c):
+        cx, cy, cw, ch, carea = st_c[i]
+        extent = carea / max(1, cw * ch)
+        med_sat = float(np.median(hsv_roi[cy : cy + ch, cx : cx + cw, 1][lab_c[cy : cy + ch, cx : cx + cw] == i]))
+        if med_sat > 110 and ch <= 15 and extent > 0.62:
+            continue
+        filtered[lab_c == i] = 255
+    clean = filtered
+
+    ink_px = int(np.sum(clean > 0))
+    if ink_px < 50:
+        return {"present": False, "ink_px": ink_px}
+
+    row_ink = np.sum(clean > 0, axis=1)
+    active_rows = np.where(row_ink >= 5)[0]
+    if active_rows.size == 0:
+        return {"present": False, "ink_px": ink_px}
+
+    bands: list[tuple[int, int]] = []
+    b_start = int(active_rows[0])
+    prev = int(active_rows[0])
+    for r in active_rows[1:]:
+        r = int(r)
+        if r - prev <= 3:
+            prev = r
+        else:
+            bands.append((b_start, prev))
+            b_start, prev = r, r
+    bands.append((b_start, prev))
+
+    sig_bands = []
+    for r0, r1 in bands:
+        b_ink = int(np.sum(row_ink[r0 : r1 + 1]))
+        if (r1 - r0 + 1) >= 8 and b_ink >= 45:
+            sig_bands.append((r0, r1, b_ink))
+
+    if not sig_bands:
+        return {"present": False, "ink_px": ink_px}
+
+    # Baseline (t177u fix): cap-top medians jumped when a chunk was lowercase-only (x-height
+    # tops ~10px lower) -> false "YJ". Captions are drawn on a fixed baseline (anchor 'ms'), so
+    # measure the baseline: in the primary (densest) band, the last row whose ink is still
+    # >= 35% of the band's peak row. Descender tails (g, p, y, comma) are sparse and fall below it.
+    r0, r1, _ = max(sig_bands, key=lambda b: b[2])
+    band_rows = row_ink[r0 : r1 + 1].astype(np.float32)
+    peak = float(band_rows.max())
+    dense = np.where(band_rows >= 0.35 * peak)[0]
+    base_row = r0 + int(dense[-1]) if dense.size else r1
+    baseline_px = float(y0 + base_row + 1) * SCALE_TO_1080
+    top_px = float(y0 + r0) * SCALE_TO_1080
+    # Caption line width: chain of ink runs around the frame centre (captions are centred) whose
+    # gaps are <= 56px @1080 (word spaces + dropped punctuation ~20-50px). Stray map ink in the band (route dashes,
+    # coast) further away is not part of the caption line.
+    col_ink = np.sum(clean[r0 : r1 + 1] > 0, axis=0) > 0
+    cols = np.where(col_ink)[0]
+    width_px = 0.0
+    if cols.size:
+        runs, a = [], int(cols[0])
+        for c0, c1 in zip(cols[:-1], cols[1:]):
+            if c1 - c0 > 1:
+                runs.append((a, int(c0)))
+                a = int(c1)
+        runs.append((a, int(cols[-1])))
+        cx = ANALYZE_W / 2.0
+        k = min(range(len(runs)), key=lambda i: 0 if runs[i][0] <= cx <= runs[i][1] else min(abs(runs[i][0] - cx), abs(runs[i][1] - cx)))
+        gap_max = 56.0 / SCALE_TO_1080
+        lo_i = hi_i = k
+        while lo_i > 0 and runs[lo_i][0] - runs[lo_i - 1][1] <= gap_max:
+            lo_i -= 1
+        while hi_i < len(runs) - 1 and runs[hi_i + 1][0] - runs[hi_i][1] <= gap_max:
+            hi_i += 1
+        width_px = float(runs[hi_i][1] - runs[lo_i][0] + 1) * SCALE_TO_1080
+    bot_px = float(y0 + sig_bands[-1][1]) * SCALE_TO_1080
+    span_px = float((sig_bands[-1][1] - sig_bands[0][0] + 1) * SCALE_TO_1080)
+    return {
+        "present": True,
+        "ink_px": ink_px,
+        "baseline_1080_px": round(baseline_px, 1),
+        "top_1080_px": round(top_px, 1),
+        "bot_1080_px": round(bot_px, 1),
+        "span_1080_px": round(span_px, 1),
+        "width_1080_px": round(width_px, 1),
+        "band_count": len(sig_bands),
+        "overlap_detected": len(sig_bands) >= 2,
+    }
+
+
+def measure_shadow_offsets(bgr: np.ndarray) -> list[dict]:
+    """Measure soft shadow offset (dx, dy) per isolated tall glyph over uniform map bg."""
+    gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY).astype(np.float32)
+    hsv = cv2.cvtColor(bgr, cv2.COLOR_BGR2HSV)
+    clean = _stroked_glyph_mask(bgr, min_h=16, max_h=46, max_w=40)
+    n, lab, st, _ = cv2.connectedComponentsWithStats(clean)
+    samples = []
+    # Precompute centers so we only sample glyphs that have a nearby horizontal neighbor (real text, not lone route curves)
+    cands = []
+    for i in range(1, n):
+        x, y, w, h, area = st[i]
+        if w < 10 or h < 16 or area < 65:
+            continue
+        if x < 8 or y < 8 or (x + w) > (ANALYZE_W - 8) or (y + h) > (ANALYZE_H - 8):
+            continue
+        med_sat = float(np.median(hsv[y : y + h, x : x + w, 1][lab[y : y + h, x : x + w] == i]))
+        if med_sat > 125 and h <= 16:
+            continue
+        cands.append((i, x, y, w, h, area, x + w * 0.5, y + h * 0.5))
+    for i, x, y, w, h, area, cx_i, cy_i in cands:
+        if not any(j != i and abs(cx_j - cx_i) < 40 and abs(cy_j - cy_i) < 14 for j, _, _, _, _, _, cx_j, cy_j in cands):
+            continue
+        pad = 6
+        x0, y0 = max(0, x - pad), max(0, y - pad)
+        x1, y1 = min(ANALYZE_W, x + w + pad), min(ANALYZE_H, y + h + pad)
+        sub_m = (lab[y0:y1, x0:x1] == i).astype(np.uint8)
+        sub_g = gray[y0:y1, x0:x1]
+        # Exclude immediate 1.5px stroke; measure 2..5px shadow offset ring
+        stroke_zone = cv2.dilate(sub_m, np.ones((3, 3), np.uint8)) > 0
+        outer_zone = cv2.dilate(sub_m, np.ones((9, 9), np.uint8)) > 0
+        halo_zone = outer_zone & (~stroke_zone)
+        bg_outer = sub_g[~outer_zone]
+        if bg_outer.size < 30:
+            continue
+        bg_med = float(np.median(bg_outer))
+        bg_std = float(np.std(bg_outer))
+        # Only sample where background is uniform enough not to confuse coastline with shadow
+        if bg_med < 44.0 or bg_std > 13.5:
+            continue
+        dark_halo = halo_zone & (sub_g < (bg_med - 16.0))
+        if np.sum(dark_halo) < 28:
+            continue
+        gy, gx = np.where(sub_m > 0)
+        sy, sx = np.where(dark_halo)
+        dx = (float(np.mean(sx)) - float(np.mean(gx))) * SCALE_TO_1080
+        dy = (float(np.mean(sy)) - float(np.mean(gy))) * SCALE_TO_1080
+        samples.append({"dx": round(dx, 2), "dy": round(dy, 2)})
+    return samples
+
+
+def measure_bottom_strip_anomaly(bgr: np.ndarray) -> float:
+    """Detect unnatural flat plate/border dark strip at the bottom 6% of frame.
+
+    Distinguishes a flat constant border/vignette band (low horizontal texture std < 14
+    plus sharp horizontal step >= 22 luma) from natural land-to-ocean coastlines.
+    """
+    gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY).astype(np.float32)
+    b_above = gray[int(ANALYZE_H * 0.84) : int(ANALYZE_H * 0.93), :]
+    b_edge = gray[int(ANALYZE_H * 0.95) :, :]
+    drop = float(np.median(b_above) - np.median(b_edge))
+    if drop <= 0:
+        return 0.0
+    # Flat horizontal border seam has low row-wise horizontal std inside the dark strip
+    row_stds = np.std(b_edge, axis=1)
+    med_row_std = float(np.median(row_stds))
+    # Also check abrupt row-to-row horizontal step right near 94%..98%
+    row_meds = np.median(gray[int(ANALYZE_H * 0.88) :, :], axis=1)
+    max_step = float(np.max(np.maximum(0.0, row_meds[:-2] - row_meds[2:]))) if len(row_meds) >= 4 else 0.0
+    if med_row_std < 8.5 and max_step > 14.0:
+        return round(drop, 2)
+    # If not flat-banded, scale down natural coastal gradient unless extreme
+    if max_step > 26.0 and med_row_std < 14.0:
+        return round(drop, 2)
+    return round(min(drop, 12.0), 2)
+
+
+def measure_edge_smear(bgr: np.ndarray) -> dict:
+    """Detect BORDER_REPLICATE edge-smearing streaks along the 4 outer edges (in 1080p px)."""
+    if bgr.shape[1] != ANALYZE_W or bgr.shape[0] != ANALYZE_H:
+        bgr = cv2.resize(bgr, (ANALYZE_W, ANALYZE_H), interpolation=cv2.INTER_AREA)
+    gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY).astype(np.float32)
+    edges = {}
+    max_run_1080 = 0.0
+    for name, strip, ax in (
+        ("left", gray[:, :60], 1),
+        ("right", gray[:, -60:][:, ::-1], 1),
+        ("top", gray[:60, :], 0),
+        ("bottom", gray[-60:, :][::-1, :], 0),
+    ):
+        diffs = np.mean(np.abs(np.diff(strip, axis=ax)), axis=1 - ax)
+        perp_std = np.std(strip, axis=1 - ax)
+        run = 0
+        for d_val, p_std in zip(diffs, perp_std):
+            if d_val < 0.16 and p_std > 3.0:
+                run += 1
+            else:
+                break
+        px_1080 = round(float(run * SCALE_TO_1080), 1)
+        edges[name] = px_1080
+        if px_1080 > max_run_1080:
+            max_run_1080 = px_1080
+    return {"max_smear_1080_px": max_run_1080, "edges_1080_px": edges}
+
+
+def symmetric_border_flicker_pair(a_bgr: np.ndarray, b_bgr: np.ndarray) -> float | None:
+    """Symmetric midpoint-aligned thin-border ridge flicker between two 1080x1920 frames."""
+    h, w = a_bgr.shape[:2]
+    ga = cv2.cvtColor(a_bgr, cv2.COLOR_BGR2GRAY)
+    gb = cv2.cvtColor(b_bgr, cv2.COLOR_BGR2GRAY)
+    hsv = cv2.cvtColor(b_bgr, cv2.COLOR_BGR2HSV)
+    m = ~((hsv[:, :, 2] > 170) | ((hsv[:, :, 1] > 145) & (hsv[:, :, 2] > 120)))
+    u = m.astype(np.uint8) * 255
+    u[: int(h * 0.08), :] = 0
+    u[int(h * 0.65) :, :] = 0
+    u[:, : int(w * 0.04)] = 0
+    u[:, -int(w * 0.04) :] = 0
+    valid = cv2.erode(u, np.ones((11, 11), np.uint8))
+    pts = cv2.goodFeaturesToTrack(ga, maxCorners=280, qualityLevel=0.015, minDistance=20, mask=valid)
+    if pts is None or len(pts) < 12:
+        return None
+    p2, st, _ = cv2.calcOpticalFlowPyrLK(ga, gb, pts, None, winSize=(21, 21), maxLevel=4)
+    ok = st.ravel() == 1
+    if int(ok.sum()) < 10:
+        return None
+    M_ab, inl = cv2.estimateAffinePartial2D(pts[ok], p2[ok], method=cv2.RANSAC, ransacReprojThreshold=1.5)
+    if M_ab is None or inl is None:
+        return None
+    sc = float(math.hypot(M_ab[0, 0], M_ab[1, 0]))
+    if float(inl.sum()) / max(1, len(pts)) < 0.40 or not (0.88 <= sc <= 1.13):
+        return None
+    ident = np.array([[1.0, 0.0, 0.0], [0.0, 1.0, 0.0]], dtype=np.float64)
+    M_a_mid = 0.5 * (ident + M_ab)
+    M_ba = np.linalg.inv(np.vstack([M_ab, [0.0, 0.0, 1.0]]))[:2, :]
+    M_b_mid = 0.5 * (ident + M_ba)
+    wa = cv2.warpAffine(ga, M_a_mid, (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    wb = cv2.warpAffine(gb, M_b_mid, (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    ra = np.maximum(0.0, wa.astype(np.float32) - cv2.medianBlur(wa, 11).astype(np.float32))
+    rb = np.maximum(0.0, wb.astype(np.float32) - cv2.medianBlur(wb, 11).astype(np.float32))
+    vm = cv2.warpAffine(valid, M_b_mid, (w, h), flags=cv2.INTER_NEAREST) > 0
+    bmask = vm & ((ra > 7.0) | (rb > 7.0))
+    if int(bmask.sum()) < 100:
+        return None
+    diff = np.abs(ra - rb)[bmask]
+    mean_r = float(np.mean(0.5 * (ra + rb)[bmask]))
+    return float(np.mean(diff) / max(1.0, mean_r))
+
+
+def measure_temporal_border_flicker(video_path: Path, dur_s: float) -> dict:
+    """Sample short 1080p clips across the video to detect border Moire/shimmer during motion."""
+    if dur_s < 1.2:
+        return {"median": 0.0, "p90": 0.0, "samples": 0}
+    fracs = (0.20, 0.50, 0.68, 0.91)
+    scores: list[float] = []
+    for f in fracs:
+        t0 = max(0.0, min(dur_s - 1.1, dur_s * f))
+        cmd = [
+            GE.ffmpeg(), "-nostdin", "-v", "error",
+            "-ss", f"{t0:.2f}", "-t", "1.0", "-i", str(video_path),
+            "-vf", r"select='not(mod(n\,2))'", "-fps_mode", "passthrough",
+            "-f", "rawvideo", "-pix_fmt", "rgb24", "-",
+        ]
+        raw = subprocess.check_output(cmd, timeout=30)
+        fbytes = 1080 * 1920 * 3
+        n_fr = len(raw) // fbytes
+        if n_fr < 2:
+            continue
+        frs = [
+            cv2.cvtColor(np.frombuffer(raw[i * fbytes : (i + 1) * fbytes], dtype=np.uint8).reshape((1920, 1080, 3)), cv2.COLOR_RGB2BGR)
+            for i in range(n_fr)
+        ]
+        for a, b in zip(frs[:-1], frs[1:]):
+            val = symmetric_border_flicker_pair(a, b)
+            if val is not None:
+                scores.append(val)
+    if not scores:
+        return {"median": 0.0, "p90": 0.0, "samples": 0}
+    return {
+        "median": round(float(np.median(scores)), 4),
+        "p90": round(float(np.percentile(scores, 90)), 4),
+        "samples": len(scores),
+    }
+
+
+def render_motion_strip_png(
+    frames: list[tuple[float, np.ndarray]],
+    flagged_t: dict[float, list[str]],
+    header_text: str,
+    out_png: Path,
+    cols: int = 10,
+) -> None:
+    tile_w, tile_h = 216, 384
+    pad = 8
+    top_bar_h = 56
+    label_h = 22
+    rows = math.ceil(len(frames) / cols)
+    W = cols * tile_w + (cols + 1) * pad
+    H = top_bar_h + rows * (tile_h + label_h + pad) + pad
+
+    canvas = Image.new("RGB", (W, H), (16, 20, 26))
+    draw = ImageDraw.Draw(canvas)
+    f_hdr = load_font(20)
+    f_ts = load_font(13)
+
+    draw.rectangle((0, 0, W, top_bar_h), fill=(24, 30, 38))
+    draw.text((14, 16), header_text, font=f_hdr, fill=(242, 246, 250))
+
+    for idx, (t_s, rgb) in enumerate(frames):
+        r, c = divmod(idx, cols)
+        x = pad + c * (tile_w + pad)
+        y = top_bar_h + pad + r * (tile_h + label_h + pad)
+        thumb = Image.fromarray(rgb, mode="RGB").resize((tile_w, tile_h), Image.Resampling.BILINEAR)
+        canvas.paste(thumb, (x, y + label_h))
+        flags = flagged_t.get(t_s, [])
+        tag_col = (240, 82, 82) if flags else (150, 210, 175)
+        lbl = f"t={t_s:.1f}s" + (f" [{','.join(flags)}]" if flags else "")
+        draw.rectangle((x, y, x + tile_w, y + label_h), fill=(28, 34, 42))
+        draw.text((x + 5, y + 4), lbl, font=f_ts, fill=tag_col)
+        if flags:
+            draw.rectangle((x, y, x + tile_w - 1, y + label_h + tile_h - 1), outline=(240, 82, 82), width=2)
+
+    out_png.parent.mkdir(parents=True, exist_ok=True)
+    canvas.save(out_png)
+
+
+def evaluate_motion_strip(
+    video_path: Path,
+    out_png: Path,
+    rules_path: Path = RULES_DEFAULT,
+    interval_s: float = 0.4,
+) -> dict:
+    rules = yaml.safe_load(rules_path.read_text(encoding="utf-8")).get("motion_strip_qc", {})
+    frames = sample_frames_interval(video_path, interval_s=interval_s)
+    if not frames:
+        raise RuntimeError(f"No frames sampled from {video_path}")
+
+    prev_labels: list[dict] = []
+    scale_pops: list[dict] = []
+    caption_records: list[dict] = []
+    crossfade_overlaps: list[dict] = []
+    shadow_samples: list[dict] = []
+    bottom_drops: list[tuple[float, float]] = []
+    edge_smears: list[tuple[float, float, dict]] = []
+    flagged_t: dict[float, list[str]] = {}
+
+    def flag(t_s: float, code: str):
+        flagged_t.setdefault(t_s, [])
+        if code not in flagged_t[t_s]:
+            flagged_t[t_s].append(code)
+
+    warn_pop = float(rules.get("label_scale_pop_pct_warn", 12.0))
+    for t_s, rgb in frames:
+        bgr = cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR)
+
+        # 1. Label/unit scale pops across matched persistent lines
+        cur_labels = extract_map_label_lines(bgr)
+        if prev_labels:
+            for cl in cur_labels:
+                best = None
+                best_d = 1e9
+                for pl in prev_labels:
+                    d = math.hypot(cl["cx"] - pl["cx"], cl["cy"] - pl["cy"])
+                    if d < 32.0 and d < best_d:
+                        best_d = d
+                        best = pl
+                if best is not None:
+                    # a real scale pop keeps the aspect ratio; a different line that slid into the
+                    # 32px window (number vs unit, label appearing) does not
+                    ar_ratio = (cl["w"] / max(1.0, cl["h"])) / max(1e-6, best["w"] / max(1.0, best["h"]))
+                    if not (0.8 <= ar_ratio <= 1.25):
+                        continue
+                    w_diff_frac = abs(cl["w"] - best["w"]) / max(1.0, min(cl["w"], best["w"]))
+                    a_diff_frac = abs(cl["area"] - best["area"]) / max(1.0, min(cl["area"], best["area"]))
+                    h_pop_pct = abs(cl["h"] - best["h"]) / max(1.0, min(cl["h"], best["h"])) * 100.0
+                    if w_diff_frac < 0.30 and a_diff_frac >= 0.08 and h_pop_pct >= warn_pop:
+                        scale_pops.append({
+                            "t_s": t_s,
+                            "h_prev_1080": round(best["h"] * SCALE_TO_1080, 1),
+                            "h_cur_1080": round(cl["h"] * SCALE_TO_1080, 1),
+                            "pop_pct": round(h_pop_pct, 1),
+                        })
+                        flag(t_s, "POP")
+        prev_labels = cur_labels
+
+        # 2 & 3. Caption Y jitter + crossfade overlap
+        cap = analyze_captions(bgr)
+        if cap["present"]:
+            cap["t_s"] = t_s
+            caption_records.append(cap)
+            if cap["overlap_detected"]:
+                crossfade_overlaps.append({"t_s": t_s, "band_count": cap["band_count"], "span_1080_px": cap["span_1080_px"]})
+                flag(t_s, "XFD")
+
+        # 4. Shadow offset samples
+        sh = measure_shadow_offsets(bgr)
+        for s in sh:
+            s["t_s"] = t_s
+            shadow_samples.append(s)
+
+        # 5. Bottom-edge dark strip anomaly
+        drop = measure_bottom_strip_anomaly(bgr)
+        bottom_drops.append((t_s, drop))
+
+        # 6. Outer edge smearing (BORDER_REPLICATE streaks)
+        es = measure_edge_smear(bgr)
+        edge_smears.append((t_s, es["max_smear_1080_px"], es["edges_1080_px"]))
+
+    if len(caption_records) >= 2:
+        tops = [c["baseline_1080_px"] for c in caption_records]
+        y_range = round(float(max(tops) - min(tops)), 2)
+        y_std = round(float(np.std(tops)), 2)
+        med_top = float(np.median(tops))
+        for c in caption_records:
+            if abs(c["baseline_1080_px"] - med_top) > float(rules.get("subtitle_y_jitter_px_warn", 4.0)):
+                flag(c["t_s"], "YJ")
+    else:
+        y_range, y_std = 0.0, 0.0
+
+    if caption_records:
+        med_span = float(np.median([c["span_1080_px"] for c in caption_records]))
+        for c in caption_records:
+            if not c["overlap_detected"] and c["span_1080_px"] > max(95.0, med_span * 1.85):
+                crossfade_overlaps.append({"t_s": c["t_s"], "band_count": c["band_count"], "span_1080_px": c["span_1080_px"]})
+                flag(c["t_s"], "XFD")
+
+    max_pop_pct = round(max([p["pop_pct"] for p in scale_pops], default=0.0), 2)
+    n_xfd = len(crossfade_overlaps)
+
+    if len(shadow_samples) >= 3:
+        dx_std = round(float(np.std([s["dx"] for s in shadow_samples])), 2)
+        dy_std = round(float(np.std([s["dy"] for s in shadow_samples])), 2)
+        shadow_std_max = max(dx_std, dy_std)
+        dx_med = round(float(np.median([s["dx"] for s in shadow_samples])), 2)
+        dy_med = round(float(np.median([s["dy"] for s in shadow_samples])), 2)
+    else:
+        dx_std = dy_std = shadow_std_max = 0.0
+        dx_med = dy_med = 0.0
+
+    max_bottom_drop = round(max(d for _, d in bottom_drops), 2)
+    max_drop_t = max(bottom_drops, key=lambda x: x[1])[0]
+    if max_bottom_drop >= float(rules.get("bottom_edge_dark_strip_warn_delta", 22.0)):
+        flag(max_drop_t, "BTM")
+
+    checks: list[dict] = []
+
+    def add_check(name: str, val, status: str, detail: str):
+        checks.append({"metric": name, "value": val, "status": status, "detail": detail})
+
+    pop_w = float(rules.get("label_scale_pop_pct_warn", 12.0))
+    pop_f = float(rules.get("label_scale_pop_pct_fail", 25.0))
+    add_check(
+        "max_label_scale_pop_pct", max_pop_pct,
+        "FAIL" if max_pop_pct >= pop_f else ("WARN" if max_pop_pct >= pop_w else "PASS"),
+        f"{len(scale_pops)} pops >= {pop_w}% (FAIL >= {pop_f}%)",
+    )
+
+    yj_w = float(rules.get("subtitle_y_jitter_px_warn", 4.0))
+    yj_f = float(rules.get("subtitle_y_jitter_px_fail", 8.0))
+    add_check(
+        "subtitle_y_jitter_range_px", y_range,
+        "FAIL" if y_range > yj_f else ("WARN" if y_range > yj_w else "PASS"),
+        f"baseline_1080p range={y_range}px, std={y_std}px across {len(caption_records)} frames",
+    )
+
+    # Subtitle max width (t177u): render_hybrid GGT_SUB_MAX_W = 940px on the 1080 grid, and the
+    # measured GGT caption-line width bound (rules.yaml motion_strip_qc.subtitle_max_width_px).
+    w_lim = float(rules.get("subtitle_max_width_px", 940.0))
+    max_w = round(max([c.get("width_1080_px", 0.0) for c in caption_records], default=0.0), 1)
+    for c in caption_records:
+        if c.get("width_1080_px", 0.0) > w_lim:
+            flag(c["t_s"], "WID")
+    add_check(
+        "subtitle_max_width_px", max_w,
+        "FAIL" if max_w > w_lim else "PASS",
+        f"widest caption line {max_w}px (limit {w_lim}px)",
+    )
+
+    xfd_f = int(rules.get("subtitle_crossfade_overlap_fail_frames", 1))
+    add_check(
+        "subtitle_crossfade_overlap_frames", n_xfd,
+        "FAIL" if n_xfd >= xfd_f else "PASS",
+        f"{n_xfd} frames with simultaneous double-line captions (FAIL >= {xfd_f})",
+    )
+
+    sh_w = float(rules.get("shadow_offset_std_px_warn", 2.5))
+    sh_f = float(rules.get("shadow_offset_std_px_fail", 4.5))
+    if len(shadow_samples) >= 3:
+        add_check(
+            "shadow_offset_std_px", shadow_std_max,
+            "FAIL" if shadow_std_max > sh_f else ("WARN" if shadow_std_max > sh_w else "PASS"),
+            f"median=({dx_med}, {dy_med})px, std=({dx_std}, {dy_std})px across {len(shadow_samples)} clusters",
+        )
+    else:
+        add_check("shadow_offset_std_px", None, "PASS", f"Only {len(shadow_samples)} high-contrast clusters; skipped")
+
+    btm_w = float(rules.get("bottom_edge_dark_strip_warn_delta", 22.0))
+    btm_f = float(rules.get("bottom_edge_dark_strip_fail_delta", 35.0))
+    add_check(
+        "bottom_edge_luma_drop", max_bottom_drop,
+        "FAIL" if max_bottom_drop >= btm_f else ("WARN" if max_bottom_drop >= btm_w else "PASS"),
+        f"max flat-strip drop {max_bottom_drop} at t={max_drop_t:.1f}s (WARN >= {btm_w}, FAIL >= {btm_f})",
+    )
+
+    max_smear_t, max_smear_px, max_smear_edges = max(edge_smears, key=lambda x: x[1])
+    sm_w = float(rules.get("edge_smear_px_warn", 12.0))
+    sm_f = float(rules.get("edge_smear_px_fail", 20.0))
+    if max_smear_px >= sm_w:
+        for t_s, px, _ in edge_smears:
+            if px >= sm_w:
+                flag(t_s, "SMR")
+    add_check(
+        "edge_smear_px", max_smear_px,
+        "FAIL" if max_smear_px >= sm_f else ("WARN" if max_smear_px >= sm_w else "PASS"),
+        f"max edge streak {max_smear_px}px at t={max_smear_t:.1f}s edges={max_smear_edges} (FAIL >= {sm_f}px)",
+    )
+
+    dur_s, _ = ffprobe_info(video_path)
+    bf = measure_temporal_border_flicker(video_path, dur_s)
+    bf_w = float(rules.get("border_flicker_rel_warn", 0.20))
+    bf_f = float(rules.get("border_flicker_rel_fail", 0.26))
+    add_check(
+        "border_flicker_rel", bf["median"],
+        "FAIL" if bf["median"] >= bf_f else ("WARN" if bf["median"] >= bf_w else "PASS"),
+        f"median={bf['median']}, p90={bf['p90']} across {bf['samples']} aligned pairs (FAIL >= {bf_f})",
+    )
+
+    statuses = [c["status"] for c in checks]
+    overall = "FAIL" if "FAIL" in statuses else ("WARN" if "WARN" in statuses else "PASS")
+    header = (
+        f"Motion Strip QC ({interval_s:.1f}s, {len(frames)} frames) | {overall} | "
+        f"pop={max_pop_pct}% | y_jitter={y_range}px | xfade={n_xfd} | shadow_std={shadow_std_max}px | btm_drop={max_bottom_drop}"
+    )
+    render_motion_strip_png(frames, flagged_t, header, out_png)
+
+    return {
+        "video": str(video_path),
+        "strip_png": str(out_png),
+        "sample_interval_s": interval_s,
+        "frame_count": len(frames),
+        "status": overall,
+        "summary_counts": {s: statuses.count(s) for s in ("PASS", "WARN", "FAIL")},
+        "metrics": {
+            "max_label_scale_pop_pct": max_pop_pct,
+            "label_scale_pop_events": scale_pops,
+            "subtitle_y_jitter_range_px": y_range,
+            "subtitle_y_jitter_std_px": y_std,
+            "subtitle_max_width_px": max_w,
+            "subtitle_frames_measured": len(caption_records),
+            "subtitle_crossfade_overlap_frames": n_xfd,
+            "subtitle_crossfade_events": crossfade_overlaps,
+            "shadow_clusters_measured": len(shadow_samples),
+            "shadow_offset_median_px": [dx_med, dy_med],
+            "shadow_offset_std_px": [dx_std, dy_std],
+            "bottom_edge_luma_drop_max": max_bottom_drop,
+            "bottom_edge_luma_drop_t_s": max_drop_t,
+            "edge_smear_max_px": max_smear_px,
+            "edge_smear_t_s": max_smear_t,
+            "border_flicker_rel_median": bf["median"],
+            "border_flicker_rel_p90": bf["p90"],
+            "border_flicker_samples": bf["samples"],
+        },
+        "checks": checks,
+    }
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--video", type=Path, required=True)
+    ap.add_argument("--out-png", type=Path, default=GE.out_dir() / "motion_strip_0.4s.png")
+    ap.add_argument("--out-json", type=Path, default=GE.out_dir() / "qc_motion_strip_report.json")
+    ap.add_argument("--rules", type=Path, default=RULES_DEFAULT)
+    ap.add_argument("--interval-s", type=float, default=0.4)
+    ap.add_argument("--strict", action="store_true")
+    args = ap.parse_args()
+
+    rep = evaluate_motion_strip(args.video, args.out_png, args.rules, args.interval_s)
+    args.out_json.parent.mkdir(parents=True, exist_ok=True)
+    args.out_json.write_text(json.dumps(rep, indent=2), encoding="utf-8")
+    print(f"Motion Strip QC: {rep['status']} | counts={rep['summary_counts']} | frames={rep['frame_count']}")
+    for c in rep["checks"]:
+        print(f"  [{c['status']:4s}] {c['metric']}: {c['value']} ({c['detail']})")
+    print(f"Strip PNG: {args.out_png}")
+    print(f"Report:    {args.out_json}")
+    if args.strict and rep["status"] == "FAIL":
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()

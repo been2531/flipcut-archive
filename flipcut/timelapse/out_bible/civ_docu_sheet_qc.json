@@ -1,0 +1,89 @@
+{
+ "sheet": "/workspace/downloads/flipcut_hybrid_a_docu_sheet.png",
+ "size": [
+  2200,
+  3056
+ ],
+ "text_overlaps": [],
+ "off_frame": [],
+ "margin_overflow": [],
+ "rects": 68,
+ "cuts": {
+  "A_piece": {
+   "overlaps": [],
+   "off_frame": [],
+   "arrow_hits": [
+    "NINEVEH"
+   ],
+   "units": []
+  },
+  "A_docu": {
+   "overlaps": [],
+   "off_frame": [],
+   "arrow_hits": [
+    "NINEVEH"
+   ],
+   "units": [
+    {
+     "sprite": [
+      604.1,
+      661.1,
+      705.4,
+      793.1
+     ],
+     "shadow": [
+      604.1,
+      661.1,
+      705.4,
+      800.0
+     ],
+     "h_px": 132.0,
+     "w_px": 101.3,
+     "sh_rx": 46.6,
+     "sh_ry": 6.9,
+     "core_rx": 30.4,
+     "core_ry": 3.2,
+     "tag": "ARMY-A",
+     "lon": 39.55,
+     "lat": 34.86
+    }
+   ]
+  },
+  "B_piece": {
+   "overlaps": [],
+   "off_frame": [],
+   "arrow_hits": [],
+   "units": []
+  },
+  "B_docu": {
+   "overlaps": [],
+   "off_frame": [],
+   "arrow_hits": [],
+   "units": [
+    {
+     "sprite": [
+      741.3,
+      775.4,
+      842.7,
+      907.4
+     ],
+     "shadow": [
+      741.3,
+      775.4,
+      842.7,
+      914.3
+     ],
+     "h_px": 132.0,
+     "w_px": 101.3,
+     "sh_rx": 46.6,
+     "sh_ry": 6.9,
+     "core_rx": 30.4,
+     "core_ry": 3.2,
+     "tag": "ARMY-B",
+     "lon": 42.6,
+     "lat": 32.75
+    }
+   ]
+  }
+ }
+}

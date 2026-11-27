@@ -1,0 +1,290 @@
+{
+ "pack": "flipcut_modern_war_pack",
+ "canvases": {
+  "unit": [
+   512,
+   512
+  ],
+  "backdrop": [
+   1080,
+   1920
+  ]
+ },
+ "subtitle_safe": [
+  1580,
+  1920
+ ],
+ "units": [
+  {
+   "id": "unit_cyber_server_docu",
+   "ko": "데이터센터 서버랙·사이버 노드",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "base": 0,
+   "figure_h": 470,
+   "foot": [
+    256,
+    469
+   ],
+   "alpha_top": 18,
+   "alpha_bottom": 487,
+   "corner_px": 0.0,
+   "edge_pink": -11.4,
+   "halo_ratio": 0.0,
+   "edge_bright": 51.5,
+   "soft_ratio": 0.0144,
+   "cover": 0.3685,
+   "corner_alpha": 0.0,
+   "edge_key": 0.0013,
+   "key": [
+    251,
+    2,
+    251
+   ],
+   "halo_ok": true
+  },
+  {
+   "id": "unit_euv_lithography_docu",
+   "ko": "EUV 노광 장비·웨이퍼 모듈",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "base": 0,
+   "figure_h": 331,
+   "foot": [
+    256,
+    471
+   ],
+   "alpha_top": 157,
+   "alpha_bottom": 487,
+   "corner_px": 0.0,
+   "edge_pink": -2.98,
+   "halo_ratio": 0.0,
+   "edge_bright": 128.7,
+   "soft_ratio": 0.0079,
+   "cover": 0.428,
+   "corner_alpha": 0.0,
+   "edge_key": 0.0021,
+   "key": [
+    250,
+    2,
+    249
+   ],
+   "halo_ok": true
+  },
+  {
+   "id": "unit_semiconductor_fab_docu",
+   "ko": "현대 반도체 팹 클린룸 단지",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "base": 0,
+   "figure_h": 276,
+   "foot": [
+    256,
+    474
+   ],
+   "alpha_top": 212,
+   "alpha_bottom": 487,
+   "corner_px": 0.0,
+   "edge_pink": -6.94,
+   "halo_ratio": 0.0,
+   "edge_bright": 151.0,
+   "soft_ratio": 0.0069,
+   "cover": 0.2958,
+   "corner_alpha": 0.0,
+   "edge_key": 0.0012,
+   "key": [
+    250,
+    2,
+    250
+   ],
+   "halo_ok": true
+  }
+ ],
+ "backdrops": [
+  {
+   "id": "bg_medieval_battlefield",
+   "ko": "안개 낀 중세·근대 평원 전장",
+   "size": [
+    1080,
+    1920
+   ],
+   "mode": "RGB",
+   "luma": 0.348,
+   "stage_y": 1450,
+   "horizon_y": 980,
+   "sub_scrim": 70,
+   "band_scrim": {
+    "mean": 0.1115,
+    "std": 0.0767,
+    "p95": 0.2462,
+    "max": 0.6187
+   },
+   "sub_contrast_scrim": 6.07,
+   "text_free": true,
+   "people_free": true,
+   "note": "젖은 흙길·고랑·물웅덩이·부러진 말뚝·안개. 병사·말·깃발·무기 0."
+  },
+  {
+   "id": "bg_ww2_landing_beach",
+   "ko": "2차대전 상륙 해변과 콘크리트 방벽",
+   "size": [
+    1080,
+    1920
+   ],
+   "mode": "RGB",
+   "luma": 0.3571,
+   "stage_y": 1520,
+   "horizon_y": 760,
+   "sub_scrim": 95,
+   "band_scrim": {
+    "mean": 0.1264,
+    "std": 0.0616,
+    "p95": 0.2312,
+    "max": 0.3727
+   },
+   "sub_contrast_scrim": 5.56,
+   "text_free": true,
+   "people_free": true,
+   "note": "젖은 모래·파도·콘크리트 방벽·철조망·대전차 장애물. 인물·상륙정·난파선 0."
+  },
+  {
+   "id": "bg_semiconductor_fab",
+   "ko": "현대 반도체 클린룸 내부",
+   "size": [
+    1080,
+    1920
+   ],
+   "mode": "RGB",
+   "luma": 0.3449,
+   "stage_y": 1470,
+   "horizon_y": 880,
+   "sub_scrim": 220,
+   "band_scrim": {
+    "mean": 0.1277,
+    "std": 0.0531,
+    "p95": 0.2356,
+    "max": 0.5646
+   },
+   "sub_contrast_scrim": 5.51,
+   "text_free": true,
+   "people_free": true,
+   "note": "클린룸 복도·설비 라인·빈 스크린·웨이퍼 카트. 인물·장비 각인 문자 0."
+  },
+  {
+   "id": "bg_modern_strait_port",
+   "ko": "황혼의 현대 컨테이너 항만과 좁은 해협(항공 부감)",
+   "size": [
+    1080,
+    1920
+   ],
+   "mode": "RGB",
+   "luma": 0.1982,
+   "stage_y": 1400,
+   "horizon_y": 110,
+   "sub_scrim": 70,
+   "band_scrim": {
+    "mean": 0.0767,
+    "std": 0.0145,
+    "p95": 0.0996,
+    "max": 0.6714
+   },
+   "sub_contrast_scrim": 7.73,
+   "text_free": true,
+   "people_free": true,
+   "note": "컨테이너 열·갠트리 크레인·황혼 해협. 배·사람·항만 표지판 문자 0."
+  }
+ ],
+ "cuts": [
+  {
+   "tag": "01",
+   "bg": "bg_semiconductor_fab",
+   "size": [
+    1080,
+    1920
+   ],
+   "units": [
+    {
+     "aid": "char_engineer_analyst_docu",
+     "box": [
+      230,
+      1230,
+      407,
+      1530
+     ]
+    },
+    {
+     "aid": "unit_euv_lithography_docu",
+     "box": [
+      386,
+      1100,
+      1053,
+      1570
+     ]
+    }
+   ],
+   "unit_bottom": 1570,
+   "subtitle_boxes": [
+    [
+     79,
+     1596,
+     1001,
+     1654
+    ],
+    [
+     264,
+     1672,
+     816,
+     1723
+    ]
+   ],
+   "subtitle_inside_band": true,
+   "scene_below_safe": false
+  },
+  {
+   "tag": "02",
+   "bg": "bg_modern_strait_port",
+   "size": [
+    1080,
+    1920
+   ],
+   "units": [
+    {
+     "aid": "unit_oil_tanker_docu",
+     "box": [
+      184,
+      1200,
+      677,
+      1500
+     ]
+    }
+   ],
+   "unit_bottom": 1500,
+   "subtitle_boxes": [
+    [
+     112,
+     1596,
+     968,
+     1654
+    ],
+    [
+     127,
+     1672,
+     953,
+     1723
+    ]
+   ],
+   "subtitle_inside_band": true,
+   "scene_below_safe": false
+  }
+ ],
+ "pass_": true
+}

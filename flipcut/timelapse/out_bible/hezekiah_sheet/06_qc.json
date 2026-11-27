@@ -1,0 +1,113 @@
+{
+ "cut": "06",
+ "t": "39–45 s",
+ "verse": "2 KINGS 19:36",
+ "title": "THE RETREAT",
+ "cam": {
+  "name": "H6",
+  "span": 13.4,
+  "lon0": 31.9,
+  "lon1": 45.3,
+  "top_lat": 43.97,
+  "bottom_lat": 24.45,
+  "plate": "bible_mid_z8"
+ },
+ "ev": "줌아웃 13.4° · 니네베 등장 · 예루살렘→니네베 퇴각 점선 화살표 · 버려진 포위 링 잔해 · 성전 금빛 여운",
+ "narration": [
+  "Sennacherib broke camp and fled",
+  "to Nineveh — and never came back."
+ ],
+ "script": "Sennacherib broke camp, fled back to Nineveh, and never touched the city again.",
+ "sub": {
+  "rect": [
+   71.0,
+   1457.5,
+   1009.0,
+   1542.5
+  ],
+  "size": 48.0,
+  "lines": [
+   "Sennacherib broke camp and fled",
+   "to Nineveh — and never came back."
+  ],
+  "widths": [
+   887.2,
+   937.9
+  ]
+ },
+ "overlaps": [],
+ "allowed": [],
+ "off_frame": [],
+ "arrow_hits": [],
+ "band_hits": [],
+ "bottom_hits": [],
+ "in_band": true,
+ "head_bottom": 232.0,
+ "rects": [
+  [
+   "TAG-RETREAT",
+   [
+    444.8,
+    912.3,
+    638.4,
+    941.6
+   ]
+  ],
+  [
+   "TEMPLE",
+   [
+    213.4,
+    1184.0,
+    324.1,
+    1255.0
+   ]
+  ],
+  [
+   "JERUSALEM",
+   [
+    366.6,
+    1189.0,
+    562.8,
+    1226.0
+   ]
+  ],
+  [
+   "NINEVEH",
+   [
+    727.4,
+    746.9,
+    894.5,
+    779.9
+   ]
+  ],
+  [
+   "REGION-ASSYRIA",
+   [
+    550.2,
+    1083.3,
+    771.6,
+    1108.6
+   ]
+  ],
+  [
+   "REGION-JUDAH",
+   [
+    102.6,
+    1348.2,
+    244.0,
+    1374.9
+   ]
+  ]
+ ],
+ "deco_rects": [
+  [
+   "DECO-RING",
+   [
+    170.7,
+    1216.0,
+    366.7,
+    1284.0
+   ]
+  ]
+ ]
+}

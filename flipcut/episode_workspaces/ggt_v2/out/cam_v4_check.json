@@ -1,0 +1,44 @@
+{
+ "moves_0_15": 7,
+ "moves_per_10s": 4.67,
+ "burst_len": [
+  0.44,
+  0.7
+ ],
+ "burst_sum_share": 0.276,
+ "hd_range": [
+  6.5,
+  24.1
+ ],
+ "hd_range_x": 3.71,
+ "hd_range_v3": [
+  4.7,
+  52.9
+ ],
+ "hd_range_v3_x": 11.18,
+ "pan_px_p50": 1.39,
+ "pan_px_max": 18.6,
+ "pan_px_p50_v3": 2.74,
+ "pan_px_max_v3": 11.8,
+ "share_frames_over_3x_still": 0.109,
+ "hold_drift_p50_H_s": 0.021,
+ "hold_drift_max_H_s": 0.164,
+ "burst_profile": {
+  "0.2": 0.311,
+  "0.5": 0.669,
+  "0.8": 0.897
+ },
+ "burst_example": {
+  "t": 6.98,
+  "L": 0.7,
+  "segment": 4.45,
+  "travel_before_burst": 0.307
+ },
+ "zoom_rate_p95_pct_s": 49.0,
+ "zoom_rate_max_pct_s": 388.0,
+ "mode_mix": {
+  "zoom_out": 2,
+  "zoom_in": 2,
+  "reframe": 3
+ }
+}

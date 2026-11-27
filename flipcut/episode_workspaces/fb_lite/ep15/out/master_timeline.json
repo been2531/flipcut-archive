@@ -1,0 +1,119 @@
+{
+ "total": 15.0,
+ "voice": "M1",
+ "speed": 1.18,
+ "gap_s": 0.0,
+ "first_word_s": 0.1,
+ "speech_s": 12.488,
+ "words": 34,
+ "wpm": 0,
+ "spoken_wpm": 0,
+ "alignment": "authored",
+ "beats": [
+  {
+   "id": "c1_europe",
+   "role": "hook",
+   "say": "France has eight land borders.",
+   "t0": 0.0,
+   "t1": 1.87,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "France has eight land borders.",
+     "cap": "Eight land borders",
+     "t0": 0.03,
+     "t1": 1.84,
+     "words": []
+    }
+   ],
+   "speech": [
+    0.1,
+    1.427
+   ]
+  },
+  {
+   "id": "c2_pyrenees",
+   "role": "turn",
+   "say": "This one, with Spain, runs six hundred and twenty-three kilometres.",
+   "t0": 1.9,
+   "t1": 4.92,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "This one, with Spain, runs six hundred and twenty-three kilometres.",
+     "cap": "623 km, with Spain",
+     "t0": 1.93,
+     "t1": 4.89,
+     "words": []
+    }
+   ],
+   "speech": [
+    2.0,
+    4.654
+   ]
+  },
+  {
+   "id": "c3_atlantic",
+   "role": "turn",
+   "say": "Now cross the Atlantic, to French Guiana.",
+   "t0": 4.95,
+   "t1": 7.27,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "Now cross the Atlantic, to French Guiana.",
+     "cap": "Cross the Atlantic",
+     "t0": 4.98,
+     "t1": 7.24,
+     "words": []
+    }
+   ],
+   "speech": [
+    5.05,
+    6.966
+   ]
+  },
+  {
+   "id": "c4_guiana",
+   "role": "turn",
+   "say": "Here, the border with Brazil is seven hundred and thirty kilometres.",
+   "t0": 7.3,
+   "t1": 10.42,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "Here, the border with Brazil is seven hundred and thirty kilometres.",
+     "cap": "730 km, with Brazil",
+     "t0": 7.33,
+     "t1": 10.39,
+     "words": []
+    }
+   ],
+   "speech": [
+    7.4,
+    10.153
+   ]
+  },
+  {
+   "id": "c5_cutout",
+   "role": "turn",
+   "say": "Peeled off and straightened: Brazil is a hundred and seven kilometres longer.",
+   "t0": 10.45,
+   "t1": 14.97,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "Peeled off and straightened: Brazil is a hundred and seven kilometres longer.",
+     "cap": "France's longest border is with Brazil",
+     "t0": 10.48,
+     "t1": 14.94,
+     "words": []
+    }
+   ],
+   "speech": [
+    10.55,
+    14.388
+   ]
+  }
+ ]
+}

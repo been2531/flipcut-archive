@@ -1,0 +1,105 @@
+{
+ "generated": "validate_all_scenarios.py",
+ "result": "PASS",
+ "stats": {
+  "episodes": 12,
+  "cuts": 93,
+  "pins": 151,
+  "units": 95,
+  "fact_refs": 89,
+  "data_refs": 9,
+  "sub_max": 36
+ },
+ "errors": [],
+ "warnings": [],
+ "episodes": {
+  "historical_war": [
+   {
+    "file": "historical_war/01_punic_hannibal_alps.json",
+    "title": "한니발 — 알프스 24일, 칸나이 하루",
+    "cuts": 9,
+    "seconds": 48.0,
+    "subtitle_max": 31
+   },
+   {
+    "file": "historical_war/02_napoleon_austerlitz_waterloo.json",
+    "title": "아우스테를리츠에서 워털루까지 — 10년",
+    "cuts": 8,
+    "seconds": 43.0,
+    "subtitle_max": 36
+   },
+   {
+    "file": "historical_war/03_ww1_western_front_gallipoli.json",
+    "title": "베르됭·솜·갈리폴리 — 세 가지로 세는 법",
+    "cuts": 8,
+    "seconds": 42.5,
+    "subtitle_max": 27
+   },
+   {
+    "file": "historical_war/04_ww2_stalingrad_normandy.json",
+    "title": "스탈린그라드에서 노르망디까지 — 두 개의 셈",
+    "cuts": 7,
+    "seconds": 37.5,
+    "subtitle_max": 31
+   },
+   {
+    "file": "historical_war/05_ww2_pacific_midway.json",
+    "title": "미드웨이 — 5분, 항모 4척",
+    "cuts": 8,
+    "seconds": 41.5,
+    "subtitle_max": 30
+   },
+   {
+    "file": "historical_war/06_korean_war_incheon.json",
+    "title": "낙동강에서 인천까지 — 13일",
+    "cuts": 8,
+    "seconds": 43.0,
+    "subtitle_max": 30
+   }
+  ],
+  "modern_geo": [
+   {
+    "file": "modern_geo/01_red_sea_suez_crisis.json",
+    "title": "수에즈, 1년에 배의 절반을 잃다",
+    "cuts": 8,
+    "seconds": 42.0,
+    "subtitle_max": 32
+   },
+   {
+    "file": "modern_geo/02_strait_of_hormuz_chokepoint.json",
+    "title": "호르무즈 — 21마일, 세계 원유의 5분의 1",
+    "cuts": 7,
+    "seconds": 38.0,
+    "subtitle_max": 30
+   },
+   {
+    "file": "modern_geo/03_taiwan_strait_chips_chain.json",
+    "title": "대만 — 126km의 물길, 92%의 칩",
+    "cuts": 8,
+    "seconds": 42.5,
+    "subtitle_max": 33
+   },
+   {
+    "file": "modern_geo/04_ukraine_drone_missile_warfare.json",
+    "title": "우크라이나 — 땅 0.8%, 드론 4배",
+    "cuts": 8,
+    "seconds": 42.5,
+    "subtitle_max": 28
+   },
+   {
+    "file": "modern_geo/05_black_sea_grain_corridor.json",
+    "title": "흑해 — 하나의 출구, 2억 톤",
+    "cuts": 7,
+    "seconds": 37.0,
+    "subtitle_max": 31
+   },
+   {
+    "file": "modern_geo/06_malacca_strait_chokepoint.json",
+    "title": "말라카 — 2.7km, 하루 2,250만 배럴",
+    "cuts": 7,
+    "seconds": 37.0,
+    "subtitle_max": 34
+   }
+  ]
+ }
+}

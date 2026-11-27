@@ -1,0 +1,1815 @@
+{
+ "schema": "pickle-factbank/1.0",
+ "bank": "biblical",
+ "title_ko": "성경 재생목록 검증 팩트 뱅크",
+ "playlist": {
+  "label_ko": "성경 (5대 제국 · 사도행전)",
+  "channel_hint": "성경 지도 시리즈 — 고대 근동 위성판, 예루살렘 앵커, 연대 레일"
+ },
+ "built": "2026-11-23",
+ "editor_note_ko": "성경 구절은 원전 텍스트(primary_text), 고고학·세속 사료는 extra-biblical 근거로 분리했다. 연대는 '본문이 말하는 값'과 '학계가 계산한 값'을 구분했고, 외부 사료가 없는 사건은 없다고 명시했다.",
+ "status_vocab": {
+  "attested": "1차 사료·공식 통계에서 직접 확인됨",
+  "consensus": "학계·기관 다수 견해",
+  "debated": "견해가 갈림 — 값은 범위로 제시",
+  "reconstructed": "복원·추정값 (계산 근거 있음)",
+  "primary_text": "원전 텍스트 자체가 근거 (성경 구절 등)"
+ },
+ "sources": {
+  "BIB-S01": {
+   "publisher": "bible-api.com",
+   "title": "Bible text lookup API (KJV) — 구절별 조회",
+   "url": "https://bible-api.com/",
+   "date": "n/a",
+   "accessed": "2026-11-23",
+   "kind": "primary_text_api",
+   "note_ko": "KJV(퍼블릭 도메인) 본문을 구절 단위로 조회해 절 번호와 문구를 대조했다. 각 팩트의 scripture 항목이 실제 조회한 구절이다."
+  },
+  "BIB-S02": {
+   "publisher": "Wikipedia",
+   "title": "Merneptah Stele",
+   "url": "https://en.wikipedia.org/wiki/Merneptah_Stele",
+   "date": "2026-10-02",
+   "accessed": "2026-11-23",
+   "kind": "reference",
+   "note_ko": "BC 1208년(메르넵타 5년) 석비, 28행 중 27행 'Israel', 사람을 뜻하는 한정사. 카이로 이집트 박물관 JE 31408."
+  },
+  "BIB-S03": {
+   "publisher": "Biblical Archaeology Society (BAS Library)",
+   "title": "The Merneptah Stela: Israel Enters History",
+   "url": "https://library.biblicalarchaeology.org/sidebar/the-merneptah-stela-israel-enters-history/",
+   "date": "1997-07-01",
+   "accessed": "2026-11-23",
+   "kind": "scholarly",
+   "note_ko": "아스글론·게셀·야노암은 도시국가 한정사, '이스라엘'은 민족 한정사 — 최초의 성경 밖 이스라엘 언급."
+  },
+  "BIB-S04": {
+   "publisher": "The Jewish Museum (Israel Museum 소장품 대여 전시)",
+   "title": "Tel Dan Stele",
+   "url": "https://thejewishmuseum.org/exhibitions/tel-dan-stele/",
+   "date": "2024-12-05",
+   "accessed": "2026-11-23",
+   "kind": "museum",
+   "note_ko": "BC 9세기 아람왕 하사엘의 승전비, '다윗의 집(House of David)' 최초 성경 밖 언급. 1993년 첫 조각, 1994년 2조각 추가 발견."
+  },
+  "BIB-S05": {
+   "publisher": "The British Museum",
+   "title": "The Cyrus Cylinder (museum number 90920)",
+   "url": "https://www.britishmuseum.org/collection/object/W_1880-0617-1941",
+   "date": "제작 BC 539년 이후",
+   "accessed": "2026-11-23",
+   "kind": "museum",
+   "note_ko": "바빌론 함락(BC 539)과 나보니두스 인도, 신상·민족 귀환 정책 기록. '인권 헌장'이라는 표현은 박물관이 명시적으로 부정."
+  },
+  "BIB-S06": {
+   "publisher": "The British Museum",
+   "title": "Babylonian Chronicle BM 21946 (Nebuchadnezzar Chronicle)",
+   "url": "https://www.britishmuseum.org/collection/object/W_1896-0409-51",
+   "date": "BC 550~400년 제작",
+   "accessed": "2026-11-23",
+   "kind": "museum",
+   "note_ko": "BC 605~594년 기록. '유다의 성' 포위, 아달월 2일(BC 597년 3월 15/16일) 함락·왕 사로잡힘."
+  },
+  "BIB-S07": {
+   "publisher": "The British Museum",
+   "title": "The Taylor Prism (Sennacherib Prism, museum number 91032)",
+   "url": "https://www.britishmuseum.org/collection/object/W_1855-1003-1",
+   "date": "BC 691년 제작",
+   "accessed": "2026-11-23",
+   "kind": "museum",
+   "note_ko": "산헤립 제3차 원정(BC 701) 기록. 히스기야 조공, 46개 성 함락, 200,150명 사로잡음."
+  },
+  "BIB-S08": {
+   "publisher": "Ludwig-Maximilians-Universität München (BZAW 511)",
+   "title": "Contextualizing the Last Days of the Kingdom of Israel — What Can Assyrian Official Inscriptions Tell Us?",
+   "url": "https://epub.ub.uni-muenchen.de/59091/1/Novotny_BZAW%20511%20%282018%29.pdf",
+   "date": "2018",
+   "accessed": "2026-11-23",
+   "kind": "scholarly",
+   "note_ko": "사르곤 2세 님루드 프리즘의 사마리아 기록. 사로잡은 수는 27,280 또는 47,280(파손된 숫자 판독 논쟁), 병거 50/200."
+  },
+  "BIB-S09": {
+   "publisher": "Bible Odyssey (Society of Biblical Literature)",
+   "title": "Erastus, Gallio, and Paul",
+   "url": "https://www.bibleodyssey.org/articles/erastus-gallio-and-paul/",
+   "date": "2017-07-27",
+   "accessed": "2026-11-23",
+   "kind": "scholarly",
+   "note_ko": "델포이 갈리오 비문(AD 52경)이 고린도 선교 연대의 기준점. 사도행전 18:11의 1년 6개월과 결합."
+  },
+  "BIB-S10": {
+   "publisher": "Metzger Collection",
+   "title": "Gallio Inscription, Corinth (MC 0463)",
+   "url": "https://metzgercollection.pastperfectonline.com/webobject/5A78D1CB-4E6C-47DD-B008-499150464563",
+   "date": "n/a",
+   "accessed": "2026-11-23",
+   "kind": "museum_record",
+   "note_ko": "클라우디우스가 델포이에 보낸 서신, '루키우스 유니우스 갈리오 … 아카이아 총독'. AD 51~52년."
+  },
+  "BIB-S11": {
+   "publisher": "The Israel Museum, Jerusalem",
+   "title": "Latin dedicatory inscription mentioning Pontius Pilate, the procurator of Judea",
+   "url": "https://www.imj.org.il/en/node/6580989",
+   "date": "26–36 CE",
+   "accessed": "2026-11-23",
+   "kind": "museum",
+   "note_ko": "가이사랴 극장 계단에서 재사용된 석재. '…Pon]tius Pilate … Praef]ect of Judea' — 직함은 총독(procurator)이 아니라 장관(prefect)."
+  },
+  "BIB-S12": {
+   "publisher": "Perseus Digital Library (Tufts University)",
+   "title": "Tacitus, Annals XV.44 (Church & Brodribb trans.)",
+   "url": "http://www.perseus.tufts.edu/cgi-bin/ptext?lookup=Tac.+Ann.+15.44",
+   "date": "AD 116경 원전",
+   "accessed": "2026-11-23",
+   "kind": "primary_text",
+   "note_ko": "'Christus … suffered the extreme penalty during the reign of Tiberius at the hands of one of our procurators, Pontius Pilatus.'"
+  },
+  "BIB-S13": {
+   "publisher": "Dickinson College Commentaries",
+   "title": "Tacitus, Annals 15.44 — commentary",
+   "url": "https://dcc.dickinson.edu/tacitus-annals/15-44",
+   "date": "n/a",
+   "accessed": "2026-11-23",
+   "kind": "scholarly",
+   "note_ko": "'the earliest reference to the execution of Christ by order of Pilate in pagan literature'. 필라투스 직함은 praefectus가 맞고 procurator는 클라우디우스 이후 용례."
+  },
+  "BIB-S14": {
+   "publisher": "Center for Online Judaic Studies (Josephus trans.)",
+   "title": "Josephus, War VI, 149-266: The Final Roman Victory",
+   "url": "https://cojs.org/josephus-_war_vi-_149-266-_the_final_roman_victory/",
+   "date": "AD 75경 원전",
+   "accessed": "2026-11-23",
+   "kind": "primary_text",
+   "note_ko": "성전 방화 경위(6.228~266). 250항: '루스(아브)월 10일' — 바빌론에 의해 처음 불탄 날과 같은 날이라고 요세푸스가 서술."
+  },
+  "BIB-S15": {
+   "publisher": "History Today",
+   "title": "Jerusalem Burning, AD 70",
+   "url": "https://www.historytoday.com/archive/feature/jerusalem-burning-ad-70",
+   "date": "2022-02-17",
+   "accessed": "2026-11-23",
+   "kind": "scholarly_essay",
+   "note_ko": "성전이 639년 45일 서 있었다는 요세푸스 계산, 티투스 책임 논쟁, 티투스 개선문의 성전 기물(금 촛대·제사상) 부조."
+  },
+  "BIB-S16": {
+   "publisher": "BiblicalTraining Library",
+   "title": "Chronology of the Old Testament",
+   "url": "https://www.biblicaltraining.org/library/chronology-of-the-old-testament",
+   "date": "n/a",
+   "accessed": "2026-11-23",
+   "kind": "scholarly_overview",
+   "note_ko": "아시리아 에포님 목록(BC 763년 일식)·바빌론 연대기로 BC 연대를 고정. 사울~솔로몬 연대, 성전 착공 967/966 BC, 분열 931/930 BC."
+  },
+  "BIB-S17": {
+   "publisher": "BiblicalTraining Library",
+   "title": "Chronology of the New Testament",
+   "url": "https://www.biblicaltraining.org/library/chronology-of-the-new-testament",
+   "date": "n/a",
+   "accessed": "2026-11-23",
+   "kind": "scholarly_overview",
+   "note_ko": "티베리우스 15년 계산법, 십자가형 AD 30/33, 갈리오 총독 51/52, 바울 1차 47~48·2차 49~52·3차 52/53~55/56·체포 57/58."
+  },
+  "BIB-S18": {
+   "publisher": "Tel Aviv University",
+   "title": "Exodus: History and myth, then and now",
+   "url": "https://english.tau.ac.il/news/exodus_history_and_myth",
+   "date": "2017-04-04",
+   "accessed": "2026-11-23",
+   "kind": "university",
+   "note_ko": "'이집트나 시나이 어디에도 이야기 자체의 고고학적 증거는 없다' — 13세기설을 포함한 학계 상황."
+  },
+  "BIB-S19": {
+   "publisher": "biblical-archaeology.org",
+   "title": "Was there an exodus from Egypt?",
+   "url": "https://biblical-archaeology.org/en/locations/was-there-an-exodus-from-egypt/",
+   "date": "2022-08-30",
+   "accessed": "2026-11-23",
+   "kind": "scholarly_review",
+   "note_ko": "조기설(BC 15세기, 왕상 6:1)과 후기설(BC 13세기, 출 1:11 라암셋) 대립, '60만 남자'=약 200만 명 해석, 시나이 대규모 유랑 흔적 없음."
+  },
+  "BIB-S20": {
+   "publisher": "New Testament Studies (Cambridge University Press)",
+   "title": "Helen K. Bond, Dating the Death of Jesus: Memory and the Religious Imagination",
+   "url": "https://www.cambridge.org/core/journals/new-testament-studies/article/dating-the-death-of-jesus-memory-and-the-religious-imagination/0458FC0CA55BEF810BCC411AC2765860",
+   "date": "2013-09-03",
+   "accessed": "2026-11-23",
+   "kind": "peer_reviewed",
+   "note_ko": "AD 30년 4월 7일설이 다수 견해임을 정리하되, 확실한 범위는 AD 29~34년 유월절 무렵이라고 결론."
+  },
+  "BIB-S21": {
+   "publisher": "BYU Studies",
+   "title": "Dating the Death of Jesus Christ",
+   "url": "https://byustudies.byu.edu/article/dating-the-death-of-jesus-christ",
+   "date": "n/a",
+   "accessed": "2026-11-23",
+   "kind": "scholarly",
+   "note_ko": "AD 30년설 대 AD 33년설 비율 2:1 이상. 루가 3:1 티베리우스 15년(시리아 회계법)을 AD 27년 가을로 계산."
+  },
+  "BIB-S22": {
+   "publisher": "Wikipedia",
+   "title": "Siege of Tyre (332 BC)",
+   "url": "https://en.wikipedia.org/wiki/Siege_of_Tyre_(332_BC)",
+   "date": "2026-08-22",
+   "accessed": "2026-11-23",
+   "kind": "reference",
+   "note_ko": "BC 332년 1~7월, 6개월(혹은 7개월) 공성. 섬도시 두로, 1km 제방, 이동 공성탑."
+  },
+  "BIB-S23": {
+   "publisher": "Wikisource (Arrian, Anabasis of Alexander II.XVIII)",
+   "title": "Siege of Tyre — Construction of a Mole from the Mainland to the Island",
+   "url": "https://en.wikisource.org/wiki/The_Anabasis_of_Alexander/Book_II/Chapter_XVIII",
+   "date": "2세기 원전",
+   "accessed": "2026-11-23",
+   "kind": "primary_text",
+   "note_ko": "알렉산드로스가 제방을 쌓고 두 개의 탑에 공성 병기를 올린 경위(1차 사료)."
+  },
+  "BIB-S24": {
+   "publisher": "bible.org",
+   "title": "Chapter 3: Dating the Apocalypse",
+   "url": "https://bible.org/book/export/html/53",
+   "date": "n/a",
+   "accessed": "2026-11-23",
+   "kind": "scholarly_overview",
+   "note_ko": "이레나이우스 '도미티아누스 치세 말' 증언의 번역·해석 문제와 후대 증언이 모두 그 한 명에게서 파생한다는 논의."
+  },
+  "BIB-S25": {
+   "publisher": "Wikipedia",
+   "title": "Kings of Israel and Judah",
+   "url": "https://en.wikipedia.org/wiki/Kings_of_Israel_and_Judah",
+   "date": "2026-11-03",
+   "accessed": "2026-11-23",
+   "kind": "reference",
+   "note_ko": "Albright·Thiele·Galil·Kitchen 연대 대조표. 다윗 1010–970, 솔로몬 970–931(Thiele/Galil/Kitchen)."
+  },
+  "BIB-S26": {
+   "publisher": "Biblical Archaeology Society (BAS Library)",
+   "title": "Kenneth A. Kitchen, How We Know When Solomon Ruled",
+   "url": "https://library.biblicalarchaeology.org/article/how-we-know-when-solomon-ruled/",
+   "date": "2001-09-01",
+   "accessed": "2026-11-23",
+   "kind": "scholarly",
+   "note_ko": "Thiele와 Galil이 독립적으로 931/930 BC 분열에 도달."
+  },
+  "BIB-S27": {
+   "publisher": "Wikipedia",
+   "title": "Kingdom of Israel (united monarchy)",
+   "url": "https://en.wikipedia.org/wiki/Kingdom_of_Israel_(united_monarchy)",
+   "date": "2026-11-14",
+   "accessed": "2026-11-23",
+   "kind": "reference",
+   "note_ko": "다윗·솔로몬 실재는 다수설이나 규모·성격은 논쟁. Finkelstein 낮은 연대론 대 Mazar 전통 연대론."
+  },
+  "BIB-S28": {
+   "publisher": "OpenBible.info (CC BY 4.0)",
+   "title": "Bible Geocoding Data — repo 사본 geo_bank/bible/places.json",
+   "url": "https://www.openbible.info/geo/",
+   "date": "2026-11-23 내려받음",
+   "accessed": "2026-11-23",
+   "kind": "gazetteer",
+   "note_ko": "지명 좌표와 신뢰도(confidence). 1000=1차 비정. 시내산 463, 비하히롯 255 등 낮은 값은 후보지 수준."
+  },
+  "BIB-S29": {
+   "publisher": "The British Museum",
+   "title": "Nabonidus Chronicle (museum number 35382)",
+   "url": "https://www.britishmuseum.org/collection/object/W_Sp-II-964",
+   "date": "제작 BC 3~2세기 추정",
+   "accessed": "2026-11-23",
+   "kind": "museum",
+   "note_ko": "나보니두스 17년(BC 539) 기록을 담은 점토판. 바빌론 함락의 1차 사료."
+  },
+  "BIB-S30": {
+   "publisher": "Livius.org (A.K. Grayson, ABC 7 번역)",
+   "title": "ABC 7 (Nabonidus Chronicle)",
+   "url": "https://www.livius.org/sources/content/mesopotamian-chronicles-content/abc-7-nabonidus-chronicle/",
+   "date": "n/a",
+   "accessed": "2026-11-23",
+   "kind": "primary_text",
+   "note_ko": "iii.13~19: 오피스 전투 → 시파르 무혈 함락(14일) → 우그바루가 바빌론 무혈 입성(16일) → 키루스 입성(3일). 성전 의례 중단 없었다고 기록."
+  },
+  "BIB-S31": {
+   "publisher": "Center for Online Judaic Studies",
+   "title": "The Babylonian Chronicle (Chronicle 5): Nebuchadnezzar Besieges Jerusalem, 597 BCE",
+   "url": "https://cojs.org/the_babylonian_chronicle_-chronicle_5-_nebuchadnezzar_besieges_jerusalem-_597_bce/",
+   "date": "n/a",
+   "accessed": "2026-11-23",
+   "kind": "scholarly",
+   "note_ko": "연대기 결손 구간: BC 594~557년 부분이 남아 있지 않아 586년 예루살렘 함락을 적은 바빌론 사료가 없다."
+  },
+  "BIB-S32": {
+   "publisher": "Neotestamentica 39.1 (Mark Wilson)",
+   "title": "The Early Christians in Ephesus and the Date of Revelation, Again",
+   "url": "https://www.sevenchurches.org/wp-content/uploads/2020/03/Early-Christians-Ephesus-Date-of-Revelation-Wilson.pdf",
+   "date": "2005",
+   "accessed": "2026-11-23",
+   "kind": "peer_reviewed",
+   "note_ko": "계시록 작성 연대를 AD 69년경(초기설) 대 AD 95년경(도미티아누스설)으로 정리하고, 이레나이우스 증언의 재해석을 논증."
+  }
+ },
+ "episodes": [
+  {
+   "id": "exodus",
+   "order": 1,
+   "title_ko": "출애굽 — 이집트에서 시내산까지",
+   "period_ko": "BC 15세기설(전통) 또는 BC 13세기설 — 논쟁",
+   "period": {
+    "start": -1446,
+    "end": -1208
+   },
+   "hook_ko": "430년 만의 탈출, 그 경로에는 아직 확정된 지도가 없다",
+   "logline_ko": "본문이 말하는 연대와 고고학이 말하는 연대가 200년 어긋나는 사건. 어느 쪽도 확정하지 않고 두 값을 나란히 세운다.",
+   "facts": [
+    {
+     "id": "ex.430",
+     "claim_ko": "이집트 체류 기간은 430년으로 기록된다",
+     "value_ko": "430년",
+     "status": "primary_text",
+     "scripture": [
+      "Exod 12:40-41"
+     ],
+     "evidence": [
+      {
+       "kind": "primary_text",
+       "ref": "Exodus 12:40-41",
+       "note_ko": "'이집트에 거한 이스라엘 자손의 거주 기간은 430년' — 그 날 만에 나왔다고 서술."
+      }
+     ],
+     "sources": [
+      "BIB-S01"
+     ],
+     "subtitle_ko": "이집트 체류 430년, 그날에 나왔다",
+     "narration_ko": "본문은 이집트에 머문 기간을 430년으로 못박고, 정확히 그 날에 나왔다고 적습니다.",
+     "caution_ko": ""
+    },
+    {
+     "id": "ex.480_1446",
+     "claim_ko": "성전 착공은 출애굽 후 480년 — 문자적으로 계산하면 출애굽은 BC 1446년",
+     "value_ko": "성전 착공 BC 967~966년 → 출애굽 BC 1446년",
+     "sort_year": -1446,
+     "status": "reconstructed",
+     "scripture": [
+      "1 Kgs 6:1",
+      "1 Kgs 6:37-38"
+     ],
+     "evidence": [
+      {
+       "kind": "calculation",
+       "ref": "1 Kings 6:1 (480년) + 솔로몬 4년 = 967/966 BC",
+       "note_ko": "솔로몬 즉위 970 BC, 4년째 = 967/966 BC. 여기에 480을 더해 1446 BC를 얻는 것이 '조기 연대'."
+      }
+     ],
+     "sources": [
+      "BIB-S01",
+      "BIB-S16"
+     ],
+     "subtitle_ko": "480년을 더하면 BC 1446 — 조기 연대",
+     "narration_ko": "성전 착공이 출애굽 480년 뒤라면, 성전을 967년으로 잡을 때 출애굽은 1446년이 됩니다.",
+     "caution_ko": "480년을 문자적으로 계산한 결과일 뿐, 확정 연대가 아니다. 후기 연대설은 BC 13세기를 택한다."
+    },
+    {
+     "id": "ex.600k",
+     "claim_ko": "출애굽 인원은 '도보로 걸은 남자 60만'으로 기록된다",
+     "value_ko": "남자 60만 명 — 가족 포함 약 200만 명으로 계산됨",
+     "status": "primary_text",
+     "scripture": [
+      "Exod 12:37"
+     ],
+     "evidence": [
+      {
+       "kind": "primary_text",
+       "ref": "Exodus 12:37",
+       "note_ko": "'라암셋에서 숙곳으로 … 남자 도보자 60만 명, 아이들 외에'."
+      },
+      {
+       "kind": "calculation",
+       "ref": "biblical-archaeology.org",
+       "note_ko": "60만 남자에 가족을 더하면 약 200만 명 규모. 시나이에서 그 규모 유랑 흔적은 확인되지 않음."
+      }
+     ],
+     "sources": [
+      "BIB-S01",
+      "BIB-S19"
+     ],
+     "subtitle_ko": "도보 남자 60만 — 가족 포함 200만",
+     "narration_ko": "본문의 숫자는 남자 60만입니다. 가족을 더하면 200만에 가까워집니다.",
+     "caution_ko": "문학적 과장일 수 있다. 인구 200만은 사료가 아니라 계산값이므로 '기록된 숫자'와 구분해 말할 것."
+    },
+    {
+     "id": "ex.ramesses",
+     "claim_ko": "국고성 라암셋과 비돔 건설 — 지명이 BC 13세기 람세스 시대와 맞물린다",
+     "value_ko": "BC 13세기(후기 연대설의 근거)",
+     "sort_year": -1250,
+     "status": "debated",
+     "scripture": [
+      "Exod 1:11"
+     ],
+     "evidence": [
+      {
+       "kind": "philology",
+       "ref": "Exodus 1:11 / Pi-Ramesse",
+       "note_ko": "라암셋 지명은 람세스 2세 시대(BC 13세기)에만 쓰인 이름. 그래서 후기 연대설이 나온다."
+      }
+     ],
+     "sources": [
+      "BIB-S19"
+     ],
+     "subtitle_ko": "라암셋·비돔 → BC 13세기설의 근거",
+     "narration_ko": "본문에 나오는 국고성 라암셋은 13세기 람세스 시대의 이름이라, 학자들은 이 지명을 후기 연대의 근거로 씁니다.",
+     "caution_ko": "조기 연대(BC 15세기)와 정면으로 충돌한다. 한쪽만 말하면 시청자에게 오류를 심는다."
+    },
+    {
+     "id": "ex.merneptah",
+     "claim_ko": "BC 1208년 메르넵타 석비에 '이스라엘'이 처음 등장한다",
+     "value_ko": "BC 1208년 (메르넵타 5년)",
+     "sort_year": -1208,
+     "status": "attested",
+     "scripture": [],
+     "evidence": [
+      {
+       "kind": "archaeology",
+       "ref": "Merneptah Stele, Egyptian Museum JE 31408",
+       "note_ko": "27행 'Israel is laid waste, its seed is no more'. 아스글론·게셀·야노암은 도시 한정사, 이스라엘은 사람 한정사."
+      }
+     ],
+     "sources": [
+      "BIB-S02",
+      "BIB-S03"
+     ],
+     "subtitle_ko": "BC 1208 메르넵타 석비 — 최초의 이스라엘",
+     "narration_ko": "이집트 파라오 메르넵타가 1208년에 세운 석비에, '이스라엘은 황폐해졌다'는 문구가 남아 있습니다.",
+     "caution_ko": "석비는 승전 자랑이며 출애굽을 언급하지 않는다. '출애굽을 증명했다'고 말하면 안 된다."
+    },
+    {
+     "id": "ex.no_evidence",
+     "claim_ko": "출애굽 사건 자체를 직접 입증하는 이집트·시나이 유물은 아직 없다",
+     "value_ko": "직접 증거 없음 (부재 증거)",
+     "status": "consensus",
+     "scripture": [],
+     "evidence": [
+      {
+       "kind": "archaeology",
+       "ref": "Tel Aviv University (2017)",
+       "note_ko": "'이집트나 시나이 어디에도 이야기 자체의 고고학적 증거는 없다.'"
+      },
+      {
+       "kind": "archaeology",
+       "ref": "biblical-archaeology.org",
+       "note_ko": "이집트 기록에 노예화·재앙·대규모 탈출 언급 없음. 카데스바네아·아랏에서 해당 시기 정착지 미확인."
+      }
+     ],
+     "sources": [
+      "BIB-S18",
+      "BIB-S19"
+     ],
+     "subtitle_ko": "출애굽 직접 증거는 아직 없다",
+     "narration_ko": "지금까지 이집트와 시나이 어디에서도 출애굽을 직접 가리키는 유물은 나오지 않았습니다.",
+     "caution_ko": "'증거가 없다'는 '일어나지 않았다'와 같지 않다. 기록 보존의 문제일 수 있다는 단서를 함께 둘 것."
+    },
+    {
+     "id": "ex.sinai",
+     "claim_ko": "시내산(호렙산)의 실제 위치는 확정되지 않았다",
+     "value_ko": "미확정 — 전승지 제벨 무사(시나이반도 남부)",
+     "status": "debated",
+     "scripture": [
+      "Exod 19:1-2"
+     ],
+     "evidence": [
+      {
+       "kind": "dataset_confidence",
+       "ref": "OpenBible: mount_sinai confidence 463 / mount_horeb 730",
+       "note_ko": "지명 데이터베이스도 시내산 비정 신뢰도를 1000 만점에 463으로 낮게 잡는다."
+      }
+     ],
+     "sources": [
+      "BIB-S01",
+      "BIB-S28"
+     ],
+     "subtitle_ko": "시내산 위치는 아직 확정되지 않았다",
+     "narration_ko": "본문은 시내 광야에 이르렀다고만 말합니다. 어느 봉우리인지는 지금도 확정되지 않았습니다.",
+     "caution_ko": "제벨 무사는 4세기 이후 전승지다. 지도에 확정 핀으로 찍으면 안 되고 '전승지'로 표기."
+    },
+    {
+     "id": "ex.itinerary",
+     "claim_ko": "경로는 라암셋→숙곳→에담→비하히롯→바알스본→바다→마라→엘림→르비딤→시내산 순으로 기록된다",
+     "value_ko": "본문상 10개 지점",
+     "status": "primary_text",
+     "scripture": [
+      "Exod 12:37",
+      "Exod 13:20",
+      "Exod 14:2",
+      "Exod 15:23",
+      "Exod 15:27",
+      "Exod 17:1",
+      "Exod 19:1-2"
+     ],
+     "evidence": [
+      {
+       "kind": "primary_text",
+       "ref": "Exodus 12~19",
+       "note_ko": "각 지점은 해당 절에서 직접 확인. 지점 간 이동 기간은 본문에 명시되지 않는다."
+      }
+     ],
+     "sources": [
+      "BIB-S01",
+      "BIB-S28"
+     ],
+     "subtitle_ko": "라암셋→숙곳→홍해→마라→엘림→시내산",
+     "narration_ko": "본문이 남긴 경로는 라암셋에서 숙곳, 에담, 바다를 건너 마라와 엘림을 지나 시내산으로 향합니다.",
+     "caution_ko": "지점 비정 신뢰도가 205~448로 낮다(비하히롯 255, 바알스본 217, 믹돌 230). 지도에는 점선·후보지로만."
+    }
+   ],
+   "geo": [
+    {
+     "place_key": "rameses",
+     "note_ko": "출발지"
+    },
+    {
+     "place_key": "succoth_2",
+     "note_ko": "2차 진영"
+    },
+    {
+     "place_key": "etham",
+     "note_ko": "광야 끝"
+    },
+    {
+     "place_key": "pi_hahiroth",
+     "note_ko": "바다 앞 진영 (신뢰도 낮음)"
+    },
+    {
+     "place_key": "baal_zephon",
+     "note_ko": "바다 건너 맞은편 (신뢰도 낮음)"
+    },
+    {
+     "place_key": "marah",
+     "note_ko": "쓴 물"
+    },
+    {
+     "place_key": "elim",
+     "note_ko": "12샘·70종려"
+    },
+    {
+     "place_key": "rephidim",
+     "note_ko": "물 없음·아말렉"
+    },
+    {
+     "place_key": "mount_sinai",
+     "note_ko": "전승지 (신뢰도 463)"
+    },
+    {
+     "place_key": "kadesh_barnea",
+     "note_ko": "광야 40년의 중심 기지"
+    }
+   ],
+   "beats_ko": [
+    "430년. 숫자 하나로 시작한다. 이집트에 머문 시간이 430년이라고 본문은 못박는다.",
+    "라암셋을 떠나 숙곳, 에담. 광야 끝에 진을 친다.",
+    "바다 앞, 비하히롯과 바알스본 사이. 뒤에는 바로의 군대.",
+    "바다가 갈라지고, 마라의 쓴 물, 엘림의 열두 샘.",
+    "르비딤에서 물이 없어 다투고, 석 달 만에 시내 광야에 닿는다.",
+    "그런데 이 경로에는 확정된 지도가 없다. 1208년 메르넵타 석비가 '이스라엘'을 처음 부른다."
+   ],
+   "avoid_ko": [
+    "'출애굽은 고고학으로 증명되었다' — 증명되지 않았다.",
+    "'시내산은 시나이반도 제벨 무사가 맞다' — 전승지일 뿐이다.",
+    "'60만 명이 40년 동안 시나이를 걸었다'는 규모를 단정 — 본문 숫자와 고고학이 충돌한다.",
+    "홍해를 '갈라진 바다의 정확한 좌표'로 표시 — 수심·지형 모델 없이 단정 금지."
+   ],
+   "open_questions_ko": [
+    "출애굽 연대: BC 1446년(조기) 대 BC 13세기(후기) — 어느 쪽도 확정 아님.",
+    "출애굽 사건의 역사성 자체가 학계 논쟁.",
+    "홍해(얌 수프) 위치와 도하 지점 미확정."
+   ]
+  },
+  {
+   "id": "united_monarchy",
+   "order": 2,
+   "title_ko": "통일왕국 — 사울·다윗·솔로몬",
+   "period_ko": "BC 11세기 말 ~ BC 10세기 말 (약 120년)",
+   "period": {
+    "start": -1030,
+    "end": -930
+   },
+   "hook_ko": "세 왕, 120년. 그리고 왕조의 이름이 적힌 돌이 나온다",
+   "logline_ko": "성경 연대표와 아시리아·아람 사료를 맞물려 세운 120년. 다윗 왕조는 성경 밖 비문으로 확인되고, 왕국의 크기는 여전히 논쟁이다.",
+   "facts": [
+    {
+     "id": "um.saul",
+     "claim_ko": "사울의 재위는 대략 BC 1030~1010년으로 잡힌다",
+     "value_ko": "BC 1030–1010 (Galil) / 1021–1000 (Albright–Thiele)",
+     "sort_year": -1030,
+     "status": "debated",
+     "scripture": [],
+     "evidence": [
+      {
+       "kind": "chronology",
+       "ref": "삼상 13:1 본문 훼손",
+       "note_ko": "사울의 나이·재위 기간 숫자가 사본 전승에서 손상되어 역대 연대표가 1~2년이 아니라 10년 단위로 갈린다."
+      }
+     ],
+     "sources": [
+      "BIB-S16",
+      "BIB-S25"
+     ],
+     "subtitle_ko": "사울, 대략 BC 1030~1010",
+     "narration_ko": "사울의 재위 기간은 원문 숫자가 손상되어, 학자마다 10년씩 다르게 잡습니다.",
+     "caution_ko": "연대표마다 다르므로 한 값을 확정처럼 쓰지 말 것."
+    },
+    {
+     "id": "um.david",
+     "claim_ko": "다윗은 40년을 다스렸고, 헤브론 7년 6개월·예루살렘 33년으로 기록된다",
+     "value_ko": "BC 1010–970년 · 40년 (헤브론 7년 6개월 + 예루살렘 33년)",
+     "sort_year": -1010,
+     "status": "consensus",
+     "scripture": [
+      "2 Sam 5:4-5"
+     ],
+     "evidence": [
+      {
+       "kind": "primary_text",
+       "ref": "2 Samuel 5:4-5",
+       "note_ko": "'서른 살에 왕이 되어 사십 년을 다스렸고, 헤브론에서 7년 6개월, 예루살렘에서 33년'."
+      }
+     ],
+     "sources": [
+      "BIB-S01",
+      "BIB-S16",
+      "BIB-S25"
+     ],
+     "subtitle_ko": "다윗 40년 — 헤브론 7년 반, 예루살렘 33년",
+     "narration_ko": "다윗은 서른 살에 왕이 되어 마흔 해를 다스렸습니다. 헤브론에서 7년 반, 예루살렘에서 33년입니다.",
+     "caution_ko": ""
+    },
+    {
+     "id": "um.solomon",
+     "claim_ko": "솔로몬도 40년을 다스렸다 — BC 970~931년",
+     "value_ko": "BC 970–931년 · 40년",
+     "sort_year": -970,
+     "status": "consensus",
+     "scripture": [
+      "1 Kgs 11:42"
+     ],
+     "evidence": [
+      {
+       "kind": "primary_text",
+       "ref": "1 Kings 11:42",
+       "note_ko": "'솔로몬이 예루살렘에서 온 이스라엘을 다스린 기간은 사십 년'."
+      }
+     ],
+     "sources": [
+      "BIB-S01",
+      "BIB-S16",
+      "BIB-S25"
+     ],
+     "subtitle_ko": "솔로몬 40년, BC 970~931",
+     "narration_ko": "솔로몬도 마흔 해를 다스렸습니다. 기원전 970년에서 931년까지입니다.",
+     "caution_ko": ""
+    },
+    {
+     "id": "um.temple",
+     "claim_ko": "성전은 솔로몬 4년째 지브월에 시작해 7년 만인 11년째 불월에 완성됐다",
+     "value_ko": "착공 BC 967/966년 · 완공 BC 960/959년 (7년 공사)",
+     "sort_year": -967,
+     "status": "reconstructed",
+     "scripture": [
+      "1 Kgs 6:1",
+      "1 Kgs 6:37-38"
+     ],
+     "evidence": [
+      {
+       "kind": "calculation",
+       "ref": "1 Kings 6:1, 37-38",
+       "note_ko": "4년째 지브월 기초, 11년째 불월(8월) 완성 — 7년 공사. 연대는 솔로몬 즉위 970 BC 기준 계산."
+      }
+     ],
+     "sources": [
+      "BIB-S01",
+      "BIB-S16"
+     ],
+     "subtitle_ko": "성전 7년 공사 — BC 967~960",
+     "narration_ko": "성전은 솔로몬 4년째 지브월에 기초를 놓고, 7년 만에 완성됩니다.",
+     "caution_ko": "연도는 성경 연대표(Thiele/Galil) 기준 계산값. 고고학적으로 성전 터가 확정된 것은 아니다."
+    },
+    {
+     "id": "um.teldan",
+     "claim_ko": "BC 9세기 텔 단 석비에 '다윗의 집'이 새겨져 있다",
+     "value_ko": "BC 9세기 (하사엘, BC 842~806년경)",
+     "sort_year": -842,
+     "status": "attested",
+     "scripture": [],
+     "evidence": [
+      {
+       "kind": "archaeology",
+       "ref": "Tel Dan Stele, Israel Antiquities Authority 1996-125",
+       "note_ko": "아람 왕이 '이스라엘 왕'과 '다윗의 집 왕'을 쳤다고 자랑. 성경 밖 최초의 다윗 왕조 언급. 1993년 발견."
+      }
+     ],
+     "sources": [
+      "BIB-S04"
+     ],
+     "subtitle_ko": "BC 9세기 돌에 '다윗의 집' — 성경 밖 최초",
+     "narration_ko": "이스라엘 북부 텔 단에서 나온 9세기 돌조각에, '다윗의 집 왕'이라는 문구가 남아 있습니다.",
+     "caution_ko": "석비는 다윗 왕조의 실재를 보여줄 뿐, 왕국의 크기나 통치 방식을 말해주지 않는다."
+    },
+    {
+     "id": "um.division",
+     "claim_ko": "왕국은 BC 931/930년에 둘로 나뉜다",
+     "value_ko": "BC 931/930년",
+     "sort_year": -931,
+     "status": "consensus",
+     "scripture": [],
+     "evidence": [
+      {
+       "kind": "chronology",
+       "ref": "아시리아 에포님 목록 연계",
+       "note_ko": "아합의 마지막 해를 853 BC(카르카르 전투), 예후의 첫 해를 841 BC(검은 오벨리스크)로 고정한 뒤 역산. Thiele과 Galil이 독립적으로 같은 결과에 도달."
+      }
+     ],
+     "sources": [
+      "BIB-S16",
+      "BIB-S26"
+     ],
+     "subtitle_ko": "BC 931/930, 왕국이 둘로 갈라지다",
+     "narration_ko": "역산을 거치면 왕국이 둘로 갈라지는 해는 기원전 931년, 또는 930년으로 모입니다.",
+     "caution_ko": ""
+    },
+    {
+     "id": "um.scale",
+     "claim_ko": "다윗·솔로몬 왕국의 실재는 다수설이지만, 그 규모와 성격은 지금도 논쟁이다",
+     "value_ko": "실재 다수설 / 규모는 미확정",
+     "status": "debated",
+     "scripture": [],
+     "evidence": [
+      {
+       "kind": "archaeology",
+       "ref": "Finkelstein 낮은 연대설 대 Mazar 전통 연대설",
+       "note_ko": "10세기 유물을 9세기로 내리는 연대론과 전통 연대론이 맞서고, 성경의 부강 묘사는 과장일 가능성이 크다는 견해가 우세."
+      }
+     ],
+     "sources": [
+      "BIB-S27"
+     ],
+     "subtitle_ko": "다윗 왕국, 실재는 인정·규모는 논쟁",
+     "narration_ko": "다윗과 솔로몬의 실재는 대체로 인정되지만, 성경이 말하는 제국의 크기는 여전히 논쟁입니다.",
+     "caution_ko": "'다윗 제국' 영토를 확정된 국경처럼 그리지 말 것. 지도는 세력권 추정으로만."
+    }
+   ],
+   "geo": [
+    {
+     "place_key": "gibeon",
+     "note_ko": "사울 시대 수도권 · 기브온"
+    },
+    {
+     "place_key": "hebron",
+     "note_ko": "다윗 첫 수도의 7년 반"
+    },
+    {
+     "place_key": "jerusalem",
+     "note_ko": "다윗 33년 · 성전 터"
+    },
+    {
+     "place_key": "dan",
+     "note_ko": "텔 단 석비 출토지"
+    },
+    {
+     "place_key": "megiddo",
+     "note_ko": "솔로몬 시대 요충지"
+    },
+    {
+     "place_key": "gezer",
+     "note_ko": "바로가 솔로몬에게 준 성"
+    },
+    {
+     "place_key": "shechem",
+     "note_ko": "분열 후 북왕국 중심"
+    }
+   ],
+   "beats_ko": [
+    "사울의 마지막 전투가 길보아 산에서 끝난다.",
+    "다윗은 헤브론에서 7년 6개월, 그 뒤 예루살렘에서 33년을 다스린다.",
+    "아들이 왕위를 이어받고, 4년째에 성전 기초를 놓는다. 7년 공사.",
+    "9세기 아람의 승전비에 '다윗의 집'이 적힌다 — 성경 밖 첫 증거.",
+    "솔로몬이 죽고, 왕국은 남과 북으로 갈라진다. 기원전 931년."
+   ],
+   "avoid_ko": [
+    "'다윗 제국이 유프라테스까지 지배했다' — 성경 서술의 범위이지 고고학적 확정 영토가 아니다.",
+    "'성전 위치가 정확히 확인됐다' — 성전 산 아래 구체 유구는 확인되지 않았다.",
+    "'솔로몬의 말 4만 마리' 같은 수치를 사실로 제시 — 문학적 과장 가능."
+   ],
+   "open_questions_ko": [
+    "10세기 연대의 고저: Finkelstein 대 Mazar.",
+    "통일왕국의 실제 영토 범위.",
+    "사울 재위 기간(원문 손상)."
+   ]
+  },
+  {
+   "id": "five_empires",
+   "order": 3,
+   "title_ko": "5대 제국 교체기 — 앗수르에서 로마까지",
+   "period_ko": "BC 722 ~ AD 70 (약 790년)",
+   "period": {
+    "start": -722,
+    "end": 70
+   },
+   "hook_ko": "예루살렘을 지나간 다섯 제국, 그중 네 번은 성경 밖 사료로 교차 확인된다",
+   "logline_ko": "한 도시를 두고 다섯 제국이 교체된다. 핵심 연도 중 네 개(722·701·597·539)는 성경 밖 사료로 이중 확인되고, 586년만 사료 공백에 걸린다.",
+   "facts": [
+    {
+     "id": "fe.assyria722",
+     "claim_ko": "앗수르가 사마리아를 함락하고 북이스라엘을 사로잡아 간다 — BC 722년",
+     "value_ko": "BC 722년 (혹은 BC 720년 사르곤 2세 재정복설)",
+     "sort_year": -722,
+     "status": "debated",
+     "scripture": [
+      "2 Kgs 17:6"
+     ],
+     "evidence": [
+      {
+       "kind": "primary_text",
+       "ref": "2 Kings 17:6",
+       "note_ko": "'호셀왕 9년에 앗수르왕이 사마리아를 쳐서 함락하고 이스라엘을 앗수르로 옮겼다'."
+      },
+      {
+       "kind": "archaeology",
+       "ref": "Sargon II Nimrud Prism (c. 706 BC)",
+       "note_ko": "사르곤 2세가 사마리아 사람들을 정벌하고 자기 군대에 병거 200를 넣고 나머지를 앗수르에 정착시키고 총독을 세웠다고 기록."
+      }
+     ],
+     "sources": [
+      "BIB-S01",
+      "BIB-S08"
+     ],
+     "subtitle_ko": "BC 722 사마리아 함락 — 북이스라엘 멸망",
+     "narration_ko": "호세아 9년, 앗수르가 사마리아를 함락합니다. 성경과 앗수르 비문이 같은 사건을 말합니다.",
+     "caution_ko": "'누가 함락했나'가 논쟁 — 살만에셀 5세(722)인지 사르곤 2세(720)인지. 사로잡은 수는 27,280 또는 47,280으로 판독이 갈린다."
+    },
+    {
+     "id": "fe.sennacherib701",
+     "claim_ko": "산헤립의 BC 701년 원정 — 유다 46개 성을 쳤고 예루살렘은 함락되지 않았다",
+     "value_ko": "BC 701년",
+     "sort_year": -701,
+     "status": "attested",
+     "scripture": [
+      "2 Kgs 18:13-19:36"
+     ],
+     "evidence": [
+      {
+       "kind": "archaeology",
+       "ref": "Taylor Prism BM 91032 (BC 691 제작)",
+       "note_ko": "'히스기야를 새장의 새처럼 예루살렘 안에 가두었다' — 성을 함락했다고는 쓰지 않는다."
+      },
+      {
+       "kind": "archaeology",
+       "ref": "Taylor Prism iii 19-27",
+       "note_ko": "46개 성, 200,150명 사로잡음, 금 30달란트·은 800달란트 조공을 기록."
+      }
+     ],
+     "sources": [
+      "BIB-S07",
+      "BIB-S01"
+     ],
+     "subtitle_ko": "BC 701 산헤립 — 46개 성, 예루살렘은 못 뚫었다",
+     "narration_ko": "산헤립은 46개 성을 쳤고, 히스기야를 새장 속의 새처럼 가두었다고 자랑합니다. 하지만 예루살렘을 함락했다는 말은 없습니다.",
+     "caution_ko": "성경의 구절과 앗수르 비문의 '거짓말' 여부를 해설로 확장하지 말 것. 서로 주장하는 것이 다를 뿐이다."
+    },
+    {
+     "id": "fe.babylon597",
+     "claim_ko": "바빌론이 예루살렘을 처음 함락한 것은 BC 597년 3월 15/16일이다",
+     "value_ko": "BC 597년 3월 15/16일 (아달월 2일)",
+     "sort_year": -597,
+     "status": "attested",
+     "scripture": [
+      "2 Kgs 24:10-12"
+     ],
+     "evidence": [
+      {
+       "kind": "archaeology",
+       "ref": "Babylonian Chronicle BM 21946",
+       "note_ko": "느부갓네살 7년, '유다의 성'을 포위하고 아달월 2일에 함락, 왕을 사로잡고 자기 마음에 드는 왕을 세웠다."
+      }
+     ],
+     "sources": [
+      "BIB-S06",
+      "BIB-S01"
+     ],
+     "subtitle_ko": "BC 597년 3월 15일 — 예루살렘 첫 함락",
+     "narration_ko": "진흙판에는 이렇게 적혀 있습니다. 아달월 이일, 그는 유다의 성을 함락하고 왕을 잡아갔다.",
+     "caution_ko": ""
+    },
+    {
+     "id": "fe.babylon586",
+     "claim_ko": "성전이 불탄 것은 느부갓네살 19년 5월 7일 — 계산상 BC 586년",
+     "value_ko": "BC 586년 (혹은 587년) — 성경만 말하는 연도",
+     "sort_year": -586,
+     "status": "debated",
+     "scripture": [
+      "2 Kgs 25:8-9"
+     ],
+     "evidence": [
+      {
+       "kind": "primary_text",
+       "ref": "2 Kings 25:8-9",
+       "note_ko": "'느부갓네살 19년 5월 7일, 시위대장 느부사라단이 예루살렘에 와서 여호와의 전을 불사르고'."
+      },
+      {
+       "kind": "historiography",
+       "ref": "바빌론 연대기의 결손",
+       "note_ko": "연대기는 BC 594~557년 구간이 남아 있지 않아, 586년 함락을 기록한 쐐기 문자 사료가 없다."
+      }
+     ],
+     "sources": [
+      "BIB-S01",
+      "BIB-S06",
+      "BIB-S31"
+     ],
+     "subtitle_ko": "BC 586 성전 소각 — 사료가 빈 연도",
+     "narration_ko": "성전이 불탄 해는 기원전 586년입니다. 그런데 이 해를 적은 바빌론 기록은 남아 있지 않습니다.",
+     "caution_ko": "597년은 성경 밖 사료로 이중 확인되지만 586년은 아니다. 두 해를 '모두 확인된 사실'처럼 묶지 말 것."
+    },
+    {
+     "id": "fe.persia539",
+     "claim_ko": "페르시아 키루스가 바빌론을 함락하고 유대인 귀환을 허락했다 — BC 539년",
+     "value_ko": "BC 539년",
+     "sort_year": -539,
+     "status": "attested",
+     "scripture": [
+      "Dan 5:30-31",
+      "Ezra 1:1-3"
+     ],
+     "evidence": [
+      {
+       "kind": "archaeology",
+       "ref": "Cyrus Cylinder, British Museum 90920",
+       "note_ko": "바빌론이 싸우지 않고 열렸고, 키루스가 신상·민족을 원래 자리로 돌려보냈다고 기록. 유대인은 언급되지 않지만 에스라의 귀환 정책과 맞물린다."
+      },
+      {
+       "kind": "primary_text",
+       "ref": "Daniel 5:30-31",
+       "note_ko": "'그 밤에 갈대아 왕 벨사살이 죽임을 당하고, 메대 사람 다리오가 나라를 얻으니'."
+      },
+      {
+       "kind": "primary_text",
+       "ref": "Nabonidus Chronicle iii.13-19",
+       "note_ko": "오피스 전투 → 시파르 무혈 함락(14일) → 우그바루의 바빌론 입성(16일) → 키루스 입성(3일). 신전 의례는 중단되지 않았다고 기록."
+      }
+     ],
+     "sources": [
+      "BIB-S05",
+      "BIB-S01",
+      "BIB-S29",
+      "BIB-S30"
+     ],
+     "subtitle_ko": "BC 539 바빌론 항복 — 키루스의 칙령",
+     "narration_ko": "키루스는 싸우지 않고 바빌론을 얻었습니다. 실린더에는 그가 민족과 신상을 돌려보냈다는 기록이 남아 있습니다.",
+     "caution_ko": "실린더를 '인권 헌장'이라고 부르지 말 것 — 대영박물관이 직접 부정한다. 유대인 귀환은 실린더가 아니라 에스라와 요세푸스 쪽 서술."
+    },
+    {
+     "id": "fe.persia_opis",
+     "claim_ko": "바빌론 성안은 싸우지 않고 열렸지만, 그 전에 오피스에서 전투가 있었다",
+     "value_ko": "오피스 전투 → 시파르 14일 무혈 함락 → 바빌론 16일 입성 → 키루스 3일 입성 (BC 539)",
+     "sort_year": -539,
+     "status": "attested",
+     "scripture": [],
+     "evidence": [
+      {
+       "kind": "primary_text",
+       "ref": "Nabonidus Chronicle iii.13-19",
+       "note_ko": "'키루스가 티그리스 강 오피스에서 악카드 군대와 싸워 이겼다. 시파르는 싸우지 않고 함락됐다. 16일, 우그바루와 키루스의 군대가 싸우지 않고 바빌론에 들어갔다.'"
+      }
+     ],
+     "sources": [
+      "BIB-S29",
+      "BIB-S30"
+     ],
+     "subtitle_ko": "바빌론은 무혈 — 그 전에 오피스 전투",
+     "narration_ko": "바빌론 성문은 싸우지 않고 열렸습니다. 하지만 그 전에 오피스에서 한 차례 전투가 있었습니다.",
+     "caution_ko": "'바빌론은 전혀 싸우지 않고 항복했다'는 절반만 맞다. 성안은 무혈이지만 오피스 전투와 시파르 함락이 앞서 있었다."
+    },
+    {
+     "id": "fe.macedon332",
+     "claim_ko": "알렉산드로스가 섬도시 두로를 7개월 공성 끝에 함락한다 — BC 332년",
+     "value_ko": "BC 332년 1~7월, 약 6~7개월",
+     "sort_year": -332,
+     "status": "attested",
+     "scripture": [],
+     "evidence": [
+      {
+       "kind": "primary_text",
+       "ref": "Arrian, Anabasis II.XVIII",
+       "note_ko": "섬까지 제방을 쌓고 두 개의 공성탑을 올렸다는 1차 사료. 디오도로스는 제방 폭을 200피트로 전한다."
+      }
+     ],
+     "sources": [
+      "BIB-S22",
+      "BIB-S23"
+     ],
+     "subtitle_ko": "BC 332 두로 — 바다 위 1km 제방",
+     "narration_ko": "알렉산드로스는 바다 위에 1킬로미터 제방을 쌓아 섬도시 두로를 무너뜨립니다. 기원전 332년입니다.",
+     "caution_ko": "'알렉산드로스가 예루살렘에 들어와 항복받았다'는 요세푸스의 후대 서술은 사료 신뢰도가 낮다. 사실로 단정 금지."
+    },
+    {
+     "id": "fe.rome70",
+     "claim_ko": "로마가 예루살렘 성전을 불살랐다 — AD 70년",
+     "value_ko": "AD 70년 (요세푸스: 루스/아브월 10일)",
+     "sort_year": 70,
+     "status": "attested",
+     "scripture": [
+      "Matt 24:2"
+     ],
+     "evidence": [
+      {
+       "kind": "primary_text",
+       "ref": "Josephus, War VI.250",
+       "note_ko": "'그 무서운 날이 왔다. 루스월 10일, 예루살렘이 처음 바빌론 왕에게 불탄 바로 그 날'."
+      },
+      {
+       "kind": "archaeology",
+       "ref": "Arch of Titus, Rome",
+       "note_ko": "성전의 금 촛대·제사상·나팔을 실은 개선 행렬 부조. 원로원 비문은 '유대 민족을 정벌하고 예루살렘을 멸했다'고 적는다."
+      }
+     ],
+     "sources": [
+      "BIB-S14",
+      "BIB-S15"
+     ],
+     "subtitle_ko": "AD 70 성전 소각 — 티투스의 개선문",
+     "narration_ko": "서기 70년, 로마 군대가 성전을 불사릅니다. 티투스 개선문에는 약탈한 금 촛대가 새겨져 있습니다.",
+     "caution_ko": "'티투스가 일부러 불태웠다'는 요세푸스와 원로원 비문이 서로 다르다. 의도 여부는 논쟁으로 남길 것."
+    }
+   ],
+   "geo": [
+    {
+     "place_key": "nineveh",
+     "note_ko": "앗수르 수도"
+    },
+    {
+     "place_key": "samaria_1",
+     "note_ko": "북이스라엘 수도 — BC 722 함락"
+    },
+    {
+     "place_key": "lachish",
+     "note_ko": "BC 701 산헤립 공성지"
+    },
+    {
+     "place_key": "jerusalem",
+     "note_ko": "BC 701·597·586·AD 70"
+    },
+    {
+     "place_key": "babylon_1",
+     "note_ko": "바빌론 제국 수도"
+    },
+    {
+     "place_key": "susa",
+     "note_ko": "페르시아 왕성 · 에스더·다니엘 무대"
+    },
+    {
+     "place_key": "tyre",
+     "note_ko": "BC 332 알렉산드로스 공성"
+    },
+    {
+     "place_key": "rome",
+     "note_ko": "AD 70 성전 기물이 개선 행렬로 들어간 곳"
+    }
+   ],
+   "beats_ko": [
+    "BC 722. 앗수르가 사마리아를 넘긴다. 북쪽 열 지파가 사라진다.",
+    "BC 701. 산헤립이 유다 46개 성을 쓸어버리지만, 예루살렘은 남는다.",
+    "BC 597. 바빌론이 첫 번째로 예루살렘을 열고 왕을 잡아간다.",
+    "BC 586. 성전이 불탄다. 그러나 이 해를 적은 바빌론 기록은 남아 있지 않다.",
+    "BC 539. 키루스가 문을 열고 들어온다. 유대인은 고향으로 돌아간다.",
+    "BC 332. 알렉산드로스가 바다 위로 길을 놓아 두로를 무너뜨린다.",
+    "AD 70. 로마가 성전을 불사르고, 약탈품은 로마 개선문에 새겨진다."
+   ],
+   "avoid_ko": [
+    "'586년은 바빌론 기록으로 확인된다' — 연대기 결손 구간이다. 확인되는 것은 597년이다.",
+    "'키루스 실린더는 유대인 귀환을 보장한 칙령' — 실린더에 유대인 언급은 없다.",
+    "'알렉산드로스가 예루살렘을 정복했다' — 요세푸스 후대 서술 의존, 고고학적 확인 없음.",
+    "'5대 제국' 색을 실제 국기 색처럼 제시 — 고대에 국기는 없었다."
+   ],
+   "open_questions_ko": [
+    "사마리아 함락 주체: 살만에셀 5세(722) 대 사르곤 2세(720) — 두 차례 공성설 포함.",
+    "예루살렘 파괴 연도 586 대 587.",
+    "산헤립이 예루살렘을 함락하지 못한 이유 — 성경은 천사를, 앗수르는 침묵으로 남긴다."
+   ]
+  },
+  {
+   "id": "jesus_ministry",
+   "order": 4,
+   "title_ko": "예수 공생애 — 갈릴리에서 예루살렘까지",
+   "period_ko": "AD 27~30년 (혹은 AD 30~33년)",
+   "period": {
+    "start": 27,
+    "end": 33
+   },
+   "hook_ko": "티베리우스 15년에 시작해 유월절에 끝난 3년",
+   "logline_ko": "로마 황제의 재위 연도로 시작점을 잡고, 총독의 임기로 끝점을 좁힌다. 남는 것은 AD 30년 혹은 33년, 두 개의 금요일.",
+   "facts": [
+    {
+     "id": "jm.tiberius",
+     "claim_ko": "세례 요한의 활동은 티베리우스 15년에 시작된다 — 계산하면 AD 27/28년 또는 28/29년",
+     "value_ko": "AD 27/28 ~ 28/29 (로마식 계산: AD 28/29)",
+     "sort_year": 28,
+     "status": "reconstructed",
+     "scripture": [
+      "Luke 3:1"
+     ],
+     "evidence": [
+      {
+       "kind": "primary_text",
+       "ref": "Luke 3:1",
+       "note_ko": "'티베리우스가 로마를 다스린 지 열다섯째 해에 … 빌라도가 유대 총독이 되었을 때'."
+      },
+      {
+       "kind": "calculation",
+       "ref": "티베리우스 즉위 AD 14.8.19",
+       "note_ko": "로마식으로 계산하면 15년은 AD 28년 8월~29년 8월. 유대·시리아식으로 잡으면 AD 27/28년도 가능."
+      }
+     ],
+     "sources": [
+      "BIB-S01",
+      "BIB-S17"
+     ],
+     "subtitle_ko": "티베리우스 15년 — AD 27/28 혹은 28/29",
+     "narration_ko": "누가는 티베리우스 재위 열다섯째 해에 요한이 등장한다고 적었습니다. 계산하면 서기 27년이나 28년입니다.",
+     "caution_ko": "계산법에 따라 1~2년 흔들린다. 한 해로 못박지 말고 범위로."
+    },
+    {
+     "id": "jm.age30",
+     "claim_ko": "세례 당시 예수의 나이는 '삼십 세쯤'으로 기록된다",
+     "value_ko": "약 30세 (근사치)",
+     "status": "primary_text",
+     "scripture": [
+      "Luke 3:23"
+     ],
+     "evidence": [
+      {
+       "kind": "primary_text",
+       "ref": "Luke 3:23",
+       "note_ko": "'예수께서 가르치기 시작하실 때에 삼십 세쯤 되시니라'."
+      }
+     ],
+     "sources": [
+      "BIB-S01"
+     ],
+     "subtitle_ko": "세례 때 '삼십 세쯤'",
+     "narration_ko": "본문은 세례받을 때의 나이를 서른 살쯤으로 적습니다.",
+     "caution_ko": "'정확히 30세'가 아니다. 탄생 연도 자체가 BC 6~4년으로 추정된다."
+    },
+    {
+     "id": "jm.length",
+     "claim_ko": "유월절이 세 번 나와 공생애는 2년 반~3년 반으로 계산된다",
+     "value_ko": "2.5~3.5년 (요한복음의 유월절 3회 기준)",
+     "status": "reconstructed",
+     "scripture": [
+      "John 2:13",
+      "John 6:4",
+      "John 11:55"
+     ],
+     "evidence": [
+      {
+       "kind": "primary_text",
+       "ref": "John 2:13; 6:4; 11:55",
+       "note_ko": "세 번의 유월절 + 초막절·수전절 언급. 공관복음에는 마지막 유월절만 나온다."
+      }
+     ],
+     "sources": [
+      "BIB-S01",
+      "BIB-S17"
+     ],
+     "subtitle_ko": "유월절 세 번 — 2년 반에서 3년 반",
+     "narration_ko": "요한복음에는 유월절이 세 번 나옵니다. 그래서 공생애를 2년 반에서 3년 반으로 계산합니다.",
+     "caution_ko": "복음서가 시간 순으로 쓰이지 않았기 때문에 정확한 햇수는 알 수 없다."
+    },
+    {
+     "id": "jm.crucifixion",
+     "claim_ko": "십자가형은 AD 30년 4월 7일 또는 AD 33년 4월 3일 금요일로 좁혀진다",
+     "value_ko": "AD 30.4.7 (다수설) 또는 AD 33.4.3 / 확실 범위 AD 29~34",
+     "sort_year": 30,
+     "status": "debated",
+     "scripture": [
+      "Mark 15:42",
+      "John 19:14"
+     ],
+     "evidence": [
+      {
+       "kind": "astronomy",
+       "ref": "니산 14일 금요일 계산",
+       "note_ko": "빌라도 재임(AD 26~36) 중 니산 14일이 금요일인 해는 AD 30년과 33년 두 개로 좁혀진다."
+      },
+      {
+       "kind": "scholarly_survey",
+       "ref": "New Testament Studies (Bond 2013)",
+       "note_ko": "AD 30년 4월 7일설이 다수견해. 다만 확실한 것은 'AD 29~34년 유월절 무렵'이라는 범위."
+      }
+     ],
+     "sources": [
+      "BIB-S20",
+      "BIB-S21",
+      "BIB-S17"
+     ],
+     "subtitle_ko": "십자가형 — AD 30년 혹은 33년 금요일",
+     "narration_ko": "빌라도 재임 중 유월절이 금요일이던 해는 둘뿐입니다. 서기 30년과 33년.",
+     "caution_ko": "날짜는 달력 재구성에 의존한다. 'AD 30년 4월 7일이 정답'처럼 말하지 말 것."
+    },
+    {
+     "id": "jm.pilate",
+     "claim_ko": "빌라도는 AD 26~36년 유대 총독이었고, 직함은 '장관(prefect)'이었다",
+     "value_ko": "AD 26–36년 · praefectus Iudaeae",
+     "sort_year": 26,
+     "status": "attested",
+     "scripture": [
+      "Luke 3:1"
+     ],
+     "evidence": [
+      {
+       "kind": "archaeology",
+       "ref": "Pilate Stone, Caesarea (Israel Museum, IAA 1961-529)",
+       "note_ko": "'…[Po]ntius Pilatus … [praef]ectus Iudae[a]e' — 그의 이름이 새겨진 유일한 동시대 유물."
+      }
+     ],
+     "sources": [
+      "BIB-S11",
+      "BIB-S01"
+     ],
+     "subtitle_ko": "가이사랴 빌라도 비문 — 직함은 '장관'",
+     "narration_ko": "가이사랴에서 나온 돌에 빌라도의 이름과 직함이 남아 있습니다. 총독이 아니라 장관입니다.",
+     "caution_ko": "성경·타키투스는 '총독(procurator)'으로 부르는데, 이는 후대 용례. 돌에는 prefect로 적혀 있다."
+    },
+    {
+     "id": "jm.tacitus",
+     "claim_ko": "로마 사가 타키투스도 '그리스도가 빌라도에 의해 처형됐다'고 적는다",
+     "value_ko": "Annals XV.44 (AD 116년경 저술)",
+     "sort_year": 116,
+     "status": "attested",
+     "scripture": [],
+     "evidence": [
+      {
+       "kind": "secular_text",
+       "ref": "Tacitus, Annals 15.44",
+       "note_ko": "'Christus … 티베리우스 치세에 우리의 총독 중 한 명인 본디오 빌라도에 의해 극형을 당했다.'"
+      },
+      {
+       "kind": "scholarly",
+       "ref": "Dickinson College Commentaries",
+       "note_ko": "'이교 문헌에서 빌라도의 명령으로 그리스도가 처형됐다는 가장 이른 언급'."
+      }
+     ],
+     "sources": [
+      "BIB-S12",
+      "BIB-S13"
+     ],
+     "subtitle_ko": "타키투스도 적었다 — 빌라도가 처형",
+     "narration_ko": "로마의 기록자 타키투스도, 그리스도가 빌라도에 의해 처형됐다고 적었습니다.",
+     "caution_ko": "타키투스는 그리스도교도였서 쓴 것이 아니고, 출처를 밝히지 않는다. '증명'이 아니라 '독립 언급'이다."
+    },
+    {
+     "id": "jm.galilee",
+     "claim_ko": "나사렛을 떠나 가버나움을 활동 거점으로 삼는다",
+     "value_ko": "가버나움 (갈릴리 호수 북서쪽)",
+     "status": "primary_text",
+     "scripture": [
+      "Matt 4:13",
+      "Mark 1:21"
+     ],
+     "evidence": [
+      {
+       "kind": "primary_text",
+       "ref": "Matthew 4:13; Mark 1:21",
+       "note_ko": "'나사렛을 떠나 … 가버나움에 가서 사시니' / '가버나움에 들어가서 안식일에 회당에서 가르치시니'."
+      }
+     ],
+     "sources": [
+      "BIB-S01"
+     ],
+     "subtitle_ko": "나사렛에서 가버나움으로 — 갈릴리 거점",
+     "narration_ko": "예수는 나사렛을 떠나 갈릴리 호숫가 가버나움을 거점으로 삼습니다.",
+     "caution_ko": ""
+    },
+    {
+     "id": "jm.route",
+     "claim_ko": "마지막 행로는 여리고를 지나 베다니·감람산을 거쳐 예루살렘으로 올라간다",
+     "value_ko": "여리고 → 베다니/벧바게 → 감람산 → 예루살렘",
+     "status": "primary_text",
+     "scripture": [
+      "Luke 19:1",
+      "Luke 19:28-29",
+      "Matt 21:1"
+     ],
+     "evidence": [
+      {
+       "kind": "primary_text",
+       "ref": "Luke 19:1, 28-29; Matthew 21:1",
+       "note_ko": "'여리고를 지나가실 때' → '베다니와 감람산 근처에 이르러' → 예루살렘으로 올라감."
+      }
+     ],
+     "sources": [
+      "BIB-S01"
+     ],
+     "subtitle_ko": "여리고→베다니→감람산→예루살렘",
+     "narration_ko": "마지막 여정은 여리고에서 베다니, 감람산을 넘어 예루살렘으로 올라가는 길입니다.",
+     "caution_ko": "이동 거리는 지도상 직선/도보 경로 추정치(약 25km)이며 본문에 거리 수치가 없다. 수치로 말할 때는 추정임을 밝힐 것."
+    }
+   ],
+   "geo": [
+    {
+     "place_key": "nazareth",
+     "note_ko": "성장지"
+    },
+    {
+     "place_key": "capernaum",
+     "note_ko": "공생애 거점 (신뢰도 860)"
+    },
+    {
+     "place_key": "magdala",
+     "note_ko": "갈릴리 호서안"
+    },
+    {
+     "place_key": "bethsaida",
+     "note_ko": "오병이어 무대"
+    },
+    {
+     "place_key": "tiberias",
+     "note_ko": "갈릴리 호숫가 도시"
+    },
+    {
+     "place_key": "jericho_1",
+     "note_ko": "마지막 행로"
+    },
+    {
+     "place_key": "bethany_1",
+     "note_ko": "감람산 동쪽"
+    },
+    {
+     "place_key": "jerusalem",
+     "note_ko": "수난·십자가형"
+    },
+    {
+     "place_key": "caesarea",
+     "note_ko": "빌라도 비문 출토지"
+    }
+   ],
+   "beats_ko": [
+    "티베리우스 15년. 요한이 광야에서 나타나고, 예수가 세례를 받는다. 서기 28년 무렵.",
+    "나사렛을 떠나 가버나움으로. 갈릴리 호수를 중심으로 2년 넘게 활동한다.",
+    "유월절이 세 번 지나간다. 봄이 되고, 또 봄이 온다.",
+    "여리고를 지나 베다니로, 감람산을 넘어 예루살렘으로 올라간다.",
+    "빌라도 장관 재임 중. 유월절 금요일. 서기 30년 혹은 33년."
+   ],
+   "avoid_ko": [
+    "'예수는 서기 1년에 태어났다' — 디오니시우스 계산 오류, 실제는 BC 6~4년.",
+    "'십자가형이 AD 30년 4월 7일로 확정됐다' — 다수설이나 확정 아님.",
+    "'공생애 3년'을 정확한 햇수로 표기 — 2년 반~3년 반 범위.",
+    "갈릴리 활동지를 현재 행정구역 명칭으로만 부르기 — 고대 지명을 함께 표기."
+   ],
+   "open_questions_ko": [
+    "티베리우스 15년의 계산법(로마식 vs 시리아식).",
+    "십자가형 연도 AD 30 대 33.",
+    "공생애 기간과 유월절 횟수 해석."
+   ]
+  },
+  {
+   "id": "paul_journeys",
+   "order": 5,
+   "title_ko": "바울의 전도여행 — 안디옥에서 로마까지",
+   "period_ko": "AD 34 ~ AD 62년",
+   "period": {
+    "start": 34,
+    "end": 62
+   },
+   "hook_ko": "세 번의 여행, 하나의 비문, 그리고 배 위에서 끝나는 마지막 여정",
+   "logline_ko": "바울 연대는 '갈리오 비문' 하나로 고정된다. 그 기준점에서 앞뒤로 여행 날짜를 채우면 안디옥에서 로마까지 25년이 나온다.",
+   "facts": [
+    {
+     "id": "pj.conversion",
+     "claim_ko": "바울의 회심은 AD 34~35년으로 잡힌다",
+     "value_ko": "AD 34/35년 (범위 33~36)",
+     "sort_year": 34,
+     "status": "consensus",
+     "scripture": [
+      "Gal 1:17-18",
+      "Acts 9:1-19"
+     ],
+     "evidence": [
+      {
+       "kind": "chronology",
+       "ref": "아레타스 에스나르크의 다메섹 통제",
+       "note_ko": "고린도후서 11:32-33의 탈출 사건을 AD 37~40년으로 보는 해석에서 역산."
+      }
+     ],
+     "sources": [
+      "BIB-S17",
+      "BIB-S01"
+     ],
+     "subtitle_ko": "바울 회심 — AD 34/35년 무렵",
+     "narration_ko": "바울의 회심은 대략 서기 34년이나 35년으로 계산됩니다.",
+     "caution_ko": "정확한 해는 사료에 없다. 31~36년 범위도 가능."
+    },
+    {
+     "id": "pj.first",
+     "claim_ko": "1차 전도여행은 구브로·소아시아 남부를 돌고 안디옥으로 돌아온다 — AD 47~48년",
+     "value_ko": "AD 47–48년 · 사도행전 13~14장",
+     "sort_year": 47,
+     "status": "consensus",
+     "scripture": [
+      "Acts 13:1-3",
+      "Acts 14:26-28"
+     ],
+     "evidence": [
+      {
+       "kind": "primary_text",
+       "ref": "Acts 13:1-14:28",
+       "note_ko": "안디옥 파견 → 셀류기아 → 구브로(살라미·바보) → 버가 → 비시디아 안디옥 → 이고니온 → 루스드라 → 더베 → 안디옥 귀환."
+      }
+     ],
+     "sources": [
+      "BIB-S01",
+      "BIB-S17"
+     ],
+     "subtitle_ko": "1차 여행 AD 47~48 — 구브로·남부 갈라디아",
+     "narration_ko": "첫 여행은 구브로를 지나 소아시아 남부를 돌고, 안디옥으로 돌아옵니다. 서기 47년입니다.",
+     "caution_ko": ""
+    },
+    {
+     "id": "pj.second",
+     "claim_ko": "2차 전도여행은 마게도냐를 거쳐 고린도에 1년 6개월 머문다 — AD 49~52년",
+     "value_ko": "AD 49–52년 · 고린도 체류 18개월",
+     "sort_year": 49,
+     "status": "consensus",
+     "scripture": [
+      "Acts 15:36",
+      "Acts 16:9-10",
+      "Acts 18:11-12"
+     ],
+     "evidence": [
+      {
+       "kind": "primary_text",
+       "ref": "Acts 15:40-18:22",
+       "note_ko": "빌립보(16:12) → 데살로니가 → 베레아 → 아테네 → 고린도 '1년 6개월'(18:11)."
+      }
+     ],
+     "sources": [
+      "BIB-S01",
+      "BIB-S17"
+     ],
+     "subtitle_ko": "2차 여행 AD 49~52 — 고린도 18개월",
+     "narration_ko": "두 번째 여행에서 바울은 빌립보와 데살로니가를 지나 고린도에 1년 6개월 머뭅니다.",
+     "caution_ko": ""
+    },
+    {
+     "id": "pj.gallio",
+     "claim_ko": "갈리오 비문이 고린도 체류를 AD 51/52년으로 고정시킨다",
+     "value_ko": "AD 51/52년 · 델포이 비문",
+     "sort_year": 51,
+     "status": "attested",
+     "scripture": [
+      "Acts 18:12-17"
+     ],
+     "evidence": [
+      {
+       "kind": "archaeology",
+       "ref": "Delphi inscription of Claudius (FD III 4, 286)",
+       "note_ko": "'루키우스 유니우스 갈리오, 나의 벗이자 아카이아 총독'. 클라우디우스 26차 황제 면칭으로 AD 52년 상반기."
+      }
+     ],
+     "sources": [
+      "BIB-S09",
+      "BIB-S10"
+     ],
+     "subtitle_ko": "갈리오 비문 — 고린도 체류의 연대 나침반",
+     "narration_ko": "델포이에서 나온 돌에 갈리오가 아카이아 총독이라고 적혀 있습니다. 이 한 줄이 바울 연대의 기준입니다.",
+     "caution_ko": "비문은 갈리오의 임기를 보여줄 뿐, 바울 재판 사건 자체를 확인하지는 않는다."
+    },
+    {
+     "id": "pj.third",
+     "claim_ko": "3차 전도여행은 에베소에 2년 넘게 머물고 예루살렘으로 돌아간다 — AD 52/53~57년",
+     "value_ko": "AD 52/53–55/56년 · 에베소 2년 3개월~3년 · 예루살렘 귀환 AD 57",
+     "sort_year": 53,
+     "status": "consensus",
+     "scripture": [
+      "Acts 18:22-23",
+      "Acts 19:8-10",
+      "Acts 20:16"
+     ],
+     "evidence": [
+      {
+       "kind": "primary_text",
+       "ref": "Acts 18:23-21:16",
+       "note_ko": "에베소 '두 해'(19:10) + 석 달, 마게도냐·아가야, 고린도 석 달, 오순절 전에 예루살렘."
+      }
+     ],
+     "sources": [
+      "BIB-S01",
+      "BIB-S17"
+     ],
+     "subtitle_ko": "3차 여행 — 에베소 2년, 예루살렘 귀환 AD 57",
+     "narration_ko": "세 번째 여행은 에베소에서 2년 넘게 머물고, 오순절를 앞두고 예루살렘으로 향합니다.",
+     "caution_ko": ""
+    },
+    {
+     "id": "pj.arrest",
+     "claim_ko": "예루살렘에서 체포돼 가이사랴에 2년 갇힌다 — AD 57/58~59/60년",
+     "value_ko": "체포 AD 57/58년 · 가이사랴 2년 · 베스도 부임 AD 59/60년",
+     "sort_year": 57,
+     "status": "consensus",
+     "scripture": [
+      "Acts 21:17",
+      "Acts 24:27"
+     ],
+     "evidence": [
+      {
+       "kind": "primary_text",
+       "ref": "Acts 24:27",
+       "note_ko": "'벨릭스가 베스도를 후임자로 두고자 하여 두 해를 지나도록 바울을 가두어 두었다'."
+      }
+     ],
+     "sources": [
+      "BIB-S01",
+      "BIB-S17"
+     ],
+     "subtitle_ko": "체포 AD 57/58 — 가이사랴 2년",
+     "narration_ko": "바울은 예루살렘에서 체포되어 가이사랴에서 2년을 갇혀 있습니다.",
+     "caution_ko": ""
+    },
+    {
+     "id": "pj.rome",
+     "claim_ko": "로마 압송길은 배가 부서져 멜리데에 떨어진 뒤 로마에 도착한다 — AD 60년경",
+     "value_ko": "출항 AD 59/60년 · 로마 도착 AD 60/61년 · 사도행전 27~28장",
+     "sort_year": 60,
+     "status": "consensus",
+     "scripture": [
+      "Acts 27:1",
+      "Acts 28:14-16"
+     ],
+     "evidence": [
+      {
+       "kind": "primary_text",
+       "ref": "Acts 27-28",
+       "note_ko": "'이탈리아로 항해할 즈음' → 아드리아해 폭풍 → 멜리데 → 보디올 → 아비오 장터 → 로마."
+      }
+     ],
+     "sources": [
+      "BIB-S01",
+      "BIB-S17"
+     ],
+     "subtitle_ko": "로마 압송 — 배서고 멜리데, AD 60년",
+     "narration_ko": "마지막 여정은 항해였습니다. 역풍에 배가 부서져 멜리데섬에 떨어지고, 그 뒤 로마에 닿습니다.",
+     "caution_ko": "로마 체류 기간과 순교 여부는 사도행전 밖에서는 확인되지 않는다."
+    }
+   ],
+   "geo": [
+    {
+     "place_key": "antioch_1",
+     "note_ko": "파견 교회"
+    },
+    {
+     "place_key": "salamis",
+     "note_ko": "1차 · 구브로"
+    },
+    {
+     "place_key": "paphos",
+     "note_ko": "1차 · 서기오 바울"
+    },
+    {
+     "place_key": "perga",
+     "note_ko": "1차 · 밤빌리아"
+    },
+    {
+     "place_key": "antioch_2",
+     "note_ko": "1차 · 비시디아"
+    },
+    {
+     "place_key": "lystra",
+     "note_ko": "1차 · 디모데의 고향"
+    },
+    {
+     "place_key": "troas",
+     "note_ko": "2차 · 마게도냐 환상"
+    },
+    {
+     "place_key": "philippi",
+     "note_ko": "2차 · 첫 유럽 교회"
+    },
+    {
+     "place_key": "thessalonica",
+     "note_ko": "2차 · 데살로니가전서"
+    },
+    {
+     "place_key": "athens",
+     "note_ko": "2차 · 아레오바고"
+    },
+    {
+     "place_key": "corinth",
+     "note_ko": "2차 · 18개월, 갈리오 재판"
+    },
+    {
+     "place_key": "ephesus",
+     "note_ko": "3차 · 2년 이상"
+    },
+    {
+     "place_key": "miletus",
+     "note_ko": "3차 · 에베소 장로와 작별"
+    },
+    {
+     "place_key": "caesarea",
+     "note_ko": "체포 후 2년 구금"
+    },
+    {
+     "place_key": "malta",
+     "note_ko": "난파"
+    },
+    {
+     "place_key": "puteoli",
+     "note_ko": "이탈리아 상륙"
+    },
+    {
+     "place_key": "forum_of_appius",
+     "note_ko": "로마 근교"
+    },
+    {
+     "place_key": "rome",
+     "note_ko": "최종 도착"
+    }
+   ],
+   "beats_ko": [
+    "다메섹 길. 박해자가 뒤집힌다. 서기 34년 무렵.",
+    "안디옥에서 배를 타고 구브로로. 첫 여행이 시작된다.",
+    "두 번째 여행. 에게해를 건너 빌립보·데살로니가·아테네, 그리고 고린도 18개월.",
+    "고린도에서 갈리오 총독 앞에 선다. 서기 51년.",
+    "에베소에서 2년. 은사 장사꾼들이 일어나고, 편지들이 쓰인다.",
+    "예루살렘에서 붙잡혀 가이사랴에 2년, 그 뒤 로마로."
+   ],
+   "avoid_ko": [
+    "'바울이 로마에서 순교한 것이 확인된다' — 사도행전은 로마 도착에서 끝난다.",
+    "'1차 여행이 AD 46년' — 문헌에 따라 1년씩 다르다. 47~48로 통일할 것.",
+    "'갈리오 비문이 바울을 증명한다' — 총독과 연대만 증명한다."
+   ],
+   "open_questions_ko": [
+    "회심 연도 정확치(AD 31~36).",
+    "갈리오 임기 51/52 대 52/53.",
+    "로마 체류 후 순교 여부·연도."
+   ]
+  },
+  {
+   "id": "revelation_churches",
+   "order": 6,
+   "title_ko": "요한계시록 7교회 — 아시아의 일곱 도시",
+   "period_ko": "AD 69년 또는 AD 95년 — 논쟁",
+   "period": {
+    "start": 69,
+    "end": 95
+   },
+   "hook_ko": "밧모섬에서 출발해, 소아시아 일곱 도시로 편지가 간다",
+   "logline_ko": "지도 위 일곱 점은 서로 다른 운명을 받는다. 그리고 그 편지가 언제 쓰였는지는 아직 정해지지 않았다.",
+   "facts": [
+    {
+     "id": "rv.seven",
+     "claim_ko": "일곱 교회는 에베소·서머나·버가모·두아디라·사데·빌라델비아·라오디게아다",
+     "value_ko": "7개 도시 (모두 소아시아 서부, 현 터키)",
+     "status": "primary_text",
+     "scripture": [
+      "Rev 1:11"
+     ],
+     "evidence": [
+      {
+       "kind": "primary_text",
+       "ref": "Revelation 1:11",
+       "note_ko": "'에베소, 서머나, 버가모, 두아디라, 사데, 빌라델비아, 라오디게아' — 본문의 순서 그대로."
+      }
+     ],
+     "sources": [
+      "BIB-S01"
+     ],
+     "subtitle_ko": "일곱 도시 — 에베소에서 라오디게아까지",
+     "narration_ko": "본문은 일곱 도시를 이름으로 부릅니다. 에베소에서 시작해 라오디게아에서 끝납니다.",
+     "caution_ko": "'일곱'은 실제 교회 수보다 완결·상징 수일 수 있다. 지역 교회 전체 목록으로 단정하지 말 것."
+    },
+    {
+     "id": "rv.patmos",
+     "claim_ko": "요한은 밧모섬에서 환상을 본다",
+     "value_ko": "밧모섬 (에게해, 현 그리스)",
+     "status": "primary_text",
+     "scripture": [
+      "Rev 1:9"
+     ],
+     "evidence": [
+      {
+       "kind": "primary_text",
+       "ref": "Revelation 1:9",
+       "note_ko": "'나는 … 밧모라 하는 섬에 있었더니' — 유배지로 명시."
+      }
+     ],
+     "sources": [
+      "BIB-S01"
+     ],
+     "subtitle_ko": "밧모섬 — 유배지에서 본 환상",
+     "narration_ko": "요한은 밧모라 하는 섬에 있었습니다. 그곳에서 편지가 시작됩니다.",
+     "caution_ko": ""
+    },
+    {
+     "id": "rv.letters",
+     "claim_ko": "일곱 편지는 각 도시의 처지를 정확히 지적한다 — 칭찬과 책망이 갈린다",
+     "value_ko": "에베소: 첫 사랑 상실 / 서머나: 박해·충성 / 버가모: 사탄의 권좌 / 두아디라: 이세벨 / 사데: 살았다 하나 죽었음 / 빌라델비아: 열린 문 / 라오디게아: 미지근함",
+     "status": "primary_text",
+     "scripture": [
+      "Rev 2:1-7",
+      "Rev 2:8-11",
+      "Rev 2:12-17",
+      "Rev 2:18-29",
+      "Rev 3:1-6",
+      "Rev 3:7-13",
+      "Rev 3:14-22"
+     ],
+     "evidence": [
+      {
+       "kind": "primary_text",
+       "ref": "Revelation 2-3",
+       "note_ko": "두 편은 책망이 없고(서머나·빌라델비아), 사데는 '살았다 하나 죽었다', 라오디게아는 '미지근하다'로 유명."
+      }
+     ],
+     "sources": [
+      "BIB-S01"
+     ],
+     "subtitle_ko": "일곱 편지 — 칭찬과 책망이 갈린다",
+     "narration_ko": "일곱 편지는 서로 다릅니다. 어떤 교회는 책망 없이 칭찬만 듣고, 어떤 교회는 죽었다고 듣습니다.",
+     "caution_ko": "'이세벨'은 인물 호칭이지 실제 여성 이름인지 확정되지 않았다. 해석으로 확장 금지."
+    },
+    {
+     "id": "rv.date",
+     "claim_ko": "작성 연대는 AD 95년설과 AD 69년설로 갈린다",
+     "value_ko": "도미티아누스 말년 AD 95년경(전승) 대 네로 사후 AD 69년경(초기설)",
+     "sort_year": 95,
+     "status": "debated",
+     "scripture": [],
+     "evidence": [
+      {
+       "kind": "patristic",
+       "ref": "Irenaeus, Haer. 5.30.3",
+       "note_ko": "'거의 우리 시대에, 도미티아누스 치세 말에 보였다' — 후대 증언은 대부분 이 한 사람에게서 파생."
+      },
+      {
+       "kind": "scholarly",
+       "ref": "bible.org, Dating the Apocalypse",
+       "note_ko": "번역·해석 문제와 이레나이우스의 신뢰성 논란. 내부 증거로는 60년대 말을 지지하는 견해도 있다."
+      }
+     ],
+     "sources": [
+      "BIB-S24",
+      "BIB-S32"
+     ],
+     "subtitle_ko": "계시록 연대 — AD 95년설 혹은 69년설",
+     "narration_ko": "계시록이 언제 쓰였는지는 지금도 둘로 갈립니다. 도미티아누스 말년, 혹은 네로 직후입니다.",
+     "caution_ko": "'AD 95년이 정설'이라고 단정하지 말 것. 학계 주류는 95년설이나 반론이 살아 있다."
+    }
+   ],
+   "geo": [
+    {
+     "place_key": "patmos",
+     "note_ko": "환상의 장소"
+    },
+    {
+     "place_key": "ephesus",
+     "note_ko": "1번째 편지"
+    },
+    {
+     "place_key": "smyrna",
+     "note_ko": "2번째 편지 · 현 이즈미르"
+    },
+    {
+     "place_key": "pergamum",
+     "note_ko": "3번째 편지 · '사탄의 권좌'"
+    },
+    {
+     "place_key": "thyatira",
+     "note_ko": "4번째 편지 · 현 아키사르"
+    },
+    {
+     "place_key": "sardis",
+     "note_ko": "5번째 편지"
+    },
+    {
+     "place_key": "philadelphia",
+     "note_ko": "6번째 편지 · 현 알라셰히르"
+    },
+     {
+     "place_key": "laodicea",
+     "note_ko": "7번째 편지 · 현 데니즐리 인근"
+    }
+   ],
+   "beats_ko": [
+    "에게해의 작은 섬 밧모. 요한이 유배지에서 글을 쓴다.",
+    "편지는 에게해 연안에서 시작된다. 에베소, 서머나, 버가모.",
+    "내륙으로 꺾아 두아디라, 사데, 빌라델비아, 라오디게아.",
+    "일곱 도시 중 두 곳만 책망이 없다. 나머지는 각자의 병을 지적받는다.",
+    "그리고 이 편지가 언제 쓰였는지는, 아직 정해지지 않았다."
+   ],
+   "avoid_ko": [
+    "'일곱 교회가 현재도 그대로 있다' — 모두 유적 또는 현대 도시다.",
+    "'계시록 연대가 AD 95년으로 확정' — 논쟁 중.",
+    "'라오디게아는 그대 검소한 도시' 같은 부가 설명 — 사료 없이 붙이지 말 것."
+   ],
+   "open_questions_ko": [
+    "작성 연대 AD 69년 대 95년.",
+    "'일곱'의 상징성.",
+    "저자를 사도 요한으로 볼지 다른 요한으로 볼지."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,826 @@
+{
+ "schema": "flipcut-scenario/1.0",
+ "episode_id": "05_ww2_pacific_midway",
+ "order": 5,
+ "playlist": "historical_war",
+ "channel": "@globeflipx",
+ "title_en": "MIDWAY — FIVE MINUTES, FOUR CARRIERS",
+ "title_ko": "미드웨이 — 5분, 항모 4척",
+ "logline_ko": "진주만에서 미드웨이까지 6개월, 그리고 섬을 하나씩 넘는 3년. 태평양 전쟁의 방향이 바뀐 오 분.",
+ "hook_question_en": "Five minutes over one atoll. How can five minutes decide a war?",
+ "loop_bridge_en": "Four carriers in five minutes, then three years of island landings to Tokyo Bay. So how can five minutes decide a war?",
+ "era_span": {
+  "start_year": 1941,
+  "end_year": 1945,
+  "label_en": "1941 – 1945",
+  "label_ko": "1941~1945",
+  "status": "attested",
+  "basis_ko": "진주만(1941.12.7)~항복 문서 조인(1945.9.2)."
+ },
+ "duration_target_s": 41.5,
+ "audio_bed": "his_drum_113",
+ "sfx_palette": [
+  "his_alarm",
+  "his_cannon",
+  "his_radio_click"
+ ],
+ "preset": {
+  "file": "playlist_presets.json",
+  "key": "playlists.historical_war",
+  "rail_preset": "ww2",
+  "map_plate": "cold_slate_tactical",
+  "grading": "paint_mute(land 46/48/50, sea 26/32/38, sat 0.16)"
+ },
+ "rail": {
+  "start_year": 1941,
+  "end_year": 1945,
+  "tick_step_years": 1,
+  "label_format": "YYYY"
+ },
+ "fact_episodes": [
+  "ww2"
+ ],
+ "metadata": {
+  "youtube_title": "MIDWAY — FIVE MINUTES, FOUR CARRIERS",
+  "hashtags": [
+   "#history",
+   "#ww2",
+   "#midway",
+   "#pacificwar",
+   "#pearlharbor",
+   "#documentary",
+   "#map",
+   "#navalhistory"
+  ],
+  "playlist": "historical_war",
+  "pinned_sources_comment": "Sources (fact bank read 2026-11-23):\n• Naval History and Heritage Command (U.S. Navy) — Battle of Midway Combat Narrative (75th Anniversary Edition) — https://www.history.navy.mil/content/dam/nhhc/browse-by-topic/War%20and%20Conflict/WWII/midway-170519.pdf\n• Naval History and Heritage Command (U.S. Navy) — June 3 — Today in History: Battle of Midway opens — https://www.history.navy.mil/today-in-history/june-3.html\n• U.S. Navy (navy.mil) — Gumption, Cunning, and Spirit: Winning the Battle of Midway — https://www.navy.mil/Press-Office/News-Stories/Article/2249643/gumption-cunning-and-spirit-winning-the-battle-of-midway/\nBorders: Cliopatria v0.21 (Seshat) CC BY 4.0 · Courtesy: Natural Earth · Satellite: NASA Blue Marble · AI voice (when narrated)"
+ },
+ "cuts": [
+  {
+   "n": 1,
+   "title": "PEARL HARBOR, DEC 1941",
+   "title_ko": "진주만, 1941년 12월",
+   "year_label": "7 DEC 1941",
+   "year_num": 1941,
+   "year_status": "attested",
+   "narration_1line": "7 December 1941. The same carriers that will fight at Midway open the war at Pearl Harbor.",
+   "narration_1line_ko": "1941년 12월 7일. 미드웨이에서 싸울 바로 그 항모들이 진주만에서 전쟁을 엽니다.",
+   "subtitle_1line": "PEARL HARBOR, DEC 1941",
+   "subtitle_1line_ko": "진주만, 1941년 12월",
+   "zoom": "close",
+   "empire_or_route": {
+    "kind": "territory",
+    "id": null,
+    "places": [
+     "pearl_harbor"
+    ],
+    "territory_keys": [
+     "Empire of Japan",
+     "United States of America"
+    ],
+    "label_en": "OAHU",
+    "label_ko": "오아후"
+   },
+   "pins": [
+    {
+     "ref": "place:pearl_harbor",
+     "coords": [
+      -157.95,
+      21.364
+     ],
+     "label_en": "PEARL HARBOR",
+     "role": "target",
+     "label_side": "right"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_battleship_ww2_docu",
+     "anchor_ref": "place:pearl_harbor",
+     "coords": [
+      -157.95,
+      21.364
+     ],
+     "offset": [
+      0.75,
+      -0.25
+     ],
+     "h": 0.95,
+     "era": "worldwar",
+     "category": "naval"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 8,
+    "window": {
+     "lon0": -159.65,
+     "lon1": -156.25,
+     "top_lat": 24.151,
+     "bottom_lat": 18.523,
+     "aspect": "9:16"
+    },
+    "motion": "hold",
+    "note_ko": "숫자 없는 개전 컷. 팩트 뱅크에 진주만 수치가 없다."
+   },
+   "geo_refs": {
+    "places": [
+     "pearl_harbor"
+    ],
+    "chokepoints": [],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": [],
+    "cliopatria": {
+     "year": 1941,
+     "snapshot": null,
+     "polities": [
+      "Empire of Japan",
+      "United States of America"
+     ]
+    }
+   },
+   "fact_refs": [],
+   "data_refs": [],
+   "year_rail": "land",
+   "seconds": 5.0
+  },
+  {
+   "n": 2,
+   "title": "MIDWAY — FOUR CARRIERS SENT",
+   "title_ko": "미드웨이 — 항모 4척",
+   "year_label": "4 JUN 1942",
+   "year_num": 1942,
+   "year_status": "attested",
+   "narration_1line": "June 1942. Japan sends four fleet carriers to take Midway; the US Navy is waiting, because its codebreakers named the target.",
+   "narration_1line_ko": "1942년 6월, 일본은 항모 4척을 미드웨이에 보냅니다. 미 해군은 암호 해독으로 목표를 알고 기다립니다.",
+   "subtitle_1line": "MIDWAY — FOUR CARRIERS SENT",
+   "subtitle_1line_ko": "미드웨이 — 항모 4척",
+   "zoom": "wide",
+   "empire_or_route": {
+    "kind": "territory",
+    "id": null,
+    "places": [
+     "midway"
+    ],
+    "territory_keys": [
+     "Empire of Japan",
+     "United States of America"
+    ],
+    "label_en": "HAWAIIAN CHAIN",
+    "label_ko": "하와이 열도"
+   },
+   "pins": [
+    {
+     "ref": "place:midway",
+     "coords": [
+      -177.373,
+      28.207
+     ],
+     "label_en": "MIDWAY",
+     "role": "target",
+     "label_side": "right"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_ww2_carrier_docu",
+     "anchor_ref": "place:midway",
+     "coords": [
+      -177.373,
+      28.207
+     ],
+     "offset": [
+      0.68,
+      -0.25
+     ],
+     "h": 0.9,
+     "era": "worldwar",
+     "category": "naval"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 6,
+    "window": {
+     "lon0": -180.0,
+     "lon1": -167.0,
+     "top_lat": 37.873,
+     "bottom_lat": 17.583,
+     "aspect": "9:16"
+    },
+    "motion": "pan_west",
+    "note_ko": "환초와 오아후를 한 화면에. 태평양 한가운데."
+   },
+   "geo_refs": {
+    "places": [
+     "midway"
+    ],
+    "chokepoints": [],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": [],
+    "cliopatria": {
+     "year": 1942,
+     "snapshot": null,
+     "polities": [
+      "Empire of Japan",
+      "United States of America"
+     ]
+    }
+   },
+   "fact_refs": [
+    "w2.midway"
+   ],
+   "data_refs": [],
+   "year_rail": "land",
+   "seconds": 5.5
+  },
+  {
+   "n": 3,
+   "title": "THREE CARRIERS IN FIVE MINUTES",
+   "title_ko": "5분에 항모 3척",
+   "year_label": "4 JUN 1942",
+   "year_num": 1942,
+   "year_status": "attested",
+   "narration_1line": "At about ten in the morning, three Japanese carriers burn within five minutes. The fourth follows in the afternoon.",
+   "narration_1line_ko": "오전 열 시 무렵, 일본 항모 3척이 5분 사이에 불탑니다. 네 번째는 오후에 이어집니다.",
+   "subtitle_1line": "THREE CARRIERS IN FIVE MINUTES",
+   "subtitle_1line_ko": "5분에 항모 3척",
+   "zoom": "close",
+   "empire_or_route": {
+    "kind": "territory",
+    "id": null,
+    "places": [
+     "midway"
+    ],
+    "territory_keys": [
+     "Empire of Japan",
+     "United States of America"
+    ],
+    "label_en": "0945",
+    "label_ko": "오전 9시 45분경"
+   },
+   "pins": [
+    {
+     "ref": "place:midway",
+     "coords": [
+      -177.373,
+      28.207
+     ],
+     "label_en": "MIDWAY",
+     "role": "target",
+     "label_side": "right"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_ww2_bomber_docu",
+     "anchor_ref": "place:midway",
+     "coords": [
+      -177.373,
+      28.207
+     ],
+     "offset": [
+      0.7,
+      0.25
+     ],
+     "h": 0.9,
+     "era": "worldwar",
+     "category": "air"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 8,
+    "window": {
+     "lon0": -179.073,
+     "lon1": -175.673,
+     "top_lat": 30.836,
+     "bottom_lat": 25.511,
+     "aspect": "9:16"
+    },
+    "motion": "push_in",
+    "note_ko": "급강하 폭격기 편대를 환초 위에."
+   },
+   "geo_refs": {
+    "places": [
+     "midway"
+    ],
+    "chokepoints": [],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": [],
+    "cliopatria": {
+     "year": 1942,
+     "snapshot": null,
+     "polities": [
+      "Empire of Japan",
+      "United States of America"
+     ]
+    }
+   },
+   "fact_refs": [
+    "w2.midway"
+   ],
+   "data_refs": [],
+   "year_rail": "land",
+   "seconds": 5.0
+  },
+  {
+   "n": 4,
+   "title": "4 LOST vs 1 LOST",
+   "title_ko": "4척 대 1척",
+   "year_label": "4–7 JUN 1942",
+   "year_num": 1942,
+   "year_status": "attested",
+   "narration_1line": "Japan loses four carriers. The US loses Yorktown — one carrier. The balance of the Pacific changes.",
+   "narration_1line_ko": "일본은 항모 4척을 잃습니다. 미군은 요크타운 1척을 잃습니다. 태평양의 균형이 바뀝니다.",
+   "subtitle_1line": "4 CARRIERS LOST vs 1",
+   "subtitle_1line_ko": "4척 대 1척",
+   "zoom": "close",
+   "empire_or_route": {
+    "kind": "territory",
+    "id": null,
+    "places": [
+     "midway"
+    ],
+    "territory_keys": [
+     "Empire of Japan",
+     "United States of America"
+    ],
+    "label_en": "4 vs 1",
+    "label_ko": "4 대 1"
+   },
+   "pins": [
+    {
+     "ref": "place:midway",
+     "coords": [
+      -177.373,
+      28.207
+     ],
+     "label_en": "MIDWAY",
+     "role": "target",
+     "label_side": "right"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_ww2_carrier_docu",
+     "anchor_ref": "place:midway",
+     "coords": [
+      -177.373,
+      28.207
+     ],
+     "offset": [
+      -0.68,
+      -0.25
+     ],
+     "h": 0.9,
+     "era": "worldwar",
+     "category": "naval"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 8,
+    "window": {
+     "lon0": -179.073,
+     "lon1": -175.673,
+     "top_lat": 30.836,
+     "bottom_lat": 25.511,
+     "aspect": "9:16"
+    },
+    "motion": "hold",
+    "note_ko": "요크타운은 6월 7일 침몰."
+   },
+   "geo_refs": {
+    "places": [
+     "midway"
+    ],
+    "chokepoints": [],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": [],
+    "cliopatria": {
+     "year": 1942,
+     "snapshot": null,
+     "polities": [
+      "Empire of Japan",
+      "United States of America"
+     ]
+    }
+   },
+   "fact_refs": [
+    "w2.midway"
+   ],
+   "data_refs": [],
+   "year_rail": "land",
+   "seconds": 5.0
+  },
+  {
+   "n": 5,
+   "title": "256 vs 144 AIRCRAFT",
+   "title_ko": "항공기 256 대 144",
+   "year_label": "1942",
+   "year_num": 1942,
+   "year_status": "attested",
+   "narration_1line": "Japan loses 256 aircraft and more than 3,000 men. The US loses 144 aircraft and about 300.",
+   "narration_1line_ko": "일본은 항공기 256기와 3천 명 이상을 잃습니다. 미군은 144기와 약 300명을 잃습니다.",
+   "subtitle_1line": "256 vs 144 AIRCRAFT",
+   "subtitle_1line_ko": "항공기 256 대 144",
+   "zoom": "close",
+   "empire_or_route": {
+    "kind": "territory",
+    "id": null,
+    "places": [
+     "midway"
+    ],
+    "territory_keys": [
+     "Empire of Japan",
+     "United States of America"
+    ],
+    "label_en": "AIRCRAFT LOST",
+    "label_ko": "항공기 손실"
+   },
+   "pins": [
+    {
+     "ref": "place:midway",
+     "coords": [
+      -177.373,
+      28.207
+     ],
+     "label_en": "MIDWAY",
+     "role": "target",
+     "label_side": "right"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_ww2_bomber_docu",
+     "anchor_ref": "place:midway",
+     "coords": [
+      -177.373,
+      28.207
+     ],
+     "offset": [
+      0.6,
+      0.3
+     ],
+     "h": 0.85,
+     "era": "worldwar",
+     "category": "air"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 8,
+    "window": {
+     "lon0": -179.073,
+     "lon1": -175.673,
+     "top_lat": 30.836,
+     "bottom_lat": 25.511,
+     "aspect": "9:16"
+    },
+    "motion": "hold",
+    "note_ko": "인명 손실은 집계 기관마다 조금씩 다르다."
+   },
+   "geo_refs": {
+    "places": [
+     "midway"
+    ],
+    "chokepoints": [],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": [],
+    "cliopatria": {
+     "year": 1942,
+     "snapshot": null,
+     "polities": [
+      "Empire of Japan",
+      "United States of America"
+     ]
+    }
+   },
+   "fact_refs": [
+    "w2.midway_cost"
+   ],
+   "data_refs": [],
+   "year_rail": "land",
+   "seconds": 5.0
+  },
+  {
+   "n": 6,
+   "title": "ISLAND BY ISLAND, NORTH",
+   "title_ko": "섬을 하나씩, 북으로",
+   "year_label": "AUG 1942",
+   "year_num": 1942,
+   "year_status": "consensus",
+   "narration_1line": "The next landings are in the Solomons. Island by island, the war moves north.",
+   "narration_1line_ko": "다음 상륙은 솔로몬 제도입니다. 섬을 하나씩 넘으며 전쟁이 북쪽으로 올라갑니다.",
+   "subtitle_1line": "ISLAND BY ISLAND, NORTH",
+   "subtitle_1line_ko": "섬을 하나씩, 북으로",
+   "zoom": "wide",
+   "empire_or_route": {
+    "kind": "territory",
+    "id": null,
+    "places": [
+     "guadalcanal",
+     "saipan"
+    ],
+    "territory_keys": [
+     "Empire of Japan",
+     "United States of America"
+    ],
+    "label_en": "THE SOLOMONS",
+    "label_ko": "솔로몬 제도"
+   },
+   "pins": [
+    {
+     "ref": "place:guadalcanal",
+     "coords": [
+      160.14851,
+      -9.59842
+     ],
+     "label_en": "GUADALCANAL",
+     "role": "target",
+     "label_side": "right"
+    },
+    {
+     "ref": "place:saipan",
+     "coords": [
+      145.74674,
+      15.19098
+     ],
+     "label_en": "THE MARIANAS",
+     "role": "marker",
+     "label_side": "left"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_landing_craft_docu",
+     "anchor_ref": "place:guadalcanal",
+     "coords": [
+      160.14851,
+      -9.59842
+     ],
+     "offset": [
+      -0.65,
+      -0.2
+     ],
+     "h": 0.9,
+     "era": "worldwar",
+     "category": "naval"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 6,
+    "window": {
+     "lon0": 143.73,
+     "lon1": 162.165,
+     "top_lat": 18.898,
+     "bottom_lat": -13.398,
+     "aspect": "9:16"
+    },
+    "motion": "pan_west",
+    "note_ko": "과달카날 1942년 8월 — 연대만 뱅크 밖. 미드웨이 사실을 앵커로 씀."
+   },
+   "geo_refs": {
+    "places": [
+     "guadalcanal",
+     "saipan"
+    ],
+    "chokepoints": [],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": [],
+    "cliopatria": {
+     "year": 1942,
+     "snapshot": null,
+     "polities": [
+      "Empire of Japan",
+      "United States of America"
+     ]
+    }
+   },
+   "fact_refs": [
+    "w2.midway"
+   ],
+   "data_refs": [],
+   "year_rail": "land",
+   "seconds": 5.0
+  },
+  {
+   "n": 7,
+   "title": "LEYTE — THE LAST FLEET",
+   "title_ko": "레이테 — 마지막 함대",
+   "year_label": "OCT 1944",
+   "year_num": 1944,
+   "year_status": "consensus",
+   "narration_1line": "October 1944: the Japanese fleet comes out in force for the last time at Leyte Gulf.",
+   "narration_1line_ko": "1944년 10월, 일본 연합함대가 레이테만에서 마지막으로 나옵니다.",
+   "subtitle_1line": "LEYTE — THE LAST FLEET",
+   "subtitle_1line_ko": "레이테 — 마지막 함대",
+   "zoom": "wide",
+   "empire_or_route": {
+    "kind": "territory",
+    "id": null,
+    "places": [
+     "leyte",
+     "saipan"
+    ],
+    "territory_keys": [
+     "Empire of Japan",
+     "United States of America"
+    ],
+    "label_en": "THE PHILIPPINES",
+    "label_ko": "필리핀"
+   },
+   "pins": [
+    {
+     "ref": "place:leyte",
+     "coords": [
+      124.89232,
+      10.78412
+     ],
+     "label_en": "LEYTE",
+     "role": "target",
+     "label_side": "right"
+    },
+    {
+     "ref": "place:saipan",
+     "coords": [
+      145.74674,
+      15.19098
+     ],
+     "label_en": "SAIPAN",
+     "role": "marker",
+     "label_side": "left"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_battleship_ww2_docu",
+     "anchor_ref": "place:leyte",
+     "coords": [
+      124.89232,
+      10.78412
+     ],
+     "offset": [
+      0.7,
+      -0.3
+     ],
+     "h": 0.95,
+     "era": "worldwar",
+     "category": "naval"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 6,
+    "window": {
+     "lon0": 121.973,
+     "lon1": 148.666,
+     "top_lat": 34.534,
+     "bottom_lat": -10.557,
+     "aspect": "9:16"
+    },
+    "motion": "pan_west",
+    "note_ko": "숫자 없는 연대 컷. 세계 최대 해전이라는 규모 서술은 뱅크 밖이라 쓰지 않았다."
+   },
+   "geo_refs": {
+    "places": [
+     "leyte",
+     "saipan"
+    ],
+    "chokepoints": [],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": [],
+    "cliopatria": {
+     "year": 1944,
+     "snapshot": null,
+     "polities": [
+      "Empire of Japan",
+      "United States of America"
+     ]
+    }
+   },
+   "fact_refs": [],
+   "data_refs": [],
+   "year_rail": "land",
+   "seconds": 5.0
+  },
+  {
+   "n": 8,
+   "title": "TOKYO BAY, 2 SEPTEMBER 1945",
+   "title_ko": "도쿄만, 1945년 9월 2일",
+   "year_label": "2 SEP 1945",
+   "year_num": 1945,
+   "year_status": "attested",
+   "narration_1line": "2 September 1945, Tokyo Bay: Japan signs the instrument of surrender on the deck of USS Missouri.",
+   "narration_1line_ko": "1945년 9월 2일 도쿄만. 일본이 미주리함 갑판에서 항복 문서에 조인합니다.",
+   "subtitle_1line": "TOKYO BAY — 2 SEP 1945",
+   "subtitle_1line_ko": "도쿄만, 1945.9.2",
+   "zoom": "wide",
+   "empire_or_route": {
+    "kind": "territory",
+    "id": null,
+    "places": [
+     "tokyo",
+     "okinawa"
+    ],
+    "territory_keys": [
+     "Empire of Japan",
+     "United States of America"
+    ],
+    "label_en": "TOKYO BAY",
+    "label_ko": "도쿄만"
+   },
+   "pins": [
+    {
+     "ref": "place:tokyo",
+     "coords": [
+      139.76389,
+      35.67686
+     ],
+     "label_en": "TOKYO",
+     "role": "target",
+     "label_side": "right"
+    },
+    {
+     "ref": "place:okinawa",
+     "coords": [
+      127.67915,
+      26.21223
+     ],
+     "label_en": "OKINAWA",
+     "role": "marker",
+     "label_side": "left"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_battleship_ww2_docu",
+     "anchor_ref": "place:tokyo",
+     "coords": [
+      139.76389,
+      35.67686
+     ],
+     "offset": [
+      0.7,
+      -0.25
+     ],
+     "h": 0.95,
+     "era": "worldwar",
+     "category": "naval"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 6,
+    "window": {
+     "lon0": 125.987,
+     "lon1": 141.456,
+     "top_lat": 42.07,
+     "bottom_lat": 18.62,
+     "aspect": "9:16"
+    },
+    "motion": "push_in",
+    "note_ko": "루프 착지 컷. 미주리함 갑판 조인 — 연대만."
+   },
+   "geo_refs": {
+    "places": [
+     "tokyo",
+     "okinawa"
+    ],
+    "chokepoints": [],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": [],
+    "cliopatria": {
+     "year": 1945,
+     "snapshot": 1945,
+     "polities": [
+      "Empire of Japan",
+      "United States of America"
+     ]
+    }
+   },
+   "fact_refs": [],
+   "data_refs": [],
+   "year_rail": "land",
+   "seconds": 6.0
+  }
+ ],
+ "qc_notes_ko": "2026-11-23에 1942년형 항모(unit_ww2_carrier_docu, 직선 비행갑판·프로펠러 함재기)를 만들어 미드웨이 컷에 배치했다 — 이전에는 현대 원자력 항모를 쓸 수 없어 전함으로 대신했다. 진주만·레이테·도쿄만 컷은 전함 스프라이트를 그대로 둔다(진주만의 표적과 미주리함이 전함이다). 진주만·과달카날·레이테·도쿄만 컷은 수치 없이 연대만 쓰고 fact_refs를 비웠다.",
+ "unreferenced_cuts": [
+  1,
+  7,
+  8
+ ],
+ "unitless_cuts": [],
+ "attribution": "Borders: Cliopatria v0.21 (Seshat) CC BY 4.0 · Courtesy: Natural Earth · Satellite: NASA Blue Marble · AI voice (when narrated)"
+}

@@ -1,0 +1,43 @@
+{
+ "speed": 1.13,
+ "voice": "M1",
+ "sample_rate": 48000,
+ "takes": [
+  {
+   "i": 0,
+   "text": "One king, one passport,",
+   "wav": "/workspace/work/ggt_v2/audio/cal113/c_000.wav",
+   "dur": 0.0
+  },
+  {
+   "i": 1,
+   "text": "one army and one flag —",
+   "wav": "/workspace/work/ggt_v2/audio/cal113/c_001.wav",
+   "dur": 0.0
+  },
+  {
+   "i": 2,
+   "text": "that looks like a single country,",
+   "wav": "/workspace/work/ggt_v2/audio/cal113/c_002.wav",
+   "dur": 0.0
+  },
+  {
+   "i": 3,
+   "text": "right?",
+   "wav": "/workspace/work/ggt_v2/audio/cal113/c_003.wav",
+   "dur": 0.0
+  },
+  {
+   "i": 4,
+   "text": "But tucked inside that one border",
+   "wav": "/workspace/work/ggt_v2/audio/cal113/c_004.wav",
+   "dur": 0.0
+  },
+  {
+   "i": 5,
+   "text": "sit four nations:",
+   "wav": "/workspace/work/ggt_v2/audio/cal113/c_005.wav",
+   "dur": 0.0
+  }
+ ]
+}

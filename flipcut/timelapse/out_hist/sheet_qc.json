@@ -1,0 +1,199 @@
+{
+ "band_pct": [
+  13.03,
+  21.09
+ ],
+ "overlaps": 0,
+ "cells": [
+  {
+   "tag": "01",
+   "lines": [
+    "POLAND"
+   ],
+   "size": 100,
+   "top_pct": 13.03,
+   "bottom_pct": 21.09,
+   "overlaps": 0
+  },
+  {
+   "tag": "03",
+   "lines": [
+    "KINGDOM OF POLAND"
+   ],
+   "size": 81.5,
+   "top_pct": 13.79,
+   "bottom_pct": 20.35,
+   "overlaps": 0
+  },
+  {
+   "tag": "04",
+   "lines": [
+    "FRAGMENTATION"
+   ],
+   "size": 96,
+   "top_pct": 13.19,
+   "bottom_pct": 20.94,
+   "overlaps": 0
+  },
+  {
+   "tag": "05",
+   "lines": [
+    "REUNITED KINGDOM"
+   ],
+   "size": 88.5,
+   "top_pct": 13.52,
+   "bottom_pct": 20.62,
+   "overlaps": 0
+  },
+  {
+   "tag": "06",
+   "lines": [
+    "POLAND–LITHUANIA"
+   ],
+   "size": 96,
+   "top_pct": 13.19,
+   "bottom_pct": 20.94,
+   "overlaps": 0
+  },
+  {
+   "tag": "07",
+   "lines": [
+    "COMMONWEALTH"
+   ],
+   "size": 96,
+   "top_pct": 13.19,
+   "bottom_pct": 20.94,
+   "overlaps": 0
+  },
+  {
+   "tag": "08",
+   "lines": [
+    "THE DELUGE"
+   ],
+   "size": 96,
+   "top_pct": 13.19,
+   "bottom_pct": 20.94,
+   "overlaps": 0
+  },
+  {
+   "tag": "09",
+   "lines": [
+    "FIRST PARTITION"
+   ],
+   "size": 96,
+   "top_pct": 13.19,
+   "bottom_pct": 20.94,
+   "overlaps": 0
+  },
+  {
+   "tag": "10",
+   "lines": [
+    "THIRD PARTITION"
+   ],
+   "size": 96,
+   "top_pct": 13.19,
+   "bottom_pct": 20.94,
+   "overlaps": 0
+  },
+  {
+   "tag": "11",
+   "lines": [
+    "DUCHY OF WARSAW"
+   ],
+   "size": 84.9,
+   "top_pct": 13.66,
+   "bottom_pct": 20.48,
+   "overlaps": 0
+  },
+  {
+   "tag": "12",
+   "lines": [
+    "DUCHY EXPANDED"
+   ],
+   "size": 96,
+   "top_pct": 13.19,
+   "bottom_pct": 20.94,
+   "overlaps": 0
+  },
+  {
+   "tag": "13",
+   "lines": [
+    "CONGRESS POLAND"
+   ],
+   "size": 92.2,
+   "top_pct": 13.35,
+   "bottom_pct": 20.79,
+   "overlaps": 0
+  },
+  {
+   "tag": "14",
+   "lines": [
+    "SECOND REPUBLIC"
+   ],
+   "size": 96,
+   "top_pct": 13.19,
+   "bottom_pct": 20.94,
+   "overlaps": 0
+  },
+  {
+   "tag": "15",
+   "lines": [
+    "WORLD WAR II"
+   ],
+   "size": 96,
+   "top_pct": 13.19,
+   "bottom_pct": 20.94,
+   "overlaps": 0
+  },
+  {
+   "tag": "16",
+   "lines": [
+    "NEW BORDERS"
+   ],
+   "size": 96,
+   "top_pct": 13.19,
+   "bottom_pct": 20.94,
+   "overlaps": 0
+  },
+  {
+   "tag": "17",
+   "lines": [
+    "PEOPLE'S REPUBLIC"
+   ],
+   "size": 88.5,
+   "top_pct": 13.52,
+   "bottom_pct": 20.62,
+   "overlaps": 0
+  },
+  {
+   "tag": "18",
+   "lines": [
+    "THIRD REPUBLIC"
+   ],
+   "size": 96,
+   "top_pct": 13.19,
+   "bottom_pct": 20.94,
+   "overlaps": 0
+  },
+  {
+   "tag": "19",
+   "lines": [
+    "POLAND"
+   ],
+   "size": 96,
+   "top_pct": 13.19,
+   "bottom_pct": 20.94,
+   "overlaps": 0
+  },
+  {
+   "tag": "20",
+   "lines": [
+    "POLAND"
+   ],
+   "size": 100,
+   "top_pct": 13.03,
+   "bottom_pct": 21.09,
+   "overlaps": 0
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "unit_assyria_docu": {
+  "id": "unit_assyria_docu",
+  "file": "/workspace/work/timelapse/assets_docu/unit_assyria_docu.png",
+  "ko": "아시리아·바빌론 중보병(다큐)",
+  "canvas": [
+   512,
+   512
+  ],
+  "bbox": [
+   82,
+   36,
+   430,
+   488
+  ],
+  "foot": [
+   256,
+   488
+  ],
+  "key": [
+   247,
+   5,
+   243
+  ]
+ },
+ "unit_persia_docu": {
+  "id": "unit_persia_docu",
+  "file": "/workspace/work/timelapse/assets_docu/unit_persia_docu.png",
+  "ko": "페르시아 불사신(다큐)",
+  "canvas": [
+   512,
+   512
+  ],
+  "bbox": [
+   47,
+   36,
+   465,
+   488
+  ],
+  "foot": [
+   256,
+   488
+  ],
+  "key": [
+   246,
+   3,
+   242
+  ]
+ }
+}

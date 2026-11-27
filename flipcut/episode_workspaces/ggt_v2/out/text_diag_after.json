@@ -1,0 +1,14 @@
+{
+ "tag": "after",
+ "window": [
+  0.0,
+  15.0
+ ],
+ "frames": 450,
+ "threshold_px": 6.0,
+ "max_frame_move_px": 15.7,
+ "elements_with_jumps": 0,
+ "total_jump_events": 0,
+ "max_unexplained_px": 0.0,
+ "worst": []
+}

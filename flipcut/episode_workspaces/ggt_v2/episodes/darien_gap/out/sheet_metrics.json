@@ -1,0 +1,74 @@
+[
+ {
+  "ref_t": 0.2,
+  "our_t": 0.2,
+  "ssim": 0.0813,
+  "layers": 7
+ },
+ {
+  "ref_t": 1.0,
+  "our_t": 1.0,
+  "ssim": 0.2282,
+  "layers": 7
+ },
+ {
+  "ref_t": 2.2,
+  "our_t": 2.2,
+  "ssim": -0.0582,
+  "layers": 7
+ },
+ {
+  "ref_t": 3.4,
+  "our_t": 3.4,
+  "ssim": -0.0563,
+  "layers": 8
+ },
+ {
+  "ref_t": 4.6,
+  "our_t": 4.6,
+  "ssim": 0.2853,
+  "layers": 7
+ },
+ {
+  "ref_t": 5.6,
+  "our_t": 5.6,
+  "ssim": 0.1887,
+  "layers": 8
+ },
+ {
+  "ref_t": 6.6,
+  "our_t": 6.6,
+  "ssim": 0.1854,
+  "layers": 6
+ },
+ {
+  "ref_t": 7.6,
+  "our_t": 7.6,
+  "ssim": 0.2277,
+  "layers": 7
+ },
+ {
+  "ref_t": 9.9,
+  "our_t": 9.9,
+  "ssim": 0.0252,
+  "layers": 8
+ },
+ {
+  "ref_t": 11.9,
+  "our_t": 11.9,
+  "ssim": 0.0732,
+  "layers": 5
+ },
+ {
+  "ref_t": 13.6,
+  "our_t": 13.6,
+  "ssim": 0.099,
+  "layers": 8
+ },
+ {
+  "ref_t": 15.2,
+  "our_t": 15.2,
+  "ssim": 0.0123,
+  "layers": 9
+ }
+]

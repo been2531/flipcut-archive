@@ -1,0 +1,132 @@
+{
+ "playlist": "historical_war",
+ "coordinate_order": "lon,lat",
+ "primary_border_source": {
+  "id": "cliopatria",
+  "licence": "CC BY 4.0",
+  "commercial_ok": true,
+  "attribution": "Borders: Cliopatria v0.21 (Seshat) — CC BY 4.0",
+  "why": "only global -3400..2024 border set with a commercial-OK licence"
+ },
+ "sources": [
+  {
+   "id": "cliopatria",
+   "licence": "CC BY 4.0",
+   "commercial_ok": true,
+   "path": "data/cliopatria/cliopatria_polities_only_v021.geojson",
+   "coverage": "-3400..2024, 13,797 polity periods",
+   "limitations": [
+    "year-granular rows (no exact change dates)",
+    "no front lines, only polity extents",
+    "polity naming is historiographic, not diplomatic"
+   ]
+  },
+  {
+   "id": "cshapes",
+   "licence": "CC BY-NC-SA 4.0",
+   "commercial_ok": false,
+   "path": "data/cshapes/CShapes-2.0.shp",
+   "coverage": "1886..2019, 710 country periods, 252 countries, de jure borders",
+   "limitations": [
+    "NON-COMMERCIAL — reference/QA only",
+    "no front lines",
+    "drops changes < 10,000 km2",
+    "ignores unrecognised secessions and wartime reversals"
+   ]
+  },
+  {
+   "id": "historical_basemaps",
+   "licence": "GPL-3.0",
+   "commercial_ok": true,
+   "path": "data/world_*.geojson",
+   "coverage": "-1500..1994, 30 key-year files",
+   "limitations": [
+    "copyleft",
+    "work in progress",
+    "not reliable for BC empires"
+   ]
+  },
+  {
+   "id": "natural_earth",
+   "licence": "Public domain",
+   "commercial_ok": true,
+   "path": "work/timelapse/data/ne_rivers + flipcut-archive/ggt_template/data/ne_rings.json",
+   "note": "present-day coastlines/borders only; used as the modern reference layer"
+  },
+  {
+   "id": "openhistoricalmap",
+   "licence": "CC0",
+   "commercial_ok": true,
+   "path": "data/ohm/rel_*.json (Poland region only)",
+   "coverage": "hand-picked relations, not a global layer",
+   "limitations": [
+    "coverage varies by region/date",
+    "not indexed as a time series here"
+   ]
+  }
+ ],
+ "snapshot_dates": {
+  "cshapes": "{y}-07-01",
+  "cliopatria": "{year} (year row)"
+ },
+ "front_line_gap": "No open dataset in hand maps war front lines over time. Battle/front overlays must be authored per episode (as the Poland render did with the 28 Sep 1939 treaty line).",
+ "cshapes_snapshot_sizes": {
+  "1886": {
+   "features": 128,
+   "bytes": 3150678
+  },
+  "1900": {
+   "features": 151,
+   "bytes": 3372607
+  },
+  "1914": {
+   "features": 150,
+   "bytes": 3411807
+  },
+  "1918": {
+   "features": 154,
+   "bytes": 3432070
+  },
+  "1920": {
+   "features": 167,
+   "bytes": 3468625
+  },
+  "1939": {
+   "features": 172,
+   "bytes": 3514500
+  },
+  "1945": {
+   "features": 170,
+   "bytes": 3492214
+  },
+  "1960": {
+   "features": 164,
+   "bytes": 3457939
+  },
+  "1989": {
+   "features": 159,
+   "bytes": 3458878
+  },
+  "1994": {
+   "features": 177,
+   "bytes": 3625636
+  },
+  "2019": {
+   "features": 181,
+   "bytes": 3635923
+  }
+ },
+ "curated_years": [
+  1886,
+  1900,
+  1914,
+  1918,
+  1920,
+  1939,
+  1945,
+  1960,
+  1989,
+  1994,
+  2019
+ ]
+}

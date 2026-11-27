@@ -1,0 +1,208 @@
+{
+ "plates": [
+  {
+   "name": "uk_close",
+   "z": 8,
+   "bbox": [
+    -15.0,
+    46.0,
+    5.0,
+    62.0
+   ],
+   "file": "/workspace/work/ggt_v2/assets/basemaps/uk_close.jpg",
+   "land_mask": "/workspace/work/ggt_v2/assets/basemaps/uk_close_land.png",
+   "wp": 65536,
+   "ox": 30037,
+   "oy": 18280,
+   "w": 3641,
+   "h": 5035,
+   "ppd_lat": 309.71250764532937,
+   "layer": "BlueMarble_ShadedRelief_Bathymetry",
+   "endpoint": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/",
+   "licence": "Public domain (NASA Blue Marble Shaded Relief + Bathymetry, via NASA GIBS)",
+   "coast": "Natural Earth 10m admin-0 (public domain)"
+  },
+  {
+   "name": "uk_mid",
+   "z": 7,
+   "bbox": [
+    -24.0,
+    38.0,
+    10.0,
+    66.0
+   ],
+   "file": "/workspace/work/ggt_v2/assets/basemaps/uk_mid.jpg",
+   "land_mask": "/workspace/work/ggt_v2/assets/basemaps/uk_mid_land.png",
+   "wp": 32768,
+   "ox": 14199,
+   "oy": 8308,
+   "w": 3095,
+   "h": 4332,
+   "ppd_lat": 147.84459621105154,
+   "layer": "BlueMarble_ShadedRelief_Bathymetry",
+   "endpoint": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/",
+   "licence": "Public domain (NASA Blue Marble Shaded Relief + Bathymetry, via NASA GIBS)",
+   "coast": "Natural Earth 10m admin-0 (public domain)"
+  },
+  {
+   "name": "uk_wide",
+   "z": 6,
+   "bbox": [
+    -40.0,
+    25.0,
+    20.0,
+    75.0
+   ],
+   "file": "/workspace/work/ggt_v2/assets/basemaps/uk_wide.jpg",
+   "land_mask": "/workspace/work/ggt_v2/assets/basemaps/uk_wide_land.png",
+   "wp": 16384,
+   "ox": 6372,
+   "oy": 2905,
+   "w": 2730,
+   "h": 4111,
+   "ppd_lat": 70.80271994244721,
+   "layer": "BlueMarble_ShadedRelief_Bathymetry",
+   "endpoint": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/",
+   "licence": "Public domain (NASA Blue Marble Shaded Relief + Bathymetry, via NASA GIBS)",
+   "coast": "Natural Earth 10m admin-0 (public domain)"
+  },
+  {
+   "name": "darien_close",
+   "z": 8,
+   "bbox": [
+    -87.0,
+    3.0,
+    -73.0,
+    14.0
+   ],
+   "file": "/workspace/work/ggt_v2/assets/basemaps/darien_close.jpg",
+   "land_mask": "/workspace/work/ggt_v2/assets/basemaps/darien_close_land.png",
+   "wp": 65536,
+   "ox": 16930,
+   "oy": 30194,
+   "w": 2549,
+   "h": 2028,
+   "ppd_lat": 184.0662533213866,
+   "layer": "BlueMarble_ShadedRelief_Bathymetry",
+   "endpoint": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/",
+   "licence": "Public domain (NASA Blue Marble Shaded Relief + Bathymetry, via NASA GIBS)",
+   "coast": "Natural Earth 10m admin-0 (public domain)"
+  },
+  {
+   "name": "darien_mid",
+   "z": 7,
+   "bbox": [
+    -100.0,
+    -10.0,
+    -55.0,
+    28.0
+   ],
+   "file": "/workspace/work/ggt_v2/assets/basemaps/darien_mid.jpg",
+   "land_mask": "/workspace/work/ggt_v2/assets/basemaps/darien_mid_land.png",
+   "wp": 32768,
+   "ox": 7282,
+   "oy": 13727,
+   "w": 4096,
+   "h": 3572,
+   "ppd_lat": 92.15682567172578,
+   "layer": "BlueMarble_ShadedRelief_Bathymetry",
+   "endpoint": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/",
+   "licence": "Public domain (NASA Blue Marble Shaded Relief + Bathymetry, via NASA GIBS)",
+   "coast": "Natural Earth 10m admin-0 (public domain)"
+  },
+  {
+   "name": "darien_wide",
+   "z": 5,
+   "bbox": [
+    -170.0,
+    -60.0,
+    -20.0,
+    75.0
+   ],
+   "file": "/workspace/work/ggt_v2/assets/basemaps/darien_wide.jpg",
+   "land_mask": "/workspace/work/ggt_v2/assets/basemaps/darien_wide_land.png",
+   "wp": 8192,
+   "ox": 228,
+   "oy": 1452,
+   "w": 3413,
+   "h": 4361,
+   "ppd_lat": 22.95191234742392,
+   "layer": "BlueMarble_ShadedRelief_Bathymetry",
+   "endpoint": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/",
+   "licence": "Public domain (NASA Blue Marble Shaded Relief + Bathymetry, via NASA GIBS)",
+   "coast": "Natural Earth 10m admin-0 (public domain)"
+  },
+  {
+   "name": "darien_s2_hi",
+   "z": 10,
+   "bbox": [
+    -80.4,
+    6.4,
+    -75.6,
+    10.2
+   ],
+   "src": "eox",
+   "layer": "s2cloudless-2020_3857",
+   "fill_from": "darien_close",
+   "file": "/workspace/work/ggt_v2/assets/basemaps/darien_s2_hi.jpg",
+   "land_mask": "/workspace/work/ggt_v2/assets/basemaps/darien_s2_hi_land.png",
+   "wp": 262144,
+   "ox": 72527,
+   "oy": 123605,
+   "w": 3495,
+   "h": 2797,
+   "ppd_lat": 735.8855987603009,
+   "source": "eox",
+   "endpoint": "https://tiles.maps.eox.at/wmts/1.0.0/",
+   "licence": "Sentinel-2 cloudless by EOX (CC BY 4.0)",
+   "coast": "Natural Earth 10m admin-0 (public domain)"
+  },
+  {
+   "name": "darien_globe",
+   "z": 4,
+   "bbox": [
+    -179.0,
+    -62.0,
+    -10.0,
+    78.0
+   ],
+   "file": "/workspace/work/ggt_v2/assets/basemaps/darien_globe.jpg",
+   "land_mask": "/workspace/work/ggt_v2/assets/basemaps/darien_globe_land.png",
+   "wp": 4096,
+   "ox": 11,
+   "oy": 579,
+   "w": 1923,
+   "h": 2374,
+   "ppd_lat": 11.48959371398961,
+   "layer": "BlueMarble_ShadedRelief_Bathymetry",
+   "source": "gibs",
+   "endpoint": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/",
+   "licence": "Public domain (NASA Blue Marble Shaded Relief + Bathymetry, via NASA GIBS)",
+   "coast": "Natural Earth 10m admin-0 (public domain)"
+  },
+  {
+   "name": "world_z4",
+   "z": 4,
+   "bbox": [
+    -180.0,
+    -80.0,
+    180.0,
+    80.0
+   ],
+   "wrap": true,
+   "file": "/workspace/work/ggt_v2/assets/basemaps/world_z4.jpg",
+   "land_mask": "/workspace/work/ggt_v2/assets/basemaps/world_z4_land.png",
+   "wp": 4096,
+   "ox": 0,
+   "oy": 460,
+   "w": 4096,
+   "h": 3176,
+   "ppd_lat": 11.377777777777778,
+   "layer": "BlueMarble_ShadedRelief_Bathymetry",
+   "source": "gibs",
+   "endpoint": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/",
+   "licence": "Public domain (NASA Blue Marble Shaded Relief + Bathymetry, via NASA GIBS)",
+   "coast": "Natural Earth 10m admin-0 (public domain)"
+  }
+ ]
+}

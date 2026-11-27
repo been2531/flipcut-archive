@@ -2241,6 +2241,146 @@ def gate_plate_artifact(story, tl, cam_obj, step=0.5, flat_limit=0.08, seam_limi
                       f"of the plate; <= {seam_limit} hard seam row/col")}
 
 
+# ------------------------------------------------------- cutout & straighten
+def _cutout_beats(story, tl):
+    for b, tb in zip(story.get("beats") or [], tl.get("beats") or []):
+        if b.get("cutout"):
+            yield b, tb
+
+
+def _cutout_board(story, beat):
+    import cutout_straighten as cs
+    import gv2
+    return cs.board_for_beat(story, beat, cam_factory=gv2.Cam)
+
+
+def gate_cutout_board(story, tl, cam_obj=None, tol=2.0, W=1080, H=1920):
+    """CUTOUT_BOARD — the board is a board: N ribbons, one scale, one left edge.
+
+    The singularity is a measurement device, so it is measured: every ribbon that
+    reaches the board must be `km × px_per_km` long, all of them must start on the
+    same left edge (a shared zero), the board's own scale must be one number, and
+    the gold difference span must be exactly what the two lengths say it is — read
+    back off the painted frame, not off the arithmetic that drew it.
+    """
+    import math
+
+    import numpy as np
+    from PIL import Image
+
+    rows, bad, n_boards = [], [], 0
+    for b, tb in _cutout_beats(story, tl):
+        board = _cutout_board(story, b)
+        n_boards += 1
+        if len(board.ribbons) < 2:
+            bad.append([b["id"], "ribbons", len(board.ribbons)])
+        t_end = max(r.t_pull[1] for r in board.ribbons) + 0.05
+        t_beat = tb["t1"] - tb["t0"]
+        if t_end > t_beat:
+            bad.append([b["id"], "pull_past_cut", round(t_end, 2), round(t_beat, 2)])
+            t_end = max(0.01, t_beat - 0.02)
+        ends, scale = [], []
+        for r in board.ribbons:
+            pts, alpha, _s = r.state(t_end, board.x0, board.ppk)
+            L = sum(math.dist(pts[i], pts[i + 1]) for i in range(len(pts) - 1))
+            want = r.km * board.ppk
+            rows.append([b["id"], r.name, round(r.km, 1), round(L, 1), round(want, 1),
+                         round(pts[0][0], 1), round(pts[0][1], 1), round(alpha, 2)])
+            ends.append((pts[0][0], pts[0][1]))
+            scale.append(L / max(1e-6, r.km))
+            if abs(L - want) > tol:
+                bad.append([b["id"], r.name, "length", round(L, 1), round(want, 1)])
+            if abs(pts[0][0] - board.x0) > tol or abs(pts[0][1] - r.row * H) > tol:
+                bad.append([b["id"], r.name, "left_edge", [round(pts[0][0], 1), round(pts[0][1], 1)],
+                            [round(board.x0, 1), round(r.row * H, 1)]])
+        # one zero for the whole board: every ribbon hangs from the same x (the
+        # rows differ on purpose — that is what makes them comparable)
+        if ends and max(e[0] for e in ends) - min(e[0] for e in ends) > tol:
+            bad.append([b["id"], "left_edges_differ", [round(x, 1) for x, _y in ends]])
+        if scale and (max(scale) - min(scale) > 0.05 or abs(sum(scale) / len(scale) - board.ppk) > 0.05):
+            bad.append([b["id"], "scale", [round(v, 3) for v in scale], board.ppk])
+        # the gap: painted gold, read back at 1:1
+        if board.diff:
+            short = board._by_name(board.diff[0])
+            lng = board._by_name(board.diff[1])
+            if short is None or lng is None:
+                bad.append([b["id"], "diff_names", list(board.diff)])
+                continue
+            gap = abs(lng.km - short.km) * board.ppk
+            # the gold is read back once it has grown (the tail is drawn after
+            # both ribbons are straight, not at the pull's last frame)
+            t_gap = min(t_end + 1.0, board._diff_t(short, lng) + 0.9)
+            fr = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            board.draw(fr, t_gap)
+            a = np.asarray(fr)
+            y0 = int(lng.row * H) - 14
+            y1 = int(lng.row * H) + 14
+            band = a[max(0, y0):y1]
+            gold = (np.abs(band[:, :, 0].astype(int) - 231) < 12) & \
+                   (np.abs(band[:, :, 1].astype(int) - 189) < 14) & \
+                   (np.abs(band[:, :, 2].astype(int) - 120) < 20) & (band[:, :, 3] > 200)
+            xs = np.where(gold.any(axis=0))[0]
+            painted = float(xs.max() - xs.min() + 1) if xs.size else 0.0
+            cap = lng.width + 4.0          # the round ends stick out by half a stroke
+            rows.append([b["id"], "gold_gap", round(painted, 1), round(gap, 1)])
+            if not xs.size or abs(painted - gap) > cap:
+                bad.append([b["id"], "gold_gap", round(painted, 1), round(gap, 1), cap])
+            if board.gap_label:
+                said = _spoken_km(board.gap_label)
+                got = said[0] if said else None
+                if got is None or abs(got - abs(lng.km - short.km)) > 1.0:
+                    bad.append([b["id"], "gap_label", board.gap_label,
+                                round(abs(lng.km - short.km), 1)])
+    return {"gate": "CUTOUT_BOARD", "ok": not bad, "boards": n_boards,
+            "rows": rows[:12], "bad": bad[:8],
+            "limit": ("every ribbon drawn at km × px_per_km (±%g px), one left edge, "
+                      "one scale, gold span == the length difference" % tol)}
+
+
+def gate_cutout_label(story, tl, cam_obj, step=0.2, tol=0.02, W=1080, H=1920):
+    """CUTOUT_LABEL — the board's own lettering joins the frame's overlap audit.
+
+    Names, numbers and the gap reading are painted by the module, not by the
+    layout planner, so they never entered TEXT_LOCK / LABEL_COLLIDE. Every board
+    box is now measured against every other board box, every name the plate is
+    drawing, and the caption, on a 5 Hz replay of each cutout beat.
+    """
+    import comp
+    from PIL import Image
+
+    frames = {round(t, 3): rows for t, rows in _text_frames(story, tl, cam_obj, step)}
+    worst, bad, pairs, n_frames = 0.0, [], 0, 0
+    for b, tb in _cutout_beats(story, tl):
+        board = _cutout_board(story, b)
+        i = int(math.ceil(tb["t0"] / step - 1e-6))
+        while i * step <= tb["t1"] + 1e-6:
+            t = round(i * step, 3)
+            lt = t - tb["t0"]
+            n_frames += 1
+            boxes = [[nm, tuple(bx)] for nm, bx in board.boxes(lt)]
+            for it, _c in frames.get(round(t, 3), []):
+                ov = it["ov"]
+                boxes.append([str(ov.get("text") or ov.get("kind"))[:18], tuple(it["box"])])
+            fr = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            _n, cap_box = comp.draw_caption(fr, tl, t, story=story, cam_obj=cam_obj)
+            if cap_box:
+                boxes.append(["caption", tuple(cap_box)])
+            local = []
+            for x in range(len(boxes)):
+                for y in range(x + 1, len(boxes)):
+                    o = comp._box_overlap(boxes[x][1], boxes[y][1])
+                    pairs += 1
+                    if o > worst:
+                        worst = o
+                    if o > tol:
+                        local.append((round(t, 2), boxes[x][0], boxes[y][0], round(o, 3)))
+            bad += local
+            i += 1
+    return {"gate": "CUTOUT_LABEL", "ok": not bad, "frames": n_frames, "pairs": pairs,
+            "max_overlap": round(worst, 4), "over_2pct": len(bad), "bad": bad[:8],
+            "limit": f"board lettering overlaps nothing by more than {tol:g} of the smaller box"}
+
+
 def main():
     import sys
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # ggt_template
@@ -2274,6 +2414,8 @@ def main():
         gate_label_type(story, tl, cam), gate_caption_lock(story, tl, cam),
         gate_measure_stroke(story, tl, cam), gate_measure_edge(story, tl, cam),
         gate_number_context(story),
+        # 2026-11-20: the cutout singularity measured as a device
+        gate_cutout_board(story, tl, cam), gate_cutout_label(story, tl, cam),
         gate_path_ride(story, tl), gate_fill_ease(story), gate_count_ease(story),
         gate_sea_clear(story, tl), gate_prop_persist(story, tl),
         gate_front_flow(story), gate_stage_layer(story),

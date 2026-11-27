@@ -1,0 +1,20 @@
+{
+ "name": "poland_z8",
+ "z": 8,
+ "bbox": [
+  12.55,
+  42.4,
+  29.45,
+  61.15
+ ],
+ "file": "/workspace/work/timelapse/data/poland_z8.jpg",
+ "wp": 65536,
+ "ox": 35053,
+ "oy": 18605,
+ "w": 3076,
+ "h": 5625,
+ "layer": "BlueMarble_ShadedRelief_Bathymetry",
+ "source": "gibs",
+ "endpoint": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/",
+ "licence": "Public domain (NASA Blue Marble Shaded Relief + Bathymetry, via NASA GIBS)"
+}

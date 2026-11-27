@@ -1,0 +1,666 @@
+{
+ "licence": "CC0-1.0 (original synthesis — sine/noise primitives, no samples)",
+ "attribution": "None required (own work)",
+ "sample_rate": 48000,
+ "channels": 2,
+ "bed_target_lufs": -23.0,
+ "sfx_target_true_peak_dbfs": -6.0,
+ "loudness_note": "Beds are integrated-LUFS normalised; one-shots are true-peak normalised because LUFS of a 0.4 s transient is meaningless. The final cut still goes through modules.narrate (mix -> -14.5 LUFS).",
+ "beds": [
+  {
+   "id": "bib_desert_wind_16",
+   "playlist": "biblical",
+   "kind": "bed",
+   "file": "audio_bank/beds/bib_desert_wind_16.wav",
+   "bpm": null,
+   "loop_seconds": 16.0,
+   "recipe": "desert wind + distant bells (ambient)",
+   "lufs": -23.0,
+   "true_peak_dbfs": -12.75,
+   "seam_step": 0.01352,
+   "seed": "deterministic",
+   "analysis": {
+    "spectral_centroid_hz": 956.6,
+    "rms_dbfs": -27.12,
+    "tone": "mid"
+   }
+  },
+  {
+   "id": "bib_lyre_dorian_72",
+   "playlist": "biblical",
+   "kind": "bed",
+   "file": "audio_bank/beds/bib_lyre_dorian_72.wav",
+   "bpm": 72,
+   "loop_seconds": 10.0,
+   "recipe": "Dorian lyre ostinato + frame drum",
+   "lufs": -23.01,
+   "true_peak_dbfs": -12.73,
+   "seam_step": 0.00661,
+   "seed": "deterministic",
+   "analysis": {
+    "spectral_centroid_hz": 4081.5,
+    "rms_dbfs": -27.03,
+    "tone": "bright"
+   }
+  },
+  {
+   "id": "bib_march_dust_96",
+   "playlist": "biblical",
+   "kind": "bed",
+   "file": "audio_bank/beds/bib_march_dust_96.wav",
+   "bpm": 96,
+   "loop_seconds": 10.0,
+   "recipe": "dust march, low tom + grain",
+   "lufs": -23.01,
+   "true_peak_dbfs": -10.39,
+   "seam_step": 0.00268,
+   "seed": "deterministic",
+   "analysis": {
+    "spectral_centroid_hz": 2561.6,
+    "rms_dbfs": -24.18,
+    "tone": "bright"
+   }
+  },
+  {
+   "id": "bib_temple_sub_60",
+   "playlist": "biblical",
+   "kind": "bed",
+   "file": "audio_bank/beds/bib_temple_sub_60.wav",
+   "bpm": 60,
+   "loop_seconds": 12.0,
+   "recipe": "temple sub-drone, 60 BPM heart",
+   "lufs": -23.0,
+   "true_peak_dbfs": -14.16,
+   "seam_step": 0.00406,
+   "seed": "deterministic",
+   "analysis": {
+    "spectral_centroid_hz": 179.1,
+    "rms_dbfs": -26.48,
+    "tone": "dark"
+   }
+  },
+  {
+   "id": "his_drum_113",
+   "playlist": "historical_war",
+   "kind": "bed",
+   "file": "audio_bank/beds/his_drum_113.wav",
+   "bpm": 113,
+   "loop_seconds": 8.4956,
+   "recipe": "deep war drum 113 BPM",
+   "lufs": -23.0,
+   "true_peak_dbfs": -11.03,
+   "seam_step": 0.00177,
+   "seed": "deterministic",
+   "analysis": {
+    "spectral_centroid_hz": 2277.3,
+    "rms_dbfs": -26.21,
+    "tone": "bright"
+   }
+  },
+  {
+   "id": "his_drum_78",
+   "playlist": "historical_war",
+   "kind": "bed",
+   "file": "audio_bank/beds/his_drum_78.wav",
+   "bpm": 78,
+   "loop_seconds": 12.3077,
+   "recipe": "deep war drum 78 BPM (matches measured territory refs)",
+   "lufs": -23.01,
+   "true_peak_dbfs": -9.7,
+   "seam_step": 0.00121,
+   "seed": "deterministic",
+   "analysis": {
+    "spectral_centroid_hz": 2104.5,
+    "rms_dbfs": -27.55,
+    "tone": "bright"
+   }
+  },
+  {
+   "id": "his_steel_drone_16",
+   "playlist": "historical_war",
+   "kind": "bed",
+   "file": "audio_bank/beds/his_steel_drone_16.wav",
+   "bpm": null,
+   "loop_seconds": 16.0,
+   "recipe": "cold metallic drone + bowed pad",
+   "lufs": -23.0,
+   "true_peak_dbfs": -14.32,
+   "seam_step": 0.02216,
+   "seed": "deterministic",
+   "analysis": {
+    "spectral_centroid_hz": 1017.0,
+    "rms_dbfs": -29.81,
+    "tone": "mid"
+   }
+  },
+  {
+   "id": "his_ticks_8",
+   "playlist": "historical_war",
+   "kind": "bed",
+   "file": "audio_bank/beds/his_ticks_8.wav",
+   "bpm": null,
+   "loop_seconds": 8.0,
+   "recipe": "clock ticks over sub drone",
+   "lufs": -23.0,
+   "true_peak_dbfs": -11.68,
+   "seam_step": 0.00321,
+   "seed": "deterministic",
+   "analysis": {
+    "spectral_centroid_hz": 2739.5,
+    "rms_dbfs": -34.34,
+    "tone": "bright"
+   }
+  },
+  {
+   "id": "mod_data_ticks_8",
+   "playlist": "modern_geo",
+   "kind": "bed",
+   "file": "audio_bank/beds/mod_data_ticks_8.wav",
+   "bpm": null,
+   "loop_seconds": 8.0,
+   "recipe": "digital ticks + soft sub",
+   "lufs": -23.01,
+   "true_peak_dbfs": -15.56,
+   "seam_step": 0.0012,
+   "seed": "deterministic",
+   "analysis": {
+    "spectral_centroid_hz": 1785.9,
+    "rms_dbfs": -30.16,
+    "tone": "bright"
+   }
+  },
+  {
+   "id": "mod_engine_12",
+   "playlist": "modern_geo",
+   "kind": "bed",
+   "file": "audio_bank/beds/mod_engine_12.wav",
+   "bpm": null,
+   "loop_seconds": 12.0,
+   "recipe": "ship engine hum + sonar swell",
+   "lufs": -23.0,
+   "true_peak_dbfs": -11.45,
+   "seam_step": 0.00257,
+   "seed": "deterministic",
+   "analysis": {
+    "spectral_centroid_hz": 366.4,
+    "rms_dbfs": -33.52,
+    "tone": "dark"
+   }
+  },
+  {
+   "id": "mod_omen_16",
+   "playlist": "modern_geo",
+   "kind": "bed",
+   "file": "audio_bank/beds/mod_omen_16.wav",
+   "bpm": null,
+   "loop_seconds": 16.0,
+   "recipe": "ominous low drone with slow riser",
+   "lufs": -23.0,
+   "true_peak_dbfs": -12.9,
+   "seam_step": 0.01051,
+   "seed": "deterministic",
+   "analysis": {
+    "spectral_centroid_hz": 2119.4,
+    "rms_dbfs": -30.3,
+    "tone": "bright"
+   }
+  },
+  {
+   "id": "mod_pulse_130",
+   "playlist": "modern_geo",
+   "kind": "bed",
+   "file": "audio_bank/beds/mod_pulse_130.wav",
+   "bpm": 130,
+   "loop_seconds": 7.3846,
+   "recipe": "news pulse, four-on-the-floor",
+   "lufs": -23.01,
+   "true_peak_dbfs": -13.95,
+   "seam_step": 0.00452,
+   "seed": "deterministic",
+   "analysis": {
+    "spectral_centroid_hz": 955.1,
+    "rms_dbfs": -24.62,
+    "tone": "mid"
+   }
+  }
+ ],
+ "sfx": [
+  {
+   "id": "bib_arrow",
+   "playlist": "biblical",
+   "kind": "sfx",
+   "recipe_kind": "arrow",
+   "file": "audio_bank/sfx/bib_arrow.wav",
+   "seconds": 0.5,
+   "lufs": -13.89,
+   "true_peak_dbfs": -5.99,
+   "recipe": "arrow release whoosh",
+   "analysis": {
+    "spectral_centroid_hz": 2041.7,
+    "rms_dbfs": -17.89
+   }
+  },
+  {
+   "id": "bib_crowd",
+   "playlist": "biblical",
+   "kind": "sfx",
+   "recipe_kind": "crowd",
+   "file": "audio_bank/sfx/bib_crowd.wav",
+   "seconds": 3.0,
+   "lufs": -16.22,
+   "true_peak_dbfs": -5.99,
+   "recipe": "crowd murmur (3 s)",
+   "analysis": {
+    "spectral_centroid_hz": 1293.6,
+    "rms_dbfs": -21.24
+   }
+  },
+  {
+   "id": "bib_scroll",
+   "playlist": "biblical",
+   "kind": "sfx",
+   "recipe_kind": "scroll",
+   "file": "audio_bank/sfx/bib_scroll.wav",
+   "seconds": 1.1,
+   "lufs": -15.52,
+   "true_peak_dbfs": -5.86,
+   "recipe": "scroll unroll (band-limited paper)",
+   "analysis": {
+    "spectral_centroid_hz": 3754.1,
+    "rms_dbfs": -22.44
+   }
+  },
+  {
+   "id": "bib_shofar",
+   "playlist": "biblical",
+   "kind": "sfx",
+   "recipe_kind": "shofar",
+   "file": "audio_bank/sfx/bib_shofar.wav",
+   "seconds": 2.2,
+   "lufs": -6.81,
+   "true_peak_dbfs": -6.0,
+   "recipe": "ram's horn blast (2.2 s)",
+   "analysis": {
+    "spectral_centroid_hz": 868.9,
+    "rms_dbfs": -9.33
+   }
+  },
+  {
+   "id": "bib_stone_stamp",
+   "playlist": "biblical",
+   "kind": "sfx",
+   "recipe_kind": "stone_stamp",
+   "file": "audio_bank/sfx/bib_stone_stamp.wav",
+   "seconds": 0.7,
+   "lufs": -17.89,
+   "true_peak_dbfs": -6.0,
+   "recipe": "stone stamp / seal press",
+   "analysis": {
+    "spectral_centroid_hz": 236.9,
+    "rms_dbfs": -18.29
+   }
+  },
+  {
+   "id": "bib_water_drop",
+   "playlist": "biblical",
+   "kind": "sfx",
+   "recipe_kind": "water_drop",
+   "file": "audio_bank/sfx/bib_water_drop.wav",
+   "seconds": 0.5,
+   "lufs": -14.85,
+   "true_peak_dbfs": -6.0,
+   "recipe": "water drop (oasis)",
+   "analysis": {
+    "spectral_centroid_hz": 993.9,
+    "rms_dbfs": -19.18
+   }
+  },
+  {
+   "id": "his_alarm",
+   "playlist": "historical_war",
+   "kind": "sfx",
+   "recipe_kind": "alarm",
+   "file": "audio_bank/sfx/his_alarm.wav",
+   "seconds": 1.2,
+   "lufs": -9.08,
+   "true_peak_dbfs": -6.0,
+   "recipe": "two-tone alert (siren-free)",
+   "analysis": {
+    "spectral_centroid_hz": 1502.7,
+    "rms_dbfs": -11.52
+   }
+  },
+  {
+   "id": "his_cannon",
+   "playlist": "historical_war",
+   "kind": "sfx",
+   "recipe_kind": "cannon",
+   "file": "audio_bank/sfx/his_cannon.wav",
+   "seconds": 2.0,
+   "lufs": -21.48,
+   "true_peak_dbfs": -5.98,
+   "recipe": "cannon boom + noise tail",
+   "analysis": {
+    "spectral_centroid_hz": 3348.3,
+    "rms_dbfs": -23.12
+   }
+  },
+  {
+   "id": "his_fabric",
+   "playlist": "historical_war",
+   "kind": "sfx",
+   "recipe_kind": "fabric",
+   "file": "audio_bank/sfx/his_fabric.wav",
+   "seconds": 0.6,
+   "lufs": -20.27,
+   "true_peak_dbfs": -5.95,
+   "recipe": "flag/coat fabric flap",
+   "analysis": {
+    "spectral_centroid_hz": 4994.2,
+    "rms_dbfs": -25.56
+   }
+  },
+  {
+   "id": "his_metal_clash",
+   "playlist": "historical_war",
+   "kind": "sfx",
+   "recipe_kind": "metal_clash",
+   "file": "audio_bank/sfx/his_metal_clash.wav",
+   "seconds": 0.9,
+   "lufs": -13.38,
+   "true_peak_dbfs": -6.0,
+   "recipe": "steel clash",
+   "analysis": {
+    "spectral_centroid_hz": 3260.8,
+    "rms_dbfs": -19.99
+   }
+  },
+  {
+   "id": "his_radio_click",
+   "playlist": "historical_war",
+   "kind": "sfx",
+   "recipe_kind": "radio_click",
+   "file": "audio_bank/sfx/his_radio_click.wav",
+   "seconds": 0.25,
+   "lufs": -Infinity,
+   "true_peak_dbfs": -6.0,
+   "recipe": "field-radio click",
+   "analysis": {
+    "spectral_centroid_hz": 4299.4,
+    "rms_dbfs": -22.73
+   }
+  },
+  {
+   "id": "his_thud",
+   "playlist": "historical_war",
+   "kind": "sfx",
+   "recipe_kind": "war_thud",
+   "file": "audio_bank/sfx/his_thud.wav",
+   "seconds": 1.0,
+   "lufs": -18.66,
+   "true_peak_dbfs": -6.0,
+   "recipe": "low war-drum impact",
+   "analysis": {
+    "spectral_centroid_hz": 167.2,
+    "rms_dbfs": -19.05
+   }
+  },
+  {
+   "id": "mod_beep",
+   "playlist": "modern_geo",
+   "kind": "sfx",
+   "recipe_kind": "beep",
+   "file": "audio_bank/sfx/mod_beep.wav",
+   "seconds": 0.45,
+   "lufs": -11.65,
+   "true_peak_dbfs": -6.0,
+   "recipe": "UI beep",
+   "analysis": {
+    "spectral_centroid_hz": 1463.1,
+    "rms_dbfs": -16.48
+   }
+  },
+  {
+   "id": "mod_data_blip",
+   "playlist": "modern_geo",
+   "kind": "sfx",
+   "recipe_kind": "data_blip",
+   "file": "audio_bank/sfx/mod_data_blip.wav",
+   "seconds": 0.3,
+   "lufs": -Infinity,
+   "true_peak_dbfs": -6.0,
+   "recipe": "data blip (rising chirp)",
+   "analysis": {
+    "spectral_centroid_hz": 1369.3,
+    "rms_dbfs": -17.83
+   }
+  },
+  {
+   "id": "mod_glitch",
+   "playlist": "modern_geo",
+   "kind": "sfx",
+   "recipe_kind": "glitch",
+   "file": "audio_bank/sfx/mod_glitch.wav",
+   "seconds": 0.5,
+   "lufs": -20.76,
+   "true_peak_dbfs": -6.0,
+   "recipe": "digital glitch burst",
+   "analysis": {
+    "spectral_centroid_hz": 7347.3,
+    "rms_dbfs": -25.85
+   }
+  },
+  {
+   "id": "mod_heli",
+   "playlist": "modern_geo",
+   "kind": "sfx",
+   "recipe_kind": "heli",
+   "file": "audio_bank/sfx/mod_heli.wav",
+   "seconds": 1.6,
+   "lufs": -19.56,
+   "true_peak_dbfs": -6.0,
+   "recipe": "helicopter rotor thump",
+   "analysis": {
+    "spectral_centroid_hz": 374.7,
+    "rms_dbfs": -13.41
+   }
+  },
+  {
+   "id": "mod_sonar",
+   "playlist": "modern_geo",
+   "kind": "sfx",
+   "recipe_kind": "sonar",
+   "file": "audio_bank/sfx/mod_sonar.wav",
+   "seconds": 2.6,
+   "lufs": -13.62,
+   "true_peak_dbfs": -6.0,
+   "recipe": "sonar ping",
+   "analysis": {
+    "spectral_centroid_hz": 1022.9,
+    "rms_dbfs": -19.01
+   }
+  },
+  {
+   "id": "mod_stamp_thud",
+   "playlist": "modern_geo",
+   "kind": "sfx",
+   "recipe_kind": "stamp_thud",
+   "file": "audio_bank/sfx/mod_stamp_thud.wav",
+   "seconds": 0.6,
+   "lufs": -17.69,
+   "true_peak_dbfs": -5.95,
+   "recipe": "briefing stamp thud",
+   "analysis": {
+    "spectral_centroid_hz": 241.8,
+    "rms_dbfs": -17.59
+   }
+  },
+  {
+   "id": "sfx_fire_crackle",
+   "playlist": "story",
+   "kind": "sfx",
+   "recipe_kind": "fire_crackle",
+   "file": "audio_bank/sfx/sfx_fire_crackle.wav",
+   "seconds": 2.8,
+   "lufs": -16.94,
+   "true_peak_dbfs": -6.0,
+   "recipe": "burning / pyre ambience — low roar + irregular crackle, 2.8 s",
+   "class": "ambience",
+   "analysis": {
+    "spectral_centroid_hz": 818.0,
+    "rms_dbfs": -21.48
+   }
+  },
+  {
+   "id": "sfx_storm_thunder",
+   "playlist": "story",
+   "kind": "sfx",
+   "recipe_kind": "storm_thunder",
+   "file": "audio_bank/sfx/sfx_storm_thunder.wav",
+   "seconds": 3.6,
+   "lufs": -18.86,
+   "true_peak_dbfs": -6.0,
+   "recipe": "sea-storm thunder — close crack + one long low roll, 3.6 s",
+   "class": "ambience",
+   "analysis": {
+    "spectral_centroid_hz": 286.0,
+    "rms_dbfs": -19.26
+   }
+  },
+  {
+   "id": "sfx_sea_parting",
+   "playlist": "story",
+   "kind": "sfx",
+   "recipe_kind": "sea_parting",
+   "file": "audio_bank/sfx/sfx_sea_parting.wav",
+   "seconds": 3.4,
+   "lufs": -15.96,
+   "true_peak_dbfs": -6.0,
+   "recipe": "water splitting — twin walls, dry gap, recede, 3.4 s",
+   "class": "impact",
+   "analysis": {
+    "spectral_centroid_hz": 1011.4,
+    "rms_dbfs": -16.1
+   }
+  },
+  {
+   "id": "sfx_temple_chime",
+   "playlist": "story",
+   "kind": "sfx",
+   "recipe_kind": "temple_chime",
+   "file": "audio_bank/sfx/sfx_temple_chime.wav",
+   "seconds": 3.0,
+   "lufs": -13.64,
+   "true_peak_dbfs": -6.0,
+   "recipe": "restrained temple chime (G2 bell, dark partials), 3.0 s",
+   "class": "texture",
+   "analysis": {
+    "spectral_centroid_hz": 169.5,
+    "rms_dbfs": -15.5
+   }
+  },
+  {
+   "id": "sfx_scroll_rustle",
+   "playlist": "story",
+   "kind": "sfx",
+   "recipe_kind": "scroll_rustle",
+   "file": "audio_bank/sfx/sfx_scroll_rustle.wav",
+   "seconds": 1.25,
+   "lufs": -16.29,
+   "true_peak_dbfs": -5.96,
+   "recipe": "parchment unroll / letter opened, 1.25 s",
+   "class": "texture",
+   "analysis": {
+    "spectral_centroid_hz": 2458.0,
+    "rms_dbfs": -24.73
+   }
+  },
+  {
+   "id": "sfx_gate_open",
+   "playlist": "story",
+   "kind": "sfx",
+   "recipe_kind": "gate_open",
+   "file": "audio_bank/sfx/sfx_gate_open.wav",
+   "seconds": 2.9,
+   "lufs": -17.64,
+   "true_peak_dbfs": -5.99,
+   "recipe": "stone gate grating then landing thud, 2.9 s",
+   "class": "impact",
+   "analysis": {
+    "spectral_centroid_hz": 1159.1,
+    "rms_dbfs": -21.2
+   }
+  },
+  {
+   "id": "sfx_cyber_alert",
+   "playlist": "story",
+   "kind": "sfx",
+   "recipe_kind": "cyber_alert",
+   "file": "audio_bank/sfx/sfx_cyber_alert.wav",
+   "seconds": 1.45,
+   "lufs": -10.84,
+   "true_peak_dbfs": -6.0,
+   "recipe": "ops-room alert — three low-mid pulses + tick, 1.45 s",
+   "class": "ui",
+   "analysis": {
+    "spectral_centroid_hz": 1186.2,
+    "rms_dbfs": -13.93
+   }
+  },
+  {
+   "id": "sfx_breath_hold",
+   "playlist": "story",
+   "kind": "sfx",
+   "recipe_kind": "breath_hold",
+   "file": "audio_bank/sfx/sfx_breath_hold.wav",
+   "seconds": 1.35,
+   "lufs": -18.8,
+   "true_peak_dbfs": -6.0,
+   "recipe": "sentence-end hold — air intake + sub drop, 1.35 s (energy gone by 0.35 s)",
+   "class": "texture",
+   "analysis": {
+    "spectral_centroid_hz": 1070.4,
+    "rms_dbfs": -17.97
+   },
+   "tail_note": "문장 끝 0.5~0.7 s 여운 전용. 0.3 s 안에 에너지가 빠져 다음 컷 첫 음절을 덮지 않는다(QC hold_level_db_at 참조)."
+  }
+ ],
+ "distinctness": {
+  "method": "max normalized cross-correlation over the first 4 s of each bed pair",
+  "top_pairs": [
+   {
+    "a": "bib_temple_sub_60",
+    "b": "his_drum_113",
+    "xcorr": 0.49
+   },
+   {
+    "a": "bib_desert_wind_16",
+    "b": "mod_pulse_130",
+    "xcorr": 0.26
+   },
+   {
+    "a": "bib_temple_sub_60",
+    "b": "his_steel_drone_16",
+    "xcorr": 0.167
+   },
+   {
+    "a": "his_drum_113",
+    "b": "his_drum_78",
+    "xcorr": 0.133
+   },
+   {
+    "a": "bib_lyre_dorian_72",
+    "b": "his_drum_113",
+    "xcorr": 0.108
+   }
+  ],
+  "max_xcorr": 0.49,
+  "verdict": "distinct"
+ },
+ "story_fx": {
+  "count": 8,
+  "purpose": "서사 컷인(story vignette) 전용 8종 — 배드와 별개로 한 줄에 하나씩 얹는다.",
+  "target_true_peak_dbfs": -6.0,
+  "note": "기존 12배드·18효과음은 이 러너가 건드리지 않는다(항목 그대로 유지)."
+ }
+}

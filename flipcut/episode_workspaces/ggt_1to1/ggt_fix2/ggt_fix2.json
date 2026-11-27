@@ -1,0 +1,337 @@
+{
+ "mode": "ggt_fix2",
+ "times": [
+  {
+   "t": 2.6,
+   "cut": 1,
+   "local": 2.6,
+   "file": "/workspace/work/_ggt1to1/ggt_fix2/t_02.60.png",
+   "bad": [],
+   "below": [],
+   "sub": [
+    104.7,
+    1448.0,
+    975.3,
+    1494.7
+   ],
+   "bottom_delta": 0,
+   "frame": {
+    "water_frac": 0.155,
+    "sea_luma": 0.183,
+    "land_luma": 0.509,
+    "sep": 0.326,
+    "sea_rgb": [
+     10,
+     60,
+     76
+    ],
+    "sea_hex": "#0A3C4C",
+    "sea_dist": 10.5,
+    "clip_hi": 0.01437,
+    "clip_lo": 0.00039,
+    "sat": 0.2734
+   },
+   "secs": 15.1
+  },
+  {
+   "t": 7.5,
+   "cut": 2,
+   "local": 1.0,
+   "file": "/workspace/work/_ggt1to1/ggt_fix2/t_07.50.png",
+   "bad": [
+    [
+     "BADGE",
+     "TERRITORY-BORDER"
+    ]
+   ],
+   "below": [],
+   "sub": [
+    194.8,
+    1448.0,
+    885.2,
+    1494.7
+   ],
+   "bottom_delta": 0,
+   "frame": {
+    "water_frac": 0.294,
+    "sea_luma": 0.195,
+    "land_luma": 0.573,
+    "sep": 0.379,
+    "sea_rgb": [
+     12,
+     63,
+     79
+    ],
+    "sea_hex": "#0C3F4F",
+    "sea_dist": 13.6,
+    "clip_hi": 0.01123,
+    "clip_lo": 0.0,
+    "sat": 0.2586
+   },
+   "secs": 12.3
+  }
+ ],
+ "ggt_qc": {
+  "cuts": [
+   {
+    "n": 1,
+    "sub_size": 40.0,
+    "sub_top": 1452.0,
+    "sub_bottom": 1514.0,
+    "sub_w": 850.5,
+    "sub_words_max": 6,
+    "chunks": 4,
+    "sub_overlap_frames": 0,
+    "header_ink_px": 0,
+    "units": 1,
+    "units_drawn": 0
+   },
+   {
+    "n": 2,
+    "sub_size": 40.0,
+    "sub_top": 1452.0,
+    "sub_bottom": 1514.0,
+    "sub_w": 670.3,
+    "sub_words_max": 5,
+    "chunks": 3,
+    "sub_overlap_frames": 0,
+    "header_ink_px": 0,
+    "units": 1,
+    "units_drawn": 0
+   },
+   {
+    "n": 3,
+    "sub_size": 40.0,
+    "sub_top": 1452.0,
+    "sub_bottom": 1514.0,
+    "sub_w": 697.2,
+    "sub_words_max": 6,
+    "chunks": 3,
+    "sub_overlap_frames": 0,
+    "header_ink_px": 0,
+    "units": 1,
+    "units_drawn": 0
+   },
+   {
+    "n": 4,
+    "sub_size": 40.0,
+    "sub_top": 1452.0,
+    "sub_bottom": 1514.0,
+    "sub_w": 493.9,
+    "sub_words_max": 4,
+    "chunks": 4,
+    "sub_overlap_frames": 0,
+    "header_ink_px": 0,
+    "units": 1,
+    "units_drawn": 0
+   },
+   {
+    "n": 5,
+    "sub_size": 40.0,
+    "sub_top": 1452.0,
+    "sub_bottom": 1514.0,
+    "sub_w": 577.2,
+    "sub_words_max": 4,
+    "chunks": 4,
+    "sub_overlap_frames": 0,
+    "header_ink_px": 0,
+    "units": 1,
+    "units_drawn": 0
+   },
+   {
+    "n": 6,
+    "sub_size": 40.0,
+    "sub_top": 1452.0,
+    "sub_bottom": 1514.0,
+    "sub_w": 860.0,
+    "sub_words_max": 7,
+    "chunks": 3,
+    "sub_overlap_frames": 0,
+    "header_ink_px": 0,
+    "units": 1,
+    "units_drawn": 0
+   },
+   {
+    "n": 7,
+    "sub_size": 40.0,
+    "sub_top": 1452.0,
+    "sub_bottom": 1514.0,
+    "sub_w": 784.3,
+    "sub_words_max": 6,
+    "chunks": 3,
+    "sub_overlap_frames": 0,
+    "header_ink_px": 0,
+    "units": 1,
+    "units_drawn": 0
+   },
+   {
+    "n": 8,
+    "sub_size": 40.0,
+    "sub_top": 1452.0,
+    "sub_bottom": 1514.0,
+    "sub_w": 468.9,
+    "sub_words_max": 5,
+    "chunks": 4,
+    "sub_overlap_frames": 0,
+    "header_ink_px": 0,
+    "units": 1,
+    "units_drawn": 0
+   }
+  ],
+  "frames_checked": 1653,
+  "sub_overlap_frames": 0,
+  "sub_size_set": [
+   40.0
+  ],
+  "sub_top_set": [
+   1452.0
+  ],
+  "sub_w_max": 860.0,
+  "header_ink_px": 0,
+  "units_declared": 8,
+  "units_drawn": 0,
+  "counter_border": {},
+  "hook": {
+   "present": true,
+   "cut": 1,
+   "until": 3.05,
+   "on_early": true,
+   "off_late": true
+  },
+  "pass_size": true,
+  "pass_top": true,
+  "pass_overlap": true,
+  "pass_header": true
+ },
+ "plate_stats": {
+  "1": {
+   "raw": {
+    "water_frac": 0.197,
+    "sea_luma": 0.199,
+    "land_luma": 0.477,
+    "sep": 0.277,
+    "sea_rgb": [
+     21,
+     56,
+     107
+    ],
+    "sea_hex": "#15386B",
+    "sea_dist": 36.6,
+    "clip_hi": 0.0,
+    "clip_lo": 0.00031,
+    "sat": 0.2406
+   },
+   "graded": {
+    "water_frac": 0.193,
+    "sea_luma": 0.255,
+    "land_luma": 0.536,
+    "sep": 0.28,
+    "sea_rgb": [
+     12,
+     84,
+     107
+    ],
+    "sea_hex": "#0C546B",
+    "sea_dist": 42.2,
+    "clip_hi": 0.00022,
+    "clip_lo": 0.0004,
+    "sat": 0.3005
+   },
+   "territory": {
+    "present": true,
+    "count": 3,
+    "items": [
+     {
+      "role": "empire",
+      "polity": "Neo-Assyrian Empire",
+      "fill_frac": 0.1059,
+      "rings": 2,
+      "pts": 107,
+      "fill_hex": "#EC6828",
+      "line_hex": "#FFB06C"
+     },
+     {
+      "role": "israel",
+      "polity": "Kingdom of Israel",
+      "fill_frac": 0.0028,
+      "rings": 1,
+      "pts": 31,
+      "fill_hex": "#FFBC42",
+      "line_hex": "#FFE89A"
+     },
+     {
+      "role": "judah",
+      "polity": "Kingdom of Judah",
+      "fill_frac": 0.0009,
+      "rings": 1,
+      "pts": 21,
+      "fill_hex": "#12BCEA",
+      "line_hex": "#B0F8FF"
+     }
+    ],
+    "fill_frac": 0.1096,
+    "area_km2": 497482
+   }
+  },
+  "2": {
+   "raw": {
+    "water_frac": 0.314,
+    "sea_luma": 0.204,
+    "land_luma": 0.554,
+    "sep": 0.35,
+    "sea_rgb": [
+     22,
+     56,
+     107
+    ],
+    "sea_hex": "#16386B",
+    "sea_dist": 37.2,
+    "clip_hi": 0.0,
+    "clip_lo": 0.00036,
+    "sat": 0.2728
+   },
+   "graded": {
+    "water_frac": 0.309,
+    "sea_luma": 0.261,
+    "land_luma": 0.611,
+    "sep": 0.351,
+    "sea_rgb": [
+     14,
+     87,
+     106
+    ],
+    "sea_hex": "#0E576A",
+    "sea_dist": 43.9,
+    "clip_hi": 0.0,
+    "clip_lo": 1e-05,
+    "sat": 0.3242
+   },
+   "territory": {
+    "present": true,
+    "count": 2,
+    "items": [
+     {
+      "role": "empire",
+      "polity": "Neo-Assyrian Empire",
+      "fill_frac": 0.0589,
+      "rings": 2,
+      "pts": 107,
+      "fill_hex": "#EC6828",
+      "line_hex": "#FFB06C"
+     },
+     {
+      "role": "judah",
+      "polity": "Kingdom of Judah",
+      "fill_frac": 0.0128,
+      "rings": 1,
+      "pts": 21,
+      "fill_hex": "#12BCEA",
+      "line_hex": "#B0F8FF"
+     }
+    ],
+    "fill_frac": 0.0717,
+    "area_km2": 484067
+   }
+  }
+ }
+}

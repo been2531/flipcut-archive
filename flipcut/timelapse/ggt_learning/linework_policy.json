@@ -1,0 +1,40 @@
+{
+  "schema": "flipcut.linework_policy/1.0",
+  "canvas": [
+    1080,
+    1920
+  ],
+  "measurement_line": {
+    "core_px": 2.2,
+    "casing_px": 1.0,
+    "tick_px": 9.0,
+    "tick_stroke_px": 2.0,
+    "total_px": 4.2,
+    "qc_bounds_px": [
+      2.2,
+      6.2
+    ]
+  },
+  "route_line": {
+    "core_px": 6.0,
+    "casing_px": 12.0
+  },
+  "border_stroke": {
+    "core_px": 1.15,
+    "casing_px": 2.4,
+    "target_px": 3.0,
+    "qc_bounds_px": [
+      0.8,
+      4.5
+    ],
+    "source": "ggt_precision 720p (~2px) x 1080/720 -> 3.0px; multi_plate.BORDER_PX_BOUNDS_1080"
+  },
+  "provenance": {
+    "measured_1080p": false,
+    "n_frames": 0,
+    "median_stroke_px": null,
+    "p10_stroke_px": null,
+    "p90_stroke_px": null,
+    "derivation": "border class 3.0px @1080 from the 720p precision audit; dimension line set one class thinner (2.2px core / 4.2px total). Run with --mp4-dir to replace this with a direct 1080p measurement."
+  }
+}

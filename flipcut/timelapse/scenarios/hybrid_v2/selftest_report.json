@@ -1,0 +1,151 @@
+{
+ "generated": "scenarios/hybrid_v2/selftest_hybrid.py",
+ "result": "PASS",
+ "restored_pass": true,
+ "cases": [
+  {
+   "file": "bible_01_hezekiah_sennacherib.json",
+   "case": "pin coords drift from bank",
+   "expected": "coords",
+   "caught": true,
+   "exit": 1,
+   "first_error": "ERROR bible_01_hezekiah_sennacherib.json cut 1: pin place:nineveh coords [35.2, 32.2] != bank [43.1528, 36.3594]"
+  },
+  {
+   "file": "bible_01_hezekiah_sennacherib.json",
+   "case": "subtitle over 55 chars",
+   "expected": "> 55",
+   "caught": true,
+   "exit": 1,
+   "first_error": "ERROR bible_01_hezekiah_sennacherib.json: schema $.cuts[0].subtitle_1line: 60 chars > 55"
+  },
+  {
+   "file": "bible_01_hezekiah_sennacherib.json",
+   "case": "tail outside 0.5-0.7 s",
+   "expected": "tail_s",
+   "caught": true,
+   "exit": 1,
+   "first_error": "ERROR bible_01_hezekiah_sennacherib.json: schema $.cuts[0].tail_s: 0.9 > 0.7"
+  },
+  {
+   "file": "bible_01_hezekiah_sennacherib.json",
+   "case": "unknown sprite id",
+   "expected": "not in docu manifest",
+   "caught": true,
+   "exit": 1,
+   "first_error": "ERROR bible_01_hezekiah_sennacherib.json cut 3: asset 'unit_nope_docu' not in docu manifest"
+  },
+  {
+   "file": "bible_01_hezekiah_sennacherib.json",
+   "case": "unknown fact id",
+   "expected": "not in biblical fact bank",
+   "caught": true,
+   "exit": 1,
+   "first_error": "ERROR bible_01_hezekiah_sennacherib.json cut 2: fact 'fe.nope' not in biblical fact bank"
+  },
+  {
+   "file": "past_01_hannibal_cannae.json",
+   "case": "unknown backdrop id",
+   "expected": "not in backdrops_manifest",
+   "caught": true,
+   "exit": 1,
+   "first_error": "ERROR past_01_hannibal_cannae.json cut 2: backdrop 'bg_nope' not in backdrops_manifest"
+  },
+  {
+   "file": "past_01_hannibal_cannae.json",
+   "case": "stage.y not from manifest",
+   "expected": "stage.y",
+   "caught": true,
+   "exit": 1,
+   "first_error": "ERROR past_01_hannibal_cannae.json cut 2: stage.y 900 != manifest stage_y 1290"
+  },
+  {
+   "file": "bible_01_hezekiah_sennacherib.json",
+   "case": "uncovered narration number",
+   "expected": "numbers not covered",
+   "caught": true,
+   "exit": 1,
+   "first_error": "ERROR bible_01_hezekiah_sennacherib.json cut 1: narration numbers not covered: [999.0]"
+  },
+  {
+   "file": "modern_01_hormuz_tsmc_chokepoint.json",
+   "case": "uncovered subtitle number",
+   "expected": "numbers not covered",
+   "caught": true,
+   "exit": 1,
+   "first_error": "ERROR modern_01_hormuz_tsmc_chokepoint.json cut 1: subtitle numbers not covered: [99.0]"
+  },
+  {
+   "file": "modern_01_hormuz_tsmc_chokepoint.json",
+   "case": "unknown story_fx name",
+   "expected": "not defined in story_fx.py",
+   "caught": true,
+   "exit": 1,
+   "first_error": "ERROR modern_01_hormuz_tsmc_chokepoint.json cut 4: fx 'fx_nope' not defined in story_fx.py"
+  },
+  {
+   "file": "modern_01_hormuz_tsmc_chokepoint.json",
+   "case": "data_ref value differs from bank",
+   "expected": "width_km",
+   "caught": true,
+   "exit": 1,
+   "first_error": "ERROR modern_01_hormuz_tsmc_chokepoint.json cut 1: hormuz width_km 33.8 != 30.0"
+  },
+  {
+   "file": "modern_01_hormuz_tsmc_chokepoint.json",
+   "case": "bed from another playlist",
+   "expected": "not in audio bank",
+   "caught": true,
+   "exit": 1,
+   "first_error": "ERROR modern_01_hormuz_tsmc_chokepoint.json: bed 'bib_temple_sub_60' not in audio bank for modern_geo"
+  },
+  {
+   "file": "modern_01_hormuz_tsmc_chokepoint.json",
+   "case": "fx range inverted",
+   "expected": "range",
+   "caught": true,
+   "exit": 1,
+   "first_error": "ERROR modern_01_hormuz_tsmc_chokepoint.json cut 4: fx_day_night_dawn range 0.9..0.2 invalid"
+  },
+  {
+   "file": "modern_01_hormuz_tsmc_chokepoint.json",
+   "case": "fx missing required param",
+   "expected": "missing params",
+   "caught": true,
+   "exit": 1,
+   "first_error": "ERROR modern_01_hormuz_tsmc_chokepoint.json cut 7: fx_scroll_callout missing params ['quote']"
+  },
+  {
+   "file": "past_01_hannibal_cannae.json",
+   "case": "seconds no longer match timing model",
+   "expected": "seconds",
+   "caught": true,
+   "exit": 1,
+   "first_error": "ERROR past_01_hannibal_cannae.json: duration_target_s 57.5 != sum 58.5"
+  },
+  {
+   "file": "modern_01_hormuz_tsmc_chokepoint.json",
+   "case": "map cut declared vignette",
+   "expected": "oneOf",
+   "caught": true,
+   "exit": 1,
+   "first_error": "ERROR modern_01_hormuz_tsmc_chokepoint.json: schema $.cuts[0]: 0 oneOf branches matched (need exactly 1)"
+  },
+  {
+   "file": "bible_01_hezekiah_sennacherib.json",
+   "case": "vignette unit in subtitle safe band",
+   "expected": "foot_y",
+   "caught": true,
+   "exit": 1,
+   "first_error": "ERROR bible_01_hezekiah_sennacherib.json: schema $.cuts[4]: 0 oneOf branches matched (need exactly 1)"
+  },
+  {
+   "file": "past_01_hannibal_cannae.json",
+   "case": "depth order broken",
+   "expected": "depth order",
+   "caught": true,
+   "exit": 1,
+   "first_error": "ERROR past_01_hannibal_cannae.json cut 5: depth order broken: near sprites smaller than far ones"
+  }
+ ]
+}

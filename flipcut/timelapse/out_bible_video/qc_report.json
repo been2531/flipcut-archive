@@ -1,0 +1,440 @@
+{
+ "word_sync": [
+  {
+   "cut": "01",
+   "word": "ONE",
+   "emph": false,
+   "t": 0.72,
+   "frame": 22,
+   "share": 1.0,
+   "others_max": 0.0,
+   "pre_share": 0.0,
+   "ok": true
+  },
+  {
+   "cut": "01",
+   "word": "CITY.",
+   "emph": false,
+   "t": 0.978,
+   "frame": 29,
+   "share": 1.0,
+   "others_max": 0.0,
+   "pre_share": 0.0,
+   "ok": true
+  },
+  {
+   "cut": "01",
+   "word": "FIVE",
+   "emph": false,
+   "t": 1.825,
+   "frame": 55,
+   "share": 1.0,
+   "others_max": 0.0,
+   "pre_share": 0.0,
+   "ok": true
+  },
+  {
+   "cut": "01",
+   "word": "EMPIRES.",
+   "emph": false,
+   "t": 2.103,
+   "frame": 63,
+   "share": 1.0,
+   "others_max": 0.0,
+   "pre_share": 0.0,
+   "ok": true
+  },
+  {
+   "cut": "01",
+   "word": "1,500",
+   "emph": true,
+   "t": 3.215,
+   "frame": 96,
+   "share": 1.0,
+   "others_max": 0.0,
+   "pop_ratio": 1.094,
+   "kind": "pop",
+   "ok": true
+  },
+  {
+   "cut": "01",
+   "word": "YEARS.",
+   "emph": true,
+   "t": 4.002,
+   "frame": 120,
+   "share": 1.0,
+   "others_max": 0.0,
+   "pop_ratio": 1.061,
+   "kind": "pop",
+   "ok": true
+  },
+  {
+   "cut": "02",
+   "word": "FIRST",
+   "emph": false,
+   "t": 5.703,
+   "frame": 171,
+   "share": 1.0,
+   "others_max": 0.0,
+   "pre_share": 0.0,
+   "ok": true
+  },
+  {
+   "cut": "02",
+   "word": "CAME",
+   "emph": false,
+   "t": 6.053,
+   "frame": 182,
+   "share": 1.0,
+   "others_max": 0.0,
+   "pre_share": 0.0,
+   "ok": true
+  },
+  {
+   "cut": "02",
+   "word": "PHARAOH'S",
+   "emph": true,
+   "t": 6.378,
+   "frame": 191,
+   "share": 1.0,
+   "others_max": 0.0,
+   "pop_ratio": 1.053,
+   "kind": "pop",
+   "ok": true
+  },
+  {
+   "cut": "02",
+   "word": "ARMY.",
+   "emph": false,
+   "t": 6.853,
+   "frame": 206,
+   "share": 1.0,
+   "others_max": 0.0,
+   "pre_share": 0.0,
+   "ok": true
+  },
+  {
+   "cut": "03",
+   "word": "THE",
+   "emph": false,
+   "t": 9.655,
+   "frame": 290,
+   "share": 1.0,
+   "others_max": 0.0,
+   "pre_share": 0.0,
+   "ok": true
+  },
+  {
+   "cut": "03",
+   "word": "HOMELAND",
+   "emph": false,
+   "t": 9.853,
+   "frame": 296,
+   "share": 1.0,
+   "others_max": 0.0,
+   "pre_share": 0.0,
+   "ok": true
+  },
+  {
+   "cut": "03",
+   "word": "SPLIT",
+   "emph": true,
+   "t": 10.39,
+   "frame": 312,
+   "share": 1.0,
+   "others_max": 0.0,
+   "pop_ratio": 1.062,
+   "kind": "pop",
+   "ok": true
+  },
+  {
+   "cut": "03",
+   "word": "IN",
+   "emph": false,
+   "t": 10.74,
+   "frame": 322,
+   "share": 1.0,
+   "others_max": 0.0,
+   "pre_share": 0.0,
+   "ok": true
+  },
+  {
+   "cut": "03",
+   "word": "TWO.",
+   "emph": false,
+   "t": 10.978,
+   "frame": 329,
+   "share": 1.0,
+   "others_max": 0.0,
+   "pre_share": 0.0,
+   "ok": true
+  },
+  {
+   "cut": "04",
+   "word": "ASSYRIA",
+   "emph": false,
+   "t": 13.465,
+   "frame": 404,
+   "share": 1.0,
+   "others_max": 0.0,
+   "pre_share": 0.0,
+   "ok": true
+  },
+  {
+   "cut": "04",
+   "word": "WIPED",
+   "emph": true,
+   "t": 14.015,
+   "frame": 420,
+   "share": 1.0,
+   "others_max": 0.0,
+   "pop_ratio": 1.07,
+   "kind": "pop",
+   "ok": true
+  },
+  {
+   "cut": "04",
+   "word": "OUT",
+   "emph": true,
+   "t": 14.373,
+   "frame": 431,
+   "share": 1.0,
+   "others_max": 0.0,
+   "pop_ratio": 1.084,
+   "kind": "pop",
+   "ok": true
+  },
+  {
+   "cut": "04",
+   "word": "THE",
+   "emph": false,
+   "t": 14.525,
+   "frame": 436,
+   "share": 1.0,
+   "others_max": 0.0,
+   "pre_share": 0.0,
+   "ok": true
+  },
+  {
+   "cut": "04",
+   "word": "NORTH.",
+   "emph": false,
+   "t": 14.728,
+   "frame": 442,
+   "share": 1.0,
+   "others_max": 0.0,
+   "pre_share": 0.0,
+   "ok": true
+  },
+  {
+   "cut": "05",
+   "word": "BABYLON",
+   "emph": false,
+   "t": 17.503,
+   "frame": 525,
+   "share": 1.0,
+   "others_max": 0.0,
+   "pre_share": 0.0,
+   "ok": true
+  },
+  {
+   "cut": "05",
+   "word": "BURNED",
+   "emph": true,
+   "t": 18.003,
+   "frame": 540,
+   "share": 1.0,
+   "others_max": 0.0,
+   "pop_ratio": 1.041,
+   "kind": "pop",
+   "ok": true
+  },
+  {
+   "cut": "05",
+   "word": "JERUSALEM.",
+   "emph": false,
+   "t": 18.402,
+   "frame": 552,
+   "share": 1.0,
+   "others_max": 0.0,
+   "pre_share": 0.0,
+   "ok": true
+  },
+  {
+   "cut": "06",
+   "word": "CYRUS",
+   "emph": true,
+   "t": 21.378,
+   "frame": 641,
+   "share": 1.0,
+   "others_max": 0.0,
+   "pop_ratio": 1.083,
+   "kind": "pop",
+   "ok": true
+  },
+  {
+   "cut": "06",
+   "word": "SENT",
+   "emph": false,
+   "t": 21.902,
+   "frame": 657,
+   "share": 1.0,
+   "others_max": 0.0,
+   "pre_share": 0.0,
+   "ok": true
+  },
+  {
+   "cut": "06",
+   "word": "THE",
+   "emph": false,
+   "t": 22.168,
+   "frame": 665,
+   "share": 1.0,
+   "others_max": 0.0,
+   "pre_share": 0.0,
+   "ok": true
+  },
+  {
+   "cut": "06",
+   "word": "EXILES",
+   "emph": true,
+   "t": 22.365,
+   "frame": 671,
+   "share": 1.0,
+   "others_max": 0.0,
+   "pop_ratio": 1.069,
+   "kind": "pop",
+   "ok": true
+  },
+  {
+   "cut": "06",
+   "word": "HOME.",
+   "emph": false,
+   "t": 22.902,
+   "frame": 687,
+   "share": 1.0,
+   "others_max": 0.0,
+   "pre_share": 0.0,
+   "ok": true
+  },
+  {
+   "cut": "07",
+   "word": "THEN",
+   "emph": false,
+   "t": 25.438,
+   "frame": 763,
+   "share": 1.0,
+   "others_max": 0.0,
+   "pre_share": 0.0,
+   "ok": true
+  },
+  {
+   "cut": "07",
+   "word": "ROME",
+   "emph": true,
+   "t": 25.69,
+   "frame": 771,
+   "share": 1.0,
+   "others_max": 0.0,
+   "pop_ratio": 1.092,
+   "kind": "pop",
+   "ok": true
+  },
+  {
+   "cut": "07",
+   "word": "TOOK",
+   "emph": false,
+   "t": 26.023,
+   "frame": 781,
+   "share": 1.0,
+   "others_max": 0.0,
+   "pre_share": 0.0,
+   "ok": true
+  },
+  {
+   "cut": "07",
+   "word": "OVER.",
+   "emph": false,
+   "t": 26.29,
+   "frame": 789,
+   "share": 1.0,
+   "others_max": 0.0,
+   "pre_share": 0.0,
+   "ok": true
+  }
+ ],
+ "overlap": {
+  "frames": 858,
+  "static_bad": [],
+  "dynamic_bad": [],
+  "max_sub_words": {
+   "01": 6,
+   "02": 4,
+   "03": 5,
+   "04": 5,
+   "05": 3,
+   "06": 5,
+   "07": 4
+  }
+ },
+ "camera": {
+  "frames": 858,
+  "per": {
+   "01": {
+    "max_dx_px": 0.0,
+    "max_dy_px": 0.0,
+    "pairs": 150,
+    "max_shift_px": 0.0
+   },
+   "02": {
+    "max_dx_px": 0.0,
+    "max_dy_px": 0.0,
+    "pairs": 116,
+    "max_shift_px": 0.0
+   },
+   "zoom": {
+    "max_dx_px": 20.0,
+    "max_dy_px": 36.34,
+    "pairs": 28,
+    "max_shift_px": 36.56
+   },
+   "03": {
+    "max_dx_px": 0.0,
+    "max_dy_px": 0.0,
+    "pairs": 97,
+    "max_shift_px": 0.0
+   },
+   "04": {
+    "max_dx_px": 0.0,
+    "max_dy_px": 0.0,
+    "pairs": 113,
+    "max_shift_px": 0.0
+   },
+   "05": {
+    "max_dx_px": 0.0,
+    "max_dy_px": 0.0,
+    "pairs": 117,
+    "max_shift_px": 0.0
+   },
+   "06": {
+    "max_dx_px": 0.0,
+    "max_dy_px": 0.0,
+    "pairs": 123,
+    "max_shift_px": 0.0
+   },
+   "07": {
+    "max_dx_px": 0.0,
+    "max_dy_px": 0.0,
+    "pairs": 113,
+    "max_shift_px": 0.0
+   }
+  }
+ },
+ "audio": {
+  "lufs": -14.5,
+  "true_peak_dbtp": -1.1,
+  "lra": 4.8
+ },
+ "strip": "/workspace/downloads/flipcut_bible_5empires_v2_strip.png",
+ "sheet": "/workspace/downloads/flipcut_bible_5empires_v2_render_sheet.png"
+}

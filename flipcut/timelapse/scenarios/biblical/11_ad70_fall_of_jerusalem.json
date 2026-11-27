@@ -1,0 +1,472 @@
+{
+  "schema": "flipcut-scenario/1.0",
+  "episode_id": "11_ad70_fall_of_jerusalem",
+  "order": 11,
+  "playlist": "biblical",
+  "channel": "@globeflipx",
+  "title_en": "AD 70 — THE TEMPLE FALLS",
+  "title_ko": "AD 70 — 성전이 무너지다",
+  "logline_ko": "두 번 살아남은 도시가 세 번째에 무너진다. 701년은 버텼고, 586년과 70년은 버티지 못했다.",
+  "era_span": {
+    "start_year": 66,
+    "end_year": 70,
+    "label_en": "AD 66 – 70",
+    "label_ko": "AD 66~70",
+    "status": "attested",
+    "basis_ko": "66년 반란, 70년 예루살렘 함락과 성전 소각. 요세푸스는 루스/아브월 10일로 적는다. 앞선 두 함락(701·586)은 대비용 배경 컷."
+  },
+  "audio_bed": "bib_temple_sub_60",
+  "sfx_palette": [
+    "bib_shofar",
+    "bib_stone_stamp",
+    "bib_crowd"
+  ],
+  "preset": {
+    "file": "playlist_presets.json",
+    "key": "playlists.biblical",
+    "rail_preset": "second_temple",
+    "stage": "S1",
+    "plate": "bible_s1_z8",
+    "grading": "warm_sand_teal_satellite"
+  },
+  "fact_episodes": [
+    "five_empires"
+  ],
+  "territories": [
+    "rome_70"
+  ],
+  "routes": [],
+  "cuts": [
+    {
+      "n": 1,
+      "title": "THE CITY THAT HELD",
+      "title_ko": "버틴 도시",
+      "year_label": "701 BC",
+      "year_num": -701,
+      "year_status": "attested",
+      "narration_1line": "In 701 the Assyrians take Lachish, and Jerusalem survives the same campaign.",
+      "narration_1line_ko": "기원전 701년, 앗수르가 라기스를 차지하지만 같은 원정에서 예루살렘은 살아남습니다.",
+      "subtitle_1line": "701 BC — THE CITY THAT HELD",
+      "subtitle_1line_ko": "BC 701, 버틴 도시",
+      "empire_or_route": {
+        "kind": "place_chain",
+        "id": null,
+        "places": [
+          "lachish",
+          "jerusalem"
+        ],
+        "territory_keys": [],
+        "label_en": "LACHISH → JERUSALEM",
+        "label_ko": "라기스 → 예루살렘"
+      },
+      "pins": [
+        {
+          "place_key": "lachish",
+          "label_en": "LACHISH",
+          "role": "battle"
+        },
+        {
+          "place_key": "jerusalem",
+          "label_en": "JERUSALEM",
+          "role": "capital"
+        }
+      ],
+      "units": [
+        {
+          "asset_id": "unit_assyria_docu",
+          "place_key": "lachish",
+          "offset": [
+            0.55,
+            -0.4
+          ],
+          "h": 0.9
+        }
+      ],
+      "camera_mode": {
+        "plate": "bible_s1_z8",
+        "stage": "S1",
+        "window": {
+          "lon0": 32.075,
+          "lon1": 38.008,
+          "top_lat": 36.048
+        },
+        "motion": "hold",
+        "note_ko": "대비의 첫 컷. 앗수르 비문은 예루살렘 함락을 말하지 않는다."
+      },
+      "fact_refs": [
+        "fe.sennacherib701"
+      ],
+      "scripture_refs": [
+        "2 Kgs 19:32-36"
+      ],
+      "year_note_ko": ""
+    },
+    {
+      "n": 2,
+      "title": "THE CITY THAT BURNED",
+      "title_ko": "탄 도시",
+      "year_label": "586 BC",
+      "year_num": -586,
+      "year_status": "debated",
+      "narration_1line": "In 586 the Babylonians burn the temple, and the first house is gone.",
+      "narration_1line_ko": "기원전 586년, 바빌론이 성전을 태우고 첫 집은 사라집니다.",
+      "subtitle_1line": "586 BC — THE FIRST TEMPLE BURNS",
+      "subtitle_1line_ko": "BC 586, 첫 성전이 타다",
+      "empire_or_route": {
+        "kind": "territory",
+        "id": null,
+        "places": [
+          "jerusalem",
+          "babylon_1"
+        ],
+        "territory_keys": [
+          "babylon_586"
+        ],
+        "label_en": "BABYLON",
+        "label_ko": "바빌론"
+      },
+      "pins": [
+        {
+          "place_key": "jerusalem",
+          "label_en": "JERUSALEM",
+          "role": "battle"
+        },
+        {
+          "place_key": "babylon_1",
+          "label_en": "BABYLON",
+          "role": "origin"
+        }
+      ],
+      "units": [
+        {
+          "asset_id": "landmark_temple_docu",
+          "place_key": "jerusalem",
+          "offset": [
+            0.33,
+            -0.18
+          ],
+          "h": 0.9
+        },
+        {
+          "asset_id": "unit_babylon_docu",
+          "place_key": "jerusalem",
+          "offset": [
+            -0.55,
+            -0.45
+          ],
+          "h": 0.85
+        }
+      ],
+      "camera_mode": {
+        "plate": "bible_s2_z7",
+        "stage": "S2",
+        "window": {
+          "lon0": 33.783,
+          "lon1": 45.873,
+          "top_lat": 40.785
+        },
+        "motion": "pan_west",
+        "note_ko": "바빌론에서 예루살렘으로. 586년은 성경 밖 사료가 없는 해 — 자막에 표기."
+      },
+      "fact_refs": [
+        "fe.babylon586"
+      ],
+      "scripture_refs": [
+        "2 Kgs 25:8-9"
+      ],
+      "year_note_ko": "586 또는 587 — 사료 공백."
+    },
+    {
+      "n": 3,
+      "title": "THE SENTENCE",
+      "title_ko": "그 말",
+      "year_label": "AD 30",
+      "year_num": 30,
+      "year_status": "debated",
+      "narration_1line": "On the Mount of Olives someone says not one stone will stay.",
+      "narration_1line_ko": "감람산에서 누군가, 돌 위에 돌 하나도 남지 않으리라고 말합니다.",
+      "subtitle_1line": "'NOT ONE STONE UPON ANOTHER'",
+      "subtitle_1line_ko": "'돌 위에 돌 하나도 남지 않으리'",
+      "empire_or_route": {
+        "kind": "place_chain",
+        "id": null,
+        "places": [
+          "jerusalem",
+          "bethany_1"
+        ],
+        "territory_keys": [],
+        "label_en": "THE MOUNT OF OLIVES",
+        "label_ko": "감람산"
+      },
+      "pins": [
+        {
+          "place_key": "jerusalem",
+          "label_en": "JERUSALEM",
+          "role": "capital"
+        },
+        {
+          "place_key": "bethany_1",
+          "label_en": "BETHANY",
+          "role": "marker"
+        }
+      ],
+      "units": [
+        {
+          "asset_id": "landmark_temple_docu",
+          "place_key": "jerusalem",
+          "offset": [
+            0.3,
+            -0.16
+          ],
+          "h": 0.85
+        },
+        {
+          "asset_id": "unit_disciples_docu",
+          "place_key": "bethany_1",
+          "offset": [
+            0.5,
+            -0.3
+          ],
+          "h": 0.8
+        }
+      ],
+      "camera_mode": {
+        "plate": "bible_s1_z8",
+        "stage": "S1",
+        "window": {
+          "lon0": 32.279,
+          "lon1": 38.211,
+          "top_lat": 36.146
+        },
+        "motion": "hold",
+        "note_ko": "예언 컷. 예언과 성취를 '증명'으로 묶지 않고 시간 순서만 보여준다."
+      },
+      "fact_refs": [],
+      "scripture_refs": [
+        "Matt 24:2",
+        "Mark 13:1-2"
+      ],
+      "year_note_ko": "십자가형 연도와 같은 논쟁(AD 30/33)."
+    },
+    {
+      "n": 4,
+      "title": "THE SIEGE",
+      "title_ko": "포위",
+      "year_label": "AD 66–70",
+      "year_num": 70,
+      "year_status": "attested",
+      "narration_1line": "Four years of revolt end with legionaries closing the ring around Jerusalem.",
+      "narration_1line_ko": "사 년의 반란이 끝나갈 때, 로마 군단이 예루살렘을 둘러쌉니다.",
+      "subtitle_1line": "AD 66–70 — LEGIONS CLOSE THE RING",
+      "subtitle_1line_ko": "AD 66~70, 군단이 고리를 닫다",
+      "empire_or_route": {
+        "kind": "territory",
+        "id": null,
+        "places": [
+          "jerusalem",
+          "caesarea",
+          "joppa"
+        ],
+        "territory_keys": [
+          "rome_70"
+        ],
+        "label_en": "ROME",
+        "label_ko": "로마"
+      },
+      "pins": [
+        {
+          "place_key": "jerusalem",
+          "label_en": "JERUSALEM",
+          "role": "battle"
+        },
+        {
+          "place_key": "caesarea",
+          "label_en": "CAESAREA",
+          "role": "marker"
+        },
+        {
+          "place_key": "joppa",
+          "label_en": "JOPPA",
+          "role": "marker"
+        }
+      ],
+      "units": [
+        {
+          "asset_id": "unit_rome_legion_docu",
+          "place_key": "jerusalem",
+          "offset": [
+            -0.6,
+            -0.4
+          ],
+          "h": 0.95
+        },
+        {
+          "asset_id": "unit_roman_siege_docu",
+          "place_key": "jerusalem",
+          "offset": [
+            0.65,
+            -0.45
+          ],
+          "h": 0.85
+        }
+      ],
+      "camera_mode": {
+        "plate": "bible_s1_z8",
+        "stage": "S1",
+        "window": {
+          "lon0": 32.027,
+          "lon1": 37.96,
+          "top_lat": 36.493
+        },
+        "motion": "push_in",
+        "note_ko": "베스파시아누스 → 티투스. 영토 워시는 rome_70(68~77 행)."
+      },
+      "fact_refs": [
+        "fe.rome70"
+      ],
+      "scripture_refs": [
+        "Luke 19:43-44"
+      ],
+      "year_note_ko": ""
+    },
+    {
+      "n": 5,
+      "title": "THE TEMPLE BURNS",
+      "title_ko": "성전이 불타다",
+      "year_label": "AD 70",
+      "year_num": 70,
+      "year_status": "attested",
+      "narration_1line": "In the fifth month the temple goes up in fire, and the cult ends.",
+      "narration_1line_ko": "다섯째 달에 성전이 불에 오르고, 제사는 그날로 끝납니다.",
+      "subtitle_1line": "AD 70 — THE TEMPLE BURNS",
+      "subtitle_1line_ko": "AD 70, 성전이 불타다",
+      "empire_or_route": {
+        "kind": "territory",
+        "id": null,
+        "places": [
+          "jerusalem"
+        ],
+        "territory_keys": [
+          "rome_70"
+        ],
+        "label_en": "JERUSALEM",
+        "label_ko": "예루살렘"
+      },
+      "pins": [
+        {
+          "place_key": "jerusalem",
+          "label_en": "JERUSALEM",
+          "role": "battle"
+        },
+        {
+          "place_key": "bethany_1",
+          "label_en": "BETHANY",
+          "role": "marker"
+        }
+      ],
+      "units": [
+        {
+          "asset_id": "landmark_temple_docu",
+          "place_key": "jerusalem",
+          "offset": [
+            0.3,
+            -0.16
+          ],
+          "h": 1.0
+        },
+        {
+          "asset_id": "unit_rome_legion_docu",
+          "place_key": "jerusalem",
+          "offset": [
+            -0.55,
+            -0.42
+          ],
+          "h": 0.85
+        }
+      ],
+      "camera_mode": {
+        "plate": "bible_s1_z8",
+        "stage": "S1",
+        "window": {
+          "lon0": 32.279,
+          "lon1": 38.211,
+          "top_lat": 36.146
+        },
+        "motion": "push_in",
+        "note_ko": "클라이맥스. 의도적 방화 여부는 요세푸스와 원로원 비문이 갈린다 — 단정 금지."
+      },
+      "fact_refs": [
+        "fe.rome70"
+      ],
+      "scripture_refs": [
+        "Matt 24:2"
+      ],
+      "year_note_ko": "요세푸스: 루스/아브월 10일."
+    },
+    {
+      "n": 6,
+      "title": "THE SPOILS IN ROME",
+      "title_ko": "로마로 간 약탈품",
+      "year_label": "AD 70",
+      "year_num": 70,
+      "year_status": "attested",
+      "narration_1line": "The golden lampstand is carried through Rome and carved on an arch.",
+      "narration_1line_ko": "금 촛대가 로마 거리를 지나가고, 개선문에 그 모습이 새겨집니다.",
+      "subtitle_1line": "THE LAMPSTAND ON THE ARCH",
+      "subtitle_1line_ko": "개선문에 새겨진 금 촛대",
+      "empire_or_route": {
+        "kind": "territory",
+        "id": null,
+        "places": [
+          "rome"
+        ],
+        "territory_keys": [
+          "rome_70"
+        ],
+        "label_en": "ROME",
+        "label_ko": "로마"
+      },
+      "pins": [
+        {
+          "place_key": "rome",
+          "label_en": "ROME",
+          "role": "arrival"
+        },
+        {
+          "place_key": "puteoli",
+          "label_en": "PUTEOLI",
+          "role": "marker"
+        }
+      ],
+      "units": [
+        {
+          "asset_id": "unit_rome_legion_docu",
+          "place_key": "rome",
+          "offset": [
+            0.68,
+            0.06
+          ],
+          "h": 0.8
+        }
+      ],
+      "camera_mode": {
+        "plate": "bible_west_z8",
+        "stage": "WEST",
+        "window": {
+          "lon0": 10.337,
+          "lon1": 16.269,
+          "top_lat": 45.198
+        },
+        "motion": "push_out",
+        "note_ko": "에필로그. 로마는 기존 4개 플레이트 밖 — 서지중해 플레이트 bible_west_z8로 렌더."
+      },
+      "fact_refs": [
+        "fe.rome70"
+      ],
+      "scripture_refs": [],
+      "year_note_ko": "개선식은 AD 71년. 약탈품 자체는 70년."
+    }
+  ],
+  "notes_ko": "AD 70. 701(버팀)·586(탐)·70(탐)을 나란히 세워 '같은 도시, 세 번의 운명'을 만든다. 마지막 컷은 로마 — 서지중해 플레이트.",
+  "attribution": "Bible geocoding data: OpenBible.info (CC BY 4.0) · Borders: Cliopatria v0.21 (Seshat) CC BY 4.0 · Courtesy: Natural Earth · AI voice"
+}

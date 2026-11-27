@@ -1,0 +1,52 @@
+{
+ "total_s": 49.54,
+ "silence_ratio": 0.0008,
+ "speech_ratio": 0.9992,
+ "longest_silence_s": 0.04,
+ "n_silent_runs": 1,
+ "peak_dbfs": -1.81,
+ "rms_dbfs": -19.79,
+ "voice_silence_ratio": 0.4703,
+ "words": 73,
+ "words_per_s": 1.47,
+ "lufs": {
+  "I": -17.3,
+  "TP": null,
+  "gain_db": 11.1,
+  "final_I": -14.5,
+  "final_TP": -1.7
+ },
+ "mix": {
+  "bed_vs_voice_db": -22.98,
+  "bed_vs_voice_gap_db": -13.08,
+  "bed_lift_db": 8.0,
+  "bgm": "present",
+  "bgm_path": "/workspace/flipcut-archive/ggt_template/assets/audio/bgm_docu_suspense_loop_01.wav",
+  "n_sfx": 12,
+  "non_speech_share": 0.4008
+ },
+ "lines": [
+  "Six republics, one country: Yugoslavia is the most complicated state in Europe.",
+  "In June 1991 Slovenia fights for ten days and leaves. Macedonia follows in September.",
+  "Croatia goes next, and the war that follows lasts four years.",
+  "In April 1992 Bosnia votes, and only Serbia and Montenegro are left.",
+  "Dayton stops the fighting in nineteen ninety-five. The lines barely move.",
+  "In two thousand six Montenegro leaves too. One country from 1918 becomes six."
+ ],
+ "starts": [
+  0.55,
+  9.34,
+  19.0,
+  27.2,
+  35.48,
+  43.68
+ ],
+ "durs": [
+  4.74,
+  5.605,
+  3.008,
+  4.633,
+  3.643,
+  5.361
+ ]
+}

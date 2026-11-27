@@ -1,0 +1,141 @@
+{
+ "key": "g4",
+ "title": "Bolivia–Paraguay 1886–2020",
+ "file": "fx_week_g4_bolivia_paraguay",
+ "total": 48.36,
+ "acts": [
+  {
+   "i": 0,
+   "year": 1886,
+   "sub": null,
+   "kicker": "LANDLOCKED",
+   "cap": "Bolivia already has no coast",
+   "src": "BORDERS: CShapes 2.0 (1886) · NATURAL EARTH 10M",
+   "t0": 0.0,
+   "t1": 5.83
+  },
+  {
+   "i": 1,
+   "year": 1903,
+   "sub": null,
+   "kicker": "ACRE",
+   "cap": "191,000 km² of rubber, for £2m",
+   "src": "BORDERS: CShapes 2.0 (1903) · NATURAL EARTH 10M",
+   "t0": 8.83,
+   "t1": 14.73
+  },
+  {
+   "i": 2,
+   "year": 1932,
+   "sub": null,
+   "kicker": "THE CHACO WAR",
+   "cap": "100,000 dead, three years",
+   "src": "BORDERS: CShapes 2.0 (1932) · CONTESTED ZONE HATCHED",
+   "t0": 17.73,
+   "t1": 22.93
+  },
+  {
+   "i": 3,
+   "year": 1935,
+   "sub": null,
+   "kicker": "ARMISTICE",
+   "cap": "Paraguay holds the ground",
+   "src": "BORDERS: CShapes 2.0 (1932) · ARMISTICE ≈ 1938 LINE",
+   "t0": 25.93,
+   "t1": 31.13
+  },
+  {
+   "i": 4,
+   "year": 1938,
+   "sub": null,
+   "kicker": "THE TREATY",
+   "cap": "Three quarters of the Chaco",
+   "src": "BORDERS: CShapes 2.0 (1938) · NATURAL EARTH 10M",
+   "t0": 34.13,
+   "t1": 40.56
+  },
+  {
+   "i": 5,
+   "year": 2020,
+   "sub": null,
+   "kicker": "PUERTO BUSCH",
+   "cap": "A riverbank, and no port",
+   "src": "BORDERS: CShapes 2.0 (2020) · NATURAL EARTH 10M",
+   "t0": 43.16,
+   "t1": 48.36
+  }
+ ],
+ "trans": [
+  {
+   "t0": 5.83,
+   "t1": 8.83,
+   "a": 0,
+   "b": 1,
+   "kind": "north",
+   "a_year": 1886,
+   "b_year": 1903,
+   "p_max": 1.62,
+   "band": 0.55
+  },
+  {
+   "t0": 14.73,
+   "t1": 17.73,
+   "a": 1,
+   "b": 2,
+   "kind": "south",
+   "a_year": 1903,
+   "b_year": 1932,
+   "p_max": 1.62,
+   "band": 0.55
+  },
+  {
+   "t0": 22.93,
+   "t1": 25.93,
+   "a": 2,
+   "b": 3,
+   "kind": "north",
+   "a_year": 1932,
+   "b_year": 1935,
+   "p_max": 1.62,
+   "band": 0.55
+  },
+  {
+   "t0": 31.13,
+   "t1": 34.13,
+   "a": 3,
+   "b": 4,
+   "kind": "north",
+   "a_year": 1935,
+   "b_year": 1938,
+   "p_max": 1.62,
+   "band": 0.55
+  },
+  {
+   "t0": 40.56,
+   "t1": 43.16,
+   "a": 4,
+   "b": 5,
+   "kind": "cut",
+   "a_year": 1938,
+   "b_year": 2020,
+   "p_max": 1.62,
+   "band": 0.55
+  }
+ ],
+ "lines": [
+  "Two landlocked countries, one patch of dry forest. Bolivia has already lost its coast.",
+  "In nineteen oh three it loses Acre: a hundred and ninety thousand square kilometres of rubber.",
+  "Then it looks south, to the Chaco: thorn scrub, and possibly oil underneath.",
+  "In nineteen thirty-two they go to war over it. Three years, a hundred thousand dead.",
+  "The treaty of 1938 confirms it: Paraguay takes three quarters of the disputed Chaco.",
+  "Bolivia keeps the riverbank at Puerto Busch: a port it still has not built."
+ ],
+ "durs": [
+  4.784,
+  4.851,
+  3.932,
+  4.066,
+  5.384,
+  3.822
+ ]
+}
