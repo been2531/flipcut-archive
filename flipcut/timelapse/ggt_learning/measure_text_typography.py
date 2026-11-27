@@ -19,7 +19,7 @@ Run:
   python3 measure_text_typography.py --out OUT_DIR --videos ggt2 --fps 2
   python3 measure_text_typography.py --out OUT_DIR --summarize-only   # re-aggregate cached OCR
   python3 measure_text_typography.py --out OUT_DIR --ours a.mp4 b.mp4 # same pipeline on our renders
-Paths: FLIPCUT_GGT_REF_DIR (default /workspace/research/ggt_refs), ggt_japan dir next to it.
+Paths: FLIPCUT_GGT_REF_DIR (default ~/research/ggt_refs), ggt_japan dir next to it.
 """
 from __future__ import annotations
 
@@ -39,7 +39,7 @@ import ggt_env as GE
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-REF_DIR = Path(os.environ.get("FLIPCUT_GGT_REF_DIR") or "/workspace/research/ggt_refs")
+REF_DIR = Path(os.environ.get("FLIPCUT_GGT_REF_DIR") or (Path.home() / "research" / "ggt_refs"))
 JAPAN = REF_DIR.parent / "ggt_japan" / "RFJhzBwVFSs.mp4"
 NE_DBF = HERE.parent / "data" / "ne_admin0" / "ne_10m_admin_0_countries.dbf"
 W, H = 1080, 1920

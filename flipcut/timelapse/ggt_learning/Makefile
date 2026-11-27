@@ -2,8 +2,8 @@
 PY ?= python3
 NICE ?= nice -n 15
 # Reference MP4 dirs for the measure stage (not committed; download with yt-dlp, see README_REPRO.md)
-GGT_REF_DIR ?= $(or $(FLIPCUT_GGT_REF_DIR),/workspace/research/ggt_refs)
-GGT_EXTRA_DIRS ?= /workspace/research/ggt_batch2
+GGT_REF_DIR ?= $(or $(FLIPCUT_GGT_REF_DIR),$(HOME)/research/ggt_refs)
+GGT_EXTRA_DIRS ?= $(HOME)/research/ggt_batch2
 EXTRA_ARGS = $(foreach d,$(GGT_EXTRA_DIRS),--extra-mp4-dir $(d))
 
 .PHONY: presets-measure presets check-presets rules test deps bot-tables check-bot-tables bot-qc bot-sheets linework check-linework checklist batch episode check-episode

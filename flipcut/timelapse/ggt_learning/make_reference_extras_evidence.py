@@ -56,7 +56,7 @@ def side_label(h, lines, w=210):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
-    ap.add_argument("--measure-dir", default="/workspace/ggt_learning_test_output/reference_extras")
+    ap.add_argument("--measure-dir", default=str(Path.home() / "ggt_learning_test_output" / "reference_extras"))
     args = ap.parse_args()
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)

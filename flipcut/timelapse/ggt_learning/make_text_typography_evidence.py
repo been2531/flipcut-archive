@@ -19,8 +19,8 @@ from PIL import Image, ImageDraw, ImageFont
 
 import ggt_env as GE
 
-REF = Path(os.environ.get("FLIPCUT_GGT_REF_DIR") or "/workspace/research/ggt_refs")
-OUT_BASE = Path(os.environ.get("FLIPCUT_OUT_DIR") or "/workspace/ggt_learning_test_output")
+REF = Path(os.environ.get("FLIPCUT_GGT_REF_DIR") or (Path.home() / "research" / "ggt_refs"))
+OUT_BASE = Path(os.environ.get("FLIPCUT_OUT_DIR") or (Path.home() / "ggt_learning_test_output"))
 OUT_ROOT = OUT_BASE / "upload_pr_fix"
 W, H = 1080, 1920
 
