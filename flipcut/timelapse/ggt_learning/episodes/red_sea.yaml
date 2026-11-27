@@ -109,7 +109,7 @@ beats:
       - {at: [1.75, 2.75], bbox: [19.0, -1.0, 57.0, 39.0], pad: 0.15, min_span: 40}
     ops:
       - {op: ring, at: BAB, pulse: true, label: {text: "BAB EL-MANDEB", until: 1.2, dy: 70}}
-      - {op: number, at: BAB, text: "12%", sub: "OF WORLD TRADE", dy: -150, at_frac: 0.55}
+      - {op: number, at: BAB, text: "12%", sub: "of world trade", type: percent, dy: -150, at_frac: 0.55}
   - id: b02_route
     type: route_or_corridor
     tags: [modern_geo_route, moving_asset, ident_asset]
@@ -133,7 +133,7 @@ beats:
     ops:
       - {op: route, route: asia, ship: asia_container}
       - {op: dot, at: SUEZ, color: accent, label: {text: "SUEZ CANAL", dx: 10, dy: 60}}
-      - {op: number, at: SUEZ, text: "26,434", sub: "SHIPS IN 2023", dy: -150, at_frac: 0.45}
+      - {op: number, at: SUEZ, text: "26,434", sub: "ships in 2023", type: count, dy: -150, at_frac: 0.45}
   - id: b03b_share
     type: comparison_or_reveal
     tags: [modern_geo_route]
@@ -145,7 +145,7 @@ beats:
     ops:
       - {op: route, route: asia, ship: asia_container}
       - {op: label, at: REDSEA_LBL, text: "RED SEA"}
-      - {op: number, at: TRADE_12, text: "30%", sub: "OF CONTAINER TRAFFIC", dy: -40, at_frac: 0.45}
+      - {op: number, at: TRADE_12, text: "30%", sub: "of container traffic", type: percent, dy: -40, at_frac: 0.45}
   - id: b04_houthis
     type: territory_shift
     tags: [territory_focus]
@@ -159,7 +159,7 @@ beats:
       - {op: label, at: BAB, text: "BAB EL-MANDEB"}
       - {op: dot, at: BAB}
       - {op: wash, country: Yemen}          # houthi zone is drawn by the zone tint
-      - {op: number, at: [44.0, 15.6], text: "HOUTHIS", white: true, at_frac: 0.62}
+      - {op: number, at: [44.0, 15.6], text: "HOUTHIS", white: false, type: country, at_frac: 0.62}
   - id: b05_attacks
     type: battle_or_chokepoint_flash
     tags: [explosion, moving_asset, ident_asset, missile, drone]
@@ -171,7 +171,7 @@ beats:
       - {op: route, route: asia, ship: asia_container}
       - {op: dot, at: BAB}
       - {op: strikes, from: 1.0, step: 0.45, assets: [missile, drone], unit: {asset: unit_carrier_docu, at: CARRIER, px: 236}}
-      - {op: number, at: [41.0, 16.4], text: "NOV 2023", white: true, at_frac: 0.33}
+      - {op: number, at: [41.0, 16.4], text: "NOV 2023", white: false, type: date, at_frac: 0.33}
   - id: b05b_galaxy
     type: battle_or_chokepoint_flash
     tags: [ident_asset, moving_asset]
@@ -185,7 +185,7 @@ beats:
       - {op: ship, asset: galaxy_tanker, at: GALAXY, turn: [3.0, -60, 10]}
       - {op: unit, asset: unit_carrier_docu, at: CARRIER, px: 220}
       - {op: fx, asset: fx_smoke_dust_docu, at: GALAXY, after: 0.4, px: 180, alpha: 0.75}
-      - {op: number, at: GALAXY, text: "GALAXY LEADER", sub: "HIJACKED", follow: true, dy: -140, at_frac: 0.40, white: true}
+      - {op: number, at: GALAXY, text: "GALAXY LEADER", sub: "hijacked", type: place, follow: true, dy: -140, at_frac: 0.40, white: true}
   - id: b06_30km
     type: comparison_or_reveal
     tags: [modern_geo, territory_focus]
@@ -198,7 +198,7 @@ beats:
       - {op: measure, line: strait, draw: [0.0, 1.2], label: "30 KM", at_frac: 0.42}
       - {op: label, at: DJIBOUTI_LBL, text: "DJIBOUTI"}
       - {op: label, at: YEMEN_COAST_LBL, text: "YEMEN"}
-      - {op: number, at_mid_of: strait, text: "30 km", sub: "19 mi", dx: -150, dy: -190, at_frac: 0.42}
+      - {op: number, at_mid_of: strait, text: "30 km", sub: "19 mi", type: quantity, dx: -150, dy: -190, at_frac: 0.42}
   - id: b07_pullout_lines
     type: route_or_corridor
     tags: [modern_geo_route]
@@ -231,7 +231,7 @@ beats:
       - {at: [0.0, 0.40], bbox: [-24.0, -38.0, 64.0, 44.0], pad: 0.05, min_span: 84}
     ops:
       - {op: route, route: asia, draw: [0.0, 0.0], red_after: 0.0}
-      - {op: number, at: DETOUR_KM, text: "+6,000 km", sub: "3,700 mi", at_frac: 0.42}
+      - {op: number, at: DETOUR_KM, text: "+6,000 km", sub: "3,700 mi", type: quantity, at_frac: 0.42}
   - id: b09b_rates
     type: comparison_or_reveal
     tags: [modern_geo]
@@ -242,7 +242,7 @@ beats:
       - {at: [0.0, 0.40], bbox: [-12.0, -6.0, 76.0, 52.0], pad: 0.05, min_span: 80}
     ops:
       - {op: label, at: EUROPE_LBL, text: "EUROPE"}
-      - {op: number, at: RATES, text: "x3", sub: "SHIPPING RATES", at_frac: 0.45}
+      - {op: number, at: RATES, text: "x3", sub: "shipping rates", type: quantity, at_frac: 0.45}
   - id: b10_collapse
     type: comparison_or_reveal
     tags: [modern_geo]
@@ -252,7 +252,7 @@ beats:
       - {kind: chokepoint_focus, at: [0.0, 0.45], bbox: [29.35, 26.8, 35.75, 33.2], pad: 0.30, min_span: 9.5}
     ops:
       - {op: dot, at: SUEZ, color: red, label: {text: "SUEZ CANAL", dx: 10, dy: 60}}
-      - {op: number, at: SUEZ, text: "-50%", sub: "13,213 SHIPS", dy: -150, at_frac: 0.50}
+      - {op: number, at: SUEZ, text: "-50%", sub: "13,213 ships", type: percent, dy: -150, at_frac: 0.50}
   - id: b11_egypt
     type: territory_shift
     tags: [territory_focus]
@@ -263,7 +263,7 @@ beats:
     ops:
       - {op: wash, country: Egypt}
       - {op: label, at: EGYPT_LBL, text: "EGYPT", dy: 80}
-      - {op: number, at: EGYPT_LBL, text: "$4.0B", sub: "FROM $10.2B", dy: -60, at_frac: 0.55}
+      - {op: number, at: EGYPT_LBL, text: "$4.0B", sub: "from $10.2B", type: count, dy: -60, at_frac: 0.55}
   - id: b12_ending
     type: ending_payoff
     tags: [modern_geo]

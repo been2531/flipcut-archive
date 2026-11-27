@@ -63,7 +63,7 @@ beats:
       - {at: [1.75, 2.75], bbox: [-85.0, 3.0, -68.0, 16.0], pad: 0.10, min_span: 26}
     ops:
       - {op: ring, at: CANAL, pulse: true, label: {text: "PANAMA CANAL", until: 1.4, dy: 70}}
-      - {op: number, at: CANAL, text: "5%", sub: "OF SEA TRADE", dy: -150, at_frac: 0.55}
+      - {op: number, at: CANAL, text: "5%", sub: "of sea trade", type: percent, dy: -150, at_frac: 0.55}
 
   - id: p02_isthmus
     type: territory_shift
@@ -78,7 +78,7 @@ beats:
       - {op: label, at: ATLANTIC, text: "ATLANTIC"}
       - {op: label, at: PACIFIC, text: "PACIFIC"}
       - {op: measure, line: strait, draw: [0.0, 1.2], label: "80 KM", at_frac: 0.45}
-      - {op: number, at_mid_of: strait, text: "80 km", sub: "50 mi", dx: -140, dy: -180, at_frac: 0.45}
+      - {op: number, at_mid_of: strait, text: "80 km", sub: "50 mi", type: quantity, dx: -140, dy: -180, at_frac: 0.45}
 
   - id: p03_locks
     type: route_or_corridor
@@ -92,7 +92,7 @@ beats:
       - {op: label, at: COSTA_RICA_LBL, text: "COSTA RICA"}
       - {op: label, at: COLOMBIA_LBL, text: "COLOMBIA"}
       - {op: dot, at: GATUN, label: {text: "GATUN", dx: 10, dy: 50}}
-      - {op: number, at: LAKE, text: "85 ft", sub: "PER LIFT", dy: -140, at_frac: 0.55}
+      - {op: number, at: LAKE, text: "85 ft", sub: "per lift", type: quantity, dy: -140, at_frac: 0.55}
 
   - id: p04_drought
     type: comparison_or_reveal
@@ -106,8 +106,8 @@ beats:
       - {at: [0.58, 0.70], bbox: [-80.6, 8.2, -78.6, 9.9], pad: 0.22, min_span: 5}
     ops:
       - {op: dot, at: MIRAFLORES, color: red, label: {text: "MIRAFLORES", dx: 10, dy: 54}}
-      - {op: number, at: MIRAFLORES, text: "36 -> 14", sub: "SHIPS A DAY", dy: -150, at_frac: 0.42}
-      - {op: number, at: [-80.9, 7.6], text: "-60%", sub: "THROUGHPUT", dy: 0, at_frac: 0.72}
+      - {op: number, at: MIRAFLORES, text: "36 -> 14", sub: "ships a day", type: count, dy: -150, at_frac: 0.42}
+      - {op: number, at: [-80.9, 7.6], text: "-60%", sub: "throughput", type: percent, dy: 0, at_frac: 0.72}
 
   - id: p05_queue
     type: ending_payoff
@@ -120,4 +120,4 @@ beats:
       - {at: [0.55, 0.97], bbox: [-85.0, 3.0, -68.0, 16.0], pad: 0.08, min_span: 24}
     ops:
       - {op: label, at: PANAMA_LBL, text: "PANAMA", dy: 40}
-      - {op: number, at: [-80.6, 6.6], text: "3 WEEKS", sub: "AVERAGE WAIT", dy: -30, at_frac: 0.55}
+      - {op: number, at: [-80.6, 6.6], text: "3 weeks", sub: "average wait", type: quantity, dy: -30, at_frac: 0.55}

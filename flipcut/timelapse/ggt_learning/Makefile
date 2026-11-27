@@ -6,7 +6,7 @@ GGT_REF_DIR ?= $(or $(FLIPCUT_GGT_REF_DIR),/workspace/research/ggt_refs)
 GGT_EXTRA_DIRS ?= /workspace/research/ggt_batch2
 EXTRA_ARGS = $(foreach d,$(GGT_EXTRA_DIRS),--extra-mp4-dir $(d))
 
-.PHONY: presets-measure presets check-presets rules test deps linework check-linework checklist batch episode check-episode
+.PHONY: presets-measure presets check-presets rules test deps bot-tables check-bot-tables bot-qc bot-sheets linework check-linework checklist batch episode check-episode
 
 deps:
 	$(PY) -m pip install -r requirements.txt
@@ -58,3 +58,20 @@ check-episode:
 
 test:
 	$(PY) -m pytest -q tests
+
+# --- the five 2026-11-27 bot requests -------------------------------------------------
+# Learned tables (attack effects, vessel water, text styles, asset placement, reference
+# extras) are generated from build_learned_bot_requests.py; --check is the byte-exact gate.
+bot-tables:
+	$(PY) build_learned_bot_requests.py
+
+check-bot-tables:
+	$(PY) build_learned_bot_requests.py --check
+
+bot-qc:
+	$(PY) episode_render.py --spec episodes/red_sea.yaml --qc-only
+	$(PY) episode_render.py --spec episodes/panama_canal.yaml --qc-only
+
+bot-sheets:
+	$(PY) make_bot_requests_sheets.py --out $(PWD)/bot_out \
+	    --ours red_sea=$(PWD)/bot_out/red_sea.mp4 panama_canal=$(PWD)/bot_out/panama_canal.mp4

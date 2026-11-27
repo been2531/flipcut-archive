@@ -35,6 +35,7 @@ from pathlib import Path
 
 import cv2
 import numpy as np
+import ggt_env as GE
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -165,7 +166,7 @@ def num_value(text: str) -> int | None:
 
 # ------------------------------------------------------------------ frames + OCR
 def sample_frames(path: Path, fps: float):
-    cmd = ["ffmpeg", "-v", "error", "-i", str(path), "-vf", f"fps={fps},scale={W}:{H}", "-f", "rawvideo", "-pix_fmt", "bgr24", "-"]
+    cmd = [GE.ffmpeg(), "-v", "error", "-i", str(path), "-vf", f"fps={fps},scale={W}:{H}", "-f", "rawvideo", "-pix_fmt", "bgr24", "-"]
     p = subprocess.Popen(cmd, stdout=subprocess.PIPE)
     n = W * H * 3
     i = 0
@@ -640,7 +641,7 @@ def calibrate(out: Path):
                     cands.append((f"Inter {wgt}", pth, wgt))
             else:
                 cands.append((label, pth, None))
-    for pth, nm in (("/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf", "DejaVu Serif Bold"),):
+    for pth, nm in ((GE.font_path("sans_bold") or "", "DejaVu Serif Bold"),):
         if Path(pth).exists():
             cands.append((nm, pth, None))
     rows = []

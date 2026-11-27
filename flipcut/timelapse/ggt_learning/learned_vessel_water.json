@@ -1,0 +1,223 @@
+{
+ "schema": "flipcut.learned_bot_requests/1.0",
+ "kind": "learned_vessel_water",
+ "generated_by": "build_learned_bot_requests.py",
+ "source_docs": [
+  "flipcut/research/pickle_request_vessel_water.md",
+  "flipcut/research/pickle_request_asset_marking.md"
+ ],
+ "classes": {
+  "ocean_liner": {
+   "examples": [
+    "container",
+    "tanker",
+    "vlcc",
+    "carrier",
+    "battleship"
+   ],
+   "allowed": [
+    "ocean",
+    "strait",
+    "canal_system"
+   ],
+   "forbidden": [
+    "river",
+    "small_lake",
+    "land"
+   ],
+   "note": "Gatun / Great Bitter Lake are part of the canal system and allowed"
+  },
+  "medium": {
+   "examples": [
+    "frigate",
+    "destroyer",
+    "coastal_freighter"
+   ],
+   "allowed": [
+    "ocean",
+    "strait",
+    "canal_system",
+    "wide_estuary"
+   ],
+   "forbidden": [
+    "small_river",
+    "narrow_canal",
+    "land"
+   ]
+  },
+  "small_craft": {
+   "examples": [
+    "patrol_boat",
+    "barge",
+    "ferry"
+   ],
+   "allowed": [
+    "river",
+    "canal_system",
+    "lake",
+    "coastal"
+   ],
+   "forbidden": [
+    "land",
+    "channel_narrower_than_beam"
+   ]
+  },
+  "submarine": {
+   "examples": [
+    "submarine"
+   ],
+   "allowed": [
+    "ocean",
+    "strait",
+    "canal_system"
+   ],
+   "forbidden": [
+    "land"
+   ]
+  },
+  "building": {
+   "examples": [
+    "shipyard_hull"
+   ],
+   "allowed": [
+    "land",
+    "drydock"
+   ],
+   "requires_spec_flag": [
+    "shipbuilding",
+    "drydock",
+    "port_construction"
+   ]
+  }
+ },
+ "waterways": {
+  "ocean": {
+   "nominal_width_km": [
+    40.0,
+    10000.0
+   ],
+   "source": "open sea"
+  },
+  "strait": {
+   "nominal_width_km": [
+    5.0,
+    200.0
+   ],
+   "source": "NE coastline raster"
+  },
+  "canal": {
+   "nominal_width_km": [
+    0.03,
+    0.3
+   ],
+   "source": "NE rivers_lake_centerlines featurecla Canal/River on the Panama-Suez corridors"
+  },
+  "lake_centerline": {
+   "nominal_width_km": [
+    10.0,
+    24.0
+   ],
+   "source": "Gatun / Great Bitter nominal widths"
+  },
+  "river": {
+   "nominal_width_km": [
+    0.05,
+    1.5
+   ],
+   "source": "NE river centerline class"
+  },
+  "small_lake": {
+   "nominal_width_km": [
+    1.0,
+    10.0
+   ],
+   "source": "NE lake centerline class"
+  }
+ },
+ "route_snap": {
+  "sample_km": 2.0,
+  "ocean_tolerance_km": 4.0,
+  "max_land_km": 4.0,
+  "grid_deg": 0.03,
+  "grid_note": "0.03 deg ~ 3.3 km cell; the tolerance is one raster cell + rounding, the request's 2 km is below this raster's resolution",
+  "smooth_passes": 2,
+  "snap_waterways": [
+   "ocean",
+   "strait",
+   "canal",
+   "lake_centerline"
+  ],
+  "snap_waterways_small_craft": [
+   "ocean",
+   "strait",
+   "canal",
+   "lake_centerline",
+   "river",
+   "small_lake"
+  ],
+  "land_penalty": true
+ },
+ "placement": {
+  "center_on_water": true,
+  "max_footprint_land_frac": 0.3,
+  "min_visible_ship_frames": 1,
+  "icon_mode": "water_marker",
+  "water_marker_px": [
+   22.0,
+   34.0
+  ],
+  "channel_resolved_px": 40.0,
+  "max_geo_len_over_channel": 3.0,
+  "wake_only_in_icon_mode_off": true,
+  "class_by_sprite": {
+   "container": "ocean_liner",
+   "tanker": "ocean_liner",
+   "carrier": "ocean_liner",
+   "battleship": "ocean_liner",
+   "submarine": "submarine",
+   "lng": "ocean_liner",
+   "fishing_boat": "small_craft",
+   "galley": "small_craft",
+   "caravel": "small_craft"
+  }
+ },
+ "qc": {
+  "terrain": {
+   "max_land_center_frac": 0.0,
+   "denominator_min": 1
+  },
+  "route_water": {
+   "max_land_km": 2.0,
+   "sample_km": 2.0
+  },
+  "channel": {
+   "denominator_min": 1
+  },
+  "plate": {
+   "max_land_pixel_frac": 0.5
+  },
+  "class": {
+   "denominator_min": 1
+  }
+ },
+ "measured_defects": {
+  "red_sea_asia_center_on_land_frac": 0.0885,
+  "panama_canal_ship_center_on_land_frac": 0.0778,
+  "red_sea_route_land_km": {
+   "asia": 425.5,
+   "cape": 910.2,
+   "panama": 4.0
+  },
+  "sprite_geo_len_km": {
+   "suez_asia": [
+    270.0,
+    315.0
+   ],
+   "panama_canal_ship": [
+    82.4,
+    92.0
+   ]
+  },
+  "source": "flipcut/research/pickle_request_vessel_water.md §2–§4"
+ }
+}

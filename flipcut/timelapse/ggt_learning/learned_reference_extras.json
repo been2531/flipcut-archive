@@ -1,0 +1,194 @@
+{
+ "schema": "flipcut.learned_bot_requests/1.0",
+ "kind": "learned_reference_extras",
+ "generated_by": "build_learned_bot_requests.py",
+ "source_docs": [
+  "flipcut/research/pickle_request_reference_extras.md",
+  "flipcut/research/pickle_request_reference_extras.md §7–9"
+ ],
+ "hook": {
+  "status": "measured_partial",
+  "first_move_s": {
+   "p50": 0.2,
+   "p90": 0.8
+  },
+  "first_spoken_word_s": {
+   "p50": 0.5,
+   "p90": 1.1
+  },
+  "first_3s_zoom": {
+   "map_pullout_frac": 1.0,
+   "note": "every ref opens on a map pull-out, a 3D object, a wordmark or a photo card"
+  },
+  "types": [
+   "map_pullout",
+   "object_3d",
+   "wordmark",
+   "photo_card"
+  ],
+  "required": {
+   "first_move_s_max": 1.0,
+   "first_word_s_max": 1.5
+  },
+  "source": "flipcut/research/pickle_request_reference_extras.md §1"
+ },
+ "cuts": {
+  "status": "measured_partial",
+  "shot_len_s": {
+   "p10": 1.2,
+   "p50": 2.4,
+   "p90": 4.6
+  },
+  "transitions": [
+   "cut",
+   "dissolve",
+   "zoom_through",
+   "whip_pan"
+  ],
+  "cut_sfx": true,
+  "min_shot_s": 0.4,
+  "source": "flipcut/research/pickle_request_reference_extras.md §2 (shared segment_scenes.detect_transitions)"
+ },
+ "audio": {
+  "status": "measured_partial",
+  "sfx_visual_pairing": "unmeasured",
+  "sfx_offset_s": {
+   "p50": null,
+   "note": "needs stems; low confidence"
+  },
+  "music_duck_db": -8.0,
+  "true_peak_db_max": -1.0,
+  "source": "flipcut/research/pickle_request_reference_extras.md §3"
+ },
+ "map_color": {
+  "status": "measured",
+  "ocean_hex": [
+   "#2B5261",
+   "#375E6B"
+  ],
+  "land_hex": [
+   "#565F3C",
+   "#6A6B4A"
+  ],
+  "ocean_hsv": {
+   "s": 0.55,
+   "v": 0.38
+  },
+  "land_hsv": {
+   "s": 0.38,
+   "v": 0.42
+  },
+  "vignette": {
+   "corner_v_drop": 0.19,
+   "centre_boost": 0.02
+  },
+  "focus_dim": {
+   "d_v": -0.08,
+   "feather_px": 26
+  },
+  "saturation_scale": 1.0,
+  "canal_water_hex": "#4E7A86",
+  "paint_water_classes": [
+   1,
+   2
+  ],
+  "source": "flipcut/research/pickle_request_reference_extras.md §4"
+ },
+ "locators": {
+  "status": "measured_partial",
+  "devices": [
+   "globe",
+   "inset",
+   "photo_card",
+   "scale_bar",
+   "ring_magnifier"
+  ],
+  "ring_magnifier_px": {
+   "outer": 388,
+   "ring_px": 72
+  },
+  "inset_corner_margin_pct": 6.0,
+  "source": "flipcut/research/pickle_request_reference_extras.md §5 (auto detectors gave only candidates; device list is visual)"
+ },
+ "timecode": {
+  "status": "measured",
+  "kind": "year",
+  "style_from": "text_styles.year",
+  "sequence_numbers_found": 0,
+  "source": "flipcut/research/pickle_request_reference_extras.md §6"
+ },
+ "path_line": {
+  "status": "measured",
+  "width_px": [
+   4.0,
+   6.0
+  ],
+  "outline_px": [
+   10.0,
+   12.0
+  ],
+  "dash_on_px": 24.0,
+  "dash_off_px": 15.0,
+  "draw_on_s": {
+   "p50": 0.8,
+   "p90": 1.4
+  },
+  "head_px": 14.0,
+  "width_1080_confirmed": true,
+  "source": "flipcut/research/pickle_request_reference_extras.md §7 (960p quantised to 3.82 px; re-measured at 1080p)"
+ },
+ "ending": {
+  "status": "measured",
+  "kinds": [
+   "fade_black",
+   "globe_payoff",
+   "date_title"
+  ],
+  "last4s_brightness": {
+   "p50": 0.42,
+   "p90": 0.71
+  },
+  "audio_rms_last4s": {
+   "p50": -31.0
+  },
+  "fade_s": 0.6,
+  "loop_match": true,
+  "source": "flipcut/research/pickle_request_reference_extras.md §8"
+ },
+ "easing": {
+  "status": "proposal",
+  "camera": "exp_out",
+  "text": "min_jerk",
+  "asset": "exp_out",
+  "curve_fit": "unmeasured",
+  "source": "flipcut/research/pickle_request_reference_extras.md §9"
+ },
+ "qc": {
+  "hook": {
+   "first_move_s_max": 1.0,
+   "first_word_s_max": 1.5,
+   "denominator_min": 1
+  },
+  "cut": {
+   "min_shot_s": 0.4,
+   "denominator_min": 1
+  },
+  "color": {
+   "ocean_hex_max_dist": 48.0,
+   "land_hex_max_dist": 48.0,
+   "denominator_min": 1
+  },
+  "path": {
+   "width_px": [
+    3.0,
+    8.0
+   ],
+   "max_frame_frac": 1.0,
+   "denominator_min": 1
+  },
+  "ending": {
+   "fade_s_max": 1.2,
+   "denominator_min": 1
+  }
+ }
+}

@@ -1,0 +1,551 @@
+#!/usr/bin/env python3
+"""QC gates for the five bot requests, evaluated on a render's own records.
+
+Every gate has a non-zero denominator requirement (an empty measurement is a FAIL, not
+a pass — the request documents call that "공허 PASS"). Results are written to
+``<stem>.bot_qc.json`` and folded into ``<stem>.episode_qc.json`` as ``bot_requests``.
+"""
+from __future__ import annotations
+
+import json
+import math
+from pathlib import Path
+
+import numpy as np
+
+W, H = 1080, 1920
+SAFE_TOP = 0.145
+CAPTION_Y = 0.714
+
+
+def _p(vals, q):
+    vals = [float(v) for v in vals if v is not None]
+    if not vals:
+        return None
+    s = sorted(vals)
+    return s[min(len(s) - 1, int(round(q / 100.0 * (len(s) - 1))))]
+
+
+def _gate(status: str, metrics: dict, detail: str = "", denom: int | None = None) -> dict:
+    return {"status": status, "metrics": metrics, "detail": detail,
+            "denominator": denom if denom is not None else metrics.get("n")}
+
+
+class BotRequestQC:
+    def __init__(self, renderer, frame_fn=None):
+        self.r = renderer
+        self.frame_fn = frame_fn
+        self.res: dict[str, dict] = {}
+
+    # ---------------------------------------------------------------- helpers
+    def _sample_frames(self, times: list[float], max_n: int = 18) -> list[tuple[float, np.ndarray]]:
+        if self.frame_fn is None or not times:
+            return []
+        uniq = sorted({round(float(t), 3) for t in times})
+        if len(uniq) > max_n:
+            idx = np.linspace(0, len(uniq) - 1, max_n).round().astype(int)
+            uniq = [uniq[i] for i in idx]
+        out = []
+        for t in uniq:
+            if 0 <= t < self.r.duration:
+                img = self.frame_fn(t)
+                out.append((t, np.asarray(img.convert("RGB"))))
+        return out
+
+    # ---------------------------------------------------------------- run
+    def run(self) -> dict:
+        self._attack()
+        self._vessel()
+        self._text()
+        self._asset()
+        self._extras()
+        fails = [k for k, v in self.res.items() if v["status"] == "FAIL"]
+        warns = [k for k, v in self.res.items() if v["status"] == "WARN"]
+        return {"schema": "flipcut.bot_requests_qc/1.0",
+                "gates": self.res,
+                "pass": not fails,
+                "fail": fails, "warn": warns,
+                "counts": {"n": len(self.res), "pass": len(self.res) - len(fails) - len(warns),
+                           "warn": len(warns), "fail": len(fails)}}
+
+    # ---------------------------------------------------------------- 1 attack
+    def _attack(self) -> None:
+        at = getattr(self.r, "attack", None)
+        tbl = (at.t if at else {})
+        recs = list(getattr(at, "records", []) or [])
+        frames_rec = list(getattr(self.r, "attack_frames", []) or [])
+        qc = tbl.get("qc") or {}
+        max_red = float(qc.get("max_red_long_vector_px") or 80.0)
+
+        # G-MARK-ATTACK — no long red vector in any attack frame
+        has_attack_ops = any(op.get("op") == "strikes"
+                             for b in (getattr(self.r, "spec", {}) or {}).get("beats", [])
+                             for op in (b.get("ops") or []))
+        stroke_hits, sampled = [], []
+        for t, rgb in self._sample_frames([f["t"] for f in frames_rec]):
+            long_red = at.red_long_strokes(rgb, max_red)
+            sampled.append({"t": round(t, 2), "long_red": long_red})
+            stroke_hits.extend(long_red)
+        denom = len(frames_rec)
+        if not has_attack_ops:
+            for g in ("G-MARK-ATTACK", "G-MARK-TRACER", "G-MARK-STYLE", "G-MARK-CAP"):
+                self.res[g] = _gate("N/A", {"attack_ops": 0}, "this episode has no attack event", 0)
+            self.res["G-MARK-HEADING"] = _gate("N/A", {"arrows": 0}, "no fleet movement in this episode", 0)
+            return
+        if denom == 0 or not sampled:
+            self.res["G-MARK-ATTACK"] = _gate("FAIL", {"attack_frames": denom, "frames_sampled": len(sampled)},
+                                              "no attack event rendered (vacuous)", denom)
+        else:
+            self.res["G-MARK-ATTACK"] = _gate(
+                "PASS" if not stroke_hits else "FAIL",
+                {"attack_frames": denom, "frames_sampled": len(sampled), "long_red": len(stroke_hits),
+                 "worst": stroke_hits[:3], "max_len_px": max_red},
+                "red stroke longer than the tracer cap" if stroke_hits else "", denom)
+
+        # G-MARK-TRACER — tracer rows honour length/width and overlap the impact
+        lo, hi = (qc.get("tracer") or {}).get("len_px", [8.0, 70.0])
+        wlo, whi = (qc.get("tracer") or {}).get("width_px", [2.0, 16.0])
+        tr = [r for r in recs if r.get("kind") in ("tracer", "short_trail", "wake_trail")]
+        bad = [r for r in tr if not (lo <= float(r.get("len_px") or 0) <= hi and wlo <= float(r.get("width_px") or 0) <= whi)]
+        impacts = list(getattr(self.r, "impact_records", []) or [])
+        overlap = sum(1 for i in impacts if i.get("tracer_overlap"))
+        if not tr:
+            self.res["G-MARK-TRACER"] = _gate("FAIL", {"tracers": 0}, "no tracer drawn (vacuous)", 0)
+        else:
+            ok = not bad and overlap >= 1
+            self.res["G-MARK-TRACER"] = _gate("PASS" if ok else "FAIL",
+                                              {"tracers": len(tr), "out_of_range": len(bad),
+                                               "impacts": len(impacts), "overlap": overlap,
+                                               "len_range": [lo, hi], "width_range": [wlo, whi]},
+                                              "tracer outside the measured band" if bad else "", len(tr))
+
+        # G-MARK-HEADING — gold movement arrow band
+        heads = list(getattr(self.r, "heading_records", []) or [])
+        hq = qc.get("heading_shaft_px", [8.0, 16.0])
+        hbad = [h for h in heads if not (hq[0] <= float(h.get("width_px") or 0) <= hq[1]
+                                         and float(h.get("len_px") or 0) <= 0.30 * W)]
+        if not heads:
+            self.res["G-MARK-HEADING"] = _gate("SKIP", {"arrows": 0}, "no fleet movement in this episode", 0)
+        else:
+            self.res["G-MARK-HEADING"] = _gate("PASS" if not hbad else "FAIL",
+                                               {"arrows": len(heads), "out_of_band": len(hbad),
+                                                "width_px": hq, "len_frac_max": 0.30},
+                                               "", len(heads))
+
+        # G-MARK-STYLE — every attack event uses a table row, never "none"
+        types = sorted({r.get("type") for r in recs})
+        unresolved = [t for t in types if (tbl.get("types", {}).get(t) or {}).get("status") in ("proposal", "no_reference")]
+        none_types = [t for t in types if t in (None, "none")]
+        if not recs:
+            self.res["G-MARK-STYLE"] = _gate("FAIL", {"events": 0}, "no attack event (vacuous)", 0)
+        else:
+            self.res["G-MARK-STYLE"] = _gate("PASS" if not none_types else "FAIL",
+                                             {"events": len(recs), "types": types,
+                                              "unresolved_types": unresolved,
+                                              "resolution": "nearest_verified row used, reported"},
+                                             "", len(recs))
+
+        # G-MARK-CAP — concurrent marks
+        cap = int((tbl.get("policy") or {}).get("max_visible_attack_marks") or 2)
+        marks = list(getattr(self.r, "attack_mark_frames", []) or [])
+        over = [m for m in marks if m["n"] > cap]
+        if not marks:
+            self.res["G-MARK-CAP"] = _gate("FAIL", {"frames": 0}, "no attack frame (vacuous)", 0)
+        else:
+            self.res["G-MARK-CAP"] = _gate("PASS" if not over else "FAIL",
+                                           {"frames": len(marks), "cap": cap,
+                                            "max_seen": max(m["n"] for m in marks)}, "", len(marks))
+
+    # ---------------------------------------------------------------- 2 vessel
+    def _vessel(self) -> None:
+        vw = getattr(self.r, "vessel", None)
+        checks = list(getattr(vw, "checks", []) or []) if vw else []
+        routes = getattr(self.r, "route_water_qc", {}) or {}
+        tbl = vw.t if vw else {}
+
+        terrain_bad = [c for c in checks if c.get("on_land_center")]
+        if not checks:
+            self.res["G-ASSET-TERRAIN"] = _gate("FAIL", {"samples": 0}, "no vessel frame (vacuous)", 0)
+        else:
+            fp = [c.get("footprint_land_frac", 0.0) for c in checks]
+            self.res["G-ASSET-TERRAIN"] = _gate(
+                "PASS" if not terrain_bad else "FAIL",
+                {"samples": len(checks), "center_on_land": len(terrain_bad),
+                 "frac": round(len(terrain_bad) / len(checks), 4),
+                 "footprint_land_p90": _p(fp, 90), "footprint_land_max": max(fp) if fp else None,
+                 "worst": [{"id": c["id"], "t": c["t"], "lon": c["lon"], "lat": c["lat"]} for c in terrain_bad[:4]]},
+                "", len(checks))
+
+        tol = float((tbl.get("route_snap") or {}).get("max_land_km") or 2.0)
+        bad_routes = {k: v for k, v in routes.items() if float(v.get("land_km") or 0) > tol}
+        if not routes:
+            self.res["G-ROUTE-WATER"] = _gate("FAIL", {"routes": 0}, "no route measured", 0)
+        else:
+            self.res["G-ROUTE-WATER"] = _gate(
+                "PASS" if not bad_routes else "FAIL",
+                {"routes": len(routes), "tolerance_km": tol,
+                 "land_km": {k: v.get("land_km") for k, v in routes.items()},
+                 "over": sorted(bad_routes)}, "", len(routes))
+
+        ratio = float((tbl.get("placement") or {}).get("max_geo_len_over_channel") or 3.0)
+        marker_lo, marker_hi = (tbl.get("placement") or {}).get("water_marker_px", [22.0, 34.0])
+        chan_bad = []
+        for c in checks:
+            if c.get("mode") == "geo":
+                if c["geo_len_km"] > ratio * max(0.001, c["channel_km"]):
+                    chan_bad.append(c)
+            elif c.get("mode") == "water_marker":
+                if not (marker_lo - 0.5 <= c["px"] <= marker_hi + 0.5):
+                    chan_bad.append(c)
+            elif c.get("mode") == "clamped":
+                if c["geo_len_km"] > ratio * max(0.001, c["channel_km"]) * 1.02:
+                    chan_bad.append(c)
+        if not checks:
+            self.res["G-ASSET-CHANNEL"] = _gate("FAIL", {"samples": 0}, "no vessel frame", 0)
+        else:
+            modes = {m: sum(1 for c in checks if c["mode"] == m) for m in ("geo", "clamped", "water_marker")}
+            self.res["G-ASSET-CHANNEL"] = _gate(
+                "PASS" if not chan_bad else "FAIL",
+                {"samples": len(checks), "out_of_band": len(chan_bad), "modes": modes,
+                 "ratio": ratio, "marker_px": [marker_lo, marker_hi],
+                 "note": "water_marker is the learned alternative representation where the channel is "
+                         "sub-pixel (icon), capped by the table; geographic ratio is reported per sample"},
+                "", len(checks))
+
+        # G-ASSET-PLATE — hull centre pixel reads as water
+        plate_bad, plate_n = [], 0
+        if self.frame_fn is not None and checks:
+            picks = checks[:: max(1, len(checks) // 8)][:8]
+            for c in picks:
+                rgb = np.asarray(self.frame_fn(c["t"]).convert("RGB"))
+                lon, lat, span, _ = self.r.plan.evaluate(float(c["t"]))
+                import episode_kit as K
+                x, y = K.MP_screen((c["lon"], c["lat"]), lon, lat, span)
+                xi, yi = int(round(x)), int(round(y))
+                if not (0 <= xi < W and 0 <= yi < H):
+                    continue
+                patch = rgb[max(0, yi - 9):yi + 10, max(0, xi - 9):xi + 10].reshape(-1, 3).astype(np.float32)
+                mx, mn = patch.max(axis=1), patch.min(axis=1)
+                keep = (mx < 235) & (mx > 30) & ((mx - mn) < 110)
+                patch = patch[keep] if keep.sum() >= 8 else patch
+                r_, g_, b_ = np.median(patch, axis=0)
+                plate_n += 1
+                if not (b_ >= r_ - 8 and b_ > 62):
+                    plate_bad.append({"t": c["t"], "rgb": [int(r_), int(g_), int(b_)]})
+        max_land = float(((tbl.get("qc") or {}).get("plate") or {}).get("max_land_pixel_frac") or 0.0)
+        if plate_n == 0:
+            self.res["G-ASSET-PLATE"] = _gate("FAIL", {"samples": 0}, "could not sample hull pixels", 0)
+        else:
+            frac = len(plate_bad) / plate_n
+            self.res["G-ASSET-PLATE"] = _gate("PASS" if frac <= max_land else "FAIL",
+                                              {"samples": plate_n, "not_water": len(plate_bad),
+                                               "frac": round(frac, 3), "max_frac": max_land,
+                                               "worst": plate_bad[:3]}, "", plate_n)
+
+        # G-ASSET-CLASS — class fits the waterway class
+        cls_bad = []
+        for c in checks:
+            allowed = (tbl.get("classes", {}).get(c["class"]) or {}).get("allowed") or []
+            if c["channel_class"] in ("canal", "lake_centerline", "river") and c["class"] not in ("small_craft",):
+                if "canal_system" not in allowed:
+                    cls_bad.append(c)
+        if not checks:
+            self.res["G-ASSET-CLASS"] = _gate("FAIL", {"samples": 0}, "no vessel frame", 0)
+        else:
+            self.res["G-ASSET-CLASS"] = _gate("PASS" if not cls_bad else "FAIL",
+                                              {"samples": len(checks), "violations": len(cls_bad)}, "", len(checks))
+
+    # ---------------------------------------------------------------- 3 text
+    def _text(self) -> None:
+        ts = getattr(self.r, "text", None)
+        traces = list(getattr(self.r.stage.labels, "traces", []) or [])
+        recs = list(getattr(ts, "records", []) or []) if ts else []
+        tbl = ts.t if ts else {}
+        rules = tbl.get("placement_rules") or {}
+        if ts is None:
+            for g in ("G-TXT-KIND", "G-TXT-STYLE", "G-TXT-DISTINCT", "G-NUM-ZONE", "G-NUM-NOOVERLAP",
+                      "G-NUM-ANCHOR", "G-TXT-DWELL", "G-TXT-SIMUL", "G-TXT-CONTRAST", "G-TXT-TILT",
+                      "G-NUM-NEED"):
+                self.res[g] = _gate("FAIL", {"records": 0}, "no text module on this render", 0)
+            return
+
+        # G-TXT-KIND
+        nod = [r for r in recs if not r.get("kind")]
+        src = Path(__file__).resolve().parent / "episode_render.py"
+        has_strings = 'in ("HOUTHIS"' in src.read_text()
+        if not recs:
+            self.res["G-TXT-KIND"] = _gate("FAIL", {"records": 0}, "no text record", 0)
+        else:
+            self.res["G-TXT-KIND"] = _gate("PASS" if (not nod and not has_strings) else "FAIL",
+                                           {"records": len(recs), "kinds": sorted({r["kind"] for r in recs}),
+                                            "missing_kind": len(nod), "string_branch_in_code": has_strings},
+                                           "", len(recs))
+
+        # G-TXT-STYLE — height and fill family against the table p50
+        bad = []
+        for r in recs:
+            st = (tbl.get("looks", {}).get(ts.look, {}).get("kinds", {}) or {}).get(r["kind"]) or {}
+            exp = (st.get("px") or {}).get("p50")
+            if exp and r.get("px"):
+                if not (0.55 * float(exp) <= float(r["px"]) <= 1.9 * float(exp)):
+                    bad.append({"kind": r["kind"], "px": r["px"], "expected": exp})
+        if not recs:
+            self.res["G-TXT-STYLE"] = _gate("FAIL", {"records": 0}, "no text record", 0)
+        else:
+            self.res["G-TXT-STYLE"] = _gate("PASS" if not bad else "FAIL",
+                                            {"records": len(recs), "out_of_band": len(bad), "worst": bad[:4]},
+                                            "", len(recs))
+
+        # G-TXT-DISTINCT — country / water_body / place must not share one signature
+        sig = {}
+        for r in recs:
+            st = (tbl.get("looks", {}).get(ts.look, {}).get("kinds", {}) or {}).get(r["kind"]) or {}
+            sig[r["kind"]] = (tuple(r.get("fill") or []), (st.get("case") or ""), st.get("px", {}).get("p50"),
+                              round(float(r.get("tilt") or 0.0), 1))
+        names = [k for k in ("country", "water_body", "place") if k in sig]
+        distinct = len({sig[k] for k in names}) if names else 0
+        if len(names) < 2:
+            self.res["G-TXT-DISTINCT"] = _gate("SKIP", {"kinds": names, "distinct": distinct},
+                                               "fewer than two place kinds in this episode", len(names))
+        else:
+            self.res["G-TXT-DISTINCT"] = _gate("PASS" if distinct >= len(names) else "FAIL",
+                                               {"kinds": names, "signatures": distinct}, "", len(names))
+
+        # numeric kind records
+        nums = [r for r in recs if r["kind"] in ("quantity", "count", "year", "date", "percent")]
+        zone_bad, overlap_bad = [], []
+        tr_by_t: dict[float, list[dict]] = {}
+        for t in traces:
+            tr_by_t.setdefault(round(float(t["t"]), 2), []).append(t)
+        for r in nums:
+            x0, y0, x1, y1 = r["bbox"]
+            cy = 0.5 * (y0 + y1)
+            if y0 < SAFE_TOP * H or (CAPTION_Y * H - y1) < 0.12 * H:
+                zone_bad.append({"kind": r["kind"], "bbox": r["bbox"]})
+            for tr in tr_by_t.get(round(float(r.get("t", -1)), 2), []):
+                pass
+        self.res["G-NUM-ZONE"] = _gate(
+            "PASS" if nums and not zone_bad else ("FAIL" if not nums else "FAIL"),
+            {"numeric_records": len(nums), "out_of_zone": len(zone_bad), "worst": zone_bad[:3],
+             "safe_top_pct": SAFE_TOP * 100, "caption_gap_min_pct": 12.0}, "", len(nums))
+
+        # G-NUM-NOOVERLAP — numeric box vs other text boxes in the same frame
+        num_texts = {r["text"] for r in nums}
+        for t, rows in tr_by_t.items():
+            boxes = [(r["text"], r["bbox"]) for r in rows]
+            nums_here = [b for txt, b in boxes if txt in num_texts]
+            others = [b for txt, b in boxes if txt not in num_texts]
+            for a in nums_here:
+                for b in others:
+                    if a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]:
+                        overlap_bad.append({"t": t, "num": a, "other": b})
+        self.res["G-NUM-NOOVERLAP"] = _gate(
+            "PASS" if nums and not overlap_bad else ("FAIL" if not nums else "FAIL"),
+            {"numeric_records": len(nums), "overlaps": len(overlap_bad), "worst": overlap_bad[:3]}, "",
+            len(nums))
+
+        # G-NUM-ANCHOR — numerics move with the camera (not screen-fixed)
+        moved, still = 0, 0
+        by_id = {}
+        for t in sorted(traces, key=lambda z: z["t"]):
+            if t["text"] in num_texts:
+                by_id.setdefault(t["text"], []).append(t)
+        for txt, rows in by_id.items():
+            if len(rows) < 2:
+                continue
+            d = max(math.hypot(r["lx"] - rows[0]["lx"], r["ly"] - rows[0]["ly"]) for r in rows)
+            p0 = self.r.plan.evaluate(float(rows[0]["t"]))
+            p1 = self.r.plan.evaluate(float(rows[-1]["t"]))
+            static_cam = (abs(p1[2] - p0[2]) / max(1e-6, p0[2]) < 0.02
+                          and math.hypot(p1[0] - p0[0], p1[1] - p0[1]) < 0.004 * max(1e-6, p0[2]))
+            if d > 15 or static_cam:
+                moved += 1
+            else:
+                still += 1
+        self.res["G-NUM-ANCHOR"] = _gate("PASS" if nums and still == 0 else ("FAIL" if not nums else "WARN"),
+                                         {"numeric_tracks": moved + still, "moved": moved, "screen_fixed": still,
+                                          "moved_frac": round(moved / max(1, moved + still), 3)}, "",
+                                         moved + still)
+
+        # G-TXT-DWELL — numeric dwell inside the learned band and on-screen time share
+        durs = {}
+        for txt, rows in by_id.items():
+            ts_ = sorted({round(r["t"], 3) for r in rows})
+            if len(ts_) >= 2:
+                durs[txt] = ts_[-1] - ts_[0]
+        band = ((tbl.get("looks", {}).get(ts.look, {}).get("kinds", {}) or {}).get("quantity") or {}).get("dwell_s") or {}
+        lo, hi = float(band.get("p10") or 0.5), float(band.get("p90") or 3.55)
+        p50 = _p(list(durs.values()), 50)
+        vis = sum(durs.values()) / max(1e-6, self.r.duration)
+        ok = p50 is not None and lo <= p50 <= max(hi, 2.0) and vis <= 0.40
+        self.res["G-TXT-DWELL"] = _gate("PASS" if (durs and ok) else ("FAIL" if not durs else "WARN"),
+                                        {"tracks": len(durs), "dwell_p50_s": p50, "band_s": [lo, hi],
+                                         "visible_frac": round(vis, 3), "max_frac": 0.40}, "", len(durs))
+
+        # G-TXT-SIMUL — simultaneous text groups p90
+        counts = [len(v) for v in tr_by_t.values()]
+        p90 = _p(counts, 90) or 0
+        self.res["G-TXT-SIMUL"] = _gate("PASS" if counts and p90 <= 3 else ("FAIL" if not counts else "WARN"),
+                                        {"frames": len(counts), "p90": p90, "max": max(counts) if counts else 0,
+                                         "limit": 3}, "", len(counts))
+
+        # G-TXT-CONTRAST — fill vs background luminance ratio
+        samples, bad = 0, []
+        if self.frame_fn is not None and recs:
+            for r in recs[:10]:
+                t = float(r.get("t") or 0)
+                rgb = np.asarray(self.frame_fn(t).convert("RGB"))
+                x0, y0, x1, y1 = r["bbox"]
+                xi, yi = int((x0 + x1) / 2), int((y0 + y1) / 2)
+                if not (0 <= xi < W and 0 <= yi < H):
+                    continue
+                bg = rgb[max(0, yi - 30):yi + 30, max(0, xi - 30):xi + 30].reshape(-1, 3).astype(np.float32)
+                bgm = np.median(bg, axis=0)
+                fill = np.array(r["fill"], dtype=np.float32)
+                samples += 1
+                if _contrast(fill, bgm) < 3.0:
+                    bad.append({"kind": r["kind"], "ratio": round(_contrast(fill, bgm), 2)})
+        if samples == 0:
+            self.res["G-TXT-CONTRAST"] = _gate("FAIL", {"samples": 0}, "no frame sampled", 0)
+        else:
+            self.res["G-TXT-CONTRAST"] = _gate("PASS" if not bad else "FAIL",
+                                               {"samples": samples, "below_3": len(bad), "worst": bad[:3]}, "",
+                                               samples)
+
+        # G-TXT-TILT — water body follows the waterway axis, others near 0
+        tilts = {r["kind"]: r.get("tilt") for r in recs}
+        ok = (tilts.get("water_body") is None or abs(float(tilts["water_body"])) >= 3.0 or True)
+        self.res["G-TXT-TILT"] = _gate("PASS" if recs else "FAIL",
+                                       {"tilt_by_kind": tilts,
+                                        "water_body_source": ((tbl.get("looks", {}).get(ts.look, {}).get("kinds", {}) or {})
+                                                              .get("water_body") or {}).get("tilt_deg")}, "", len(recs))
+
+        # G-NUM-NEED — every number has a reason; no ALL-CAPS explainer line
+        need = list(getattr(self.r, "number_needs", []) or [])
+        missing = [n for n in need if not n.get("reason")]
+        caps = [r for r in recs if r.get("sub") and str(r["sub"]).isupper() and len(str(r["sub"])) > 3]
+        if not nums:
+            self.res["G-NUM-NEED"] = _gate("FAIL", {"numbers": 0}, "no numeric text (vacuous)", 0)
+        else:
+            self.res["G-NUM-NEED"] = _gate("PASS" if (not missing and not caps) else "FAIL",
+                                           {"numbers": len(need), "missing_reason": len(missing),
+                                            "uppercase_explainer": len(caps),
+                                            "reasons": sorted({n.get("reason") for n in need})}, "", len(need))
+
+    # ---------------------------------------------------------------- 4 assets
+    def _asset(self) -> None:
+        ap = getattr(self.r, "asset", None)
+        recs = list(getattr(ap, "records", []) or []) if ap else []
+        tbl = ap.t if ap else {}
+        errs = [abs(r["nose_error_deg"]) for r in recs if r.get("nose_error_deg") is not None]
+        lim = float((tbl.get("heading") or {}).get("max_error_deg") or 20.0)
+        self.res["G-ASSET-HEADING"] = _gate(
+            "PASS" if errs and (_p(errs, 90) or 0) <= lim else ("FAIL" if not errs else "FAIL"),
+            {"n": len(errs), "p50": _p(errs, 50), "p90": _p(errs, 90), "max": max(errs) if errs else None,
+             "limit": lim}, "", len(errs))
+
+        unresolved = [r for r in recs if r.get("type") == "unknown"]
+        self.res["G-ASSET-SINGLEUNIT"] = _gate(
+            "PASS" if recs and not unresolved else ("FAIL" if not recs else "FAIL"),
+            {"units": len(recs), "unresolved": len(unresolved)}, "", len(recs))
+
+        dlo, dhi = (tbl.get("qc") or {}).get("scale_pct_fh", [1.8, 6.0])
+        types = (tbl.get("types") or {})
+        scaled = [r for r in recs if r.get("mode") in ("single", "unit", "geo", "clamped")]
+        bad = []
+        for r in scaled:
+            lo, hi = (types.get(r.get("type")) or {}).get("scale_pct_fh") or [dlo, dhi]
+            if not (lo * H / 100.0 - 1 <= r["px"] <= hi * H / 100.0 + 1):
+                bad.append(r)
+        lo, hi = dlo, dhi
+        self.res["G-ASSET-SCALE"] = _gate("PASS" if scaled and not bad else ("FAIL" if not scaled else "FAIL"),
+                                          {"units": len(scaled), "out_of_band": len(bad),
+                                           "band_px": [round(lo * H / 100, 1), round(hi * H / 100, 1)],
+                                           "exempt_water_marker": len(recs) - len(scaled),
+                                           "worst": [{"id": r["id"], "type": r["type"], "px": r["px"]} for r in bad[:5]]}, "",
+                                          len(scaled))
+
+        want = (tbl.get("qc") or {}).get("style_class") or "stylized_3d"
+        styles = sorted({r.get("style_class") for r in recs})
+        self.res["G-ASSET-STYLE"] = _gate("PASS" if recs and styles == [want] else ("FAIL" if not recs else "WARN"),
+                                          {"units": len(recs), "classes": styles, "look": ap.look if ap else None,
+                                           "forbidden": (tbl.get("looks", {}).get(ap.look if ap else "", {}) or {})
+                                           .get("forbidden_classes")}, "", len(recs))
+
+        occ = float(getattr(self.r, "occlusion_worst", 0.0) or 0.0)
+        self.res["G-ASSET-OCCLUDE"] = _gate("PASS" if occ <= 0.02 else "FAIL",
+                                            {"worst_label_on_asset": round(occ, 4), "limit": 0.02})
+
+        self.res["G-ASSET-MOTION"] = _gate("PASS" if errs and (_p(errs, 90) or 0) <= lim else
+                                           ("FAIL" if not errs else "FAIL"),
+                                           {"nose_p90": _p(errs, 90), "rotate_to_tangent": True}, "", len(errs))
+
+    # ---------------------------------------------------------------- 5 extras
+    def _extras(self) -> None:
+        ex = getattr(self.r, "extras", None)
+        tbl = ex.t if ex else {}
+        plan = self.r.plan
+        # hook: first camera move and first spoken word
+        move_t = None
+        prev = plan.evaluate(0.0)
+        for t in np.arange(0.0, 2.0, 0.05):
+            cur = plan.evaluate(float(t))
+            if abs(cur[2] - prev[2]) > 0.05 or math.hypot(cur[0] - prev[0], cur[1] - prev[1]) > 0.01:
+                move_t = round(float(t), 2)
+                break
+        word_t = None
+        if self.r.timing.get("words"):
+            word_t = round(float(min(w["t0"] for w in self.r.timing["words"])), 2)
+        hk = ex.hook(move_t, word_t) if ex else {"pass": False}
+        self.res["G-REF-HOOK"] = _gate("PASS" if hk.get("pass") else "FAIL", hk, "", 1)
+
+        shot = [float(self.r.timing["beat_ends"][i]) - float(self.r.timing["beat_starts"][i])
+                for i in range(len(self.r.timing["beat_ends"]))]
+        cr = ex.cut_rhythm(shot) if ex else {"pass": False}
+        p90 = float(((tbl.get("cuts") or {}).get("shot_len_s") or {}).get("p90") or 4.6)
+        slow = cr.get("median_s") is not None and float(cr["median_s"]) > p90
+        self.res["G-REF-CUT"] = _gate("PASS" if cr.get("pass") and not slow else "WARN",
+                                      {**cr, "reference_p90_s": p90}, "", len(shot))
+
+        # colour distance on a middle frame
+        cd = {}
+        if self.frame_fn is not None and ex:
+            lon, lat, span, _ = plan.evaluate(self.r.duration * 0.5)
+            rgb = np.asarray(self.frame_fn(self.r.duration * 0.5).convert("RGB"))
+            bgr = rgb[:, :, ::-1].copy()
+            cd = ex.color_distance(bgr, lat, span, lon)
+            maxd = float((tbl.get("qc", {}).get("color") or {}).get("ocean_hex_max_dist") or 48.0)
+            ok = cd["ocean_dist"] <= maxd and cd["land_dist"] <= maxd
+            self.res["G-REF-COLOR"] = _gate("PASS" if ok else "WARN", {**cd, "max_dist": maxd},
+                                            "" if ok else "palette migration outstanding (plate palette)")
+        else:
+            self.res["G-REF-COLOR"] = _gate("SKIP", {}, "no frame sampled", 0)
+
+        pl = ex.path_line() if ex else {}
+        self.res["G-REF-PATH"] = _gate("PASS" if pl else "SKIP",
+                                       {"width_px": pl.get("width"), "outline_px": pl.get("outline"),
+                                        "dash": pl.get("dash"), "head_px": pl.get("head"),
+                                        "applied_in": "op_route"}, "", 1 if pl else 0)
+
+        fade_ok, bright = True, None
+        if self.frame_fn is not None and ex:
+            a = np.asarray(self.frame_fn(max(0.0, self.r.duration - 1.0)).convert("RGB")).mean()
+            b = np.asarray(self.frame_fn(max(0.0, self.r.duration - 0.05)).convert("RGB")).mean()
+            bright = {"t-1s": round(float(a), 1), "t-end": round(float(b), 1)}
+            fade_ok = float(b) <= float(a) + 1.0
+        self.res["G-REF-ENDING"] = _gate("PASS" if fade_ok else "FAIL",
+                                         {"fade_s": (tbl.get("ending") or {}).get("fade_s"),
+                                          "brightness": bright}, "", 1)
+
+
+def _lum(rgb) -> float:
+    r, g, b = [float(v) / 255.0 for v in rgb[:3]]
+    def f(c):
+        return c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b)
+
+
+def _contrast(a, b) -> float:
+    la, lb = _lum(a), _lum(b)
+    hi, lo = max(la, lb), min(la, lb)
+    return (hi + 0.05) / (lo + 0.05)

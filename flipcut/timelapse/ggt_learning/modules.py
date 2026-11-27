@@ -371,6 +371,9 @@ class LabelSmoother:
             rid = req["id"]
             live.add(rid)
             tw, th = LL.text_size(req["text"], req["font"])
+            # A two-line numeric block is taller than its primary line; reserve the drawn
+            # height so the label layout cannot put another label inside it.
+            th = max(th, float(req.get("block_h") or 0.0))
             pref = (float(req.get("pref_dx") or 0), float(req.get("pref_dy") or 0))
             tr = self.tracks.get(rid)
             if tr is None:
@@ -393,7 +396,57 @@ class LabelSmoother:
                                       tw, th, kind=req.get("kind") or "place"))
             ids.append(rid)
         self.reset_unused(live)
+        # Numbers and labels are laid out around each other *before* placement: a value
+        # never starts under a place name (the reference's "30% OF CONTAINER TRAFFIC" over
+        # "RED SEA" defect). Preferred boxes are enough to decide the side.
+        num_i0 = [i for i, sp in enumerate(specs) if sp.kind == "number"]
+        lab_i0 = [i for i, sp in enumerate(specs) if sp.kind != "number"]
+        for i in num_i0:
+            sp = specs[i]
+            box = LL._box_at(sp, int(round(sp.anchor_x)), int(round(sp.anchor_y)))
+            for j in lab_i0:
+                lb = LL._box_at(specs[j], int(round(specs[j].anchor_x)), int(round(specs[j].anchor_y)))
+                if LL.iou_area(box, lb) <= 0:
+                    continue
+                go_up = box[1] > 0.22 * 1920
+                sp.anchor_y += (lb[3] - box[1] + 16) if go_up else -(box[3] - lb[1] + 16)
+                box = LL._box_at(sp, int(round(sp.anchor_x)), int(round(sp.anchor_y)))
         placed = LL.place_all(specs, asset_boxes) if specs else []
+        # A numeric box never sits under a place label: shift the number away (up first,
+        # then down) and re-place it around the labels already on screen.
+        num_i = [i for i, sp in enumerate(specs) if sp.kind == "number"]
+        lab_boxes = [placed[i].bbox for i, sp in enumerate(specs) if sp.kind != "number"]
+        if num_i and lab_boxes:
+            for i in num_i:
+                for _ in range(3):
+                    box = placed[i].bbox
+                    hit = [b for b in lab_boxes if LL.iou_area(box, b) > 0]
+                    if not hit:
+                        break
+                    hb = hit[0]
+                    go_up = box[1] > 0.22 * 1920
+                    delta = (hb[3] - box[1] + 12) if go_up else -(box[3] - hb[1] + 12)
+                    specs[i].anchor_y += delta
+                    try:
+                        placed[i] = LL.place_one(specs[i], list(asset_boxes or []) + lab_boxes)
+                    except Exception:
+                        break
+            # Still overlapping (a big number and a label can leave no free band): move the
+            # label away instead, by the remaining overlap plus a margin.
+            for i in num_i:
+                box = placed[i].bbox
+                for j, sp in enumerate(specs):
+                    if sp.kind == "number" or placed[j] is None:
+                        continue
+                    if LL.iou_area(box, placed[j].bbox) <= 0:
+                        continue
+                    ov = placed[j].bbox
+                    up = ov[1] > box[1]
+                    specs[j].anchor_y += (box[3] - ov[1] + 14) if up else -(ov[3] - box[1] + 14)
+                    try:
+                        placed[j] = LL.place_one(specs[j], list(asset_boxes or []) + [placed[i].bbox])
+                    except Exception:
+                        pass
 
         out = []
         reserved = list(asset_boxes or [])
@@ -402,6 +455,12 @@ class LabelSmoother:
             ax, ay = float(req["ax"]), float(req["ay"])
             follow = bool(req.get("follow", True))
             proposed_off = (pl.x - ax, pl.y - ay)
+            if abs(tt - tr.appear_t0) < 1e-6 and on_screen(ax, ay):
+                # On the appearance frame the placed position wins (it already avoids the
+                # boxes this frame saw); later frames ease from here. An off-screen anchor
+                # keeps its preferred offset so the safe-band clamp is never chased.
+                tr.offset = proposed_off
+                tr.from_off = tr.to_off = proposed_off
             cur = tr.offset
             jump = math.hypot(proposed_off[0] - cur[0], proposed_off[1] - cur[1])
             # Only hop for a real on-screen collision. Never chase place_all's
@@ -625,13 +684,18 @@ class Tu95Motion:
 
     def composite(self, ov: Image.Image, im: Image.Image, pose: FlightPose,
                   length_px: float, tokens: dict | None = None,
-                  alpha: float = 1.0) -> tuple[int, int, int, int]:
-        """Resize, rotate to heading, draw height shadow, paste."""
+                  alpha: float = 1.0, nose_deg: float = 0.0) -> tuple[int, int, int, int]:
+        """Resize, rotate to heading, draw height shadow, paste.
+
+        ``nose_deg`` is the sprite's native nose direction (PIL CCW from +X, y-up).
+        Supplying it makes a missile whose PNG points left fly nose-first instead of
+        keeping the baked orientation.
+        """
         tokens = tokens or self.tokens
         length_px = max(8.0, float(length_px) * float(pose.scale))
         h = max(6.0, length_px * (im.height / max(1, im.width)))
         spr = im.resize((int(round(length_px)), int(round(h))), Image.Resampling.LANCZOS)
-        deg = -math.degrees(pose.angle) + pose.bank_deg * 0.25
+        deg = -math.degrees(pose.angle) - float(nose_deg) + pose.bank_deg * 0.25
         rot = spr.rotate(deg, expand=True, resample=Image.Resampling.BICUBIC)
         if alpha < 1.0:
             a = rot.getchannel("A").point(lambda v, al=alpha: int(v * al))

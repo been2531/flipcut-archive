@@ -41,7 +41,7 @@ def video_path(vid: str) -> Path:
 
 
 def frame(vid: str, t: float) -> np.ndarray:
-    cmd = ["ffmpeg", "-v", "error", "-ss", f"{t:.3f}", "-i", str(video_path(vid)), "-frames:v", "1", "-vf", f"scale={W}:{H}",
+    cmd = [GE.ffmpeg(), "-v", "error", "-ss", f"{t:.3f}", "-i", str(video_path(vid)), "-frames:v", "1", "-vf", f"scale={W}:{H}",
            "-f", "image2pipe", "-vcodec", "png", "-"]
     b = subprocess.run(cmd, capture_output=True).stdout
     return cv2.imdecode(np.frombuffer(b, np.uint8), cv2.IMREAD_COLOR)

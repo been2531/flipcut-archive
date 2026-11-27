@@ -1,0 +1,498 @@
+{
+ "schema": "flipcut.learned_bot_requests/1.0",
+ "kind": "learned_attack_effects",
+ "generated_by": "build_learned_bot_requests.py",
+ "source_docs": [
+  "flipcut/research/pickle_request_asset_marking.md",
+  "flipcut/research/pickle_request_vessel_water.md"
+ ],
+ "policy": {
+  "long_range_red_vector": false,
+  "max_visible_attack_marks": 2,
+  "heading_equals_velocity": true,
+  "heading_arrow_separate_from_attack": true,
+  "forbidden": [
+   "origin_to_target_long_vector",
+   "baked_multi_unit_pack"
+  ],
+  "unresolved_type_fallback": "nearest_verified",
+  "unresolved_must_be_reported": true
+ },
+ "types": {
+  "fighter": {
+   "status": "measured",
+   "channels": [
+    "ggt"
+   ],
+   "view_note": "individual aircraft, varied noses, tracers ahead of the nose",
+   "effects": [
+    {
+     "kind": "tracer",
+     "len_px": {
+      "min": 8.0,
+      "p25": 10.0,
+      "p50": 13.4,
+      "p75": 18.6,
+      "p90": 32.3,
+      "max": 57.0
+     },
+     "width_px": {
+      "min": 1.8,
+      "p25": 3.0,
+      "p50": 4.1,
+      "p75": 5.9,
+      "p90": 7.8,
+      "max": 15.1
+     },
+     "tip_hex": "#FFF7DB",
+     "body_rgb": [
+      187,
+      192,
+      153
+     ],
+     "dashes_per_burst": [
+      2,
+      4
+     ],
+     "burst_s": 2.3,
+     "muzzle_offset_px": [
+      6,
+      18
+     ],
+     "heading": "attacker_to_target_short",
+     "crosses_map": false
+    }
+   ],
+   "impact": {
+    "kind": "flash_then_explosion",
+    "start_lag_s": 0.0,
+    "overlap_with_tracer": true,
+    "flash_s": 2.3,
+    "explosion_growth": "12.6s 664px -> 13.5s 1331px -> 14.7s 188px"
+   },
+   "examples": [
+    "ggt RFJhzBwVFSs t=13.0s",
+    "ggt RFJhzBwVFSs t=13.4s",
+    "ggt RFJhzBwVFSs t=26.4s"
+   ],
+   "source": "flipcut/research/pickle_request_asset_marking.md §2.1"
+  },
+  "bomber": {
+   "status": "measured_partial",
+   "channels": [
+    "ggt",
+    "coggnize"
+   ],
+   "effects": [
+    {
+     "kind": "impact_flash",
+     "len_px": null,
+     "width_px": null,
+     "tip_hex": "#FFF3D0",
+     "body_rgb": [
+      255,
+      240,
+      200
+     ],
+     "flash_s": 1.4,
+     "muzzle_offset_px": null,
+     "heading": "none",
+     "crosses_map": false
+    }
+   ],
+   "impact": {
+    "kind": "explosion",
+    "start_lag_s": 0.0,
+    "overlap_with_tracer": true,
+    "flash_s": 1.4,
+    "note": "no tracer; bomb released off-screen, flash on target"
+   },
+   "examples": [
+    "ggt RFJhzBwVFSs t=54.5–56s (Hiroshima flash)",
+    "coggnize LCHCTQCA7YY t=28.3–29.7s (peak flash 1.4s)"
+   ],
+   "source": "flipcut/research/pickle_request_asset_marking.md §2.3"
+  },
+  "cruise_missile": {
+   "status": "proposal",
+   "channels": [],
+   "nearest_verified": "fighter",
+   "effects": [
+    {
+     "kind": "short_trail",
+     "len_px": {
+      "min": 18.0,
+      "p50": 34.0,
+      "max": 70.0
+     },
+     "width_px": {
+      "min": 2.0,
+      "p50": 3.0,
+      "max": 4.0
+     },
+     "tip_hex": "#FFECC0",
+     "body_rgb": [
+      230,
+      220,
+      190
+     ],
+     "dashes_per_burst": [
+      2,
+      3
+     ],
+     "burst_s": 1.2,
+     "muzzle_offset_px": [
+      10,
+      26
+     ],
+     "heading": "attacker_to_target_short",
+     "crosses_map": false
+    }
+   ],
+   "impact": {
+    "kind": "explosion",
+    "start_lag_s": 0.0,
+    "overlap_with_tracer": true,
+    "flash_s": 0.6
+   },
+   "examples": [],
+   "source": "flipcut/research/pickle_request_asset_marking.md §2.4/§4 — no modern missile in the allowed references"
+  },
+  "ballistic_missile": {
+   "status": "proposal",
+   "channels": [],
+   "nearest_verified": "fighter",
+   "effects": [
+    {
+     "kind": "short_trail",
+     "len_px": {
+      "min": 24.0,
+      "p50": 48.0,
+      "max": 90.0
+     },
+     "width_px": {
+      "min": 2.0,
+      "p50": 3.5,
+      "max": 5.0
+     },
+     "tip_hex": "#FFE9B8",
+     "body_rgb": [
+      220,
+      214,
+      196
+     ],
+     "dashes_per_burst": [
+      1,
+      2
+     ],
+     "burst_s": 1.0,
+     "muzzle_offset_px": [
+      10,
+      30
+     ],
+     "heading": "attacker_to_target_short",
+     "crosses_map": false
+    }
+   ],
+   "impact": {
+    "kind": "explosion",
+    "start_lag_s": 0.0,
+    "overlap_with_tracer": true,
+    "flash_s": 0.8
+   },
+   "examples": [],
+   "source": "flipcut/research/pickle_request_asset_marking.md §2.4/§4 — no ballistic missile in the allowed references"
+  },
+  "drone": {
+   "status": "proposal",
+   "channels": [],
+   "nearest_verified": "fighter",
+   "effects": [
+    {
+     "kind": "short_trail",
+     "len_px": {
+      "min": 14.0,
+      "p50": 26.0,
+      "max": 52.0
+     },
+     "width_px": {
+      "min": 2.0,
+      "p50": 3.0,
+      "max": 4.0
+     },
+     "tip_hex": "#FFECC0",
+     "body_rgb": [
+      225,
+      218,
+      195
+     ],
+     "dashes_per_burst": [
+      2,
+      3
+     ],
+     "burst_s": 1.0,
+     "muzzle_offset_px": [
+      8,
+      20
+     ],
+     "heading": "attacker_to_target_short",
+     "crosses_map": false
+    }
+   ],
+   "impact": {
+    "kind": "explosion",
+    "start_lag_s": 0.0,
+    "overlap_with_tracer": true,
+    "flash_s": 0.5
+   },
+   "examples": [],
+   "source": "flipcut/research/pickle_request_asset_marking.md §2.4/§4 — no FPV drone in the allowed references"
+  },
+  "naval_gun": {
+   "status": "proposal",
+   "channels": [],
+   "nearest_verified": "fighter",
+   "effects": [
+    {
+     "kind": "tracer",
+     "len_px": {
+      "min": 8.0,
+      "p50": 15.0,
+      "max": 40.0
+     },
+     "width_px": {
+      "min": 2.0,
+      "p50": 4.0,
+      "max": 8.0
+     },
+     "tip_hex": "#FFF7DB",
+     "body_rgb": [
+      190,
+      190,
+      150
+     ],
+     "dashes_per_burst": [
+      2,
+      3
+     ],
+     "burst_s": 1.4,
+     "muzzle_offset_px": [
+      8,
+      24
+     ],
+     "heading": "attacker_to_target_short",
+     "crosses_map": false
+    }
+   ],
+   "impact": {
+    "kind": "explosion",
+    "start_lag_s": 0.0,
+    "overlap_with_tracer": true,
+    "flash_s": 0.6
+   },
+   "examples": [],
+   "source": "flipcut/research/pickle_request_asset_marking.md §2.4"
+  },
+  "artillery": {
+   "status": "no_reference",
+   "channels": [],
+   "nearest_verified": "bomber",
+   "effects": [
+    {
+     "kind": "impact_flash",
+     "len_px": null,
+     "width_px": null,
+     "tip_hex": "#FFE9B8",
+     "body_rgb": [
+      235,
+      220,
+      190
+     ],
+     "flash_s": 0.5,
+     "muzzle_offset_px": null,
+     "heading": "none",
+     "crosses_map": false
+    }
+   ],
+   "impact": {
+    "kind": "explosion",
+    "start_lag_s": 0.0,
+    "overlap_with_tracer": false,
+    "flash_s": 0.5
+   },
+   "examples": [],
+   "source": "flipcut/research/pickle_request_asset_marking.md §2.4 (no ground artillery in allowed refs)"
+  },
+  "tank": {
+   "status": "no_reference",
+   "channels": [],
+   "nearest_verified": "bomber",
+   "effects": [
+    {
+     "kind": "muzzle_flash",
+     "len_px": null,
+     "width_px": null,
+     "tip_hex": "#FFE9B8",
+     "body_rgb": [
+      235,
+      220,
+      190
+     ],
+     "flash_s": 0.2,
+     "muzzle_offset_px": null,
+     "heading": "turret_axis",
+     "crosses_map": false
+    }
+   ],
+   "impact": {
+    "kind": "explosion",
+    "start_lag_s": 0.0,
+    "overlap_with_tracer": false,
+    "flash_s": 0.4
+   },
+   "examples": [],
+   "source": "flipcut/research/pickle_request_asset_marking.md §2.4"
+  },
+  "submarine_torpedo": {
+   "status": "no_reference",
+   "channels": [],
+   "nearest_verified": "fighter",
+   "effects": [
+    {
+     "kind": "wake_trail",
+     "len_px": {
+      "min": 20.0,
+      "p50": 40.0,
+      "max": 90.0
+     },
+     "width_px": {
+      "min": 2.0,
+      "p50": 3.0,
+      "max": 5.0
+     },
+     "tip_hex": "#EAF6FF",
+     "body_rgb": [
+      220,
+      236,
+      244
+     ],
+     "dashes_per_burst": [
+      0,
+      0
+     ],
+     "burst_s": 2.0,
+     "muzzle_offset_px": [
+      4,
+      12
+     ],
+     "heading": "attacker_to_target_short",
+     "crosses_map": false
+    }
+   ],
+   "impact": {
+    "kind": "explosion",
+    "start_lag_s": 0.0,
+    "overlap_with_tracer": true,
+    "flash_s": 0.7
+   },
+   "examples": [],
+   "source": "flipcut/research/pickle_request_asset_marking.md §2.4"
+  },
+  "none": {
+   "status": "n/a",
+   "channels": [],
+   "effects": [],
+   "impact": {
+    "kind": "none"
+   },
+   "examples": [],
+   "source": "no attacker class resolved for the spec asset"
+  }
+ },
+ "type_keys": {
+  "cruise missile": "cruise_missile",
+  "cruise_missile": "cruise_missile",
+  "missile": "cruise_missile",
+  "ballistic": "ballistic_missile",
+  "icbm": "ballistic_missile",
+  "fpv": "drone",
+  "drone": "drone",
+  "uav": "drone",
+  "fighter": "fighter",
+  "jet": "fighter",
+  "interceptor": "fighter",
+  "bomber": "bomber",
+  "bomb": "bomber",
+  "artillery": "artillery",
+  "howitzer": "artillery",
+  "mlrs": "artillery",
+  "tank": "tank",
+  "armor": "tank",
+  "submarine": "submarine_torpedo",
+  "torpedo": "submarine_torpedo",
+  "naval gun": "naval_gun",
+  "warship": "naval_gun",
+  "destroyer": "naval_gun"
+ },
+ "heading_arrow": {
+  "status": "measured",
+  "shaft_width_px": [
+   10.5,
+   10.8
+  ],
+  "len_px_min": 199.0,
+  "len_frame_frac_max": 0.3,
+  "color_hex": [
+   "#B99F6D",
+   "#BDA26E"
+  ],
+  "draw_on_s": [
+   0.7,
+   1.1
+  ],
+  "tail_offset_px": [
+   40,
+   70
+  ],
+  "examples": [
+   "ggt RFJhzBwVFSs t=10.2s",
+   "ggt RFJhzBwVFSs t=10.5s"
+  ],
+  "source": "flipcut/research/pickle_request_asset_marking.md §2.2"
+ },
+ "impact": {
+  "status": "measured",
+  "flash_rgb": [
+   255,
+   247,
+   219
+  ],
+  "explosion_s": {
+   "min": 2.3,
+   "max": "unmeasured_upper",
+   "note": "Midway still burning at sample end"
+  },
+  "ring_s": 0.45,
+  "shake": false,
+  "source": "flipcut/research/pickle_request_asset_marking.md §2.1/§2.3"
+ },
+ "qc": {
+  "max_red_long_vector_px": 80.0,
+  "red_dominance": 70,
+  "tracer": {
+   "len_px": [
+    8.0,
+    70.0
+   ],
+   "width_px": [
+    2.0,
+    16.0
+   ]
+  },
+  "heading_shaft_px": [
+   8.0,
+   16.0
+  ],
+  "denominator_min": 1
+ }
+}
