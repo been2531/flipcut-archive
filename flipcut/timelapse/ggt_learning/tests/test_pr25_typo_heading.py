@@ -277,3 +277,11 @@ def test_suppress_occluded_after_knockout():
     # The gate threshold itself is unchanged.
     assert LQ.OCC_OVERLAP_LIMIT == 0.08
     assert LQ.OCC_FRAME_FRAC_LIMIT == 0.01
+
+
+def test_episode_render_uses_occ_limit_alias():
+    """The frame loop must use the existing qc_labels_region import alias (QLR)."""
+    import episode_render as ER
+    src = Path(ER.__file__).read_text()
+    assert "QLR.OCC_OVERLAP_LIMIT" in src
+    assert "LQ.OCC_OVERLAP_LIMIT" not in src
