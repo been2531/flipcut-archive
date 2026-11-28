@@ -189,10 +189,17 @@ class BotRequestQC:
 
         ratio = float((tbl.get("placement") or {}).get("max_geo_len_over_channel") or 3.0)
         marker_lo, marker_hi = (tbl.get("placement") or {}).get("water_marker_px", [22.0, 34.0])
-        chan_bad = []
+        readable_lim = float((tbl.get("placement") or {}).get("readable_max_land_frac") or 0.6)
+        chan_bad, readable_n = [], 0
         for c in checks:
             if c.get("mode") == "geo":
                 if c["geo_len_km"] > ratio * max(0.001, c["channel_km"]):
+                    chan_bad.append(c)
+            elif c.get("mode") == "readable":
+                # A readable hull may exceed the channel on purpose (the reference hulls do);
+                # it must still sit on open water with most of its footprint on water.
+                readable_n += 1
+                if c.get("on_land_center") or float(c.get("footprint_land_frac") or 0.0) > readable_lim:
                     chan_bad.append(c)
             elif c.get("mode") == "water_marker":
                 if not (marker_lo - 0.5 <= c["px"] <= marker_hi + 0.5):
@@ -203,13 +210,16 @@ class BotRequestQC:
         if not checks:
             self.res["G-ASSET-CHANNEL"] = _gate("FAIL", {"samples": 0}, "no vessel frame", 0)
         else:
-            modes = {m: sum(1 for c in checks if c["mode"] == m) for m in ("geo", "clamped", "water_marker")}
+            modes = {m: sum(1 for c in checks if c["mode"] == m)
+                     for m in ("geo", "readable", "clamped", "water_marker")}
             self.res["G-ASSET-CHANNEL"] = _gate(
                 "PASS" if not chan_bad else "FAIL",
                 {"samples": len(checks), "out_of_band": len(chan_bad), "modes": modes,
                  "ratio": ratio, "marker_px": [marker_lo, marker_hi],
-                 "note": "water_marker is the learned alternative representation where the channel is "
-                         "sub-pixel (icon), capped by the table; geographic ratio is reported per sample"},
+                 "readable": readable_n, "readable_max_land_frac": readable_lim,
+                 "note": "readable is the visibility floor over open water (geo_len_over_channel is "
+                         "reported, not failed); water_marker stays the learned alternative where the "
+                         "centre is a canal corridor inside land, capped by the table"},
                 "", len(checks))
 
         # G-ASSET-PLATE — hull centre pixel reads as water
@@ -451,11 +461,15 @@ class BotRequestQC:
 
         dlo, dhi = (tbl.get("qc") or {}).get("scale_pct_fh", [1.8, 6.0])
         types = (tbl.get("types") or {})
-        scaled = [r for r in recs if r.get("mode") in ("single", "unit", "geo", "clamped")]
+        scaled = [r for r in recs if r.get("mode") in ("single", "unit", "geo", "clamped", "readable")]
         bad = []
         for r in scaled:
             lo, hi = (types.get(r.get("type")) or {}).get("scale_pct_fh") or [dlo, dhi]
-            if not (lo * H / 100.0 - 1 <= r["px"] <= hi * H / 100.0 + 1):
+            # Ceiling only: the readable floor (G-ASSET-VISIBLE) may sit above a band whose lower
+            # end came from a reference frame where the unit happened to be a speck.
+            floor_px = ap.screen_floor(r.get("type"), W) if ap is not None else 0.0
+            lo_px = min(float(lo) * H / 100.0, floor_px)
+            if not (lo_px - 1 <= r["px"] <= float(hi) * H / 100.0 + 1):
                 bad.append(r)
         lo, hi = dlo, dhi
         self.res["G-ASSET-SCALE"] = _gate("PASS" if scaled and not bad else ("FAIL" if not scaled else "FAIL"),
@@ -479,6 +493,115 @@ class BotRequestQC:
         self.res["G-ASSET-MOTION"] = _gate("PASS" if errs and (_p(errs, 90) or 0) <= lim else
                                            ("FAIL" if not errs else "FAIL"),
                                            {"nose_p90": _p(errs, 90), "rotate_to_tangent": True}, "", len(errs))
+
+        vis = (tbl.get("visibility") or {})
+        self._visible(recs, ap, vis)
+        self._asset_contrast(recs, ap, vis)
+        self._flow(vis)
+
+    # ---------------------------------------------------------------- 4b visibility
+    def _visible(self, recs: list[dict], ap, vis: dict) -> None:
+        """G-ASSET-VISIBLE — every unit the plot asks the eye to find is at least the floor.
+
+        Floor = max(learned px, learned %W) per unit class (table provenance), never the
+        learned 22-34 px marker or a channel-clamped hull: those are channel-limited by
+        design, counted and reported as ``channel_limited`` instead of passed silently.
+        """
+        drawn_modes = ("single", "unit", "geo", "readable")
+        drawn = [r for r in recs if r.get("mode") in drawn_modes]
+        limited = [r for r in recs if r.get("mode") in ("water_marker", "clamped")]
+        if not recs:
+            self.res["G-ASSET-VISIBLE"] = _gate("FAIL", {"units": 0}, "no unit drawn (vacuous)", 0)
+            return
+        bad = []
+        for r in drawn:
+            floor = ap.screen_floor(r["type"], W) if ap is not None else 63.0
+            if float(r["px"]) + 0.5 < floor:
+                bad.append({"id": r["id"], "type": r["type"], "px": r["px"], "floor": round(floor, 1),
+                            "t": r["t"], "mode": r["mode"]})
+        px = sorted(float(r["px"]) for r in drawn)
+        self.res["G-ASSET-VISIBLE"] = _gate(
+            "PASS" if drawn and not bad else "FAIL",
+            {"units": len(drawn), "below_floor": len(bad), "channel_limited": len(limited),
+             "p10_px": _p(px, 10), "p50_px": _p(px, 50),
+             "floors": {k: round(ap.screen_floor(k, W), 1) for k in ("container_ship", "fighter", "fpv_drone",
+                                                                    "cruise_missile")} if ap else {},
+             "below_floor_samples": bad[:5]},
+            "a unit smaller than the learned readable floor" if bad else "", len(drawn))
+
+    def _asset_contrast(self, recs: list[dict], ap, vis: dict) -> None:
+        """G-ASSET-CONTRAST — the drawn unit separates from the water around it.
+
+        Measured on the rendered frame at the recorded screen position: the luma of the
+        hull footprint against the water ring around it. Threshold from the reference
+        hulls (dL 30.8-136.2), so the gate guards the halo/rim work, not the map palette.
+        """
+        q = vis.get("qc") or {}
+        min_dl = float(q.get("min_delta_l") or 28.0)
+        min_dev = float(q.get("min_dev_frac") or 0.30)
+        priced = [r for r in recs if r.get("x") is not None and float(r.get("px") or 0) >= 20.0]
+        if self.frame_fn is None or not priced:
+            self.res["G-ASSET-CONTRAST"] = _gate("FAIL", {"samples": 0}, "no sampled unit frame", 0)
+            return
+        picks = priced[:: max(1, len(priced) // 12)][:12]
+        rows = []
+        for r in picks:
+            t = float(r["t"])
+            if not (0 <= t < self.r.duration):
+                continue
+            rgb = np.asarray(self.frame_fn(t).convert("RGB")).astype(np.float32)
+            m = _unit_contrast(rgb, float(r["x"]), float(r["y"]), float(r["px"]), r.get("deg"))
+            if m is None:
+                continue
+            rows.append({"t": round(t, 2), "id": r["id"], "mode": r.get("mode"), **m})
+        if not rows:
+            self.res["G-ASSET-CONTRAST"] = _gate("FAIL", {"samples": 0}, "unit off-screen or unmeasurable", 0)
+            return
+        dls = [m["delta_l_p90"] for m in rows]
+        devs = [m["dev_frac"] for m in rows]
+        bad = [m for m in rows if m["delta_l_p90"] < min_dl or m["dev_frac"] < min_dev]
+        self.res["G-ASSET-CONTRAST"] = _gate(
+            "PASS" if not bad else "FAIL",
+            {"samples": len(rows), "delta_l_p50": _p(dls, 50), "delta_l_min": min(dls),
+             "dev_frac_p50": _p(devs, 50), "min_delta_l": min_dl, "min_dev_frac": min_dev,
+             "worst": sorted(bad, key=lambda m: m["delta_l_p90"])[:3]},
+            "unit does not separate from its background" if bad else "", len(rows))
+
+    def _flow(self, vis: dict) -> None:
+        """G-ASSET-FLOW — a moving hull carries the learned gold heading arrow.
+
+        Non-vacuous: an episode whose beats sail a ship along a route must record at least
+        one arrow. The arrow band is the measured GGT one (shaft 8-16 px, <= 30 % of W),
+        and no frame carries more than the table's cap.
+        """
+        cfg = (vis.get("flow") or {}).get("heading_arrow") or {}
+        heads = [h for h in (getattr(self.r, "heading_records", []) or []) if h.get("kind") == "vessel"]
+        beats = (getattr(self.r, "spec", {}) or {}).get("beats", [])
+        moving = [op for b in beats for op in (b.get("ops") or [])
+                  if op.get("op") == "route" and op.get("ship")]
+        if not cfg:
+            self.res["G-ASSET-FLOW"] = _gate("SKIP", {"arrows": 0}, "no flow table", 0)
+            return
+        if not moving:
+            self.res["G-ASSET-FLOW"] = _gate("N/A", {"moving_route_ops": 0}, "no ship sails in this episode", 0)
+            return
+        if not heads:
+            self.res["G-ASSET-FLOW"] = _gate("FAIL", {"arrows": 0, "moving_route_ops": len(moving)},
+                                             "a ship moves but no heading arrow was drawn (vacuous)", 0)
+            return
+        lo, hi = 8.0, 16.0
+        max_len = float(cfg.get("len_frame_frac_max") or 0.30) * W
+        cap = int(cfg.get("max_per_frame") or 2)
+        bad = [h for h in heads if not (lo <= float(h["width_px"]) <= hi and float(h["len_px"]) <= max_len + 1)]
+        per: dict[float, int] = {}
+        for h in heads:
+            per[round(float(h["t"]), 2)] = per.get(round(float(h["t"]), 2), 0) + 1
+        over = [t for t, n in per.items() if n > cap]
+        self.res["G-ASSET-FLOW"] = _gate(
+            "PASS" if not bad and not over else "FAIL",
+            {"arrows": len(heads), "frames": len(per), "out_of_band": len(bad), "over_cap": len(over),
+             "width_px": [lo, hi], "len_px_max": round(max_len, 1), "cap": cap,
+             "len_p50": _p([h["len_px"] for h in heads], 50)}, "", len(heads))
 
     # ---------------------------------------------------------------- 5 extras
     def _extras(self) -> None:
@@ -536,6 +659,39 @@ class BotRequestQC:
         self.res["G-REF-ENDING"] = _gate("PASS" if fade_ok else "FAIL",
                                          {"fade_s": (tbl.get("ending") or {}).get("fade_s"),
                                           "brightness": bright}, "", 1)
+
+
+def _unit_contrast(rgb: np.ndarray, x: float, y: float, length_px: float,
+                   deg: float | None = None) -> dict | None:
+    """Hull luma vs the water ring around it, measured on one rendered frame.
+
+    The footprint is a rectangle along the hull's recorded heading (0.9 x length by 0.30 x
+    length), so a long thin hull fills most of its own mask instead of a third of a square.
+    The ring is the water band just outside it.
+    """
+    L = float(length_px)
+    half = max(5.0, 0.5 * L * 1.05)
+    xi, yi = int(round(x)), int(round(y))
+    r_out = int(round(half * 1.9))
+    if not (r_out <= xi < W - r_out and r_out <= yi < H - r_out):
+        return None
+    yy, xx = np.mgrid[-r_out:r_out + 1, -r_out:r_out + 1].astype(np.float32)
+    patch = rgb[yi - r_out:yi + r_out + 1, xi - r_out:xi + r_out + 1]
+    Lp = 0.299 * patch[:, :, 0] + 0.587 * patch[:, :, 1] + 0.114 * patch[:, :, 2]
+    rad = math.radians(float(deg if deg is not None else 0.0))
+    c, s = math.cos(rad), math.sin(rad)
+    u = xx * c + yy * s
+    v = -xx * s + yy * c
+    inside = (np.abs(u) <= 0.45 * L) & (np.abs(v) <= 0.15 * L)
+    ring = (np.abs(u) <= 0.75 * L) & (np.abs(v) <= 0.42 * L) & ~((np.abs(u) <= 0.5 * L) & (np.abs(v) <= 0.2 * L))
+    if ring.sum() < 60 or inside.sum() < 30:
+        return None
+    water = float(np.median(Lp[ring]))
+    d = np.abs(Lp[inside] - water)
+    return {"delta_l_p90": round(float(np.percentile(d, 90)), 1),
+            "delta_l_med": round(float(np.median(d)), 1),
+            "dev_frac": round(float((d > 12.0).mean()), 3),
+            "water_l": round(water, 1), "hull_l": round(float(np.median(Lp[inside])), 1)}
 
 
 def _lum(rgb) -> float:

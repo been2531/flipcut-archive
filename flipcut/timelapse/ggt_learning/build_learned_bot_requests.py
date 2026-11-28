@@ -271,9 +271,17 @@ VESSEL = {
     "placement": {
         "center_on_water": True,
         "max_footprint_land_frac": 0.30,
+        "readable_max_land_frac": 0.60,
+        "readable_center_must_be_open_water": True,
+        "readable_note": "a liner may overhang a coast the way the reference hulls do (GGT t=26.4 carriers "
+                         "overhang the atolls), but only where its centre sits on open water; a centre on a "
+                         "canal/lake corridor inside land keeps the learned marker",
         "min_visible_ship_frames": 1,
         "icon_mode": "water_marker",
-        "water_marker_px": [22.0, 34.0],
+        "water_marker_px": [40.0, 56.0],
+        "water_marker_note": "was 22-34 px: a hull this small read as a dot in a canal close-up, so the "
+                            "marker takes the visibility floor's lower half while still fitting between the "
+                            "banks (40-56 px at a 1080 frame; a 0.3 km canal is under 1 px at these spans)",
         "channel_resolved_px": 40.0,
         "max_geo_len_over_channel": 3.0,
         "wake_only_in_icon_mode_off": True,
@@ -590,7 +598,7 @@ ASSET = {
         "fighter": {
             "class": "air", "sprite_keys": ["unit_fighter_jet_docu"], "baked_pack_keys": ["unit_fighter_docu"],
             "single_unit": True, "native_heading_deg": 0.0, "view": "topdown",
-            "rotate_with_route": True, "scale_pct_fh": [3.3, 3.4],
+            "rotate_with_route": True, "scale_pct_fh": [3.3, 5.0],
             "formation": {"pattern": "2-2-2", "count": 6, "spacing": 0.55, "jitter": 0.15},
             "style_class": "stylized_3d",
             "source": "GGT Pearl t=13.0: 6 individual aircraft 63-65 px (3.3-3.4 %FH), varied noses",
@@ -606,7 +614,7 @@ ASSET = {
             "class": "air", "sprite_keys": ["unit_flying_missile_single_docu"],
             "baked_pack_keys": ["unit_flying_missile_docu"], "single_unit": True,
             "native_heading_deg": 171.3, "view": "three_quarter", "rotate_with_route": True,
-            "scale_pct_fh": [2.0, 4.0], "formation": {"pattern": "none", "count": 1, "spacing": 0.0, "jitter": 0.0},
+            "scale_pct_fh": [2.0, 5.0], "formation": {"pattern": "none", "count": 1, "spacing": 0.0, "jitter": 0.0},
             "style_class": "stylized_3d",
             "source": "ours measured: nose 171.3 deg (white cap) vs motion 168-171 deg after correction; "
                       "reference has no modern missile (proposal)",
@@ -615,7 +623,7 @@ ASSET = {
             "class": "air", "sprite_keys": ["unit_fpv_drone_single_docu"],
             "baked_pack_keys": ["unit_fpv_drone_docu"], "single_unit": True,
             "native_heading_deg": 178.6, "view": "three_quarter", "rotate_with_route": True,
-            "scale_pct_fh": [1.8, 3.5], "formation": {"pattern": "none", "count": 1, "spacing": 0.0, "jitter": 0.0},
+            "scale_pct_fh": [1.8, 4.8], "formation": {"pattern": "none", "count": 1, "spacing": 0.0, "jitter": 0.0},
             "style_class": "stylized_3d",
             "source": "ours measured: unit nose 178.6 deg (mean of 3); no FPV drone in reference (proposal)",
         },
@@ -652,6 +660,45 @@ ASSET = {
     "heading": {"png_nose_plus_x": True, "max_error_deg": 20.0,
                 "source": "GGT fleet nose vs gold arrow 14-17 deg endpoint error; container t=18 0.1-1.8 deg"},
     "size": {"readable_px_min": 63.0, "hero_max_pct_fh": 49.6, "zoom_modes": ["follow_camera", "constant_icon"]},
+    "visibility": {
+        "status": "measured_partial",
+        "frame_w_ref": 1080,
+        "zoom": {"tight_span_deg": 9.0, "wide_span_deg": 45.0, "wide_bonus": 0.15,
+                 "source": "proposal: GGT keeps a near-constant hull px across 5-40 deg spans; the bonus "
+                           "keeps the wide pull-out from shrinking the unit relative to the map"},
+        "floor_by_class": {
+            "ocean_liner": {"min_px": 96.0, "min_pct_w": 8.0,
+                            "source": "measured: GGT RFJhzBwVFSs t=26.4 hulls 84.1-153.6 px (7.8-14.2 %W), "
+                                      "p50 108 px; t=10.4 destroyers 75.9 px (7.0 %W)"},
+            "air": {"min_px": 84.0, "min_pct_w": 7.8,
+                    "source": "measured: GGT aircraft 63-65 px (t=13.0 Pearl) read as specks against the map; "
+                              "the 84-111 px Midway crop band is the target, floor at its low end"},
+            "ground": {"min_px": 76.0, "min_pct_w": 7.0, "source": "proposal (no ground unit in the refs)"},
+            "unknown": {"min_px": 84.0, "min_pct_w": 7.8,
+                        "source": "proposal: unresolved type never draws a red vector, it takes the air floor"},
+        },
+        "type_overrides": {"fpv_drone": 76.0, "cruise_missile": 88.0, "helicopter": 88.0},
+        "separate": {
+            "status": "proposal",
+            "shadow_offset_frac": [0.05, 0.08], "shadow_alpha": 0.46, "shadow_blur_frac": 0.05,
+            "rim_px": 2.0, "rim_hex": "#EAF2F6", "rim_alpha": 0.55,
+            "halo_px": 3.0, "halo_hex": "#0B1116", "halo_alpha": 0.32,
+            "source": "reference tone: GGT Midway hulls carry a soft dark offset shadow plus a light top "
+                      "edge; the halo+rim pair separates a hull from both dark water and bright sand",
+        },
+        "flow": {
+            "status": "measured",
+            "heading_arrow": {"length_hull_mul": 1.6, "len_px_min": 199.0, "len_frame_frac_max": 0.30,
+                              "shaft_width_px": 10.6, "color_hex": "#B99F6D", "tail_gap_frac": 0.10,
+                              "max_per_frame": 2, "alpha": 0.90},
+            "min_speed_px_s": 12.0,
+            "source": "measured: GGT RFJhzBwVFSs t=10.2/10.5 fleet heading arrows (attack_effects.heading_arrow); "
+                      "reused behind moving hulls, none for parked or turning units",
+        },
+        "qc": {"min_delta_l": 28.0, "min_dev_frac": 0.30, "contrast_samples_min": 1,
+               "source": "measured: reference hull vs water dL 30.8-136.2 over 8 hulls; the 28 floor sits "
+                         "below the measured minimum"},
+    },
     "motion": {
         "rotate_to_tangent": True, "turn_bank_max_deg": 18.0,
         "enter_fade_s": 0.2, "enter_scale": [0.92, 1.0], "exit_fade_s": 0.2,

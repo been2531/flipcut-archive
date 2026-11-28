@@ -570,10 +570,19 @@ class VesselPlacement:
         return float(km) * 1080.0 / max(1e-9, denom)
 
     def solve(self, aid: str, sprite: str, lon: float, lat: float, t: float, design_px: float,
-              angle_deg: float = -90.0) -> dict:
+              angle_deg: float = -90.0, min_px: float | None = None) -> dict:
+        """Pick the representation for this frame: geo, clamped, readable or water_marker.
+
+        ``readable`` is the visibility floor (``learned_asset_placement.json ->
+        visibility``): where the learned marker used to shrink a liner to a 22-34 px icon
+        in a strait, the hull now stays at its readable size as long as its footprint is
+        still mostly on water. Where a hull at that size would lie on land (a 0.3 km
+        canal), the marker stays — land intrusion 0 and the marker band are unchanged.
+        """
         span = float(self.span_fn(t))
         cls = self.class_for(sprite)
         design_px = float(design_px)
+        floor_px = float(min_px) if min_px else 0.0
         geo = self.geo_len_km(design_px, span, lat)
         width_km, wcls = (self.grid.channel_width_km(lon, lat) if self.grid else (200.0, "ocean"))
         channel_px = self.px_for_km(width_km, span, lat)
@@ -582,9 +591,20 @@ class VesselPlacement:
         ratio = float(icon["max_geo_len_over_channel"])
         if geo > ratio * width_km:
             if channel_px < float(icon["channel_resolved_px"]):
-                mode = "water_marker"
-                lo, hi = float(icon["water_marker_px"][0]), float(icon["water_marker_px"][1])
-                px = min(hi, max(lo, design_px, channel_px))
+                cand = max(design_px, floor_px)
+                frac = (self.grid.footprint_land_frac(lon, lat, angle_deg,
+                                                      self.geo_len_km(cand, span, lat),
+                                                      max(0.2, self.geo_len_km(cand, span, lat) * 0.18))
+                        if self.grid else 0.0)
+                open_water = (not bool(icon.get("readable_center_must_be_open_water"))
+                              or self.grid is None or not self.grid.is_land(lon, lat))
+                lim = float(icon.get("readable_max_land_frac") or 0.6)
+                if floor_px > 0.0 and open_water and frac <= lim:
+                    mode, px = "readable", cand
+                else:
+                    mode = "water_marker"
+                    lo, hi = float(icon["water_marker_px"][0]), float(icon["water_marker_px"][1])
+                    px = min(hi, max(lo, design_px, channel_px))
             else:
                 mode = "clamped"
                 px = max(8.0, min(design_px, self.px_for_km(ratio * width_km, span, lat)))

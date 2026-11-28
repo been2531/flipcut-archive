@@ -145,7 +145,7 @@
    "rotate_with_route": true,
    "scale_pct_fh": [
     3.3,
-    3.4
+    5.0
    ],
    "formation": {
     "pattern": "2-2-2",
@@ -195,7 +195,7 @@
    "rotate_with_route": true,
    "scale_pct_fh": [
     2.0,
-    4.0
+    5.0
    ],
    "formation": {
     "pattern": "none",
@@ -220,7 +220,7 @@
    "rotate_with_route": true,
    "scale_pct_fh": [
     1.8,
-    3.5
+    4.8
    ],
    "formation": {
     "pattern": "none",
@@ -346,6 +346,80 @@
    "follow_camera",
    "constant_icon"
   ]
+ },
+ "visibility": {
+  "status": "measured_partial",
+  "frame_w_ref": 1080,
+  "zoom": {
+   "tight_span_deg": 9.0,
+   "wide_span_deg": 45.0,
+   "wide_bonus": 0.15,
+   "source": "proposal: GGT keeps a near-constant hull px across 5-40 deg spans; the bonus keeps the wide pull-out from shrinking the unit relative to the map"
+  },
+  "floor_by_class": {
+   "ocean_liner": {
+    "min_px": 96.0,
+    "min_pct_w": 8.0,
+    "source": "measured: GGT RFJhzBwVFSs t=26.4 hulls 84.1-153.6 px (7.8-14.2 %W), p50 108 px; t=10.4 destroyers 75.9 px (7.0 %W)"
+   },
+   "air": {
+    "min_px": 84.0,
+    "min_pct_w": 7.8,
+    "source": "measured: GGT aircraft 63-65 px (t=13.0 Pearl) read as specks against the map; the 84-111 px Midway crop band is the target, floor at its low end"
+   },
+   "ground": {
+    "min_px": 76.0,
+    "min_pct_w": 7.0,
+    "source": "proposal (no ground unit in the refs)"
+   },
+   "unknown": {
+    "min_px": 84.0,
+    "min_pct_w": 7.8,
+    "source": "proposal: unresolved type never draws a red vector, it takes the air floor"
+   }
+  },
+  "type_overrides": {
+   "fpv_drone": 76.0,
+   "cruise_missile": 88.0,
+   "helicopter": 88.0
+  },
+  "separate": {
+   "status": "proposal",
+   "shadow_offset_frac": [
+    0.05,
+    0.08
+   ],
+   "shadow_alpha": 0.46,
+   "shadow_blur_frac": 0.05,
+   "rim_px": 2.0,
+   "rim_hex": "#EAF2F6",
+   "rim_alpha": 0.55,
+   "halo_px": 3.0,
+   "halo_hex": "#0B1116",
+   "halo_alpha": 0.32,
+   "source": "reference tone: GGT Midway hulls carry a soft dark offset shadow plus a light top edge; the halo+rim pair separates a hull from both dark water and bright sand"
+  },
+  "flow": {
+   "status": "measured",
+   "heading_arrow": {
+    "length_hull_mul": 1.6,
+    "len_px_min": 199.0,
+    "len_frame_frac_max": 0.3,
+    "shaft_width_px": 10.6,
+    "color_hex": "#B99F6D",
+    "tail_gap_frac": 0.1,
+    "max_per_frame": 2,
+    "alpha": 0.9
+   },
+   "min_speed_px_s": 12.0,
+   "source": "measured: GGT RFJhzBwVFSs t=10.2/10.5 fleet heading arrows (attack_effects.heading_arrow); reused behind moving hulls, none for parked or turning units"
+  },
+  "qc": {
+   "min_delta_l": 28.0,
+   "min_dev_frac": 0.3,
+   "contrast_samples_min": 1,
+   "source": "measured: reference hull vs water dL 30.8-136.2 over 8 hulls; the 28 floor sits below the measured minimum"
+  }
  },
  "motion": {
   "rotate_to_tangent": true,

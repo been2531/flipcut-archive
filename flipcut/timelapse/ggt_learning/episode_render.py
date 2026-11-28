@@ -714,6 +714,10 @@ class EpisodeRenderer:
         pil = Image.fromarray(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)).convert("RGBA")
         ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         d = ImageDraw.Draw(ov)
+        # Units are composited after the caption band dim: a hull that scored with the map
+        # annotation would dissolve to 30 % exactly where a beat frames it low in shot.
+        asset_ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        asset_d = ImageDraw.Draw(asset_ov)
 
         def scr(p):
             return K.MP_screen(p, lon, lat, span)
@@ -741,6 +745,7 @@ class EpisodeRenderer:
                                        "tw": round(float(tw), 4), "glow": bool(glow)})
 
         ctx = {"ov": ov, "d": d, "scr": scr, "box_around": box_around, "pending": pending,
+               "asset_ov": asset_ov, "asset_d": asset_d,
                "asset_boxes": asset_boxes, "beat": beat, "bid": bid, "bi": bi, "t": t,
                "t_local": t_local, "dur": dur, "mods": mods, "measure": None,
                "lines": lines, "drawn": drawn}
@@ -769,6 +774,12 @@ class EpisodeRenderer:
         ova = np.asarray(ov).copy()
         ova[:, :, 3] = (ova[:, :, 3].astype(np.float32) * self.band_a).astype(np.uint8)
         ov = Image.fromarray(ova, "RGBA")
+        ov.alpha_composite(asset_ov)
+        for mark in ctx.get("flow_marks") or []:
+            # Flow arrows ride above the caption-band alpha: the reference keeps them at full
+            # strength, and at 30 % a 10 px gold shaft turns into a grey smudge.
+            self.attack.heading_arrow(ov, mark["x"], mark["y"], mark["angle_deg"], mark["length"],
+                                      alpha=float(mark.get("alpha") or 0.9), outline=False)
         ov.alpha_composite(typ)
         K.draw_captions(ov, self.chunks[bi], max(0.0, t_local), self.f_cap)
         self._note_ident_visibility(t, drawn)
@@ -792,6 +803,77 @@ class EpisodeRenderer:
             xy = drawn.get(op.asset_id)
             vis = bool(xy and 0 <= xy[0] <= W and 0 <= xy[1] <= H)
             self.ident_frames.setdefault(op.asset_id, []).append((round(t, 4), vis))
+
+    def _lane_bounds(self, ctx: dict, dense: list, n: int, klass: str = "ocean_liner") -> tuple[float, float]:
+        """Index range of a route that is actually in shot (hull-sized margin) and on water.
+
+        The traveller used to ride the *drawn* route to its last vertex. Once a beat draws the
+        whole route, that tip is off screen (the Mediterranean end while the camera holds the
+        strait), so the hull left the frame and stayed there — the boat the plot was about
+        became a missing asset. The hull is now kept inside the visible lane: it enters at the
+        near end and stops at the far end instead of sailing out of shot. Points that the raster
+        reads as land (a canal vertex rounding onto the shore) are not lane stops.
+        """
+        last = float(max(0, int(n) - 1))
+        if not dense:
+            return -1.0, last
+        scr = ctx["scr"]
+        grid = getattr(self, "water_grid", None)
+        m = 140.0
+        idx = []
+        for i in range(min(int(n), len(dense))):
+            x, y = scr(dense[i])
+            if not (m <= x <= W - m and m <= y <= H - m):
+                continue
+            if grid is not None and not grid.is_allowed(float(dense[i][0]), float(dense[i][1]), klass):
+                continue
+            idx.append(i)
+        if not idx:
+            return -1.0, last
+        return float(idx[0]), float(idx[-1])
+
+    def _span(self, t: float) -> float:
+        """Camera span in degrees at t (the visibility floor uses it)."""
+        try:
+            return float(self.plan.evaluate(float(t))[2])
+        except Exception:
+            return 24.0
+
+    def _heading_arrow(self, ctx, x: float, y: float, angle_rad: float, hull_px: float,
+                       aid: str, speed_px_s: float | None = None) -> None:
+        """Gold movement arrow astern of a moving unit (GGT fleet grammar).
+
+        Length/width/colour come from ``visibility.flow.heading_arrow``; the arrow is
+        skipped for parked or turning units so the map never fills with vectors, and
+        at most ``max_per_frame`` are drawn in one frame.
+        """
+        flow = self.asset.flow()
+        cfg = flow.get("heading_arrow") or {}
+        if not cfg:
+            return
+        if speed_px_s is not None and float(speed_px_s) < float(flow.get("min_speed_px_s") or 12.0):
+            return
+        t = round(float(ctx["t"]), 3)
+        if sum(1 for r in self.heading_records if abs(float(r["t"]) - t) < 1.5e-3) >= int(cfg.get("max_per_frame") or 2):
+            return
+        mul = float(cfg.get("length_hull_mul") or 1.6)
+        gap = float(cfg.get("tail_gap_frac") or 0.10) * hull_px
+        length = min(max(float(cfg.get("len_px_min") or 199.0), hull_px * mul),
+                     float(cfg.get("len_frame_frac_max") or 0.30) * W)
+        sx = x - math.cos(angle_rad) * (hull_px * 0.5 + gap + length)
+        sy = y - math.sin(angle_rad) * (hull_px * 0.5 + gap + length)
+        # Queued, not drawn here: the caption-band alpha would dim a flow cue that the
+        # reference keeps at full strength, so frame() draws these on the un-dimmed pass.
+        ctx.setdefault("flow_marks", []).append({"x": sx, "y": sy, "angle_deg": math.degrees(angle_rad),
+                                                 "length": length,
+                                                 "alpha": float(cfg.get("alpha") or 0.9)})
+        hw = float(np.mean(cfg.get("shaft_width_px") if isinstance(cfg.get("shaft_width_px"), list)
+                           else [cfg.get("shaft_width_px") or 10.6]))
+        ex, ey = sx + math.cos(angle_rad) * length, sy + math.sin(angle_rad) * length
+        ctx["asset_boxes"].append((int(min(sx, ex)) - 10, int(min(sy, ey)) - 10,
+                                   int(max(sx, ex)) + 10, int(max(sy, ey)) + 10))
+        self.heading_records.append({"t": t, "width_px": hw, "len_px": round(float(length), 1),
+                                     "asset": aid, "kind": "vessel"})
 
     def _draw_carry_route(self, ctx: dict) -> None:
         """Keep a red route from an earlier beat faintly on the map (v8c carry-over).
@@ -1031,6 +1113,7 @@ def _draw_ship(self, ctx, asset_id: str, rt: dict, n: int):
     if not src:
         return ctx
     dense = rt["dense"]
+    lane_lo, lane_hi = self._lane_bounds(ctx, dense, n, self.vessel.class_for(src.get("sprite", "")))
     if asset_id not in self.stage.traveler.s:
         # Seed the traveller at the object's own position on this route (Bab for the Red Sea
         # hull, the Cape for the detour hull). Starting at index 0 put the hull at the far end
@@ -1038,9 +1121,18 @@ def _draw_ship(self, ctx, asset_id: str, rt: dict, n: int):
         lonlat = src.get("lonlat") or [dense[0][0], dense[0][1]]
         idx = min(range(len(dense)), key=lambda i: (dense[i][0] - lonlat[0]) ** 2 + (dense[i][1] - lonlat[1]) ** 2)
         self.stage.traveler.s[asset_id] = float(idx)
-    fr = self.stage.traveler.step(asset_id, dense, ctx["scr"], ctx["t"], max(float(n - 1), 0.0))
+    if lane_lo >= 0:
+        # Keep the hull inside the stretch of lane this frame shows; a hull the camera left
+        # behind comes back on at the lane's near end instead of staying out of shot forever.
+        s_now = float(self.stage.traveler.s.get(asset_id, lane_lo))
+        self.stage.traveler.s[asset_id] = min(max(s_now, lane_lo), lane_hi)
+    fr = self.stage.traveler.step(asset_id, dense, ctx["scr"], ctx["t"], lane_hi)
     t = ctx["t"]
     ctx["drawn"][asset_id] = (fr.xy[0], fr.xy[1])
+    atype = self.asset.type_for(src.get("sprite", ""), src.get("keys"))
+    design = float(src.get("design_px", 100.0))
+    size = self.asset.visible_len(atype, self.ident_zoom.size_px(t, design),
+                                 span_deg=self._span(t), frame_w=K.W)
     want_callout = self.stage.has(ctx["bid"], "ident_tag") and src.get("proper_name")
     if want_callout:
         req = self.stage.callouts.request("ship", fr.xy[0], fr.xy[1], src["proper_name"],
@@ -1054,23 +1146,32 @@ def _draw_ship(self, ctx, asset_id: str, rt: dict, n: int):
                          dy=req["pref_dy"], rid=req["id"], kind=kind, follow=True,
                          font=self.text.font(kind), tilt=self.text.tilt(kind),
                          style_px=(self.text.style(kind).get("px") or {}).get("p50"))
-    design = float(src.get("design_px", 100.0))
-    size = self.ident_zoom.size_px(t, design)
     ll = MOD.interp_idx(dense, fr.s)
-    atype = self.asset.type_for(src.get("sprite", ""), src.get("keys"))
     sprite_key = self.asset.single_sprite(atype, src.get("sprite", ""))
-    vrec = self.vessel.solve(asset_id, src.get("sprite", ""), float(ll[0]), float(ll[1]), t, size,
-                             angle_deg=math.degrees(fr.angle))
+    glon, glat = float(ll[0]), float(ll[1])
+    if self.water_grid is not None:
+        # Hull centre is on water by construction (G-ASSET-TERRAIN is 0, not ~0): a route vertex
+        # that rounds onto the shore pushes the centre out to the nearest allowed water cell.
+        glon, glat, _moved = self.water_grid.snap_point(glon, glat,
+                                                       self.vessel.class_for(src.get("sprite", "")))
+    vrec = self.vessel.solve(asset_id, src.get("sprite", ""), glon, glat, t, size,
+                             angle_deg=math.degrees(fr.angle), min_px=self.asset.screen_floor(atype))
     nose = self.asset.nose(atype)
-    self.asset.record(asset_id, atype, t, 0.0 if fr.cap > 0 else None, vrec["px"], mode=vrec["mode"])
+    self.asset.record(asset_id, atype, t, 0.0 if fr.cap > 0 else None, vrec["px"], mode=vrec["mode"],
+                      x=fr.xy[0], y=fr.xy[1], deg=math.degrees(fr.angle))
+    # Flow: a moving hull carries the reference's gold heading arrow astern of it, so the
+    # eye is led along the route instead of having to find a static speck on the line.
+    if vrec["mode"] in ("geo", "readable"):
+        self._heading_arrow(ctx, fr.xy[0], fr.xy[1], fr.angle, vrec["px"], asset_id,
+                            speed_px_s=fr.cap)
     if vrec["mode"] == "water_marker":
         # Learned alternative: a small water-borne marker where the channel is sub-pixel.
-        K.paste_ship_with_wake(ctx["ov"], fr.xy[0], fr.xy[1], fr.angle, vrec["px"],
+        K.paste_ship_with_wake(ctx["asset_ov"], fr.xy[0], fr.xy[1], fr.angle, vrec["px"],
                                self.stage.sprites[src.get("sprite", "container")], None, with_wake=False,
                                sid=asset_id, inst_speed_px_s=0.0, tracker=self.stage.wake_tracker,
-                               t_s=t, samples=self.stage.wake_samples)
+                               t_s=t, samples=self.stage.wake_samples, separate=self.asset.separate())
         r = vrec["px"] * 0.55
-        ctx["d"].ellipse((fr.xy[0] - r, fr.xy[1] - r, fr.xy[0] + r, fr.xy[1] + r),
+        ctx["asset_d"].ellipse((fr.xy[0] - r, fr.xy[1] - r, fr.xy[0] + r, fr.xy[1] + r),
                          outline=(210, 226, 232, 120), width=1)
         ctx["box_around"](fr.xy[0], fr.xy[1], r + 4, r + 4)
     else:
@@ -1079,10 +1180,11 @@ def _draw_ship(self, ctx, asset_id: str, rt: dict, n: int):
         wake_on = (MOD.wake_enabled(self.tokens, vrec["px"]) and vrec["mode"] == "geo"
                    and vrec["px"] <= 240.0)
         boxes = K.paste_ship_with_wake(
-            ctx["ov"], fr.xy[0], fr.xy[1], fr.angle - math.radians(nose), vrec["px"],
+            ctx["asset_ov"], fr.xy[0], fr.xy[1], fr.angle - math.radians(nose), vrec["px"],
             self.stage.sprites[src.get("sprite", "container")],
             self.stage.sprites["wake"], with_wake=wake_on, sid=asset_id, inst_speed_px_s=fr.cap,
-            tracker=self.stage.wake_tracker, t_s=t, samples=self.stage.wake_samples)
+            tracker=self.stage.wake_tracker, t_s=t, samples=self.stage.wake_samples,
+            separate=self.asset.separate())
         ctx["asset_boxes"].extend(boxes)
     self.stage.motion_traces.append(fr.motion_trace(t, asset_id))
     return ctx
@@ -1106,17 +1208,24 @@ def op_ship(self, ctx, op):
         u = min(1.0, ctx["t_local"] / float(span))
         ang = math.radians(float(a0) + (float(a1) - float(a0)) * u)
     atype = self.asset.type_for(src.get("sprite", ""), src.get("keys"))
+    size = self.asset.visible_len(atype, size, span_deg=self._span(t), frame_w=K.W)
     nose = self.asset.nose(atype)
     vrec = self.vessel.solve(op["asset"], src.get("sprite", ""), float(p[0]), float(p[1]), t, size,
-                             angle_deg=math.degrees(ang))
-    self.asset.record(op["asset"], atype, t, 0.0 if op.get("turn") else None, vrec["px"], mode=vrec["mode"])
+                             angle_deg=math.degrees(ang), min_px=self.asset.screen_floor(atype))
+    self.asset.record(op["asset"], atype, t, 0.0 if op.get("turn") else None, vrec["px"], mode=vrec["mode"],
+                      x=x, y=y, deg=math.degrees(ang))
     wake_on = (MOD.wake_enabled(self.tokens, vrec["px"]) and vrec["mode"] == "geo"
                and vrec["px"] <= 240.0)
     boxes = K.paste_ship_with_wake(
-        ctx["ov"], x, y, ang - math.radians(nose), vrec["px"], self.stage.sprites[src.get("sprite", "container")],
+        ctx["asset_ov"], x, y, ang - math.radians(nose), vrec["px"], self.stage.sprites[src.get("sprite", "container")],
         self.stage.sprites["wake"], with_wake=wake_on, wake_alpha=float(op.get("wake_alpha", 0.45)),
         sid=op["asset"], inst_speed_px_s=0.0 if op.get("turn") else 60.0,
-        tracker=self.stage.wake_tracker, t_s=t, samples=self.stage.wake_samples)
+        tracker=self.stage.wake_tracker, t_s=t, samples=self.stage.wake_samples,
+        separate=self.asset.separate())
+    # A parked hull shows no heading arrow: only a spec asking for flow (or a turning unit's
+    # approach) gets the gold vector.
+    if op.get("arrow"):
+        self._heading_arrow(ctx, x, y, ang, vrec["px"], op["asset"], speed_px_s=60.0)
     ctx["asset_boxes"].extend(boxes)
     ctx["drawn"][op["asset"]] = (x, y)
     self.stage.motion_traces.append(MOD.parked_motion_trace(t, op["asset"], x, y))
@@ -1191,17 +1300,21 @@ def op_strikes(self, ctx, op):
             pose = tu95.pose(t, t0m, t1m, start, end)
             alpha = min(1.0, max(0.15, (t - t0m) / 0.22))
             ctx["drawn"][aid] = (pose.xy[0], pose.xy[1])
-            length = self.asset.scale_px(atype, iz.size_px(t, float(src_asset.get("design_px", 96))))
+            length = self.asset.visible_len(
+                atype, self.asset.scale_px(atype, iz.size_px(t, float(src_asset.get("design_px", 96)))),
+                span_deg=self._span(t), frame_w=K.W)
             nose = self.asset.nose(atype)
             try:
                 im = self.stage.bank.image(sprite.split(":", 1)[1] if ":" in sprite else sprite)
-                box = tu95.composite(ctx["ov"], im, pose, length, self.tokens, alpha=alpha, nose_deg=nose)
+                box = tu95.composite(ctx["asset_ov"], im, pose, length, self.tokens, alpha=alpha, nose_deg=nose,
+                                     separate=self.asset.separate())
                 ctx["asset_boxes"].append(box)
             except Exception:
-                self.stage.bank.paste(ctx["ov"], sprite, pose.xy[0], pose.xy[1],
+                self.stage.bank.paste(ctx["asset_ov"], sprite, pose.xy[0], pose.xy[1],
                                       canvas_px=int(length), alpha=alpha, lift_px=pose.lift_px)
                 ctx["box_around"](pose.xy[0], pose.xy[1], 50, 40)
-            self.asset.record(aid, atype, t, 0.0, length, mode="single")
+            self.asset.record(aid, atype, t, 0.0, length, mode="single",
+                              x=pose.xy[0], y=pose.xy[1], deg=math.degrees(pose.angle))
             # short burst from the nose toward the target — never a map-crossing vector
             tb = self.attack.tracer_burst(ctx["ov"], pose.xy[0], pose.xy[1] - pose.lift_px, ax_t, ay_t,
                                           typ, max(0.0, age), seed=i * 16 + k, alpha=alpha)
@@ -1236,7 +1349,8 @@ def op_unit(self, ctx, op):
     """Single-unit sprite, rotated to its heading (no fixed 3/4 pose pasted as-is)."""
     x, y = ctx["scr"](_point(self.spec, op["at"]))
     atype = self.asset.type_for(op["asset"], [])
-    px = self.asset.scale_px(atype, float(op.get("px", 220)))
+    px = self.asset.visible_len(atype, self.asset.scale_px(atype, float(op.get("px", 220))),
+                                span_deg=self._span(ctx["t"]), frame_w=K.W)
     ang = math.radians(float(op.get("angle", -90)))
     nose = self.asset.nose(atype)
     sprite = self.asset.single_sprite(atype, op["asset"])
@@ -1244,10 +1358,11 @@ def op_unit(self, ctx, op):
     from modules import FlightPose
     pose = FlightPose(xy=(x, y), angle=ang - math.radians(nose), bank_deg=0.0, scale=1.0,
                       lift_px=0.0, shadow_dx=0, shadow_dy=0, u=0.0, speed_frac=0.0, phase="ident")
-    box = self.stage.tu95.composite(ctx["ov"], im, pose, px, self.tokens, alpha=1.0, nose_deg=0.0)
+    box = self.stage.tu95.composite(ctx["asset_ov"], im, pose, px, self.tokens, alpha=1.0, nose_deg=0.0,
+                                    separate=self.asset.separate())
     ctx["asset_boxes"].append(box)
     self.asset.record(op["asset"], atype, ctx["t"], 0.0 if op.get("angle") is not None else None, px,
-                      mode="unit")
+                      mode="unit", x=x, y=y, deg=math.degrees(ang))
     return ctx
 
 

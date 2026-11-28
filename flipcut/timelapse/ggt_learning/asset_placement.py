@@ -87,6 +87,56 @@ class AssetPlacement:
     def readable_px(self) -> float:
         return float(self.t["size"]["readable_px_min"])
 
+    # ---- visibility (learned floors, per class and per zoom)
+    def vis(self) -> dict:
+        return self.t.get("visibility") or {}
+
+    def screen_floor(self, typ: str, frame_w: int = 1080) -> float:
+        """Smallest on-screen length this unit may have and still read.
+
+        Two learned signals, whichever is larger: the reference's hull px band and its
+        hull width share (%W). Values and their provenance live in
+        ``learned_asset_placement.json -> visibility``.
+        """
+        v = self.vis()
+        row = self.row(typ)
+        klass = str(row.get("class") or "unknown")
+        band = (v.get("floor_by_class") or {}).get(klass) or (v.get("floor_by_class") or {}).get("unknown") or {}
+        floor = max(float(band.get("min_px") or self.readable_px()),
+                    float(band.get("min_pct_w") or 0.0) * float(frame_w) / 100.0)
+        over = (v.get("type_overrides") or {}).get(typ)
+        # A per-type override is the authority for that type (a drone is a smaller thing than
+        # a bomber); it is not a floor on top of the class value.
+        return float(over) if over is not None else float(floor)
+
+    def wide_weight(self, span_deg: float) -> float:
+        """0 at the tight end of the zoom ladder, 1 once the shot is a wide pull-out."""
+        z = self.vis().get("zoom") or {}
+        lo = float(z.get("tight_span_deg") or 9.0)
+        hi = float(z.get("wide_span_deg") or 45.0)
+        if hi <= lo:
+            return 1.0
+        return max(0.0, min(1.0, (float(span_deg) - lo) / (hi - lo)))
+
+    def visible_len(self, typ: str, design_px: float, span_deg: float | None = None,
+                    frame_w: int = 1080) -> float:
+        """Design size raised to the readable floor, with the wide-zoom bonus.
+
+        Never shrinks a unit: the renderer's ident hero size passes through unchanged.
+        """
+        floor = self.screen_floor(typ, frame_w)
+        z = self.vis().get("zoom") or {}
+        bonus = float(z.get("wide_bonus") or 0.0)
+        if span_deg is not None:
+            floor *= 1.0 + bonus * self.wide_weight(span_deg)
+        return float(max(float(design_px), floor))
+
+    def separate(self) -> dict:
+        return (self.vis().get("separate") or {})
+
+    def flow(self) -> dict:
+        return (self.vis().get("flow") or {})
+
     def formation(self, typ: str, center: tuple[float, float], angle_deg: float,
                   length_px: float) -> list[tuple[float, float]]:
         """Slot positions for the learned formation (single sprites, no baked layout)."""
@@ -128,11 +178,21 @@ class AssetPlacement:
 
     # ---- checks
     def record(self, aid: str, typ: str, t: float, nose_err_deg: float | None, px: float,
-               mode: str = "single") -> None:
-        self.records.append({"id": aid, "type": typ, "t": round(float(t), 3),
-                             "nose_error_deg": None if nose_err_deg is None else round(float(nose_err_deg), 2),
-                             "px": round(float(px), 2), "mode": mode,
-                             "style_class": self.row(typ).get("style_class") or self.group["style_class"]})
+               mode: str = "single", x: float | None = None, y: float | None = None,
+               deg: float | None = None) -> None:
+        rec = {"id": aid, "type": typ, "t": round(float(t), 3),
+               "nose_error_deg": None if nose_err_deg is None else round(float(nose_err_deg), 2),
+               "px": round(float(px), 2), "mode": mode,
+               "style_class": self.row(typ).get("style_class") or self.group["style_class"]}
+        if x is not None and y is not None:
+            # Screen position of the drawn sprite: the visibility gates measure the rendered
+            # frame at this point instead of re-deriving the camera transform.
+            rec["x"], rec["y"] = round(float(x), 1), round(float(y), 1)
+        if deg is not None:
+            # Screen heading of the hull axis (degrees, y down): the contrast gate lays its
+            # footprint mask along the hull instead of guessing a square.
+            rec["deg"] = round(float(deg), 1)
+        self.records.append(rec)
 
     def gate_summary(self) -> dict:
         errs = [abs(r["nose_error_deg"]) for r in self.records if r["nose_error_deg"] is not None]

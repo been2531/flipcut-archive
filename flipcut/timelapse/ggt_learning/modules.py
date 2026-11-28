@@ -936,12 +936,14 @@ class Tu95Motion:
 
     def composite(self, ov: Image.Image, im: Image.Image, pose: FlightPose,
                   length_px: float, tokens: dict | None = None,
-                  alpha: float = 1.0, nose_deg: float = 0.0) -> tuple[int, int, int, int]:
+                  alpha: float = 1.0, nose_deg: float = 0.0,
+                  separate: dict | None = None) -> tuple[int, int, int, int]:
         """Resize, rotate to heading, draw height shadow, paste.
 
         ``nose_deg`` is the sprite's native nose direction (PIL CCW from +X, y-up).
         Supplying it makes a missile whose PNG points left fly nose-first instead of
-        keeping the baked orientation.
+        keeping the baked orientation. ``separate`` is the learned halo+rim pair that
+        keeps a unit from dissolving into a dark sea or a bright desert.
         """
         tokens = tokens or self.tokens
         length_px = max(8.0, float(length_px) * float(pose.scale))
@@ -953,12 +955,22 @@ class Tu95Motion:
             a = rot.getchannel("A").point(lambda v, al=alpha: int(v * al))
             rot.putalpha(a)
         x, y = pose.xy
+        if separate:
+            # height shadow stays; the hull only swaps its flat offset shadow for the
+            # halo+rim pair so the unit reads over water and sand alike.
+            draw_contact_shadow(ov, rot, x, y, tokens, lift_px=pose.lift_px, alpha=alpha)
+            return self._paste_separated(ov, rot, x, y - pose.lift_px, separate)
         # shadow under the rotated sprite
         draw_contact_shadow(ov, rot, x, y, tokens, lift_px=pose.lift_px, alpha=alpha)
         px = int(round(x - rot.width * 0.5))
         py = int(round(y - rot.height * 0.5 - pose.lift_px))
         ov.alpha_composite(rot, (px, py))
         return (px, py, px + rot.width, py + rot.height)
+
+    def _paste_separated(self, ov, rot, x, y, separate: dict):
+        """Halo + rim under the sprite (no second shadow; the height shadow is already drawn)."""
+        import episode_kit as K
+        return K.paste_hull(ov, rot, x, y, separate, shadow=False)
 
 
 # ---------------------------------------------------------------------------

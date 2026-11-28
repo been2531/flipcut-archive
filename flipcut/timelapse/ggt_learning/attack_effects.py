@@ -156,8 +156,12 @@ class AttackEffects:
         return out
 
     def heading_arrow(self, ov: Image.Image, x: float, y: float, angle_deg: float, length_px: float,
-                      draw_frac: float = 1.0, alpha: float = 1.0) -> tuple | None:
-        """Gold movement arrow: width 10.5 px, length <= 30% of the frame, drawn on."""
+                      draw_frac: float = 1.0, alpha: float = 1.0, outline: bool = True) -> tuple | None:
+        """Gold movement arrow: width 10.5 px, length <= 30% of the frame, drawn on.
+
+        ``outline=False`` drops the dark edge: over water the edge doubled the shaft width
+        and read as a shadow instead of the reference's flat gold vector.
+        """
         cfg = self.t["heading_arrow"]
         w = float(np.mean(cfg["shaft_width_px"]))
         L = min(float(length_px), cfg["len_frame_frac_max"] * W)
@@ -170,7 +174,8 @@ class AttackEffects:
         d = ImageDraw.Draw(ov)
         col = _hex_rgb(cfg["color_hex"][0]) + (int(230 * alpha),)
         edge = (20, 16, 8, int(200 * alpha))
-        d.line([(x, y), (x1, y1)], fill=edge, width=int(w + 4))
+        if outline:
+            d.line([(x, y), (x1, y1)], fill=edge, width=int(w + 4))
         d.line([(x, y), (x1, y1)], fill=col, width=int(w))
         h = w * 1.6
         px, py = -uy, ux
