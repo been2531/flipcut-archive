@@ -1,4 +1,5 @@
 name: pr25-rerender
+# First run is started by this push (dispatch after PAT scopes were added).
 # Heavy FlipCut renders run here, not on the bot box. Runs on workflow_dispatch, or on a push to this
 # branch that touches this file.
 on:
