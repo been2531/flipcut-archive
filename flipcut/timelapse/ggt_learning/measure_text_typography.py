@@ -19,7 +19,7 @@ Run:
   python3 measure_text_typography.py --out OUT_DIR --videos ggt2 --fps 2
   python3 measure_text_typography.py --out OUT_DIR --summarize-only   # re-aggregate cached OCR
   python3 measure_text_typography.py --out OUT_DIR --ours a.mp4 b.mp4 # same pipeline on our renders
-Paths: FLIPCUT_GGT_REF_DIR (default /workspace/research/ggt_refs), ggt_japan dir next to it.
+Paths: FLIPCUT_GGT_REF_DIR (default ~/research/ggt_refs), ggt_japan dir next to it.
 """
 from __future__ import annotations
 
@@ -35,10 +35,11 @@ from pathlib import Path
 
 import cv2
 import numpy as np
+import ggt_env as GE
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-REF_DIR = Path(os.environ.get("FLIPCUT_GGT_REF_DIR") or "/workspace/research/ggt_refs")
+REF_DIR = Path(os.environ.get("FLIPCUT_GGT_REF_DIR") or (Path.home() / "research" / "ggt_refs"))
 JAPAN = REF_DIR.parent / "ggt_japan" / "RFJhzBwVFSs.mp4"
 NE_DBF = HERE.parent / "data" / "ne_admin0" / "ne_10m_admin_0_countries.dbf"
 W, H = 1080, 1920
@@ -165,7 +166,7 @@ def num_value(text: str) -> int | None:
 
 # ------------------------------------------------------------------ frames + OCR
 def sample_frames(path: Path, fps: float):
-    cmd = ["ffmpeg", "-v", "error", "-i", str(path), "-vf", f"fps={fps},scale={W}:{H}", "-f", "rawvideo", "-pix_fmt", "bgr24", "-"]
+    cmd = [GE.ffmpeg(), "-v", "error", "-i", str(path), "-vf", f"fps={fps},scale={W}:{H}", "-f", "rawvideo", "-pix_fmt", "bgr24", "-"]
     p = subprocess.Popen(cmd, stdout=subprocess.PIPE)
     n = W * H * 3
     i = 0
@@ -640,7 +641,7 @@ def calibrate(out: Path):
                     cands.append((f"Inter {wgt}", pth, wgt))
             else:
                 cands.append((label, pth, None))
-    for pth, nm in (("/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf", "DejaVu Serif Bold"),):
+    for pth, nm in ((GE.font_path("sans_bold") or "", "DejaVu Serif Bold"),):
         if Path(pth).exists():
             cands.append((nm, pth, None))
     rows = []

@@ -1,0 +1,905 @@
+{
+ "schema": "flipcut.learned_bot_requests/1.0",
+ "kind": "learned_text_styles",
+ "generated_by": "build_learned_bot_requests.py",
+ "source_docs": [
+  "flipcut/research/pickle_request_text_typography.md"
+ ],
+ "looks": {
+  "satellite": {
+   "episode_types": [
+    "modern_geo_route",
+    "modern_geo",
+    "comparison",
+    "chokepoint"
+   ],
+   "sample_videos": [
+    "6yqQ2N7Yy1Q",
+    "DjhZuN0woDY",
+    "FmWxPKSGdms",
+    "mtXDt-TJht4",
+    "odfKkOyob24"
+   ],
+   "n_frames_measured": "5 videos, 4 fps OCR",
+   "kinds": {
+    "country": {
+     "n": 5,
+     "low_n": true,
+     "case": "title",
+     "height_pct_h": {
+      "p10": 1.85,
+      "p50": 2.52,
+      "p90": 4.47
+     },
+     "px": {
+      "p50": 48
+     },
+     "fill_hex": "#F8FBF8",
+     "fill_family": "white",
+     "outline": {
+      "present": true,
+      "hex": "#919A9A",
+      "width_px": 1.4,
+      "style": "thin_ring"
+     },
+     "shadow": {
+      "dx": 2,
+      "dy": 3,
+      "blur": 5,
+      "alpha": 0.35
+     },
+     "tilt_deg": {
+      "p50": 2.7,
+      "over4_frac": 0.4
+     },
+     "dwell_s": {
+      "p10": 1.1,
+      "p50": 1.25,
+      "p90": 2.85
+     },
+     "pos_pct": {
+      "cx": 68.6,
+      "cy": 43.2
+     },
+     "stroke_contrast": 0.55,
+     "stem_h": 0.12,
+     "width_per_char_h": 0.72,
+     "font_candidates": [
+      "inter"
+     ],
+     "font_choice": "inter"
+    },
+    "water_body": {
+     "n": 11,
+     "case": "title",
+     "height_pct_h": {
+      "p10": 1.64,
+      "p50": 2.58,
+      "p90": 4.26
+     },
+     "px": {
+      "p50": 50
+     },
+     "fill_hex": "#59C2A6",
+     "fill_family": "teal",
+     "outline": {
+      "present": true,
+      "hex": "#8FA6A0",
+      "width_px": 1.0,
+      "style": "thin_ring_faint"
+     },
+     "shadow": {
+      "dx": 2,
+      "dy": 3,
+      "blur": 5,
+      "alpha": 0.3
+     },
+     "tilt_deg": {
+      "p50": 5.6,
+      "over4_frac": 0.64,
+      "source": "waterway_axis"
+     },
+     "dwell_s": {
+      "p10": 1.5,
+      "p50": 2.25,
+      "p90": 4.5
+     },
+     "pos_pct": {
+      "cx": 61.6,
+      "cy": 43.1
+     },
+     "stroke_contrast": 0.52,
+     "stem_h": 0.11,
+     "width_per_char_h": 0.75,
+     "font_candidates": [
+      "inter"
+     ],
+     "font_choice": "inter"
+    },
+    "place": {
+     "n": 63,
+     "case": "title",
+     "height_pct_h": {
+      "p10": 1.63,
+      "p50": 2.04,
+      "p90": 4.2
+     },
+     "px": {
+      "p50": 39
+     },
+     "fill_hex": "#F8FBF8",
+     "fill_family": "white",
+     "outline": {
+      "present": true,
+      "hex": "#949C9C",
+      "width_px": 1.2,
+      "style": "thin_ring"
+     },
+     "shadow": {
+      "dx": 2,
+      "dy": 3,
+      "blur": 4,
+      "alpha": 0.35
+     },
+     "tilt_deg": {
+      "p50": 1.6,
+      "over4_frac": 0.32
+     },
+     "dwell_s": {
+      "p10": 0.5,
+      "p50": 1.75,
+      "p90": 6.35
+     },
+     "pos_pct": {
+      "cx": 47.9,
+      "cy": 39.8
+     },
+     "stroke_contrast": 0.56,
+     "stem_h": 0.13,
+     "width_per_char_h": 0.72,
+     "font_candidates": [
+      "inter"
+     ],
+     "font_choice": "inter"
+    },
+    "event_title": {
+     "n": 9,
+     "case": "title",
+     "height_pct_h": {
+      "p10": 2.0,
+      "p50": 2.29,
+      "p90": 2.6
+     },
+     "px": {
+      "p50": 44
+     },
+     "fill_hex": "#333B30",
+     "fill_family": "olive_dark",
+     "outline": {
+      "present": false,
+      "hex": "",
+      "width_px": 0.0
+     },
+     "shadow": {
+      "dx": 1,
+      "dy": 2,
+      "blur": 4,
+      "alpha": 0.3
+     },
+     "tilt_deg": {
+      "p50": 2.9,
+      "over4_frac": 0.44
+     },
+     "dwell_s": {
+      "p10": 1.0,
+      "p50": 2.0,
+      "p90": 4.0
+     },
+     "pos_pct": {
+      "cx": 50.0,
+      "cy": 34.0
+     },
+     "stroke_contrast": 0.43,
+     "stem_h": 0.11,
+     "width_per_char_h": 0.7,
+     "font_candidates": [
+      "dejavu_serif_bold"
+     ],
+     "font_choice": "dejavu_serif_bold",
+     "historical_look_only": true
+    },
+    "quantity": {
+     "n": 29,
+     "case": "value_unit_single_line",
+     "height_pct_h": {
+      "p10": 2.01,
+      "p50": 3.39,
+      "p90": 5.48
+     },
+     "px": {
+      "p50": 65
+     },
+     "fill_hex": "#FBEA2D",
+     "fill_family": "yellow_then_white_unit",
+     "unit_fill_hex": "#F8FBF8",
+     "unit_case": "lower",
+     "outline": {
+      "present": false,
+      "hex": "",
+      "width_px": 0.0
+     },
+     "shadow": {
+      "dx": 2,
+      "dy": 3,
+      "blur": 6,
+      "alpha": 0.4
+     },
+     "tilt_deg": {
+      "p50": 6.1,
+      "over4_frac": 0.59,
+      "source": "route_or_measure_axis"
+     },
+     "dwell_s": {
+      "p10": 0.5,
+      "p50": 1.75,
+      "p90": 3.55
+     },
+     "pos_pct": {
+      "cx": 51.6,
+      "cy": 38.6
+     },
+     "stroke_contrast": 0.58,
+     "stem_h": 0.13,
+     "width_per_char_h": 0.7,
+     "font_candidates": [
+      "inter"
+     ],
+     "font_choice": "inter"
+    },
+    "count": {
+     "n": 7,
+     "case": "value_only",
+     "height_pct_h": {
+      "p10": 1.14,
+      "p50": 2.27,
+      "p90": 6.17
+     },
+     "px": {
+      "p50": 44
+     },
+     "fill_hex": "#FBEA2D",
+     "fill_family": "yellow",
+     "outline": {
+      "present": false,
+      "hex": "",
+      "width_px": 0.0
+     },
+     "shadow": {
+      "dx": 2,
+      "dy": 3,
+      "blur": 6,
+      "alpha": 0.4
+     },
+     "tilt_deg": {
+      "p50": 1.0,
+      "over4_frac": 0.29
+     },
+     "dwell_s": {
+      "p10": 0.5,
+      "p50": 0.5,
+      "p90": 3.65,
+      "lower_bound_only": true
+     },
+     "pos_pct": {
+      "cx": 50.8,
+      "cy": 34.9
+     },
+     "stroke_contrast": 0.58,
+     "stem_h": 0.13,
+     "width_per_char_h": 0.7,
+     "font_candidates": [
+      "inter"
+     ],
+     "font_choice": "inter"
+    },
+    "year": {
+     "n": 3,
+     "low_n": true,
+     "case": "value_only",
+     "height_pct_h": {
+      "p10": 2.31,
+      "p50": 2.34,
+      "p90": 4.8
+     },
+     "px": {
+      "p50": 40
+     },
+     "fill_hex": "#F8FBF8",
+     "fill_family": "white_or_yellow",
+     "outline": {
+      "present": false,
+      "hex": "",
+      "width_px": 0.0
+     },
+     "shadow": {
+      "dx": 2,
+      "dy": 3,
+      "blur": 5,
+      "alpha": 0.35
+     },
+     "tilt_deg": {
+      "p50": 0.5,
+      "over4_frac": 0.0
+     },
+     "dwell_s": {
+      "p10": 0.6,
+      "p50": 1.0,
+      "p90": 1.6
+     },
+     "pos_pct": {
+      "cx": 39.1,
+      "cy": 30.0
+     },
+     "stroke_contrast": 0.58,
+     "stem_h": 0.13,
+     "width_per_char_h": 0.7,
+     "font_candidates": [
+      "inter"
+     ],
+     "font_choice": "inter"
+    },
+    "date": {
+     "n": 6,
+     "case": "title",
+     "height_pct_h": {
+      "p10": 1.9,
+      "p50": 2.08,
+      "p90": 2.4
+     },
+     "px": {
+      "p50": 40
+     },
+     "fill_hex": "#4E4A32",
+     "fill_family": "subject_color",
+     "outline": {
+      "present": false,
+      "hex": "",
+      "width_px": 0.0
+     },
+     "shadow": {
+      "dx": 1,
+      "dy": 2,
+      "blur": 4,
+      "alpha": 0.3
+     },
+     "tilt_deg": {
+      "p50": 3.6,
+      "over4_frac": 0.35,
+      "source": "event_axis"
+     },
+     "dwell_s": {
+      "p10": 1.0,
+      "p50": 2.0,
+      "p90": 4.0
+     },
+     "pos_pct": {
+      "cx": 50.0,
+      "cy": 36.0
+     },
+     "stroke_contrast": 0.41,
+     "stem_h": 0.11,
+     "width_per_char_h": 0.7,
+     "font_candidates": [
+      "dejavu_serif_bold"
+     ],
+     "font_choice": "dejavu_serif_bold",
+     "historical_look_only": true
+    },
+    "percent": {
+     "n": 0,
+     "low_n": true,
+     "default_on": false,
+     "case": "value_only",
+     "height_pct_h": {
+      "p10": 2.0,
+      "p50": 2.4,
+      "p90": 3.0
+     },
+     "px": {
+      "p50": 46
+     },
+     "fill_hex": "#FBEA2D",
+     "fill_family": "yellow",
+     "outline": {
+      "present": false,
+      "hex": "",
+      "width_px": 0.0
+     },
+     "shadow": {
+      "dx": 2,
+      "dy": 3,
+      "blur": 6,
+      "alpha": 0.4
+     },
+     "tilt_deg": {
+      "p50": 0.0,
+      "over4_frac": 0.0
+     },
+     "dwell_s": {
+      "p10": 0.5,
+      "p50": 1.0,
+      "p90": 2.0
+     },
+     "pos_pct": {
+      "cx": 50.0,
+      "cy": 34.0
+     },
+     "stroke_contrast": 0.58,
+     "stem_h": 0.13,
+     "width_per_char_h": 0.7,
+     "font_candidates": [
+      "inter"
+     ],
+     "font_choice": "inter",
+     "note": "0 of 6 reference videos; 12% of the 13-video cross-check -> default OFF"
+    },
+    "micro_label": {
+     "n": 107,
+     "case": "upper",
+     "height_pct_h": {
+      "p10": 0.7,
+      "p50": 0.8,
+      "p90": 0.9
+     },
+     "px": {
+      "p50": 16
+     },
+     "fill_hex": "#F8FBF8",
+     "fill_family": "white",
+     "outline": {
+      "present": false,
+      "hex": "",
+      "width_px": 0.0
+     },
+     "shadow": {
+      "dx": 1,
+      "dy": 2,
+      "blur": 3,
+      "alpha": 0.3
+     },
+     "tilt_deg": {
+      "p50": 0.0,
+      "over4_frac": 0.0
+     },
+     "dwell_s": {
+      "p10": 0.5,
+      "p50": 1.0,
+      "p90": 2.0
+     },
+     "pos_pct": {
+      "cx": 50.0,
+      "cy": 40.0
+     },
+     "stroke_contrast": 0.58,
+     "stem_h": 0.12,
+     "width_per_char_h": 0.7,
+     "font_candidates": [
+      "inter"
+     ],
+     "font_choice": "inter",
+     "special_scenes_only": [
+      "country_size_infographic"
+     ]
+    }
+   }
+  },
+  "historical": {
+   "episode_types": [
+    "historical_war",
+    "bible",
+    "ancient"
+   ],
+   "sample_videos": [
+    "RFJhzBwVFSs"
+   ],
+   "kinds": {
+    "event_title": {
+     "case": "title",
+     "px": {
+      "p50": 44
+     },
+     "fill_hex": "#333B30",
+     "outline": {
+      "present": false,
+      "width_px": 0.0
+     },
+     "shadow": {
+      "dx": 1,
+      "dy": 2,
+      "blur": 4,
+      "alpha": 0.3
+     },
+     "tilt_deg": {
+      "p50": 2.9,
+      "over4_frac": 0.44
+     },
+     "dwell_s": {
+      "p10": 1.0,
+      "p50": 2.0,
+      "p90": 4.0
+     },
+     "pos_pct": {
+      "cx": 50.0,
+      "cy": 34.0
+     },
+     "stroke_contrast": 0.43,
+     "font_choice": "dejavu_serif_bold",
+     "date_second_line": true
+    },
+    "date": {
+     "case": "title",
+     "px": {
+      "p50": 40
+     },
+     "fill_hex": "#4E4A32",
+     "outline": {
+      "present": false,
+      "width_px": 0.0
+     },
+     "shadow": {
+      "dx": 1,
+      "dy": 2,
+      "blur": 4,
+      "alpha": 0.3
+     },
+     "tilt_deg": {
+      "p50": 3.6,
+      "over4_frac": 0.35
+     },
+     "dwell_s": {
+      "p10": 1.0,
+      "p50": 2.0,
+      "p90": 4.0
+     },
+     "pos_pct": {
+      "cx": 50.0,
+      "cy": 36.0
+     },
+     "stroke_contrast": 0.41,
+     "font_choice": "dejavu_serif_bold"
+    },
+    "country": {
+     "case": "upper",
+     "px": {
+      "p50": 37
+     },
+     "fill_hex": "#FBF6E4",
+     "outline": {
+      "present": false,
+      "width_px": 0.0
+     },
+     "shadow": {
+      "dx": 1,
+      "dy": 2,
+      "blur": 4,
+      "alpha": 0.3
+     },
+     "tilt_deg": {
+      "p50": 0.0,
+      "over4_frac": 0.0
+     },
+     "dwell_s": {
+      "p10": 1.0,
+      "p50": 2.0,
+      "p90": 3.0
+     },
+     "pos_pct": {
+      "cx": 50.0,
+      "cy": 40.0
+     },
+     "stroke_contrast": 0.5,
+     "font_choice": "dejavu_serif_bold",
+     "banner_only": true
+    },
+    "count": {
+     "case": "value_only",
+     "px": {
+      "p50": 40
+     },
+     "fill_hex": "#33230C",
+     "outline": {
+      "present": false,
+      "width_px": 0.0
+     },
+     "shadow": {
+      "dx": 1,
+      "dy": 2,
+      "blur": 4,
+      "alpha": 0.3
+     },
+     "tilt_deg": {
+      "p50": 0.0,
+      "over4_frac": 0.0
+     },
+     "dwell_s": {
+      "p10": 1.0,
+      "p50": 2.0,
+      "p90": 3.0
+     },
+     "pos_pct": {
+      "cx": 50.0,
+      "cy": 35.0
+     },
+     "stroke_contrast": 0.5,
+     "font_choice": "dejavu_serif_bold"
+    },
+    "quantity": {
+     "case": "value_unit_single_line",
+     "px": {
+      "p50": 25
+     },
+     "fill_hex": "#4E4A32",
+     "outline": {
+      "present": false,
+      "width_px": 0.0
+     },
+     "shadow": {
+      "dx": 1,
+      "dy": 2,
+      "blur": 4,
+      "alpha": 0.3
+     },
+     "tilt_deg": {
+      "p50": 0.0,
+      "over4_frac": 0.0
+     },
+     "dwell_s": {
+      "p10": 1.0,
+      "p50": 2.0,
+      "p90": 3.0
+     },
+     "pos_pct": {
+      "cx": 50.0,
+      "cy": 38.0
+     },
+     "stroke_contrast": 0.5,
+     "font_choice": "dejavu_serif_bold"
+    }
+   }
+  }
+ },
+ "ours_measured_2026_11_27": {
+  "source": "flipcut/research/pickle_request_text_typography.md §2.3",
+  "country": {
+   "case": "upper",
+   "px": 46,
+   "outline_px": 2.9,
+   "tilt": 0.0,
+   "dwell_s": 6.0
+  },
+  "water_body": {
+   "case": "upper",
+   "px": 43,
+   "outline_px": 2.9,
+   "tilt": 0.0,
+   "dwell_s": 4.33
+  },
+  "place": {
+   "case": "upper",
+   "px": 49,
+   "outline_px": 3.4,
+   "tilt": 0.0,
+   "dwell_s": 2.33
+  },
+  "quantity": {
+   "case": "upper",
+   "px": 71,
+   "outline_px": 3.7,
+   "tilt": 0.0,
+   "dwell_s": 3.17
+  },
+  "count": {
+   "case": "value_only",
+   "px": 87,
+   "outline_px": 4.2,
+   "tilt": 0.0,
+   "dwell_s": 3.0
+  },
+  "percent": {
+   "case": "value_only",
+   "px": 89,
+   "outline_px": 4.2,
+   "tilt": 0.0,
+   "dwell_s": 2.67
+  },
+  "text_visible_frac_of_runtime": [
+   0.29,
+   0.49
+  ],
+  "numeric_verbatim_in_narration_frac": 0.6
+ },
+ "contrast_safe": {
+  "note": "teal at #59C2A6 measures 2.75:1 over this plate's ocean; #6FD0B4 measures >=3.0 and stays in the reference teal family",
+  "water_body_hex": "#6FD0B4",
+  "min_ratio": 3.0
+ },
+ "classifier": {
+  "kind_order": [
+   "percent",
+   "quantity",
+   "count",
+   "year",
+   "date",
+   "water_body",
+   "country",
+   "place"
+  ],
+  "percent": {
+   "regex": "^\\s*[-+]?\\d+(?:\\.\\d+)?\\s*%$"
+  },
+  "quantity": {
+   "regex": "^\\s*[-+]?[$€£]?\\d[\\d,]*(?:\\.\\d+)?\\s*(?:km|mi|m|kg|t|tons?|ft|years?|days?|weeks?|hours?|minutes?)\\b",
+   "unit_regex": "(km|mi|m|kg|t|tons?|ft|years?|days?|weeks?|hours?|minutes?)$"
+  },
+  "year": {
+   "regex": "^\\s*(?:1[0-9]{3}|20[0-9]{2})\\s*$"
+  },
+  "date": {
+   "regex": "^\\s*(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\\.?\\s+(?:\\d{1,2}(?:[,–-]\\s*\\d{1,2})?|\\d{4})(?:,?\\s*\\d{4})?\\s*$"
+  },
+  "count": {
+   "regex": "^\\s*\\$?\\d[\\d,]*(?:\\.\\d+)?\\s*[BbMmKk]?\\s*$"
+  },
+  "water_keywords": [
+   "sea",
+   "ocean",
+   "gulf",
+   "strait",
+   "channel",
+   "bay",
+   "canal",
+   "lake",
+   "river",
+   "sound",
+   "passage",
+   "reef"
+  ],
+  "event_keywords": [
+   "battle",
+   "siege",
+   "war",
+   "attack",
+   "invasion",
+   "treaty",
+   "hijack",
+   "massacre",
+   "revolution"
+  ],
+  "byte_exact": true
+ },
+ "placement_rules": {
+  "sources": "flipcut/research/pickle_request_text_typography.md §3.4",
+  "distance": {
+   "anchor": "measure_line_midpoint",
+   "offset_dir": "normal_to_line",
+   "offset_min_text_h": 1.0,
+   "rotate_to": "line_angle",
+   "keep_upright": true,
+   "stack_secondary_same_angle": true
+  },
+  "duration": {
+   "anchor": "path_segment_over_span",
+   "rotate_to": "segment_angle"
+  },
+  "count": {
+   "anchor": "asset_cluster_center",
+   "offset_dir": "up",
+   "tilt_deg": 0.0
+  },
+  "year": {
+   "pos_pct": {
+    "cx": [
+     38,
+     46
+    ],
+    "cy": [
+     20,
+     30
+    ]
+   },
+   "tilt_deg": 0.0
+  },
+  "date": {
+   "anchor": "event_title",
+   "offset_dir": "below",
+   "same_axis": true
+  },
+  "percent": {
+   "anchor": "affected_region_center",
+   "avoid": [
+    "place_labels"
+   ]
+  },
+  "corner_panel": {
+   "allowed": false,
+   "reason": "reference has <=14% fixed-corner numerics"
+  },
+  "caption_gap_pct_h_min": 12.0,
+  "safe_top_pct_h": 14.5,
+  "max_overlap_px": 0,
+  "max_simultaneous_text_groups_p90": 3,
+  "dwell_cap_s": 4.0,
+  "text_visible_frac_max": 0.4
+ },
+ "need_rules": {
+  "sources": "flipcut/research/pickle_request_text_typography.md §3.5",
+  "percent_default_on": false,
+  "max_count_per_beat": 1,
+  "allowed_reasons": [
+   "precision_value",
+   "beat_core",
+   "era_anchor",
+   "spoken_duplicate_hook"
+  ],
+  "none_reason_action": "drop",
+  "uppercase_explainer_line": false
+ },
+ "font_candidates": {
+  "note": "OFL fonts already vendored (Inter, Anton); distance re-check belongs to --calibrate.",
+  "inter": {
+   "file": "Inter-Variable.ttf",
+   "license": "OFL-Inter.txt",
+   "family_class": "humanist_sans_bold",
+   "stem_h": [
+    0.12,
+    0.16
+   ],
+   "stroke_contrast": [
+    0.6,
+    0.8
+   ],
+   "width_per_char_h": [
+    0.59,
+    0.79
+   ],
+   "distance_to_satellite_labels": 0.22
+  },
+  "anton": {
+   "file": "Anton-Regular.ttf",
+   "license": "OFL-Anton.txt",
+   "family_class": "condensed_sans",
+   "stem_h": [
+    0.12,
+    0.14
+   ],
+   "stroke_contrast": [
+    0.76,
+    0.8
+   ],
+   "width_per_char_h": [
+    0.4,
+    0.47
+   ],
+   "distance_to_satellite_labels": 0.61,
+   "verdict": "too condensed for map numbers (reference uses wide humanist/geometric sans)"
+  },
+  "dejavu_serif_bold": {
+   "file": "DejaVuSerif-Bold.ttf",
+   "license": "DejaVu (free)",
+   "family_class": "old_style_serif",
+   "stem_h": [
+    0.09,
+    0.11
+   ],
+   "stroke_contrast": [
+    0.4,
+    0.45
+   ],
+   "width_per_char_h": [
+    0.65,
+    0.75
+   ],
+   "distance_to_historical_labels": 0.18
+  }
+ }
+}

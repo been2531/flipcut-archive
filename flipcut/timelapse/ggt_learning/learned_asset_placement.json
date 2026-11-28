@@ -1,0 +1,374 @@
+{
+ "schema": "flipcut.learned_bot_requests/1.0",
+ "kind": "learned_asset_placement",
+ "generated_by": "build_learned_bot_requests.py",
+ "source_docs": [
+  "flipcut/research/pickle_request_asset_marking.md §7–8",
+  "flipcut/research/pickle_request_reference_extras.md"
+ ],
+ "looks": {
+  "satellite": {
+   "episode_types": [
+    "modern_geo_route",
+    "modern_geo",
+    "comparison",
+    "chokepoint"
+   ],
+   "style_class": "stylized_3d",
+   "allowed_classes": [
+    "stylized_3d",
+    "flat_cartoon",
+    "sticker_white_outline"
+   ],
+   "forbidden_classes": [
+    "photoreal_3d"
+   ],
+   "map_bg": "flat_cartographic_hillshade",
+   "outline": {
+    "present": false,
+    "hex": "",
+    "width_px": 0.0
+   },
+   "delta_lsv": {
+    "dL": [
+     -3.0,
+     3.0
+    ],
+    "dS": [
+     -0.1,
+     0.1
+    ],
+    "dV": [
+     -0.05,
+     0.05
+    ]
+   },
+   "internal_contrast_std_max": 10.0
+  },
+  "historical": {
+   "episode_types": [
+    "historical_war",
+    "bible",
+    "ancient"
+   ],
+   "style_class": "stylized_3d",
+   "allowed_classes": [
+    "stylized_3d",
+    "flat_cartoon"
+   ],
+   "forbidden_classes": [
+    "photoreal_3d"
+   ],
+   "map_bg": "painted_relief",
+   "outline": {
+    "present": false,
+    "hex": "",
+    "width_px": 0.0
+   },
+   "delta_lsv": {
+    "dL": [
+     -10.0,
+     30.0
+    ],
+    "dS": [
+     -0.3,
+     0.1
+    ],
+    "dV": [
+     -0.2,
+     0.3
+    ]
+   },
+   "internal_contrast_std_max": 12.0
+  }
+ },
+ "types": {
+  "container_ship": {
+   "class": "ocean_liner",
+   "sprite_keys": [
+    "container_neopanamax_photoreal_3d"
+   ],
+   "single_unit": true,
+   "native_heading_deg": 0.0,
+   "view": "topdown",
+   "rotate_with_route": true,
+   "scale_pct_fh": [
+    3.0,
+    15.0
+   ],
+   "style_class": "stylized_3d",
+   "source": "GGT fleet t=10.4 measured 91-104 px on 1920 (4.7-5.4 %FH); ident hero up to 264 px (13.8 %FH)"
+  },
+  "tanker": {
+   "class": "ocean_liner",
+   "sprite_keys": [
+    "tanker_vlcc_photoreal_3d"
+   ],
+   "single_unit": true,
+   "native_heading_deg": 0.0,
+   "view": "topdown",
+   "rotate_with_route": true,
+   "scale_pct_fh": [
+    3.0,
+    15.0
+   ],
+   "style_class": "stylized_3d",
+   "source": "no modern VLCC in the allowed refs (proposal); route alignment from the fleet rule"
+  },
+  "carrier": {
+   "class": "ocean_liner",
+   "sprite_keys": [
+    "unit_carrier_docu"
+   ],
+   "single_unit": true,
+   "native_heading_deg": 163.9,
+   "view": "three_quarter",
+   "rotate_with_route": false,
+   "scale_pct_fh": [
+    3.0,
+    15.0
+   ],
+   "style_class": "stylized_3d",
+   "source": "manual nose left (163.9 deg); 3/4 pose is not in the reference — style proposal"
+  },
+  "fighter": {
+   "class": "air",
+   "sprite_keys": [
+    "unit_fighter_jet_docu"
+   ],
+   "baked_pack_keys": [
+    "unit_fighter_docu"
+   ],
+   "single_unit": true,
+   "native_heading_deg": 0.0,
+   "view": "topdown",
+   "rotate_with_route": true,
+   "scale_pct_fh": [
+    3.3,
+    3.4
+   ],
+   "formation": {
+    "pattern": "2-2-2",
+    "count": 6,
+    "spacing": 0.55,
+    "jitter": 0.15
+   },
+   "style_class": "stylized_3d",
+   "source": "GGT Pearl t=13.0: 6 individual aircraft 63-65 px (3.3-3.4 %FH), varied noses"
+  },
+  "ww2_bomber": {
+   "class": "air",
+   "sprite_keys": [
+    "unit_tu95_bomber_docu"
+   ],
+   "baked_pack_keys": [
+    "unit_ww2_bomber_docu"
+   ],
+   "single_unit": true,
+   "native_heading_deg": 0.0,
+   "view": "topdown",
+   "rotate_with_route": true,
+   "scale_pct_fh": [
+    3.0,
+    6.0
+   ],
+   "formation": {
+    "pattern": "line",
+    "count": 3,
+    "spacing": 0.7,
+    "jitter": 0.1
+   },
+   "style_class": "stylized_3d",
+   "source": "GGT t=54.5-56 s bombing: only the flash closes; formation unmeasured"
+  },
+  "cruise_missile": {
+   "class": "air",
+   "sprite_keys": [
+    "unit_flying_missile_single_docu"
+   ],
+   "baked_pack_keys": [
+    "unit_flying_missile_docu"
+   ],
+   "single_unit": true,
+   "native_heading_deg": 171.3,
+   "view": "three_quarter",
+   "rotate_with_route": true,
+   "scale_pct_fh": [
+    2.0,
+    4.0
+   ],
+   "formation": {
+    "pattern": "none",
+    "count": 1,
+    "spacing": 0.0,
+    "jitter": 0.0
+   },
+   "style_class": "stylized_3d",
+   "source": "ours measured: nose 171.3 deg (white cap) vs motion 168-171 deg after correction; reference has no modern missile (proposal)"
+  },
+  "fpv_drone": {
+   "class": "air",
+   "sprite_keys": [
+    "unit_fpv_drone_single_docu"
+   ],
+   "baked_pack_keys": [
+    "unit_fpv_drone_docu"
+   ],
+   "single_unit": true,
+   "native_heading_deg": 178.6,
+   "view": "three_quarter",
+   "rotate_with_route": true,
+   "scale_pct_fh": [
+    1.8,
+    3.5
+   ],
+   "formation": {
+    "pattern": "none",
+    "count": 1,
+    "spacing": 0.0,
+    "jitter": 0.0
+   },
+   "style_class": "stylized_3d",
+   "source": "ours measured: unit nose 178.6 deg (mean of 3); no FPV drone in reference (proposal)"
+  },
+  "helicopter": {
+   "class": "air",
+   "sprite_keys": [
+    "unit_helicopter_docu"
+   ],
+   "single_unit": false,
+   "native_heading_deg": 180.0,
+   "view": "three_quarter",
+   "rotate_with_route": true,
+   "scale_pct_fh": [
+    2.5,
+    5.0
+   ],
+   "formation": {
+    "pattern": "none",
+    "count": 1,
+    "spacing": 0.0,
+    "jitter": 0.0
+   },
+   "style_class": "stylized_3d",
+   "source": "no reference — proposal"
+  },
+  "tank": {
+   "class": "ground",
+   "sprite_keys": [
+    "unit_ww2_tank"
+   ],
+   "single_unit": false,
+   "native_heading_deg": 0.0,
+   "view": "three_quarter",
+   "rotate_with_route": true,
+   "scale_pct_fh": [
+    2.0,
+    4.0
+   ],
+   "formation": {
+    "pattern": "line",
+    "count": 3,
+    "spacing": 0.5,
+    "jitter": 0.1
+   },
+   "style_class": "stylized_3d",
+   "source": "no reference — proposal"
+  },
+  "artillery": {
+   "class": "ground",
+   "sprite_keys": [
+    "unit_artillery_mlrs_docu"
+   ],
+   "single_unit": false,
+   "native_heading_deg": 0.0,
+   "view": "three_quarter",
+   "rotate_with_route": true,
+   "scale_pct_fh": [
+    2.0,
+    4.0
+   ],
+   "formation": {
+    "pattern": "line",
+    "count": 2,
+    "spacing": 0.6,
+    "jitter": 0.1
+   },
+   "style_class": "stylized_3d",
+   "source": "no reference — proposal"
+  },
+  "submarine": {
+   "class": "ocean_liner",
+   "sprite_keys": [
+    "unit_submarine"
+   ],
+   "single_unit": true,
+   "native_heading_deg": 0.0,
+   "view": "topdown",
+   "rotate_with_route": true,
+   "scale_pct_fh": [
+    3.0,
+    6.0
+   ],
+   "formation": {
+    "pattern": "none",
+    "count": 1,
+    "spacing": 0.0,
+    "jitter": 0.0
+   },
+   "style_class": "stylized_3d",
+   "source": "no reference — proposal"
+  },
+  "unknown": {
+   "class": "unknown",
+   "sprite_keys": [],
+   "single_unit": true,
+   "native_heading_deg": 0.0,
+   "view": "topdown",
+   "rotate_with_route": true,
+   "scale_pct_fh": [
+    2.0,
+    5.0
+   ],
+   "style_class": "stylized_3d",
+   "source": "unresolved type — reported by G-ASSET-STYLE, never a red vector"
+  }
+ },
+ "heading": {
+  "png_nose_plus_x": true,
+  "max_error_deg": 20.0,
+  "source": "GGT fleet nose vs gold arrow 14-17 deg endpoint error; container t=18 0.1-1.8 deg"
+ },
+ "size": {
+  "readable_px_min": 63.0,
+  "hero_max_pct_fh": 49.6,
+  "zoom_modes": [
+   "follow_camera",
+   "constant_icon"
+  ]
+ },
+ "motion": {
+  "rotate_to_tangent": true,
+  "turn_bank_max_deg": 18.0,
+  "enter_fade_s": 0.2,
+  "enter_scale": [
+   0.92,
+   1.0
+  ],
+  "exit_fade_s": 0.2,
+  "easing": "exp_out",
+  "easing_source": "proposal (reference easing unmeasured)",
+  "bank_on_turn": true
+ },
+ "qc": {
+  "heading_p90_max_deg": 20.0,
+  "single_unit": true,
+  "scale_pct_fh": [
+   1.8,
+   6.0
+  ],
+  "style_class": "stylized_3d",
+  "occlude_max_px": 0,
+  "denominator_min": 1
+ }
+}

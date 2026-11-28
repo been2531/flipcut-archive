@@ -52,6 +52,11 @@ def load(root: Path | None = None) -> dict:
     ident_zoom = _load_json(root / "learned_ident_zoom.json")
     refs = _load_json(root / "best_reference_examples.json")
     cog = _load_json(root / "coggnize_premium_candidates.json")
+    learned_text = _load_json(root / "learned_text_styles.json")
+    learned_attack = _load_json(root / "learned_attack_effects.json")
+    learned_vessel = _load_json(root / "learned_vessel_water.json")
+    learned_asset = _load_json(root / "learned_asset_placement.json")
+    learned_extras = _load_json(root / "learned_reference_extras.json")
     cam = (presets.get("camera_policy") or {})
     qc = (presets.get("qc_thresholds") or {})
     typ_rules = (rules.get("typography") or rules.get("qc_thresholds") or {})
@@ -186,8 +191,18 @@ def load(root: Path | None = None) -> dict:
             "medallion_requires_licensed_person": True,
             "landmark_3d_requires_mesh": True,
         },
+        "text_styles": learned_text,
+        "attack_effects": learned_attack,
+        "vessel_water": learned_vessel,
+        "asset_placement": learned_asset,
+        "reference_extras": learned_extras,
         "sources": {
             "learned_coverage": str(root / "learned_coverage.json"),
+            "learned_text_styles": str(root / "learned_text_styles.json"),
+            "learned_attack_effects": str(root / "learned_attack_effects.json"),
+            "learned_vessel_water": str(root / "learned_vessel_water.json"),
+            "learned_asset_placement": str(root / "learned_asset_placement.json"),
+            "learned_reference_extras": str(root / "learned_reference_extras.json"),
             "learned_usage_rules": str(root / "learned_usage_rules.json"),
             "learned_ident_zoom": str(root / "learned_ident_zoom.json"),
             "presets": str(root / "geoglobetales_presets.json"),
@@ -222,6 +237,20 @@ def load(root: Path | None = None) -> dict:
     cam.setdefault("ident_zoom_word_offset_s", 0.0)
     tokens["usage_rules"] = usage
     return tokens
+
+
+def look_for_episode_type(episode_type: str, tokens: dict | None = None) -> dict:
+    """Look group names per learned table for one episode type (satellite / historical)."""
+    t = tokens or load()
+    out = {}
+    for key, section in (("text", "text_styles"), ("asset", "asset_placement")):
+        looks = (t.get(section) or {}).get("looks") or {}
+        for name, g in looks.items():
+            if episode_type in (g.get("episode_types") or []):
+                out[key] = name
+                break
+        out.setdefault(key, "satellite" if "satellite" in looks else next(iter(looks), "satellite"))
+    return out
 
 
 def get(tokens: dict, dotted: str, default=None):

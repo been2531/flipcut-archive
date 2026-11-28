@@ -15,13 +15,14 @@ import subprocess
 from pathlib import Path
 
 import cv2
+import ggt_env as GE
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
 
 
 def decode_from_start(mp4: Path, seconds: float, fps: float, w: int, h: int) -> np.ndarray:
-    cmd = ["ffmpeg", "-nostdin", "-v", "error", "-i", str(mp4), "-t", str(seconds),
+    cmd = [GE.ffmpeg(), "-nostdin", "-v", "error", "-i", str(mp4), "-t", str(seconds),
            "-vf", f"fps={fps},scale={w}:{h}:flags=area", "-f", "rawvideo", "-pix_fmt", "bgr24", "-"]
     raw = subprocess.run(cmd, capture_output=True, timeout=90).stdout
     fb = w * h * 3
@@ -30,7 +31,7 @@ def decode_from_start(mp4: Path, seconds: float, fps: float, w: int, h: int) -> 
 
 
 def last_frame(mp4: Path, w: int, h: int) -> np.ndarray:
-    cmd = ["ffmpeg", "-nostdin", "-v", "error", "-sseof", "-0.12", "-i", str(mp4), "-frames:v", "1",
+    cmd = [GE.ffmpeg(), "-nostdin", "-v", "error", "-sseof", "-0.12", "-i", str(mp4), "-frames:v", "1",
            "-vf", f"scale={w}:{h}:flags=area", "-f", "rawvideo", "-pix_fmt", "bgr24", "-"]
     raw = subprocess.run(cmd, capture_output=True, timeout=60).stdout
     fb = w * h * 3
@@ -55,7 +56,7 @@ def side_label(h, lines, w=210):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
-    ap.add_argument("--measure-dir", default="/workspace/ggt_learning_test_output/reference_extras")
+    ap.add_argument("--measure-dir", default=str(Path.home() / "ggt_learning_test_output" / "reference_extras"))
     args = ap.parse_args()
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)

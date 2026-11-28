@@ -352,6 +352,7 @@ class _Track:
     last_clamp: tuple[float, float] = (0.0, 0.0)
     last_alpha: float = 0.0
     block_until: float = 0.0
+    last_req: dict | None = None   # the last real request, so a held record keeps its style
 
 
 def _drift_offsets(drift_px: float, step: float = 12.0) -> list[tuple[float, float]]:
@@ -482,6 +483,45 @@ class LabelSmoother:
         tr.block_until = max(float(getattr(tr, "block_until", 0.0)), tt + self.flicker_gap)
         return None
 
+    def _separate_numbers(self, requests: list[dict]) -> None:
+        """Lay a value out around the place names it shares ground with, before placing it.
+
+        Request §4 ("수치 상자가 지명과 겹치면 수치를 먼저 옮기고 그래도 겹치면 지명을 밀어").
+        The offset spiral below cannot separate the two on its own: a two-line block is
+        ~200 px tall while a number may drift only `number_drift_max_px`, so it never clears a
+        name that sits inside its box. Deciding the side here, on the preferred offsets, keeps
+        the drawn position at the (adjusted) preferred offset, so the anchor gate still sees a
+        layout choice instead of a dodge.
+        """
+        rows = []
+        for i, req in enumerate(requests):
+            tw, th = LL.text_size(req["text"], req["font"])
+            th = max(th, float(req.get("block_h") or 0.0))
+            rows.append({"i": i, "number": (req.get("kind") or "place") == "number",
+                         "req": req, "w": tw, "h": th})
+
+        def box_of(row) -> tuple[float, float, float, float]:
+            req = row["req"]
+            x = float(req["ax"]) + float(req.get("pref_dx") or 0)
+            y = float(req["ay"]) + float(req.get("pref_dy") or 0)
+            return (x - row["w"] / 2.0, y - row["h"] / 2.0, x + row["w"] / 2.0, y + row["h"] / 2.0)
+
+        for num in [r for r in rows if r["number"]]:
+            for lab in [r for r in rows if not r["number"]]:
+                nb, lb = box_of(num), box_of(lab)
+                if not (nb[0] < lb[2] and lb[0] < nb[2] and nb[1] < lb[3] and lb[1] < nb[3]):
+                    continue
+                h = num["h"]
+                # nearest clear side first; the band decides what is legal
+                steps = sorted((lb[1] - 14 - h - nb[1], lb[3] + 14 - nb[1]), key=abs)
+                for step in steps:
+                    y = float(num["req"].get("pref_dy") or 0) + step
+                    trial = (nb[0], nb[1] + step, nb[2], nb[3] + step)
+                    if trial[1] < self.band[0] or trial[3] > self.band[1]:
+                        continue
+                    num["req"]["pref_dy"] = y
+                    break
+
     def place(self, tt: float, requests: list[dict],
               asset_boxes: list[tuple[int, int, int, int]],
               lines: list[list[tuple[float, float]]] | None = None,
@@ -494,12 +534,17 @@ class LabelSmoother:
         live: set[str] = set()
         out: list[dict] = []
         self._t_now = tt
+        self._separate_numbers(requests)
         reserved = list(asset_boxes or [])
+        label_boxes: list[tuple[int, int, int, int]] = []
         offsets = _drift_offsets(self.drift_max)
         for req in requests:
             rid = req["id"]
             live.add(rid)
             tw, th = LL.text_size(req["text"], req["font"])
+            # A two-line numeric block is taller than its primary line; reserve the drawn
+            # height so the label layout cannot put another label inside it.
+            th = max(th, float(req.get("block_h") or 0.0))
             pref = (float(req.get("pref_dx") or 0), float(req.get("pref_dy") or 0))
             kind = req.get("kind") or "place"
             spec = LL.LabelSpec(req["text"], 0.0, 0.0, tw, th, kind=kind)
@@ -524,7 +569,9 @@ class LabelSmoother:
                 tr.pref = pref
             # A label anchored inside an asset box belongs to that asset (a tag above a hull, a
             # number pinned on the ship it names): the sprite's own box is not its occluder.
-            own = [b for b in reserved if b[0] <= ax <= b[2] and b[1] <= ay <= b[3]]
+            # Only assets get that exemption - text already on screen always counts, or a value
+            # anchored inside a place name never saw the name it was covering (G-NUM-NOOVERLAP).
+            own = [b for b in (asset_boxes or []) if b[0] <= ax <= b[2] and b[1] <= ay <= b[3]]
             obstacles = [b for b in reserved if b not in own]
             budget = self.number_drift if kind == "number" else self.drift_max
             if budget > self.drift_max + 1e-6:
@@ -554,6 +601,39 @@ class LabelSmoother:
                     out.append(rec)
                 continue
             off, clamp, cbox, occ = chosen
+            if kind == "number" and label_boxes and LL.occluded_frac(cbox, label_boxes) > 1e-6:
+                # A value never sits on a place name (request §4: "30% OF CONTAINER TRAFFIC"
+                # over "RED SEA"). The offset spiral stays inside the number's drift budget,
+                # which a 200 px two-line block cannot use to clear a label that sits inside
+                # it, so the value steps past the label (above it first) as long as the result
+                # stays in the safe band and clears the text.
+                moved = None
+                for lb in label_boxes:
+                    if not (cbox[0] < lb[2] and lb[0] < cbox[2]
+                            and cbox[1] < lb[3] and lb[1] < cbox[3]):
+                        continue
+                    box_h = cbox[3] - cbox[1]
+                    steps = sorted((lb[1] - 14 - box_h - cbox[1], lb[3] + 14 - cbox[1]),
+                                   key=abs)
+                    for step_y in steps:
+                        trial = (off[0], off[1] + step_y)
+                        box = self._bbox(spec, ax + trial[0], ay + trial[1])
+                        cl = self._band_fit(box)
+                        if cl is None:
+                            continue
+                        tbox = (box[0] + int(round(cl[0])), box[1] + int(round(cl[1])),
+                                box[2] + int(round(cl[0])), box[3] + int(round(cl[1])))
+                        ink = self._ink(spec, ax + trial[0] + cl[0], ay + trial[1] + cl[1])
+                        oc = max(LL.occluded_frac(ink, obstacles),
+                                 LL.line_cover_frac(ink, lines, self.line_px))
+                        if (LL.occluded_frac(ink, label_boxes) <= 1e-6 and oc <= 0.5
+                                and abs(trial[1] - tr.pref[1]) <= budget + 1e-6):
+                            moved = (trial, cl, tbox, oc)
+                            break
+                    if moved is not None:
+                        break
+                if moved is not None:
+                    off, clamp, cbox, occ = moved
             if occ > 0.5:
                 # An asset or a route line covers most of the box: not drawing the label is
                 # better than drawing it under a ship (G-LBL-OCC).
@@ -573,6 +653,16 @@ class LabelSmoother:
             box_now = self._bbox(spec, ax + tr.offset[0], ay + tr.offset[1])
             clamp = self._band_fit(box_now)
             snapped = False
+            if clamp is not None and kind == "number" and label_boxes:
+                # The drawn position is the eased offset, which can still be mid-hop; a value
+                # must not cross a place name on its way to a clear spot (G-NUM-NOOVERLAP),
+                # so the hop finishes now when the eased box hits text the target clears.
+                ink_now = self._ink(spec, ax + tr.offset[0] + clamp[0], ay + tr.offset[1] + clamp[1])
+                if LL.occluded_frac(ink_now, label_boxes) > 1e-6:
+                    tr.offset = off
+                    snapped = True
+                    box_now = self._bbox(spec, ax + tr.offset[0], ay + tr.offset[1])
+                    clamp = self._band_fit(box_now)
             if clamp is None:
                 # Mid-hop the box is still out of band: being legal on screen outranks the ease,
                 # so finish the hop now (the chosen offset was already validated).
@@ -608,9 +698,12 @@ class LabelSmoother:
             tr.last_asset = (ax, ay)
             tr.last_bbox = cbox
             tr.last_alpha = alpha
+            tr.last_req = req
             out.append(self._record(tr, rid, req, spec, ax, ay, x, y, alpha, occ, held=False,
                                     snapped=snapped))
             reserved.append(cbox)
+            if kind != "number":
+                label_boxes.append(cbox)
         # latched labels: hold for min dwell, release after it
         for rid, tr in self.tracks.items():
             if rid in live or not tr.drawn:
@@ -643,12 +736,18 @@ class LabelSmoother:
         bbox = self._bbox(spec, x, y) if req is not None else tr.last_bbox
         ink = self._ink(spec, x, y) if req is not None else tr.last_bbox
         in_frac, cap_frac, _ = self._channel_fracs(ink)
+        # A held record has no request of its own: reuse the track's last one so the label is
+        # drawn with its own kind/font/extra (a number kept for its read time must not come
+        # back as a default "count" block at a different size than it was placed at).
+        src = req if req is not None else (tr.last_req or {})
         rec = {
             "id": rid, "text": tr.text, "kind": spec.kind,
             "x": x, "y": y, "alpha": alpha, "bbox": bbox,
             "ax": ax, "ay": ay, "ox": tr.offset[0], "oy": tr.offset[1],
             "cx": tr.last_clamp[0], "cy": tr.last_clamp[1],
-            "extra": (req or {}).get("extra"), "held": held,
+            "extra": src.get("extra"), "held": held,
+            "font": src.get("font"), "tilt": src.get("tilt"),
+            "style_px": src.get("style_px"),
         }
         self.traces.append({
             "t": round(float(self._t_now), 4),
@@ -837,13 +936,18 @@ class Tu95Motion:
 
     def composite(self, ov: Image.Image, im: Image.Image, pose: FlightPose,
                   length_px: float, tokens: dict | None = None,
-                  alpha: float = 1.0) -> tuple[int, int, int, int]:
-        """Resize, rotate to heading, draw height shadow, paste."""
+                  alpha: float = 1.0, nose_deg: float = 0.0) -> tuple[int, int, int, int]:
+        """Resize, rotate to heading, draw height shadow, paste.
+
+        ``nose_deg`` is the sprite's native nose direction (PIL CCW from +X, y-up).
+        Supplying it makes a missile whose PNG points left fly nose-first instead of
+        keeping the baked orientation.
+        """
         tokens = tokens or self.tokens
         length_px = max(8.0, float(length_px) * float(pose.scale))
         h = max(6.0, length_px * (im.height / max(1, im.width)))
         spr = im.resize((int(round(length_px)), int(round(h))), Image.Resampling.LANCZOS)
-        deg = -math.degrees(pose.angle) + pose.bank_deg * 0.25
+        deg = -math.degrees(pose.angle) - float(nose_deg) + pose.bank_deg * 0.25
         rot = spr.rotate(deg, expand=True, resample=Image.Resampling.BICUBIC)
         if alpha < 1.0:
             a = rot.getchannel("A").point(lambda v, al=alpha: int(v * al))

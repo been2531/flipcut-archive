@@ -65,3 +65,9 @@ flipcut/timelapse/data/preprocessed_dem/
 flipcut/timelapse/ggt_learning/batch_out/
 flipcut/timelapse/ggt_learning/ggt_learning_test_output/
 flipcut/timelapse/ggt_learning/out/
+
+# ggt_learning local caches
+flipcut/timelapse/ggt_learning/.water_cache/
+flipcut/timelapse/ggt_learning/batch_out/
+flipcut/timelapse/ggt_learning/out/
+flipcut/timelapse/ggt_learning/ggt_learning_test_output/

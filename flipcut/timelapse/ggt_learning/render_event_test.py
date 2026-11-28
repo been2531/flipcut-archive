@@ -266,6 +266,8 @@ def draw_stroked_text(
     shadow_r: int = 5,
     shadow_off: tuple[int, int] = (2, 3),
     anchor: str = "mm",
+    stroke_fill=STROKE_COL,
+    shadow_alpha: int = 150,
 ) -> None:
     """Map-embedded type: fill + thin dark stroke + soft shadow. NEVER a filled box."""
     if not text:
@@ -289,11 +291,14 @@ def draw_stroked_text(
     ld = ImageDraw.Draw(layer)
     lx, ly = pad - bb[0], pad - bb[1]
     # Soft shadow (no hard rectangle)
-    ld.text((lx + shadow_off[0], ly + shadow_off[1]), text, font=font, fill=(0, 0, 0, 150),
-            stroke_width=stroke_px, stroke_fill=(0, 0, 0, 150))
+    ld.text((lx + shadow_off[0], ly + shadow_off[1]), text, font=font, fill=(0, 0, 0, shadow_alpha),
+            stroke_width=stroke_px, stroke_fill=(0, 0, 0, shadow_alpha))
     layer = layer.filter(__import__("PIL.ImageFilter", fromlist=["GaussianBlur"]).GaussianBlur(radius=shadow_r))
     ld = ImageDraw.Draw(layer)
-    ld.text((lx, ly), text, font=font, fill=fill, stroke_width=stroke_px, stroke_fill=STROKE_COL)
+    if stroke_px > 0:
+        ld.text((lx, ly), text, font=font, fill=fill, stroke_width=stroke_px, stroke_fill=stroke_fill)
+    else:
+        ld.text((lx, ly), text, font=font, fill=fill)
     dest = (int(round(x - pad + bb[0])), int(round(y - pad + bb[1])))
     ov.alpha_composite(layer, dest)
 

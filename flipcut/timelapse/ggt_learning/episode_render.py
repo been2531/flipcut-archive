@@ -47,6 +47,12 @@ import ident_zoom_model as IZM  # noqa: E402
 import label_layout as LL  # noqa: E402,F401
 import linework as LW  # noqa: E402
 import modules as MOD  # noqa: E402
+import attack_effects as AE  # noqa: E402
+import asset_placement as AP  # noqa: E402
+import qc_bot_requests as BQ  # noqa: E402
+import reference_extras as RX  # noqa: E402
+import text_styles as TS  # noqa: E402
+import vessel_water as VW  # noqa: E402
 import multi_plate as MP  # noqa: E402
 import qc_checklist as QC  # noqa: E402
 import qc_generic_tags as QGT  # noqa: E402
@@ -530,10 +536,45 @@ class EpisodeRenderer:
         geo = spec.get("geo") or {}
         self.points = {k: list(v) for k, v in (geo.get("points") or {}).items()}
         self.routes = {}
+        self.route_water_qc: dict[str, dict] = {}
         for name, r in (geo.get("routes") or {}).items():
             self.routes[name] = {"style": r.get("style", "solid"), "dense": _densify(r["waypoints"]),
                                  "waypoints": [list(p) for p in r["waypoints"]],
                                  "color": r.get("color", "route")}
+
+        # Learned modules for the five bot requests (tables in learned_*.json).
+        self.episode_type = str(spec.get("playlist") or "modern_geo_route")
+        looks = SS.look_for_episode_type(self.episode_type, self.tokens)
+        self.text = TS.TextStyles(self.tokens.get("text_styles"), look=looks["text"], tokens=self.tokens)
+        self.attack = AE.AttackEffects(self.tokens.get("attack_effects"), self.tokens.get("asset_placement"))
+        self.asset = AP.AssetPlacement(self.tokens.get("asset_placement"), look=looks["asset"])
+        self.extras = RX.ReferenceExtras(self.tokens.get("reference_extras"))
+        self.attack_frames: list[dict] = []
+        self.attack_mark_frames: list[dict] = []
+        self.impact_records: list[dict] = []
+        self.heading_records: list[dict] = []
+        self.number_needs: list[dict] = []
+        self._num_t0: dict[str, float] = {}
+        self.occlusion_worst = 0.0
+
+        # Water graph + route snapping over the episode and every route waypoint.
+        wb = list(spec["region"]["bbox"])
+        for r in (geo.get("routes") or {}).values():
+            for p in r["waypoints"]:
+                wb[0] = min(wb[0], float(p[0])); wb[1] = min(wb[1], float(p[1]))
+                wb[2] = max(wb[2], float(p[0])); wb[3] = max(wb[3], float(p[1]))
+        self.water_grid = VW.WaterGrid(wb, self.tokens.get("vessel_water"), log=print)
+        self.vessel = VW.VesselPlacement(self.tokens.get("vessel_water"), self.water_grid,
+                                         span_fn=lambda t: self.plan.evaluate(float(t))[2])
+        for name, r in self.routes.items():
+            sprite = next((a.get("sprite", "") for a in spec["assets"]
+                           if a.get("route") == name or a.get("motion") == "route"), "container")
+            klass = self.vessel.class_for(sprite)
+            snapped = self.water_grid.route_water(r["waypoints"], klass, log=print)
+            r["snapped"] = snapped
+            r["dense"] = self.water_grid.route_dense(snapped, klass, steps=4)
+            self.route_water_qc[name] = self.water_grid.land_km_path(r["dense"], klass)
+        VW.release_routing(self.water_grid)
         self.strait = [list(p) for p in (geo.get("strait") or [])]
         strikes = geo.get("strikes") or {}
         self.strike_targets = [list(p) for p in strikes.get("targets") or []]
@@ -587,10 +628,7 @@ class EpisodeRenderer:
         self.ident_frames: dict[str, list[tuple[float, bool]]] = {}
 
         self.ocean_tile = cv2.imread(str(K.ASSETS_DIR / "ocean_photo_seamless.jpg"))
-        yv, xv = np.mgrid[0:H, 0:W].astype(np.float32)
-        self.vignette = np.clip(1.0 - 0.19 * np.clip(((xv - W / 2) / (W / 2)) ** 2
-                                                     + ((yv - H * 0.44) / (H * 0.58)) ** 2 - 0.45, 0, 2),
-                                0.78, 1.0)[..., None]
+        self.vignette = self.extras.vignette()
         self.band_a = K.caption_band_alpha()
         self.f_num, self.f_unit = R.load_font(86, family="anton"), R.load_font(64, family="anton")
         self.f_lbl, self.f_cap = R.load_font(50, True, "inter"), R.load_font(64, True, "inter")
@@ -669,6 +707,8 @@ class EpisodeRenderer:
         frame, _ = self.stack.render(lon, lat, span, tint, tw)
         if self.ocean_tile is not None:
             frame = K.blend_ocean_texture(frame, self.ocean_tile, lon, lat, span)
+        frame = self.extras.grade(frame)
+        frame = self.extras.canal_water(frame, self.water_grid, lon, lat, span)
         frame = self.border_layer.render(frame, lon, lat, span)
         frame = np.clip(frame.astype(np.float32) * self.vignette, 0, 255).astype(np.uint8)
         pil = Image.fromarray(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)).convert("RGBA")
@@ -732,7 +772,9 @@ class EpisodeRenderer:
         ov.alpha_composite(typ)
         K.draw_captions(ov, self.chunks[bi], max(0.0, t_local), self.f_cap)
         self._note_ident_visibility(t, drawn)
-        return Image.alpha_composite(pil, ov).convert("RGB")
+        out = np.asarray(Image.alpha_composite(pil, ov).convert("RGB"))[:, :, ::-1].copy()
+        out = self.extras.ending_fade(out, t, self.duration)
+        return Image.fromarray(out[:, :, ::-1])
 
     def _camera_busy(self, t: float) -> bool:
         """True while the camera pans faster than the label settle token (a new label waits)."""
@@ -790,32 +832,14 @@ class EpisodeRenderer:
         return key, MOD.region_weight(t, t0, self.tokens)
 
     def _blit(self, ov: Image.Image, rec: dict) -> None:
-        kind, primary = rec["kind"], rec["text"]
-
-        def draw(im):
-            if kind == "number":
-                extra = rec.get("extra") or {}
-                kw = dict(f_num=self.f_num, f_unit=self.f_unit)
-                if extra.get("fill_p") is not None:
-                    kw["fill_primary"] = extra["fill_p"]
-                if extra.get("fill_s") is not None:
-                    kw["fill_secondary"] = extra["fill_s"]
-                if primary in ("HOUTHIS", "NOV 2023", "GALAXY LEADER"):
-                    kw["f_num"] = self.f_unit
-                if primary == "GALAXY LEADER":
-                    kw["f_unit"] = R.load_font(50, family="anton")
-                R.draw_map_number(im, rec["x"], rec["y"], primary, extra.get("secondary"), **kw)
-            else:
-                R.draw_map_label(im, rec["x"], rec["y"], primary, self.f_lbl)
-
-        if rec["alpha"] >= 0.995:
-            draw(ov)
-            return
-        tmp = Image.new("RGBA", ov.size, (0, 0, 0, 0))
-        draw(tmp)
-        arr = np.asarray(tmp).copy()
-        arr[:, :, 3] = (arr[:, :, 3].astype(np.float32) * rec["alpha"]).astype(np.uint8)
-        ov.alpha_composite(Image.fromarray(arr, "RGBA"))
+        kind = rec["kind"]
+        extra = rec.get("extra") or {}
+        if kind == "number":
+            kind = extra.get("num_kind") or "count"
+        sub = extra.get("secondary")
+        self.text.draw(ov, (rec["x"], rec["y"]), rec["text"], kind, sub=sub,
+                       tilt_deg=float(rec.get("tilt") or 0.0), alpha=float(rec["alpha"]),
+                       font=rec.get("font") or None, px=rec.get("style_px"))
 
 
 def _line_coords(geom) -> list[list[tuple[float, float]]]:
@@ -834,21 +858,26 @@ def _line_coords(geom) -> list[list[tuple[float, float]]]:
 
 # --------------------------------------------------------------------------- ops
 
-def _queue_label(self, ctx, text, x, y, dx=0.0, dy=0.0, rid=None, kind="place", font=None, follow=False):
+def _queue_label(self, ctx, text, x, y, dx=0.0, dy=0.0, rid=None, kind="place", font=None, follow=False,
+                 tilt=0.0, style_px=None):
     ctx["pending"].append({"id": rid or f"{kind}:{text}", "text": text, "ax": float(x), "ay": float(y),
                            "pref_dx": float(dx), "pref_dy": float(dy), "kind": kind,
-                           "font": font or self.f_lbl, "follow": follow, "extra": None})
+                           "font": font or self.f_lbl, "follow": follow, "extra": None,
+                           "tilt": float(tilt), "style_px": style_px})
 
 
 def _queue_number(self, ctx, text, x, y, sub=None, dx=0.0, dy=0.0, follow=False, rid=None,
-                  ax=None, ay=None, white=False):
+                  ax=None, ay=None, white=False, num_kind="count", font=None, tilt=0.0, style_px=None,
+                  block_h=None):
     ctx["pending"].append({"id": rid or f"number:{text}", "text": text,
                            "ax": float(ax if ax is not None else x), "ay": float(ay if ay is not None else y),
                            "pref_dx": float(x - (ax if ax is not None else x)),
                            "pref_dy": float(y - (ay if ay is not None else y)),
-                           "kind": "number", "font": self.f_unit if white else self.f_num,
-                           "follow": follow,
-                           "extra": {"secondary": sub, "fill_p": WHITE if white else None, "fill_s": None}})
+                           "kind": "number", "font": font or (self.f_unit if white else self.f_num),
+                           "follow": follow, "tilt": float(tilt), "style_px": style_px,
+                           "block_h": block_h,
+                           "extra": {"secondary": sub, "num_kind": num_kind,
+                                     "fill_p": None, "fill_s": None}})
 
 
 def op_dot(self, ctx, op):
@@ -860,8 +889,10 @@ def op_dot(self, ctx, op):
     ctx["box_around"](x, y, r + 5, r + 5)
     lb = op.get("label")
     if lb:
-        _queue_label(self, ctx, lb["text"], x, y, dx=lb.get("dx", 0), dy=lb.get("dy", 60),
-                     rid=f"geo:{lb['text']}")
+        kind = self.text.label_kind(lb["text"], lb.get("type"))
+        _queue_label(self, ctx, self.text.case(kind, lb["text"]), x, y, dx=lb.get("dx", 0), dy=lb.get("dy", 60),
+                     rid=f"geo:{lb['text']}", kind=kind, font=self.text.font(kind),
+                     tilt=self.text.tilt(kind), style_px=(self.text.style(kind).get("px") or {}).get("p50"))
     return ctx
 
 
@@ -877,8 +908,10 @@ def op_ring(self, ctx, op):
     ctx["box_around"](x, y, r + 4, r + 4)
     lb = op.get("label")
     if lb and (lb.get("until") is None or ctx["t_local"] < float(lb["until"])):
-        _queue_label(self, ctx, lb["text"], x, y, dx=lb.get("dx", 0), dy=lb.get("dy", 64),
-                     rid=f"geo:{lb['text']}")
+        kind = self.text.label_kind(lb["text"], lb.get("type"))
+        _queue_label(self, ctx, self.text.case(kind, lb["text"]), x, y, dx=lb.get("dx", 0), dy=lb.get("dy", 64),
+                     rid=f"geo:{lb['text']}", kind=kind, font=self.text.font(kind),
+                     tilt=self.text.tilt(kind), style_px=(self.text.style(kind).get("px") or {}).get("p50"))
     return ctx
 
 
@@ -889,13 +922,22 @@ def op_label(self, ctx, op):
     x, y = ctx["scr"](p)
     if not MOD.on_screen(x, y, margin=60):
         return ctx
-    _queue_label(self, ctx, op["text"], x + op.get("dx", 0), y + op.get("dy", 0),
-                 rid=f"geo:{op['text']}")
+    kind = self.text.label_kind(op["text"], op.get("type"))
+    _queue_label(self, ctx, self.text.case(kind, op["text"]), x + op.get("dx", 0), y + op.get("dy", 0),
+                 rid=f"geo:{op['text']}", kind=kind, font=self.text.font(kind),
+                 tilt=self.text.tilt(kind), style_px=(self.text.style(kind).get("px") or {}).get("p50"))
     return ctx
 
 
 def op_number(self, ctx, op):
+    """One numeric element with a kind, a learned style and a learned dwell window."""
     if op.get("at_frac") is not None and ctx["t_local"] < float(op["at_frac"]) * ctx["dur"] + 1e-6:
+        return ctx
+    rid = f"number:{ctx['bid']}:{op['text']}"
+    kind = self.text.number_kind(op["text"], op.get("sub"), op.get("type"))
+    dwell = float(op.get("dwell") or self.text.dwell(kind, 1.75))
+    t0 = self._num_t0.setdefault(rid, float(ctx["t_local"]))
+    if float(ctx["t_local"]) > t0 + dwell + 1e-6:
         return ctx
     if op.get("at_mid_of"):
         a, b = [list(p) for p in (self.spec.get("geo", {}).get(op["at_mid_of"]) or [])]
@@ -904,8 +946,19 @@ def op_number(self, ctx, op):
         p = _point(self.spec, op["at"])
     x, y = ctx["scr"](p)
     follow = bool(op.get("follow"))
+    if not any(n.get("id") == rid for n in self.number_needs):
+        self.number_needs.append({"id": rid, "kind": kind, "text": op["text"], "beat": ctx["bid"],
+                                  "reason": op.get("need_reason") or self.text.need_reason(
+                                      kind, op["text"], op.get("sub"), ctx["beat"].get("narration") or "")})
+    st = self.text.style(kind)
+    f_num = self.text.font(kind)
+    block_h = self.text.ink_size(kind, op["text"], op.get("sub"),
+                                 tilt_deg=self.text.tilt(kind))[1]
     _queue_number(self, ctx, op["text"], x + op.get("dx", 0), y + op.get("dy", 0), sub=op.get("sub"),
-                  follow=follow, rid=f"number:{op['text']}", ax=x, ay=y, white=bool(op.get("white")))
+                  block_h=block_h,
+                  follow=follow, rid=rid, ax=x, ay=y, white=bool(op.get("white")), num_kind=kind,
+                  font=self.text.font(kind), tilt=self.text.tilt(kind),
+                  style_px=(st.get("px") or {}).get("p50"))
     return ctx
 
 
@@ -953,12 +1006,13 @@ def op_route(self, ctx, op):
     if red:
         fade = 1.0 - 0.55 * EASE(min(1.0, (ctx["t_local"] - float(op["red_after"]) * ctx["dur"]) / 0.8))
     col = (RED[:3] + (int(240 * fade),)) if red else (255, 201, 60, 238)
+    pl = self.extras.path_line()
     if rt["style"] == "dashed" or op.get("dashed"):
-        K.dashed(d, pts, on=24.0, off=15.0, fill=(10, 14, 18, 175), width=11)
-        K.dashed(d, pts, on=24.0, off=15.0, fill=col, width=6)
+        K.dashed(d, pts, on=pl["dash"][0], off=pl["dash"][1], fill=(10, 14, 18, 175), width=pl["outline"])
+        K.dashed(d, pts, on=pl["dash"][0], off=pl["dash"][1], fill=col, width=pl["width"])
     else:
-        d.line(pts, fill=(10, 14, 18, int(215 * fade)), width=12, joint="curve")
-        d.line(pts, fill=col, width=6, joint="curve")
+        d.line(pts, fill=(10, 14, 18, int(215 * fade)), width=pl["outline"], joint="curve")
+        d.line(pts, fill=col, width=pl["width"], joint="curve")
     if op.get("arrow") and len(pts) >= 2 and frac >= 1.0:
         K.draw_arrowhead(d, pts, col, (10, 14, 18, 225), size=14.0)
     dashed_here = rt["style"] == "dashed" or bool(op.get("dashed"))
@@ -995,16 +1049,41 @@ def _draw_ship(self, ctx, asset_id: str, rt: dict, n: int):
                                           asset_half_h=size * 0.5,
                                           label_half_h=LL.text_size(src["proper_name"], self.f_lbl)[1] * 0.5 + 6)
         if req:
-            _queue_label(self, ctx, req["text"], req["ax"], req["ay"], dx=req["pref_dx"],
-                         dy=req["pref_dy"], rid=req["id"], kind=req["kind"], follow=True)
+            kind = self.text.label_kind(req["text"], "event_title" if req.get("kind") == "proper_name" else None)
+            _queue_label(self, ctx, self.text.case(kind, req["text"]), req["ax"], req["ay"], dx=req["pref_dx"],
+                         dy=req["pref_dy"], rid=req["id"], kind=kind, follow=True,
+                         font=self.text.font(kind), tilt=self.text.tilt(kind),
+                         style_px=(self.text.style(kind).get("px") or {}).get("p50"))
     design = float(src.get("design_px", 100.0))
     size = self.ident_zoom.size_px(t, design)
-    wake_on = MOD.wake_enabled(self.tokens, size)
-    boxes = K.paste_ship_with_wake(
-        ctx["ov"], fr.xy[0], fr.xy[1], fr.angle, size, self.stage.sprites[src.get("sprite", "container")],
-        self.stage.sprites["wake"], with_wake=wake_on, sid=asset_id, inst_speed_px_s=fr.cap,
-        tracker=self.stage.wake_tracker, t_s=t, samples=self.stage.wake_samples)
-    ctx["asset_boxes"].extend(boxes)
+    ll = MOD.interp_idx(dense, fr.s)
+    atype = self.asset.type_for(src.get("sprite", ""), src.get("keys"))
+    sprite_key = self.asset.single_sprite(atype, src.get("sprite", ""))
+    vrec = self.vessel.solve(asset_id, src.get("sprite", ""), float(ll[0]), float(ll[1]), t, size,
+                             angle_deg=math.degrees(fr.angle))
+    nose = self.asset.nose(atype)
+    self.asset.record(asset_id, atype, t, 0.0 if fr.cap > 0 else None, vrec["px"], mode=vrec["mode"])
+    if vrec["mode"] == "water_marker":
+        # Learned alternative: a small water-borne marker where the channel is sub-pixel.
+        K.paste_ship_with_wake(ctx["ov"], fr.xy[0], fr.xy[1], fr.angle, vrec["px"],
+                               self.stage.sprites[src.get("sprite", "container")], None, with_wake=False,
+                               sid=asset_id, inst_speed_px_s=0.0, tracker=self.stage.wake_tracker,
+                               t_s=t, samples=self.stage.wake_samples)
+        r = vrec["px"] * 0.55
+        ctx["d"].ellipse((fr.xy[0] - r, fr.xy[1] - r, fr.xy[0] + r, fr.xy[1] + r),
+                         outline=(210, 226, 232, 120), width=1)
+        ctx["box_around"](fr.xy[0], fr.xy[1], r + 4, r + 4)
+    else:
+        # The Kelvin wake is a hero-scale device: at ident zoom it grows into a pale disc
+        # that reads as a second landmass, so it stays off outside a realistic hull size.
+        wake_on = (MOD.wake_enabled(self.tokens, vrec["px"]) and vrec["mode"] == "geo"
+                   and vrec["px"] <= 240.0)
+        boxes = K.paste_ship_with_wake(
+            ctx["ov"], fr.xy[0], fr.xy[1], fr.angle - math.radians(nose), vrec["px"],
+            self.stage.sprites[src.get("sprite", "container")],
+            self.stage.sprites["wake"], with_wake=wake_on, sid=asset_id, inst_speed_px_s=fr.cap,
+            tracker=self.stage.wake_tracker, t_s=t, samples=self.stage.wake_samples)
+        ctx["asset_boxes"].extend(boxes)
     self.stage.motion_traces.append(fr.motion_trace(t, asset_id))
     return ctx
 
@@ -1017,15 +1096,24 @@ def op_ship(self, ctx, op):
     p = _point(self.spec, op.get("at")) if op.get("at") else list(src["lonlat"])
     x, y = ctx["scr"](p)
     design = float(src.get("design_px", 100.0))
-    size = self.ident_zoom.size_px(t, design)
+    # The ident zoom's size only applies while the hero shot actually covers this asset; before
+    # its op opens size_px() already returns the peak size, so a hull drawn on the beat's first
+    # frames ballooned to 328 px (carrier band tops out at 288 px, G-ASSET-SCALE).
+    size = self.ident_zoom.size_px(t, design) if self.ident_zoom.covers(op["asset"], t) else design
     ang = math.radians(op.get("angle", -90))
     if op.get("turn"):
         span, a0, a1 = op["turn"]
         u = min(1.0, ctx["t_local"] / float(span))
         ang = math.radians(float(a0) + (float(a1) - float(a0)) * u)
-    wake_on = MOD.wake_enabled(self.tokens, size)
+    atype = self.asset.type_for(src.get("sprite", ""), src.get("keys"))
+    nose = self.asset.nose(atype)
+    vrec = self.vessel.solve(op["asset"], src.get("sprite", ""), float(p[0]), float(p[1]), t, size,
+                             angle_deg=math.degrees(ang))
+    self.asset.record(op["asset"], atype, t, 0.0 if op.get("turn") else None, vrec["px"], mode=vrec["mode"])
+    wake_on = (MOD.wake_enabled(self.tokens, vrec["px"]) and vrec["mode"] == "geo"
+               and vrec["px"] <= 240.0)
     boxes = K.paste_ship_with_wake(
-        ctx["ov"], x, y, ang, size, self.stage.sprites[src.get("sprite", "container")],
+        ctx["ov"], x, y, ang - math.radians(nose), vrec["px"], self.stage.sprites[src.get("sprite", "container")],
         self.stage.sprites["wake"], with_wake=wake_on, wake_alpha=float(op.get("wake_alpha", 0.45)),
         sid=op["asset"], inst_speed_px_s=0.0 if op.get("turn") else 60.0,
         tracker=self.stage.wake_tracker, t_s=t, samples=self.stage.wake_samples)
@@ -1039,54 +1127,63 @@ def op_ship(self, ctx, op):
                                           asset_half_h=size * 0.5,
                                           label_half_h=LL.text_size(src["proper_name"], self.f_lbl)[1] * 0.5 + 6)
         if req:
-            _queue_label(self, ctx, req["text"], req["ax"], req["ay"], dx=req["pref_dx"],
-                         dy=req["pref_dy"], rid=req["id"], kind=req["kind"], follow=True)
+            kind = self.text.label_kind(req["text"], "event_title")
+            _queue_label(self, ctx, self.text.case(kind, req["text"]), req["ax"], req["ay"], dx=req["pref_dx"],
+                         dy=req["pref_dy"], rid=req["id"], kind=kind, follow=True,
+                         font=self.text.font(kind), tilt=self.text.tilt(kind),
+                         style_px=(self.text.style(kind).get("px") or {}).get("p50"))
     return ctx
 
 
 def op_strikes(self, ctx, op):
+    """Attack display: single-unit attacker, short tracer burst, impact FX.
+
+    The red origin-to-target pillar that used to be drawn here is gone. Which effect a
+    type gets (tracer / short trail / flash-only) and its length, width, colour and
+    timing come from ``learned_attack_effects.json``; an unresolved type is reported
+    and uses its nearest verified row instead of a fabricated vector.
+    """
     t = ctx["t"]
     t_local = ctx["t_local"]
-    mods = ctx["mods"]
     from_t = float(op.get("from", 1.0))
     step = float(op.get("step", 0.45))
     live = [i for i in range(len(self.strike_targets)) if t_local >= from_t + i * step - 0.28]
     live_sorted = sorted(live, key=lambda i: from_t + i * step, reverse=True)
-    arrow_ids = set(live_sorted[:2])
     strike_ids = set([i for i in live_sorted if t_local >= from_t + i * step][:2])
     explosions = self.stage.explosions
     tu95 = self.stage.tu95
     iz = self.ident_zoom
-    for i in arrow_ids:
-        ta = from_t + i * step
-        p0, p1 = ctx["scr"](self.strike_origins[i]), ctx["scr"](self.strike_targets[i])
-        raw = min(1.0, (t_local - (ta - 0.28)) / 0.90)
-        fade = min(1.0, raw / 0.25)
-        self.stage.bank.paste_arrow(ctx["ov"], "red", p0[0], p0[1], p1[0], p1[1],
-                                    shaft_px=14, alpha=fade, shorten=22, grow=EASE(raw))
-        ctx["asset_boxes"].append((int(min(p0[0], p1[0]) - 24), int(min(p0[1], p1[1]) - 24),
-                                   int(max(p0[0], p1[0]) + 24), int(max(p0[1], p1[1]) + 24)))
-    unit = op.get("unit")
-    if unit:
-        ux, uy = ctx["scr"](_point(self.spec, unit["at"]))
-        self.stage.bank.paste(ctx["ov"], unit["asset"], ux, uy, canvas_px=int(unit.get("px", 220)))
-        ctx["box_around"](ux, uy, 78, 68)
     exploding = [j for j in range(len(self.strike_targets)) if t_local >= from_t + j * step + 0.35]
     rank = {j: r for r, j in enumerate(sorted(exploding, reverse=True))}
     assets = op.get("assets") or []
-    for i, target in enumerate(self.strike_targets):
+    marks = 0
+    cap = int((self.attack.t.get("policy") or {}).get("max_visible_attack_marks") or 2)
+    live_pairs = []
+    for i in strike_ids:
+        ta = from_t + i * step
+        for k, aid in enumerate(assets):
+            live_pairs.append((t_local - ta, i, k, aid))
+    live_pairs.sort(key=lambda z: z[0])
+    visible = {(i, k) for _age, i, k, _aid in live_pairs[:cap]}
+    for i in strike_ids:
         ta = from_t + i * step
         age = t_local - ta
+        target = self.strike_targets[i]
         ax_t, ay_t = ctx["scr"](target)
         p0 = ctx["scr"](self.strike_origins[i])
-        for aid, extra_delay in zip(assets, (0.0, 0.12)):
+        for k, (aid, extra_delay) in enumerate(zip(assets, (0.0, 0.12))):
             src_asset = next((a for a in self.spec["assets"] if a["id"] == aid), None)
-            if not src_asset or not SEL.has(mods, "asset_tu95_motion"):
+            if not src_asset or not SEL.has(ctx["mods"], "asset_tu95_motion"):
+                continue
+            if (i, k) not in visible:
                 continue
             iz_keep = iz.covers(aid, t)
             if i != 0 and not iz_keep:
                 if age < extra_delay:
                     continue
+            atype = self.asset.type_for(src_asset.get("sprite", ""), src_asset.get("keys"))
+            typ = self.attack.type_for(src_asset.get("sprite", ""), src_asset.get("keys"))
+            sprite = self.asset.single_sprite(atype, src_asset.get("sprite", ""))
             t0m = ctx["bi"] and float(self.timing["beat_starts"][ctx["bi"]]) + ta - 0.40 + extra_delay
             t1m = float(self.timing["beat_starts"][ctx["bi"]]) + ta + float(self.tokens["motion"]["ident_hold_s"])
             end = (ax_t + (36 if aid == "drone" else 0), ay_t - (18 if aid == "drone" else 0))
@@ -1094,23 +1191,30 @@ def op_strikes(self, ctx, op):
             pose = tu95.pose(t, t0m, t1m, start, end)
             alpha = min(1.0, max(0.15, (t - t0m) / 0.22))
             ctx["drawn"][aid] = (pose.xy[0], pose.xy[1])
+            length = self.asset.scale_px(atype, iz.size_px(t, float(src_asset.get("design_px", 96))))
+            nose = self.asset.nose(atype)
             try:
-                im = self.stage.bank.image(src_asset["sprite"].split(":", 1)[1]
-                                           if ":" in src_asset.get("sprite", "") else src_asset["sprite"])
-                ctx["asset_boxes"].append(tu95.composite(ctx["ov"], im, pose,
-                                                         iz.size_px(t, float(src_asset.get("design_px", 96))),
-                                                         self.tokens, alpha=alpha))
+                im = self.stage.bank.image(sprite.split(":", 1)[1] if ":" in sprite else sprite)
+                box = tu95.composite(ctx["ov"], im, pose, length, self.tokens, alpha=alpha, nose_deg=nose)
+                ctx["asset_boxes"].append(box)
             except Exception:
-                self.stage.bank.paste(ctx["ov"], src_asset.get("sprite", ""), pose.xy[0], pose.xy[1],
-                                      canvas_px=int(180 * pose.scale), alpha=alpha, lift_px=pose.lift_px)
+                self.stage.bank.paste(ctx["ov"], sprite, pose.xy[0], pose.xy[1],
+                                      canvas_px=int(length), alpha=alpha, lift_px=pose.lift_px)
                 ctx["box_around"](pose.xy[0], pose.xy[1], 50, 40)
-            if SEL.has(mods, "ident_tag"):
-                req = self.stage.callouts.request(aid, pose.xy[0], pose.xy[1], "", t0m + 0.15, t,
-                                                  follow_id=f"{aid}_{i}")
-                if req:
-                    _queue_label(self, ctx, req["text"], req["ax"], req["ay"], dx=req["pref_dx"],
-                                 dy=req["pref_dy"], rid=req["id"], kind=req["kind"], follow=True)
-        if 0.35 <= age <= 3.0 and SEL.has(mods, "fx_explosion_no_shake"):
+            self.asset.record(aid, atype, t, 0.0, length, mode="single")
+            # short burst from the nose toward the target — never a map-crossing vector
+            tb = self.attack.tracer_burst(ctx["ov"], pose.xy[0], pose.xy[1] - pose.lift_px, ax_t, ay_t,
+                                          typ, max(0.0, age), seed=i * 16 + k, alpha=alpha)
+            ctx["asset_boxes"].extend(tb)
+            marks += 1 if tb else 0
+            if age >= 0.30:
+                fb = self.attack.impact(ctx["ov"], ax_t, ay_t, typ, age - 0.30)
+                ctx["asset_boxes"].extend(fb)
+                self.impact_records.append({"t": round(t, 3), "type": typ, "age": round(age, 3),
+                                            "tracer_overlap": bool(tb) or any(
+                                                abs(r.get("t", -9) - t) < 2.3 for r in self.impact_records),
+                                            "flash_s": (self.attack.t["impact"] or {}).get("flash_s")})
+        if 0.35 <= age <= 3.0 and SEL.has(ctx["mods"], "fx_explosion_no_shake"):
             size = "medium" if i in (0, len(self.strike_targets) - 1) else "small"
             # Explosion / smoke boxes are drawn *under* the typography layer, so they are not
             # label occluders: GGT keeps its numbers and names on top of the FX (the old code
@@ -1122,13 +1226,28 @@ def op_strikes(self, ctx, op):
             self.stage.bank.paste_fx(ctx["ov"], fx_id, ax_t, ay_t, t_s=age - 0.35,
                                      canvas_px=200 if i == 0 else 150, hold_last=True)
             ctx["box_around"](ax_t, ay_t, 70, 70)
+    if strike_ids:
+        self.attack_frames.append({"t": round(t, 3), "n": len(strike_ids)})
+        self.attack_mark_frames.append({"t": round(t, 3), "n": int(marks)})
     return ctx
 
 
 def op_unit(self, ctx, op):
+    """Single-unit sprite, rotated to its heading (no fixed 3/4 pose pasted as-is)."""
     x, y = ctx["scr"](_point(self.spec, op["at"]))
-    self.stage.bank.paste(ctx["ov"], op["asset"], x, y, canvas_px=int(op.get("px", 220)))
-    ctx["box_around"](x, y, 76, 66)
+    atype = self.asset.type_for(op["asset"], [])
+    px = self.asset.scale_px(atype, float(op.get("px", 220)))
+    ang = math.radians(float(op.get("angle", -90)))
+    nose = self.asset.nose(atype)
+    sprite = self.asset.single_sprite(atype, op["asset"])
+    im = self.stage.bank.image(sprite.split(":", 1)[1] if ":" in sprite else sprite)
+    from modules import FlightPose
+    pose = FlightPose(xy=(x, y), angle=ang - math.radians(nose), bank_deg=0.0, scale=1.0,
+                      lift_px=0.0, shadow_dx=0, shadow_dy=0, u=0.0, speed_frac=0.0, phase="ident")
+    box = self.stage.tu95.composite(ctx["ov"], im, pose, px, self.tokens, alpha=1.0, nose_deg=0.0)
+    ctx["asset_boxes"].append(box)
+    self.asset.record(op["asset"], atype, ctx["t"], 0.0 if op.get("angle") is not None else None, px,
+                      mode="unit")
     return ctx
 
 
@@ -1216,6 +1335,7 @@ def qc_report(renderer: EpisodeRenderer, out_stem: Path, audio: Path, total: flo
     tags = QGT.evaluate([{"text": r["text"], "t": r.get("t"), "id": r.get("id")}
                          for r in renderer.stage.labels.traces])
     occ_worst = max((f["worst"] for f in renderer.occ_frames), default=0.0)
+    renderer.occlusion_worst = float(occ_worst)
     (out_stem.parent / f"{out_stem.name}.generic_tags_qc.json").write_text(json.dumps(tags, indent=1))
     (out_stem.parent / f"{out_stem.name}.occlusion.json").write_text(json.dumps(
         {"worst_occluded_frac": round(float(occ_worst), 4), "n_frames": len(renderer.occ_frames),
@@ -1237,23 +1357,35 @@ def qc_report(renderer: EpisodeRenderer, out_stem: Path, audio: Path, total: flo
                             "--narration-meta", str(nar)], capture_output=True, text=True)
         audio_qc = json.loads(r.stdout) if r.stdout.strip().startswith("{") else {"raw": r.stdout[-400:]}
 
+    # The bot-request gates sample extra frames (`renderer.frame` at their own times), which
+    # appends label/region traces out of order and after the sidecars above were written.
+    # Snapshot the timeline the render actually walked, so the label gates judge that run and
+    # not the QC's own re-sampling (the pollution showed up as 0.2 s label runs and -0.0 s
+    # flicker gaps that no viewer would ever see).
+    label_traces = list(renderer.stage.labels.traces)
+    region_frames = list(renderer.region_frames)
+    ident_ops = renderer.ident_zoom.sidecar()["ops"]
+
+    bot = BQ.BotRequestQC(renderer, frame_fn=renderer.frame).run()
+    (out_stem.parent / f"{out_stem.name}.bot_qc.json").write_text(json.dumps(bot, indent=1))
+
     # Label / territory gates. The runner calls them itself and a FAIL fails the render;
     # before this they existed as scripts nobody ran, so an empty `tracks {}` passed.
     required, staged = _staging_sets(renderer)
     gates = QLR.evaluate(
-        renderer.stage.labels.traces, renderer.tokens,
-        region_frames=renderer.region_frames,
+        label_traces, renderer.tokens,
+        region_frames=region_frames,
         wash_beats={b: float(renderer.stage.wash_at.get(b, 0.0)) for b in renderer.stage.wash},
         spec_beat_times={b["id"]: (float(renderer.timing["beat_starts"][i]),
                                     float(renderer.timing["beat_ends"][i]))
                          for i, b in enumerate(renderer.spec["beats"])},
-        ident_ops=renderer.ident_zoom.sidecar()["ops"],
+        ident_ops=ident_ops,
         staged_ids=staged, required_asset_ids=required,
         camera_events=sum(len(b.get("events") or []) for b in renderer.scene["beats"]),
         max_labels_on_screen=len(max(labels_by_beat.values(), key=len, default=[])))
     (out_stem.parent / f"{out_stem.name}.label_qc.json").write_text(json.dumps(gates, indent=1))
     (out_stem.parent / f"{out_stem.name}.region_frames.json").write_text(json.dumps(
-        {"frames": renderer.region_frames}, indent=0))
+        {"frames": region_frames}, indent=0))
     (out_stem.parent / f"{out_stem.name}.spec_echo.json").write_text(json.dumps({
         "beats": [{"id": b["id"], "t0": float(renderer.timing["beat_starts"][i]),
                    "t1": float(renderer.timing["beat_ends"][i]),
@@ -1265,6 +1397,7 @@ def qc_report(renderer: EpisodeRenderer, out_stem: Path, audio: Path, total: flo
 
     doc = {
         "spec": spec["id"], "title": spec.get("title"), "duration_s": round(total, 2),
+        "bot_requests": bot,
         "camera": cam_qc["metrics"], "camera_passed": cam_qc["passed"], "violations": cam_qc["violations"],
         "label_gates": {"pass": gates["pass"], "violations": gates["violations"],
                         "gates": {k: v["pass"] for k, v in gates["gates"].items()}},
@@ -1340,8 +1473,14 @@ def render(spec_path: Path, out_mp4: Path, plates_dir: Path, work_dir: Path,
            dry_run: bool = False, from_s: float = 0.0, to_s: float = 0.0,
            preset: str = "veryfast", crf: int = 19, qc: bool = True, audit_fps: float = 0.0,
            dump: Path | None = None, log=print) -> dict:
-    """Render (or audit) one episode. `dump` merges this run's label/region traces into a JSON
-    file so several chunked runs can be judged together by qc_labels_region.py --merge."""
+    """Render (or audit) one episode.
+
+    ``audit_fps`` > 0 renders every k-th frame (k = FPS / audit_fps) and writes the mp4 at
+    that rate: the timeline and audio are unchanged, so this is the "10 fps audit" the
+    request documents allow for review (cheaper than a full 30 fps encode).
+    `dump` merges this run's label/region traces into a JSON file so several chunked runs can
+    be judged together by qc_labels_region.py --merge.
+    """
     def _dump(renderer) -> None:
         if dump is None:
             return
@@ -1450,15 +1589,18 @@ def render(spec_path: Path, out_mp4: Path, plates_dir: Path, work_dir: Path,
     f0 = int(round(from_s * FPS))
     f1 = int(round((to_s or total) * FPS))
     f1 = max(f0 + 1, min(f1, int(round(total * FPS))))
+    step = max(1, int(round(FPS / float(audit_fps)))) if audit_fps and audit_fps > 0 else 1
+    out_rate = FPS // step
     chunk = (f1 - f0) / FPS
     cmd = [GE.ffmpeg(), "-y", "-nostdin", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
-           "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-ss", f"{from_s:.3f}", "-i", str(audio),
+           "-s", f"{W}x{H}", "-r", str(out_rate), "-i", "-", "-ss", f"{from_s:.3f}", "-i", str(audio),
            "-c:v", "libx264", "-preset", preset, "-crf", str(crf), "-pix_fmt", "yuv420p",
            "-c:a", "aac", "-b:a", "192k", "-t", f"{chunk:.3f}", "-movflags", "+faststart", str(out_mp4)]
-    log(f"[5/6] rendering {f1 - f0} frames ({from_s:.1f}-{from_s + chunk:.1f}s) -> {out_mp4}")
+    log(f"[5/6] rendering {(f1 - f0 + step - 1) // step} frames at {out_rate} fps "
+        f"({from_s:.1f}-{from_s + chunk:.1f}s) -> {out_mp4}")
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     try:
-        for fi in range(f0, f1):
+        for fi in range(f0, f1, step):
             img = renderer.frame(fi / FPS)
             try:
                 proc.stdin.write(np.asarray(img, dtype=np.uint8).tobytes())
@@ -1489,6 +1631,34 @@ def render(spec_path: Path, out_mp4: Path, plates_dir: Path, work_dir: Path,
     return doc
 
 
+def run_qc_only(spec_path: Path, out_mp4: Path, plates_dir: Path, work_dir: Path,
+                step_s: float = 0.2, log=print) -> dict:
+    """QC sidecars (camera/border/banding/text/asset/bot gates) without re-rendering frames."""
+    spec = load_spec(spec_path)
+    timing = load_timing(spec, work_dir)
+    presets = json.loads((HERE / "geoglobetales_presets.json").read_text())
+    scene = staging_spec(spec, timing)
+    tokens = SS.load()
+    plan = CP.build_event_camera_plan(scene, presets)
+    iz = MOD.IdentZoom(tokens)
+    iz.opportunities(scene)
+    plan = iz.overlay(plan, scene)
+    stage = Stage(spec, scene, tokens, SEL.load(), Path(spec_path))
+    renderer = EpisodeRenderer(spec, scene, timing, plan, Path(plates_dir), work_dir, stage, iz)
+    out_mp4 = Path(out_mp4)
+    stem = out_mp4.with_suffix("")
+    audio = work_dir / "audio_mix.wav"
+    total = float(timing["beat_ends"][-1])
+    # Replay the episode at `step_s` to populate the per-frame records the gates measure
+    # (text dwell, tracer bands, hull position, asset heading). Frames are discarded.
+    n = 0
+    for t in np.arange(0.0, total, max(0.05, float(step_s))):
+        renderer.frame(float(t))
+        n += 1
+    log(f"[qc] replayed {n} frames at {step_s}s for the gate records")
+    return qc_report(renderer, stem, audio, total, presets)
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="Render one episode from a spec file.")
     ap.add_argument("--spec", type=Path, required=True)
@@ -1498,10 +1668,12 @@ def main(argv=None) -> int:
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--check", action="store_true", help="validate the spec and exit")
     ap.add_argument("--no-qc", action="store_true", help="skip the QC sidecars (chunked renders)")
+    ap.add_argument("--qc-step", type=float, default=0.2,
+                    help="frame step for the QC-only replay (s)")
+    ap.add_argument("--qc-only", action="store_true",
+                    help="re-run the QC sidecars (incl. bot-request gates) on an existing spec, no frames")
     ap.add_argument("--from-s", type=float, default=0.0)
     ap.add_argument("--to-s", type=float, default=0.0)
-    ap.add_argument("--preset", default="veryfast")
-    ap.add_argument("--crf", type=int, default=19)
     ap.add_argument("--audit-fps", type=float, default=0.0,
                     help="QC audit only: draw the timeline at this sample rate, write no video")
     ap.add_argument("--dump", type=Path, default=None,
@@ -1514,9 +1686,12 @@ def main(argv=None) -> int:
     spec = load_spec(args.spec)
     out = args.out_mp4 or (GE.out_dir() / f"{spec['id']}.mp4")
     work = args.work_dir or (GE.work_dir("flipcut_episode") / spec["id"])
-    doc = render(args.spec, out, args.plates_dir, work, dry_run=args.dry_run,
-                 from_s=args.from_s, to_s=args.to_s, preset=args.preset, crf=args.crf,
-                 qc=not args.no_qc, audit_fps=args.audit_fps, dump=args.dump)
+    if args.qc_only:
+        doc = run_qc_only(args.spec, out, args.plates_dir, work, step_s=args.qc_step)
+    else:
+        doc = render(args.spec, out, args.plates_dir, work, dry_run=args.dry_run,
+                     from_s=args.from_s, to_s=args.to_s, preset=args.preset, crf=args.crf,
+                     qc=not args.no_qc, audit_fps=args.audit_fps, dump=args.dump)
     print(json.dumps({k: doc[k] for k in doc if k in ("spec", "duration_s", "camera_passed")}, ensure_ascii=False))
     return 0 if doc.get("passed", doc.get("camera_passed", True)) else 1
 
