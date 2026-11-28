@@ -132,7 +132,12 @@ class TextStyles:
         size = max(10, int(round(target_px / CAP_RATIO.get(choice, 0.72))))
         key = (choice, size)
         if key not in self._fonts:
-            fam = {"inter": "inter", "anton": "anton", "dejavu_serif_bold": "sans_bold"}.get(choice, "inter")
+            # Only Anton and Inter ship in fonts/; a learned choice that is not vendored falls
+            # back to Inter instead of the 10 px PIL default (date / year labels rendered as an
+            # almost invisible 10 px line when the family name had no file).
+            fam = {"inter": "inter", "anton": "anton", "dejavu_serif_bold": "inter"}.get(choice, "inter")
+            if GE.font_path(fam) is None:
+                fam = "inter"
             self._fonts[key] = GE.load_font(fam, size)
         return self._fonts[key]
 
@@ -153,6 +158,30 @@ class TextStyles:
         if sub:
             h += 6.0 + px * 0.82 * 0.92
         return h
+
+    def ink_size(self, kind: str, text: str, sub: str | None = None,
+                 px: float | None = None, tilt_deg: float = 0.0) -> tuple[float, float]:
+        """The box `draw` will actually paint for this string (main line + unit line).
+
+        The label layout reserves this height: text_size() measures the font bbox, which is
+        shorter than the drawn block, and a box a few pixels short put the number's top edge
+        above the safe band (G-NUM-ZONE). A tilted string paints a rotated box, which is what
+        the drawn ink box measures (NOV 2023 at 3.6 deg is 61 px tall, not 44).
+        """
+        st = self.style(kind) or {}
+        f_main = self.font(kind, px)
+        bw, bh, _ = _text_size(f_main, self.case(kind, text))
+        sw, sh = 0, 0
+        if sub:
+            f_sub = self.font(kind, (st.get("px") or {}).get("p50", 40) * 0.82)
+            sw, sh, _ = _text_size(f_sub, self.case(kind, sub))
+        gap = 6 if sub else 0
+        w_px, h_px = float(max(bw, sw)), float(bh + gap + sh)
+        if abs(float(tilt_deg)) > 0.05:
+            a = math.radians(abs(float(tilt_deg)))
+            w_px, h_px = (w_px * math.cos(a) + h_px * math.sin(a),
+                          h_px * math.cos(a) + w_px * math.sin(a))
+        return (w_px, h_px)
 
     def dwell(self, kind: str, default: float = 2.0) -> float:
         st = self.style(kind) or {}

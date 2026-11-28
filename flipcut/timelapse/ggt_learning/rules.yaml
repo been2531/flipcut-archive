@@ -60,6 +60,25 @@ global_qc_bounds:
   sfx_onset_target_per_s_bounds: [1.22, 1.48]
   terrain_basemap_preprocess: dem_hillshade_plus_chaikin_borders
 
+label_visibility:                         # map-label rules (dwell, edge, drift, speed). Consumed by style_system -> modules.LabelSmoother and qc_labels_region
+  min_dwell_s: 1.0                        # = global_qc_bounds.min_label_dwell_s / presets qc_thresholds.caption_and_labels
+  flicker_gap_s: 0.6                      # same text back within this gap reads as a blink -> keep it continuous
+  edge_margin_px: 12                      # a label bbox must sit this far inside the 1080x1920 frame
+  clamp_max_px: 60                        # how far a placement may be nudged off its anchor to stay in frame
+  caption_clear_px: 8                     # keep the bbox above presets caption_1080p_y_range[0] (1340)
+  anchor_drift_max_px: 60                 # collision offsets may not drift further than this from the preferred offset (request proposed 40; 60 clears a hull beside a dot label)
+  number_drift_max_px: 96                 # big display numbers float wider: a 2-line figure needs room off a missile cluster
+  drift_px_per_frame: 4.0                 # eased hop speed cap @30fps (request G-LBL-ANCHOR)
+  line_obstacle_px: 10                    # route / measurement stroke + clearance treated as a label obstacle
+  settle_pan_h_s: 0.1002                  # reveal waits while the camera pans faster than presets camera_presets.pan_h_s_median_range[1]
+  max_speed_px_s: 406.08                  # presets camera_policy.qc_bounds.pan_h_s_p90_upper_bound 0.376 x 1080 (request G-LBL-SPEED)
+  callout_gap_px: 14                      # gap between an ident tag and the sprite's top edge
+  ident_hold_overflow_s: 0.4              # an ident hold may run past its narration line by this much to keep ident_hold_s_bounds
+
+route_policy:                             # how a route line lives across beats (v8c carry-over look; visual match, not measured)
+  carryover_alpha: 0.25                   # a red route from an earlier beat stays faintly on the map in the beats that follow
+  carryover_max_beats: 6                  # how many beats a carried route survives without its own route op (b09 red route -> b12 = 4 beats)
+
 audio_pace_qc:                            # measured from GGT refs: overall ~179.5-183.1 WPM, speaking ~195.8-208.6 WPM
   forbid_negative_tts_rate: true          # strictly forbid slowdowns like -13%
   min_tts_rate_pct: 0.0

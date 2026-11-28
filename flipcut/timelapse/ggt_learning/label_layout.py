@@ -6,6 +6,7 @@ minimum-overlap candidate is used. Same inputs always yield the same output.
 """
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass, field
 
 # Safe band on 1080x1920 — same formulas as render_event_test
@@ -14,6 +15,11 @@ SAFE_TOP = int(FRAME_H * 0.145)  # 278
 CAPTION_CENTER = int(round(FRAME_H * 0.714))  # 1371
 # draw_map_label keeps the anchor in [SAFE_TOP+24, CAPTION_CENTER-110]
 LABEL_Y_MAX = CAPTION_CENTER - 110
+# Caption band the overlay alpha feathers over (episode_kit.caption_band_alpha draws it;
+# it lives here so placement, the alpha array and the QC gate share one band).
+CAPTION_BAND_TOP = CAPTION_CENTER - 80      # 1291
+CAPTION_BAND_BOTTOM = CAPTION_CENTER + 70   # 1441
+CAPTION_BAND_FEATHER = 40
 
 
 def _spiral_offsets(step: int = 22, rings: int = 8) -> list[tuple[int, int]]:
@@ -78,29 +84,91 @@ def _box_at(spec: LabelSpec, x: int, y: int) -> tuple[int, int, int, int]:
     return (x - hw, y - hh, x + hw, y + hh)
 
 
-def _in_safe(box: tuple[int, int, int, int], kind: str = "place") -> bool:
+def _in_safe(box: tuple[int, int, int, int], kind: str = "place",
+             band: tuple[int, int] | None = None) -> bool:
+    """Full bbox inside the typography-safe map area (no part may leave the frame).
+
+    `band` is (top_y, bottom_y): the vertical window the whole bbox must fit into. The
+    caller passes the token-derived window (top 14% clear, caption band clear); the
+    defaults reproduce label_layout's own constants.
+    """
+    top, bottom = band if band else (SAFE_TOP, LABEL_Y_MAX)
     if box[0] < 8 or box[2] > FRAME_W - 8:
         return False
-    cy = 0.5 * (box[1] + box[3])
-    h = box[3] - box[1]
-    if kind == "number":
-        return cy >= SAFE_TOP + h * 0.5 + 8 and cy <= CAPTION_CENTER - 130 - h * 0.5
-    return cy >= SAFE_TOP + 24 and cy <= LABEL_Y_MAX
+    if box[1] < top or box[3] > bottom:
+        return False
+    return True
+
+
+def _seg_len_in_box(ax: float, ay: float, bx: float, by: float,
+                    box: tuple[int, int, int, int]) -> float:
+    """Length of segment a-b inside `box` (Liang-Barsky clip)."""
+    x0, y0, x1, y1 = box
+    dx, dy = bx - ax, by - ay
+    t0, t1 = 0.0, 1.0
+    for p, q in ((-dx, ax - x0), (dx, x1 - ax), (-dy, ay - y0), (dy, y1 - ay)):
+        if abs(p) < 1e-12:
+            if q < 0:
+                return 0.0
+            continue
+        r = q / p
+        if p < 0:
+            t0 = max(t0, r)
+        else:
+            t1 = min(t1, r)
+        if t0 > t1:
+            return 0.0
+    return math.hypot(dx, dy) * (t1 - t0)
+
+
+def line_cover_frac(box: tuple[int, int, int, int],
+                    lines: list | None,
+                    stroke_px: float) -> float:
+    """Fraction of a label box covered by route/measurement polylines.
+
+    A route line is an obstacle for a label the same way a ship box is: the request measured
+    labels sitting on the yellow route in 3.6% (red_sea) / 0.4% (panama) of label frames
+    because LabelSmoother only knew about asset boxes. Each entry may be a plain polyline or
+    {"pts", "w", "duty"} - a dashed route only covers its on-runs (`duty`), which is what the
+    frame shows.
+    """
+    if not lines:
+        return 0.0
+    w = max(1, box[2] - box[0])
+    h = max(1, box[3] - box[1])
+    covered = 0.0
+    for entry in lines:
+        if isinstance(entry, dict):
+            pts = entry.get("pts") or []
+            stroke = float(entry.get("w") or stroke_px)
+            duty = float(entry.get("duty") if entry.get("duty") is not None else 1.0)
+        else:
+            pts, stroke, duty = entry, float(stroke_px), 1.0
+        length = 0.0
+        for i in range(len(pts) - 1):
+            ax, ay = pts[i]
+            bx, by = pts[i + 1]
+            length += _seg_len_in_box(float(ax), float(ay), float(bx), float(by), box)
+        covered += length * duty * max(1.0, stroke)
+    return min(1.0, covered / float(w * h))
 
 
 def place_one(
     spec: LabelSpec,
     reserved: list[tuple[int, int, int, int]],
     offsets: list[tuple[int, int]] | None = None,
+    band: tuple[int, int] | None = None,
+    lines: list[list[tuple[float, float]]] | None = None,
+    line_px: float = 0.0,
 ) -> PlacedLabel:
     ax, ay = int(round(spec.anchor_x)), int(round(spec.anchor_y))
     best: PlacedLabel | None = None
     for dx, dy in (offsets or OFFSETS):
         x, y = ax + dx, ay + dy
         box = _box_at(spec, x, y)
-        if not _in_safe(box, spec.kind):
+        if not _in_safe(box, spec.kind, band):
             continue
-        frac = occluded_frac(box, reserved)
+        frac = max(occluded_frac(box, reserved), line_cover_frac(box, lines, line_px))
         cand = PlacedLabel(spec.text, x, y, box, spec.kind, frac, (dx, dy))
         if frac <= 1e-6:
             return cand
@@ -108,18 +176,24 @@ def place_one(
             best = cand
     if best is not None:
         return best
-    # Everything is in the caption/top band: clamp into the safe band and accept
+    # No candidate fits the safe band: clamp into it and accept. The label is still
+    # fully on screen and the caller reports the clamp as its own correction.
+    top, bottom = band if band else (SAFE_TOP, LABEL_Y_MAX)
     x = min(FRAME_W - spec.width // 2 - 8, max(spec.width // 2 + 8, ax))
-    y_hi = (CAPTION_CENTER - 130 - spec.height * 0.5) if spec.kind == "number" else LABEL_Y_MAX
-    y_lo = SAFE_TOP + (spec.height * 0.5 + 8 if spec.kind == "number" else 24)
-    y = int(min(y_hi, max(y_lo, ay)))
+    hh = spec.height // 2 + spec.pad
+    y = int(min(bottom - hh, max(top + hh, ay)))
     box = _box_at(spec, x, y)
-    return PlacedLabel(spec.text, x, y, box, spec.kind, occluded_frac(box, reserved), (x - ax, y - ay))
+    return PlacedLabel(spec.text, x, y, box, spec.kind,
+                       max(occluded_frac(box, reserved), line_cover_frac(box, lines, line_px)),
+                       (x - ax, y - ay))
 
 
 def place_all(
     specs: list[LabelSpec],
     asset_boxes: list[tuple[int, int, int, int]] | None = None,
+    band: tuple[int, int] | None = None,
+    lines: list[list[tuple[float, float]]] | None = None,
+    line_px: float = 0.0,
 ) -> list[PlacedLabel]:
     """Place labels in given order. Earlier labels are reserved for later ones."""
     reserved = list(asset_boxes or [])
@@ -128,7 +202,7 @@ def place_all(
     order = sorted(range(len(specs)), key=lambda i: ({"number": 0, "place": 1, "callout": 2}.get(specs[i].kind, 3), i))
     slot: list[PlacedLabel | None] = [None] * len(specs)
     for i in order:
-        p = place_one(specs[i], reserved)
+        p = place_one(specs[i], reserved, band=band, lines=lines, line_px=line_px)
         slot[i] = p
         reserved.append(p.bbox)
     return [s for s in slot if s is not None]

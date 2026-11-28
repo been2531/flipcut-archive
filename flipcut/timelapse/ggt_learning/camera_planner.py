@@ -264,16 +264,28 @@ def build_event_camera_plan(scene_spec: dict[str, Any], presets: dict[str, Any])
                     ))
                     cursor_t = t_hold_end
 
-        # If trailing time remains after beat events, gently drift or hold
+        # If trailing time remains after beat events, gently drift then rest.
+        # The exp_out transition is almost flat in its last ~0.3 s, and that flat tail used to
+        # land on the beat boundary and be measured as a 0.3 s hold below hold_min_s. Giving the
+        # settle its own short hold_read keeps the rest readable (>= hold_min_s) and the tail out
+        # of the sub-hold warning.
         if cursor_t < t1 - 0.02:
             drift_bbox = b.get("settle_bbox")
             if drift_bbox:
                 s_state = bbox_to_cam_state(drift_bbox, pad_frac=float(b.get("settle_pad_frac", 0.45)))
+                tail = min(float(hold_min), max(0.0, (t1 - cursor_t) * 0.5))
+                t_arrive = max(cursor_t + 0.02, t1 - tail)
                 segments.append(Segment(
-                    t0=cursor_t, t1=t1, kind="transition",
+                    t0=cursor_t, t1=t_arrive, kind="transition",
                     state_a=cur_state, state_b=s_state,
                     reason=f"{b['beat_id']}:settle",
                 ))
+                if t1 - t_arrive > 1e-3:
+                    segments.append(Segment(
+                        t0=t_arrive, t1=t1, kind="hold_read",
+                        state_a=s_state, state_b=s_state,
+                        reason=f"{b['beat_id']}:settle_hold",
+                    ))
                 cur_state = s_state
             else:
                 segments.append(Segment(

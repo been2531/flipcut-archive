@@ -103,6 +103,31 @@ def _apply_hard_constraints(mods: list[str], flags: dict) -> list[str]:
     return out
 
 
+def explicit_skip(rules: dict, module: str, context: dict | None) -> bool:
+    """True when a learned `skip` rule matches this context (the only learned veto)."""
+    context = context or {}
+    rec = (rules.get("modules") or {}).get(module)
+    if not rec:
+        return False
+    first = bool(context.get("first_mentions"))
+    repeat = bool(context.get("repeat_mentions")) and not first
+    any_obj = first or bool(context.get("repeat_mentions"))
+    beat = context.get("beat_type") or "unknown"
+    for s in rec.get("skip") or []:
+        w = s.get("when")
+        if w == "first_mention" and first:
+            return True
+        if w == "repeat_mention" and repeat:
+            return True
+        if w == "any_object_mention" and any_obj:
+            return True
+        if w == "no_object_mention" and not any_obj:
+            return True
+        if w == "beat_type" and beat == s.get("beat_type"):
+            return True
+    return False
+
+
 def select(table: dict, tags: list[str] | tuple[str, ...] | None,
            flags: dict | None = None, context: dict | None = None,
            usage_rules: dict | None = None) -> list[str]:
@@ -131,18 +156,37 @@ def select(table: dict, tags: list[str] | tuple[str, ...] | None,
             if predict_module(rules, m, context):
                 out.append(m)
                 seen.add(m)
-        # YAML still supplies modules the learner never scored (e.g. tu95 motion
-        # for missiles/drones, 3D landmarks, medallions). Learned skip/fire
-        # decisions are not overridden for modules that do have a record.
-        learned_known = set(rules.get("always") or []) | set(rules["modules"])
+        # The YAML table also applies on top of the learned file. Before this, a learned
+        # record stopped the YAML rule for the same module entirely, so selector.yaml's
+        # modern_geo -> [region_outline_glow, region_soft_wash] could never fire (the learned
+        # records for both modules existed, with empty fire lists). A learned `skip` is the
+        # only veto that still wins.
         for m in yaml_mods:
-            if m not in learned_known and m not in seen:
-                out.append(m)
-                seen.add(m)
+            if m in seen or explicit_skip(rules, m, context):
+                continue
+            out.append(m)
+            seen.add(m)
+        out = _apply_spec_intent(table, out, context, rules)
         return _apply_hard_constraints(out, flags)
 
     # YAML fallback (no learned file yet)
     return _apply_hard_constraints(yaml_mods, flags)
+
+
+def _apply_spec_intent(table: dict, mods: list[str], context: dict, rules: dict) -> list[str]:
+    """Modules the episode spec itself asks for.
+
+    `op: wash` is the spec naming the territory this beat owns; the request requires those
+    beats to show it even where GGT's average usage rate is low (10-39%). The module pair
+    comes from selector.yaml `intent`, not from this function.
+    """
+    if not context.get("region_requested"):
+        return mods
+    out = list(mods)
+    for m in ((table or {}).get("intent") or {}).get("region_wash") or []:
+        if m not in out and not explicit_skip(rules, m, context):
+            out.append(m)
+    return out
 
 
 def _yaml_modules(table: dict, tags: list[str], flags: dict) -> list[str]:
