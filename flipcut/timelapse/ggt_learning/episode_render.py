@@ -790,7 +790,8 @@ class EpisodeRenderer:
         drawn_text = ink_boxes or [(int(r["bbox"][0]), int(r["bbox"][1]), int(r["bbox"][2]), int(r["bbox"][3]))
                                    for r in placed if r.get("bbox")]
         flow_clear = float(self.tokens["typography"]["line_obstacle_px"])
-        flow_min = float(((self.asset.vis() or {}).get("flow") or {}).get("len_px_abs_min") or 40.0)
+        flow_cfg = ((self.asset.vis() or {}).get("flow") or {}).get("heading_arrow") or {}
+        flow_min = float(flow_cfg.get("len_px_abs_min") or 40.0)
         for mark in self._flow_marks_to_draw(ctx.get("flow_marks") or [], drawn_text,
                                             clear_px=flow_clear, abs_min=flow_min):
             # Flow arrows ride above the caption-band alpha: the reference keeps them at full
@@ -877,8 +878,13 @@ class EpisodeRenderer:
         """
         out = []
         for m in marks:
+            # G-ASSET-FLOW already requires length in [0.7*hull, length_hull_mul*hull].
+            # Shorten toward that floor; if typography still covers the shaft, hide it
+            # instead of recording an out-of-band stub.
+            hull = m.get("hull_px")
+            band_min = max(float(abs_min), 0.7 * float(hull)) if hull else float(abs_min)
             resolved = LL.resolve_heading_arrow(m, text_boxes, clear_px=clear_px,
-                                                abs_min=abs_min, frame_w=W, frame_h=H)
+                                                abs_min=band_min, frame_w=W, frame_h=H)
             if resolved is not None:
                 out.append(resolved)
         return out
@@ -1014,13 +1020,15 @@ class EpisodeRenderer:
 
     def _path_tangent_deg(self, aid: str, x: float, y: float, t: float,
                           commanded_deg: float) -> float:
-        """Local path tangent from consecutive screen samples, else the commanded heading."""
-        prev = self._heading_xy.get(aid)
+        """Local path tangent in the current camera, from the unit's motion heading.
+
+        ``commanded_deg`` is already the path tangent: the traveler samples the geo
+        polyline around the hull and projects those points with *this* frame's camera
+        (``TravelFrame.angle`` / the pose heading). Consecutive *screen* positions
+        also contain the camera pan, so they are not the path tangent and would
+        report ~180 deg errors during a zoom or hold.
+        """
         self._heading_xy[aid] = (float(t), float(x), float(y))
-        if prev is not None:
-            tan = AP.path_tangent_deg(prev[1], prev[2], x, y, min_px=1.0)
-            if tan is not None and (float(t) - prev[0]) > 1e-4:
-                return tan
         return float(commanded_deg)
 
     def _record_drawn_heading(self, aid: str, atype: str, t: float, x: float, y: float,

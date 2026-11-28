@@ -216,3 +216,22 @@ def test_revise_line_occ_never_raises_and_clears_line_cover():
     assert sea["occ"] <= 0.2729
     assert canal["occ"] == pytest.approx(0.031)
     assert canal["occ"] < 0.08
+
+
+def test_arrow_hidden_when_clearance_needs_below_flow_band():
+    """Do not emit a 40 px stub behind a 108 px hull (G-ASSET-FLOW 0.7*hull floor)."""
+    mark = {"x": 100.0, "y": 780.0, "angle_deg": 0.0, "length": 172.8, "width": 10.6, "hull_px": 108.0}
+    # Label covers most of the shaft; only a very short tail would clear.
+    label = (80, 760, 400, 820)
+    band_min = 0.7 * 108.0
+    out = LL.resolve_heading_arrow(mark, [label], clear_px=10.0, abs_min=band_min)
+    assert out is None
+
+
+def test_paste_ship_heading_error_is_zero_against_commanded_path():
+    """Drawn nose follows the current-frame path heading for any table native."""
+    for native in (0.0, 90.0, 163.9, 171.3, 178.6, 180.0):
+        for motion in (0.0, 37.0, 90.0, -90.0, 180.0):
+            pil = AP.pil_rotate_paste_ship(motion, native)
+            err = AP.heading_error_from_draw(native, pil, motion)
+            assert err == pytest.approx(0.0, abs=1e-6), (native, motion, err)
