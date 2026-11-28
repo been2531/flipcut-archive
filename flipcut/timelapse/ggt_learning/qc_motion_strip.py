@@ -116,6 +116,22 @@ def _stroked_glyph_mask(bgr_roi: np.ndarray, min_h: int = 8, max_h: int = 44, ma
     return clean
 
 
+def glyph_scale_h(comp_heights: list[int]) -> float:
+    """Scale of a text line from its glyph components, not from the line's bounding box.
+
+    The dilated line box swallows or drops neighbouring glyphs, punctuation and the descender of
+    a `y` / `g` from one sample to the next, so its height jumps +-35% on a label that never
+    changed size (Galaxy Leader, +6,000 km). The median height of the glyphs that are at least
+    60% of the tallest one (drops dots, commas, thin fragments) follows the font size only: a
+    true pop scales every glyph, a regrouped line does not.
+    """
+    if not comp_heights:
+        return 0.0
+    tall = max(comp_heights)
+    core = [h for h in comp_heights if h >= 0.6 * tall]
+    return float(np.median(core))
+
+
 def extract_map_label_lines(bgr: np.ndarray) -> list[dict]:
     """Segment horizontal text lines in map region (14%..64% H)."""
     y0, y1 = int(ANALYZE_H * 0.14), int(ANALYZE_H * 0.64)
@@ -147,9 +163,11 @@ def extract_map_label_lines(bgr: np.ndarray) -> list[dict]:
             continue
         # text lines are >= 2 glyph components laid out horizontally; a lone route dash / map
         # stroke (whose bbox height changes with its angle) is not a label (t177u false pops)
-        n_glyph = cv2.connectedComponents((clean[y : y + h, x : x + w] > 0).astype(np.uint8))[0] - 1
+        n_glyph, _, gst, _ = cv2.connectedComponentsWithStats((clean[y : y + h, x : x + w] > 0).astype(np.uint8))
+        n_glyph -= 1
         if n_glyph < 2 or w < 1.2 * h:
             continue
+        gh = glyph_scale_h([int(g[3]) for g in gst[1:]])
         tx0, ty0 = x + int(xs.min()), y0 + y + int(ys.min())
         tx1, ty1 = x + int(xs.max()) + 1, y0 + y + int(ys.max()) + 1
         tw, th = tx1 - tx0, ty1 - ty0
@@ -160,6 +178,7 @@ def extract_map_label_lines(bgr: np.ndarray) -> list[dict]:
             "w": tw,
             "h": th,
             "area": int(ys.size),
+            "glyph_h": gh,
         })
     return out
 
@@ -583,12 +602,13 @@ def evaluate_motion_strip(
                         continue
                     w_diff_frac = abs(cl["w"] - best["w"]) / max(1.0, min(cl["w"], best["w"]))
                     a_diff_frac = abs(cl["area"] - best["area"]) / max(1.0, min(cl["area"], best["area"]))
-                    h_pop_pct = abs(cl["h"] - best["h"]) / max(1.0, min(cl["h"], best["h"])) * 100.0
+                    ch, bh = cl.get("glyph_h") or cl["h"], best.get("glyph_h") or best["h"]
+                    h_pop_pct = abs(ch - bh) / max(1.0, min(ch, bh)) * 100.0
                     if w_diff_frac < 0.30 and a_diff_frac >= 0.08 and h_pop_pct >= warn_pop:
                         scale_pops.append({
                             "t_s": t_s,
-                            "h_prev_1080": round(best["h"] * SCALE_TO_1080, 1),
-                            "h_cur_1080": round(cl["h"] * SCALE_TO_1080, 1),
+                            "h_prev_1080": round(bh * SCALE_TO_1080, 1),
+                            "h_cur_1080": round(ch * SCALE_TO_1080, 1),
                             "pop_pct": round(h_pop_pct, 1),
                         })
                         flag(t_s, "POP")

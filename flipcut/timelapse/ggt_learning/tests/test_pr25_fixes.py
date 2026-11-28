@@ -82,3 +82,59 @@ def test_both_cli_paths_judge_the_same_gate_records():
     assert "QC_GATE_STEP_S = 0.2" in src
     render_src = inspect.getsource(ER.render)
     assert "gate_replay(judge" in render_src and "_new_renderer(spec_path" in render_src
+
+
+# --------------------------------------------------------------------------- motion-strip label scale
+
+def _label_frame(text: str, size: int, xy=(140, 300)) -> np.ndarray:
+    img = Image.new("RGB", (MS.ANALYZE_W, MS.ANALYZE_H), (46, 80, 110))
+    d = ImageDraw.Draw(img)
+    d.text(xy, text, font=MS.load_font(size), fill=(255, 255, 255), stroke_width=2, stroke_fill=(0, 0, 0))
+    return np.asarray(img)[:, :, ::-1].copy()
+
+
+def _pop_pct(a: np.ndarray, b: np.ndarray) -> float:
+    la, lb = MS.extract_map_label_lines(a), MS.extract_map_label_lines(b)
+    assert la and lb, "the synthetic label must be found"
+    ha, hb = la[0]["glyph_h"], lb[0]["glyph_h"]
+    return abs(ha - hb) / min(ha, hb) * 100.0
+
+
+def test_glyph_scale_ignores_descenders_dots_and_fragments():
+    """Galaxy Leader / +6,000 km were 'popping' 33% / 13% only because the line box regrouped."""
+    assert MS.glyph_scale_h([15, 15, 16, 20, 21]) == 16
+    assert abs(MS.glyph_scale_h([15, 15, 15, 20]) - 15) <= 1
+    assert MS.glyph_scale_h([2, 8, 9, 14, 21, 26, 26]) == 26
+    assert MS.glyph_scale_h([10, 27, 27, 27, 27]) == 27
+    assert MS.glyph_scale_h([]) == 0.0
+
+
+def test_a_real_label_scale_pop_is_still_measured():
+    same = _pop_pct(_label_frame("Galaxy Leader", 30), _label_frame("Galaxy Leader", 30, (150, 296)))
+    big = _pop_pct(_label_frame("Galaxy Leader", 30), _label_frame("Galaxy Leader", 40))
+    assert same < 8.0, same
+    assert big >= 25.0, big
+
+
+def test_every_committed_narration_fixture_is_real_speech():
+    """hormuz_strait shipped silent placeholder mp3s with synthetic word timings: 1.1 s of speech in 32 s."""
+    import json
+    import re
+    import subprocess
+
+    import ggt_env as GE
+
+    ep = PKG / "episodes"
+    docs = sorted(ep.glob("*.timing.json"))
+    assert docs
+    for tf in docs:
+        doc = json.loads(tf.read_text())
+        for i, info in enumerate(doc["infos"]):
+            mp3 = ep / info["mp3"]
+            assert mp3.is_file(), mp3
+            err = subprocess.run([GE.ffmpeg(), "-nostdin", "-hide_banner", "-nostats", "-i", str(mp3),
+                                  "-af", "volumedetect", "-f", "null", "-"], capture_output=True, text=True).stderr
+            m = re.search(r"mean_volume:\s*(-?[\d.]+|-inf) dB", err)
+            vol = float("-inf") if not m or m.group(1) == "-inf" else float(m.group(1))
+            assert vol > -50.0, f"{tf.name} line {i}: silent audio ({vol} dB)"
+            assert info["words"], f"{tf.name} line {i}: no word timings"
