@@ -240,8 +240,11 @@ class BotRequestQC:
         plate_bad, plate_n = [], 0
         if self.frame_fn is not None and checks:
             picks = checks[:: max(1, len(checks) // 8)][:8]
+            # the plate under the hull, not the composited frame: a red or dark hull sprite would
+            # otherwise be read as "land" (hormuz tanker) and a pale one as water
+            plate_fn = getattr(self.r, "plate_frame", None) or self.frame_fn
             for c in picks:
-                rgb = np.asarray(self.frame_fn(c["t"]).convert("RGB"))
+                rgb = np.asarray(plate_fn(c["t"]).convert("RGB"))
                 lon, lat, span, _ = self.r.plan.evaluate(float(c["t"]))
                 import episode_kit as K
                 x, y = K.MP_screen((c["lon"], c["lat"]), lon, lat, span)
@@ -738,6 +741,16 @@ class BotRequestQC:
             b = np.asarray(self.frame_fn(max(0.0, self.r.duration - 0.05)).convert("RGB")).mean()
             bright = {"t-1s": round(float(a), 1), "t-end": round(float(b), 1)}
             fade_ok = float(b) <= float(a) + 1.0
+        dur_tbl = (tbl.get("duration") or {}).get("episode_s") or {}
+        min_s = dur_tbl.get("p10")
+        dur = float(self.r.duration)
+        if min_s is None:
+            self.res["G-EP-DURATION"] = _gate("FAIL", {"duration_s": round(dur, 2)}, "no learned duration table", 0)
+        else:
+            self.res["G-EP-DURATION"] = _gate(
+                "PASS" if dur >= float(min_s) else "FAIL",
+                {"duration_s": round(dur, 2), "min_s": min_s, "ref_median_s": dur_tbl.get("median"),
+                 "ref_n": dur_tbl.get("n"), "rule": "lower bound only (reference p10)"}, "", dur_tbl.get("n") or 0)
         self.res["G-REF-ENDING"] = _gate("PASS" if fade_ok else "FAIL",
                                          {"fade_s": (tbl.get("ending") or {}).get("fade_s"),
                                           "brightness": bright}, "", 1)

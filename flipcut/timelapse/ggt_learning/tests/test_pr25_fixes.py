@@ -138,3 +138,18 @@ def test_every_committed_narration_fixture_is_real_speech():
             vol = float("-inf") if not m or m.group(1) == "-inf" else float(m.group(1))
             assert vol > -50.0, f"{tf.name} line {i}: silent audio ({vol} dB)"
             assert info["words"], f"{tf.name} line {i}: no word timings"
+
+
+def test_episode_duration_gate_is_learned_and_lower_bound_only():
+    """G-EP-DURATION reads the reference distribution (summary.json), never a typed-in number."""
+    import json
+    tbl = json.loads((PKG / "learned_reference_extras.json").read_text())
+    ref = json.loads((PKG.parents[1] / "research" / "evidence" / "reference_extras" / "data" / "summary.json")
+                     .read_text())["groups"]["refs_all"]["duration_s"]
+    d = tbl["duration"]["episode_s"]
+    assert (d["p10"], d["median"], d["p90"], d["n"]) == (ref["p10"], ref["median"], ref["p90"], ref["n"])
+    # every shipped episode is at least the reference p10 (red_sea is longer than p90 on purpose)
+    for tf in sorted((PKG / "episodes").glob("*.timing.json")):
+        assert json.loads(tf.read_text())["total"] >= d["p10"], tf.name
+    for tf in ("hormuz_strait", "panama_canal"):
+        assert json.loads((PKG / "episodes" / f"{tf}.timing.json").read_text())["total"] >= d["median"] - 0.5, tf

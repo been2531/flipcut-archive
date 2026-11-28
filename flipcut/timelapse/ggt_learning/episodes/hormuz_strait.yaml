@@ -23,6 +23,8 @@ geo:
     GULF_LBL: [53.2, 26.6]
     OMAN_GULF_LBL: [58.6, 25.0]
     MUSANDAM: [56.25, 26.20]
+    FUJAIRAH: [56.36, 25.12]
+    ASIA_LBL: [59.6, 24.2]
   routes:
     tanker:
       style: solid
@@ -38,7 +40,7 @@ assets:
     route: tanker
     keys: [ship, ships, vessel, tanker]
 
-gaps: [0.30, 0.28]
+gaps: [0.30, 0.28, 0.30, 0.28, 0.30, 0.28, 0.30, 0.28, 0.30]
 
 beats:
   - id: h01_hook
@@ -72,6 +74,52 @@ beats:
       - {op: dot, at: MUSANDAM, label: {text: "MUSANDAM", dx: 10, dy: 50}}
       - {op: measure, line: strait, draw: [0.0, 1.2], label: "50 KM", at_frac: 0.45}
 
+  - id: h02b_lanes
+    type: comparison_or_reveal
+    tags: [modern_geo]
+    narration: "Ships squeeze through two shipping lanes, each only about three kilometres wide, with a buffer lane between them."
+    settle: [55.4, 25.6, 57.4, 27.4]
+    camera:
+      - {at_frac: [0.0, 0.40], bbox: [55.4, 25.6, 57.4, 27.4], pad: 0.25, min_span: 5}
+    ops:
+      - {op: dot, at: HORMUZ, label: {text: "SHIPPING LANES", dx: 10, dy: 54}}
+      - {op: number, at: HORMUZ, text: "3 km", sub: "per lane", type: quantity, dy: -150, at_frac: 0.45}
+
+  - id: h02c_volume
+    type: comparison_or_reveal
+    tags: [modern_geo]
+    narration: "About twenty million barrels of oil pass through here every single day."
+    settle: [54.8, 25.2, 58.2, 27.8]
+    camera:
+      - {at_frac: [0.0, 0.45], bbox: [54.8, 25.2, 58.2, 27.8], pad: 0.22, min_span: 7}
+    ops:
+      - {op: ring, at: HORMUZ, pulse: true}
+      - {op: number, at: HORMUZ, text: "20 M", sub: "barrels a day", type: count, dy: -150, at_frac: 0.40}
+
+  - id: h02d_asia
+    type: territory_shift
+    tags: [territory_focus]
+    narration: "Most of that oil is bound for Asia, mainly China, India, Japan and South Korea."
+    settle: [54.0, 23.8, 60.5, 28.4]
+    camera:
+      - {at_frac: [0.0, 0.40], bbox: [54.0, 23.8, 60.5, 28.4], pad: 0.15, min_span: 9}
+    ops:
+      - {op: label, at: OMAN_GULF_LBL, text: "GULF OF OMAN"}
+      - {op: label, at: ASIA_LBL, text: "TO ASIA"}
+      - {op: dot, at: HORMUZ}
+
+  - id: h02e_lng
+    type: comparison_or_reveal
+    tags: [modern_geo]
+    narration: "Natural gas from Qatar takes the same route, roughly a fifth of the world's liquefied gas trade."
+    settle: [52.5, 23.5, 60.5, 29.8]
+    settle_pad: 0.10
+    camera:
+      - {at_frac: [0.0, 0.40], bbox: [52.5, 24.0, 59.5, 28.6], pad: 0.12, min_span: 10}
+    ops:
+      - {op: label, at: GULF_LBL, text: "PERSIAN GULF"}
+      - {op: number, at: GULF_LBL, text: "20%", sub: "of world LNG", type: percent, dy: 130, at_frac: 0.45}
+
   - id: h03_route
     type: route_or_corridor
     tags: [modern_geo_route, moving_asset]
@@ -83,3 +131,39 @@ beats:
       - {op: label, at: GULF_LBL, text: "PERSIAN GULF"}
       - {op: label, at: OMAN_GULF_LBL, text: "GULF OF OMAN"}
       - {op: dot, at: HORMUZ}
+
+  - id: h03b_bypass
+    type: comparison_or_reveal
+    tags: [modern_geo]
+    narration: "Only two pipelines go around it, one across Saudi Arabia and one to Fujairah on the Gulf of Oman, and neither can carry the full flow."
+    settle: [54.0, 23.8, 60.5, 28.4]
+    camera:
+      - {at_frac: [0.0, 0.45], bbox: [54.4, 24.4, 58.8, 27.4], pad: 0.18, min_span: 7}
+    ops:
+      - {op: dot, at: FUJAIRAH, label: {text: "FUJAIRAH", dx: 10, dy: 54}}
+      - {op: dot, at: HORMUZ}
+      - {op: label, at: OMAN_LBL, text: "OMAN"}
+
+  - id: h03c_threat
+    type: battle_or_chokepoint_flash
+    tags: [modern_geo]
+    narration: "Iran has threatened to close the strait in past crises, and tankers were attacked here during the Tanker War of the nineteen eighties."
+    settle: [55.0, 25.0, 58.4, 28.0]
+    camera:
+      - {at_frac: [0.0, 0.40], bbox: [55.0, 25.0, 58.4, 28.0], pad: 0.22, min_span: 7}
+    ops:
+      - {op: wash, country: Iran}
+      - {op: label, at: IRAN_LBL, text: "IRAN"}
+      - {op: number, at: HORMUZ, text: "1984-88", sub: "Tanker War", type: date, white: false, dy: -150, at_frac: 0.40}
+
+  - id: h04_ending
+    type: ending_payoff
+    tags: [modern_geo]
+    narration: "One narrow gap, two thin lanes, and a fifth of the world's oil. That is why the whole world watches the Strait of Hormuz."
+    settle: [52.5, 23.5, 60.5, 29.8]
+    settle_pad: 0.10
+    camera:
+      - {at_frac: [0.0, 0.30], bbox: [54.0, 24.4, 59.0, 28.2], pad: 0.15, min_span: 9}
+      - {at_frac: [0.40, 0.70], bbox: [52.5, 23.5, 60.5, 29.8], pad: 0.08, min_span: 14}
+    ops:
+      - {op: ring, at: HORMUZ, pulse: true, label: {text: "STRAIT OF HORMUZ", until: 2.5, dy: 70}}

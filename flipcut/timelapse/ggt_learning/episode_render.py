@@ -693,6 +693,26 @@ class EpisodeRenderer:
         return idx
 
     # ---- frame
+    def plate_frame(self, t: float) -> Image.Image:
+        """The map under everything: terrain, grade, borders, vignette - no hulls, labels or routes.
+
+        G-ASSET-PLATE reads this, so a hull's own colour (a red tanker) can never read as land.
+        """
+        bi = self.beat_index(t)
+        bid = self.spec["beats"][bi]["id"]
+        bs = float(self.timing["beat_starts"][bi])
+        dur = max(1e-3, float(self.timing["beat_ends"][bi]) - bs)
+        lon, lat, span, _ = self.plan.evaluate(t)
+        tint, tw = self._tint_for(bid, self.stage.mods.get(bid) or [], t, bs, dur)
+        frame, _ = self.stack.render(lon, lat, span, tint, tw)
+        if self.ocean_tile is not None:
+            frame = K.blend_ocean_texture(frame, self.ocean_tile, lon, lat, span)
+        frame = self.extras.grade(frame)
+        frame = self.extras.canal_water(frame, self.water_grid, lon, lat, span)
+        frame = self.border_layer.render(frame, lon, lat, span)
+        frame = np.clip(frame.astype(np.float32) * self.vignette, 0, 255).astype(np.uint8)
+        return Image.fromarray(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
+
     def frame(self, t: float) -> Image.Image:
         spec = self.spec
         bi = self.beat_index(t)

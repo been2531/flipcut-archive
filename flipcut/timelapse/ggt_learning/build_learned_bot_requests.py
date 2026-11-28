@@ -26,6 +26,13 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+REF_SUMMARY = HERE.parents[1] / "research" / "evidence" / "reference_extras" / "data" / "summary.json"
+
+
+def _ref_duration() -> dict:
+    """Episode length distribution of ALL measured references (never typed in here)."""
+    d = json.loads(REF_SUMMARY.read_text())["groups"]["refs_all"]["duration_s"]
+    return {k: d[k] for k in ("n", "p10", "median", "p90")}
 
 SCHEMA_VERSION = "flipcut.learned_bot_requests/1.0"
 DOC_ATTACK = "flipcut/research/pickle_request_asset_marking.md"
@@ -815,9 +822,16 @@ EXTRAS = {
         "curve_fit": "unmeasured",
         "source": f"{DOC_EXTRAS} §9",
     },
+    "duration": {
+        "status": "measured",
+        "episode_s": _ref_duration(),
+        "rule": "lower bound only: an episode shorter than the reference p10 FAILs; longer is allowed",
+        "source": "flipcut/research/evidence/reference_extras/data/summary.json groups.refs_all.duration_s",
+    },
     "qc": {
         "hook": {"first_move_s_max": 1.0, "first_word_s_max": 1.5, "denominator_min": 1},
         "cut": {"min_shot_s": 0.4, "denominator_min": 1},
+        "duration": {"min_s_from": "duration.episode_s.p10", "denominator_min": 1},
         "color": {"ocean_hex_max_dist": 48.0, "land_hex_max_dist": 48.0, "denominator_min": 1},
         "path": {"width_px": [3.0, 8.0], "max_frame_frac": 1.0, "denominator_min": 1},
         "ending": {"fade_s_max": 1.2, "denominator_min": 1},

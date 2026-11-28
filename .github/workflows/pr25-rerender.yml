@@ -1,5 +1,4 @@
 name: pr25-rerender
-# First run is started by this push (dispatch after PAT scopes were added).
 # Heavy FlipCut renders run here, not on the bot box. Runs on workflow_dispatch, or on a push to this
 # branch that touches this file.
 on:
@@ -11,6 +10,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: pr25-rerender
+  cancel-in-progress: false
+
 jobs:
   render:
     runs-on: ubuntu-24.04
@@ -18,7 +21,8 @@ jobs:
     env:
       G: flipcut/timelapse/ggt_learning
       OUT: ${{ github.workspace }}/ci_out
-      EPISODES: red_sea hormuz_strait
+      EPISODES: red_sea panama_canal hormuz_strait
+      EXPECT_CHANNEL_ID: UCnHLNv3MZ3WuPRThbD5q8gA
       TZ: Asia/Seoul
       PYTHONUNBUFFERED: "1"
     steps:
@@ -71,6 +75,22 @@ jobs:
             ci_out/*.png
           if-no-files-found: warn
           retention-days: 14
+      - name: Private YouTube upload (episodes without a QC FAIL only)
+        if: always()
+        working-directory: flipcut/timelapse/ggt_learning
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          OUT_DIR: ${{ github.workspace }}/ci_out
+        run: python3 yt_private_upload.py
+      - name: Upload results (with upload links)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pr25-upload-results
+          path: ci_out/upload_results.json
+          if-no-files-found: ignore
       - name: Telegram
         if: always()
         env:
@@ -79,4 +99,5 @@ jobs:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           OUT_DIR: ${{ github.workspace }}/ci_out
           JOB_STATUS: ${{ job.status }}
-        run: python3 flipcut/timelapse/ggt_learning/ci_notify.py
+        working-directory: flipcut/timelapse/ggt_learning
+        run: python3 ci_notify.py
