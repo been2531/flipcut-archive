@@ -97,6 +97,7 @@
 | `build_learned_bot_requests.py --check` | 5개 표 byte-exact |
 | `red_sea --qc-only` | **35게이트 · 32 PASS · 3 WARN · FAIL 0** (base: 32게이트 29 PASS 3 WARN) |
 | `panama_canal --qc-only` | **35게이트 · 32 PASS · 3 WARN · FAIL 0** (base: 32게이트 30 PASS 2 WARN) |
+| `batch_qc --cases 6 --regions redsea,panama` | **222 PASS · 0 WARN · 0 FAIL · 12 SKIP** (PR #24와 동일) |
 | 선박 화면 노출 (red_sea, 231 프레임) | base **7** → **224** |
 | 선체 px (red_sea) | p10 92.2 / p50 108 (base p10 34.6=마커 상한) |
 | 대비 (red_sea 표본 11) | ΔL p90 중앙 83.2 (최소 57.8), dev_frac 0.72 |
