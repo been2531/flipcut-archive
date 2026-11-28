@@ -25,6 +25,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import re
 import subprocess
 import sys
 import time
@@ -49,6 +50,7 @@ import modules as MOD  # noqa: E402
 import multi_plate as MP  # noqa: E402
 import qc_checklist as QC  # noqa: E402
 import qc_generic_tags as QGT  # noqa: E402
+import qc_labels_region as QLR  # noqa: E402
 import region_plates as RP  # noqa: E402
 import render_event_test as R  # noqa: E402
 import selector as SEL  # noqa: E402
@@ -67,6 +69,69 @@ class SpecError(ValueError):
 # --------------------------------------------------------------------------- spec
 
 REQUIRED_BEAT_KEYS = ("id", "type", "narration", "ops")
+
+
+def _camera_at(cam: dict, beat_id: str) -> list[float]:
+    """Camera timings in fractions of the beat.
+
+    The schema separates seconds (`at_s`, offset from beat start) from fractions (`at_frac`),
+    because the old `at` field mixed both: red_sea b01 wrote seconds ([0.20, 0.95]) into a
+    field build_scene_spec multiplied by the beat duration, which moved the hook's three-step
+    pull-out to the wrong beat time (regression R1).
+    """
+    if "at_s" in cam and "at_frac" in cam:
+        raise SpecError(f"beat {beat_id}: camera has both at_s and at_frac")
+    if "at" in cam:
+        raise SpecError(f"beat {beat_id}: camera 'at' is ambiguous - use 'at_s' (seconds from beat start) "
+                        f"or 'at_frac' (fraction of the beat)")
+    if "at_s" in cam:
+        return [x for x in cam["at_s"]]
+    if "at_frac" in cam:
+        return [x for x in cam["at_frac"]]
+    return []
+
+
+def _to_fracs(vals: list, is_seconds: bool, dur: float) -> list[float | None]:
+    out: list[float | None] = []
+    for v in vals:
+        if v is None:
+            out.append(None)
+        elif is_seconds:
+            out.append(float(v) / max(1e-3, dur))
+        else:
+            out.append(float(v))
+    return out
+
+
+def beat_mentions(spec: dict, scene: dict) -> dict[str, tuple[list[str], list[str]]]:
+    """Per beat: (first_mentions, repeat_mentions) from the narration line + asset keys.
+
+    `Stage.__init__` used to hand the selector fixed empty lists, so every learned rule keyed on
+    first/repeat mention (region_soft_wash 0.524, ident rules) could never fire. This restores the
+    selector contract from the same data the ident-zoom model already reads: the beat's narration,
+    its focus assets and the episode's asset keys.
+    """
+    seen: set[str] = set()
+    out: dict[str, tuple[list[str], list[str]]] = {}
+    for b in scene["beats"]:
+        line = " " + (b.get("narration") or "").lower() + " "
+        first: list[str] = []
+        repeat: list[str] = []
+        focus = list(b.get("focus_assets") or [])
+        for a in spec.get("assets") or []:
+            keys = [k for k in (a.get("keys") or []) if k]
+            if a.get("proper_name"):
+                keys.append(a["proper_name"])
+            typ = str(a.get("type") or a.get("id") or "object")
+            hit = a.get("id") in focus or typ in focus
+            if not hit:
+                hit = any(re.search(rf"\b{re.escape(str(k).lower())}s?\b", line) for k in keys)
+            if not hit:
+                continue
+            (repeat if typ in seen else first).append(typ)
+            seen.add(typ)
+        out[b["beat_id"]] = (first, repeat)
+    return out
 
 
 def load_spec(path: Path) -> dict:
@@ -94,6 +159,13 @@ def load_spec(path: Path) -> dict:
         for key in REQUIRED_BEAT_KEYS:
             if key not in b:
                 problems.append(f"beat[{i}] ({b.get('id')}) missing '{key}'")
+        for cam in b.get("camera") or []:
+            if not isinstance(cam, dict):
+                continue
+            try:
+                _camera_at(cam, str(b.get("id")))
+            except SpecError as exc:
+                problems.append(str(exc))
         for op in b.get("ops") or []:
             if "op" not in op:
                 problems.append(f"beat {b.get('id')}: op without 'op'")
@@ -228,6 +300,8 @@ def build_scene_spec(spec: dict, timing: dict) -> dict:
         events = []
         for cam in b.get("camera") or []:
             kind = cam.get("kind", "territory_focus")
+            at_raw = _camera_at(cam, str(b.get("id")))
+            at = _to_fracs(at_raw, "at_s" in cam, dur)
             if "hold" in cam:
                 h = cam["hold"]
                 events.append({"type": "number_label", "t_appear": t0 + float(h["frac"]) * dur,
@@ -237,7 +311,7 @@ def build_scene_spec(spec: dict, timing: dict) -> dict:
                 wps = _route_pts(spec, cam["route"])
                 lo = int(cam.get("from_idx", 0))
                 hi = int(cam.get("to_idx", len(wps) - 1))
-                at0 = float(cam["at"][0])
+                at0 = float(at[0])
                 to_frac = cam.get("to_frac")
                 t_draw0 = t0 + at0 * dur
                 t_draw1 = t1 if to_frac is None else t0 + float(to_frac) * dur
@@ -246,7 +320,10 @@ def build_scene_spec(spec: dict, timing: dict) -> dict:
                                "span_deg_start": float(cam.get("span", [24, 26])[0]),
                                "span_deg_end": float(cam.get("span", [24, 26])[1])})
             else:
-                at0, at1 = (cam["at"] + [None])[:2] if len(cam.get("at") or []) == 1 else cam["at"]
+                if not at:
+                    raise SpecError(f"beat {b.get('id')}: camera event without at_s/at_frac")
+                at0 = at[0]
+                at1 = at[1] if len(at) > 1 else None
                 t_ev = t0 + float(at0) * dur
                 t_arr = t1 if at1 is None else t0 + float(at1) * dur
                 events.append({"type": kind, "t": round(t_ev, 3), "t_arrive": round(min(t_arr, t1), 3),
@@ -328,25 +405,42 @@ def staging_spec(spec: dict, timing: dict) -> dict:
     for i, b in enumerate(spec["beats"]):
         t0, t1 = float(bs[i]), float(be[i])
         for op in b.get("ops") or []:
-            aid = op.get("asset") or op.get("ship")
-            if not aid or not isinstance(aid, str):
-                continue
-            src = next((a for a in spec["assets"] if a["id"] == aid), None)
-            if src is None:
-                continue
-            entry = _asset_entry(src)
-            entry["beat_id"] = b["id"]
-            if op.get("op") == "ship":
-                entry["lonlat"] = list(src.get("lonlat") or [0, 0])
-                if src.get("motion") == "parked":
-                    entry["path"] = [entry["lonlat"], entry["lonlat"]]
-                    entry["path_t0"] = t0 + 0.3
-                    entry["path_t1"] = t1
-            staged.append(entry)
-        if b["id"] in {s.get("beat_id") for s in staged}:
-            scene["beats"][i]["focus_assets"] = [
-                op.get("asset") for op in (b.get("ops") or [])
-                if op.get("op") in ("ship", "strikes") and op.get("asset")]
+            # Every asset a beat draws must be staged: op.strikes lists its aircraft in
+            # `assets` (plural), which the old staging read nowhere - missile/drone never
+            # reached the ident-zoom model or the motion trace (regression R3).
+            refs: list[tuple[str, str]] = []
+            if isinstance(op.get("asset"), str):
+                refs.append((op["asset"], op.get("op") or "asset"))
+            if isinstance(op.get("ship"), str):
+                refs.append((op["ship"], "ship"))
+            for a in op.get("assets") or []:
+                if isinstance(a, str):
+                    refs.append((a, "asset"))
+            unit = op.get("unit") or {}
+            if isinstance(unit.get("asset"), str):
+                refs.append((unit["asset"], "unit"))
+            for aid, kind in refs:
+                src = next((a for a in spec["assets"] if a["id"] == aid), None)
+                if src is None:
+                    continue
+                entry = _asset_entry(src)
+                entry["beat_id"] = b["id"]
+                if kind == "ship":
+                    entry["lonlat"] = list(src.get("lonlat") or [0, 0])
+                    if src.get("motion") == "parked":
+                        entry["path"] = [entry["lonlat"], entry["lonlat"]]
+                        entry["path_t0"] = t0 + 0.3
+                        entry["path_t1"] = t1
+                staged.append(entry)
+        focus = []
+        for op in b.get("ops") or []:
+            for key in ("asset", "ship"):
+                v = op.get(key)
+                if op.get("op") in ("ship", "strikes") and isinstance(v, str):
+                    focus.append(v)
+            focus.extend([a for a in op.get("assets") or [] if isinstance(a, str)])
+        if focus:
+            scene["beats"][i]["focus_assets"] = focus
     scene["assets"] = staged or scene["assets"]
     totals = [float(be[i]) - float(bs[i]) for i in range(len(bs))]
     for i, b in enumerate(scene["beats"]):
@@ -366,13 +460,35 @@ class Stage:
         self.sel = sel_table
         self.path = spec_path
         self.mods: dict[str, list[str]] = {}
+        mentions = beat_mentions(spec, scene)
+        self.wash: dict[str, list[str]] = {}
+        self.wash_at: dict[str, float] = {}
+        for b in spec["beats"]:
+            countries: list[str] = []
+            at_frac = 0.0
+            for op in b.get("ops") or []:
+                if op.get("op") != "wash":
+                    continue
+                # A spec that washes a country is the episode's own statement that this beat
+                # owns territory. Collected once per beat: the old op_wash appended to the beat
+                # dict on every drawn frame (unbounded list) and the tint was read one frame
+                # before it existed.
+                if op.get("country") and op["country"] not in countries:
+                    countries.append(op["country"])
+                at_frac = min(at_frac, float(op.get("at_frac", 0.0)))
+            if countries:
+                self.wash[b["id"]] = countries
+                self.wash_at[b["id"]] = at_frac
         for b in scene["beats"]:
+            first, repeat = mentions.get(b["beat_id"], ([], []))
             flags = {"has_mesh": False, "licensed": False,
                      "has_proper_name": any(a.get("proper_name") for a in scene["assets"]
                                             if a.get("beat_id") == b["beat_id"]),
                      "ship_hero_scale": False}
-            ctx = {"beat_type": b.get("beat_type"), "first_mentions": [], "repeat_mentions": [],
-                   "focus_assets": list(b.get("focus_assets") or []), "line": b.get("narration") or ""}
+            ctx = {"beat_type": b.get("beat_type"), "first_mentions": first, "repeat_mentions": repeat,
+                   "focus_assets": list(b.get("focus_assets") or []), "line": b.get("narration") or "",
+                   "region_requested": b["beat_id"] in self.wash,
+                   "region_countries": list(self.wash.get(b["beat_id"]) or [])}
             self.mods[b["beat_id"]] = SEL.select(self.sel, b.get("tags"), flags=flags, context=ctx)
         self.traveler = MOD.GeoPathTraveler(tokens, FPS)
         self.callouts = MOD.IdentCallouts(tokens)
@@ -455,13 +571,20 @@ class EpisodeRenderer:
                 self.zone_rings.extend(_line_coords(inter))
 
         brush = self.tokens["region"]
-        for cname, rings in self.country_rings.items():
-            self.stack.add_tint(cname.lower(), rings, tuple(brush["wash_color_bgr"]),
-                                float(brush["wash_alpha"]), feather_px=16)
+        self.beat_rings: dict[str, list[list]] = {}
+        for bid, countries in stage.wash.items():
+            rings: list[list] = []
+            for cname in countries:
+                rings.extend(self.country_rings.get(cname) or [])
+            if rings:
+                self.beat_rings[bid] = rings
+                self.stack.add_tint(self._tint_key(bid), rings, tuple(brush["wash_color_bgr"]),
+                                    float(brush["wash_alpha"]), feather_px=16)
         if self.zone_rings:
             self.stack.add_tint("houthi", self.zone_rings, (44, 52, 188),
                                 float(brush["inner_wash_alpha"]), feather_px=18)
-        self.tint_t0: dict[str, float] = {}
+        self.route_log: list[dict] = []
+        self.ident_frames: dict[str, list[tuple[float, bool]]] = {}
 
         self.ocean_tile = cv2.imread(str(K.ASSETS_DIR / "ocean_photo_seamless.jpg"))
         yv, xv = np.mgrid[0:H, 0:W].astype(np.float32)
@@ -477,8 +600,13 @@ class EpisodeRenderer:
             # timing file without per-line words: chunk the absolute word list by beat
             self.chunks = self._chunks_from_words(timing)
         self.occ_frames: list[dict] = []
+        self.region_frames: list[dict] = []
 
     # ---- helpers
+    @staticmethod
+    def _tint_key(beat_id: str) -> str:
+        return f"beat:{beat_id}"
+
     def _chunks_from_words(self, timing: dict) -> list[list[list[dict]]]:
         out = []
         for i in range(len(timing["lines"])):
@@ -537,7 +665,7 @@ class EpisodeRenderer:
         mods = self.stage.mods.get(bid) or []
 
         lon, lat, span, _ = self.plan.evaluate(t)
-        tint, tw = self._tint_for(beat, mods, t)
+        tint, tw = self._tint_for(bid, mods, t, bs, dur)
         frame, _ = self.stack.render(lon, lat, span, tint, tw)
         if self.ocean_tile is not None:
             frame = K.blend_ocean_texture(frame, self.ocean_tile, lon, lat, span)
@@ -552,24 +680,33 @@ class EpisodeRenderer:
 
         pending: list[dict] = []
         asset_boxes: list[tuple[int, int, int, int]] = []
-        measure_layer = None
+        lines: list[list[tuple[float, float]]] = []
+        drawn: dict[str, tuple[float, float]] = {}
 
         def box_around(x, y, hw, hh):
             asset_boxes.append((int(x - hw), int(y - hh), int(x + hw), int(y + hh)))
 
+        glow = False
         if SEL.has(mods, "region_outline_glow") and tw > 0.05:
             rings = []
-            for cname in beat.get("_wash_countries") or []:
-                for ring in self.country_rings.get(cname) or []:
-                    pts = [scr(p) for p in ring]
-                    if len(pts) >= 3:
-                        rings.append(pts)
+            for ring in self.beat_rings.get(bid) or []:
+                pts = [scr(p) for p in ring]
+                if len(pts) >= 3:
+                    rings.append(pts)
             if rings:
                 MOD.draw_outline_glow(ov, rings, self.tokens, tw)
+                glow = True
+        if bid in self.stage.wash:
+            self.region_frames.append({"t": round(float(t), 4), "beat": bid,
+                                       "tw": round(float(tw), 4), "glow": bool(glow)})
 
         ctx = {"ov": ov, "d": d, "scr": scr, "box_around": box_around, "pending": pending,
                "asset_boxes": asset_boxes, "beat": beat, "bid": bid, "bi": bi, "t": t,
-               "t_local": t_local, "dur": dur, "mods": mods, "measure": None}
+               "t_local": t_local, "dur": dur, "mods": mods, "measure": None,
+               "lines": lines, "drawn": drawn}
+        has_route = any(op.get("op") == "route" for op in beat.get("ops") or [])
+        if not has_route:
+            self._draw_carry_route(ctx)
         for op in beat.get("ops") or []:
             handler = OPS.get(op["op"])
             if handler is None:
@@ -580,25 +717,77 @@ class EpisodeRenderer:
         if measure_layer is not None:
             pil = measure_layer.composite(pil.convert("RGB")).convert("RGBA")
 
-        placed = self.stage.labels.place(t, pending, asset_boxes) if pending else []
+        # Typography goes on its own layer: the caption band alpha must not dim labels
+        # (red_sea lost 30% label alpha on 142 frames) - placement keeps them out of the band.
+        typ = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        cam_busy = self._camera_busy(t)
+        placed = self.stage.labels.place(t, pending, asset_boxes, lines=lines, cam_busy=cam_busy) \
+            if pending else self.stage.labels.place(t, [], asset_boxes, lines=lines)
         for rec in placed:
-            self._blit(ov, rec)
+            self._blit(typ, rec)
 
         ova = np.asarray(ov).copy()
         ova[:, :, 3] = (ova[:, :, 3].astype(np.float32) * self.band_a).astype(np.uint8)
         ov = Image.fromarray(ova, "RGBA")
+        ov.alpha_composite(typ)
         K.draw_captions(ov, self.chunks[bi], max(0.0, t_local), self.f_cap)
+        self._note_ident_visibility(t, drawn)
         return Image.alpha_composite(pil, ov).convert("RGB")
 
-    def _tint_for(self, beat: dict, mods: list[str], t: float):
+    def _camera_busy(self, t: float) -> bool:
+        """True while the camera pans faster than the label settle token (a new label waits)."""
+        dt = 1.0 / 30.0
+        lon0, lat0, span0, _ = self.plan.evaluate(max(0.0, t - dt))
+        lon1, lat1, span1, _ = self.plan.evaluate(t)
+        span_h = max(1e-6, span1 / (1080.0 / 1920.0))
+        pan_h_s = math.hypot(lon1 - lon0, lat1 - lat0) / span_h / dt
+        return pan_h_s > float(self.tokens["typography"]["settle_pan_h_s"])
+
+    def _note_ident_visibility(self, t: float, drawn: dict[str, tuple[float, float]]) -> None:
+        for op in self.ident_zoom.ops:
+            if not (op.t0 - 1e-4 <= t <= op.t1 + 1e-4):
+                continue
+            xy = drawn.get(op.asset_id)
+            vis = bool(xy and 0 <= xy[0] <= W and 0 <= xy[1] <= H)
+            self.ident_frames.setdefault(op.asset_id, []).append((round(t, 4), vis))
+
+    def _draw_carry_route(self, ctx: dict) -> None:
+        """Keep a red route from an earlier beat faintly on the map (v8c carry-over).
+
+        The spec's b10-b12 have no route op, so the red Asia route vanished in the new render
+        (regression R5). A beat without a route op inherits the last red route, at the token
+        alpha, for at most route.carryover_max_beats beats.
+        """
+        tokr = self.tokens.get("route") or {}
+        max_beats = int(tokr.get("carryover_max_beats") or 3)
+        src = None
+        for entry in reversed(self.route_log):
+            if entry["red"] and ctx["bi"] - entry["bi"] <= max_beats and not entry.get("carried"):
+                src = entry
+                break
+        if src is None:
+            return
+        rt = self.routes.get(src["name"])
+        if not rt:
+            return
+        pts = [ctx["scr"](p) for p in rt["dense"]]
+        if len(pts) < 2:
+            return
+        a = float(tokr.get("carryover_alpha") or 0.25)
+        d = ctx["d"]
+        d.line(pts, fill=(10, 14, 18, int(160 * a)), width=10, joint="curve")
+        d.line(pts, fill=RED[:3] + (int(238 * a),), width=5, joint="curve")
+        ctx["lines"].append(pts)
+
+    def _tint_for(self, bid: str, mods: list[str], t: float, bs: float, dur: float):
+        """Region wash weight for this beat, from the spec's own wash op (no frame state)."""
         if not SEL.has(mods, "region_soft_wash"):
             return None, 0.0
-        for cname in beat.get("_wash_countries") or []:
-            key = cname.lower()
-            if key not in self.tint_t0:
-                self.tint_t0[key] = t
-            return key, MOD.region_weight(t, self.tint_t0[key], self.tokens)
-        return None, 0.0
+        key = self._tint_key(bid)
+        if bid not in self.beat_rings:
+            return None, 0.0
+        t0 = bs + float(self.stage.wash_at.get(bid, 0.0)) * dur
+        return key, MOD.region_weight(t, t0, self.tokens)
 
     def _blit(self, ov: Image.Image, rec: dict) -> None:
         kind, primary = rec["kind"], rec["text"]
@@ -732,6 +921,7 @@ def op_measure(self, ctx, op):
         ctx["measure"] = layer
     for q in (a, e):
         ctx["box_around"](q[0], q[1], 10, 10)
+    ctx["lines"].append({"pts": [a, e], "w": 4.0, "duty": 1.0})
     return ctx
 
 
@@ -771,6 +961,11 @@ def op_route(self, ctx, op):
         d.line(pts, fill=col, width=6, joint="curve")
     if op.get("arrow") and len(pts) >= 2 and frac >= 1.0:
         K.draw_arrowhead(d, pts, col, (10, 14, 18, 225), size=14.0)
+    dashed_here = rt["style"] == "dashed" or bool(op.get("dashed"))
+    ctx["lines"].append({"pts": pts, "w": 12.0 if dashed_here else 11.0,
+                         "duty": (24.0 / 39.0) if dashed_here else 1.0})
+    self.route_log.append({"bi": ctx["bi"], "name": name, "red": bool(red),
+                           "drawn": round(float(frac), 3)})
     ship = op.get("ship")
     if ship:
         ctx = _draw_ship(self, ctx, ship, rt, n)
@@ -791,11 +986,14 @@ def _draw_ship(self, ctx, asset_id: str, rt: dict, n: int):
         self.stage.traveler.s[asset_id] = float(idx)
     fr = self.stage.traveler.step(asset_id, dense, ctx["scr"], ctx["t"], max(float(n - 1), 0.0))
     t = ctx["t"]
+    ctx["drawn"][asset_id] = (fr.xy[0], fr.xy[1])
     want_callout = self.stage.has(ctx["bid"], "ident_tag") and src.get("proper_name")
     if want_callout:
         req = self.stage.callouts.request("ship", fr.xy[0], fr.xy[1], src["proper_name"],
                                           fr.t_on or t, t, follow_id=asset_id,
-                                          proper_name=src["proper_name"])
+                                          proper_name=src["proper_name"],
+                                          asset_half_h=size * 0.5,
+                                          label_half_h=LL.text_size(src["proper_name"], self.f_lbl)[1] * 0.5 + 6)
         if req:
             _queue_label(self, ctx, req["text"], req["ax"], req["ay"], dx=req["pref_dx"],
                          dy=req["pref_dy"], rid=req["id"], kind=req["kind"], follow=True)
@@ -832,11 +1030,14 @@ def op_ship(self, ctx, op):
         sid=op["asset"], inst_speed_px_s=0.0 if op.get("turn") else 60.0,
         tracker=self.stage.wake_tracker, t_s=t, samples=self.stage.wake_samples)
     ctx["asset_boxes"].extend(boxes)
+    ctx["drawn"][op["asset"]] = (x, y)
     self.stage.motion_traces.append(MOD.parked_motion_trace(t, op["asset"], x, y))
     if self.stage.has(ctx["bid"], "ident_tag") and src.get("proper_name"):
         req = self.stage.callouts.request("tanker", x, y, src["proper_name"],
                                           float(self.timing["beat_starts"][ctx["bi"]]), t,
-                                          follow_id=op["asset"], proper_name=src["proper_name"])
+                                          follow_id=op["asset"], proper_name=src["proper_name"],
+                                          asset_half_h=size * 0.5,
+                                          label_half_h=LL.text_size(src["proper_name"], self.f_lbl)[1] * 0.5 + 6)
         if req:
             _queue_label(self, ctx, req["text"], req["ax"], req["ay"], dx=req["pref_dx"],
                          dy=req["pref_dy"], rid=req["id"], kind=req["kind"], follow=True)
@@ -892,6 +1093,7 @@ def op_strikes(self, ctx, op):
             start = (p0[0] + (18 if aid == "drone" else 0), p0[1] - (22 if aid == "drone" else 0))
             pose = tu95.pose(t, t0m, t1m, start, end)
             alpha = min(1.0, max(0.15, (t - t0m) / 0.22))
+            ctx["drawn"][aid] = (pose.xy[0], pose.xy[1])
             try:
                 im = self.stage.bank.image(src_asset["sprite"].split(":", 1)[1]
                                            if ":" in src_asset.get("sprite", "") else src_asset["sprite"])
@@ -910,9 +1112,11 @@ def op_strikes(self, ctx, op):
                                  dy=req["pref_dy"], rid=req["id"], kind=req["kind"], follow=True)
         if 0.35 <= age <= 3.0 and SEL.has(mods, "fx_explosion_no_shake"):
             size = "medium" if i in (0, len(self.strike_targets) - 1) else "small"
-            for b in explosions.draw(ctx["ov"], self.stage.bank, ax_t, ay_t, age - 0.35,
-                                     size=size, rank=rank.get(i, 99)):
-                ctx["asset_boxes"].append(b)
+            # Explosion / smoke boxes are drawn *under* the typography layer, so they are not
+            # label occluders: GGT keeps its numbers and names on top of the FX (the old code
+            # reserved their bbox and pushed labels around a fireball).
+            explosions.draw(ctx["ov"], self.stage.bank, ax_t, ay_t, age - 0.35,
+                            size=size, rank=rank.get(i, 99))
         elif 0.35 <= age <= 3.0:
             fx_id = "fx_explosion_medium_docu" if i in (0, len(self.strike_targets) - 1) else "fx_explosion_small_docu"
             self.stage.bank.paste_fx(ctx["ov"], fx_id, ax_t, ay_t, t_s=age - 0.35,
@@ -941,7 +1145,9 @@ def op_fx(self, ctx, op):
 
 
 def op_wash(self, ctx, op):
-    ctx["beat"].setdefault("_wash_countries", []).append(op["country"])
+    # The wash itself is read once in Stage (beat -> countries -> plate tint). Nothing is
+    # appended per frame any more: op_wash used to grow beat["_wash_countries"] on every drawn
+    # frame, and the tint/glow read it one frame before the first append.
     return ctx
 
 
@@ -979,7 +1185,8 @@ def build_audio(spec: dict, timing: dict, work_dir: Path, total: float) -> Path:
 def qc_report(renderer: EpisodeRenderer, out_stem: Path, audio: Path, total: float,
               presets: dict) -> dict:
     plan, spec = renderer.plan, renderer.spec
-    cam_qc = CP.validate_plan(plan, spec_for_qc(renderer), presets)
+    labels_by_beat = _labels_by_beat(renderer)
+    cam_qc = CP.validate_plan(plan, spec_for_qc(renderer, labels_by_beat), presets)
     (out_stem.parent / f"{out_stem.name}.camera_qc.json").write_text(json.dumps(cam_qc, indent=1))
 
     border, lod_use = [], {}
@@ -1030,24 +1237,100 @@ def qc_report(renderer: EpisodeRenderer, out_stem: Path, audio: Path, total: flo
                             "--narration-meta", str(nar)], capture_output=True, text=True)
         audio_qc = json.loads(r.stdout) if r.stdout.strip().startswith("{") else {"raw": r.stdout[-400:]}
 
+    # Label / territory gates. The runner calls them itself and a FAIL fails the render;
+    # before this they existed as scripts nobody ran, so an empty `tracks {}` passed.
+    required, staged = _staging_sets(renderer)
+    gates = QLR.evaluate(
+        renderer.stage.labels.traces, renderer.tokens,
+        region_frames=renderer.region_frames,
+        wash_beats={b: float(renderer.stage.wash_at.get(b, 0.0)) for b in renderer.stage.wash},
+        spec_beat_times={b["id"]: (float(renderer.timing["beat_starts"][i]),
+                                    float(renderer.timing["beat_ends"][i]))
+                         for i, b in enumerate(renderer.spec["beats"])},
+        ident_ops=renderer.ident_zoom.sidecar()["ops"],
+        staged_ids=staged, required_asset_ids=required,
+        camera_events=sum(len(b.get("events") or []) for b in renderer.scene["beats"]),
+        max_labels_on_screen=len(max(labels_by_beat.values(), key=len, default=[])))
+    (out_stem.parent / f"{out_stem.name}.label_qc.json").write_text(json.dumps(gates, indent=1))
+    (out_stem.parent / f"{out_stem.name}.region_frames.json").write_text(json.dumps(
+        {"frames": renderer.region_frames}, indent=0))
+    (out_stem.parent / f"{out_stem.name}.spec_echo.json").write_text(json.dumps({
+        "beats": [{"id": b["id"], "t0": float(renderer.timing["beat_starts"][i]),
+                   "t1": float(renderer.timing["beat_ends"][i]),
+                   "wash": list(renderer.stage.wash.get(b["id"]) or []),
+                   "wash_at": float(renderer.stage.wash_at.get(b["id"], 0.0))}
+                  for i, b in enumerate(renderer.spec["beats"])],
+        "required_asset_ids": sorted(required), "staged_ids": sorted(staged),
+        "camera_events": sum(len(b.get("events") or []) for b in renderer.scene["beats"])}, indent=1))
+
     doc = {
         "spec": spec["id"], "title": spec.get("title"), "duration_s": round(total, 2),
         "camera": cam_qc["metrics"], "camera_passed": cam_qc["passed"], "violations": cam_qc["violations"],
+        "label_gates": {"pass": gates["pass"], "violations": gates["violations"],
+                        "gates": {k: v["pass"] for k, v in gates["gates"].items()}},
         "border": bqc, "banding": {"bi_max": worst["bi"], "status": worst["status"], "detail": worst["detail"]},
         "generic_tags": tags, "occlusion_worst": round(float(occ_worst), 4),
         "audio": audio_qc,
     }
+    doc["passed"] = bool(cam_qc["passed"] and gates["pass"] and tags["pass"])
     (out_stem.parent / f"{out_stem.name}.episode_qc.json").write_text(json.dumps(doc, indent=1))
     return doc
 
 
-def spec_for_qc(renderer: EpisodeRenderer) -> dict:
-    """The dict camera_planner's validate_plan wants: beats with times and duration."""
+def _labels_by_beat(renderer: EpisodeRenderer) -> dict[str, list[dict]]:
+    """Peak concurrent labels of every beat, for camera QC's label checks and count gate."""
+    out: dict[str, list[dict]] = {}
+    rows = [r for r in renderer.stage.labels.traces if float(r.get("alpha", 0)) >= 0.5]
+    for i, b in enumerate(renderer.spec["beats"]):
+        t0 = float(renderer.timing["beat_starts"][i])
+        t1 = float(renderer.timing["beat_ends"][i])
+        sub = [r for r in rows if t0 <= float(r["t"]) < t1]
+        per_t: dict[float, list[dict]] = {}
+        for r in sub:
+            per_t.setdefault(round(float(r["t"]), 2), []).append(r)
+        peak = max(per_t.values(), key=len) if per_t else []
+        out[b["id"]] = [{"text": r.get("text"),
+                          "y_frac": round((float(r["bbox"][1]) + (float(r["bbox"][3]) - float(r["bbox"][1])) / 2)
+                                          / float(H), 4)} for r in peak]
+    return out
+
+
+def _staging_sets(renderer: EpisodeRenderer) -> tuple[set[str], set[str]]:
+    """Assets the spec draws vs assets that reached staging (ident zoom / motion trace)."""
+    required: set[str] = set()
+    for b in renderer.spec["beats"]:
+        for op in b.get("ops") or []:
+            for key in ("asset", "ship"):
+                if isinstance(op.get(key), str):
+                    required.add(op[key])
+            for a in op.get("assets") or []:
+                if isinstance(a, str):
+                    required.add(a)
+            if isinstance((op.get("unit") or {}).get("asset"), str):
+                required.add(op["unit"]["asset"])
+    ids = {a["id"] for a in renderer.spec.get("assets") or []}
+    required &= ids
+    staged = {a.get("id") for a in renderer.scene.get("assets") or [] if a.get("id") in required}
+    return required, staged
+
+
+def spec_for_qc(renderer: EpisodeRenderer, labels_by_beat: dict[str, list[dict]] | None = None) -> dict:
+    """The dict camera_planner's validate_plan wants: beats with times, events and labels.
+
+    `events` and `labels` used to be empty, so the camera QC verified nothing about the hook
+    steps and measured max_labels_on_screen = 0 (request §3). Each beat now carries the
+    events its spec built and the labels the render actually drew.
+    """
+    labels_by_beat = labels_by_beat or {}
     beats = []
     for i, b in enumerate(renderer.spec["beats"]):
-        beats.append({"beat_id": b["id"], "t_start": float(renderer.timing["beat_starts"][i]),
+        beat_id = b["id"]
+        events = next((s.get("events") or [] for s in renderer.scene["beats"]
+                       if s.get("beat_id") == beat_id), [])
+        beats.append({"beat_id": beat_id, "t_start": float(renderer.timing["beat_starts"][i]),
                       "t_end": float(renderer.timing["beat_ends"][i]),
-                      "events": [], "beat_type": b["type"], "tags": b.get("tags") or []})
+                      "events": events, "labels": labels_by_beat.get(beat_id) or [],
+                      "beat_type": b["type"], "tags": b.get("tags") or []})
     return {"beats": beats, "duration": float(renderer.timing["beat_ends"][-1])}
 
 
@@ -1055,7 +1338,39 @@ def spec_for_qc(renderer: EpisodeRenderer) -> dict:
 
 def render(spec_path: Path, out_mp4: Path, plates_dir: Path, work_dir: Path,
            dry_run: bool = False, from_s: float = 0.0, to_s: float = 0.0,
-           preset: str = "veryfast", crf: int = 19, qc: bool = True, log=print) -> dict:
+           preset: str = "veryfast", crf: int = 19, qc: bool = True, audit_fps: float = 0.0,
+           dump: Path | None = None, log=print) -> dict:
+    """Render (or audit) one episode. `dump` merges this run's label/region traces into a JSON
+    file so several chunked runs can be judged together by qc_labels_region.py --merge."""
+    def _dump(renderer) -> None:
+        if dump is None:
+            return
+        prev = {}
+        if Path(dump).is_file():
+            try:
+                prev = json.loads(Path(dump).read_text())
+            except Exception:
+                prev = {}
+        doc = {
+            "traces": (prev.get("traces") or []) + renderer.stage.labels.traces,
+            "region": (prev.get("region") or []) + renderer.region_frames,
+            "ident": renderer.ident_zoom.sidecar(),
+            "beats": [{"id": b["id"], "t0": float(renderer.timing["beat_starts"][i]),
+                      "t1": float(renderer.timing["beat_ends"][i]),
+                      "wash": list(renderer.stage.wash.get(b["id"]) or []),
+                      "wash_at": float(renderer.stage.wash_at.get(b["id"], 0.0))}
+                     for i, b in enumerate(renderer.spec["beats"])],
+            "chunks": (prev.get("chunks") or []) + [{"from_s": float(from_s),
+                                                    "to_s": float(to_s), "audit_fps": float(audit_fps)}],
+        }
+        req, staged = _staging_sets(renderer)
+        doc["required_asset_ids"] = sorted(set(prev.get("required_asset_ids") or []) | req)
+        doc["staged_ids"] = sorted(set(prev.get("staged_ids") or []) | staged)
+        doc["camera_events"] = sum(len(b.get("events") or []) for b in renderer.scene["beats"])
+        doc["max_labels_on_screen"] = max(len(v) for v in _labels_by_beat(renderer).values()) \
+            if _labels_by_beat(renderer) else 0
+        Path(dump).parent.mkdir(parents=True, exist_ok=True)
+        Path(dump).write_text(json.dumps(doc, indent=0))
     t_start = time.time()
     spec = load_spec(spec_path)
     work_dir.mkdir(parents=True, exist_ok=True)
@@ -1098,6 +1413,40 @@ def render(spec_path: Path, out_mp4: Path, plates_dir: Path, work_dir: Path,
     audio = build_audio(spec, timing, work_dir, total)
     log(f"[4/6] audio {audio}")
 
+    if audit_fps and audit_fps > 0:
+        # QC audit: walk the timeline at this sample rate, draw every sampled frame, write no
+        # video. Frame state (labels, wakes, zoom) is time-based, so the traces match the
+        # rendered mp4; it just costs less on a 2-core box.
+        step = 1.0 / float(audit_fps)
+        n = 0
+        end = float(to_s) if to_s else total
+        # A chunk that starts mid-episode first replays a short warm-up so label / wake / zoom
+        # state is the same as in a single continuous pass; those frames are not recorded.
+        warm = min(2.0, max(0.0, from_s))
+        t = max(0.0, from_s - warm)
+        while t < from_s - 1e-9:
+            renderer.frame(t)
+            t += step
+        n_traces = len(renderer.stage.labels.traces)
+        n_region = len(renderer.region_frames)
+        while t <= end + 1e-9:
+            renderer.frame(t)
+            n += 1
+            t += step
+        del renderer.stage.labels.traces[:n_traces]
+        del renderer.region_frames[:n_region]
+        log(f"[5/6] audit {n} frames at {audit_fps:g} fps (no video)")
+        _dump(renderer)
+        doc = qc_report(renderer, stem, audio, total, presets)
+        doc["render_s"] = round(time.time() - t_start, 1)
+        doc["audit_fps"] = float(audit_fps)
+        (stem.parent / f"{stem.name}.episode_qc.json").write_text(json.dumps(doc, indent=1))
+        log(f"[6/6] audit done · camera {'PASS' if doc['camera_passed'] else 'FAIL'} · "
+            f"labels {'PASS' if doc['label_gates']['pass'] else 'FAIL'}")
+        if doc["label_gates"]["violations"]:
+            log("   label gate violations: " + "; ".join(doc["label_gates"]["violations"]))
+        return doc
+
     f0 = int(round(from_s * FPS))
     f1 = int(round((to_s or total) * FPS))
     f1 = max(f0 + 1, min(f1, int(round(total * FPS))))
@@ -1125,13 +1474,18 @@ def render(spec_path: Path, out_mp4: Path, plates_dir: Path, work_dir: Path,
         proc.wait()
 
     if not qc:
+        _dump(renderer)
         return {"spec": spec["id"], "duration_s": total, "camera_passed": cam_qc["passed"], "qc": "skipped"}
+    _dump(renderer)
     doc = qc_report(renderer, stem, audio, total, presets)
     doc["render_s"] = round(time.time() - t_start, 1)
     (stem.parent / f"{stem.name}.episode_qc.json").write_text(json.dumps(doc, indent=1))
     log(f"[6/6] done {out_mp4} · camera {'PASS' if doc['camera_passed'] else 'FAIL'} · "
+        f"labels {'PASS' if doc['label_gates']['pass'] else 'FAIL'} · "
         f"banding BI {doc['banding']['bi_max']} ({doc['banding']['status']}) · "
         f"generic tags {'PASS' if doc['generic_tags']['pass'] else 'FAIL'}")
+    if doc["label_gates"]["violations"]:
+        log("   label gate violations: " + "; ".join(doc["label_gates"]["violations"]))
     return doc
 
 
@@ -1148,6 +1502,10 @@ def main(argv=None) -> int:
     ap.add_argument("--to-s", type=float, default=0.0)
     ap.add_argument("--preset", default="veryfast")
     ap.add_argument("--crf", type=int, default=19)
+    ap.add_argument("--audit-fps", type=float, default=0.0,
+                    help="QC audit only: draw the timeline at this sample rate, write no video")
+    ap.add_argument("--dump", type=Path, default=None,
+                    help="merge this run's label/region traces into a JSON (chunked QC)")
     args = ap.parse_args(argv)
     if args.check:
         problems = check_spec(args.spec)
@@ -1158,9 +1516,9 @@ def main(argv=None) -> int:
     work = args.work_dir or (GE.work_dir("flipcut_episode") / spec["id"])
     doc = render(args.spec, out, args.plates_dir, work, dry_run=args.dry_run,
                  from_s=args.from_s, to_s=args.to_s, preset=args.preset, crf=args.crf,
-                 qc=not args.no_qc)
+                 qc=not args.no_qc, audit_fps=args.audit_fps, dump=args.dump)
     print(json.dumps({k: doc[k] for k in doc if k in ("spec", "duration_s", "camera_passed")}, ensure_ascii=False))
-    return 0 if doc.get("camera_passed", True) else 1
+    return 0 if doc.get("passed", doc.get("camera_passed", True)) else 1
 
 
 if __name__ == "__main__":

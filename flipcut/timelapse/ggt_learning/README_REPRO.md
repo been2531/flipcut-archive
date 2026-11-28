@@ -60,8 +60,48 @@ python3 episode_render.py --spec episodes/<id>.yaml --out-mp4 out/<id>.mp4 \
 * Narration timing ships with the spec (`episodes/<id>.timing.json` + `episodes/tts/<id>/*.mp3`);
   a render never calls TTS and the same spec produces the same frames.
 * QC sidecars per render: `.episode_qc.json` (camera/border/banding/generic tags/occlusion/
-  audio), `.camera_qc.json`, `.border_qc.json`, `.ident_zoom.json`, `.label_traces.json`,
-  `.motion_traces.json`, plus `qc_audio_pace.py` and `qc_motion_strip.py` on the mp4.
+  audio/label gates), `.camera_qc.json`, `.border_qc.json`, `.ident_zoom.json`, `.label_traces.json`,
+  `.region_frames.json`, `.label_qc.json`, `.spec_echo.json`, `.motion_traces.json`, plus
+  `qc_audio_pace.py` and `qc_motion_strip.py` on the mp4.
+
+### Label / territory gates (`qc_labels_region.py`)
+
+The runner calls these itself and a FAIL fails the render; every gate has a real denominator
+(`tracks {}` or `n_frames: 0` is a FAIL, not a pass).
+
+| gate | rule | threshold source |
+|---|---|---|
+| G-LBL-DWELL | every visible run of a label | `typography.min_dwell_s` 1.0 s (presets `caption_and_labels`) |
+| G-LBL-FLICKER | same text back inside `flicker_gap_s` | 0.6 s (rules `label_visibility`) |
+| G-LBL-CLIP | whole bbox inside the frame for >=95% of visible frames | `label_visibility` |
+| G-LBL-OCC | <=1% of visible frames with >=8% bbox on an asset/route; 0 caption-band frames | request §6 |
+| G-LBL-SPEED | >=85% of label frames under the pan p90 | `max_speed_px_s` 406 px/s (presets camera bounds x 1080) |
+| G-LBL-ANCHOR | dodge <= `anchor_drift_max_px` (60), <= `drift_px_per_frame` (4) | rules `label_visibility` |
+| G-LBL-COUNT | <= `max_labels` 4 at once | presets `max_labels_on_screen` |
+| G-REGION | every spec `wash` beat appears <= 0.8 s, holds >= 1.0 s, has a glow frame | `region.appear_s` 0.55 s + settle |
+| G-IDENT-HOLD | ident hold inside `ident_hold_s_bounds` | 0.8-1.2 s (style tokens) |
+| G-STAGING | every asset an op draws is staged | spec ops vs scene assets |
+| G-QC-LIVE | the gates evaluated something | tracks/frames/events/labels > 0 |
+
+Tokens live in `style_system.py` (`typography.*`, `route.*`), sourced from `rules.yaml`
+`label_visibility` / `route_policy` and `geoglobetales_presets.json` - no value is hardcoded in the
+renderer.
+
+### QC audit without encoding
+
+On a small box the 1080x1920 encode dominates a full render; the same frame loop can be walked
+without writing video and the gates judged from the traces:
+
+```
+python3 episode_render.py --spec episodes/red_sea.yaml --audit-fps 10 --to-s 30 \
+    --dump outq/red_sea_a.json --plates-dir batch_out/plates
+python3 episode_render.py --spec episodes/red_sea.yaml --audit-fps 10 --from-s 29.2 --to-s 57.2 \
+    --dump outq/red_sea_b.json --plates-dir batch_out/plates     # 2 s warm-up replays the state
+python3 qc_labels_region.py --merge outq/red_sea_a.json outq/red_sea_b.json --out outq/red_sea.label_qc.json
+```
+
+A chunk after the first replays 2 s before its start (not recorded) so label/zoom/wake state matches
+a single continuous pass; `--merge` lets a later chunk supersede the earlier one's overlap.
 
 Plates come from `region_plates.py`, the same ladder the batch QC measures: one z6 plate over the
 region, one z7 plate over region + mid-view margin, and z8 tiles over the tight views a case or an

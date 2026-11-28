@@ -3,6 +3,10 @@
 # Rule: more premium wins when it still fits the episode type; kept_ours always stay on.
 schema: flipcut.module_selector/1.0
 episode_default: modern_geo_route
+# Spec intent: a beat whose ops carry `wash: <country>` is the episode naming its own
+# territory. Those beats always get the modern_geo territory pair (request §5-2).
+intent:
+  region_wash: [region_outline_glow, region_soft_wash]
 always:
   - typography_stroke          # kept_ours
   - typography_follow          # owner v6 lag fix

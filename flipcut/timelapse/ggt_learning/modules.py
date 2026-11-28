@@ -273,6 +273,7 @@ class IdentCallouts:
     def __init__(self, tokens: dict):
         self.tokens = tokens
         self.done: dict[str, float] = {}
+        self.dy: dict[str, float] = {}
 
     def scale_mul(self, kind: str, first_t: float) -> float:
         # GGT: no sprite scale-pop; the camera zoom does the work.
@@ -280,10 +281,19 @@ class IdentCallouts:
 
     def request(self, kind: str, x: float, y: float, tag: str,
                 first_t: float, t: float, follow_id: str | None = None,
-                proper_name: str | None = None) -> dict | None:
+                proper_name: str | None = None,
+                asset_half_h: float | None = None,
+                label_half_h: float = 22.0) -> dict | None:
         typ = self.tokens["typography"]
         margin = float(typ.get("callout_on_screen_margin", 24.0))
         dy = float(typ.get("callout_dy", -60.0))
+        if asset_half_h is not None:
+            # Sit above the sprite's own top edge, not a fixed -60 px: a 124 px tanker scaled
+            # for an ident zoom is taller than that, and the tag ended up on the hull. The value
+            # is fixed at the tag's first appearance; letting it grow with the sprite made the
+            # tag chase a moving preferred offset.
+            gap = float(typ.get("callout_gap_px", 14.0))
+            dy = -(float(asset_half_h) + gap + float(label_half_h))
         # Tags only for a proper name (episode-spec field). Generic type
         # labels such as MISSILE / DRONE / TANKER never appear.
         require = bool(typ.get("ident_tag_requires_proper_name", True))
@@ -302,6 +312,7 @@ class IdentCallouts:
             return None
         key = follow_id or kind
         self.done.setdefault(key, first_t)
+        dy = self.dy.setdefault(key, dy)
         first_t = self.done[key]
         age = t - first_t
         hold = float(self.tokens["motion"]["ident_hold_s"]) + 0.2
@@ -331,126 +342,327 @@ class _Track:
     last_bbox: tuple[int, int, int, int] = (0, 0, 0, 0)
     kind: str = "place"
     text: str = ""
+    pref: tuple[float, float] = (0.0, 0.0)
+    vis_t0: float = 0.0            # start of the current continuous visible run
+    vis_last: float = -1e9         # last time this track was drawn
+    drawn: bool = False            # drawn on the previous frame
+    rel_t0: float | None = None    # start of the release fade (None while visible)
+    last_xy: tuple[float, float] = (0.0, 0.0)
+    last_off: tuple[float, float] = (0.0, 0.0)
+    last_clamp: tuple[float, float] = (0.0, 0.0)
+    last_alpha: float = 0.0
+    block_until: float = 0.0
+
+
+def _drift_offsets(drift_px: float, step: float = 12.0) -> list[tuple[float, float]]:
+    """Candidate collision offsets near the preferred offset, |d| <= drift_px.
+
+    A label may move off its preferred offset to dodge an asset, but never further than
+    the anchor-drift token (G-LBL-ANCHOR). Every earlier behaviour let the spiral walk
+    245 px (red_sea RED SEA) and 88 px (panama GATUN) off the anchor.
+    """
+    out = [(0.0, 0.0)]
+    dirs = [(0, -1), (1, 0), (0, 1), (-1, 0), (1, -1), (1, 1), (-1, 1), (-1, -1)]
+    rings = int(drift_px // step) + 1
+    for r in range(1, rings + 1):
+        d = r * step
+        if d > drift_px + 1e-6:
+            break
+        for dx, dy in dirs:
+            if math.hypot(dx * d, dy * d) <= drift_px + 1e-6:
+                out.append((dx * d, dy * d))
+        for dy in (-d - step / 2, d + step / 2):
+            if abs(dy) <= drift_px + 1e-6:
+                out.append((0.0, dy))
+    return out
 
 
 class LabelSmoother:
     """Anchor labels to the current-frame asset (or geo) position.
 
-    Collision avoidance never snaps: it eases the offset over hop_s with
-    hysteresis so a one-frame overlap does not jump the tag.
+    Visibility rules (request §5-3), all from style_system tokens:
+      * a label is drawn only when its whole bbox fits the typography-safe band
+        (top 14% clear, caption band clear) - nothing is clipped at an edge;
+      * it never drifts further than `anchor_drift_max_px` from its preferred offset;
+      * once shown it stays for `min_dwell_s` (+ fade-in), even when its op ends;
+      * the same text returning inside `flicker_gap_s` continues the same run (no blink);
+      * a route/measurement polyline is an obstacle like a ship box;
+      * new labels wait while the camera is still panning (`settle_pan_h_s`).
     """
 
     def __init__(self, tokens: dict):
         self.t = tokens
         typ = tokens["typography"]
-        self.hop_s = float(typ["collision_hop_s"])
-        self.hyst_px = float(typ["collision_hysteresis_px"])
+        # The old eased-hop pair (collision_hop_s / collision_hysteresis_px) is replaced by the
+        # drift budget + per-frame step cap below; the tokens stay in style_system for the
+        # audit log's history but no renderer reads them.
         self.appear_s = float(typ["appear_fade_s"])
+        self.exit_s = float(typ["exit_fade_s"])
+        self.min_dwell = float(typ["min_dwell_s"]) + self.appear_s
+        self.flicker_gap = float(typ["flicker_gap_s"])
+        self.drift_max = float(typ["anchor_drift_max_px"])
+        self.number_drift = float(typ.get("number_drift_max_px") or self.drift_max)
+        self.step_px = float(typ["drift_px_per_frame"])
+        self.clamp_max = float(typ["clamp_max_px"])
+        self.edge = float(typ["edge_margin_px"])
+        self.line_px = float(typ["line_obstacle_px"])
+        cap_top = float(LL.CAPTION_BAND_TOP) - float(LL.CAPTION_BAND_FEATHER) - float(typ["caption_clear_px"])
+        self.band = (LL.SAFE_TOP, min(LL.LABEL_Y_MAX, cap_top))
         self.k = float(tokens["motion"]["easing_k"])
         self.tracks: dict[str, _Track] = {}
         self.traces: list[dict] = []
 
     def reset_unused(self, live_ids: set[str]) -> None:
         for kid in list(self.tracks):
-            if kid not in live_ids:
+            if kid not in live_ids and self.tracks[kid].rel_t0 is not None:
                 del self.tracks[kid]
 
+    # ---- geometry helpers
+    def _bbox(self, spec: LL.LabelSpec, x: float, y: float) -> tuple[int, int, int, int]:
+        """Reservation box: the glyph box plus the layout pad (used for label-label collisions)."""
+        hw, hh = spec.width // 2 + spec.pad, spec.height // 2 + spec.pad
+        return (int(round(x - hw)), int(round(y - hh)), int(round(x + hw)), int(round(y + hh)))
+
+    @staticmethod
+    def _ink(spec: LL.LabelSpec, x: float, y: float) -> tuple[int, int, int, int]:
+        """Ink box: what the type actually covers (no layout pad), used for occlusion / clipping
+        fractions the way the request measured them on pixels."""
+        hw, hh = spec.width / 2.0, spec.height / 2.0
+        return (int(round(x - hw)), int(round(y - hh)), int(round(x + hw)), int(round(y + hh)))
+
+    def _band_fit(self, box: tuple[int, int, int, int]) -> tuple[float, float] | None:
+        """(cx, cy) needed to fit the box in frame + band, or None if past clamp_max."""
+        top, bottom = self.band
+        dx = 0.0
+        dy = 0.0
+        if box[0] < self.edge:
+            dx = self.edge - box[0]
+        elif box[2] > W - self.edge:
+            dx = (W - self.edge) - box[2]
+        if box[1] < top:
+            dy = top - box[1]
+        elif box[3] > bottom:
+            dy = bottom - box[3]
+        if abs(dx) > self.clamp_max + 1e-6 or abs(dy) > self.clamp_max + 1e-6:
+            return None
+        return (float(dx), float(dy))
+
+    @staticmethod
+    def _area(box) -> float:
+        return max(1.0, float(box[2] - box[0])) * max(1.0, float(box[3] - box[1]))
+
+    def _channel_fracs(self, box) -> tuple[float, float, float]:
+        """(in_frame, caption_band, line) fractions of a bbox."""
+        fw = max(0, min(W, box[2]) - max(0, box[0]))
+        fh = max(0, min(H, box[3]) - max(0, box[1]))
+        in_frac = fw * fh / self._area(box)
+        bt = LL.CAPTION_BAND_TOP - LL.CAPTION_BAND_FEATHER
+        bb = LL.CAPTION_BAND_BOTTOM + LL.CAPTION_BAND_FEATHER
+        bh = max(0, min(bb, box[3]) - max(bt, box[1]))
+        cap_frac = fw * bh / self._area(box)
+        return in_frac, float(cap_frac), 0.0
+
+    # ---- placement
+    def _hide_or_hold(self, tr: _Track, tt: float, rid: str) -> dict | None:
+        """This frame's box cannot be placed: hold it briefly, then hide.
+
+        While the minimum read time is still owed, the label stays pinned at its last drawn
+        position (a 0.3 s flash as SUEZ CANAL left the frame is a blink, not a read). After
+        that it hides and waits out flicker_gap before it may come back, so a label cannot
+        pop off and on.
+        """
+        age = tt - tr.vis_t0
+        if tr.drawn and age < self.min_dwell and (tt - tr.vis_last) <= 2 * self.flicker_gap:
+            tr.vis_last = tt
+            tr.rel_t0 = None
+            return self._record(tr, rid, None, LL.LabelSpec(tr.text, 0, 0, 1, 1, kind=tr.kind),
+                                tr.last_asset[0], tr.last_asset[1],
+                                tr.last_xy[0], tr.last_xy[1], 1.0, 0.0, held=True)
+        tr.drawn = False
+        tr.block_until = max(float(getattr(tr, "block_until", 0.0)), tt + self.flicker_gap)
+        return None
+
     def place(self, tt: float, requests: list[dict],
-              asset_boxes: list[tuple[int, int, int, int]]) -> list[dict]:
+              asset_boxes: list[tuple[int, int, int, int]],
+              lines: list[list[tuple[float, float]]] | None = None,
+              cam_busy: bool = False) -> list[dict]:
         """requests: {id, text, ax, ay, kind, pref_dx, pref_dy, follow, font, extra}
 
-        ax, ay must already be the *current frame* screen position of the
-        asset or geo anchor. Returns draw records with sub-pixel xy + alpha.
+        ax, ay must already be the *current frame* screen position of the asset or geo
+        anchor. Returns draw records with sub-pixel xy + alpha.
         """
-        typ = self.t["typography"]
-        # first pass: desired boxes from current offsets (or preferred)
-        specs: list[LL.LabelSpec] = []
-        ids: list[str] = []
         live: set[str] = set()
+        out: list[dict] = []
+        self._t_now = tt
+        reserved = list(asset_boxes or [])
+        offsets = _drift_offsets(self.drift_max)
         for req in requests:
             rid = req["id"]
             live.add(rid)
             tw, th = LL.text_size(req["text"], req["font"])
             pref = (float(req.get("pref_dx") or 0), float(req.get("pref_dy") or 0))
+            kind = req.get("kind") or "place"
+            spec = LL.LabelSpec(req["text"], 0.0, 0.0, tw, th, kind=kind)
             tr = self.tracks.get(rid)
             if tr is None:
-                tr = _Track(offset=pref, from_off=pref, to_off=pref,
-                            appear_t0=tt, last_asset=(req["ax"], req["ay"]),
-                            kind=req.get("kind") or "place", text=req["text"])
+                tr = _Track(offset=pref, from_off=pref, to_off=pref, appear_t0=tt,
+                            last_asset=(req["ax"], req["ay"]), kind=kind, text=req["text"], pref=pref,
+                            vis_t0=tt)
                 self.tracks[rid] = tr
-            # hop in progress?
-            off = tr.offset
-            if tr.hop_t0 is not None:
-                u = SS.min_jerk((tt - tr.hop_t0) / max(1e-3, self.hop_s))
-                off = (tr.from_off[0] + (tr.to_off[0] - tr.from_off[0]) * u,
-                       tr.from_off[1] + (tr.to_off[1] - tr.from_off[1]) * u)
-                if u >= 1.0:
-                    off = tr.to_off
-                    tr.hop_t0 = None
-                tr.offset = off
+                offsets = _drift_offsets(self.drift_max)
             ax, ay = float(req["ax"]), float(req["ay"])
-            specs.append(LL.LabelSpec(req["text"], ax + off[0], ay + off[1],
-                                      tw, th, kind=req.get("kind") or "place"))
-            ids.append(rid)
-        self.reset_unused(live)
-        placed = LL.place_all(specs, asset_boxes) if specs else []
-
-        out = []
-        reserved = list(asset_boxes or [])
-        for req, spec, pl, rid in zip(requests, specs, placed, ids):
-            tr = self.tracks[rid]
-            ax, ay = float(req["ax"]), float(req["ay"])
-            follow = bool(req.get("follow", True))
-            proposed_off = (pl.x - ax, pl.y - ay)
-            cur = tr.offset
-            jump = math.hypot(proposed_off[0] - cur[0], proposed_off[1] - cur[1])
-            # Only hop for a real on-screen collision. Never chase place_all's
-            # safe-band clamp when the anchor itself is off-screen (that was
-            # the v6/v7 "text jump" — 200-600px offsets in one hop).
-            cur_box = LL._box_at(spec, int(round(ax + cur[0])), int(round(ay + cur[1])))
-            occ = LL.occluded_frac(cur_box, reserved)
-            anchor_vis = on_screen(ax, ay)
-            if jump > self.hyst_px and occ > 0.08 and anchor_vis and tr.hop_t0 is None:
-                # cap a single hop so we cannot slide halfway across the frame
-                hop = min(jump, 80.0)
-                s = hop / jump
-                tr.from_off = cur
-                tr.to_off = (cur[0] + (proposed_off[0] - cur[0]) * s,
-                             cur[1] + (proposed_off[1] - cur[1]) * s)
-                tr.hop_t0 = tt
-            # current (possibly mid-hop) offset
-            off = tr.offset
-            if tr.hop_t0 is not None:
-                u = SS.min_jerk((tt - tr.hop_t0) / max(1e-3, self.hop_s))
-                off = (tr.from_off[0] + (tr.to_off[0] - tr.from_off[0]) * u,
-                       tr.from_off[1] + (tr.to_off[1] - tr.from_off[1]) * u)
-                if u >= 1.0:
-                    off, tr.hop_t0 = tr.to_off, None
+            if tt < float(getattr(tr, "block_until", 0.0)):
+                continue
+            # The caller may refine the preferred offset frame to frame (an ident tag sits above
+            # the sprite's top edge, which grows with the ident zoom). Keep the track in step so
+            # drift is measured against what was actually asked for this frame.
+            if abs(pref[0] - tr.pref[0]) > 1e-6 or abs(pref[1] - tr.pref[1]) > 1e-6:
+                # the preferred offset itself moved (a tag above a growing sprite): move with it, so
+                # only the collision dodge is eased and the drift stays a dodge measurement
+                dxp, dyp = pref[0] - tr.pref[0], pref[1] - tr.pref[1]
+                tr.offset = (tr.offset[0] + dxp, tr.offset[1] + dyp)
+                tr.pref = pref
+            # A label anchored inside an asset box belongs to that asset (a tag above a hull, a
+            # number pinned on the ship it names): the sprite's own box is not its occluder.
+            own = [b for b in reserved if b[0] <= ax <= b[2] and b[1] <= ay <= b[3]]
+            obstacles = [b for b in reserved if b not in own]
+            budget = self.number_drift if kind == "number" else self.drift_max
+            if budget > self.drift_max + 1e-6:
+                offsets = _drift_offsets(budget)
+            chosen = None
+            for dx, dy in offsets:
+                off = (tr.pref[0] + dx, tr.pref[1] + dy)
+                if abs(off[0] - tr.pref[0]) > budget + 1e-6:
+                    continue
+                box = self._bbox(spec, ax + off[0], ay + off[1])
+                clamp = self._band_fit(box)
+                if clamp is None:
+                    continue
+                # clamp shifts the box, which shifts its overlap test with it
+                cbox = (box[0] + int(round(clamp[0])), box[1] + int(round(clamp[1])),
+                        box[2] + int(round(clamp[0])), box[3] + int(round(clamp[1])))
+                ink = self._ink(spec, ax + off[0] + clamp[0], ay + off[1] + clamp[1])
+                occ = max(LL.occluded_frac(ink, obstacles),
+                          LL.line_cover_frac(ink, lines, self.line_px))
+                if chosen is None or occ < chosen[3] - 1e-9:
+                    chosen = (off, clamp, cbox, occ)
+                if occ <= 0.02:
+                    break
+            if chosen is None:
+                rec = self._hide_or_hold(tr, tt, rid)
+                if rec:
+                    out.append(rec)
+                continue
+            off, clamp, cbox, occ = chosen
+            if occ > 0.5:
+                # An asset or a route line covers most of the box: not drawing the label is
+                # better than drawing it under a ship (G-LBL-OCC).
+                rec = self._hide_or_hold(tr, tt, rid)
+                if rec:
+                    out.append(rec)
+                continue
+            # eased hop toward the chosen offset, at most drift_px_per_frame
+            jump = math.hypot(off[0] - tr.offset[0], off[1] - tr.offset[1])
+            max_step = self.step_px  # drift_px_per_frame (tokens are @30fps, the render fps)
+            if jump > 1e-6:
+                step = min(jump, max_step)
+                tr.offset = (tr.offset[0] + (off[0] - tr.offset[0]) * step / jump,
+                             tr.offset[1] + (off[1] - tr.offset[1]) * step / jump)
+            # The clamp has to be measured on the position actually drawn this frame (the
+            # eased offset can be mid-hop), otherwise a label slips into the caption band.
+            box_now = self._bbox(spec, ax + tr.offset[0], ay + tr.offset[1])
+            clamp = self._band_fit(box_now)
+            snapped = False
+            if clamp is None:
+                # Mid-hop the box is still out of band: being legal on screen outranks the ease,
+                # so finish the hop now (the chosen offset was already validated).
                 tr.offset = off
-            x, y = ax + off[0], ay + off[1]
-            tw, th = spec.width, spec.height
-            # bbox is x0,y0,x1,y1 (same as label_layout)
-            bbox = (int(round(x - tw / 2)), int(round(y - th / 2)),
-                    int(round(x + tw / 2)), int(round(y + th / 2)))
-            reserved.append(bbox)
+                snapped = True
+                box_now = self._bbox(spec, ax + tr.offset[0], ay + tr.offset[1])
+                clamp = self._band_fit(box_now)
+            if clamp is None:
+                rec = self._hide_or_hold(tr, tt, rid)
+                if rec:
+                    out.append(rec)
+                continue
+            # dwell / flicker bookkeeping
+            was_drawn = tr.drawn
+            if not was_drawn and tr.vis_last > -1e8 and (tt - tr.vis_last) <= self.flicker_gap:
+                pass  # continuation: keep vis_t0, no second fade-in
+            elif not was_drawn:
+                tr.vis_t0 = tt
+            tr.rel_t0 = None
+            tr.drawn = True
+            tr.vis_last = tt
+            x = ax + tr.offset[0] + clamp[0]
+            y = ay + tr.offset[1] + clamp[1]
+            # a fresh label waits for the camera to settle (request §5-3-2)
+            if cam_busy and (tt - tr.vis_t0) < 1e-6:
+                tr.drawn = False
+                tr.vis_t0 = tt
+                continue
+            alpha = min(1.0, (tt - tr.vis_t0) / max(1e-3, self.appear_s))
+            tr.last_xy = (x, y)
+            tr.last_off = tr.offset
+            tr.last_clamp = clamp
             tr.last_asset = (ax, ay)
-            tr.last_bbox = bbox
-            fade = min(1.0, (tt - tr.appear_t0) / max(1e-3, self.appear_s))
-            rec = {
-                "id": rid, "text": req["text"], "kind": spec.kind,
-                "x": x, "y": y, "alpha": fade, "bbox": bbox,
-                "ax": ax, "ay": ay, "ox": off[0], "oy": off[1],
-                "extra": req.get("extra"),
-            }
-            out.append(rec)
-            self.traces.append({
-                "t": round(tt, 4), "id": rid, "text": req["text"], "kind": spec.kind,
-                "ax": round(ax, 3), "ay": round(ay, 3),
-                "lx": round(x, 3), "ly": round(y, 3),
-                "ox": round(off[0], 3), "oy": round(off[1], 3),
-                "bbox": list(bbox),
-            })
+            tr.last_bbox = cbox
+            tr.last_alpha = alpha
+            out.append(self._record(tr, rid, req, spec, ax, ay, x, y, alpha, occ, held=False,
+                                    snapped=snapped))
+            reserved.append(cbox)
+        # latched labels: hold for min dwell, release after it
+        for rid, tr in self.tracks.items():
+            if rid in live or not tr.drawn:
+                continue
+            age = tt - tr.vis_t0
+            if age < self.min_dwell:
+                out.append(self._record(tr, rid, None, LL.LabelSpec(tr.text, 0, 0, 1, 1, kind=tr.kind),
+                                        tr.last_asset[0], tr.last_asset[1],
+                                        tr.last_xy[0], tr.last_xy[1], 1.0, 0.0, held=True))
+                tr.vis_last = tt
+                tr.rel_t0 = None
+                continue
+            # dwell satisfied: fade out from the last position
+            if tr.rel_t0 is None:
+                tr.rel_t0 = tt
+            u = (tt - tr.rel_t0) / max(1e-3, self.exit_s)
+            if u >= 1.0:
+                tr.drawn = False
+                continue
+            out.append(self._record(tr, rid, None, LL.LabelSpec(tr.text, 0, 0, 1, 1, kind=tr.kind),
+                                    tr.last_asset[0], tr.last_asset[1],
+                                    tr.last_xy[0], tr.last_xy[1], 1.0 - u, 0.0, held=True))
+            tr.vis_last = tt
+        self.reset_unused(live)
         return out
+
+    def _record(self, tr: _Track, rid: str, req: dict | None, spec: LL.LabelSpec,
+                ax: float, ay: float, x: float, y: float, alpha: float, occ: float,
+                held: bool, snapped: bool = False) -> dict:
+        bbox = self._bbox(spec, x, y) if req is not None else tr.last_bbox
+        ink = self._ink(spec, x, y) if req is not None else tr.last_bbox
+        in_frac, cap_frac, _ = self._channel_fracs(ink)
+        rec = {
+            "id": rid, "text": tr.text, "kind": spec.kind,
+            "x": x, "y": y, "alpha": alpha, "bbox": bbox,
+            "ax": ax, "ay": ay, "ox": tr.offset[0], "oy": tr.offset[1],
+            "cx": tr.last_clamp[0], "cy": tr.last_clamp[1],
+            "extra": (req or {}).get("extra"), "held": held,
+        }
+        self.traces.append({
+            "t": round(float(self._t_now), 4),
+            "id": rid, "text": tr.text, "kind": spec.kind,
+            "ax": round(ax, 3), "ay": round(ay, 3),
+            "lx": round(x, 3), "ly": round(y, 3),
+            "ox": round(tr.offset[0], 3), "oy": round(tr.offset[1], 3),
+            "cx": round(tr.last_clamp[0], 3), "cy": round(tr.last_clamp[1], 3),
+            "bbox": list(bbox), "alpha": round(float(alpha), 4),
+            "in_frac": round(float(in_frac), 4), "cap_frac": round(float(cap_frac), 4),
+            "occ": round(float(occ), 4), "held": bool(held), "snap": bool(snapped),
+            "px": round(float(tr.pref[0]), 3), "py": round(float(tr.pref[1]), 3),
+        })
+        return rec
 
 
 # ---------------------------------------------------------------------------
@@ -1073,21 +1285,27 @@ class IdentZoom:
                 # keep zoom-in rate under the camera p90 cap
                 need = (factor - 1.0) * 100.0 / max(8.0, zoom_p90)
                 use_in = max(in_s, need)
-                use_hold, use_out = hold_s, out_s
-                min_hold = 0.5
-                budget = max(0.4, line_t1 - t_cursor) / max(1, remaining)
+                # Ident hold must stay inside the learned GGT window (0.8-1.2 s). The old
+                # line-budget arithmetic pressed it to 0.5-0.6 s, which is why the new render
+                # measured 0.5 s holds against v8c's 0.8-1.2 s (request G-IDENT-HOLD).
+                bounds = (self.tokens.get("motion") or {}).get("ident_hold_s_bounds") or [0.8, 1.2]
+                hold_lo, hold_hi = float(bounds[0]), float(bounds[1])
+                hold_target = max(hold_lo, min(hold_hi, hold_s))
+                overflow = float((self.tokens.get("typography") or {}).get("ident_hold_overflow_s") or 0.0)
+                eff_end = line_t1 + overflow
+                budget = max(0.4, eff_end - t_cursor) / max(1, remaining)
+                use_hold, use_out = hold_target, out_s
                 if use_in + use_hold + use_out > budget:
-                    use_out = min(use_out, max(0.15, budget - use_in - min_hold))
-                if use_in + min_hold + use_out > budget:
-                    use_in = max(0.45, budget - min_hold - use_out)
-                    use_hold = min_hold
+                    # shrink the ease first, then the hold, but never below the GGT floor
                     use_out = max(0.15, min(use_out, budget - use_in - use_hold))
-                else:
-                    use_hold = max(min_hold, min(hold_s, budget - use_in - use_out))
+                    if use_in + use_hold + use_out > budget:
+                        use_in = max(0.45, budget - use_hold - use_out)
+                    if use_in + use_hold + use_out > budget:
+                        use_hold = max(hold_lo, budget - use_in - use_out)
                 t0 = float(t_cursor)
                 t_hold0 = t0 + use_in
                 t_hold1 = t_hold0 + use_hold
-                t1 = min(line_t1, t_hold1 + use_out)
+                t1 = min(eff_end, t_hold1 + use_out)
                 # If the line budget shortened in_s, cap the factor so the
                 # zoom-in rate stays under p90; never drop below a readable floor.
                 max_f = 1.0 + max(0.15, use_in) * max(8.0, zoom_p90) / 100.0
