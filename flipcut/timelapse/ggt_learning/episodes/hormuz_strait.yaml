@@ -1,0 +1,85 @@
+# Unseen-topic generality check for PR #25 review (not a shipping episode).
+# Strait of Hormuz — new region, same ops as red_sea / panama, no renderer edits.
+schema: flipcut.episode/1.0
+id: hormuz_strait
+title: "Strait of Hormuz: the gap that carries a fifth of seaborne oil"
+playlist: modern_geo
+timing: hormuz_strait.timing.json
+voice: {name: en-US-BrianNeural, rate: "+0%"}
+
+region:
+  name: hormuz
+  bbox: [52.5, 23.5, 60.5, 29.8]
+  palette: modern_geo
+  countries: [Iran, Oman, "United Arab Emirates"]
+  borders_from: finest_covering
+
+geo:
+  points:
+    HORMUZ: [56.35, 26.55]
+    IRAN_LBL: [55.6, 27.8]
+    OMAN_LBL: [56.7, 25.7]
+    UAE_LBL: [54.4, 24.4]
+    GULF_LBL: [53.2, 26.6]
+    OMAN_GULF_LBL: [58.6, 25.0]
+    MUSANDAM: [56.25, 26.20]
+  routes:
+    tanker:
+      style: solid
+      waypoints: [[53.40, 26.70], [54.40, 26.55], [55.40, 26.50], [56.35, 26.55], [57.20, 26.30], [58.20, 25.60], [59.20, 24.90]]
+  strait: [[56.20, 26.30], [56.50, 26.80]]
+
+assets:
+  - id: hormuz_tanker
+    sprite: tanker
+    design_px: 112
+    lonlat: [56.35, 26.55]
+    motion: route
+    route: tanker
+    keys: [ship, ships, vessel, tanker]
+
+gaps: [0.30, 0.28]
+
+beats:
+  - id: h01_hook
+    type: hook_3step_pullout
+    tags: [hook]
+    narration: "About one fifth of all seaborne oil has to pass through this single narrow gap between Iran and Oman."
+    focus: [54.8, 25.2, 58.2, 27.8]
+    start_pad: 0.30
+    settle: [52.5, 23.5, 60.5, 29.8]
+    settle_pad: 0.15
+    camera:
+      - {at_s: [0.0, 0.95], bbox: [55.3, 25.6, 57.4, 27.4], pad: 0.25, min_span: 9}
+      - {at_s: [0.95, 1.75], bbox: [54.0, 24.6, 58.8, 28.4], pad: 0.20, min_span: 16}
+      - {at_s: [1.75, 2.75], bbox: [52.5, 23.5, 60.5, 29.8], pad: 0.15, min_span: 24}
+    ops:
+      - {op: ring, at: HORMUZ, pulse: true, label: {text: "STRAIT OF HORMUZ", until: 1.4, dy: 70}}
+      - {op: number, at: HORMUZ, text: "20%", sub: "of seaborne oil", type: percent, dy: -150, at_frac: 0.55}
+
+  - id: h02_shores
+    type: territory_shift
+    tags: [territory_focus]
+    narration: "Iran holds the northern shore. Oman holds the Musandam peninsula on the southern side of the strait."
+    settle: [54.6, 24.8, 58.4, 28.4]
+    camera:
+      - {at_frac: [0.0, 0.40], bbox: [54.6, 24.8, 58.4, 28.4], pad: 0.22, min_span: 8}
+    ops:
+      - {op: wash, country: Iran}
+      - {op: label, at: IRAN_LBL, text: "IRAN"}
+      - {op: label, at: OMAN_LBL, text: "OMAN"}
+      - {op: label, at: UAE_LBL, text: "UAE"}
+      - {op: dot, at: MUSANDAM, label: {text: "MUSANDAM", dx: 10, dy: 50}}
+      - {op: measure, line: strait, draw: [0.0, 1.2], label: "50 KM", at_frac: 0.45}
+
+  - id: h03_route
+    type: route_or_corridor
+    tags: [modern_geo_route, moving_asset]
+    narration: "Tankers leaving the Persian Gulf slow down here, then turn east into the Gulf of Oman and the open Arabian Sea."
+    camera:
+      - {kind: route_follow, route: tanker, at_frac: [0.10, null], to_frac: 0.85, span: [10, 14], from_idx: 0, to_idx: 6}
+    ops:
+      - {op: route, route: tanker, draw: [0.10, 0.85], ship: hormuz_tanker, arrow: true}
+      - {op: label, at: GULF_LBL, text: "PERSIAN GULF"}
+      - {op: label, at: OMAN_GULF_LBL, text: "GULF OF OMAN"}
+      - {op: dot, at: HORMUZ}

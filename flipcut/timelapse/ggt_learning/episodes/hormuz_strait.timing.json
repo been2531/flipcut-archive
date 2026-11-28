@@ -1,0 +1,627 @@
+{
+ "voice": "en-US-BrianNeural",
+ "rate": "+0%",
+ "total": 32.2249,
+ "beat_starts": [
+  0.08,
+  10.6895,
+  21.039
+ ],
+ "beat_ends": [
+  10.3895,
+  20.759,
+  32.2249
+ ],
+ "lines": [
+  "About one fifth of all seaborne oil has to pass through this single narrow gap between Iran and Oman.",
+  "Iran holds the northern shore. Oman holds the Musandam peninsula on the southern side of the strait.",
+  "Tankers leaving the Persian Gulf slow down here, then turn east into the Gulf of Oman and the open Arabian Sea."
+ ],
+ "words": [
+  {
+   "text": "About",
+   "t0": 0.105,
+   "dur": 0.5345
+  },
+  {
+   "text": "one",
+   "t0": 0.6795,
+   "dur": 0.3527
+  },
+  {
+   "text": "fifth",
+   "t0": 1.0723,
+   "dur": 0.5345
+  },
+  {
+   "text": "of",
+   "t0": 1.6468,
+   "dur": 0.2618
+  },
+  {
+   "text": "all",
+   "t0": 1.9486,
+   "dur": 0.3527
+  },
+  {
+   "text": "seaborne",
+   "t0": 2.3414,
+   "dur": 0.8073
+  },
+  {
+   "text": "oil",
+   "t0": 3.1886,
+   "dur": 0.3527
+  },
+  {
+   "text": "has",
+   "t0": 3.5814,
+   "dur": 0.3527
+  },
+  {
+   "text": "to",
+   "t0": 3.9741,
+   "dur": 0.2618
+  },
+  {
+   "text": "pass",
+   "t0": 4.2759,
+   "dur": 0.4436
+  },
+  {
+   "text": "through",
+   "t0": 4.7595,
+   "dur": 0.7164
+  },
+  {
+   "text": "this",
+   "t0": 5.5159,
+   "dur": 0.4436
+  },
+  {
+   "text": "single",
+   "t0": 5.9995,
+   "dur": 0.6255
+  },
+  {
+   "text": "narrow",
+   "t0": 6.665,
+   "dur": 0.6255
+  },
+  {
+   "text": "gap",
+   "t0": 7.3305,
+   "dur": 0.3527
+  },
+  {
+   "text": "between",
+   "t0": 7.7232,
+   "dur": 0.7164
+  },
+  {
+   "text": "Iran",
+   "t0": 8.4795,
+   "dur": 0.4436
+  },
+  {
+   "text": "and",
+   "t0": 8.9632,
+   "dur": 0.3527
+  },
+  {
+   "text": "Oman",
+   "t0": 9.3559,
+   "dur": 0.4436
+  },
+  {
+   "text": "Iran",
+   "t0": 10.7145,
+   "dur": 0.4436
+  },
+  {
+   "text": "holds",
+   "t0": 11.1981,
+   "dur": 0.5345
+  },
+  {
+   "text": "the",
+   "t0": 11.7727,
+   "dur": 0.3527
+  },
+  {
+   "text": "northern",
+   "t0": 12.1654,
+   "dur": 0.8073
+  },
+  {
+   "text": "shore",
+   "t0": 13.0127,
+   "dur": 0.5345
+  },
+  {
+   "text": "Oman",
+   "t0": 13.5872,
+   "dur": 0.4436
+  },
+  {
+   "text": "holds",
+   "t0": 14.0709,
+   "dur": 0.5345
+  },
+  {
+   "text": "the",
+   "t0": 14.6454,
+   "dur": 0.3527
+  },
+  {
+   "text": "Musandam",
+   "t0": 15.0381,
+   "dur": 0.8073
+  },
+  {
+   "text": "peninsula",
+   "t0": 15.8854,
+   "dur": 0.8982
+  },
+  {
+   "text": "on",
+   "t0": 16.8236,
+   "dur": 0.2618
+  },
+  {
+   "text": "the",
+   "t0": 17.1254,
+   "dur": 0.3527
+  },
+  {
+   "text": "southern",
+   "t0": 17.5181,
+   "dur": 0.8073
+  },
+  {
+   "text": "side",
+   "t0": 18.3654,
+   "dur": 0.4436
+  },
+  {
+   "text": "of",
+   "t0": 18.849,
+   "dur": 0.2618
+  },
+  {
+   "text": "the",
+   "t0": 19.1509,
+   "dur": 0.3527
+  },
+  {
+   "text": "strait",
+   "t0": 19.5436,
+   "dur": 0.6255
+  },
+  {
+   "text": "Tankers",
+   "t0": 21.064,
+   "dur": 0.7164
+  },
+  {
+   "text": "leaving",
+   "t0": 21.8204,
+   "dur": 0.7164
+  },
+  {
+   "text": "the",
+   "t0": 22.5767,
+   "dur": 0.3527
+  },
+  {
+   "text": "Persian",
+   "t0": 22.9695,
+   "dur": 0.7164
+  },
+  {
+   "text": "Gulf",
+   "t0": 23.7258,
+   "dur": 0.4436
+  },
+  {
+   "text": "slow",
+   "t0": 24.2095,
+   "dur": 0.4436
+  },
+  {
+   "text": "down",
+   "t0": 24.6931,
+   "dur": 0.4436
+  },
+  {
+   "text": "here",
+   "t0": 25.1767,
+   "dur": 0.4436
+  },
+  {
+   "text": "then",
+   "t0": 25.6604,
+   "dur": 0.4436
+  },
+  {
+   "text": "turn",
+   "t0": 26.144,
+   "dur": 0.4436
+  },
+  {
+   "text": "east",
+   "t0": 26.6276,
+   "dur": 0.4436
+  },
+  {
+   "text": "into",
+   "t0": 27.1113,
+   "dur": 0.4436
+  },
+  {
+   "text": "the",
+   "t0": 27.5949,
+   "dur": 0.3527
+  },
+  {
+   "text": "Gulf",
+   "t0": 27.9876,
+   "dur": 0.4436
+  },
+  {
+   "text": "of",
+   "t0": 28.4713,
+   "dur": 0.2618
+  },
+  {
+   "text": "Oman",
+   "t0": 28.7731,
+   "dur": 0.4436
+  },
+  {
+   "text": "and",
+   "t0": 29.2567,
+   "dur": 0.3527
+  },
+  {
+   "text": "the",
+   "t0": 29.6495,
+   "dur": 0.3527
+  },
+  {
+   "text": "open",
+   "t0": 30.0422,
+   "dur": 0.4436
+  },
+  {
+   "text": "Arabian",
+   "t0": 30.5258,
+   "dur": 0.7164
+  },
+  {
+   "text": "Sea",
+   "t0": 31.2822,
+   "dur": 0.3527
+  }
+ ],
+ "infos": [
+  {
+   "text": "About one fifth of all seaborne oil has to pass through this single narrow gap between Iran and Oman.",
+   "mp3": "tts/hormuz_strait/line_0.mp3",
+   "trim": [
+    0.0,
+    10.3095
+   ],
+   "dur": 10.3095,
+   "words": [
+    {
+     "text": "About",
+     "t0": 0.025,
+     "dur": 0.5345
+    },
+    {
+     "text": "one",
+     "t0": 0.5995,
+     "dur": 0.3527
+    },
+    {
+     "text": "fifth",
+     "t0": 0.9923,
+     "dur": 0.5345
+    },
+    {
+     "text": "of",
+     "t0": 1.5668,
+     "dur": 0.2618
+    },
+    {
+     "text": "all",
+     "t0": 1.8686,
+     "dur": 0.3527
+    },
+    {
+     "text": "seaborne",
+     "t0": 2.2614,
+     "dur": 0.8073
+    },
+    {
+     "text": "oil",
+     "t0": 3.1086,
+     "dur": 0.3527
+    },
+    {
+     "text": "has",
+     "t0": 3.5014,
+     "dur": 0.3527
+    },
+    {
+     "text": "to",
+     "t0": 3.8941,
+     "dur": 0.2618
+    },
+    {
+     "text": "pass",
+     "t0": 4.1959,
+     "dur": 0.4436
+    },
+    {
+     "text": "through",
+     "t0": 4.6795,
+     "dur": 0.7164
+    },
+    {
+     "text": "this",
+     "t0": 5.4359,
+     "dur": 0.4436
+    },
+    {
+     "text": "single",
+     "t0": 5.9195,
+     "dur": 0.6255
+    },
+    {
+     "text": "narrow",
+     "t0": 6.585,
+     "dur": 0.6255
+    },
+    {
+     "text": "gap",
+     "t0": 7.2505,
+     "dur": 0.3527
+    },
+    {
+     "text": "between",
+     "t0": 7.6432,
+     "dur": 0.7164
+    },
+    {
+     "text": "Iran",
+     "t0": 8.3995,
+     "dur": 0.4436
+    },
+    {
+     "text": "and",
+     "t0": 8.8832,
+     "dur": 0.3527
+    },
+    {
+     "text": "Oman",
+     "t0": 9.2759,
+     "dur": 0.4436
+    }
+   ]
+  },
+  {
+   "text": "Iran holds the northern shore. Oman holds the Musandam peninsula on the southern side of the strait.",
+   "mp3": "tts/hormuz_strait/line_1.mp3",
+   "trim": [
+    0.0,
+    10.0695
+   ],
+   "dur": 10.0695,
+   "words": [
+    {
+     "text": "Iran",
+     "t0": 0.025,
+     "dur": 0.4436
+    },
+    {
+     "text": "holds",
+     "t0": 0.5086,
+     "dur": 0.5345
+    },
+    {
+     "text": "the",
+     "t0": 1.0832,
+     "dur": 0.3527
+    },
+    {
+     "text": "northern",
+     "t0": 1.4759,
+     "dur": 0.8073
+    },
+    {
+     "text": "shore",
+     "t0": 2.3232,
+     "dur": 0.5345
+    },
+    {
+     "text": "Oman",
+     "t0": 2.8977,
+     "dur": 0.4436
+    },
+    {
+     "text": "holds",
+     "t0": 3.3814,
+     "dur": 0.5345
+    },
+    {
+     "text": "the",
+     "t0": 3.9559,
+     "dur": 0.3527
+    },
+    {
+     "text": "Musandam",
+     "t0": 4.3486,
+     "dur": 0.8073
+    },
+    {
+     "text": "peninsula",
+     "t0": 5.1959,
+     "dur": 0.8982
+    },
+    {
+     "text": "on",
+     "t0": 6.1341,
+     "dur": 0.2618
+    },
+    {
+     "text": "the",
+     "t0": 6.4359,
+     "dur": 0.3527
+    },
+    {
+     "text": "southern",
+     "t0": 6.8286,
+     "dur": 0.8073
+    },
+    {
+     "text": "side",
+     "t0": 7.6759,
+     "dur": 0.4436
+    },
+    {
+     "text": "of",
+     "t0": 8.1595,
+     "dur": 0.2618
+    },
+    {
+     "text": "the",
+     "t0": 8.4614,
+     "dur": 0.3527
+    },
+    {
+     "text": "strait",
+     "t0": 8.8541,
+     "dur": 0.6255
+    }
+   ]
+  },
+  {
+   "text": "Tankers leaving the Persian Gulf slow down here, then turn east into the Gulf of Oman and the open Arabian Sea.",
+   "mp3": "tts/hormuz_strait/line_2.mp3",
+   "trim": [
+    0.0,
+    11.1859
+   ],
+   "dur": 11.1859,
+   "words": [
+    {
+     "text": "Tankers",
+     "t0": 0.025,
+     "dur": 0.7164
+    },
+    {
+     "text": "leaving",
+     "t0": 0.7814,
+     "dur": 0.7164
+    },
+    {
+     "text": "the",
+     "t0": 1.5377,
+     "dur": 0.3527
+    },
+    {
+     "text": "Persian",
+     "t0": 1.9305,
+     "dur": 0.7164
+    },
+    {
+     "text": "Gulf",
+     "t0": 2.6868,
+     "dur": 0.4436
+    },
+    {
+     "text": "slow",
+     "t0": 3.1705,
+     "dur": 0.4436
+    },
+    {
+     "text": "down",
+     "t0": 3.6541,
+     "dur": 0.4436
+    },
+    {
+     "text": "here",
+     "t0": 4.1377,
+     "dur": 0.4436
+    },
+    {
+     "text": "then",
+     "t0": 4.6214,
+     "dur": 0.4436
+    },
+    {
+     "text": "turn",
+     "t0": 5.105,
+     "dur": 0.4436
+    },
+    {
+     "text": "east",
+     "t0": 5.5886,
+     "dur": 0.4436
+    },
+    {
+     "text": "into",
+     "t0": 6.0723,
+     "dur": 0.4436
+    },
+    {
+     "text": "the",
+     "t0": 6.5559,
+     "dur": 0.3527
+    },
+    {
+     "text": "Gulf",
+     "t0": 6.9486,
+     "dur": 0.4436
+    },
+    {
+     "text": "of",
+     "t0": 7.4323,
+     "dur": 0.2618
+    },
+    {
+     "text": "Oman",
+     "t0": 7.7341,
+     "dur": 0.4436
+    },
+    {
+     "text": "and",
+     "t0": 8.2177,
+     "dur": 0.3527
+    },
+    {
+     "text": "the",
+     "t0": 8.6105,
+     "dur": 0.3527
+    },
+    {
+     "text": "open",
+     "t0": 9.0032,
+     "dur": 0.4436
+    },
+    {
+     "text": "Arabian",
+     "t0": 9.4868,
+     "dur": 0.7164
+    },
+    {
+     "text": "Sea",
+     "t0": 10.2432,
+     "dur": 0.3527
+    }
+   ]
+  }
+ ]
+}
