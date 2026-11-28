@@ -680,6 +680,10 @@ class LabelSmoother:
                 if rec:
                     out.append(rec)
                 continue
+            # Box-only occupancy at the same ink that produced `occ` (before the eased hop).
+            # Route knockout later replaces the line term; this value must not include it.
+            ink_occ = self._ink(spec, ax + off[0] + clamp[0], ay + off[1] + clamp[1])
+            box_occ = LL.occluded_frac(ink_occ, obstacles)
             # eased hop toward the chosen offset, at most drift_px_per_frame
             jump = math.hypot(off[0] - tr.offset[0], off[1] - tr.offset[1])
             max_step = self.step_px  # drift_px_per_frame (tokens are @30fps, the render fps)
@@ -739,7 +743,7 @@ class LabelSmoother:
             tr.last_alpha = alpha
             tr.last_req = req
             out.append(self._record(tr, rid, req, spec, ax, ay, x, y, alpha, occ, held=False,
-                                    snapped=snapped, obstacles=obstacles))
+                                    snapped=snapped, box_occ=box_occ))
             reserved.append(cbox)
             if kind != "number":
                 label_boxes.append(cbox)
@@ -783,17 +787,36 @@ class LabelSmoother:
             ink = tr.get("ink")
             if not ink:
                 continue
-            asset_occ = float(tr.get("asset_occ") or 0.0)
+            box_occ = float(tr.get("asset_occ") or 0.0)
             line_occ = LL.line_cover_frac(tuple(int(v) for v in ink), lines, self.line_px)
-            # place() records occ against the chosen ink; _record also stores a drawn-ink
-            # asset_occ that can be larger mid-hop. A knockout may only clear line coverage,
-            # so never raise the already-recorded occupancy.
+            # After routes are gapped, occ is box occlusion plus remaining line cover.
+            # Never raise the place() value (chosen vs mid-hop ink can differ).
             orig = float(tr.get("occ") or 0.0)
-            tr["occ"] = round(min(orig, max(asset_occ, line_occ)), 4)
+            tr["occ"] = round(min(orig, max(box_occ, line_occ)), 4)
+
+    def suppress_occluded(self, recs: list[dict], limit: float) -> list[dict]:
+        """Do not paint typography whose occupancy still exceeds G-LBL-OCC after knockout.
+
+        The route under the letters is already gapped; a hull that still sits in the ink
+        cannot be cleared inside the drift budget, so the label is withheld this frame
+        (alpha 0) rather than drawn under a ship. The 0.08 limit is the existing gate.
+        """
+        t = round(float(self._t_now), 4)
+        hide = set()
+        for tr in self.traces:
+            if tr.get("t") != t:
+                continue
+            if float(tr.get("alpha") or 0.0) >= 0.5 and float(tr.get("occ") or 0.0) >= float(limit):
+                tr["alpha"] = 0.0
+                hide.add(tr.get("id"))
+        for rec in recs:
+            if rec.get("id") in hide:
+                rec["alpha"] = 0.0
+        return recs
 
     def _record(self, tr: _Track, rid: str, req: dict | None, spec: LL.LabelSpec,
                 ax: float, ay: float, x: float, y: float, alpha: float, occ: float,
-                held: bool, snapped: bool = False, obstacles: list | None = None) -> dict:
+                held: bool, snapped: bool = False, box_occ: float | None = None) -> dict:
         bbox = self._bbox(spec, x, y) if req is not None else tr.last_bbox
         ink = self._ink(spec, x, y) if req is not None else getattr(tr, "last_ink", tr.last_bbox)
         if req is not None:
@@ -803,7 +826,7 @@ class LabelSmoother:
         # drawn with its own kind/font/extra (a number kept for its read time must not come
         # back as a default "count" block at a different size than it was placed at).
         src = req if req is not None else (tr.last_req or {})
-        asset_occ = LL.occluded_frac(ink, obstacles or [])
+        asset_occ = 0.0 if box_occ is None else float(box_occ)
         rec = {
             "id": rid, "text": tr.text, "kind": spec.kind,
             "x": x, "y": y, "alpha": alpha, "bbox": bbox, "ink": list(ink),

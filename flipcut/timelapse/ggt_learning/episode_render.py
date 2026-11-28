@@ -779,8 +779,13 @@ class EpisodeRenderer:
         ink_boxes = [b for b in ink_boxes if len(b) == 4]
         gapped_lines = LL.gap_line_entries(lines, ink_boxes, pad=halo)
         self.stage.labels.revise_line_occ(gapped_lines)
+        # After knockout, withhold typography that still fails the existing G-LBL-OCC
+        # overlap limit (a hull on the letters, not a route — the route is already gapped).
+        placed = self.stage.labels.suppress_occluded(placed, LQ.OCC_OVERLAP_LIMIT)
         self._paint_route_strokes(ctx, ink_boxes, pad=halo)
         for rec in placed:
+            if float(rec.get("alpha") or 0.0) <= 0.0:
+                continue
             self._blit(typ, rec)
 
         ova = np.asarray(ov).copy()

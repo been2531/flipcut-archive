@@ -235,3 +235,45 @@ def test_paste_ship_heading_error_is_zero_against_commanded_path():
             pil = AP.pil_rotate_paste_ship(motion, native)
             err = AP.heading_error_from_draw(native, pil, motion)
             assert err == pytest.approx(0.0, abs=1e-6), (native, motion, err)
+
+
+def test_suppress_occluded_after_knockout():
+    """Route-only coverage is cleared by the gap; a hull still in the ink is withheld."""
+    import modules as MOD
+    import qc_labels_region as LQ
+    tokens = {
+        "typography": {
+            "appear_fade_s": 0.2, "exit_fade_s": 0.2, "min_dwell_s": 0.8,
+            "flicker_gap_s": 0.3, "anchor_drift_max_px": 60, "drift_px_per_frame": 8,
+            "clamp_max_px": 60, "edge_margin_px": 12, "line_obstacle_px": 10,
+            "caption_clear_px": 8.0, "settle_pan_h_s": 0.35,
+        },
+        "motion": {"easing_k": 2.0},
+    }
+    sm = MOD.LabelSmoother(tokens)
+    sm._t_now = 29.2
+    box = (12, 644, 468, 708)
+    # Route-only: place() occ is the line cover; box_occ is 0.
+    sm.traces.append({
+        "t": 29.2, "id": "geo:SEA", "text": "SEA", "kind": "water_body",
+        "ink": list(box), "occ": 0.2729, "asset_occ": 0.0, "alpha": 1.0,
+    })
+    # Hull still covers the ink after the route is gapped.
+    sm.traces.append({
+        "t": 29.2, "id": "geo:SEA2", "text": "SEA2", "kind": "water_body",
+        "ink": list(box), "occ": 0.2729, "asset_occ": 0.2729, "alpha": 1.0,
+    })
+    route = {"pts": [(0, 676), (800, 676)], "w": 11.0, "duty": 1.0, "gap": True}
+    gapped = LL.gap_line_entries([route], [box], pad=10.0)
+    sm.revise_line_occ(gapped)
+    assert sm.traces[0]["occ"] < LQ.OCC_OVERLAP_LIMIT
+    assert sm.traces[1]["occ"] >= LQ.OCC_OVERLAP_LIMIT
+    recs = [{"id": "geo:SEA", "alpha": 1.0}, {"id": "geo:SEA2", "alpha": 1.0}]
+    recs = sm.suppress_occluded(recs, LQ.OCC_OVERLAP_LIMIT)
+    assert recs[0]["alpha"] == 1.0
+    assert recs[1]["alpha"] == 0.0
+    assert sm.traces[0]["alpha"] == 1.0
+    assert sm.traces[1]["alpha"] == 0.0
+    # The gate threshold itself is unchanged.
+    assert LQ.OCC_OVERLAP_LIMIT == 0.08
+    assert LQ.OCC_FRAME_FRAC_LIMIT == 0.01

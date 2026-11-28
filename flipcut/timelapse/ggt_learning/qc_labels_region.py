@@ -28,6 +28,12 @@ import argparse
 import json
 import sys
 from collections import defaultdict
+
+# G-LBL-OCC: a visible typography frame (alpha>=0.5) is a violation when
+# its recorded occupancy is at or above this fraction. The frame-fraction cap
+# is OCC_FRAME_FRAC_LIMIT. Do not loosen either value.
+OCC_OVERLAP_LIMIT = 0.08
+OCC_FRAME_FRAC_LIMIT = 0.01
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -151,10 +157,10 @@ def evaluate(traces: list[dict], tokens: dict, region_frames: list[dict] | None 
          worst=[{"id": r.get("id"), "t": r.get("t"), "in_frac": r.get("in_frac")} for r in clipped[:8]])
 
     # ---- G-LBL-OCC (asset / route-line overlap + caption band)
-    occ_rows = [r for r in vis if float(r.get("occ", 0.0)) >= 0.08]
+    occ_rows = [r for r in vis if float(r.get("occ", 0.0)) >= OCC_OVERLAP_LIMIT]
     band_rows = [r for r in vis if float(r.get("cap_frac", 0.0)) >= 0.3]
     occ_frac = (len(occ_rows) / len(vis)) if vis else 1.0
-    gate("G-LBL-OCC", bool(vis) and occ_frac <= 0.01 and not band_rows, n_frames=len(vis),
+    gate("G-LBL-OCC", bool(vis) and occ_frac <= OCC_FRAME_FRAC_LIMIT and not band_rows, n_frames=len(vis),
          occ_frac=round(occ_frac, 4), band_frames=len(band_rows),
          worst=[{"id": r.get("id"), "t": r.get("t"), "occ": r.get("occ")} for r in occ_rows[:8]])
 
