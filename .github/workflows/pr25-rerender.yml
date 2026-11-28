@@ -1,0 +1,81 @@
+name: pr25-rerender
+# Heavy FlipCut renders run here, not on the bot box. Runs on workflow_dispatch, or on a push to this
+# branch that touches this file.
+on:
+  workflow_dispatch:
+  push:
+    branches: [fix/pr25-hormuz-typo-heading]
+    paths: [.github/workflows/pr25-rerender.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    env:
+      G: flipcut/timelapse/ggt_learning
+      OUT: ${{ github.workspace }}/ci_out
+      EPISODES: red_sea hormuz_strait
+      TZ: Asia/Seoul
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            flipcut/timelapse
+            flipcut/README.md
+          sparse-checkout-cone-mode: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          pip install -r $G/requirements.txt scipy scikit-image
+          ffmpeg -version | head -1
+      - name: Plates cache
+        uses: actions/cache@v4
+        with:
+          path: ci_out/plates
+          key: plates-${{ hashFiles('flipcut/timelapse/ggt_learning/region_plates.py', 'flipcut/timelapse/ggt_learning/prep_terrain_borders.py', 'flipcut/timelapse/ggt_learning/episodes/red_sea.yaml', 'flipcut/timelapse/ggt_learning/episodes/hormuz_strait.yaml') }}
+      - name: Render + QC
+        working-directory: flipcut/timelapse/ggt_learning
+        run: |
+          mkdir -p "$OUT/plates"
+          rc=0
+          for id in $EPISODES; do
+            echo "::group::$id render (plates are built on first use from public DEM tiles and Natural Earth in the repo)"
+            python3 episode_render.py --spec episodes/$id.yaml --plates-dir "$OUT/plates" \
+              --out-mp4 "$OUT/$id.mp4" --work-dir "$OUT/work/$id" --preset veryfast --crf 19 || rc=1
+            echo "::endgroup::"
+            if [ -f "$OUT/$id.mp4" ]; then
+              python3 qc_motion_strip.py --video "$OUT/$id.mp4" --out-png "$OUT/${id}_motion_strip.png" \
+                --out-json "$OUT/${id}_qc_motion_strip.json" || true
+              python3 qc_audio_pace.py --video "$OUT/$id.mp4" --narration-meta "$OUT/$id.narration_meta.json" \
+                --out-json "$OUT/${id}_qc_audio_pace.json" || true
+            fi
+          done
+          exit $rc
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pr25-rerender
+          path: |
+            ci_out/*.mp4
+            ci_out/*.json
+            ci_out/*.png
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Telegram
+        if: always()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          OUT_DIR: ${{ github.workspace }}/ci_out
+          JOB_STATUS: ${{ job.status }}
+        run: python3 flipcut/timelapse/ggt_learning/ci_notify.py
