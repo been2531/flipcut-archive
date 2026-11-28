@@ -272,7 +272,11 @@ VESSEL = {
         "center_on_water": True,
         "max_footprint_land_frac": 0.30,
         "readable_max_land_frac": 0.60,
+        "readable_max_geo_over_channel": 6.0,
         "readable_center_must_be_open_water": True,
+        "readable_max_geo_note": "a readable hull is a visibility device, not a licence to draw a 84 km ship "
+                                 "over a 6.6 km channel: the Panama isthmus frame (t=23.4, geo/channel 12.7) "
+                                 "keeps the marker. Real straits stay inside 6x (Red Sea 1-2x).",
         "readable_note": "a liner may overhang a coast the way the reference hulls do (GGT t=26.4 carriers "
                          "overhang the atolls), but only where its centre sits on open water; a centre on a "
                          "canal/lake corridor inside land keeps the learned marker",
@@ -558,9 +562,14 @@ ASSET = {
     "looks": {
         "satellite": {
             "episode_types": ["modern_geo_route", "modern_geo", "comparison", "chokepoint"],
-            "style_class": "stylized_3d",
-            "allowed_classes": ["stylized_3d", "flat_cartoon", "sticker_white_outline"],
-            "forbidden_classes": ["photoreal_3d"],
+            "style_class": "photoreal_3d",
+            "allowed_classes": ["photoreal_3d", "stylized_3d"],
+            "forbidden_classes": ["flat_cartoon", "sticker_white_outline"],
+            "style_source": "measured 2026-11-28: the hulls this look draws are rendered 3D "
+                            "(container_neopanamax_photoreal_3d.png: 112 quantised colours, edge density "
+                            "0.237; tanker 0.336) and the GGT reference hulls are renders too. The old "
+                            "row declared stylized_3d and forbade photoreal_3d while every drawn sprite "
+                            "was '*_photoreal_3d.png' — the gate compared the field with itself.", 
             "map_bg": "flat_cartographic_hillshade",
             "outline": {"present": False, "hex": "", "width_px": 0.0},
             "delta_lsv": {"dL": [-3.0, 3.0], "dS": [-0.1, 0.1], "dV": [-0.05, 0.05]},
@@ -598,7 +607,7 @@ ASSET = {
         "fighter": {
             "class": "air", "sprite_keys": ["unit_fighter_jet_docu"], "baked_pack_keys": ["unit_fighter_docu"],
             "single_unit": True, "native_heading_deg": 0.0, "view": "topdown",
-            "rotate_with_route": True, "scale_pct_fh": [3.3, 5.0],
+            "rotate_with_route": True, "scale_pct_fh": [3.3, 3.4],
             "formation": {"pattern": "2-2-2", "count": 6, "spacing": 0.55, "jitter": 0.15},
             "style_class": "stylized_3d",
             "source": "GGT Pearl t=13.0: 6 individual aircraft 63-65 px (3.3-3.4 %FH), varied noses",
@@ -614,7 +623,7 @@ ASSET = {
             "class": "air", "sprite_keys": ["unit_flying_missile_single_docu"],
             "baked_pack_keys": ["unit_flying_missile_docu"], "single_unit": True,
             "native_heading_deg": 171.3, "view": "three_quarter", "rotate_with_route": True,
-            "scale_pct_fh": [2.0, 5.0], "formation": {"pattern": "none", "count": 1, "spacing": 0.0, "jitter": 0.0},
+            "scale_pct_fh": [2.0, 4.0], "formation": {"pattern": "none", "count": 1, "spacing": 0.0, "jitter": 0.0},
             "style_class": "stylized_3d",
             "source": "ours measured: nose 171.3 deg (white cap) vs motion 168-171 deg after correction; "
                       "reference has no modern missile (proposal)",
@@ -623,7 +632,7 @@ ASSET = {
             "class": "air", "sprite_keys": ["unit_fpv_drone_single_docu"],
             "baked_pack_keys": ["unit_fpv_drone_docu"], "single_unit": True,
             "native_heading_deg": 178.6, "view": "three_quarter", "rotate_with_route": True,
-            "scale_pct_fh": [1.8, 4.8], "formation": {"pattern": "none", "count": 1, "spacing": 0.0, "jitter": 0.0},
+            "scale_pct_fh": [1.8, 3.5], "formation": {"pattern": "none", "count": 1, "spacing": 0.0, "jitter": 0.0},
             "style_class": "stylized_3d",
             "source": "ours measured: unit nose 178.6 deg (mean of 3); no FPV drone in reference (proposal)",
         },
@@ -670,14 +679,19 @@ ASSET = {
             "ocean_liner": {"min_px": 96.0, "min_pct_w": 8.0,
                             "source": "measured: GGT RFJhzBwVFSs t=26.4 hulls 84.1-153.6 px (7.8-14.2 %W), "
                                       "p50 108 px; t=10.4 destroyers 75.9 px (7.0 %W)"},
-            "air": {"min_px": 84.0, "min_pct_w": 7.8,
-                    "source": "measured: GGT aircraft 63-65 px (t=13.0 Pearl) read as specks against the map; "
-                              "the 84-111 px Midway crop band is the target, floor at its low end"},
+            "air": {"min_px": 63.0, "min_pct_w": 5.8,
+                    "source": "measured: GGT Pearl t=13.0 aircraft are 63-65 px (3.3-3.4 %FH, 5.8-6.0 %W). "
+                              "PR #25 raised this floor to 84 px and then raised the per-type ceiling to fit "
+                              "it; the floor is back on the measured reference and the ceiling back to "
+                              "3.4/3.5/4.0 %FH (request §4.3)."},
             "ground": {"min_px": 76.0, "min_pct_w": 7.0, "source": "proposal (no ground unit in the refs)"},
             "unknown": {"min_px": 84.0, "min_pct_w": 7.8,
                         "source": "proposal: unresolved type never draws a red vector, it takes the air floor"},
         },
-        "type_overrides": {"fpv_drone": 76.0, "cruise_missile": 88.0, "helicopter": 88.0},
+        "type_overrides": {"fpv_drone": 64.0, "cruise_missile": 74.0, "helicopter": 74.0},
+        "type_overrides_note": "proposal: each sits inside its type band's ceiling (3.5 / 4.0 / 5.0 %FH) "
+                               "with 1.5-3 px of slack, so the readability floor and the scale band can "
+                               "never contradict each other",
         "separate": {
             "status": "proposal",
             "shadow_offset_frac": [0.05, 0.08], "shadow_alpha": 0.46, "shadow_blur_frac": 0.05,
@@ -688,16 +702,25 @@ ASSET = {
         },
         "flow": {
             "status": "measured",
-            "heading_arrow": {"length_hull_mul": 1.6, "len_px_min": 199.0, "len_frame_frac_max": 0.30,
+            "heading_arrow": {"length_hull_mul": 1.6, "len_px_abs_min": 40.0, "len_frame_frac_max": 0.30,
                               "shaft_width_px": 10.6, "color_hex": "#B99F6D", "tail_gap_frac": 0.10,
-                              "max_per_frame": 2, "alpha": 0.90},
+                              "max_per_frame": 2, "alpha": 0.90,
+                              "length_note": "measured: the reference's 199 px arrow flies behind a 199 px "
+                                             "reference hull; the absolute 199 px floor put a 199 px shaft behind "
+                                             "a 104 px canal hull (Panama isthmus). Length = hull x 1.6, 40-324 px."},
             "min_speed_px_s": 12.0,
             "source": "measured: GGT RFJhzBwVFSs t=10.2/10.5 fleet heading arrows (attack_effects.heading_arrow); "
                       "reused behind moving hulls, none for parked or turning units",
         },
-        "qc": {"min_delta_l": 28.0, "min_dev_frac": 0.30, "contrast_samples_min": 1,
-               "source": "measured: reference hull vs water dL 30.8-136.2 over 8 hulls; the 28 floor sits "
-                         "below the measured minimum"},
+        "qc": {"min_delta_l": 30.8, "min_dev_frac": 0.30, "contrast_samples_min": 1,
+               "source": "measured: reference hull vs water dL 30.8-136.2 over 8 hulls; the floor is the "
+                         "measured minimum itself (PR #25 had lowered it to 28). The footprint mask is the "
+                         "sprite's outline (0.84 L x 0.22 L) and the ring is the water just outside it."},
+        "ident_hero": {"max_span_deg": 12.0, "target_px_ref": 264.0,
+                       "source": "measured: the reference ident hull (265 px, v8c) sits inside a regional "
+                                 "shot that holds the waterway (span ~9-10 deg). PR #25 drew the same 264 px "
+                                 "on a 14.4 deg Horn-of-Africa pull-out, where the hull covered two countries; "
+                                 "outside 12 deg the unit goes back to its design size."},
     },
     "motion": {
         "rotate_to_tangent": True, "turn_bank_max_deg": 18.0,
@@ -709,7 +732,7 @@ ASSET = {
         "heading_p90_max_deg": 20.0,
         "single_unit": True,
         "scale_pct_fh": [1.8, 6.0],
-        "style_class": "stylized_3d",
+        "style_class": "photoreal_3d",
         "occlude_max_px": 0,
         "denominator_min": 1,
     },

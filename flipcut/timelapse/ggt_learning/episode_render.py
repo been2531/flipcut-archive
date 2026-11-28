@@ -553,6 +553,7 @@ class EpisodeRenderer:
         self.attack_mark_frames: list[dict] = []
         self.impact_records: list[dict] = []
         self.heading_records: list[dict] = []
+        self._flow_boxes: list[tuple[int, int, int, int]] = []
         self.number_needs: list[dict] = []
         self._num_t0: dict[str, float] = {}
         self.occlusion_worst = 0.0
@@ -775,11 +776,23 @@ class EpisodeRenderer:
         ova[:, :, 3] = (ova[:, :, 3].astype(np.float32) * self.band_a).astype(np.uint8)
         ov = Image.fromarray(ova, "RGBA")
         ov.alpha_composite(asset_ov)
-        for mark in ctx.get("flow_marks") or []:
+        drawn_text = [(int(r["bbox"][0]), int(r["bbox"][1]), int(r["bbox"][2]), int(r["bbox"][3]))
+                      for r in placed if r.get("bbox")]
+        for mark in self._flow_marks_to_draw(ctx.get("flow_marks") or [], drawn_text):
             # Flow arrows ride above the caption-band alpha: the reference keeps them at full
             # strength, and at 30 % a 10 px gold shaft turns into a grey smudge.
             self.attack.heading_arrow(ov, mark["x"], mark["y"], mark["angle_deg"], mark["length"],
                                       alpha=float(mark.get("alpha") or 0.9), outline=False)
+            # Only the arrows that reached the frame are recorded, so G-ASSET-FLOW and
+            # G-MARK-HEADING judge what the viewer sees.
+            self.heading_records.append({"t": round(float(t), 3), "width_px": mark["width"],
+                                         "len_px": round(float(mark["length"]), 1),
+                                         "hull_px": mark.get("hull_px"),
+                                         "asset": mark.get("asset"), "kind": "vessel"})
+            ex = mark["x"] + math.cos(math.radians(mark["angle_deg"])) * mark["length"]
+            ey = mark["y"] + math.sin(math.radians(mark["angle_deg"])) * mark["length"]
+            self._flow_boxes.append((int(min(mark["x"], ex)) - 10, int(min(mark["y"], ey)) - 10,
+                                     int(max(mark["x"], ex)) + 10, int(max(mark["y"], ey)) + 10))
         ov.alpha_composite(typ)
         K.draw_captions(ov, self.chunks[bi], max(0.0, t_local), self.f_cap)
         self._note_ident_visibility(t, drawn)
@@ -839,6 +852,82 @@ class EpisodeRenderer:
         except Exception:
             return 24.0
 
+    def _flow_marks_to_draw(self, marks: list[dict], text_boxes: list[tuple]) -> list[dict]:
+        """Keep only the gold arrows that fit the frame and cross no typography (§3.4).
+
+        The arrow is a flow cue, not a line on the map: when a place name, a count or the
+        beat's own title is in the way ("GULF of OMAN", "GALAXY LEADER"), the reference
+        simply does not draw it there. Deciding this after the labels are placed is what
+        makes the test possible at all.
+        """
+        out = []
+        for m in marks:
+            L = float(m.get("length") or 0.0)
+            rad = math.radians(float(m.get("angle_deg") or 0.0))
+            ux, uy = math.cos(rad), math.sin(rad)
+            x0, y0 = float(m["x"]), float(m["y"])
+            x1, y1 = x0 + ux * L, y0 + uy * L
+            hw = float(m.get("width") or 10.6) * 1.9
+            box = (min(x0, x1) - hw, min(y0, y1) - hw, max(x0, x1) + hw, max(y0, y1) + hw)
+            if box[0] < 4 or box[1] < 4 or box[2] > W - 4 or box[3] > H - 4:
+                continue
+            if any(box[0] < t[2] and t[0] < box[2] and box[1] < t[3] and t[1] < box[3]
+                   for t in text_boxes):
+                continue
+            out.append(m)
+        return out
+
+    def _hero_capped(self, px: float, span: float, design: float) -> float:
+        """Ident hero size only while the shot is tight enough to justify it.
+
+        A 264 px hull is 24.6 %W: the reference draws that inside a regional shot that
+        holds the waterway (v8c: the Red Sea fills the frame). On a 14 deg pull-out the
+        same px sits over the whole Horn of Africa, and the hull reads as a model boat
+        parked on two countries. Outside ``visibility.ident_hero.max_span_deg`` the unit
+        goes back to its design size, as the request allows.
+        """
+        hero = (self.asset.vis() or {}).get("ident_hero") or {}
+        max_span = float(hero.get("max_span_deg") or 12.0)
+        if float(span) <= max_span + 1e-6:
+            return float(px)
+        return float(min(float(px), float(design)))
+
+    def _sprite_axis(self, sprite: str):
+        """Measured hull axis of the sprite (cached), for the real heading error."""
+        return self._sprite_meta(sprite)[0]
+
+    def _sprite_style(self, sprite: str):
+        """Style class measured from the sprite itself (cached)."""
+        return self._sprite_meta(sprite)[1]
+
+    def _sprite_meta(self, sprite: str):
+        key = str(sprite)
+        cache = self.__dict__.setdefault("_axis_cache", {})
+        if key not in cache:
+            img = None
+            try:
+                name = key.split(":", 1)[1] if ":" in key else key
+                img = self.stage.bank.image(name)
+            except Exception:
+                img = self.stage.sprites.get(name if ':' in key else key)
+            cache[key] = (AP.sprite_axis_deg(img), AP.sprite_style(img, key))
+        return cache[key]
+
+    def _beat_hero_elsewhere(self, beat: dict, asset_id: str) -> bool:
+        """True when this beat titles another object (GALAXY LEADER), not this hull.
+
+        The gold vector and an ident-size hull belong to the beat's subject. In the
+        hijacking beat the container ship is map context behind the tanker and its name,
+        so it stays at design size and carries no arrow (§3.4).
+        """
+        for op in beat.get("ops") or []:
+            if op.get("op") != "ship" or op.get("asset") == asset_id:
+                continue
+            other = next((a for a in self.spec["assets"] if a["id"] == op.get("asset")), None)
+            if other and (other.get("proper_name") or "").strip():
+                return True
+        return False
+
     def _heading_arrow(self, ctx, x: float, y: float, angle_rad: float, hull_px: float,
                        aid: str, speed_px_s: float | None = None) -> None:
         """Gold movement arrow astern of a moving unit (GGT fleet grammar).
@@ -858,22 +947,24 @@ class EpisodeRenderer:
             return
         mul = float(cfg.get("length_hull_mul") or 1.6)
         gap = float(cfg.get("tail_gap_frac") or 0.10) * hull_px
-        length = min(max(float(cfg.get("len_px_min") or 199.0), hull_px * mul),
-                     float(cfg.get("len_frame_frac_max") or 0.30) * W)
+        # The reference's 199 px arrow belonged to a 199 px reference hull; a fixed floor
+        # put a 199 px shaft behind a 104 px canal hull, running up the isthmus (request
+        # §3.4). Length now follows the hull it belongs to, inside the measured band.
+        length = min(float(hull_px) * mul, float(cfg.get("len_frame_frac_max") or 0.30) * W)
+        length = max(length, float(cfg.get("len_px_abs_min") or 40.0))
+        length = min(length, float(cfg.get("len_frame_frac_max") or 0.30) * W)
         sx = x - math.cos(angle_rad) * (hull_px * 0.5 + gap + length)
         sy = y - math.sin(angle_rad) * (hull_px * 0.5 + gap + length)
         # Queued, not drawn here: the caption-band alpha would dim a flow cue that the
         # reference keeps at full strength, so frame() draws these on the un-dimmed pass.
         ctx.setdefault("flow_marks", []).append({"x": sx, "y": sy, "angle_deg": math.degrees(angle_rad),
                                                  "length": length,
-                                                 "alpha": float(cfg.get("alpha") or 0.9)})
-        hw = float(np.mean(cfg.get("shaft_width_px") if isinstance(cfg.get("shaft_width_px"), list)
-                           else [cfg.get("shaft_width_px") or 10.6]))
-        ex, ey = sx + math.cos(angle_rad) * length, sy + math.sin(angle_rad) * length
-        ctx["asset_boxes"].append((int(min(sx, ex)) - 10, int(min(sy, ey)) - 10,
-                                   int(max(sx, ex)) + 10, int(max(sy, ey)) + 10))
-        self.heading_records.append({"t": t, "width_px": hw, "len_px": round(float(length), 1),
-                                     "asset": aid, "kind": "vessel"})
+                                                 "alpha": float(cfg.get("alpha") or 0.9),
+                                                 "width": float(np.mean(cfg.get("shaft_width_px")
+                                                                        if isinstance(cfg.get("shaft_width_px"), list)
+                                                                        else [cfg.get("shaft_width_px") or 10.6])),
+                                                 "hull_px": round(float(hull_px), 1),
+                                                 "asset": aid})
 
     def _draw_carry_route(self, ctx: dict) -> None:
         """Keep a red route from an earlier beat faintly on the map (v8c carry-over).
@@ -1131,8 +1222,9 @@ def _draw_ship(self, ctx, asset_id: str, rt: dict, n: int):
     ctx["drawn"][asset_id] = (fr.xy[0], fr.xy[1])
     atype = self.asset.type_for(src.get("sprite", ""), src.get("keys"))
     design = float(src.get("design_px", 100.0))
-    size = self.asset.visible_len(atype, self.ident_zoom.size_px(t, design),
-                                 span_deg=self._span(t), frame_w=K.W)
+    span = self._span(t)
+    size = self.asset.visible_len(atype, self._hero_capped(self.ident_zoom.size_px(t, design), span, design),
+                                 span_deg=span, frame_w=K.W)
     want_callout = self.stage.has(ctx["bid"], "ident_tag") and src.get("proper_name")
     if want_callout:
         req = self.stage.callouts.request("ship", fr.xy[0], fr.xy[1], src["proper_name"],
@@ -1157,11 +1249,17 @@ def _draw_ship(self, ctx, asset_id: str, rt: dict, n: int):
     vrec = self.vessel.solve(asset_id, src.get("sprite", ""), glon, glat, t, size,
                              angle_deg=math.degrees(fr.angle), min_px=self.asset.screen_floor(atype))
     nose = self.asset.nose(atype)
-    self.asset.record(asset_id, atype, t, 0.0 if fr.cap > 0 else None, vrec["px"], mode=vrec["mode"],
-                      x=fr.xy[0], y=fr.xy[1], deg=math.degrees(fr.angle))
+    axis = self._sprite_axis(sprite_key)
+    nose_err = AP.axis_error_deg(axis[0], nose) if axis is not None else None
+    self.asset.record(asset_id, atype, t, nose_err, vrec["px"], mode=vrec["mode"],
+                      x=fr.xy[0], y=fr.xy[1], deg=math.degrees(fr.angle), sprite=sprite_key,
+                      span_deg=span, axis_px=axis, style_measured=self._sprite_style(sprite_key))
+    hero_elsewhere = self._beat_hero_elsewhere(ctx["beat"], asset_id)
     # Flow: a moving hull carries the reference's gold heading arrow astern of it, so the
     # eye is led along the route instead of having to find a static speck on the line.
-    if vrec["mode"] in ("geo", "readable"):
+    # It is queued, not drawn: frame() drops it when it would cross a place name or the
+    # beat's own title, and records only the arrows that reach the frame.
+    if vrec["mode"] in ("geo", "readable") and not hero_elsewhere:
         self._heading_arrow(ctx, fr.xy[0], fr.xy[1], fr.angle, vrec["px"], asset_id,
                             speed_px_s=fr.cap)
     if vrec["mode"] == "water_marker":
@@ -1208,12 +1306,18 @@ def op_ship(self, ctx, op):
         u = min(1.0, ctx["t_local"] / float(span))
         ang = math.radians(float(a0) + (float(a1) - float(a0)) * u)
     atype = self.asset.type_for(src.get("sprite", ""), src.get("keys"))
-    size = self.asset.visible_len(atype, size, span_deg=self._span(t), frame_w=K.W)
+    span = self._span(t)
+    size = self.asset.visible_len(atype, self._hero_capped(size, span, design), span_deg=span, frame_w=K.W)
     nose = self.asset.nose(atype)
     vrec = self.vessel.solve(op["asset"], src.get("sprite", ""), float(p[0]), float(p[1]), t, size,
                              angle_deg=math.degrees(ang), min_px=self.asset.screen_floor(atype))
-    self.asset.record(op["asset"], atype, t, 0.0 if op.get("turn") else None, vrec["px"], mode=vrec["mode"],
-                      x=x, y=y, deg=math.degrees(ang))
+    sprite_key = self.asset.single_sprite(atype, src.get("sprite", ""))
+    axis = self._sprite_axis(sprite_key)
+    self.asset.record(op["asset"], atype, t,
+                      AP.axis_error_deg(axis[0], nose) if axis is not None else None,
+                      vrec["px"], mode=vrec["mode"], x=x, y=y, deg=math.degrees(ang),
+                      sprite=sprite_key, span_deg=span, axis_px=axis,
+                      style_measured=self._sprite_style(sprite_key))
     wake_on = (MOD.wake_enabled(self.tokens, vrec["px"]) and vrec["mode"] == "geo"
                and vrec["px"] <= 240.0)
     boxes = K.paste_ship_with_wake(
@@ -1313,8 +1417,13 @@ def op_strikes(self, ctx, op):
                 self.stage.bank.paste(ctx["asset_ov"], sprite, pose.xy[0], pose.xy[1],
                                       canvas_px=int(length), alpha=alpha, lift_px=pose.lift_px)
                 ctx["box_around"](pose.xy[0], pose.xy[1], 50, 40)
-            self.asset.record(aid, atype, t, 0.0, length, mode="single",
-                              x=pose.xy[0], y=pose.xy[1], deg=math.degrees(pose.angle))
+            self.asset.record(aid, atype, t,
+                              AP.axis_error_deg(self._sprite_axis(sprite)[0], nose)
+                              if self._sprite_axis(sprite) is not None else None,
+                              length, mode="single",
+                              x=pose.xy[0], y=pose.xy[1], deg=math.degrees(pose.angle),
+                              sprite=sprite, span_deg=self._span(t), axis_px=self._sprite_axis(sprite),
+                              style_measured=self._sprite_style(sprite))
             # short burst from the nose toward the target — never a map-crossing vector
             tb = self.attack.tracer_burst(ctx["ov"], pose.xy[0], pose.xy[1] - pose.lift_px, ax_t, ay_t,
                                           typ, max(0.0, age), seed=i * 16 + k, alpha=alpha)
@@ -1361,8 +1470,12 @@ def op_unit(self, ctx, op):
     box = self.stage.tu95.composite(ctx["asset_ov"], im, pose, px, self.tokens, alpha=1.0, nose_deg=0.0,
                                     separate=self.asset.separate())
     ctx["asset_boxes"].append(box)
-    self.asset.record(op["asset"], atype, ctx["t"], 0.0 if op.get("angle") is not None else None, px,
-                      mode="unit", x=x, y=y, deg=math.degrees(ang))
+    self.asset.record(op["asset"], atype, ctx["t"],
+                      AP.axis_error_deg(self._sprite_axis(sprite)[0], nose)
+                      if self._sprite_axis(sprite) is not None else None, px,
+                      mode="unit", x=x, y=y, deg=math.degrees(ang),
+                      sprite=sprite, span_deg=self._span(ctx["t"]), axis_px=self._sprite_axis(sprite),
+                      style_measured=self._sprite_style(sprite))
     return ctx
 
 
@@ -1584,6 +1697,39 @@ def spec_for_qc(renderer: EpisodeRenderer, labels_by_beat: dict[str, list[dict]]
 
 # --------------------------------------------------------------------------- main
 
+QC_GATE_STEP_S = 0.2
+
+
+def _new_renderer(spec_path: Path, plates_dir: Path, work_dir: Path) -> EpisodeRenderer:
+    """A fresh renderer for one pass (plan, stage, water graph, plates)."""
+    spec = load_spec(spec_path)
+    timing = load_timing(spec, work_dir)
+    presets = json.loads((HERE / "geoglobetales_presets.json").read_text())
+    scene = staging_spec(spec, timing)
+    tokens = SS.load()
+    plan = CP.build_event_camera_plan(scene, presets)
+    iz = MOD.IdentZoom(tokens)
+    iz.opportunities(scene)
+    plan = iz.overlay(plan, scene)
+    stage = Stage(spec, scene, tokens, SEL.load(), Path(spec_path))
+    return EpisodeRenderer(spec, scene, timing, plan, Path(plates_dir), work_dir, stage, iz)
+
+
+def gate_replay(renderer: EpisodeRenderer, step_s: float = QC_GATE_STEP_S, log=print) -> int:
+    """Walk the episode at the canonical gate cadence, for the QC records only.
+
+    Both CLI paths (a rendered episode and ``--qc-only``) judge *these* records, so the
+    samples and the verdicts cannot disagree: the 30 fps pass writes the video, the same
+    0.2 s pass measures it. Every frame is drawn (state is time-based), only the encoded
+    output differs.
+    """
+    n = 0
+    for t in np.arange(0.0, renderer.duration, max(0.02, float(step_s))):
+        renderer.frame(float(t))
+        n += 1
+    log(f"[qc] gate replay {n} frames @ {step_s:g}s")
+    return n
+
 def render(spec_path: Path, out_mp4: Path, plates_dir: Path, work_dir: Path,
            dry_run: bool = False, from_s: float = 0.0, to_s: float = 0.0,
            preset: str = "veryfast", crf: int = 19, qc: bool = True, audit_fps: float = 0.0,
@@ -1667,6 +1813,20 @@ def render(spec_path: Path, out_mp4: Path, plates_dir: Path, work_dir: Path,
     audio = build_audio(spec, timing, work_dir, total)
     log(f"[4/6] audio {audio}")
 
+    if float(from_s) > 1e-6:
+        # A chunk that starts mid-episode replays a short run-in first, so label, wake and
+        # zoom state at from_s are the ones a single continuous pass would have (chunked
+        # renders concatenate without a label pop). Those frames are not encoded nor traced.
+        warm = min(2.0, float(from_s))
+        n_tr = len(renderer.stage.labels.traces)
+        n_rg = len(renderer.region_frames)
+        tw = float(from_s) - warm
+        while tw < float(from_s) - 1e-9:
+            renderer.frame(tw)
+            tw += 1.0 / FPS
+        del renderer.stage.labels.traces[n_tr:]
+        del renderer.region_frames[n_rg:]
+
     if audit_fps and audit_fps > 0:
         # QC audit: walk the timeline at this sample rate, draw every sampled frame, write no
         # video. Frame state (labels, wakes, zoom) is time-based, so the traces match the
@@ -1734,8 +1894,13 @@ def render(spec_path: Path, out_mp4: Path, plates_dir: Path, work_dir: Path,
         _dump(renderer)
         return {"spec": spec["id"], "duration_s": total, "camera_passed": cam_qc["passed"], "qc": "skipped"}
     _dump(renderer)
-    doc = qc_report(renderer, stem, audio, total, presets)
+    # The gate records come from a canonical replay on a fresh renderer, exactly as
+    # ``--qc-only`` builds them: the 30 fps pass above wrote the video, this pass measures it.
+    judge = _new_renderer(spec_path, Path(plates_dir), work_dir)
+    gate_replay(judge, QC_GATE_STEP_S, log=log)
+    doc = qc_report(judge, stem, audio, total, presets)
     doc["render_s"] = round(time.time() - t_start, 1)
+    doc["qc_pass"] = {"step_s": QC_GATE_STEP_S, "mode": "canonical_replay"}
     (stem.parent / f"{stem.name}.episode_qc.json").write_text(json.dumps(doc, indent=1))
     log(f"[6/6] done {out_mp4} · camera {'PASS' if doc['camera_passed'] else 'FAIL'} · "
         f"labels {'PASS' if doc['label_gates']['pass'] else 'FAIL'} · "
@@ -1747,30 +1912,19 @@ def render(spec_path: Path, out_mp4: Path, plates_dir: Path, work_dir: Path,
 
 
 def run_qc_only(spec_path: Path, out_mp4: Path, plates_dir: Path, work_dir: Path,
-                step_s: float = 0.2, log=print) -> dict:
-    """QC sidecars (camera/border/banding/text/asset/bot gates) without re-rendering frames."""
-    spec = load_spec(spec_path)
-    timing = load_timing(spec, work_dir)
+                step_s: float = QC_GATE_STEP_S, log=print) -> dict:
+    """QC sidecars (camera/border/banding/text/asset/bot gates) without writing a video."""
+    renderer = _new_renderer(spec_path, plates_dir, work_dir)
+    spec = renderer.spec
     presets = json.loads((HERE / "geoglobetales_presets.json").read_text())
-    scene = staging_spec(spec, timing)
-    tokens = SS.load()
-    plan = CP.build_event_camera_plan(scene, presets)
-    iz = MOD.IdentZoom(tokens)
-    iz.opportunities(scene)
-    plan = iz.overlay(plan, scene)
-    stage = Stage(spec, scene, tokens, SEL.load(), Path(spec_path))
-    renderer = EpisodeRenderer(spec, scene, timing, plan, Path(plates_dir), work_dir, stage, iz)
     out_mp4 = Path(out_mp4)
     stem = out_mp4.with_suffix("")
     audio = work_dir / "audio_mix.wav"
-    total = float(timing["beat_ends"][-1])
-    # Replay the episode at `step_s` to populate the per-frame records the gates measure
-    # (text dwell, tracer bands, hull position, asset heading). Frames are discarded.
-    n = 0
-    for t in np.arange(0.0, total, max(0.05, float(step_s))):
-        renderer.frame(float(t))
-        n += 1
-    log(f"[qc] replayed {n} frames at {step_s}s for the gate records")
+    total = float(renderer.duration)
+    # Replay the episode at the canonical gate cadence to populate the per-frame records the
+    # gates measure (text dwell, tracer bands, hull position, asset heading). Frames are
+    # discarded; the same replay is what a rendered episode uses (see gate_replay).
+    gate_replay(renderer, step_s, log=log)
     return qc_report(renderer, stem, audio, total, presets)
 
 
@@ -1789,6 +1943,10 @@ def main(argv=None) -> int:
                     help="re-run the QC sidecars (incl. bot-request gates) on an existing spec, no frames")
     ap.add_argument("--from-s", type=float, default=0.0)
     ap.add_argument("--to-s", type=float, default=0.0)
+    ap.add_argument("--preset", default="veryfast",
+                    help="x264 preset (default veryfast; what every earlier render used)")
+    ap.add_argument("--crf", type=int, default=19,
+                    help="x264 CRF (default 19)")
     ap.add_argument("--audit-fps", type=float, default=0.0,
                     help="QC audit only: draw the timeline at this sample rate, write no video")
     ap.add_argument("--dump", type=Path, default=None,

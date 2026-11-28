@@ -404,6 +404,9 @@ class LabelSmoother:
         self.drift_max = float(typ["anchor_drift_max_px"])
         self.number_drift = float(typ.get("number_drift_max_px") or self.drift_max)
         self.step_px = float(typ["drift_px_per_frame"])
+        # Above this anchor step (px/frame) the label is riding a moving camera: keep its
+        # offset steady instead of dodging, so the camera cannot drag it off its anchor.
+        self.freeze_px = float(typ.get("anchor_freeze_px") or 6.0)
         self.clamp_max = float(typ["clamp_max_px"])
         self.edge = float(typ["edge_margin_px"])
         self.line_px = float(typ["line_obstacle_px"])
@@ -522,6 +525,16 @@ class LabelSmoother:
                     num["req"]["pref_dy"] = y
                     break
 
+    def _anchor_step(self, tr, ax: float, ay: float) -> float:
+        """How far the anchor itself moved since this label was last drawn (px/frame).
+
+        A label that hops while the camera is whipping is being re-seated by the camera,
+        not by a collision (the same rule the anchor gate applies to its step cap).
+        """
+        if tr is None or not getattr(tr, "drawn", False):
+            return 0.0
+        return math.hypot(float(ax) - float(tr.last_asset[0]), float(ay) - float(tr.last_asset[1]))
+
     def place(self, tt: float, requests: list[dict],
               asset_boxes: list[tuple[int, int, int, int]],
               lines: list[list[tuple[float, float]]] | None = None,
@@ -534,6 +547,10 @@ class LabelSmoother:
         live: set[str] = set()
         out: list[dict] = []
         self._t_now = tt
+        moving = any(self._anchor_step(self.tracks.get(r["id"]), r["ax"], r["ay"]) > self.freeze_px
+                     for r in requests)
+        # Layout (a value steps off the place name it shares ground with) is always decided;
+        # `moving` only governs whether a placed label hops to a new dodge this frame.
         self._separate_numbers(requests)
         reserved = list(asset_boxes or [])
         label_boxes: list[tuple[int, int, int, int]] = []
@@ -576,8 +593,30 @@ class LabelSmoother:
             budget = self.number_drift if kind == "number" else self.drift_max
             if budget > self.drift_max + 1e-6:
                 offsets = _drift_offsets(budget)
+            frozen = self._anchor_step(tr, ax, ay) > self.freeze_px
             chosen = None
+            pinned = False
+            if frozen and tr.drawn:
+                # The camera is moving: if the old offset is still clear, the label rides its
+                # anchor instead of hopping to a new dodge every frame. That hop is what
+                # pushed RED SEA / SUEZ CANAL 54 px off their offset at t=5.7 and forced four
+                # mid-hop snaps. A label that is actually covered still dodges: the freeze is
+                # about camera drag, not about leaving a value under a hull.
+                off_now = (tr.offset[0], tr.offset[1])
+                box_now = self._bbox(spec, ax + off_now[0], ay + off_now[1])
+                clamp_now = self._band_fit(box_now)
+                if clamp_now is not None:
+                    cbox_now = (box_now[0] + int(round(clamp_now[0])), box_now[1] + int(round(clamp_now[1])),
+                                box_now[2] + int(round(clamp_now[0])), box_now[3] + int(round(clamp_now[1])))
+                    ink_now = self._ink(spec, ax + off_now[0] + clamp_now[0], ay + off_now[1] + clamp_now[1])
+                    occ_now = max(LL.occluded_frac(ink_now, obstacles),
+                                  LL.line_cover_frac(ink_now, lines, self.line_px))
+                    if occ_now <= 0.02:
+                        chosen = (off_now, clamp_now, cbox_now, occ_now)
+                        pinned = True
             for dx, dy in offsets:
+                if pinned:
+                    break
                 off = (tr.pref[0] + dx, tr.pref[1] + dy)
                 if abs(off[0] - tr.pref[0]) > budget + 1e-6:
                     continue
@@ -653,7 +692,7 @@ class LabelSmoother:
             box_now = self._bbox(spec, ax + tr.offset[0], ay + tr.offset[1])
             clamp = self._band_fit(box_now)
             snapped = False
-            if clamp is not None and kind == "number" and label_boxes:
+            if clamp is not None and kind == "number" and label_boxes and not pinned:
                 # The drawn position is the eased offset, which can still be mid-hop; a value
                 # must not cross a place name on its way to a clear spot (G-NUM-NOOVERLAP),
                 # so the hop finishes now when the eased box hits text the target clears.

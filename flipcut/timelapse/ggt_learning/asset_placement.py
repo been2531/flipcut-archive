@@ -16,8 +16,88 @@ import json
 import math
 from pathlib import Path
 
+import numpy as np
+
 HERE = Path(__file__).resolve().parent
 TABLE_PATH = HERE / "learned_asset_placement.json"
+
+
+def sprite_axis_deg(img) -> tuple[float, float] | None:
+    """Hull axis of one sprite, measured from its own alpha mask.
+
+    Returns (axis_deg, aspect) in image coordinates (x right, y down, +X = 0 deg,
+    clockwise positive), or None when the silhouette is too square for an axis to mean
+    anything (a helicopter seen from above, a round icon).
+
+    This replaces the hard-coded ``nose_error_deg = 0.0``: the gate now compares the axis
+    the sprite actually has with the ``native_heading_deg`` the table claims, so a new or
+    replaced PNG cannot pass the heading gate by being declared correct.
+    """
+    if img is None:
+        return None
+    a = np.asarray(img.convert("RGBA").getchannel("A"), dtype=np.uint8)
+    ys, xs = np.nonzero(a > 40)
+    if xs.size < 60:
+        return None
+    x = xs.astype(np.float64) - float(xs.mean())
+    y = ys.astype(np.float64) - float(ys.mean())
+    cxx, cyy, cxy = float((x * x).mean()), float((y * y).mean()), float((x * y).mean())
+    theta = 0.5 * math.atan2(2.0 * cxy, cxx - cyy)
+    lam1 = 0.5 * (cxx + cyy) + math.hypot(0.5 * (cxx - cyy), cxy)
+    lam2 = 0.5 * (cxx + cyy) - math.hypot(0.5 * (cxx - cyy), cxy)
+    aspect = math.sqrt(max(1e-9, lam1) / max(1e-9, lam2))
+    if aspect < 1.6:
+        return None
+    deg = math.degrees(theta)
+    # fold to (-90, 90]: the axis is undirected (bow vs stern is the table's job)
+    while deg > 90.0:
+        deg -= 180.0
+    while deg <= -90.0:
+        deg += 180.0
+    return (deg, round(aspect, 2))
+
+
+def axis_error_deg(measured_deg: float, declared_deg: float) -> float:
+    """Angle between the sprite's measured axis and the table's declared nose."""
+    d = (float(measured_deg) - float(declared_deg)) % 180.0
+    return abs(((d + 90.0) % 180.0) - 90.0)
+
+
+def sprite_style(img, name: str = "") -> str | None:
+    """Style class of one sprite, measured from its pixels (and its file name).
+
+    The old gate compared a JSON field with itself: ``asset_placement`` copies
+    ``style_class`` from the table and the gate read it back, so it passed while every
+    hull drawn was ``*_photoreal_3d.png``. Two measurements now decide it:
+
+    * a file named ``*photoreal*`` declares itself a rendered model;
+    * otherwise the sprite's own surface decides: a rendered hull carries many distinct
+      colours and a high edge density (container 112 colours / 0.237 edge, tanker
+      112 / 0.336), an illustrated icon is flat (dominant colour >= 45 % and < 60
+      colours: the fighter sprite 40 / 0.499), everything else is ``stylized_3d``.
+    """
+    base = str(name or "").split(":", 1)[-1].lower()
+    named_photoreal = "photoreal" in base
+    if img is None:
+        return "photoreal_3d" if named_photoreal else None
+    a = np.asarray(img.convert("RGBA"))
+    mask = a[:, :, 3] > 40
+    rgb = a[:, :, :3][mask]
+    if rgb.size == 0:
+        return "photoreal_3d" if named_photoreal else None
+    q = (rgb // 32).astype(np.uint8)
+    colors = len(np.unique(q.reshape(-1, 3), axis=0))
+    vals, counts = np.unique(q.reshape(-1, 3), axis=0, return_counts=True)
+    dominant = float(counts.max()) / max(1, len(rgb))
+    g = np.asarray(img.convert("L"), dtype=np.float32)
+    gx = np.abs(np.diff(g, axis=1))
+    gy = np.abs(np.diff(g, axis=0))
+    edge = float(np.mean(np.maximum(gx[:-1, :], gy[:, :-1]) > 18)) if g.shape[0] > 1 and g.shape[1] > 1 else 0.0
+    if named_photoreal or (colors >= 90 and edge >= 0.15):
+        return "photoreal_3d"
+    if colors < 60 and dominant >= 0.45:
+        return "flat_cartoon"
+    return "stylized_3d"
 
 
 def load_table(path: Path | None = None) -> dict:
@@ -179,11 +259,23 @@ class AssetPlacement:
     # ---- checks
     def record(self, aid: str, typ: str, t: float, nose_err_deg: float | None, px: float,
                mode: str = "single", x: float | None = None, y: float | None = None,
-               deg: float | None = None) -> None:
+               deg: float | None = None, sprite: str | None = None, span_deg: float | None = None,
+               axis_px: tuple[float, float] | None = None, style_measured: str | None = None) -> None:
         rec = {"id": aid, "type": typ, "t": round(float(t), 3),
                "nose_error_deg": None if nose_err_deg is None else round(float(nose_err_deg), 2),
                "px": round(float(px), 2), "mode": mode,
                "style_class": self.row(typ).get("style_class") or self.group["style_class"]}
+        if style_measured:
+            rec["style_measured"] = str(style_measured)
+        if sprite:
+            # Which PNG was actually drawn: G-ASSET-SINGLEUNIT checks this against the
+            # table's baked multi-unit packs instead of trusting a type name.
+            rec["sprite"] = str(sprite)
+        if span_deg is not None:
+            # Camera span at draw time: the scale band (G-ASSET-SCALE) is zoom-aware.
+            rec["span_deg"] = round(float(span_deg), 3)
+        if axis_px is not None:
+            rec["axis_deg"], rec["axis_aspect"] = round(float(axis_px[0]), 2), axis_px[1]
         if x is not None and y is not None:
             # Screen position of the drawn sprite: the visibility gates measure the rendered
             # frame at this point instead of re-deriving the camera transform.

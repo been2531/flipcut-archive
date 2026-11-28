@@ -81,6 +81,7 @@ def load(root: Path | None = None) -> dict:
             "anchor_drift_max_px": float(lab.get("anchor_drift_max_px") or 40.0),
             "number_drift_max_px": float(lab.get("number_drift_max_px") or 96.0),
             "drift_px_per_frame": float(lab.get("drift_px_per_frame") or 4.0),
+            "anchor_freeze_px": float(lab.get("anchor_freeze_px") or 6.0),
             "line_obstacle_px": float(lab.get("line_obstacle_px") or 10.0),
             "settle_pan_h_s": float(lab.get("settle_pan_h_s")
                                     or ((cam.get("pan_h_s_median_range") or [0.0, 0.1002])[-1])),

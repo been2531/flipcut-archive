@@ -69,6 +69,7 @@ label_visibility:                         # map-label rules (dwell, edge, drift,
   anchor_drift_max_px: 60                 # collision offsets may not drift further than this from the preferred offset (request proposed 40; 60 clears a hull beside a dot label)
   number_drift_max_px: 96                 # big display numbers float wider: a 2-line figure needs room off a missile cluster
   drift_px_per_frame: 4.0                 # eased hop speed cap @30fps (request G-LBL-ANCHOR)
+  anchor_freeze_px: 6.0                   # the label rides a moving camera above this px/frame (offset frozen, no dodge) – request §3.3
   line_obstacle_px: 10                    # route / measurement stroke + clearance treated as a label obstacle
   settle_pan_h_s: 0.1002                  # reveal waits while the camera pans faster than presets camera_presets.pan_h_s_median_range[1]
   max_speed_px_s: 406.08                  # presets camera_policy.qc_bounds.pan_h_s_p90_upper_bound 0.376 x 1080 (request G-LBL-SPEED)

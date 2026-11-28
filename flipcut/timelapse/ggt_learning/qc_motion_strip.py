@@ -212,6 +212,57 @@ def analyze_captions(bgr: np.ndarray) -> dict:
     if not sig_bands:
         return {"present": False, "ink_px": ink_px}
 
+    # Captions are centred on one line. Map/asset ink that happens to sit in the band (a
+    # hull's container stacks, a route dash) is not a second caption line: at red_sea
+    # t=31.57 s a ship at the right edge counted as a 122 px "crossfade overlap". Bands are
+    # therefore re-measured inside the caption line's own horizontal window first.
+    primary = max(sig_bands, key=lambda b: b[2])
+    col_ink0 = np.sum(clean[primary[0] : primary[1] + 1] > 0, axis=0) > 0
+    cols0 = np.where(col_ink0)[0]
+    win = (0, clean.shape[1] - 1)
+    if cols0.size:
+        runs0, a0 = [], int(cols0[0])
+        for c0, c1 in zip(cols0[:-1], cols0[1:]):
+            if c1 - c0 > 1:
+                runs0.append((a0, int(c0)))
+                a0 = int(c1)
+        runs0.append((a0, int(cols0[-1])))
+        cx0 = ANALYZE_W / 2.0
+        k0 = min(range(len(runs0)), key=lambda i: 0 if runs0[i][0] <= cx0 <= runs0[i][1]
+                 else min(abs(runs0[i][0] - cx0), abs(runs0[i][1] - cx0)))
+        gap_max0 = 56.0 / SCALE_TO_1080
+        lo0 = hi0 = k0
+        while lo0 > 0 and runs0[lo0][0] - runs0[lo0 - 1][1] <= gap_max0:
+            lo0 -= 1
+        while hi0 < len(runs0) - 1 and runs0[hi0 + 1][0] - runs0[hi0][1] <= gap_max0:
+            hi0 += 1
+        win = (runs0[lo0][0], runs0[hi0][1])
+    win_pad = int(round(24.0 / SCALE_TO_1080))
+    inside = np.zeros_like(clean)
+    inside[:, max(0, win[0] - win_pad): min(clean.shape[1], win[1] + win_pad + 1)] = 1
+    clean = clean * inside
+    row_ink = np.sum(clean > 0, axis=1)
+    active_rows = np.where(row_ink >= 5)[0]
+    bands = []
+    if active_rows.size:
+        b_start = int(active_rows[0])
+        prev = int(active_rows[0])
+        for r in active_rows[1:]:
+            r = int(r)
+            if r - prev <= 3:
+                prev = r
+            else:
+                bands.append((b_start, prev))
+                b_start, prev = r, r
+        bands.append((b_start, prev))
+    sig_bands = []
+    for r0, r1 in bands:
+        b_ink = int(np.sum(row_ink[r0 : r1 + 1]))
+        if (r1 - r0 + 1) >= 8 and b_ink >= 45:
+            sig_bands.append((r0, r1, b_ink))
+    if not sig_bands:
+        return {"present": False, "ink_px": ink_px}
+
     # Baseline (t177u fix): cap-top medians jumped when a chunk was lowercase-only (x-height
     # tops ~10px lower) -> false "YJ". Captions are drawn on a fixed baseline (anchor 'ms'), so
     # measure the baseline: in the primary (densest) band, the last row whose ink is still

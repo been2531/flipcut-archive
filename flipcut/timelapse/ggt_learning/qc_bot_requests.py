@@ -164,16 +164,30 @@ class BotRequestQC:
         tbl = vw.t if vw else {}
 
         terrain_bad = [c for c in checks if c.get("on_land_center")]
+        # Footprint share counts for hulls. A water marker is a symbol pinned to a canal
+        # centreline inside land by design (learned placement), so its footprint is
+        # meaningless; it is reported separately and held to the marker px band instead.
+        hull_modes = ("geo", "readable", "clamped", "single", "unit")
+        fp_tol = float((tbl.get("placement") or {}).get("readable_max_land_frac") or 0.6)
+        fp_bad = [c for c in checks if c.get("mode") in hull_modes
+                  and float(c.get("footprint_land_frac") or 0.0) > fp_tol + 1e-9]
         if not checks:
             self.res["G-ASSET-TERRAIN"] = _gate("FAIL", {"samples": 0}, "no vessel frame (vacuous)", 0)
         else:
-            fp = [c.get("footprint_land_frac", 0.0) for c in checks]
+            fp = [float(c.get("footprint_land_frac") or 0.0) for c in checks]
+            fp_hulls = [float(c.get("footprint_land_frac") or 0.0) for c in checks
+                        if c.get("mode") in hull_modes]
             self.res["G-ASSET-TERRAIN"] = _gate(
-                "PASS" if not terrain_bad else "FAIL",
+                "PASS" if not terrain_bad and not fp_bad else "FAIL",
                 {"samples": len(checks), "center_on_land": len(terrain_bad),
                  "frac": round(len(terrain_bad) / len(checks), 4),
                  "footprint_land_p90": _p(fp, 90), "footprint_land_max": max(fp) if fp else None,
-                 "worst": [{"id": c["id"], "t": c["t"], "lon": c["lon"], "lat": c["lat"]} for c in terrain_bad[:4]]},
+                 "hull_frames": len(fp_hulls),
+                 "hull_footprint_p90": _p(fp_hulls, 90), "hull_footprint_max": max(fp_hulls) if fp_hulls else None,
+                 "footprint_limit": fp_tol, "over_footprint": len(fp_bad),
+                 "worst": [{"id": c["id"], "t": c["t"], "lon": c["lon"], "lat": c["lat"],
+                            "mode": c["mode"], "footprint": c.get("footprint_land_frac")}
+                           for c in (terrain_bad + fp_bad)[:4]]},
                 "", len(checks))
 
         tol = float((tbl.get("route_snap") or {}).get("max_land_km") or 2.0)
@@ -455,36 +469,77 @@ class BotRequestQC:
              "limit": lim}, "", len(errs))
 
         unresolved = [r for r in recs if r.get("type") == "unknown"]
+        # A baked multi-unit pack is what the request document forbade: it is not the type,
+        # it is a picture of several. The record now carries the PNG that was drawn, so the
+        # gate checks the file itself instead of trusting type != "unknown".
+        packs_of = {t: set((row or {}).get("baked_pack_keys") or [])
+                    for t, row in (tbl.get("types") or {}).items()}
+        packed = []
+        for r in recs:
+            name = str(r.get("sprite") or "")
+            base = name.split(":", 1)[1] if ":" in name else name
+            if base and base in packs_of.get(r.get("type"), set()):
+                packed.append({"id": r["id"], "type": r["type"], "sprite": base, "t": r["t"]})
         self.res["G-ASSET-SINGLEUNIT"] = _gate(
-            "PASS" if recs and not unresolved else ("FAIL" if not recs else "FAIL"),
-            {"units": len(recs), "unresolved": len(unresolved)}, "", len(recs))
+            "PASS" if recs and not unresolved and not packed else ("FAIL" if not recs else "FAIL"),
+            {"units": len(recs), "unresolved": len(unresolved), "baked_pack_drawn": len(packed),
+             "sprites": sorted({str(r.get("sprite") or "?").split(":")[-1] for r in recs}),
+             "worst": packed[:4]}, "", len(recs))
 
         dlo, dhi = (tbl.get("qc") or {}).get("scale_pct_fh", [1.8, 6.0])
         types = (tbl.get("types") or {})
+        zoom = (tbl.get("visibility") or {}).get("zoom") or {}
+        tight = float(zoom.get("tight_span_deg") or 9.0)
+        wide = float(zoom.get("wide_span_deg") or 45.0)
+        bonus = float(zoom.get("wide_bonus") or 0.0)
+
+        def band_mul(span) -> float:
+            """Zoom rule: the reference band applies at the tight end and widens with span.
+
+            GGT keeps a near-constant hull px while the geographic span grows, so the legal
+            size band widens by the same learned bonus the readability floor uses. Both ends
+            move together, which is what makes the gate a band instead of a ceiling.
+            """
+            if span is None or wide <= tight:
+                return 1.0
+            w = max(0.0, min(1.0, (float(span) - tight) / (wide - tight)))
+            return 1.0 + bonus * w
+
         scaled = [r for r in recs if r.get("mode") in ("single", "unit", "geo", "clamped", "readable")]
         bad = []
         for r in scaled:
             lo, hi = (types.get(r.get("type")) or {}).get("scale_pct_fh") or [dlo, dhi]
-            # Ceiling only: the readable floor (G-ASSET-VISIBLE) may sit above a band whose lower
-            # end came from a reference frame where the unit happened to be a speck.
-            floor_px = ap.screen_floor(r.get("type"), W) if ap is not None else 0.0
-            lo_px = min(float(lo) * H / 100.0, floor_px)
-            if not (lo_px - 1 <= r["px"] <= float(hi) * H / 100.0 + 1):
-                bad.append(r)
-        lo, hi = dlo, dhi
+            mul = band_mul(r.get("span_deg"))
+            lo_px, hi_px = float(lo) * H / 100.0 * mul, float(hi) * H / 100.0 * mul
+            if not (lo_px - 1.0 <= r["px"] <= hi_px + 1.0):
+                bad.append({"id": r["id"], "type": r["type"], "px": r["px"],
+                            "band_px": [round(lo_px, 1), round(hi_px, 1)],
+                            "span_deg": r.get("span_deg"), "t": r["t"]})
         self.res["G-ASSET-SCALE"] = _gate("PASS" if scaled and not bad else ("FAIL" if not scaled else "FAIL"),
                                           {"units": len(scaled), "out_of_band": len(bad),
-                                           "band_px": [round(lo * H / 100, 1), round(hi * H / 100, 1)],
+                                           "band_px_1080": [round(dlo * H / 100, 1), round(dhi * H / 100, 1)],
+                                           "zoom_rule": {"tight_span_deg": tight, "wide_span_deg": wide,
+                                                         "wide_bonus": bonus},
                                            "exempt_water_marker": len(recs) - len(scaled),
-                                           "worst": [{"id": r["id"], "type": r["type"], "px": r["px"]} for r in bad[:5]]}, "",
-                                          len(scaled))
+                                           "worst": bad[:5]}, "", len(scaled))
 
-        want = (tbl.get("qc") or {}).get("style_class") or "stylized_3d"
-        styles = sorted({r.get("style_class") for r in recs})
-        self.res["G-ASSET-STYLE"] = _gate("PASS" if recs and styles == [want] else ("FAIL" if not recs else "WARN"),
-                                          {"units": len(recs), "classes": styles, "look": ap.look if ap else None,
-                                           "forbidden": (tbl.get("looks", {}).get(ap.look if ap else "", {}) or {})
-                                           .get("forbidden_classes")}, "", len(recs))
+        want = (tbl.get("qc") or {}).get("style_class") or "photoreal_3d"
+        allowed = ((tbl.get("looks") or {}).get(ap.look if ap else "", {}) or {}).get("allowed_classes") or []
+        forbidden = ((tbl.get("looks") or {}).get(ap.look if ap else "", {}) or {}).get("forbidden_classes") or []
+        measured = {}
+        for r in recs:
+            cls = r.get("style_measured") or r.get("style_class")
+            measured.setdefault(str(cls), 0)
+            measured[str(cls)] += 1
+        banned = sorted({c for c in measured if c in forbidden})
+        off_look = sorted({c for c in measured if allowed and c not in allowed})
+        self.res["G-ASSET-STYLE"] = _gate(
+            "FAIL" if banned or off_look or not recs else "PASS",
+            {"units": len(recs), "measured_classes": measured, "look_class": want,
+             "allowed": allowed, "forbidden": forbidden,
+             "banned_seen": banned, "outside_look": off_look,
+             "measured_from": "sprite alpha-mask colour count + edge density (asset_placement.sprite_style_deg)"},
+            "a sprite outside the look's allowed style classes" if (banned or off_look) else "", len(recs))
 
         occ = float(getattr(self.r, "occlusion_worst", 0.0) or 0.0)
         self.res["G-ASSET-OCCLUDE"] = _gate("PASS" if occ <= 0.02 else "FAIL",
@@ -533,17 +588,27 @@ class BotRequestQC:
         """G-ASSET-CONTRAST — the drawn unit separates from the water around it.
 
         Measured on the rendered frame at the recorded screen position: the luma of the
-        hull footprint against the water ring around it. Threshold from the reference
-        hulls (dL 30.8-136.2), so the gate guards the halo/rim work, not the map palette.
+        hull footprint against the water ring around it. Threshold is the measured
+        reference minimum (dL 30.8), so the gate guards the halo/rim work, not the map
+        palette. Sample times are fixed by the episode timeline (12 buckets over the drawn
+        span), not by record order, so a 30 fps render and a QC replay pick the same frames.
         """
         q = vis.get("qc") or {}
-        min_dl = float(q.get("min_delta_l") or 28.0)
+        min_dl = float(q.get("min_delta_l") or 30.8)
         min_dev = float(q.get("min_dev_frac") or 0.30)
-        priced = [r for r in recs if r.get("x") is not None and float(r.get("px") or 0) >= 20.0]
+        priced = sorted((r for r in recs if r.get("x") is not None and float(r.get("px") or 0) >= 20.0),
+                        key=lambda r: float(r["t"]))
         if self.frame_fn is None or not priced:
             self.res["G-ASSET-CONTRAST"] = _gate("FAIL", {"samples": 0}, "no sampled unit frame", 0)
             return
-        picks = priced[:: max(1, len(priced) // 12)][:12]
+        t_lo, t_hi = float(priced[0]["t"]), float(priced[-1]["t"])
+        picks: list[dict] = []
+        span = max(1e-6, t_hi - t_lo)
+        for k in range(12):
+            target = t_lo + span * (k + 0.5) / 12.0
+            best = min(priced, key=lambda r: abs(float(r["t"]) - target))
+            if best not in picks:
+                picks.append(best)
         rows = []
         for r in picks:
             t = float(r["t"])
@@ -592,7 +657,21 @@ class BotRequestQC:
         lo, hi = 8.0, 16.0
         max_len = float(cfg.get("len_frame_frac_max") or 0.30) * W
         cap = int(cfg.get("max_per_frame") or 2)
-        bad = [h for h in heads if not (lo <= float(h["width_px"]) <= hi and float(h["len_px"]) <= max_len + 1)]
+        mul = float(cfg.get("length_hull_mul") or 1.6)
+        abs_min = float(cfg.get("len_px_abs_min") or 40.0)
+        # Length follows the hull it belongs to (request §3.4): the reference's 199 px arrow
+        # belongs to a 199 px reference hull, so the band is relative to the recorded hull.
+        bad = []
+        for h in heads:
+            L, hull = float(h["len_px"]), h.get("hull_px")
+            if not (lo <= float(h["width_px"]) <= hi and L <= max_len + 1):
+                bad.append(h)
+                continue
+            if L < abs_min - 0.5:
+                bad.append(h)
+                continue
+            if hull and not (0.7 * float(hull) <= L <= mul * float(hull) + 1.0):
+                bad.append(h)
         per: dict[float, int] = {}
         for h in heads:
             per[round(float(h["t"]), 2)] = per.get(round(float(h["t"]), 2), 0) + 1
@@ -601,7 +680,10 @@ class BotRequestQC:
             "PASS" if not bad and not over else "FAIL",
             {"arrows": len(heads), "frames": len(per), "out_of_band": len(bad), "over_cap": len(over),
              "width_px": [lo, hi], "len_px_max": round(max_len, 1), "cap": cap,
-             "len_p50": _p([h["len_px"] for h in heads], 50)}, "", len(heads))
+             "len_hull_mul": mul, "len_px_abs_min": abs_min,
+             "len_p50": _p([h["len_px"] for h in heads], 50),
+             "worst": [{"t": h["t"], "len": h["len_px"], "hull": h.get("hull_px")} for h in bad[:4]]},
+            "", len(heads))
 
     # ---------------------------------------------------------------- 5 extras
     def _extras(self) -> None:
@@ -665,14 +747,14 @@ def _unit_contrast(rgb: np.ndarray, x: float, y: float, length_px: float,
                    deg: float | None = None) -> dict | None:
     """Hull luma vs the water ring around it, measured on one rendered frame.
 
-    The footprint is a rectangle along the hull's recorded heading (0.9 x length by 0.30 x
-    length), so a long thin hull fills most of its own mask instead of a third of a square.
-    The ring is the water band just outside it.
+    The footprint follows the sprite's real outline (0.84 L x 0.22 L along the recorded
+    heading) rather than a square: a hull fills its own mask, so ``dev_frac`` measures the
+    drawn hull and not the water the square included. The ring is the band just outside it.
     """
     L = float(length_px)
     half = max(5.0, 0.5 * L * 1.05)
     xi, yi = int(round(x)), int(round(y))
-    r_out = int(round(half * 1.9))
+    r_out = int(round(half * 2.2))
     if not (r_out <= xi < W - r_out and r_out <= yi < H - r_out):
         return None
     yy, xx = np.mgrid[-r_out:r_out + 1, -r_out:r_out + 1].astype(np.float32)
@@ -682,8 +764,8 @@ def _unit_contrast(rgb: np.ndarray, x: float, y: float, length_px: float,
     c, s = math.cos(rad), math.sin(rad)
     u = xx * c + yy * s
     v = -xx * s + yy * c
-    inside = (np.abs(u) <= 0.45 * L) & (np.abs(v) <= 0.15 * L)
-    ring = (np.abs(u) <= 0.75 * L) & (np.abs(v) <= 0.42 * L) & ~((np.abs(u) <= 0.5 * L) & (np.abs(v) <= 0.2 * L))
+    inside = (np.abs(u) <= 0.42 * L) & (np.abs(v) <= 0.11 * L)
+    ring = (np.abs(u) <= 0.95 * L) & (np.abs(v) <= 0.45 * L) & ~((np.abs(u) <= 0.55 * L) & (np.abs(v) <= 0.26 * L))
     if ring.sum() < 60 or inside.sum() < 30:
         return None
     water = float(np.median(Lp[ring]))
