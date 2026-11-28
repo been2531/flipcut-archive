@@ -216,3 +216,264 @@ def text_size(text: str, font) -> tuple[int, int]:
     except Exception:
         dummy_w = max(8, int(len(text) * 18))
         return dummy_w, 28
+
+
+def expand_box(box: tuple[int, int, int, int] | list, pad: float) -> tuple[float, float, float, float]:
+    """Grow a box by ``pad`` px on every side (route halo / arrow clearance)."""
+    p = float(pad)
+    return (float(box[0]) - p, float(box[1]) - p, float(box[2]) + p, float(box[3]) + p)
+
+
+def _seg_inside_t(ax: float, ay: float, bx: float, by: float,
+                  box: tuple[float, float, float, float]) -> tuple[float, float] | None:
+    """Parameter interval of segment a-b inside ``box``, or None if they miss."""
+    x0, y0, x1, y1 = box
+    dx, dy = bx - ax, by - ay
+    t0, t1 = 0.0, 1.0
+    for p, q in ((-dx, ax - x0), (dx, x1 - ax), (-dy, ay - y0), (dy, y1 - ay)):
+        if abs(p) < 1e-12:
+            if q < 0:
+                return None
+            continue
+        r = q / p
+        if p < 0:
+            t0 = max(t0, r)
+        else:
+            t1 = min(t1, r)
+        if t0 > t1:
+            return None
+    if t1 - t0 <= 1e-9:
+        return None
+    return (t0, t1)
+
+
+def _merge_intervals(ivs: list[tuple[float, float]]) -> list[tuple[float, float]]:
+    if not ivs:
+        return []
+    ivs = sorted(ivs)
+    out = [ivs[0]]
+    for a, b in ivs[1:]:
+        if a <= out[-1][1] + 1e-9:
+            out[-1] = (out[-1][0], max(out[-1][1], b))
+        else:
+            out.append((a, b))
+    return out
+
+
+def _complement_unit(ivs: list[tuple[float, float]]) -> list[tuple[float, float]]:
+    """[0, 1] minus merged sub-intervals."""
+    merged = _merge_intervals([(max(0.0, a), min(1.0, b)) for a, b in ivs if b > a])
+    out, cur = [], 0.0
+    for a, b in merged:
+        if a - cur > 1e-9:
+            out.append((cur, a))
+        cur = max(cur, b)
+    if 1.0 - cur > 1e-9:
+        out.append((cur, 1.0))
+    return out
+
+
+def _seg_outside_all(ax: float, ay: float, bx: float, by: float,
+                     boxes: list[tuple[float, float, float, float]]) -> list[tuple[float, float]]:
+    inside = []
+    for box in boxes:
+        iv = _seg_inside_t(ax, ay, bx, by, box)
+        if iv is not None:
+            inside.append(iv)
+    return _complement_unit(inside) if inside else [(0.0, 1.0)]
+
+
+def gap_polyline(pts: list, boxes: list, pad: float = 0.0) -> list[list[tuple[float, float]]]:
+    """Split a polyline so it does not run through any typography box + pad.
+
+    Used both to paint routes with an under-label knockout and to recompute
+    ``line_cover_frac`` against what is actually drawn. Generic: any polyline,
+    any axis-aligned ink boxes, pad from the typography ``line_obstacle_px`` token.
+    """
+    if not pts or len(pts) < 2:
+        return []
+    if not boxes:
+        return [[(float(p[0]), float(p[1])) for p in pts]]
+    expanded = [expand_box(b, pad) for b in boxes]
+    out: list[list[tuple[float, float]]] = []
+    current: list[tuple[float, float]] = []
+
+    def _flush():
+        nonlocal current
+        if len(current) >= 2:
+            out.append(current)
+        current = []
+
+    def _join(p0: tuple[float, float], p1: tuple[float, float]) -> None:
+        nonlocal current
+        if math.hypot(p1[0] - p0[0], p1[1] - p0[1]) < 1e-6:
+            return
+        if current and math.hypot(current[-1][0] - p0[0], current[-1][1] - p0[1]) < 1e-6:
+            current.append(p1)
+        else:
+            _flush()
+            current = [p0, p1]
+
+    for i in range(len(pts) - 1):
+        ax, ay = float(pts[i][0]), float(pts[i][1])
+        bx, by = float(pts[i + 1][0]), float(pts[i + 1][1])
+        for t0, t1 in _seg_outside_all(ax, ay, bx, by, expanded):
+            p0 = (ax + (bx - ax) * t0, ay + (by - ay) * t0)
+            p1 = (ax + (bx - ax) * t1, ay + (by - ay) * t1)
+            _join(p0, p1)
+    _flush()
+    return out
+
+
+def gap_line_entries(entries: list | None, boxes: list, pad: float = 0.0) -> list:
+    """Apply ``gap_polyline`` to the ``lines`` list used by ``line_cover_frac``.
+
+    Only entries tagged ``gap=True`` (drawn routes / carry-overs) are split;
+    measurement ticks stay intact so occ still matches what is painted on the map.
+    """
+    if not entries:
+        return []
+    out = []
+    for entry in entries:
+        if not isinstance(entry, dict) or not entry.get("gap"):
+            out.append(entry)
+            continue
+        pts = entry.get("pts") or []
+        pieces = gap_polyline(pts, boxes, pad=pad)
+        if not pieces:
+            continue
+        for piece in pieces:
+            rec = dict(entry)
+            rec["pts"] = piece
+            out.append(rec)
+    return out
+
+
+def point_box_distance(x: float, y: float, box: tuple) -> float:
+    """Distance from a point to an axis-aligned box (0 if inside)."""
+    x0, y0, x1, y1 = box
+    dx = max(x0 - x, 0.0, x - x1)
+    dy = max(y0 - y, 0.0, y - y1)
+    return math.hypot(dx, dy)
+
+
+def seg_box_distance(x0: float, y0: float, x1: float, y1: float, box: tuple) -> float:
+    """Minimum distance from a segment to an axis-aligned box (0 if they overlap)."""
+    if _seg_inside_t(x0, y0, x1, y1, (float(box[0]), float(box[1]), float(box[2]), float(box[3]))) is not None:
+        return 0.0
+    # Endpoints vs box, plus closest point on each box edge vs the segment.
+    best = min(point_box_distance(x0, y0, box), point_box_distance(x1, y1, box))
+    edges = [
+        (box[0], box[1], box[2], box[1]),
+        (box[2], box[1], box[2], box[3]),
+        (box[2], box[3], box[0], box[3]),
+        (box[0], box[3], box[0], box[1]),
+    ]
+    for ax, ay, bx, by in edges:
+        best = min(best, _seg_seg_distance(x0, y0, x1, y1, ax, ay, bx, by))
+    return best
+
+
+def _seg_seg_distance(ax: float, ay: float, bx: float, by: float,
+                      cx: float, cy: float, dx: float, dy: float) -> float:
+    """Minimum distance between two finite segments."""
+    # Closest points on two segments (Ericson).
+    abx, aby = bx - ax, by - ay
+    cdx, cdy = dx - cx, dy - cy
+    acx, acy = ax - cx, ay - cy
+    a = abx * abx + aby * aby
+    e = cdx * cdx + cdy * cdy
+    f = cdx * acx + cdy * acy
+    if a <= 1e-12 and e <= 1e-12:
+        return math.hypot(ax - cx, ay - cy)
+    if a <= 1e-12:
+        s, t = 0.0, max(0.0, min(1.0, f / e))
+    else:
+        c = abx * acx + aby * acy
+        if e <= 1e-12:
+            t, s = 0.0, max(0.0, min(1.0, -c / a))
+        else:
+            b = abx * cdx + aby * cdy
+            denom = a * e - b * b
+            s = 0.0 if denom <= 1e-12 else max(0.0, min(1.0, (b * f - c * e) / denom))
+            t = (b * s + f) / e
+            if t < 0.0:
+                t = 0.0
+                s = max(0.0, min(1.0, -c / a))
+            elif t > 1.0:
+                t = 1.0
+                s = max(0.0, min(1.0, (b - c) / a))
+    px, py = ax + s * abx, ay + s * aby
+    qx, qy = cx + t * cdx, cy + t * cdy
+    return math.hypot(px - qx, py - qy)
+
+
+def arrow_clears_boxes(x0: float, y0: float, x1: float, y1: float,
+                       width: float, boxes: list, clear_px: float) -> bool:
+    """True when the shaft (capsule of radius width/2 + clear_px) misses every box."""
+    radius = max(0.0, float(width) * 0.5 + float(clear_px))
+    for box in boxes:
+        if seg_box_distance(x0, y0, x1, y1, box) <= radius + 1e-6:
+            return False
+    return True
+
+
+def resolve_heading_arrow(mark: dict, boxes: list, clear_px: float,
+                          abs_min: float, frame_w: float = 1080.0,
+                          frame_h: float = 1920.0, margin: float = 4.0) -> dict | None:
+    """Shift / shorten / hide a gold flow arrow so it does not cover typography.
+
+    Tries the original length, then shorter shafts down to ``abs_min`` (the learned
+    flow floor), then a small perpendicular shift of the tail at the shortest legal
+    length, then hides. Returns a (possibly shortened/shifted) mark, or None.
+    """
+    L0 = float(mark.get("length") or 0.0)
+    if L0 <= 0:
+        return None
+    rad = math.radians(float(mark.get("angle_deg") or 0.0))
+    ux, uy = math.cos(rad), math.sin(rad)
+    px, py = -uy, ux
+    x0, y0 = float(mark["x"]), float(mark["y"])  # tail, away from the hull
+    hx, hy = x0 + ux * L0, y0 + uy * L0          # head, at the stern
+    width = float(mark.get("width") or 10.6)
+
+    def _tail(length, sx=0.0, sy=0.0) -> tuple[float, float, float]:
+        # Retract the tail toward the (possibly shifted) head; the arrow still points at the hull.
+        head_x, head_y = hx + sx, hy + sy
+        return head_x - ux * length, head_y - uy * length, length
+
+    def _ok(x, y, length) -> bool:
+        x1, y1 = x + ux * length, y + uy * length
+        box = (min(x, x1) - 2, min(y, y1) - 2, max(x, x1) + 2, max(y, y1) + 2)
+        if box[0] < margin or box[1] < margin or box[2] > frame_w - margin or box[3] > frame_h - margin:
+            return False
+        return arrow_clears_boxes(x, y, x1, y1, width, boxes, clear_px)
+
+    lengths = [L0]
+    # A few intermediate lengths, then the learned floor (never below it).
+    for frac in (0.85, 0.70, 0.55):
+        L = max(float(abs_min), L0 * frac)
+        if L + 0.5 < lengths[-1]:
+            lengths.append(L)
+    if float(abs_min) + 0.5 < lengths[-1]:
+        lengths.append(float(abs_min))
+
+    for L in lengths:
+        tx, ty, _ = _tail(L)
+        if _ok(tx, ty, L):
+            out = dict(mark)
+            out["x"], out["y"], out["length"] = tx, ty, L
+            return out
+
+    # Lateral shift of the whole shaft at the shortest legal length, same heading.
+    L = min(L0, max(float(abs_min), lengths[-1]))
+    for sign in (1.0, -1.0):
+        for mul in (1.0, 2.0):
+            dx, dy = px * float(clear_px) * mul * sign, py * float(clear_px) * mul * sign
+            tx, ty, _ = _tail(L, dx, dy)
+            if _ok(tx, ty, L):
+                out = dict(mark)
+                out["x"], out["y"], out["length"] = tx, ty, L
+                return out
+    return None
+

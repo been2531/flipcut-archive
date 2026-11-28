@@ -63,6 +63,58 @@ def axis_error_deg(measured_deg: float, declared_deg: float) -> float:
     return abs(((d + 90.0) % 180.0) - 90.0)
 
 
+def wrap_signed_deg(deg: float) -> float:
+    """Wrap to (-180, 180]."""
+    d = (float(deg) + 180.0) % 360.0 - 180.0
+    return 180.0 if d == -180.0 else d
+
+
+def drawn_nose_deg(native_heading_deg: float, pil_rotate_deg: float) -> float:
+    """Screen-space nose after a PIL ``Image.rotate``.
+
+    ``native_heading_deg`` is the sprite's nose in image space (+X = 0, clockwise
+    positive, same convention as ``sprite_axis_deg``). PIL's rotate is CCW, so the
+    drawn nose is ``native - pil_rotate``.
+    """
+    return wrap_signed_deg(float(native_heading_deg) - float(pil_rotate_deg))
+
+
+def path_tangent_deg(x0: float, y0: float, x1: float, y1: float,
+                     min_px: float = 1.0) -> float | None:
+    """Screen-space heading of a motion sample (atan2, y down). None if parked."""
+    dx, dy = float(x1) - float(x0), float(y1) - float(y0)
+    if math.hypot(dx, dy) < float(min_px):
+        return None
+    return math.degrees(math.atan2(dy, dx))
+
+
+def heading_error_deg(drawn_nose: float, path_tangent: float) -> float:
+    """Absolute directed error (degrees). A backward hull is 180, not 0.
+
+    Unlike ``axis_error_deg`` this does not fold across 180°: the PNG principal
+    axis is undirected, the drawn nose is not.
+    """
+    return abs(wrap_signed_deg(float(drawn_nose) - float(path_tangent)))
+
+
+def heading_error_from_draw(native_heading_deg: float, pil_rotate_deg: float,
+                            path_tangent_deg_: float) -> float:
+    """Drawn nose (native heading + applied PIL rotation) vs the path tangent."""
+    return heading_error_deg(
+        drawn_nose_deg(native_heading_deg, pil_rotate_deg), path_tangent_deg_)
+
+
+def pil_rotate_paste_ship(motion_angle_deg: float, native_heading_deg: float) -> float:
+    """PIL degrees used by ``paste_ship_with_wake`` (angle_rad = motion - native)."""
+    return -float(motion_angle_deg) + float(native_heading_deg)
+
+
+def pil_rotate_tu95(motion_angle_deg: float, native_heading_deg: float,
+                    bank_deg: float = 0.0) -> float:
+    """PIL degrees used by ``FlightPose.composite`` when ``nose_deg`` is supplied."""
+    return -float(motion_angle_deg) - float(native_heading_deg) + 0.25 * float(bank_deg)
+
+
 def sprite_style(img, name: str = "") -> str | None:
     """Style class of one sprite, measured from its pixels (and its file name).
 

@@ -553,6 +553,7 @@ class EpisodeRenderer:
         self.attack_mark_frames: list[dict] = []
         self.impact_records: list[dict] = []
         self.heading_records: list[dict] = []
+        self._heading_xy: dict[str, tuple[float, float, float]] = {}
         self._flow_boxes: list[tuple[int, int, int, int]] = []
         self.number_needs: list[dict] = []
         self._num_t0: dict[str, float] = {}
@@ -769,6 +770,16 @@ class EpisodeRenderer:
         cam_busy = self._camera_busy(t)
         placed = self.stage.labels.place(t, pending, asset_boxes, lines=lines, cam_busy=cam_busy) \
             if pending else self.stage.labels.place(t, [], asset_boxes, lines=lines)
+        # Routes were queued, not painted: knock them out under typography (ink box +
+        # typography.line_obstacle_px halo) so a path cannot run through a place name,
+        # then recompute occ against the gapped strokes. The G-LBL-OCC threshold is unchanged.
+        halo = float(self.tokens["typography"]["line_obstacle_px"])
+        ink_boxes = [tuple(int(v) for v in (r.get("ink") or r.get("bbox") or []))
+                     for r in placed if (r.get("ink") or r.get("bbox"))]
+        ink_boxes = [b for b in ink_boxes if len(b) == 4]
+        gapped_lines = LL.gap_line_entries(lines, ink_boxes, pad=halo)
+        self.stage.labels.revise_line_occ(gapped_lines)
+        self._paint_route_strokes(ctx, ink_boxes, pad=halo)
         for rec in placed:
             self._blit(typ, rec)
 
@@ -776,9 +787,12 @@ class EpisodeRenderer:
         ova[:, :, 3] = (ova[:, :, 3].astype(np.float32) * self.band_a).astype(np.uint8)
         ov = Image.fromarray(ova, "RGBA")
         ov.alpha_composite(asset_ov)
-        drawn_text = [(int(r["bbox"][0]), int(r["bbox"][1]), int(r["bbox"][2]), int(r["bbox"][3]))
-                      for r in placed if r.get("bbox")]
-        for mark in self._flow_marks_to_draw(ctx.get("flow_marks") or [], drawn_text):
+        drawn_text = ink_boxes or [(int(r["bbox"][0]), int(r["bbox"][1]), int(r["bbox"][2]), int(r["bbox"][3]))
+                                   for r in placed if r.get("bbox")]
+        flow_clear = float(self.tokens["typography"]["line_obstacle_px"])
+        flow_min = float(((self.asset.vis() or {}).get("flow") or {}).get("len_px_abs_min") or 40.0)
+        for mark in self._flow_marks_to_draw(ctx.get("flow_marks") or [], drawn_text,
+                                            clear_px=flow_clear, abs_min=flow_min):
             # Flow arrows ride above the caption-band alpha: the reference keeps them at full
             # strength, and at 30 % a 10 px gold shaft turns into a grey smudge.
             self.attack.heading_arrow(ov, mark["x"], mark["y"], mark["angle_deg"], mark["length"],
@@ -852,29 +866,21 @@ class EpisodeRenderer:
         except Exception:
             return 24.0
 
-    def _flow_marks_to_draw(self, marks: list[dict], text_boxes: list[tuple]) -> list[dict]:
-        """Keep only the gold arrows that fit the frame and cross no typography (§3.4).
+    def _flow_marks_to_draw(self, marks: list[dict], text_boxes: list[tuple],
+                            clear_px: float = 10.0, abs_min: float = 40.0) -> list[dict]:
+        """Keep, shorten, shift, or hide gold arrows so they clear typography (§3.4).
 
-        The arrow is a flow cue, not a line on the map: when a place name, a count or the
-        beat's own title is in the way ("GULF of OMAN", "GALAXY LEADER"), the reference
-        simply does not draw it there. Deciding this after the labels are placed is what
-        makes the test possible at all.
+        A shaft that only *misses* a reservation AABB can still sit on the letter caps
+        (a few pixels of gap is not clearance). Each mark is resolved against the ink
+        boxes with typography.line_obstacle_px as the gap, then shortened toward the
+        learned flow floor, then shifted sideways, then dropped.
         """
         out = []
         for m in marks:
-            L = float(m.get("length") or 0.0)
-            rad = math.radians(float(m.get("angle_deg") or 0.0))
-            ux, uy = math.cos(rad), math.sin(rad)
-            x0, y0 = float(m["x"]), float(m["y"])
-            x1, y1 = x0 + ux * L, y0 + uy * L
-            hw = float(m.get("width") or 10.6) * 1.9
-            box = (min(x0, x1) - hw, min(y0, y1) - hw, max(x0, x1) + hw, max(y0, y1) + hw)
-            if box[0] < 4 or box[1] < 4 or box[2] > W - 4 or box[3] > H - 4:
-                continue
-            if any(box[0] < t[2] and t[0] < box[2] and box[1] < t[3] and t[1] < box[3]
-                   for t in text_boxes):
-                continue
-            out.append(m)
+            resolved = LL.resolve_heading_arrow(m, text_boxes, clear_px=clear_px,
+                                                abs_min=abs_min, frame_w=W, frame_h=H)
+            if resolved is not None:
+                out.append(resolved)
         return out
 
     def _hero_capped(self, px: float, span: float, design: float) -> float:
@@ -966,6 +972,65 @@ class EpisodeRenderer:
                                                  "hull_px": round(float(hull_px), 1),
                                                  "asset": aid})
 
+    def _queue_route_stroke(self, ctx: dict, pts: list, *, outline: int, width: int,
+                            outline_col: tuple, col: tuple, fade: float,
+                            dashed: bool, dash: tuple, arrow: bool = False,
+                            arrow_outline: tuple | None = None, arrow_size: float = 14.0) -> None:
+        """Defer a route stroke until typography is placed so it can be gapped under labels."""
+        ctx.setdefault("route_strokes", []).append({
+            "pts": pts, "outline": int(outline), "width": int(width),
+            "outline_col": outline_col, "col": col, "fade": float(fade),
+            "dashed": bool(dashed), "dash": dash, "arrow": bool(arrow),
+            "arrow_outline": arrow_outline, "arrow_size": float(arrow_size),
+        })
+        # Full polyline is still an obstacle for placement; occ is revised after the knockout.
+        ctx["lines"].append({"pts": pts, "w": 12.0 if dashed else 11.0,
+                             "duty": (24.0 / 39.0) if dashed else 1.0, "gap": True})
+
+    def _paint_route_strokes(self, ctx: dict, typo_boxes: list, pad: float) -> None:
+        """Paint queued routes with an under-label knockout (same halo as line_obstacle_px)."""
+        d = ctx["d"]
+        for st in ctx.get("route_strokes") or []:
+            pieces = LL.gap_polyline(st["pts"], typo_boxes, pad=pad)
+            if not pieces:
+                continue
+            for pts in pieces:
+                if len(pts) < 2:
+                    continue
+                if st["dashed"]:
+                    on, off = st["dash"]
+                    K.dashed(d, pts, on=on, off=off, fill=st["outline_col"], width=st["outline"])
+                    K.dashed(d, pts, on=on, off=off, fill=st["col"], width=st["width"])
+                else:
+                    d.line(pts, fill=st["outline_col"], width=st["outline"], joint="curve")
+                    d.line(pts, fill=st["col"], width=st["width"], joint="curve")
+            if st["arrow"]:
+                # Keep the route-end arrow only when the original tip is still on a piece.
+                tip = st["pts"][-1]
+                last = pieces[-1]
+                if math.hypot(last[-1][0] - tip[0], last[-1][1] - tip[1]) < 1.5:
+                    K.draw_arrowhead(d, last, st["col"], st["arrow_outline"] or (10, 14, 18, 225),
+                                     size=st["arrow_size"])
+
+    def _path_tangent_deg(self, aid: str, x: float, y: float, t: float,
+                          commanded_deg: float) -> float:
+        """Local path tangent from consecutive screen samples, else the commanded heading."""
+        prev = self._heading_xy.get(aid)
+        self._heading_xy[aid] = (float(t), float(x), float(y))
+        if prev is not None:
+            tan = AP.path_tangent_deg(prev[1], prev[2], x, y, min_px=1.0)
+            if tan is not None and (float(t) - prev[0]) > 1e-4:
+                return tan
+        return float(commanded_deg)
+
+    def _record_drawn_heading(self, aid: str, atype: str, t: float, x: float, y: float,
+                              motion_deg: float, native_deg: float, pil_rotate_deg: float,
+                              px: float, **kwargs) -> None:
+        """G-ASSET-HEADING: drawn nose (native + applied rotation) vs path tangent."""
+        tangent = self._path_tangent_deg(aid, x, y, t, motion_deg)
+        err = AP.heading_error_from_draw(native_deg, pil_rotate_deg, tangent)
+        self.asset.record(aid, atype, t, err, px, x=x, y=y, deg=motion_deg, **kwargs)
+
     def _draw_carry_route(self, ctx: dict) -> None:
         """Keep a red route from an earlier beat faintly on the map (v8c carry-over).
 
@@ -989,10 +1054,10 @@ class EpisodeRenderer:
         if len(pts) < 2:
             return
         a = float(tokr.get("carryover_alpha") or 0.25)
-        d = ctx["d"]
-        d.line(pts, fill=(10, 14, 18, int(160 * a)), width=10, joint="curve")
-        d.line(pts, fill=RED[:3] + (int(238 * a),), width=5, joint="curve")
-        ctx["lines"].append(pts)
+        self._queue_route_stroke(ctx, pts, outline=10, width=5,
+                                outline_col=(10, 14, 18, int(160 * a)),
+                                col=RED[:3] + (int(238 * a),), fade=a,
+                                dashed=False, dash=(0, 0), arrow=False)
 
     def _tint_for(self, bid: str, mods: list[str], t: float, bs: float, dur: float):
         """Region wash weight for this beat, from the spec's own wash op (no frame state)."""
@@ -1171,7 +1236,6 @@ def op_route(self, ctx, op):
     pts = [ctx["scr"](p) for p in rt["dense"][:n]]
     if len(pts) < 2:
         return ctx
-    d = ctx["d"]
     red = False
     if op.get("red_after") is not None:
         red = ctx["t_local"] >= float(op["red_after"]) * ctx["dur"]
@@ -1180,17 +1244,12 @@ def op_route(self, ctx, op):
         fade = 1.0 - 0.55 * EASE(min(1.0, (ctx["t_local"] - float(op["red_after"]) * ctx["dur"]) / 0.8))
     col = (RED[:3] + (int(240 * fade),)) if red else (255, 201, 60, 238)
     pl = self.extras.path_line()
-    if rt["style"] == "dashed" or op.get("dashed"):
-        K.dashed(d, pts, on=pl["dash"][0], off=pl["dash"][1], fill=(10, 14, 18, 175), width=pl["outline"])
-        K.dashed(d, pts, on=pl["dash"][0], off=pl["dash"][1], fill=col, width=pl["width"])
-    else:
-        d.line(pts, fill=(10, 14, 18, int(215 * fade)), width=pl["outline"], joint="curve")
-        d.line(pts, fill=col, width=pl["width"], joint="curve")
-    if op.get("arrow") and len(pts) >= 2 and frac >= 1.0:
-        K.draw_arrowhead(d, pts, col, (10, 14, 18, 225), size=14.0)
     dashed_here = rt["style"] == "dashed" or bool(op.get("dashed"))
-    ctx["lines"].append({"pts": pts, "w": 12.0 if dashed_here else 11.0,
-                         "duty": (24.0 / 39.0) if dashed_here else 1.0})
+    want_arrow = bool(op.get("arrow") and len(pts) >= 2 and frac >= 1.0)
+    self._queue_route_stroke(ctx, pts, outline=pl["outline"], width=pl["width"],
+                             outline_col=(10, 14, 18, 175 if dashed_here else int(215 * fade)),
+                             col=col, fade=fade, dashed=dashed_here, dash=pl["dash"],
+                             arrow=want_arrow, arrow_outline=(10, 14, 18, 225), arrow_size=14.0)
     self.route_log.append({"bi": ctx["bi"], "name": name, "red": bool(red),
                            "drawn": round(float(frac), 3)})
     ship = op.get("ship")
@@ -1250,10 +1309,11 @@ def _draw_ship(self, ctx, asset_id: str, rt: dict, n: int):
                              angle_deg=math.degrees(fr.angle), min_px=self.asset.screen_floor(atype))
     nose = self.asset.nose(atype)
     axis = self._sprite_axis(sprite_key)
-    nose_err = AP.axis_error_deg(axis[0], nose) if axis is not None else None
-    self.asset.record(asset_id, atype, t, nose_err, vrec["px"], mode=vrec["mode"],
-                      x=fr.xy[0], y=fr.xy[1], deg=math.degrees(fr.angle), sprite=sprite_key,
-                      span_deg=span, axis_px=axis, style_measured=self._sprite_style(sprite_key))
+    self._record_drawn_heading(
+        asset_id, atype, t, fr.xy[0], fr.xy[1], math.degrees(fr.angle), nose,
+        AP.pil_rotate_paste_ship(math.degrees(fr.angle), nose),
+        vrec["px"], mode=vrec["mode"], sprite=sprite_key, span_deg=span,
+        axis_px=axis, style_measured=self._sprite_style(sprite_key))
     hero_elsewhere = self._beat_hero_elsewhere(ctx["beat"], asset_id)
     # Flow: a moving hull carries the reference's gold heading arrow astern of it, so the
     # eye is led along the route instead of having to find a static speck on the line.
@@ -1313,11 +1373,11 @@ def op_ship(self, ctx, op):
                              angle_deg=math.degrees(ang), min_px=self.asset.screen_floor(atype))
     sprite_key = self.asset.single_sprite(atype, src.get("sprite", ""))
     axis = self._sprite_axis(sprite_key)
-    self.asset.record(op["asset"], atype, t,
-                      AP.axis_error_deg(axis[0], nose) if axis is not None else None,
-                      vrec["px"], mode=vrec["mode"], x=x, y=y, deg=math.degrees(ang),
-                      sprite=sprite_key, span_deg=span, axis_px=axis,
-                      style_measured=self._sprite_style(sprite_key))
+    self._record_drawn_heading(
+        op["asset"], atype, t, x, y, math.degrees(ang), nose,
+        AP.pil_rotate_paste_ship(math.degrees(ang), nose),
+        vrec["px"], mode=vrec["mode"], sprite=sprite_key, span_deg=span,
+        axis_px=axis, style_measured=self._sprite_style(sprite_key))
     wake_on = (MOD.wake_enabled(self.tokens, vrec["px"]) and vrec["mode"] == "geo"
                and vrec["px"] <= 240.0)
     boxes = K.paste_ship_with_wake(
@@ -1417,13 +1477,11 @@ def op_strikes(self, ctx, op):
                 self.stage.bank.paste(ctx["asset_ov"], sprite, pose.xy[0], pose.xy[1],
                                       canvas_px=int(length), alpha=alpha, lift_px=pose.lift_px)
                 ctx["box_around"](pose.xy[0], pose.xy[1], 50, 40)
-            self.asset.record(aid, atype, t,
-                              AP.axis_error_deg(self._sprite_axis(sprite)[0], nose)
-                              if self._sprite_axis(sprite) is not None else None,
-                              length, mode="single",
-                              x=pose.xy[0], y=pose.xy[1], deg=math.degrees(pose.angle),
-                              sprite=sprite, span_deg=self._span(t), axis_px=self._sprite_axis(sprite),
-                              style_measured=self._sprite_style(sprite))
+            self._record_drawn_heading(
+                aid, atype, t, pose.xy[0], pose.xy[1], math.degrees(pose.angle), nose,
+                AP.pil_rotate_tu95(math.degrees(pose.angle), nose, pose.bank_deg),
+                length, mode="single", sprite=sprite, span_deg=self._span(t),
+                axis_px=self._sprite_axis(sprite), style_measured=self._sprite_style(sprite))
             # short burst from the nose toward the target — never a map-crossing vector
             tb = self.attack.tracer_burst(ctx["ov"], pose.xy[0], pose.xy[1] - pose.lift_px, ax_t, ay_t,
                                           typ, max(0.0, age), seed=i * 16 + k, alpha=alpha)
@@ -1470,12 +1528,13 @@ def op_unit(self, ctx, op):
     box = self.stage.tu95.composite(ctx["asset_ov"], im, pose, px, self.tokens, alpha=1.0, nose_deg=0.0,
                                     separate=self.asset.separate())
     ctx["asset_boxes"].append(box)
-    self.asset.record(op["asset"], atype, ctx["t"],
-                      AP.axis_error_deg(self._sprite_axis(sprite)[0], nose)
-                      if self._sprite_axis(sprite) is not None else None, px,
-                      mode="unit", x=x, y=y, deg=math.degrees(ang),
-                      sprite=sprite, span_deg=self._span(ctx["t"]), axis_px=self._sprite_axis(sprite),
-                      style_measured=self._sprite_style(sprite))
+    # composite is called with pose.angle = ang - native and nose_deg=0, so the
+    # applied PIL rotation is the paste-ship convention, not tu95's nose sign.
+    self._record_drawn_heading(
+        op["asset"], atype, ctx["t"], x, y, math.degrees(ang), nose,
+        AP.pil_rotate_paste_ship(math.degrees(ang), nose),
+        px, mode="unit", sprite=sprite, span_deg=self._span(ctx["t"]),
+        axis_px=self._sprite_axis(sprite), style_measured=self._sprite_style(sprite))
     return ctx
 
 

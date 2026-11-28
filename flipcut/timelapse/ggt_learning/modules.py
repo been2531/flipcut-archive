@@ -739,7 +739,7 @@ class LabelSmoother:
             tr.last_alpha = alpha
             tr.last_req = req
             out.append(self._record(tr, rid, req, spec, ax, ay, x, y, alpha, occ, held=False,
-                                    snapped=snapped))
+                                    snapped=snapped, obstacles=obstacles))
             reserved.append(cbox)
             if kind != "number":
                 label_boxes.append(cbox)
@@ -769,24 +769,50 @@ class LabelSmoother:
         self.reset_unused(live)
         return out
 
+    def revise_line_occ(self, lines: list | None) -> None:
+        """Recompute ``occ`` for this frame after routes are knocked out under typography.
+
+        Asset-box occlusion is kept; only the line-cover term is refreshed against the
+        gapped polylines that will actually be painted. The G-LBL-OCC threshold itself
+        is unchanged.
+        """
+        t = round(float(self._t_now), 4)
+        for tr in self.traces:
+            if tr.get("t") != t:
+                continue
+            ink = tr.get("ink")
+            if not ink:
+                continue
+            asset_occ = float(tr.get("asset_occ") or 0.0)
+            line_occ = LL.line_cover_frac(tuple(int(v) for v in ink), lines, self.line_px)
+            # place() records occ against the chosen ink; _record also stores a drawn-ink
+            # asset_occ that can be larger mid-hop. A knockout may only clear line coverage,
+            # so never raise the already-recorded occupancy.
+            orig = float(tr.get("occ") or 0.0)
+            tr["occ"] = round(min(orig, max(asset_occ, line_occ)), 4)
+
     def _record(self, tr: _Track, rid: str, req: dict | None, spec: LL.LabelSpec,
                 ax: float, ay: float, x: float, y: float, alpha: float, occ: float,
-                held: bool, snapped: bool = False) -> dict:
+                held: bool, snapped: bool = False, obstacles: list | None = None) -> dict:
         bbox = self._bbox(spec, x, y) if req is not None else tr.last_bbox
-        ink = self._ink(spec, x, y) if req is not None else tr.last_bbox
+        ink = self._ink(spec, x, y) if req is not None else getattr(tr, "last_ink", tr.last_bbox)
+        if req is not None:
+            tr.last_ink = ink
         in_frac, cap_frac, _ = self._channel_fracs(ink)
         # A held record has no request of its own: reuse the track's last one so the label is
         # drawn with its own kind/font/extra (a number kept for its read time must not come
         # back as a default "count" block at a different size than it was placed at).
         src = req if req is not None else (tr.last_req or {})
+        asset_occ = LL.occluded_frac(ink, obstacles or [])
         rec = {
             "id": rid, "text": tr.text, "kind": spec.kind,
-            "x": x, "y": y, "alpha": alpha, "bbox": bbox,
+            "x": x, "y": y, "alpha": alpha, "bbox": bbox, "ink": list(ink),
             "ax": ax, "ay": ay, "ox": tr.offset[0], "oy": tr.offset[1],
             "cx": tr.last_clamp[0], "cy": tr.last_clamp[1],
             "extra": src.get("extra"), "held": held,
             "font": src.get("font"), "tilt": src.get("tilt"),
             "style_px": src.get("style_px"),
+            "asset_occ": round(float(asset_occ), 4),
         }
         self.traces.append({
             "t": round(float(self._t_now), 4),
@@ -795,9 +821,11 @@ class LabelSmoother:
             "lx": round(x, 3), "ly": round(y, 3),
             "ox": round(tr.offset[0], 3), "oy": round(tr.offset[1], 3),
             "cx": round(tr.last_clamp[0], 3), "cy": round(tr.last_clamp[1], 3),
-            "bbox": list(bbox), "alpha": round(float(alpha), 4),
+            "bbox": list(bbox), "ink": list(ink),
+            "alpha": round(float(alpha), 4),
             "in_frac": round(float(in_frac), 4), "cap_frac": round(float(cap_frac), 4),
-            "occ": round(float(occ), 4), "held": bool(held), "snap": bool(snapped),
+            "occ": round(float(occ), 4), "asset_occ": round(float(asset_occ), 4),
+            "held": bool(held), "snap": bool(snapped),
             "px": round(float(tr.pref[0]), 3), "py": round(float(tr.pref[1]), 3),
         })
         return rec
