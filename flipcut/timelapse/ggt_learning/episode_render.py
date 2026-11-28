@@ -887,7 +887,10 @@ class EpisodeRenderer:
             # Shorten toward that floor; if typography still covers the shaft, hide it
             # instead of recording an out-of-band stub.
             hull = m.get("hull_px")
-            band_min = max(float(abs_min), 0.7 * float(hull)) if hull else float(abs_min)
+            # The gate reads hull_px and len_px rounded to 0.1 px, so keep the floor one
+            # rounding step above 0.7*hull or a 82.80 px shaft fails 0.7*118.3 = 82.81.
+            band_min = (max(float(abs_min), 0.7 * round(float(hull), 1) + 0.1)
+                        if hull else float(abs_min))
             resolved = LL.resolve_heading_arrow(m, text_boxes, clear_px=clear_px,
                                                 abs_min=band_min, frame_w=W, frame_h=H)
             if resolved is not None:

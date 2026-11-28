@@ -285,3 +285,21 @@ def test_episode_render_uses_occ_limit_alias():
     src = Path(ER.__file__).read_text()
     assert "QLR.OCC_OVERLAP_LIMIT" in src
     assert "LQ.OCC_OVERLAP_LIMIT" not in src
+
+
+def test_flow_floor_survives_one_decimal_rounding():
+    """A shaft shortened to the hull floor must still pass G-ASSET-FLOW once the record
+    rounds len_px and hull_px to 0.1 (hormuz t=21.6: 82.8 vs 0.7*118.3 = 82.81)."""
+    import episode_render as ER
+    cls = next(v for v in vars(ER).values() if isinstance(v, type) and hasattr(v, "_flow_marks_to_draw"))
+    for hull in (118.28, 118.3, 104.04, 133.37, 97.55):
+        mark = {"x": 100.0, "y": 900.0, "angle_deg": 0.0, "length": hull * 1.6,
+                "width": 10.6, "hull_px": round(hull, 1)}
+        # A label sits so that only the shortest legal shaft clears it.
+        head = 100.0 + hull * 1.6
+        edge = head - 0.7 * round(hull, 1) - 16.0
+        for covered in ((edge - 40, 880, edge, 920),):
+            out = cls._flow_marks_to_draw(None, [mark], [covered], clear_px=10.0, abs_min=40.0)
+            assert out, (hull, covered)  # the floor-length shaft clears, it is not hidden
+            for m in out:
+                assert round(float(m["length"]), 1) >= 0.7 * round(hull, 1) - 1e-9, (hull, m["length"])
