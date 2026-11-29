@@ -8,6 +8,15 @@
 
 ---
 
+## 북극성 지침
+
+- 지금보다 **100배 강력한 시각 도구**를 조사해 찾고, **단순하게 적용되는 최선의 방식**으로 모듈에 넣는다.
+- 목표는 레퍼런스 **중앙값 도달이 아니라 레퍼런스 상위권**(측정된 p75–p90, 또는 항목별 최상위 레퍼런스 값)을 **초과**하는 것이다. 그 값도 측정 분포에서만 쓴다. 지어내지 않는다.
+- 나레이션이 설명한 개념·숫자·사건은 그래픽 또는 스티커로 **화면에 보여야** 한다. 말로만 하고 화면이 안 바뀌면 실패다.
+- 기존 틀에 갇히지 않는다. 레퍼런스와 외부 사례에서 더 강하고 쉬운 표현을 찾아 일반화한다.
+- 모든 규칙은 **주제별 하드코딩 없이** 일반 모듈로 둔다. 수치는 측정에서만.
+- 여기서 말하는 **「100배」는 비유가 아니라 §9의 측정 가능 지표 목표로 환산**한다. 달성 여부는 그 지표가 레퍼런스 상위권을 넘었는지로만 판정한다. 측정 전에는 임계값을 만들지 않는다.
+
 ## 0. 요약 (큰 문제부터)
 
 | # | 문제 | 근거 수치 | 구분 |
@@ -408,3 +417,82 @@ v8c(11-26) / upload_pr22(11-27 09:39) / upload_pr_fix(PR23, 11-27 13:53) / uploa
 - BAB 라벨 ink 와 그려진 글자의 어긋남 원인 미확정(8.2).
 - 레퍼런스의 항로선 단절·노크아웃 분포 미측정(지어내지 않음).
 - 스크린샷 파일은 박스에서 읽을 수 없어(비공개) 사용자 화면과 동일 프레임은 아티팩트 mp4 로 대체해 확인함.
+
+# 9. (t327u) 나레이션→시각 커버리지 · 상위권 목표 · 표현 후보
+
+사용자 요구: 모든 면에서 강력하고 시각적으로 재미 있을 것. 나레이션이 설명한 것은 그래픽·스티커로 화면에 보여야 느낌. 레퍼런스와 같은 수준이 아니라 **뛰어나야** 함(중앙값이 아니라 상위권 초과). 틀에 갇히지 말고 더 강력하면서 쉬운 표현을 조사해 적용. 재렌더·업로드·dispatch·머지 없음.
+증거·소스(이번 작업에서 **확인**): 레퍼런스 집합은 `ggt_learning_inventory.md`의 GGT 1080×1920 10편(`geoglobetales_presets.json` `per_video_measurements`와 일치, 경로 `/workspace/research/ggt_refs/ref_<id>.mp4`) — `mtXDt-TJht4`, `mB1U5W8nwTg`, `v-LJaB8y438`, `O96MiXxXz6k`, `yMplWGXdA3Q`, `b-2lOYwi9q8`, `6yqQ2N7Yy1Q`, `odfKkOyob24`, `FmWxPKSGdms`, `DjhZuN0woDY`. 자막은 로컬 YouTube `en-orig.json3`(자동자막, 이미 보유. xAI API 없음). ours는 PR run **46229268084** `red_sea.narration_meta.json` + `episodes/red_sea.yaml` 비트 ops(스크립트 계획). 같은 제목의 `46214952304/red_sea.mp4`는 **해시가 다름**(픽셀 동일 여부는 미비교). 웹 가이드는 2026-11-29 페치.
+
+## 9.1 측정 결과 — 확인 / 미측정 분리
+
+**확인 (스크립트·파일 사실, 픽셀 커버리지 아님)**
+
+- ours red_sea 나레이션 15문장, 길이 86.36s, 비트 시각 `beat_starts`/`beat_ends`가 narration_meta와 yaml과 일치.
+- 레퍼런스 10편 모두 `en-orig.json3` 단어 타임라인이 있음(단어 수 165–318, 길이 ≈60–103s). 문장 단위 세그먼트 경계는 자막 이벤트 기준로 **이번 턴에 집계하지 않음**.
+- yaml `ops`에 숫자·라벨·항로·타격이 **계획된** 비트: b01 `12%`, b02 항로+지명, b03 `26,434`, b03b `30%`, b04 예멘/후티/워시, b05 미사일·드론·`NOV 2023`, b05b `GALAXY LEADER`+선박·연기, b06 `30 km` 자, b08 희망봉 항로, b09 `+6,000 km`, b09b `x3`, b10 `-50%`/`13,213`, b11 이집트 워시+`$4.0B`/`$10.2B`, b12 링. (계획 ≠ 화면에 잘 보임. 사용자는 지역·국가명 외 텍스트가 옅다고 봄. §7.1-a.)
+- 기존 대비 측정(`t319/contrast_*.json`)에서 `12%` 숫자 박스는 t≈3.4s에 등장(h_px=96). 나머지 숫자·스티커의 픽셀 가독성·동기화는 **이번 미측정**.
+
+**미측정 (지어내지 않음 — 사용량 한도로 이번 턴 픽셀 분석·신규 대규모 조사 중단)**
+
+- 레퍼런스 10편 vs ours의 **나레이션 세그먼트당 신규 시각요소 매칭 비율**, **분당 서로 다른 시각요소 수**, **요소 화면 체류 시간**, **등장 모션(엔트리) 유무**의 중앙값·p10·p75·p90·최댓값, 항목별 최고 레퍼런스 ID.
+- 레퍼런스 자막 문장과 화면 요소의 개념 대응(아이콘이 그 명사를 가리키는지).
+- 자동자막 오류율, 사운드 큐(나레이션 단어↔SFX) 동기화, X(Twitter) 사례(검색 0건).
+- `46214952304` red_sea와 `46229268084`의 시각 차이.
+
+따라서 **G-NARR-VISUAL-COVERAGE / G-VISUAL-DENSITY 임계값은 이번 커밋에서 숫자로 쓰지 않는다.** 측정 스크립트를 같은 방식으로 ref 10 + ours에 돌린 뒤, 목표를 **ref p75–p90(또는 항목 최댓값) 초과**로 둔다. 중앙값 도달은 목표 아님(북극성 지침).
+
+## 9.2 ours red_sea — 나레이션 개념에 시각이 없는 예 (스크립트 확정, 픽셀 미확인은 표시)
+
+아래는 `red_sea.yaml` ops에 **해당 개념의 그래픽/스티커가 없는 것**(계획 공백). 픽셀에서 우연히 다른 요소가 보이는지는 미확인.
+
+1. **t=47.72–53.03s** (b07) *Insurers raised their prices, and the biggest shipping lines pulled their vessels out of the Red Sea.* — 있는 것: `RED SEA` 라벨 + 항로 `red_after`. **없는 것: 보험·요금 인상 아이콘/숫자, 선사 철수 스티커.**
+2. **t=35.43–41.61s** (b05b) *…was even hijacked by helicopter and taken to the Yemeni coast.* — 있는 것: 선박 `galaxy_tanker`, 연기, `GALAXY LEADER`/`hijacked` 라벨, `unit_carrier_docu`. **없는 것: 헬기 에셋/스티커.** (`assets:` 목록에 helicopter 없음.)
+3. **t=57.19–62.58s** (b09) *That detour adds roughly 6,000 kilometers and up to two weeks…* — 있는 것: `+6,000 km`. **없는 것: 「two weeks」 시간 시각(달력·시계·막대).**
+4. **t=62.58–66.67s** (b09b) *Container rates … more than tripled…* — 있는 것: `x3` 하나. **없는 것: 인상 전/후 두 막대(또는 두 크기 객체) 비교.** (가이드 규칙과 불일치 — §9.4)
+5. **t=11.78–17.37s / 66.67–73.81s** 기록 26,434척 vs 붕괴 13,213척 — 각 비트에 숫자는 계획됨. **같은 화면에서 두 값을 크기/막대로 대비하는 ops는 없음.**
+
+라벨·숫자 ops가 있는 비트(12%, 30km, 미사일 등)도 사용자 시청 기준으로는 “보여서 느껴진다”가 아님(옅음·밋밋함, §7). 가독·밀도는 픽셀 재측정 필요(미측정).
+
+## 9.3 일반 모듈 규칙 + 게이트 제안
+
+규칙 **R-NARR-VIS-1** (주제 하드코딩 금지): 스크립트 학습 셀렉터가 나레이션 세그먼트의 개념(숫자, 비교, 행위자, 경로, 기간, 사건)을 일반 타입으로 분류하고, 타입→에셋/스티커/카운터/자(ruler)/비교 객체로 매핑한다. 에피소드·지명 특수 분기는 금지. 매핑 테이블은 레퍼런스·대본에서 학습하고 미지 토픽에 일반화되어야 한다.
+규칙 **R-NARR-VIS-2**: 나레이션이 말한 숫자·단위는 그 단어 구간에 화면 객체로 등장한다. 말하지 않은 숫자는 그리지 않는다.
+규칙 **R-NARR-VIS-3**: 비교(“tripled”, “half”, “from A to B”, “two weeks”)는 라벨 하나가 아니라 **크기가 다른 두 객체 또는 전/후 상태**로 그린다.
+규칙 **R-NARR-VIS-4**: 각 나레이션 세그먼트는 창 안에 **새로 등장하거나 상태가 바뀌는** 시각요소가 적어도 하나. 창 = 문장 `[t0, t1]` (여유는 레퍼런스 실측 후).
+
+**G-NARR-VISUAL-COVERAGE** (처음 WARN+리포트, 분포 확보 후 FAIL)
+- 입력: 최종 mp4 + 나레이션 세그먼트(ours: narration_meta 문장, ref: `en-orig.json3` 문장).
+- 지표: 세그먼트 중 “창 안에 신규 시각요소(스티커/아이콘/프롭/주석/숫자 팝업/비교 객체) 출생 또는 상태 변화” 비율. 컷·카메라만의 변화는 제외.
+- 판정: 비율이 레퍼런스 10편에서 같은 스크립트로 잰 **p75 미만이면 WARN, p90(또는 최상위 1편) 이하면 목표 미달**. 중앙값 도달은 통과 기준이 아님. **임계 숫자는 미측정 — 쓰지 않음.**
+
+**G-VISUAL-DENSITY**
+- 지표: 분당 서로 다른 시각요소 수, 요소 체류 중앙값, 엔트리 모션 비율(등장 0.4s 안 스케일/이동).
+- 판정: 각 지표가 레퍼런스 분포의 **p75–p90을 초과**하는 쪽을 목표로 학습. 항목별 최고 레퍼런스 ID를 리포트에 표기. **이번 미측정.**
+
+두 게이트 모두 렌더러 자기보고(yaml ops)만으로 통과시키지 말 것. 최종 픽셀 기준.
+
+## 9.4 틀에 갇히지 않는 표현 후보 (우선순위, 일반 모듈화)
+
+효과 크기의 숫자는 없음(미측정). 우선순위는 사용자 요구(말한 것이 보여야 함) + 주제 일반화 + 기존 모듈 근접도. 확인=페이지/로컬 파일에서 규칙·사례를 읽음. 미확인=우리 10편 프레임에서 재실측하지 않음, 또는 제3자 서술.
+
+| 우선 | 후보 | 효과 기대 (정성) | 난이도 | 측정 지표 | 일반화 | 근거 | 구분 |
+|------|------|------------------|--------|-----------|--------|------|------|
+| 1 | 말한 숫자→지도 위 카운터/점유(share)/막대, **그 단어에 맞춰 등장** | 수치를 즉시 읽게 함 | 중(이미 `op: number` 있으나 동기·가독·비교 약함) | 숫자 세그먼트 매칭 비율, 등장 시각−단어 t0 차, 대비 | 높음(모든 숫자) | [Unfaced 가이드](https://unfaced.app/en/blog/how-to-make-animated-map-videos/) (2026-10-25 업데이트, 2026-11-29 페치): “figures in the narration become objects on the map… Each object appears on the word that names it.” | 가이드 **확인**. 우리/ref 동기 오차 **미측정** |
+| 2 | 개념→아이콘/스티커 셀렉터(행위자·도구·사건: 헬기, 보험, 미사일 등) | “보여서 느낌”의 핵심 | 중(에셋 뱅크+학습 매핑, 주제 하드코딩 금지) | 명사/사건 세그먼트 커버 비율, 분당 스티커 수 | 높음 | 로컬 yaml 공백(§9.2). 도구 설명: [Animaps labels/icons](https://animaps.ai/map-animation-maker), [Finanlytic map shorts building blocks](https://finanlytic.com/2026/11/01/how-to-make-map-shorts-with-ai/) | 공백은 **확인**. 레퍼런스 스티커 밀도 **미측정**. 벤더 글의 “1.5–2.5초마다 변화”는 **벤더 주장, 임계로 쓰지 않음** |
+| 3 | 비교는 라벨이 아니라 **크기 다른 두 객체/전후 막대** | 배수·반감·수익 하락이 직관적 | 중 | 비교 문장 중 이중 객체 비율 | 높음 | Unfaced 같은 글: “When the narration compares two figures, draw two objects of different size rather than two labels.” | 규칙 **확인**. ours b09b/b10/b11은 단일 라벨 위주(스크립트 **확인**) |
+| 4 | 거리 자(ruler)+km 카운터, 우회 경로 draw-on | 거리·우회를 몸으로 느끼게 | 하–중(`op: measure`·route 이미 있음) | 거리 언급 세그먼트에 자/경로 동시 등장 비율 | 높음 | [Scenes 12 styles](https://scenes.design/guides/map-animation-examples) “Distance ruler… kilometre counter ticking up”; [AtlasAnimation 아이디어](https://atlasanimation.com/blog/map-video-ideas) | 가이드 **확인**. ref 10편에서 자/카운터 빈도 **미측정** |
+| 5 | 스케일 비유(실제 크기 이동 오버레이, 기간을 막대/달력으로) | “6,000km / two weeks / 지도는 거짓말”을 한 컷에 | 중–상(투영 보정은 신중) | 규모/기간 세그먼트 커버 비율 | 중(크기 비교·기간·왜곡 주제) | [Map Animation Studio true size](https://mapanimationstudio.com/blog/true-size-of-countries-animated-map); 로컬 ref `DjhZuN0woDY` 제목 “All Maps are Lying to You”(파일 **확인**, 해당 기법 픽셀 **미확인**) | 제목·가이드 **확인**, 픽셀 **미측정** |
+| 6 | 비트마다 **새 시각 1개** + 카메라/강조가 그 객체에 동기 | 밋밋함 완화 | 중(플래너) | 세그먼트 커버, 전환과 객체 출생의 시간차 | 높음 | Unfaced “every beat adds at least one thing the viewer has not seen”; [ShortsFire geopolitics maps](https://shortsfire.com/blog/geography-facts-map-animations-that-explain-geopolitics) 3 map beats | 가이드 **확인**. 권장 초 간격 숫자는 우리 실측 전 **비임계** |
+| 7 | 깃발 채움·연도 티커·전선 카운터 | 역사/점령 비트에 유익 | 중 | 해당 타입 세그먼트 커버 | 중(영토·전쟁 플레이리스트) | [Geoanimator flag shot](https://www.geoanimator.com/blogs/geography-video-maker-for-youtube); History on Maps “Every Day”+casualty counters — [Trari 채널 서술](https://trari.com/en/c/historyonmaps/) | Trari 서술은 **제3자, 프레임 미확인**. 모던 지오에서 깃발은 기존 학습(historical_war)과 충돌 가능 → 플레이리스트 규칙으로만 |
+| 8 | 사운드 큐(단어↔SFX) | 임팩트 | 하–중(whoosh 일부 있음) | 이벤트 vs SFX 오프셋 | 높음 | 기존 `learned_reference_extras`에 sfx 필드 있음. 이번 나레이션 동기 **미측정** | **미측정** |
+
+구현 시 1→5를 먼저. 셀렉터는 공통, 에피소드 if문 금지.
+
+## 9.5 미확정 / 하지 말 것
+
+- §9.1 미측정 항목 전부. 특히 커버리지·밀도 숫자, 항목별 최고 레퍼런스, 네온값, 항로 끊김 레퍼런스 분포(§8.5)는 여전히 미측정.
+- X 사례: 이번 검색 결과 없음 → 인용하지 않음.
+- Finanlytic/ShortsFire 등의 초 단위·빈도 주장은 벤더/블로그. 게이트 임계로 복사 금지.
+- 자동자막(`en-orig.json3`)은 ASR. 오인식 가능. 커버리지 측정 시 자막 품질을 별도 표기.
+- 「100배」를 임의의 배수 상수로 코딩 금지. §9 지표의 레퍼런스 상위권 초과로만 판정.
+- 재렌더·업로드·머지·설정 변경 없음(이번 문서만).
