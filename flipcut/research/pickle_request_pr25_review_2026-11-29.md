@@ -496,3 +496,82 @@ v8c(11-26) / upload_pr22(11-27 09:39) / upload_pr_fix(PR23, 11-27 13:53) / uploa
 - 자동자막(`en-orig.json3`)은 ASR. 오인식 가능. 커버리지 측정 시 자막 품질을 별도 표기.
 - 「100배」를 임의의 배수 상수로 코딩 금지. §9 지표의 레퍼런스 상위권 초과로만 판정.
 - 재렌더·업로드·머지·설정 변경 없음(이번 문서만).
+
+# 10. (t333u) 모듈화 — 최상화·최적화·안정화
+
+사용자 요구: 모듈화에서 최상화·최적화·안정화를 위해 할 일을 조사·분석·구상해 요청서에 녹인다. 이번 턴은 **코드 구조 + 기존 확정 항목 + 외부 근거 소수**만. 영상·픽셀 분석 없음, 재렌더·업로드·머지 없음. 숫자는 기존 확정값 또는 미측정만.
+
+외부 근거 (2026-11-29 검색, 원칙만 인용. 벤더 수치·우리 임계로 쓰지 않음):
+- 엔진(결정적 상태)과 렌더러를 분리하고, 정보는 한 방향으로만 흐른다 — [DEV: split simulation from renderer](https://dev.to/livexdonovan/why-i-split-a-simulation-engine-from-its-renderer-and-what-it-bought-me-25h0).
+- 공개 계약을 골든 스냅샷으로 고정하고, 드리프트는 CI FAIL, 스냅샷 갱신은 리뷰된 의도 변경만 — [cowork-harness SPEC §7](https://github.com/yaniv-golan/cowork-harness/blob/master/SPEC.md), [agent-toolkit golden tests](https://github.com/ulises-jeremias/agent-toolkit/issues/18).
+- 결정성은 제약이지만 레이아웃 스냅샷이 거짓 양성이 아니게 한다. 계약만 공유하고 엔진은 출력 장치를 모른다 — [VMPrint ARCHITECTURE](https://github.com/cosmiciron/vmprint/blob/main/documents/ARCHITECTURE.md).
+
+## 10.1 현재 구조에서 확인된 문제 (파일·함수)
+
+모듈 경계: 학습/플랜은 `ggt_learning/` 아래 분산. 핵심 파일이 한곳에 몰림 — `episode_render.py` 2260줄, `modules.py` 1881줄(`LabelSmoother`가 여기 `modules.py:439`. 항로 노크아웃 `label_layout.py:295 gap_polyline`). 카메라·타이포·에셋·공격을 한 프레임 함수가 직접 호출하는 구조. 플러그인 계약(버전된 입출력 스키마)은 없음. 셀렉터는 `selector.py` + `learned_usage_rules.json`이 있으나, §9의 나레이션→시각 셀렉터는 없음.
+
+**학습표 → 렌더러 연결 누락 / 출처 이원화** (이미 §7.5 확정, 이번 재확인):
+- `learned_rhythm.json`의 `bands`/`transition_rule`/`transition_types`는 QC(`qc_motion_strip.rhythm_checks`, warn_only)만. 렌더는 `speed_tau_s` 1개만 `style_system.load`로 읽음. 같은 의미의 상수가 `camera_planner.py:122–124`에 별도 (`ZOOM_THROUGH_MIN_SPAN_RATIO=1.5`, `ZOOM_THROUGH_MAX_DUR_S=0.5`, `CUT_CENTER_SHIFT_VIEWS=1.0`). `GLIDE_ZOOM_PCT_S=8.0` 등도 코드 상수(`:362–364`).
+- `learned_text_styles.json`의 `historical_look_only`, `stem_h`, `stroke_contrast`, `width_per_char_h`, `font_candidates`는 렌더 미사용(생성기+JSON만). event_title 어두운 올리브가 현대 look에 적용된 원인.
+- `learned_feel.json`은 제안만 있고 저장소 학습 산출물 목록에 없음(`learned_*.json` 9개: asset_placement, attack_effects, coverage, ident_zoom, reference_extras, rhythm, text_styles, usage_rules, vessel_water). `style_system.load`는 coverage 포함 여러 JSON을 읽지만, 읽힘 ≠ 모든 키가 렌더 결정에 쓰임. `G-LEARN-USED`(§7.3)는 아직 미구현.
+
+**하드코딩 상수 (학습값 아님, 이미 확정)**:
+- 배 경로 역행: `episode_render.py:_lane_bounds` (`:894`, 호출 `:1479`) 안의 `m = 140.0` (`:909`). 줌이 아니라 경로 쪽 원인(§7.1-b).
+- 항로 끊김: `gap_polyline(..., pad=typography.line_obstacle_px(=10))`가 라벨 아래 선을 자름(§8.2). z-order는 글자가 이미 위(§8.3)인데 선을 지워서 해결.
+- `LabelSmoother` ink와 실제 글자 박스 어긋남(움직이는 BAB 26–35px, 정지 Yemen ≤3px) — 원인 미확정(§8.2, §8.5).
+- 후티/이집트 워시 등 일부 틴트가 학습 모듈이 아니라 에피소드 특수 처리라는 기존 서술(`coverage_catalog.yaml` region.soft_fill_or_wash). 범위는 이번 줄 단위 재실측 없음.
+
+**안정화 구멍 (코드/워크플로 사실)**:
+- 워크플로는 `.github/workflows/pr25-rerender.yml` 하나. `qc_motion_strip.py`·`qc_audio_pace.py`가 `|| true`라 QC 실패가 잡을 끝내지 않음.
+- `tests/`에 스펙·레이아웃·QC 단위테스트는 있음. **골든 프레임/스냅샷 테스트 파일은 없음**(이름 검색 0). `G-REF-SIM-REGRESS`(§7.4)는 문서 제안, CI 미연결.
+- 결정성: 렌더 경로에 전역 `random` 시드 고정 규약은 확인하지 못함(미확인). TTS는 `render_episode_mp4.py`가 `lines.json`으로 텍스트가 같으면 재합성 생략. CI는 지형 플레이트 `actions/cache`(해시: plates 스크립트+에피소드 yaml).
+
+**결합도**: 시각 결정(언제 화살표, 언제 숫자, 언제 스티커)이 yaml 비트 ops + `episode_render` 분기에 흩어짐. 주제 일반 셀렉터 부재 → 새 토픽마다 ops 하드코딩 위험(§9 R-NARR-VIS-1과 충돌).
+
+## 10.2 제안 아키텍처
+
+한 방향만: **레퍼런스 측정 → `build_learned_*`가 단일 스키마로 기록 → `style_system.load()`만 렌더/QC의 출처 → 렌더러는 토큰/계약을 읽고 그리지, 병렬 상수를 두지 않음.** 카메라 상수, typography 덮어쓰기, 에피소드 if문은 스키마 필드로 흡수하거나 `consumers: ["qc_only"]`로 명시(§7.3 G-LEARN-USED).
+
+모듈 계약 (입출력만, 구현 세부는 피클 몫):
+- **Schema/Tokens**: `learned_*.json`을 한 버전된 토큰 번들로 정규화. 키마다 `consumers: render|qc_only|unused`.
+- **Selector** (기존 `selector.py` 확장): 장면 태그 → 켤 모듈 집합.
+- **NarrVisualSelector** (신설, §9): 나레이션 세그먼트(개념 타입) → 에셋/스티커/카운터/자/비교 객체. 지명·에피소드 특수 분기 금지.
+- **Camera / Typography / Route / Asset / FX**: 각각 `(tokens, frame_ctx) → ops 또는 레이어`. 엔진 상태(경로, 라벨 박스, 카메라 박스)는 불변 스냅샷으로 렌더에 전달(렌더가 상태를 역으로 고치지 않음).
+- **Z-order 규약** (이미 §8.3 확정 순서와 일치하게 계약화): plate → route strokes(노크아웃 없음, R-ROUTE-1) → arrows/assets/FX → typography → caption → fade. `G-TEXT-ZORDER`/`G-LBL-INK-MATCH`로 검증.
+- **QC 포트**: 최종 mp4만 입력하는 측정기(자기보고로 통과 금지). 리듬·커버리지·회귀는 이 포트만.
+
+피클은 기존 파일을 한 번에 쪼갤 필요 없다. 먼저 출처 단일화와 계약 경계를 넣고, `episode_render`/`modules` 분리는 그 다음.
+
+## 10.3 안정화
+
+- **G-REF-SIM-REGRESS** (§7.4)를 CI `render` 잡에 연결. 지금 `|| true`인 모션/오디오 QC는 리포트만 내지 말고, 게이트 상태(WARN/FAIL)를 `publish_and_notify`가 집계. FAIL 정책은 레퍼런스 분포가 있는 게이트만(측정 전 숫자 금지).
+- **골든 프레임/스냅샷**: 대표 비트 시각(이미 회귀에 쓴 t=3, 15, 32, 38 등과, 확정 결함 시각 t=24–26 항로, 줌 역행 구간)의 프레임 또는 정규화한 레이어 마스크를 픽스처로 커밋. 같은 시드·같은 입력 → 바이트/마스크 일치. 갱신은 PR에서 리뷰. 비밀·절대경로 넣지 않음(위 SPEC/golden 관례).
+- **결정성**: 렌더 진입 시 RNG 시드 고정, 입력 해시 기록, 비결정 소스(시간, 비시드 random, 네트워크) 금지. 동일 커밋+입력 재실행이 같은 mp4 또는 같은 골든 마스크가 되게. 재현 실패는 게이트 FAIL. **현재 재현 오차 분포는 미측정.**
+- **실패 격리**: 이미 matrix `fail-fast: false`. 모듈 단위로는 한 모듈 예외가 프레임 전체를 삼키지 않게, 실패한 모듈을 리포트하고 해당 게이트 FAIL. 학습 키 미소비는 G-LEARN-USED가 빌드/정적에서 격리.
+
+## 10.4 최적화
+
+- **렌더 시간**: 기존 플레이트 캐시·TTS `lines.json` 캐시를 유지. 캐시 키에 스키마 해시와 에피소드 yaml 해시를 포함(이미 plates는 스크립트+yaml 해시). 프레임 루프의 중복 지오/레이아웃 계산은 계약 스냅샷을 재사용. **시간 단축 수치는 미측정, 목표 초를 지어내지 않음.**
+- **토큰 0 경로**: 런타임·CI·QC에 xAI/클라우드 AI 호출 없음(기존 규칙). 학습은 로컬 측정 스크립트, 자막은 보유 `json3`. 새 모델 API를 게이트에 넣지 않음.
+- 긴 렌더/QC는 계속 Actions, 박스는 결과 확인만(기존 운영 규칙).
+
+## 10.5 우선순위와 측정 지표 (임계 숫자는 측정 후)
+
+| 단계 | 할 일 | 측정 지표 (판정 숫자는 측정 전 미기재) |
+|------|------|----------------------------------------|
+| **P0** | 학습표 단일 출처: `camera_planner` 상수 제거, `historical_look_only`·`stem_h` 등 미사용 키를 렌더가 읽거나 `consumers`로 명시. G-LEARN-USED 구현. | 미소비 키 개수=0(또는 전부 qc_only 선언). 이중 상수 개수=0. |
+| **P0** | 확정 결함 수정 경로를 모듈 규칙으로: `_lane_bounds` 140 제거(학습 레인), `gap_polyline` 라벨 노크아웃 제거(R-ROUTE-1), Label ink=픽셀 글자(G-LBL-INK-MATCH). | 줌 구간 선박 역행 횟수=0(기존 zoom_rev 스크립트). 라벨 원인 unexplained route gap(§8). ink 어긋남 ≤ 정지 라벨 분포 p95(측정 후). |
+| **P1** | NarrVisualSelector + R-NARR-VIS-1..4, G-NARR-VISUAL-COVERAGE/G-VISUAL-DENSITY(§9). 목표는 ref **p75–p90 초과**(북극성). | §9 지표. 지금은 미측정. |
+| **P1** | CI: 모션/오디오 QC 무조건 성공 처리 제거(집계 후 FAIL 정책), G-REF-SIM-REGRESS 연결, 골든 프레임 소수. | 회귀 거리(§7.4 12지표). 골든 드리프트=0(의도 변경 PR 제외). |
+| **P2** | 결정성(시드·입력 해시), 모듈 예외 격리, z-order 계약 테스트. `episode_render`/`modules`를 계약 뒤로 분리 시작. | 동일 입력 재렌더 불일치 여부(불일치 횟수, 오차 분포는 측정 후). 계약 단위테스트 통과. |
+| **P3** | 캐시 키 정교화, 프레임 계산 재사용, 플러그인으로 FX/스티커 뱅크 확장. 렌더 시간 계측을 리포트에 상시 기록. | 렌더 시간(측정 후 분포). 캐시 히트 여부(히트율 목표는 짓지 않음). |
+
+최상화는 P1 커버리지가 레퍼런스 상위권을 넘는 것, 안정화는 P0 결함 재발 0 + P1 골든/회귀 게이트, 최적화는 토큰 0 유지 + 캐시·결정적 재실행이다.
+
+## 10.6 미확인
+
+- 동일 커밋 재렌더의 픽셀/해시 안정도, 렌더 시간, 캐시 히트율 — 미측정.
+- `modules.py` vs `label_layout.py` 라벨 경로의 모든 이중 구현 여부, `learned_coverage` 키별 실제 렌더 사용 여부(load는 함) — 전수 미추적.
+- `LabelSmoother` ink 어긋남 원인(§8.5).
+- 에피소드 yaml 특수 분기의 전체 목록.
+- 외부 글의 테스트 개수 등 벤더 수치는 우리 지표가 아님.
