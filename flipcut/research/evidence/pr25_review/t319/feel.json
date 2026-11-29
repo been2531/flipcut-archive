@@ -1,0 +1,101 @@
+{
+ "RFJ": {
+  "sat_mean": 0.297,
+  "val_mean": 0.496,
+  "rms_contrast_p50": 0.124,
+  "luma_change_per_s_p50": 0.162,
+  "luma_change_per_s_p90": 0.345,
+  "independent_movers_p50": 1.0,
+  "independent_movers_p90": 6.0,
+  "moving_area_frac_p50": 0.929,
+  "dur_s": 60.0
+ },
+ "6yq": {
+  "sat_mean": 0.666,
+  "val_mean": 0.438,
+  "rms_contrast_p50": 0.19,
+  "luma_change_per_s_p50": 0.219,
+  "luma_change_per_s_p90": 0.426,
+  "independent_movers_p50": 1.0,
+  "independent_movers_p90": 3.2,
+  "moving_area_frac_p50": 0.963,
+  "dur_s": 60.0
+ },
+ "Djh": {
+  "sat_mean": 0.359,
+  "val_mean": 0.467,
+  "rms_contrast_p50": 0.14,
+  "luma_change_per_s_p50": 0.077,
+  "luma_change_per_s_p90": 0.536,
+  "independent_movers_p50": 2.0,
+  "independent_movers_p90": 7.2,
+  "moving_area_frac_p50": 0.334,
+  "dur_s": 60.0
+ },
+ "Fm": {
+  "sat_mean": 0.594,
+  "val_mean": 0.329,
+  "rms_contrast_p50": 0.154,
+  "luma_change_per_s_p50": 0.145,
+  "luma_change_per_s_p90": 0.585,
+  "independent_movers_p50": 1.0,
+  "independent_movers_p90": 4.0,
+  "moving_area_frac_p50": 0.541,
+  "dur_s": 73.2
+ },
+ "mtX": {
+  "sat_mean": 0.569,
+  "val_mean": 0.393,
+  "rms_contrast_p50": 0.143,
+  "luma_change_per_s_p50": 0.217,
+  "luma_change_per_s_p90": 0.437,
+  "independent_movers_p50": 1.0,
+  "independent_movers_p90": 4.0,
+  "moving_area_frac_p50": 0.952,
+  "dur_s": 102.8
+ },
+ "odf": {
+  "sat_mean": 0.807,
+  "val_mean": 0.308,
+  "rms_contrast_p50": 0.105,
+  "luma_change_per_s_p50": 0.09,
+  "luma_change_per_s_p90": 0.383,
+  "independent_movers_p50": 2.0,
+  "independent_movers_p90": 6.0,
+  "moving_area_frac_p50": 0.433,
+  "dur_s": 60.0
+ },
+ "ours_red_sea_pr": {
+  "sat_mean": 0.41,
+  "val_mean": 0.449,
+  "rms_contrast_p50": 0.099,
+  "luma_change_per_s_p50": 0.119,
+  "luma_change_per_s_p90": 0.182,
+  "independent_movers_p50": 1.0,
+  "independent_movers_p90": 4.0,
+  "moving_area_frac_p50": 0.776,
+  "dur_s": 86.2
+ },
+ "ours_panama_d": {
+  "sat_mean": 0.545,
+  "val_mean": 0.368,
+  "rms_contrast_p50": 0.093,
+  "luma_change_per_s_p50": 0.047,
+  "luma_change_per_s_p90": 0.145,
+  "independent_movers_p50": 3.0,
+  "independent_movers_p90": 5.0,
+  "moving_area_frac_p50": 0.483,
+  "dur_s": 65.2
+ },
+ "ours_hormuz_d": {
+  "sat_mean": 0.404,
+  "val_mean": 0.465,
+  "rms_contrast_p50": 0.103,
+  "luma_change_per_s_p50": 0.071,
+  "luma_change_per_s_p90": 0.133,
+  "independent_movers_p50": 2.0,
+  "independent_movers_p90": 5.0,
+  "moving_area_frac_p50": 0.73,
+  "dur_s": 61.0
+ }
+}
