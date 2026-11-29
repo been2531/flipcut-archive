@@ -84,6 +84,11 @@ def load(root: Path | None = None) -> dict:
             "drift_px_per_frame": float(lab.get("drift_px_per_frame") or 4.0),
             "anchor_freeze_px": float(lab.get("anchor_freeze_px") or 6.0),
             "line_obstacle_px": float(lab.get("line_obstacle_px") or 10.0),
+            "edge_ink_penalty": float(lab.get("edge_ink_penalty") if lab.get("edge_ink_penalty") is not None else 1.0),
+            "leader_trigger_px": float(lab.get("leader_trigger_px") if lab.get("leader_trigger_px") is not None else 36.0),
+            "leader_reach_px": float(lab.get("leader_reach_px") if lab.get("leader_reach_px") is not None else 120.0),
+            "leader_gap_px": float(lab.get("leader_gap_px") if lab.get("leader_gap_px") is not None else 8.0),
+            "label_gap_px": float(lab.get("label_gap_px") if lab.get("label_gap_px") is not None else 16.0),
             "settle_pan_h_s": float(lab.get("settle_pan_h_s")
                                     or ((cam.get("pan_h_s_median_range") or [0.0, 0.1002])[-1])),
             "max_speed_px_s": float(lab.get("max_speed_px_s") or 406.08),

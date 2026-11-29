@@ -14,6 +14,7 @@ import sys
 from PIL import Image, ImageDraw, ImageFont
 
 import ci_common as C
+import ggt_env as GE
 
 FW, FH = 270, 480
 COL = {"PASS": (46, 160, 67), "WARN": (219, 171, 9), "FAIL": (207, 34, 46)}
@@ -21,9 +22,11 @@ FRACS = (0.15, 0.50, 0.85)
 
 
 def font(size):
-    for p in ("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", "DejaVuSans-Bold.ttf"):
+    """Vendored / system font through the package's own portable lookup (no fixed path)."""
+    path = GE.font_path("sans_bold") or GE.font_path("inter")
+    if path:
         try:
-            return ImageFont.truetype(p, size)
+            return ImageFont.truetype(path, size)
         except OSError:
             pass
     return ImageFont.load_default()
@@ -31,7 +34,7 @@ def font(size):
 
 def duration(path):
     try:
-        r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path],
+        r = subprocess.run([GE.ffprobe(), "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path],
                            capture_output=True, text=True, timeout=60)
         return float(r.stdout.strip())
     except Exception:
@@ -40,7 +43,7 @@ def duration(path):
 
 def frame(path, t):
     try:
-        r = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-ss", f"{t:.2f}", "-i", path, "-frames:v", "1",
+        r = subprocess.run([GE.ffmpeg(), "-nostdin", "-v", "error", "-ss", f"{t:.2f}", "-i", path, "-frames:v", "1",
                             "-vf", f"scale={FW}:{FH}", "-f", "image2pipe", "-vcodec", "png", "-"],
                            capture_output=True, timeout=120)
         return Image.open(io.BytesIO(r.stdout)).convert("RGB")

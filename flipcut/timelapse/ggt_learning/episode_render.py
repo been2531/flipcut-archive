@@ -764,6 +764,7 @@ class EpisodeRenderer:
             asset_boxes.append((int(x - hw), int(y - hh), int(x + hw), int(y + hh)))
 
         glow = False
+        glow_rings: list[list[tuple[float, float]]] = []
         if SEL.has(mods, "region_outline_glow") and tw > 0.05:
             rings = []
             for ring in self.beat_rings.get(bid) or []:
@@ -773,6 +774,7 @@ class EpisodeRenderer:
             if rings:
                 MOD.draw_outline_glow(ov, rings, self.tokens, tw)
                 glow = True
+                glow_rings = rings
         if bid in self.stage.wash:
             self.region_frames.append({"t": round(float(t), 4), "beat": bid,
                                        "tw": round(float(tw), 4), "glow": bool(glow)})
@@ -799,8 +801,18 @@ class EpisodeRenderer:
         # (red_sea lost 30% label alpha on 142 frames) - placement keeps them out of the band.
         typ = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         cam_busy = self._camera_busy(t)
-        placed = self.stage.labels.place(t, pending, asset_boxes, lines=lines, cam_busy=cam_busy) \
-            if pending else self.stage.labels.place(t, [], asset_boxes, lines=lines)
+        # The plate's bright coastline / country-border hairline is a typography obstacle, read
+        # from the frame that is actually painted (so a camera move needs no geometry). A wash
+        # beat adds its own ivory region outline above the plate; that line is an obstacle too
+        # (panama t=9.8: "PANAMA" on the white Panama outline).
+        boundary = LL.BoundaryInkMap.from_plate(pil.convert("RGB"))
+        if glow_rings and boundary is not None:
+            rgn = self.tokens["region"]
+            core_w = max(2.0, float(rgn["default_border_px"]) * float(rgn["emphasis_stroke_mult"]) * 0.45)
+            boundary = boundary.with_strokes(glow_rings, width_px=core_w + 2.0, closed=True)
+        placed = self.stage.labels.place(t, pending, asset_boxes, lines=lines, cam_busy=cam_busy,
+                                        boundary=boundary) \
+            if pending else self.stage.labels.place(t, [], asset_boxes, lines=lines, boundary=boundary)
         # Routes were queued, not painted: knock them out under typography (ink box +
         # typography.line_obstacle_px halo) so a path cannot run through a place name,
         # then recompute occ against the gapped strokes. The G-LBL-OCC threshold is unchanged.
@@ -817,6 +829,9 @@ class EpisodeRenderer:
         for rec in placed:
             if float(rec.get("alpha") or 0.0) <= 0.0:
                 continue
+            lead = rec.get("leader")
+            if lead:
+                self._draw_leader(typ, lead, float(rec["alpha"]))
             self._blit(typ, rec)
 
         ova = np.asarray(ov).copy()
@@ -1246,6 +1261,25 @@ class EpisodeRenderer:
         t0 = bs + float(self.stage.wash_at.get(bid, 0.0)) * dur
         return key, MOD.region_weight(t, t0, self.tokens)
 
+    def _draw_leader(self, layer: Image.Image, lead: dict, alpha: float) -> None:
+        """Hairline + end dot from a label to the point it names (reference LeaderLabel).
+
+        Thin dark casing under a white hairline so the line reads on water and on land; the end
+        dot sits on the anchor. Drawn on the typography layer, so the caption-band alpha never
+        dims it and the text paints over its own start.
+        """
+        d = ImageDraw.Draw(layer)
+        a = max(0.0, min(1.0, alpha))
+        p0 = (float(lead["x0"]), float(lead["y0"]))
+        p1 = (float(lead["x1"]), float(lead["y1"]))
+        d.line([p0, p1], fill=(8, 10, 14, int(200 * a)), width=4)
+        d.line([p0, p1], fill=(250, 250, 248, int(225 * a)), width=2)
+        r = 3.5  # measured 7 px end dot in the reference
+        d.ellipse((p1[0] - r - 1, p1[1] - r - 1, p1[0] + r + 1, p1[1] + r + 1),
+                  fill=(8, 10, 14, int(220 * a)))
+        d.ellipse((p1[0] - r, p1[1] - r, p1[0] + r, p1[1] + r),
+                  fill=(250, 250, 248, int(240 * a)))
+
     def _blit(self, ov: Image.Image, rec: dict) -> None:
         kind = rec["kind"]
         extra = rec.get("extra") or {}
@@ -1283,14 +1317,14 @@ def _queue_label(self, ctx, text, x, y, dx=0.0, dy=0.0, rid=None, kind="place", 
 
 def _queue_number(self, ctx, text, x, y, sub=None, dx=0.0, dy=0.0, follow=False, rid=None,
                   ax=None, ay=None, white=False, num_kind="count", font=None, tilt=0.0, style_px=None,
-                  block_h=None):
+                  block_h=None, block_w=None):
     ctx["pending"].append({"id": rid or f"number:{text}", "text": text,
                            "ax": float(ax if ax is not None else x), "ay": float(ay if ay is not None else y),
                            "pref_dx": float(x - (ax if ax is not None else x)),
                            "pref_dy": float(y - (ay if ay is not None else y)),
                            "kind": "number", "font": font or (self.f_unit if white else self.f_num),
                            "follow": follow, "tilt": float(tilt), "style_px": style_px,
-                           "block_h": block_h,
+                           "block_h": block_h, "block_w": block_w,
                            "extra": {"secondary": sub, "num_kind": num_kind,
                                      "fill_p": None, "fill_s": None}})
 
@@ -1369,10 +1403,10 @@ def op_number(self, ctx, op):
                                       kind, op["text"], op.get("sub"), ctx["beat"].get("narration") or "")})
     st = self.text.style(kind)
     f_num = self.text.font(kind)
-    block_h = self.text.ink_size(kind, op["text"], op.get("sub"),
-                                 tilt_deg=self.text.tilt(kind))[1]
+    ink_w, ink_h = self.text.ink_size(kind, op["text"], op.get("sub"),
+                                      tilt_deg=self.text.tilt(kind))
     _queue_number(self, ctx, op["text"], x + op.get("dx", 0), y + op.get("dy", 0), sub=op.get("sub"),
-                  block_h=block_h,
+                  block_h=ink_h, block_w=ink_w,
                   follow=follow, rid=rid, ax=x, ay=y, white=bool(op.get("white")), num_kind=kind,
                   font=self.text.font(kind), tilt=self.text.tilt(kind),
                   style_px=(st.get("px") or {}).get("p50"))

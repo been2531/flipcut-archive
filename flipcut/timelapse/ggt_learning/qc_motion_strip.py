@@ -35,6 +35,14 @@ SCALE_TO_1080 = 2.0
 # the fade frame at t=60.8: luma <= 20, the 12 %-brightness variant: luma <= 13.5), so no
 # frame that still shows the map is skipped.
 EDGE_CONTENT_MIN_LUMA = 20.0
+# Shadow ring geometry (analyze scale, 540x960 = 0.5x of 1080p): the ring the shadow is read
+# in reaches SHADOW_HALO_R px past the ink (the 9x9 halo kernel), and the dark stroke drawn
+# around every glyph is SHADOW_STROKE_R px wide. Dark ink closer than the sum to *another*
+# glyph's ink is that glyph's stroke or shadow, not this one's (PR #26 hormuz: the leftmost
+# label glyph read its neighbour's stroke as a 16.8 px shadow while every real shadow sat at
+# dx 2.0-3.9 px).
+SHADOW_HALO_R = 4
+SHADOW_STROKE_R = 2
 
 
 def load_font(size: int) -> ImageFont.ImageFont:
@@ -335,13 +343,33 @@ def analyze_captions(bgr: np.ndarray) -> dict:
     }
 
 
-def measure_shadow_offsets(bgr: np.ndarray) -> list[dict]:
-    """Measure soft shadow offset (dx, dy) per isolated tall glyph over uniform map bg."""
+def measure_shadow_offsets(bgr: np.ndarray, stats: dict | None = None) -> list[dict]:
+    """Measure soft shadow offset (dx, dy) per isolated tall glyph over uniform map bg.
+
+    Two structural exclusions keep the sample a *shadow* measurement (PR #26, hormuz
+    shadow_offset_std_px=5.4 with real glyph shadows at dx 2.0-3.9 px):
+
+    * neighbour ink: dark pixels within ``SHADOW_HALO_R + SHADOW_STROKE_R`` of another
+      glyph's ink are that glyph's stroke/shadow, not this one's - the leftmost glyph of a
+      label read its neighbour's stroke as a 16.8 px shadow;
+    * bright boundary ink: a coastline / country-border hairline inside the ring makes the
+      local background non-uniform (the same line the typography now avoids), so the
+      cluster is skipped instead of measured.
+
+    ``stats`` (optional) collects how many clusters each rule skipped, for the QC report.
+    """
     gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY).astype(np.float32)
     hsv = cv2.cvtColor(bgr, cv2.COLOR_BGR2HSV)
     clean = _stroked_glyph_mask(bgr, min_h=16, max_h=46, max_w=40)
     n, lab, st, _ = cv2.connectedComponentsWithStats(clean)
     samples = []
+    if stats is not None:
+        stats.setdefault("clusters", 0)
+        stats.setdefault("neighbour_trim", 0)
+        stats.setdefault("skipped_boundary", 0)
+    # Reach of another glyph's stroke+shadow: the halo ring plus the drawn stroke.
+    near = SHADOW_HALO_R + SHADOW_STROKE_R
+    k_near = np.ones((2 * near + 1, 2 * near + 1), np.uint8)
     # Precompute centers so we only sample glyphs that have a nearby horizontal neighbor (real text, not lone route curves)
     cands = []
     for i in range(1, n):
@@ -371,18 +399,67 @@ def measure_shadow_offsets(bgr: np.ndarray) -> list[dict]:
             continue
         bg_med = float(np.median(bg_outer))
         bg_std = float(np.std(bg_outer))
+        # A bright coastline / country-border line inside the ring: the local contrast the
+        # shadow is measured against is not uniform, skip the cluster. Dark ink that belongs
+        # to another glyph's stroke/shadow is trimmed the same way. This is tested before the
+        # uniformity floor so the reason a cluster is dropped is reported as what it is.
+        crop_lab = lab[y0:y1, x0:x1].copy()
+        crop_lab[crop_lab == i] = 0
+        # The neighbour's *bright fill* may start outside this tight crop, so the interference
+        # test reads a wider window: otherwise its dark stroke two pixels away is invisible.
+        wx0, wy0 = max(0, x - near - pad), max(0, y - near - pad)
+        wx1, wy1 = min(ANALYZE_W, x + w + near + pad), min(ANALYZE_H, y + h + near + pad)
+        wide = lab[wy0:wy1, wx0:wx1].copy()
+        wide[wide == i] = 0
+        foreign_wide = cv2.dilate((wide > 0).astype(np.uint8), k_near) > 0
+        ox, oy = x0 - wx0, y0 - wy0
+        foreign = foreign_wide[oy:oy + (y1 - y0), ox:ox + (x1 - x0)] & halo_zone
+        halo_free = halo_zone & (~foreign)
+        bright = halo_free & (sub_g > (bg_med + 40.0))
+        if int(bright.sum()) > max(6, 0.02 * int(halo_zone.sum())):
+            if stats is not None:
+                stats["clusters"] += 1
+                stats["skipped_boundary"] += 1
+            continue
         # Only sample where background is uniform enough not to confuse coastline with shadow
         if bg_med < 44.0 or bg_std > 13.5:
             continue
-        dark_halo = halo_zone & (sub_g < (bg_med - 16.0))
+        if stats is not None and int(foreign.sum()) > 0:
+            stats["neighbour_trim"] += 1
+        dark_halo = halo_free & (sub_g < (bg_med - 16.0))
         if np.sum(dark_halo) < 28:
             continue
         gy, gx = np.where(sub_m > 0)
         sy, sx = np.where(dark_halo)
         dx = (float(np.mean(sx)) - float(np.mean(gx))) * SCALE_TO_1080
         dy = (float(np.mean(sy)) - float(np.mean(gy))) * SCALE_TO_1080
+        if stats is not None:
+            stats["clusters"] += 1
         samples.append({"dx": round(dx, 2), "dy": round(dy, 2)})
     return samples
+
+
+def summarize_shadow_offsets(samples: list[dict], rules: dict) -> dict:
+    """Median / std / status of the measured shadow offsets.
+
+    The pass/warn/fail bounds stay the learned rules.yaml values; this only names the
+    statistic so the same code decides the strip verdict and a unit test can pin it.
+    """
+    if len(samples) >= 3:
+        dx_std = round(float(np.std([s["dx"] for s in samples])), 2)
+        dy_std = round(float(np.std([s["dy"] for s in samples])), 2)
+        dx_med = round(float(np.median([s["dx"] for s in samples])), 2)
+        dy_med = round(float(np.median([s["dy"] for s in samples])), 2)
+        worst = max(dx_std, dy_std)
+        sh_w = float(rules.get("shadow_offset_std_px_warn", 2.5))
+        sh_f = float(rules.get("shadow_offset_std_px_fail", 4.5))
+        status = "FAIL" if worst > sh_f else ("WARN" if worst > sh_w else "PASS")
+    else:
+        dx_std = dy_std = worst = 0.0
+        dx_med = dy_med = 0.0
+        status = "PASS"
+    return {"n": len(samples), "median": [dx_med, dy_med], "std": [dx_std, dy_std],
+            "std_max": worst, "status": status}
 
 
 def measure_bottom_strip_anomaly(bgr: np.ndarray) -> float:
@@ -702,6 +779,7 @@ def evaluate_motion_strip(
     caption_records: list[dict] = []
     crossfade_overlaps: list[dict] = []
     shadow_samples: list[dict] = []
+    shadow_stats: dict = {}
     bottom_drops: list[tuple[float, float]] = []
     edge_smears: list[tuple[float, float, dict]] = []
     flagged_t: dict[float, list[str]] = {}
@@ -761,7 +839,7 @@ def evaluate_motion_strip(
                 flag(t_s, "XFD")
 
         # 4. Shadow offset samples
-        sh = measure_shadow_offsets(bgr)
+        sh = measure_shadow_offsets(bgr, stats=shadow_stats)
         for s in sh:
             s["t_s"] = t_s
             shadow_samples.append(s)
@@ -795,15 +873,10 @@ def evaluate_motion_strip(
     max_pop_pct = round(max([p["pop_pct"] for p in scale_pops], default=0.0), 2)
     n_xfd = len(crossfade_overlaps)
 
-    if len(shadow_samples) >= 3:
-        dx_std = round(float(np.std([s["dx"] for s in shadow_samples])), 2)
-        dy_std = round(float(np.std([s["dy"] for s in shadow_samples])), 2)
-        shadow_std_max = max(dx_std, dy_std)
-        dx_med = round(float(np.median([s["dx"] for s in shadow_samples])), 2)
-        dy_med = round(float(np.median([s["dy"] for s in shadow_samples])), 2)
-    else:
-        dx_std = dy_std = shadow_std_max = 0.0
-        dx_med = dy_med = 0.0
+    sh_sum = summarize_shadow_offsets(shadow_samples, rules)
+    dx_std, dy_std = sh_sum["std"]
+    shadow_std_max = sh_sum["std_max"]
+    dx_med, dy_med = sh_sum["median"]
 
     max_bottom_drop = round(max(d for _, d in bottom_drops), 2)
     max_drop_t = max(bottom_drops, key=lambda x: x[1])[0]
@@ -851,12 +924,9 @@ def evaluate_motion_strip(
         f"{n_xfd} frames with simultaneous double-line captions (FAIL >= {xfd_f})",
     )
 
-    sh_w = float(rules.get("shadow_offset_std_px_warn", 2.5))
-    sh_f = float(rules.get("shadow_offset_std_px_fail", 4.5))
     if len(shadow_samples) >= 3:
         add_check(
-            "shadow_offset_std_px", shadow_std_max,
-            "FAIL" if shadow_std_max > sh_f else ("WARN" if shadow_std_max > sh_w else "PASS"),
+            "shadow_offset_std_px", shadow_std_max, sh_sum["status"],
             f"median=({dx_med}, {dy_med})px, std=({dx_std}, {dy_std})px across {len(shadow_samples)} clusters",
         )
     else:
@@ -933,6 +1003,8 @@ def evaluate_motion_strip(
             "subtitle_crossfade_overlap_frames": n_xfd,
             "subtitle_crossfade_events": crossfade_overlaps,
             "shadow_clusters_measured": len(shadow_samples),
+            "shadow_clusters_skipped_boundary": int(shadow_stats.get("skipped_boundary") or 0),
+            "shadow_clusters_neighbour_trim": int(shadow_stats.get("neighbour_trim") or 0),
             "shadow_offset_median_px": [dx_med, dy_med],
             "shadow_offset_std_px": [dx_std, dy_std],
             "bottom_edge_luma_drop_max": max_bottom_drop,

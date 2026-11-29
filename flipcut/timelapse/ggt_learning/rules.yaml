@@ -75,6 +75,11 @@ label_visibility:                         # map-label rules (dwell, edge, drift,
   max_speed_px_s: 406.08                  # presets camera_policy.qc_bounds.pan_h_s_p90_upper_bound 0.376 x 1080 (request G-LBL-SPEED)
   callout_gap_px: 14                      # gap between an ident tag and the sprite's top edge
   ident_hold_overflow_s: 0.4              # an ident hold may run past its narration line by this much to keep ident_hold_s_bounds
+  edge_ink_penalty: 1.0                   # a candidate whose ink sits on the plate's bright coastline/border hairline scores as if that fraction were occluded (0 = no brightness avoidance)
+  leader_trigger_px: 36                   # a label that dodged this far from its op's offset is connected to its anchor by a hairline (reference rank-badge leader 56 px)
+  leader_reach_px: 120                    # longest leader drawn; GGT LeaderLabel (Diomede 28.1 s) measured hairline 120 px + 7 px end dot
+  leader_gap_px: 8                        # the hairline starts this far outside the label box, so it never touches a glyph
+  label_gap_px: 0                         # minimum air between two labels' ink boxes (a value's unit line must not touch the next name)
 
 route_policy:                             # how a route line lives across beats (v8c carry-over look; visual match, not measured)
   carryover_alpha: 0.25                   # a red route from an earlier beat stays faintly on the map in the beats that follow
