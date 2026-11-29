@@ -355,3 +355,56 @@ v8c(11-26) / upload_pr22(11-27 09:39) / upload_pr_fix(PR23, 11-27 13:53) / uploa
 - 게이트가 통과하도록 라벨 alpha 를 올리거나 trace 만 고치기 (픽셀 기준으로 판단).
 - 배 역행을 막으려고 beat 마다 배를 숨기거나 red_sea 전용 카메라 bbox 를 넣기.
 - 이 문서는 docs 만이다. 재렌더·업로드·workflow_dispatch·머지 없음 (커밋은 `[skip ci]`).
+
+---
+
+# 8. (t325u) red_sea t=24~26s 항로선 끊김 · 텍스트 z-order
+
+사용자 요구: (1) 항로선은 의도한 경우 외에는 끊기면 안 된다. (2) 그래픽 선과 텍스트가 겹치면 텍스트가 항상 위. 재렌더·업로드·dispatch·머지 없음, 측정은 PR run 46229268084 red_sea 산출물(mp4, label_traces)만.
+증거: `evidence/pr25_review/t325/` — `label_route_crops.jpg`(t=24.4/24.8/25.0/25.4/26.0 크롭), `gap_annot.jpg`, `route_gap2.py`, `route_gap2.json`. (로컬: /workspace/ref_cmp/t325/)
+
+## 8.1 측정
+
+- 항로선 마스크 = 1080p 프레임에서 선 채움색(244,192,55) 근방 픽셀(+skeleton), 선 끝점 쌍 사이 간격.
+- **끊김은 'BAB EL-MANDEB' 라벨 주변에서만** 시간에 따라 생김. 라벨은 해협 점(anchor)에서 오른쪽 항로선 위에 놓임.
+  - t=24.8: 점 → 동쪽 재개 지점까지 약 180px 연속 구간이 사라짐(라벨 아래).
+  - t=25.0: 점→선 조각 시작 간격 ≈ 84px, 조각 하나(글자 바로 밑에 '밑줄'처럼 남음), 다음 간격 ≈ 98px. 점~재개 지점 구간의 대부분(약 170px)이 비어 있음. 위 두 간격은 모두 트레이스의 BAB 잉크박스(+10px halo) 근방(`near_label=BAB EL-MANDEB`).
+  - t=25.4 / 25.8 / 26.0: 간격 103+84 / 82+72+69 / 120+85 px — 모두 라벨 근처. 라벨이 항로선 위쪽으로 벗어난 뒤(25.4 이후 일부 프레임)에는 선이 이어짐(crops 참조).
+  - 라벨 근처가 아닌 다른 간격(수십~수백 px)은 선박 아이콘/화살표가 선 위에 있는 곳, 프레임 밖, 진행형으로 아직 그려지지 않은 구간이 섞여 마스크만으로 분리 안 됨 → **분리 미확정**(아래 8.5).
+- 경로 데이터 자체: 동일 선이 라벨이 비켜난 프레임(24.0, 25.4~26.0 일부)에서 연속으로 보임 → 폴리라인 자체는 연속.
+
+## 8.2 끊김 원인 — **확정: 라벨 아래 노크아웃** (줌/_lane_bounds·경로 데이터 아님)
+
+- `episode_render.py:_paint_route_strokes` → `label_layout.py:gap_polyline(pts, ink_boxes, pad=typography.line_obstacle_px(=10))` 가 라벨 잉크박스+10px 에 걸린 선분을 잘라 그림 (커밋 af8e2b8 "route typography knockout"). 호출 위치는 `episode_render.py` frame(): `placed = labels.place(...)` 직후 `gap_line_entries`, `_paint_route_strokes`.
+- `_lane_bounds` 는 선박 인덱스 범위만 정함(§7.1-b). 선 그리기와 무관 → 제외.
+- 라벨 배치(`label_layout.place` / `LabelSmoother`)가 항로선을 '장애물'로 보지만 anchor(해협 점)가 항로 위라 회피 못 하면 그냥 위에 얹고, 선을 지워서 해결함(역전된 해결 순서: 글자를 비키는 대신 선을 자름).
+- 조각 '밑줄' 현상: 노크아웃 박스(트레이스 ink)와 실제로 그려진 글자가 어긋남 **측정**: BAB 라벨 트레이스 ink y=1062~1102 vs 픽셀 글자 행 ≈1027~1076 (t=25.0, 위로 26~35px), t=25.4: ink 1023~1063 vs 998~1047. 같은 프레임 Yemen 은 ink 753~803 vs 픽셀 750~804 (일치). 즉 **offset 이 움직이는 라벨에서만 어긋남**. 원인 **미확정**(후보: `LabelSmoother._ink` 가 'chosen vs mid-hop ink' 를 다르게 기록한다는 `revise_line_occ` 주석, tilt 로 인한 축정렬 박스 오차, `_blit` 가 rec x,y 대신 다른 좌표 사용). 이 어긋남이 있으면 노크아웃·G-LBL-OCC·G-NUM-NOOVERLAP 모두 실제 글자와 다른 좌표로 판정됨.
+
+## 8.3 z-order 현황 — **글자가 항상 선 위 (확정)**
+
+- 순서(`episode_render.py` frame()): plate → 항로선 `_paint_route_strokes`(ov 레이어) → 화살표(heading/flow)·asset_ov → `ov.alpha_composite(typ)`(글자 레이어) → `K.draw_captions`(하단 밴드) → ending_fade. 글자(typ)는 지도 그래픽 중 맨 위. 크롭에서도 선이 글자를 덮는 픽셀 없음.
+- 따라서 사용자가 원하는 '글자 위, 선 연속'은 **노크아웃 없이 달성 가능한 구조**. 노크아웃은 z-order 문제가 아니라 별도 정책이며 사용자 요구(2)와 충돌함.
+- 글자 뒤 어두운 박스는 없음. 어두운 외곽은 얇은 스트로크(`outline.width_px`)+소프트 섀도(`shadow alpha` 기본 0.35, `text_styles.py` / `draw_stroked_text`) 뿐. 노란 선 위 글자 가독성은 스트로크·섀도가 담당. 가독성이 부족하면 §7.1-a 의 학습된 stroke/glow 소비로 해결(노크아웃으로 해결 금지).
+
+## 8.4 일반 규칙 + 게이트 제안 (주제 하드코딩 금지, 임계값은 레퍼런스/실측만)
+
+규칙 R-ROUTE-1: 항로선 폴리라인은 '의도한 끊김'(아직 안 그려진 progressive 구간, 프레임 밖, 선박·자산 스프라이트가 위에 놓인 곳, 의도적 점선)을 제외하고 시각적으로 연속이어야 한다. 라벨 아래라고 선을 지우지 않는다. 라벨 배치 우선순위: anchor 근처 후보 중 선 교차 최소 → 못 피하면 글자를 선 위에 얹는다(선 유지).
+규칙 R-ROUTE-2: 노크아웃을 쓸 경우에도 레퍼런스에서 그런 처리가 측정된 비율/길이 이내여야 하고(미측정이면 사용 금지), 박스는 실제 그려진 글자 픽셀 기준.
+규칙 R-Z-1: 글자 레이어는 지도 그래픽(선·화살표·자산·외곽선) 모두보다 위, 캡션 밴드 외에 글자 위에 그려지는 것이 없다.
+
+**G-ROUTE-CONTINUITY** (FAIL 후보; 처음엔 WARN+리포트로 시작해 레퍼런스 분포 확보 후 FAIL)
+- 입력: 프레임별로 렌더러가 칠한 `route_strokes` 폴리라인(`_paint_route_strokes` 의 `st["pts"]`, 화면좌표)과 실제 그린 조각(`pieces`).
+- 지표: 폴리라인 전체 중 프레임 안·진행 구간·선박/자산 박스 밖에서 칠해지지 않은 길이 `unexplained_gap_px` (원인별 분리: label_knockout / clip / asset / data).
+- 판정: `label_knockout` 길이 > 레퍼런스에서 같은 방식으로 측정한 p95 → FAIL. 레퍼런스 mp4 에서 경로선 단절 분포는 **이번에 미측정**(unmeasured) — 측정 스크립트는 `evidence/.../t325/route_gap2.py` 기반으로 `build_learned_bot_requests.py` 에 학습 항목(`route_gap_len_px` p50/p95) 추가해 얻는다. 측정 전까지 임계값을 지어내지 않고 WARN + 값만 기록. 참고 실측(ours): t=24.8~26.0 에서 라벨 연관 간격 최대 ≈180px.
+- 픽셀 교차검증: 최종 프레임 마스크 skeleton 끝점 쌍 간격이 위 폴리라인 기준 gap 과 일치하는지(트레이스만 고쳐 통과시키는 꼼수 방지).
+
+**G-TEXT-ZORDER**
+- 구조: 프레임 합성 레이어 순서를 기록(`layer_order`), 글자 레이어 이후에 합성되는 것이 caption/fade 뿐인지 단위테스트 + 런타임 assert.
+- 픽셀: 라벨 alpha ≥ 0.5 이면, 글자 채움 마스크(렌더 시 글자만 그린 레이어의 alpha>0.9 픽셀) 위 최종 프레임 색이 선언 채움색과 거리 ≤ tol 인 비율 ≥ q. q/tol 은 라벨과 선이 겹치지 않는 프레임의 같은 비율 분포(실측 p5)에서 학습. 선·화살표·자산이 글자를 가리면 FAIL.
+- 짝 게이트 **G-LBL-INK-MATCH**: 라벨 trace ink 와 픽셀 글자 박스 어긋남 > 레퍼런스/정지 라벨 어긋남 p95 (ours: 움직이는 BAB 라벨 26~35px, 정지 Yemen ≤3px) 이면 FAIL. 노크아웃/겹침 게이트의 좌표 신뢰도 확보용.
+
+## 8.5 미확정 / 미측정
+- 라벨 무관 간격(선박 아이콘·진행 구간·프레임 밖)은 마스크만으로 원인 분리 못 함 → G-ROUTE-CONTINUITY 가 폴리라인 기준으로 원인별 집계해야 확정 가능.
+- BAB 라벨 ink 와 그려진 글자의 어긋남 원인 미확정(8.2).
+- 레퍼런스의 항로선 단절·노크아웃 분포 미측정(지어내지 않음).
+- 스크린샷 파일은 박스에서 읽을 수 없어(비공개) 사용자 화면과 동일 프레임은 아티팩트 mp4 로 대체해 확인함.
