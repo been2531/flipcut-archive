@@ -7,7 +7,9 @@ Same insert body the box uploader uses (categoryId 27, selfDeclaredMadeForKids f
 The box uploader's contract (topic approval files, publish-gate queue, custom thumbnails, 24 localizations) lives on
 the box and cannot run in CI, so this script keeps only the safe core: channel guard, private status, never twice.
 
-env: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN, OUT_DIR, EPISODES, EXPECT_CHANNEL_ID
+env: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN, OUT_DIR, EPISODES, EXPECT_CHANNEL_ID,
+     TITLE_VERSION (optional, e.g. "v2": the title becomes "<title> (v2)" so a re-render never collides with, or
+     replaces, an earlier upload)
 Writes OUT_DIR/upload_results.json. Exit code is always 0 so the Telegram step still runs.
 """
 from __future__ import annotations
@@ -175,8 +177,11 @@ def main() -> int:
                 raise RuntimeError(f"playlist create -> {s}")
             pl = json.loads(b)["id"]
         res["playlist"] = f"https://www.youtube.com/playlist?list={pl}"
+        ver = (os.environ.get("TITLE_VERSION") or "").strip()
         for e in todo:
-            m = META[e]
+            m = dict(META[e])
+            if ver:
+                m["title"] = f"{m['title']} ({ver})"
             if m["title"] in existing:                       # never twice
                 vid, state = existing[m["title"]], "already on the channel (not uploaded again)"
             else:

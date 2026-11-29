@@ -2,7 +2,9 @@
 """Telegram summary for the Actions render workflow (reads QC sidecars + upload results, never prints secrets).
 
 env: TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, RUN_URL, OUT_DIR, EPISODES (space separated),
-     JOB_STATUS (success|failure|cancelled)
+     JOB_STATUS (success|failure|cancelled|skipped), RUN_EVENT, UPLOAD_ENABLED (true|false)
+Sends ONE message per run: the result text as the caption of the comparison sheet photo (OUT_DIR/ci_sheet.jpg)
+when it fits Telegram's 1024-char caption limit, otherwise the full text followed by the photo.
 """
 from __future__ import annotations
 
@@ -11,6 +13,7 @@ import json
 import os
 import urllib.parse
 import urllib.request
+import uuid
 
 import ci_common as C
 
@@ -33,6 +36,8 @@ for e in eps:
         row += f"\n  {u['state']}" + (f": {u['studio']}" if u.get("studio") else "")
     elif v["status"] == "FAIL":
         row += "\n  upload skipped (QC fail)"
+    elif os.environ.get("UPLOAD_ENABLED") != "true":
+        row += "\n  not uploaded (" + ("pull_request run" if os.environ.get("RUN_EVENT") == "pull_request" else "upload off") + ")"
     lines.append(row)
 now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime("%Y-%m-%d %H:%M KST")
 head = "✅ FlipCut PR25 re-render done" if ok else "❌ FlipCut PR25 re-render failed"
@@ -45,7 +50,33 @@ if up.get("error"):
     extra.append(f"upload problem: {up['error']}")
 text = "\n".join([head, "bot: Chief of Staff", "task: FlipCut PR25 re-render", f"time: {now}", *lines, *extra, nxt,
                   "mp4s: downloadable from the run page", os.environ["RUN_URL"]])
-data = urllib.parse.urlencode({"chat_id": os.environ["TELEGRAM_CHAT_ID"], "text": text,
-                               "disable_web_page_preview": "true"}).encode()
-r = urllib.request.urlopen(f"https://api.telegram.org/bot{os.environ['TELEGRAM_BOT_TOKEN']}/sendMessage", data, timeout=30)
-print("telegram status", r.status)
+api = f"https://api.telegram.org/bot{os.environ['TELEGRAM_BOT_TOKEN']}"
+chat = os.environ["TELEGRAM_CHAT_ID"]
+sheet = f"{out}/ci_sheet.jpg"
+
+
+def post(method, fields, files=None):
+    if files:
+        b = "----flipcut" + uuid.uuid4().hex
+        body = b""
+        for k, v in fields.items():
+            body += f'--{b}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode()
+        for k, (name, blob) in files.items():
+            body += (f'--{b}\r\nContent-Disposition: form-data; name="{k}"; filename="{name}"\r\n'
+                     f'Content-Type: image/jpeg\r\n\r\n').encode() + blob + b"\r\n"
+        body += f"--{b}--\r\n".encode()
+        req = urllib.request.Request(f"{api}/{method}", body, {"Content-Type": f"multipart/form-data; boundary={b}"})
+    else:
+        req = urllib.request.Request(f"{api}/{method}", urllib.parse.urlencode(fields).encode())
+    return urllib.request.urlopen(req, timeout=60).status
+
+
+if os.path.isfile(sheet):
+    blob = open(sheet, "rb").read()
+    if len(text) <= 1024:
+        print("telegram sendPhoto", post("sendPhoto", {"chat_id": chat, "caption": text}, {"photo": ("sheet.jpg", blob)}))
+    else:
+        print("telegram sendMessage", post("sendMessage", {"chat_id": chat, "text": text, "disable_web_page_preview": "true"}))
+        print("telegram sendPhoto", post("sendPhoto", {"chat_id": chat}, {"photo": ("sheet.jpg", blob)}))
+else:
+    print("telegram sendMessage", post("sendMessage", {"chat_id": chat, "text": text, "disable_web_page_preview": "true"}))
