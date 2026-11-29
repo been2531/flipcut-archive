@@ -30,6 +30,11 @@ from PIL import Image, ImageDraw, ImageFont
 RULES_DEFAULT = Path(__file__).resolve().parent / "rules.yaml"
 ANALYZE_W, ANALYZE_H = 540, 960  # exact 0.5x of 1080x1920 -> scale_to_1080 = 2.0
 SCALE_TO_1080 = 2.0
+# An edge streak is only measurable while the outermost row still carries light. The bound
+# sits inside the fade-only band measured on the PR #25 hormuz tail (content rows: luma >= 79;
+# the fade frame at t=60.8: luma <= 20, the 12 %-brightness variant: luma <= 13.5), so no
+# frame that still shows the map is skipped.
+EDGE_CONTENT_MIN_LUMA = 20.0
 
 
 def load_font(size: int) -> ImageFont.ImageFont:
@@ -406,12 +411,21 @@ def measure_bottom_strip_anomaly(bgr: np.ndarray) -> float:
     return round(min(drop, 12.0), 2)
 
 
-def measure_edge_smear(bgr: np.ndarray) -> dict:
-    """Detect BORDER_REPLICATE edge-smearing streaks along the 4 outer edges (in 1080p px)."""
+def measure_edge_smear(bgr: np.ndarray, min_luma: float = EDGE_CONTENT_MIN_LUMA) -> dict:
+    """Detect BORDER_REPLICATE edge-smearing streaks along the 4 outer edges (in 1080p px).
+
+    A replicated edge repeats the outermost map row, so the streak is only meaningful while
+    that row still carries light. On a fade-out frame it does not: every row-to-row
+    difference falls under the flat-row threshold and the walk runs down the strip (hormuz
+    t=60.8 in PR #25: 22 px on a frame whose luma had dropped to 15.7, measured 0 px at
+    t=58.0 with the same camera and plate). An edge whose outer rows carry less than
+    ``EDGE_CONTENT_MIN_LUMA`` is skipped and reported in ``skipped_edges``.
+    """
     if bgr.shape[1] != ANALYZE_W or bgr.shape[0] != ANALYZE_H:
         bgr = cv2.resize(bgr, (ANALYZE_W, ANALYZE_H), interpolation=cv2.INTER_AREA)
     gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY).astype(np.float32)
     edges = {}
+    skipped = []
     max_run_1080 = 0.0
     for name, strip, ax in (
         ("left", gray[:, :60], 1),
@@ -419,6 +433,14 @@ def measure_edge_smear(bgr: np.ndarray) -> dict:
         ("top", gray[:60, :], 0),
         ("bottom", gray[-60:, :][::-1, :], 0),
     ):
+        luma = float(np.mean(strip[:3]))
+        # No light on the edge row = nothing for a replicated line to repeat; the walk would
+        # only be counting fade noise. A texture test was tried first and rejected: at 12 %
+        # brightness the quantiser lifts row texture back to 0.44 on this very frame.
+        if luma < float(min_luma):
+            edges[name] = 0.0
+            skipped.append(name)
+            continue
         diffs = np.mean(np.abs(np.diff(strip, axis=ax)), axis=1 - ax)
         perp_std = np.std(strip, axis=1 - ax)
         run = 0
@@ -431,7 +453,7 @@ def measure_edge_smear(bgr: np.ndarray) -> dict:
         edges[name] = px_1080
         if px_1080 > max_run_1080:
             max_run_1080 = px_1080
-    return {"max_smear_1080_px": max_run_1080, "edges_1080_px": edges}
+    return {"max_smear_1080_px": max_run_1080, "edges_1080_px": edges, "skipped_edges": skipped}
 
 
 def symmetric_border_flicker_pair(a_bgr: np.ndarray, b_bgr: np.ndarray) -> float | None:
@@ -475,6 +497,112 @@ def symmetric_border_flicker_pair(a_bgr: np.ndarray, b_bgr: np.ndarray) -> float
     diff = np.abs(ra - rb)[bmask]
     mean_r = float(np.mean(0.5 * (ra + rb)[bmask]))
     return float(np.mean(diff) / max(1.0, mean_r))
+
+
+def measure_rhythm(video_path: Path, fps: float = 8.0) -> dict:
+    """Reference-shaped rhythm metrics for one video (PR #25 §2).
+
+    Same code path as ``research/evidence/pr25_review/rhythm.py``: 270x480 decode at 8 fps,
+    ``segment_scenes.pass_motion`` + transition detector + ``measure_reference_extras.camera_moves``.
+    Works on any episode, so the numbers are comparable with the six measured references.
+    """
+    import segment_scenes as SS
+    import measure_reference_extras as M
+
+    w0, h0, _fps0, dur = SS.probe(Path(video_path))
+    crop = SS.crop_filter(w0, h0)
+    fr = SS.decode(Path(video_path), 270, 480, fps, vf_pre=crop)
+    if not float(dur or 0.0) > 0.0 and len(fr):
+        # chunked renders report 0 packets on some containers; the decoded length is exact
+        dur = len(fr) / float(fps)
+    rows = SS.pass_motion(fr, fps)
+    trans = SS.detect_transitions(rows, fps)
+    beats = SS.camera_beats(rows, fps)
+    bb = [0.0]
+    for t in sorted(set([x["t"] for x in trans] + beats)) + [dur]:
+        if t - bb[-1] >= 0.35:
+            bb.append(t)
+    if bb[-1] < dur - 0.05:
+        bb.append(dur)
+    shots = [b - a for a, b in zip(bb, bb[1:])]
+    mv = M.camera_moves(rows, fps)
+
+    def q(a, p):
+        a = sorted(float(v) for v in a)
+        return round(a[min(len(a) - 1, int(round(p / 100.0 * (len(a) - 1))))], 3) if a else None
+
+    zs, ps, static = [], [], []
+    for r in rows:
+        if r.get("zoom") is None:
+            continue
+        z = abs(float(r["zoom"]))
+        p = float(r["pan"] or 0.0)
+        zs.append(z)
+        ps.append(p)
+        static.append(math.hypot(z / 200.0, p) < 0.025)
+    runs, cur = [], 0
+    for st in static:
+        if st:
+            cur += 1
+        else:
+            if cur:
+                runs.append(cur / fps)
+            cur = 0
+    if cur:
+        runs.append(cur / fps)
+    kinds: dict[str, int] = {}
+    for tr in trans:
+        kinds[tr["type"]] = kinds.get(tr["type"], 0) + 1
+    n_tr = max(1, len(trans))
+    return {
+        "dur_s": round(float(dur), 2),
+        "transitions_per_min": round(len(trans) / max(1e-6, dur / 60.0), 1),
+        "transition_types": kinds,
+        "zoom_through_share": round(kinds.get("zoom_through", 0) / n_tr, 3) if trans else None,
+        "beat_shot_median_s": q(shots, 50),
+        "beat_shots": len(shots),
+        "camera_moves_per_min": round(len(mv) / max(1e-6, dur / 60.0), 1),
+        "move_dur_median_s": q([m["dur_s"] for m in mv], 50),
+        "zoom_pct_s_p90": q(zs, 90),
+        "pan_H_s_p90": q(ps, 90),
+        "static_frac": round(float(sum(static)) / max(1, len(static)), 3) if static else None,
+        "static_run_p90_s": q(runs, 90),
+    }
+
+
+def rhythm_checks(m: dict, table: dict) -> list[dict]:
+    """WARN-only checks against the measured reference spread (PR #25 §2).
+
+    The spread itself runs from 3.0 to 24.6 transitions/min and 0.75 to 9.0 s beat shots,
+    so a slow episode is inside the reference grammar as often as not: falling outside the
+    measured spread is reported, never failed, and no target is set to the median.
+    """
+    q = (table or {}).get("qc") or {}
+    if not q or m.get("dur_s", 0.0) < 5.0:
+        return []
+    out: list[dict] = []
+
+    def add(name, val, limit, side, detail):
+        bad = val is not None and ((val < limit) if side == "min" else (val > limit))
+        out.append({"metric": name, "value": val, "status": "WARN" if bad else "PASS",
+                    "detail": f"{detail} (measured reference {'p10' if side == 'min' else 'p90'} "
+                              f"{limit}; WARN only)"})
+
+    rows = (
+        ("float_transitions_per_min", "transitions_per_min", "transitions_per_min_min", "min"),
+        ("float_beat_shot_median_s", "beat_shot_median_s", "beat_shot_median_s_max", "max"),
+        ("float_zoom_pct_s_p90", "zoom_pct_s_p90", "zoom_pct_s_p90_min", "min"),
+        ("float_pan_H_s_p90", "pan_H_s_p90", "pan_H_s_p90_min", "min"),
+        ("float_static_frac", "static_frac", "static_frac_max", "max"),
+        ("float_static_run_p90_s", "static_run_p90_s", "static_run_p90_s_max", "max"),
+        ("float_zoom_through_share", "zoom_through_share", "zoom_through_share_min", "min"),
+    )
+    for name, key, ref, side in rows:
+        lim = (q.get(ref) or {})
+        if lim.get("value") is None:
+            continue
+        add(name, m.get(key), float(lim["value"]), side, f"{key} outside the reference spread")
+    return out
 
 
 def measure_temporal_border_flicker(video_path: Path, dur_s: float) -> dict:
@@ -559,7 +687,11 @@ def evaluate_motion_strip(
     out_png: Path,
     rules_path: Path = RULES_DEFAULT,
     interval_s: float = 0.4,
+    rhythm_table: dict | None = None,
+    rhythm: dict | None = None,
 ) -> dict:
+    """Motion-strip QC. ``rhythm`` may pass pre-measured ``measure_rhythm`` output (and
+    ``rhythm_table`` the learned bands) to add the WARN-only reference-spread checks (§2)."""
     rules = yaml.safe_load(rules_path.read_text(encoding="utf-8")).get("motion_strip_qc", {})
     frames = sample_frames_interval(video_path, interval_s=interval_s)
     if not frames:
@@ -579,6 +711,11 @@ def evaluate_motion_strip(
         if code not in flagged_t[t_s]:
             flagged_t[t_s].append(code)
 
+    # Fade floor for the edge-streak walk: a frame much darker than this clip's own median is
+    # in a fade, and an edge there has no map content to repeat (see measure_edge_smear).
+    _means = [float(cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR).mean()) for _t, rgb in frames]
+    _med = float(np.median(_means)) if _means else 0.0
+    edge_min_luma = max(8.0, 0.4 * _med)
     warn_pop = float(rules.get("label_scale_pop_pct_warn", 12.0))
     for t_s, rgb in frames:
         bgr = cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR)
@@ -634,7 +771,7 @@ def evaluate_motion_strip(
         bottom_drops.append((t_s, drop))
 
         # 6. Outer edge smearing (BORDER_REPLICATE streaks)
-        es = measure_edge_smear(bgr)
+        es = measure_edge_smear(bgr, min_luma=edge_min_luma)
         edge_smears.append((t_s, es["max_smear_1080_px"], es["edges_1080_px"]))
 
     if len(caption_records) >= 2:
@@ -756,6 +893,21 @@ def evaluate_motion_strip(
         f"median={bf['median']}, p90={bf['p90']} across {bf['samples']} aligned pairs (FAIL >= {bf_f})",
     )
 
+    rhythm_metrics = None
+    if rhythm_table is None:
+        try:
+            _rt = Path(__file__).resolve().parent / "learned_rhythm.json"
+            rhythm_table = json.loads(_rt.read_text()) if _rt.is_file() else None
+        except Exception:
+            rhythm_table = None
+    if rhythm_table:
+        try:
+            rhythm_metrics = rhythm if rhythm is not None else measure_rhythm(video_path)
+        except Exception as exc:  # a rhythm pass must never break the strip QC
+            rhythm_metrics = {"error": str(exc)[:200]}
+        if rhythm_metrics and "error" not in rhythm_metrics:
+            checks.extend(rhythm_checks(rhythm_metrics, rhythm_table))
+
     statuses = [c["status"] for c in checks]
     overall = "FAIL" if "FAIL" in statuses else ("WARN" if "WARN" in statuses else "PASS")
     header = (
@@ -790,6 +942,7 @@ def evaluate_motion_strip(
             "border_flicker_rel_median": bf["median"],
             "border_flicker_rel_p90": bf["p90"],
             "border_flicker_samples": bf["samples"],
+            "rhythm": rhythm_metrics,
         },
         "checks": checks,
     }

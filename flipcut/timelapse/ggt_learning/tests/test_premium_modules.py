@@ -138,20 +138,18 @@ def test_ident_zoom_opportunities_timed_to_line():
     }
     ops = zoom.opportunities(spec)
     ids = {o.asset_id for o in ops}
-    assert "missile" in ids
-    assert "drone" in ids
+    # PR #25 review (user 2026-11-29): a beat whose subject is an attack cluster does not
+    # mount a hero zoom on one projectile — the cluster carries the shot, so the hull focus
+    # (galaxy) still gets its zoom and the missiles/drones do not.
+    assert "missile" not in ids
+    assert "drone" not in ids
     assert "galaxy" in ids
     for o in ops:
         assert o.line_t0 - 1e-6 <= o.t0 <= o.line_t1
         assert o.t_hold1 <= o.line_t1 + 0.05
         assert o.t_hold1 - o.t_hold0 >= 0.35
-    # both focus objects on the same line, sequenced, no overlap
-    pair = [o for o in ops if o.beat_id == "b05_attacks"]
-    assert len(pair) == 2
-    pair.sort(key=lambda o: o.t0)
-    assert pair[0].asset_id == "missile"
-    assert pair[1].asset_id == "drone"
-    assert pair[0].t1 <= pair[1].t0 + 1e-6
+    # the attack beat itself is left to its cluster (no ident ops at all)
+    assert [o for o in ops if o.beat_id == "b05_attacks"] == []
     # cape has no first-mention object, so no ident zoom
     assert all(o.beat_id != "b08_cape" for o in ops)
 
@@ -174,12 +172,14 @@ def test_ident_zoom_prefers_magnitude_over_blob_target_px():
             }
         }
     })
+    # A hull, not an attack FX: the size-driven rule is what this test covers, and a
+    # projectile would now be left to its cluster (PR #25 review §1.6).
     spec = {
-        "assets": [{"id": "missile", "type": "missile", "script_keys": ["missile"],
+        "assets": [{"id": "hull", "type": "ship", "script_keys": ["ships"],
                     "design_px": 96, "lonlat": [43.0, 13.0]}],
         "beats": [{"beat_id": "b05", "t_start": 0.0, "t_end": 6.0,
-                   "narration": "firing missiles", "tags": ["missile"],
-                   "focus_assets": ["missile"]}],
+                   "narration": "ships passing", "tags": ["moving_asset"],
+                   "focus_assets": ["hull"]}],
     }
     ops = zoom.opportunities(spec)
     assert len(ops) == 1
@@ -247,12 +247,12 @@ def test_ident_zoom_size_driven_and_tracks_path():
         }},
     })
     spec = {
-        "assets": [{"id": "missile", "type": "missile", "script_keys": ["missile"],
+        "assets": [{"id": "hull", "type": "ship", "script_keys": ["ships"],
                     "design_px": 80, "lonlat": [42.0, 14.9], "beat_id": "b05",
                     "path": [[41.0, 15.5], [42.0, 14.9]], "path_t0": 0.5, "path_t1": 2.0}],
         "beats": [{"beat_id": "b05", "t_start": 0.0, "t_end": 8.0,
-                   "narration": "firing missiles", "tags": ["missile"],
-                   "focus_assets": ["missile"]}],
+                   "narration": "ships passing", "tags": ["moving_asset"],
+                   "focus_assets": ["hull"]}],
     }
     ops = zoom.opportunities(spec)
     assert len(ops) == 1
@@ -260,6 +260,6 @@ def test_ident_zoom_size_driven_and_tracks_path():
     assert abs(ops[0].target_px - 200.0) < 1e-6
     assert ops[0].path and len(ops[0].path) == 2
     mid = 0.5 * (ops[0].t0 + ops[0].t1)
-    assert zoom.covers("missile", mid)
+    assert zoom.covers("hull", mid)
     assert not zoom.covers("drone", mid)
     assert not zoom.covers("missile", ops[0].t1 + 1.0)

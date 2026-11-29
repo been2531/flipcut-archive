@@ -291,11 +291,16 @@ def test_visible_gate_is_not_vacuous():
     assert res["G-ASSET-VISIBLE"]["status"] == "FAIL"
 
 
-def test_flow_gate_fails_when_a_ship_sails_without_an_arrow():
+def test_flow_gate_is_n_a_where_the_route_line_already_states_the_direction():
+    """User decision 2026-11-29 (§1.6): no gold vector next to a drawn route line.
+
+    The gate therefore reports N/A with the rule named — not a vacuous pass and not a FAIL
+    for obeying the rule.
+    """
     recs = [{"id": "s", "type": "container_ship", "t": 1.0, "px": 120.0, "mode": "geo"}]
     res = _gate_groups(recs, heading=[])
-    assert res["G-ASSET-FLOW"]["status"] == "FAIL"
-    assert "vacuous" in res["G-ASSET-FLOW"]["detail"]
+    assert res["G-ASSET-FLOW"]["status"] == "N/A"
+    assert "route line" in res["G-ASSET-FLOW"]["detail"]
 
 
 def test_flow_gate_passes_inside_the_arrow_band_and_fails_outside_it():

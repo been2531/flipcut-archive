@@ -57,6 +57,7 @@ def load(root: Path | None = None) -> dict:
     learned_vessel = _load_json(root / "learned_vessel_water.json")
     learned_asset = _load_json(root / "learned_asset_placement.json")
     learned_extras = _load_json(root / "learned_reference_extras.json")
+    learned_rhythm = _load_json(root / "learned_rhythm.json")
     cam = (presets.get("camera_policy") or {})
     qc = (presets.get("qc_thresholds") or {})
     typ_rules = (rules.get("typography") or rules.get("qc_thresholds") or {})
@@ -114,6 +115,9 @@ def load(root: Path | None = None) -> dict:
             "ident_hold_s_bounds": [0.8, 1.2],
             "ident_crawl_frac": 0.07,       # fraction of the path during the hold
             "ident_speed_max_px_s": 28.0,   # almost-stopped during ident
+            # First-order speed ramp between ident and cruise (PR #25 §2 motion feedback):
+            # the measured settle window, not a per-episode constant.
+            "speed_tau_s": float(((learned_rhythm.get("motion") or {}).get("speed_tau_s")) or 0.4),
             # Placeholder until RFJ / corpus residual is folded in; load() overwrites
             # from learned_coverage if present.
             "asset_speed_px_s_p90": float(
@@ -197,6 +201,7 @@ def load(root: Path | None = None) -> dict:
         "vessel_water": learned_vessel,
         "asset_placement": learned_asset,
         "reference_extras": learned_extras,
+        "rhythm": learned_rhythm,
         "sources": {
             "learned_coverage": str(root / "learned_coverage.json"),
             "learned_text_styles": str(root / "learned_text_styles.json"),
@@ -204,6 +209,7 @@ def load(root: Path | None = None) -> dict:
             "learned_vessel_water": str(root / "learned_vessel_water.json"),
             "learned_asset_placement": str(root / "learned_asset_placement.json"),
             "learned_reference_extras": str(root / "learned_reference_extras.json"),
+            "learned_rhythm": str(root / "learned_rhythm.json"),
             "learned_usage_rules": str(root / "learned_usage_rules.json"),
             "learned_ident_zoom": str(root / "learned_ident_zoom.json"),
             "presets": str(root / "geoglobetales_presets.json"),

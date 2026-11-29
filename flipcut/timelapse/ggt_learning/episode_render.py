@@ -448,6 +448,12 @@ def staging_spec(spec: dict, timing: dict) -> dict:
         if focus:
             scene["beats"][i]["focus_assets"] = focus
     scene["assets"] = staged or scene["assets"]
+    # Assets a beat stages as an attack effect: the beat's subject is the cluster, not one
+    # projectile, so modules.IdentZoom keeps its hero zoom off them (spec-driven rule).
+    scene["strike_assets"] = sorted({str(a) for b in (spec.get("beats") or [])
+                                     for op in (b.get("ops") or [])
+                                     if op.get("op") == "strikes"
+                                     for a in (op.get("assets") or [])})
     totals = [float(be[i]) - float(bs[i]) for i in range(len(bs))]
     for i, b in enumerate(scene["beats"]):
         b["_dur"] = totals[i]
@@ -553,6 +559,11 @@ class EpisodeRenderer:
         self.attack_mark_frames: list[dict] = []
         self.impact_records: list[dict] = []
         self.heading_records: list[dict] = []
+        self._hull_px: dict[str, float] = {}
+        # One entry per gold course arrow (request §1.5): the arrow is a short annotation
+        # pinned to the map, so its runs are what the QC reports as (t0, t1) per asset.
+        self.flow_events: list[dict] = []
+        self._flow_events = self.flow_events
         self._heading_xy: dict[str, tuple[float, float, float]] = {}
         self._flow_boxes: list[tuple[int, int, int, int]] = []
         self.number_needs: list[dict] = []
@@ -822,13 +833,21 @@ class EpisodeRenderer:
             # Flow arrows ride above the caption-band alpha: the reference keeps them at full
             # strength, and at 30 % a 10 px gold shaft turns into a grey smudge.
             self.attack.heading_arrow(ov, mark["x"], mark["y"], mark["angle_deg"], mark["length"],
+                                      draw_frac=float(mark.get("draw_frac") or 1.0),
                                       alpha=float(mark.get("alpha") or 0.9), outline=False)
             # Only the arrows that reached the frame are recorded, so G-ASSET-FLOW and
-            # G-MARK-HEADING judge what the viewer sees.
+            # G-ARROW-FOLLOW judge what the viewer sees.
+            hx, hy = (ctx.get("drawn") or {}).get(mark.get("asset")) or (None, None)
             self.heading_records.append({"t": round(float(t), 3), "width_px": mark["width"],
                                          "len_px": round(float(mark["length"]), 1),
+                                         "draw_frac": round(float(mark.get("draw_frac") or 1.0), 3),
                                          "hull_px": mark.get("hull_px"),
-                                         "asset": mark.get("asset"), "kind": "vessel"})
+                                         "asset": mark.get("asset"), "kind": "vessel",
+                                         "ax": round(float(mark["x"]), 1), "ay": round(float(mark["y"]), 1),
+                                         "hx": (round(float(hx), 1) if hx is not None else None),
+                                         "hy": (round(float(hy), 1) if hy is not None else None),
+                                         "anchor": mark.get("anchor") or "map",
+                                         "event": mark.get("event")})
             ex = mark["x"] + math.cos(math.radians(mark["angle_deg"])) * mark["length"]
             ey = mark["y"] + math.sin(math.radians(mark["angle_deg"])) * mark["length"]
             self._flow_boxes.append((int(min(mark["x"], ex)) - 10, int(min(mark["y"], ey)) - 10,
@@ -968,42 +987,164 @@ class EpisodeRenderer:
                 return True
         return False
 
-    def _heading_arrow(self, ctx, x: float, y: float, angle_rad: float, hull_px: float,
-                       aid: str, speed_px_s: float | None = None) -> None:
-        """Gold movement arrow astern of a moving unit (GGT fleet grammar).
+    # ------------------------------------------------------------------ flow arrows
+    def _flow_budget(self) -> dict:
+        """Per-episode arrow budget from the reference distribution (§1.3-1.5).
 
-        Length/width/colour come from ``visibility.flow.heading_arrow``; the arrow is
-        skipped for parked or turning units so the map never fills with vectors, and
-        at most ``max_per_frame`` are drawn in one frame.
+        The reference writes a movement arrow as a short *annotation*: 1-10 events per
+        episode (p90 8 in 100 s = 5.9/min), one event 0.25-1.75 s, and an arrow on
+        0.7-4.6 % of sampled frames. Our 86 s piece carried 169 recorded arrows over
+        142 frames (an arrow on every moving frame of the hull), which is what the
+        viewer saw as a vector stuck to the ship.
+        """
+        flow = self.asset.flow()
+        cfg = flow.get("heading_arrow") or {}
+        per_min = (cfg.get("events_per_min") or {})
+        dur = float(self.duration)
+        max_events = int(math.floor(float(per_min.get("p90") or 0.0) * dur / 60.0 + 1e-6))
+        total_cap = float(cfg.get("arrow_time_frac_max") or 0.0) * dur
+        return {"max_events": max_events, "total_cap_s": round(total_cap, 3),
+                "min_gap_s": (dur / max_events) if max_events > 0 else dur,
+                "dur_s": dur}
+
+    def _flow_event_for(self, aid: str, t: float) -> dict | None:
+        for ev in self._flow_events:
+            if ev["asset"] == aid and ev["t0"] - 1e-6 <= t <= ev["t1"] + 1e-6:
+                return ev
+        return None
+
+    def _flow_event_may_start(self, t: float) -> bool:
+        b = self._flow_budget()
+        if b["max_events"] <= 0 or b["total_cap_s"] <= 0.0:
+            return False
+        used = sum(float(ev["t1"]) - float(ev["t0"]) for ev in self._flow_events)
+        if used >= b["total_cap_s"] - 1e-6:
+            return False
+        if self._flow_events and t - float(self._flow_events[-1]["t1"]) < b["min_gap_s"] - 1e-6:
+            return False
+        return True
+
+    def _flow_anchor(self, ctx, x: float, y: float, hull_px: float, route_name: str,
+                     s_idx: float | None = None) -> tuple[list[float], float]:
+        """A point on the route ahead of the hull, in geographic coordinates.
+
+        The arrow is an annotation of the *course*, so it is pinned to the map, not to the
+        hull: the hull keeps sailing while the shaft stays where it was drawn. Returns
+        (lonlat, angle_deg) with the angle pointing along the route.
+        """
+        route = (self.routes.get(str(route_name or "")) or {})
+        dense = route.get("dense") or []
+        if not dense:
+            return None, 0.0
+        want = float(hull_px) * 0.9
+        if s_idx is None:
+            idx0 = min(range(len(dense)), key=lambda i: (ctx["scr"](dense[i])[0] - x) ** 2
+                       + (ctx["scr"](dense[i])[1] - y) ** 2)
+        else:
+            idx0 = max(0, min(len(dense) - 1, int(round(float(s_idx)))))
+        j_end = idx0
+        for k in range(1, 40):
+            j = min(len(dense) - 1, idx0 + k)
+            j_end = j
+            px, py = ctx["scr"](dense[j])
+            if math.hypot(px - x, py - y) >= want or j == len(dense) - 1:
+                break
+        anchor = [float(dense[j_end][0]), float(dense[j_end][1])]
+        j_next = min(len(dense) - 1, j_end + 1)
+        ax, ay = ctx["scr"](anchor)
+        nx, ny = ctx["scr"](dense[j_next])
+        ang = 0.0
+        if math.hypot(nx - ax, ny - ay) > 1e-3:
+            ang = math.degrees(math.atan2(ny - ay, nx - ax))
+        elif j_end > 0:
+            px, py = ctx["scr"](dense[j_end - 1])
+            if math.hypot(ax - px, ay - py) > 1e-3:
+                ang = math.degrees(math.atan2(ay - py, ax - px))
+        return anchor, ang
+
+    def _flow_suppressed(self, ctx) -> bool:
+        """True when the shot already states its own direction (§1 arrow rule).
+
+        User decision 2026-11-29 (request §1.6): a gold vector next to a route line repeats
+        the line that is already drawn, and on a curved strait it shook with the hull. So an
+        arrow is not drawn on a beat that paints a route line or follows one hull along it;
+        the mechanism stays for the reference's other use (a fixed map annotation of a
+        formation / front movement, no route line, no single tracked hull).
+        """
+        flow = self.asset.flow() or {}
+        rules = [str(x) for x in (flow.get("suppress_when") or [])]
+        if not rules:
+            return False
+        ops = (ctx.get("beat") or {}).get("ops") or []
+        if "route_line_drawn" in rules and any(op.get("op") == "route" for op in ops):
+            return True
+        if "single_hull_follow" in rules:
+            ships = [op for op in ops if op.get("op") == "route" and op.get("ship")]
+            if len(ships) == 1:
+                return True
+        return False
+
+    def _heading_arrow(self, ctx, x: float, y: float, angle_rad: float, hull_px: float,
+                       aid: str, speed_px_s: float | None = None, route_name: str = "",
+                       s_idx: float | None = None) -> None:
+        """Gold course arrow, pinned to the map (§1 arrow rule).
+
+        The reference keeps its gold vector as a short annotation of the movement
+        direction (RFJhzBwVFSs t=10.2/10.5: shafts beside the fleet, 0.7-1.1 s draw-on,
+        gone a moment later). A shaft riding a hull is blocked by
+        ``visibility.flow.block_object_following``: it repeats the route line and, at one
+        shaft per hull per frame, filled the shot (169 arrows / 142 frames).
         """
         flow = self.asset.flow()
         cfg = flow.get("heading_arrow") or {}
         if not cfg:
             return
-        if speed_px_s is not None and float(speed_px_s) < float(flow.get("min_speed_px_s") or 12.0):
+        if self._flow_suppressed(ctx):
             return
-        t = round(float(ctx["t"]), 3)
-        if sum(1 for r in self.heading_records if abs(float(r["t"]) - t) < 1.5e-3) >= int(cfg.get("max_per_frame") or 2):
-            return
+        t = float(ctx["t"])
+        ev = self._flow_event_for(aid, t)
+        if ev is None:
+            if speed_px_s is not None and float(speed_px_s) < float(flow.get("min_speed_px_s") or 12.0):
+                return
+            # The annotation belongs to a course the viewer can see: an arrow placed while
+            # the hull is still off frame would put its shaft outside the margin too.
+            if not (8.0 <= float(x) <= W - 8.0 and 8.0 <= float(y) <= H - 8.0):
+                return
+            if not self._flow_event_may_start(t):
+                return
+            anchor, _anchor_ang = self._flow_anchor(ctx, x, y, hull_px, route_name, s_idx)
+            if anchor is None:
+                return
+            # Heading = the hull's own travel tangent (what the arrow claims), not the
+            # polyline's vertex order: the reference shaft points where the vessels are going.
+            ang = math.degrees(angle_rad)
+            draw = cfg.get("draw_on_s") or [0.7, 1.1]
+            draw_on = float(draw[-1] if isinstance(draw, list) else draw)
+            len_s = (cfg.get("event_len_s") or {})
+            ev_len = max(draw_on, float(len_s.get("p90") or draw_on))
+            ev = {"id": len(self._flow_events), "asset": aid, "t0": round(t, 3),
+                  "t1": round(t + ev_len, 3), "anchor": [float(anchor[0]), float(anchor[1])],
+                  "angle_deg": float(ang), "draw_on_s": draw_on,
+                  "hull_px": round(float(hull_px), 1), "beat": ctx.get("bid")}
+            self._flow_events.append(ev)
         mul = float(cfg.get("length_hull_mul") or 1.6)
-        gap = float(cfg.get("tail_gap_frac") or 0.10) * hull_px
-        # The reference's 199 px arrow belonged to a 199 px reference hull; a fixed floor
-        # put a 199 px shaft behind a 104 px canal hull, running up the isthmus (request
-        # §3.4). Length now follows the hull it belongs to, inside the measured band.
-        length = min(float(hull_px) * mul, float(cfg.get("len_frame_frac_max") or 0.30) * W)
+        length = min(float(ev["hull_px"]) * mul, float(cfg.get("len_frame_frac_max") or 0.30) * W)
         length = max(length, float(cfg.get("len_px_abs_min") or 40.0))
         length = min(length, float(cfg.get("len_frame_frac_max") or 0.30) * W)
-        sx = x - math.cos(angle_rad) * (hull_px * 0.5 + gap + length)
-        sy = y - math.sin(angle_rad) * (hull_px * 0.5 + gap + length)
+        ax, ay = ctx["scr"](ev["anchor"])
+        u = (t - float(ev["t0"])) / max(1e-6, float(ev["draw_on_s"]))
         # Queued, not drawn here: the caption-band alpha would dim a flow cue that the
         # reference keeps at full strength, so frame() draws these on the un-dimmed pass.
-        ctx.setdefault("flow_marks", []).append({"x": sx, "y": sy, "angle_deg": math.degrees(angle_rad),
+        ctx.setdefault("flow_marks", []).append({"x": ax, "y": ay,
+                                                 "angle_deg": round(math.degrees(angle_rad), 1),
                                                  "length": length,
+                                                 "draw_frac": max(0.0, min(1.0, u)),
                                                  "alpha": float(cfg.get("alpha") or 0.9),
                                                  "width": float(np.mean(cfg.get("shaft_width_px")
                                                                         if isinstance(cfg.get("shaft_width_px"), list)
                                                                         else [cfg.get("shaft_width_px") or 10.6])),
                                                  "hull_px": round(float(hull_px), 1),
+                                                 "anchor": "map", "event": ev["id"],
                                                  "asset": aid})
 
     def _queue_route_stroke(self, ctx: dict, pts: list, *, outline: int, width: int,
@@ -1209,7 +1350,9 @@ def op_number(self, ctx, op):
         return ctx
     rid = f"number:{ctx['bid']}:{op['text']}"
     kind = self.text.number_kind(op["text"], op.get("sub"), op.get("type"))
-    dwell = float(op.get("dwell") or self.text.dwell(kind, 1.75))
+    # An ident tag rides its hull (follow) and needs the long end of the learned dwell; a
+    # free-standing value keeps the median so it cannot crowd the next beat.
+    dwell = float(op.get("dwell") or self.text.dwell(kind, 1.75, pct=90 if op.get("follow") else 50))
     t0 = self._num_t0.setdefault(rid, float(ctx["t_local"]))
     if float(ctx["t_local"]) > t0 + dwell + 1e-6:
         return ctx
@@ -1290,11 +1433,11 @@ def op_route(self, ctx, op):
                            "drawn": round(float(frac), 3)})
     ship = op.get("ship")
     if ship:
-        ctx = _draw_ship(self, ctx, ship, rt, n)
+        ctx = _draw_ship(self, ctx, ship, rt, n, route_name=name)
     return ctx
 
 
-def _draw_ship(self, ctx, asset_id: str, rt: dict, n: int):
+def _draw_ship(self, ctx, asset_id: str, rt: dict, n: int, route_name: str = ""):
     src = next((a for a in self.spec["assets"] if a["id"] == asset_id), None)
     if not src:
         return ctx
@@ -1312,13 +1455,14 @@ def _draw_ship(self, ctx, asset_id: str, rt: dict, n: int):
         # behind comes back on at the lane's near end instead of staying out of shot forever.
         s_now = float(self.stage.traveler.s.get(asset_id, lane_lo))
         self.stage.traveler.s[asset_id] = min(max(s_now, lane_lo), lane_hi)
-    fr = self.stage.traveler.step(asset_id, dense, ctx["scr"], ctx["t"], lane_hi)
+    fr = self.stage.traveler.step(asset_id, dense, ctx["scr"], ctx["t"], lane_hi,
+                                  tan_px=float(self._hull_px.get(asset_id, 96.0)))
     t = ctx["t"]
     ctx["drawn"][asset_id] = (fr.xy[0], fr.xy[1])
     atype = self.asset.type_for(src.get("sprite", ""), src.get("keys"))
     design = float(src.get("design_px", 100.0))
     span = self._span(t)
-    size = self.asset.visible_len(atype, self._hero_capped(self.ident_zoom.size_px(t, design), span, design),
+    size = self.asset.visible_len(atype, self._hero_capped(self.ident_zoom.size_px(t, design, asset_id), span, design),
                                  span_deg=span, frame_w=K.W)
     want_callout = self.stage.has(ctx["bid"], "ident_tag") and src.get("proper_name")
     if want_callout:
@@ -1343,6 +1487,7 @@ def _draw_ship(self, ctx, asset_id: str, rt: dict, n: int):
                                                        self.vessel.class_for(src.get("sprite", "")))
     vrec = self.vessel.solve(asset_id, src.get("sprite", ""), glon, glat, t, size,
                              angle_deg=math.degrees(fr.angle), min_px=self.asset.screen_floor(atype))
+    self._hull_px[asset_id] = float(vrec["px"])
     nose = self.asset.nose(atype)
     axis = self._sprite_axis(sprite_key)
     self._record_drawn_heading(
@@ -1357,7 +1502,7 @@ def _draw_ship(self, ctx, asset_id: str, rt: dict, n: int):
     # beat's own title, and records only the arrows that reach the frame.
     if vrec["mode"] in ("geo", "readable") and not hero_elsewhere:
         self._heading_arrow(ctx, fr.xy[0], fr.xy[1], fr.angle, vrec["px"], asset_id,
-                            speed_px_s=fr.cap)
+                            speed_px_s=fr.cap, route_name=route_name, s_idx=fr.s)
     if vrec["mode"] == "water_marker":
         # Learned alternative: a small water-borne marker where the channel is sub-pixel.
         K.paste_ship_with_wake(ctx["asset_ov"], fr.xy[0], fr.xy[1], fr.angle, vrec["px"],
@@ -1395,7 +1540,7 @@ def op_ship(self, ctx, op):
     # The ident zoom's size only applies while the hero shot actually covers this asset; before
     # its op opens size_px() already returns the peak size, so a hull drawn on the beat's first
     # frames ballooned to 328 px (carrier band tops out at 288 px, G-ASSET-SCALE).
-    size = self.ident_zoom.size_px(t, design) if self.ident_zoom.covers(op["asset"], t) else design
+    size = self.ident_zoom.size_px(t, design, op["asset"]) if self.ident_zoom.covers(op["asset"], t) else design
     ang = math.radians(op.get("angle", -90))
     if op.get("turn"):
         span, a0, a1 = op["turn"]
@@ -1425,7 +1570,8 @@ def op_ship(self, ctx, op):
     # A parked hull shows no heading arrow: only a spec asking for flow (or a turning unit's
     # approach) gets the gold vector.
     if op.get("arrow"):
-        self._heading_arrow(ctx, x, y, ang, vrec["px"], op["asset"], speed_px_s=60.0)
+        self._heading_arrow(ctx, x, y, ang, vrec["px"], op["asset"], speed_px_s=60.0,
+                            route_name=str(src.get("route") or ""))
     ctx["asset_boxes"].extend(boxes)
     ctx["drawn"][op["asset"]] = (x, y)
     self.stage.motion_traces.append(MOD.parked_motion_trace(t, op["asset"], x, y))
@@ -1501,7 +1647,7 @@ def op_strikes(self, ctx, op):
             alpha = min(1.0, max(0.15, (t - t0m) / 0.22))
             ctx["drawn"][aid] = (pose.xy[0], pose.xy[1])
             length = self.asset.visible_len(
-                atype, self.asset.scale_px(atype, iz.size_px(t, float(src_asset.get("design_px", 96)))),
+                atype, self.asset.scale_px(atype, iz.size_px(t, float(src_asset.get("design_px", 96)), aid)),
                 span_deg=self._span(t), frame_w=K.W)
             nose = self.asset.nose(atype)
             try:
@@ -1530,18 +1676,30 @@ def op_strikes(self, ctx, op):
                                             "tracer_overlap": bool(tb) or any(
                                                 abs(r.get("t", -9) - t) < 2.3 for r in self.impact_records),
                                             "flash_s": (self.attack.t["impact"] or {}).get("flash_s")})
-        if 0.35 <= age <= 3.0 and SEL.has(ctx["mods"], "fx_explosion_no_shake"):
-            size = "medium" if i in (0, len(self.strike_targets) - 1) else "small"
+    # Every live impact keeps burning for its own window, not just the two newest strikes:
+    # a raid on a strait reads as several fires along the route (the reference's Midway
+    # shot), and capping the *impacts* at the two newest strikes reduced that to one flash.
+    # The concurrent cap is the learned table policy, not a per-beat constant.
+    max_fx = int((self.attack.t.get("policy") or {}).get("max_concurrent_explosions") or 3)
+    fx_live = [j for j in exploding if 0.35 <= t_local - (from_t + j * step) <= 3.0]
+    fx_live.sort(key=lambda j: t_local - (from_t + j * step))  # freshest first
+    for j in fx_live[:max_fx]:
+        tj = from_t + j * step
+        age_j = t_local - tj
+        ax_j, ay_j = ctx["scr"](self.strike_targets[j])
+        if SEL.has(ctx["mods"], "fx_explosion_no_shake"):
+            size = "medium" if j in (0, len(self.strike_targets) - 1) else "small"
             # Explosion / smoke boxes are drawn *under* the typography layer, so they are not
             # label occluders: GGT keeps its numbers and names on top of the FX (the old code
-            # reserved their bbox and pushed labels around a fireball).
-            explosions.draw(ctx["ov"], self.stage.bank, ax_t, ay_t, age - 0.35,
-                            size=size, rank=rank.get(i, 99))
-        elif 0.35 <= age <= 3.0:
-            fx_id = "fx_explosion_medium_docu" if i in (0, len(self.strike_targets) - 1) else "fx_explosion_small_docu"
-            self.stage.bank.paste_fx(ctx["ov"], fx_id, ax_t, ay_t, t_s=age - 0.35,
-                                     canvas_px=200 if i == 0 else 150, hold_last=True)
-            ctx["box_around"](ax_t, ay_t, 70, 70)
+            # reserved their bbox and pushed labels around a freball).
+            explosions.draw(ctx["ov"], self.stage.bank, ax_j, ay_j, age_j - 0.35,
+                            size=size, rank=rank.get(j, 99))
+        else:
+            fx_id = ("fx_explosion_medium_docu" if j in (0, len(self.strike_targets) - 1)
+                     else "fx_explosion_small_docu")
+            self.stage.bank.paste_fx(ctx["ov"], fx_id, ax_j, ay_j, t_s=age_j - 0.35,
+                                     canvas_px=200 if j == 0 else 150, hold_last=True)
+            ctx["box_around"](ax_j, ay_j, 70, 70)
     if strike_ids:
         self.attack_frames.append({"t": round(t, 3), "n": len(strike_ids)})
         self.attack_mark_frames.append({"t": round(t, 3), "n": int(marks)})

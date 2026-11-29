@@ -183,10 +183,18 @@ class TextStyles:
                           h_px * math.cos(a) + w_px * math.sin(a))
         return (w_px, h_px)
 
-    def dwell(self, kind: str, default: float = 2.0) -> float:
+    def dwell(self, kind: str, default: float = 2.0, pct: int = 50) -> float:
+        """Learned on-screen dwell for a text kind.
+
+        ``pct=90`` is used for an asset tag that follows a moving object (the ident tag): the
+        reference keeps a name on the hull long enough to read after the hull settles, which
+        is the long end of its own measured distribution — not a new constant.
+        """
         st = self.style(kind) or {}
-        d = (st.get("dwell_s") or {}).get("p50")
+        d = (st.get("dwell_s") or {}).get(f"p{pct}") or (st.get("dwell_s") or {}).get("p50")
         cap = float((self.t.get("placement_rules") or {}).get("dwell_cap_s") or 4.0)
+        if pct >= 90:
+            cap = float((self.t.get("placement_rules") or {}).get("dwell_cap_p90_s") or cap * 1.6)
         return float(min(cap, d if d else default))
 
     def tilt(self, kind: str, axis_deg: float | None = None) -> float:

@@ -59,10 +59,13 @@ class BotRequestQC:
         self._text()
         self._asset()
         self._extras()
+        self._asset_beat()
+        self._focus_subject()
         fails = [k for k, v in self.res.items() if v["status"] == "FAIL"]
         warns = [k for k, v in self.res.items() if v["status"] == "WARN"]
         return {"schema": "flipcut.bot_requests_qc/1.0",
                 "gates": self.res,
+                "heading_runs": self._heading_runs(),
                 "pass": not fails,
                 "fail": fails, "warn": warns,
                 "counts": {"n": len(self.res), "pass": len(self.res) - len(fails) - len(warns),
@@ -356,10 +359,16 @@ class BotRequestQC:
             {"numeric_records": len(nums), "out_of_zone": len(zone_bad), "worst": zone_bad[:3],
              "safe_top_pct": SAFE_TOP * 100, "caption_gap_min_pct": 12.0}, "", len(nums))
 
-        # G-NUM-NOOVERLAP — numeric box vs other text boxes in the same frame
+        # G-NUM-NOOVERLAP — numeric ink vs other text ink in the same frame
+        #
+        # Judged on the glyph ink box, not the padded reservation box (§3.1): panama t=30.4
+        # failed on a 4 px reserve-box touch while the drawn glyphs were 7 px apart. The ink
+        # box is what the viewer can actually see covered, and every record is judged whatever
+        # its alpha — an alpha-0 frame is not excused, it is simply not a glyph yet, so a
+        # genuine glyph collision still fails on the frame it becomes visible.
         num_texts = {r["text"] for r in nums}
         for t, rows in tr_by_t.items():
-            boxes = [(r["text"], r["bbox"]) for r in rows]
+            boxes = [(r["text"], r.get("ink") or r["bbox"]) for r in rows]
             nums_here = [b for txt, b in boxes if txt in num_texts]
             others = [b for txt, b in boxes if txt not in num_texts]
             for a in nums_here:
@@ -367,9 +376,9 @@ class BotRequestQC:
                     if a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]:
                         overlap_bad.append({"t": t, "num": a, "other": b})
         self.res["G-NUM-NOOVERLAP"] = _gate(
-            "PASS" if nums and not overlap_bad else ("FAIL" if not nums else "FAIL"),
-            {"numeric_records": len(nums), "overlaps": len(overlap_bad), "worst": overlap_bad[:3]}, "",
-            len(nums))
+            "PASS" if nums and not overlap_bad else "FAIL",
+            {"numeric_records": len(nums), "overlaps": len(overlap_bad), "worst": overlap_bad[:3],
+             "box": "ink"}, "", len(nums))
 
         # G-NUM-ANCHOR — numerics move with the camera (not screen-fixed)
         moved, still = 0, 0
@@ -548,16 +557,146 @@ class BotRequestQC:
         self.res["G-ASSET-OCCLUDE"] = _gate("PASS" if occ <= 0.02 else "FAIL",
                                             {"worst_label_on_asset": round(occ, 4), "limit": 0.02})
 
+        # Motion smoothness (user 2026-11-29): the hull's own heading must turn with the course
+        # and its speed must ramp, not step. Reported here from the drawn records so a future
+        # change to the traveller is visible in the QC sidecar.
+        turn = []
+        by_id: dict[str, list[dict]] = {}
+        for r in recs:
+            if r.get("deg") is None or r.get("t") is None:
+                continue
+            by_id.setdefault(str(r.get("id")), []).append(r)
+        for rows in by_id.values():
+            rows = sorted(rows, key=lambda z: float(z["t"]))
+            for a, b in zip(rows[:-1], rows[1:]):
+                dt = float(b["t"]) - float(a["t"])
+                if dt <= 1e-6:
+                    continue
+                d = abs((float(b["deg"]) - float(a["deg"]) + 180.0) % 360.0 - 180.0)
+                turn.append(round(d / dt, 1))
+        spd = []
+        _stage = getattr(self.r, "stage", None)
+        for tr in (getattr(_stage, "motion_traces", []) or []):
+            if tr.get("speed_px_s") is not None:
+                spd.append(float(tr["speed_px_s"]))
         self.res["G-ASSET-MOTION"] = _gate("PASS" if errs and (_p(errs, 90) or 0) <= lim else
                                            ("FAIL" if not errs else "FAIL"),
-                                           {"nose_p90": _p(errs, 90), "rotate_to_tangent": True}, "", len(errs))
+                                           {"nose_p90": _p(errs, 90), "rotate_to_tangent": True,
+                                            "turn_rate_p90_deg_s": _p(turn, 90),
+                                            "turn_rate_max_deg_s": (round(max(turn), 1) if turn else None),
+                                            "speed_p50_px_s": _p(spd, 50),
+                                            "speed_p90_px_s": _p(spd, 90)}, "", len(errs))
 
         vis = (tbl.get("visibility") or {})
         self._visible(recs, ap, vis)
         self._asset_contrast(recs, ap, vis)
         self._flow(vis)
+        self._arrow_follow(vis, [h for h in (getattr(self.r, "heading_records", []) or [])
+                                 if h.get("kind") == "vessel"])
 
     # ---------------------------------------------------------------- 4b visibility
+    def _heading_runs(self, heads: list[dict] | None = None) -> list[dict]:
+        """Per-asset continuous arrow runs (t0, t1), from the records the frame wrote.
+
+        Request §1.5: the QC JSON keeps the arrow runs so the follow question can be read
+        off a render without re-measuring frames. A run is one arrow event: consecutive
+        recorded frames of the same asset that share ``event`` (or, for older records
+        without it, that are at most one replay step apart).
+        """
+        if heads is None:
+            heads = list(getattr(self.r, "heading_records", []) or [])
+        heads = [h for h in heads if h.get("kind") == "vessel"]
+        runs: list[dict] = []
+        cur: dict | None = None
+        for h in sorted(heads, key=lambda r: (str(r.get("event")), float(r["t"]))):
+            key = (h.get("asset"), h.get("event"))
+            new = (cur is None or cur["key"] != key)
+            if new:
+                cur = {"key": key, "asset": h.get("asset"), "event": h.get("event"),
+                       "t0": float(h["t"]), "t1": float(h["t"]), "frames": 0,
+                       "anchor": h.get("anchor") or "map",
+                       "ax0": h.get("ax"), "ay0": h.get("ay"), "ax1": h.get("ax"), "ay1": h.get("ay"),
+                       "hx0": h.get("hx"), "hy0": h.get("hy"), "hx1": h.get("hx"), "hy1": h.get("hy"),
+                       "len_px": float(h.get("len_px") or 0.0)}
+                runs.append(cur)
+            cur["t1"] = max(cur["t1"], float(h["t"]))
+            cur["frames"] += 1
+            for k in ("ax", "ay", "hx", "hy"):
+                if h.get(k) is not None:
+                    cur[f"{k}1"] = h[k]
+        out = []
+        for r in runs:
+            ad = (math.hypot(float(r["ax1"] - r["ax0"]), float(r["ay1"] - r["ay0"]))
+                  if None not in (r["ax0"], r["ax1"], r["ay0"], r["ay1"]) else None)
+            hd = (math.hypot(float(r["hx1"] - r["hx0"]), float(r["hy1"] - r["hy0"]))
+                  if None not in (r["hx0"], r["hx1"], r["hy0"], r["hy1"]) else None)
+            ratio = (round(float(ad) / float(hd), 3) if hd and ad is not None and hd > 1e-6 else None)
+            dx = (round(float(r["ax1"] - r["hx1"]), 1)
+                  if None not in (r["ax1"], r["hx1"]) else None)
+            dy = (round(float(r["ay1"] - r["hy1"]), 1)
+                  if None not in (r["ay1"], r["hy1"]) else None)
+            # Offset drift = how much the arrow<->hull vector changed over the run. An arrow
+            # riding the hull keeps it constant; a map-pinned shaft lets the hull sail away.
+            drift = None
+            if None not in (r["ax0"], r["ay0"], r["hx0"], r["hy0"], r["ax1"], r["ay1"], r["hx1"], r["hy1"]):
+                dx0 = float(r["ax0"]) - float(r["hx0"])
+                dy0 = float(r["ay0"]) - float(r["hy0"])
+                drift = [round(dx - dx0, 1), round(dy - dy0, 1)]
+            out.append({"asset": r["asset"], "event": r["event"], "t0": round(r["t0"], 3),
+                        "t1": round(r["t1"], 3), "dur_s": round(r["t1"] - r["t0"], 3),
+                        "frames": r["frames"], "anchor": r["anchor"],
+                        "arrow_disp_px": (round(ad, 1) if ad is not None else None),
+                        "hull_disp_px": (round(hd, 1) if hd is not None else None),
+                        "follow_ratio": ratio, "offset_px": [dx, dy],
+                        "offset_drift_px": drift,
+                        "len_px": round(r["len_px"], 1)})
+        return out
+
+    def _arrow_follow(self, vis: dict, heads: list[dict]) -> None:
+        """G-ARROW-FOLLOW — a gold arrow never rides the hull it annotates (request §1.5).
+
+        The rule (``flow.block_object_following``) comes from the reference grammar: the
+        GGT shaft annotates the fleet's course beside the formation, it is not attached to
+        one hull. The failing condition is definitional, not a tuned band — an arrow whose
+        centroid moved exactly with its hull (both axes within 2 px) *is* attached to it.
+        The reference displacement ratio itself is still unmeasured (no reference MP4 on
+        this host), so no reference band is invented here: ``follow_band`` says so.
+        """
+        flow = vis.get("flow") or {}
+        rule = bool(flow.get("block_object_following"))
+        band = flow.get("follow_ratio_ref") or {}
+        runs = self._heading_runs(heads)
+        if not heads:
+            self.res["G-ARROW-FOLLOW"] = _gate("N/A", {"arrows": 0, "runs": 0},
+                                               "no heading arrow in this episode", 0)
+            return
+        attached = []
+        for r in runs:
+            if r["anchor"] != "map":
+                attached.append(r)
+                continue
+            hd = r.get("hull_disp_px") or 0.0
+            drift = r.get("offset_drift_px")
+            if hd >= 4.0 and drift and abs(float(drift[0])) <= 2.0 and abs(float(drift[1])) <= 2.0:
+                attached.append(r)
+        detail = ""
+        if attached and rule:
+            detail = (f"arrow rides its hull: {len(attached)} run(s) move with the hull "
+                      f"(offset drift <= 2 px), e.g. {attached[0]['asset']} at t={attached[0]['t0']}")
+        status = "FAIL" if (attached and rule) else "PASS"
+        self.res["G-ARROW-FOLLOW"] = _gate(
+            status,
+            {"arrows": len(heads), "runs": len(runs), "attached_runs": len(attached),
+             "block_object_following": rule,
+             "follow_band": ({"status": band.get("status"), "value": band.get("value"),
+                              "source": "arrow_summary.json is a lower-bound detector and does not "
+                                        "measure the ratio; reference MP4s unavailable on this host"}
+                             if rule else None),
+             "ratios_p50": _p([r["follow_ratio"] for r in runs if r.get("follow_ratio") is not None], 50),
+             "ratios": [r["follow_ratio"] for r in runs if r.get("follow_ratio") is not None],
+             "runs_detail": runs[:6]},
+            detail, len(heads))
+
     def _visible(self, recs: list[dict], ap, vis: dict) -> None:
         """G-ASSET-VISIBLE — every unit the plot asks the eye to find is at least the floor.
 
@@ -599,8 +738,13 @@ class BotRequestQC:
         q = vis.get("qc") or {}
         min_dl = float(q.get("min_delta_l") or 30.8)
         min_dev = float(q.get("min_dev_frac") or 0.30)
-        priced = sorted((r for r in recs if r.get("x") is not None and float(r.get("px") or 0) >= 20.0),
-                        key=lambda r: float(r["t"]))
+        # Only units actually inside the frame can be measured: a record whose centre is off
+        # screen has no hull pixels to compare with the water around it (the sample would read
+        # whatever the map shows at the frame edge).
+        drawn = [r for r in recs if r.get("x") is not None and float(r.get("px") or 0) >= 20.0]
+        priced = sorted((r for r in drawn if -0.5 <= float(r["x"]) <= W + 0.5
+                         and -0.5 <= float(r["y"]) <= H + 0.5), key=lambda r: float(r["t"]))
+        off = len(drawn) - len(priced)
         if self.frame_fn is None or not priced:
             self.res["G-ASSET-CONTRAST"] = _gate("FAIL", {"samples": 0}, "no sampled unit frame", 0)
             return
@@ -630,7 +774,8 @@ class BotRequestQC:
         bad = [m for m in rows if m["delta_l_p90"] < min_dl or m["dev_frac"] < min_dev]
         self.res["G-ASSET-CONTRAST"] = _gate(
             "PASS" if not bad else "FAIL",
-            {"samples": len(rows), "delta_l_p50": _p(dls, 50), "delta_l_min": min(dls),
+            {"samples": len(rows), "off_frame_records": off,
+             "delta_l_p50": _p(dls, 50), "delta_l_min": min(dls),
              "dev_frac_p50": _p(devs, 50), "min_delta_l": min_dl, "min_dev_frac": min_dev,
              "worst": sorted(bad, key=lambda m: m["delta_l_p90"])[:3]},
             "unit does not separate from its background" if bad else "", len(rows))
@@ -652,6 +797,20 @@ class BotRequestQC:
             return
         if not moving:
             self.res["G-ASSET-FLOW"] = _gate("N/A", {"moving_route_ops": 0}, "no ship sails in this episode", 0)
+            return
+        rules = [str(x) for x in ((vis.get("flow") or {}).get("suppress_when") or [])]
+        route_beats = set()
+        for b in beats:
+            if any(op.get("op") == "route" for op in (b.get("ops") or [])):
+                route_beats.add(b.get("id"))
+        suppressed = "route_line_drawn" in rules and route_beats
+        if not heads and suppressed:
+            # User decision 2026-11-29 (§1.6): the route line already shows the direction on
+            # these beats, so no arrow is owed — not a vacuous pass, a rule.
+            self.res["G-ASSET-FLOW"] = _gate(
+                "N/A", {"moving_route_ops": len(moving), "arrows": 0, "route_line_beats": len(route_beats),
+                        "rule": "suppress_when includes route_line_drawn"},
+                "route line states the direction (arrow rule §1.6)", 0)
             return
         if not heads:
             self.res["G-ASSET-FLOW"] = _gate("FAIL", {"arrows": 0, "moving_route_ops": len(moving)},
@@ -679,14 +838,141 @@ class BotRequestQC:
         for h in heads:
             per[round(float(h["t"]), 2)] = per.get(round(float(h["t"]), 2), 0) + 1
         over = [t for t, n in per.items() if n > cap]
+        # Budget (§1.3): the reference spends a few short events per episode, not one shaft
+        # on every moving frame. Count and total on-screen time come from the same 6-reference
+        # distribution (arrow_summary.json); exceeding it is what the viewer saw as
+        # "arrows stuck to the ship".
+        dur_s = float(getattr(self.r, "duration", 0.0) or 0.0)
+        per_min = cfg.get("events_per_min") or {}
+        max_events = int(math.floor(float(per_min.get("p90") or 0.0) * dur_s / 60.0 + 1e-6))
+        cap_s = float(cfg.get("arrow_time_frac_max") or 0.0) * dur_s
+        runs = self._heading_runs()
+        n_ev = len(runs) if runs else 0
+        tot_s = round(sum(float(r["dur_s"]) for r in runs), 2) if runs else 0.0
+        budget_bad = (max_events > 0 and n_ev > max_events) or (cap_s > 0.0 and tot_s > cap_s + 0.2)
         self.res["G-ASSET-FLOW"] = _gate(
-            "PASS" if not bad and not over else "FAIL",
+            "PASS" if not bad and not over and not budget_bad else "FAIL",
             {"arrows": len(heads), "frames": len(per), "out_of_band": len(bad), "over_cap": len(over),
              "width_px": [lo, hi], "len_px_max": round(max_len, 1), "cap": cap,
              "len_hull_mul": mul, "len_px_abs_min": abs_min,
              "len_p50": _p([h["len_px"] for h in heads], 50),
+             "events": n_ev, "events_max": max_events, "arrow_time_s": tot_s,
+             "arrow_time_cap_s": round(cap_s, 2),
+             "arrow_time_frac": (round(tot_s / dur_s, 4) if dur_s else None),
              "worst": [{"t": h["t"], "len": h["len_px"], "hull": h.get("hull_px")} for h in bad[:4]]},
-            "", len(heads))
+            ("arrow budget above the reference distribution" if budget_bad else ""), len(heads))
+
+    def _asset_beat(self) -> None:
+        """G-ASSET-BEAT — every asset a beat stages is actually drawn inside that beat.
+
+        Request §4.2-2: a frame-wide count is not a defense. PR #25 lost the attack-icon
+        cluster of one beat while G-MARK-ATTACK still passed on the episode total (27
+        frames elsewhere). This gate is per beat and spec-driven: whatever assets a beat's
+        own ops name must appear in that beat's window, and a beat with a ``strikes`` op
+        must carry attack marks in its window.
+        """
+        spec = getattr(self.r, "spec", {}) or {}
+        beats = spec.get("beats") or []
+        timing = getattr(self.r, "timing", {}) or {}
+        starts, ends = timing.get("beat_starts") or [], timing.get("beat_ends") or []
+        recs = list(getattr(self.r.asset, "records", []) or [])
+        marks = list(getattr(self.r, "attack_mark_frames", []) or [])
+        if not beats or len(starts) != len(beats):
+            self.res["G-ASSET-BEAT"] = _gate("SKIP", {"beats": len(beats)}, "no beat timing", 0)
+            return
+        by_id: dict[str, list[float]] = {}
+        for r in recs:
+            by_id.setdefault(str(r.get("id")), []).append(float(r.get("t")))
+        rows, bad = [], []
+        for i, b in enumerate(beats):
+            t0, t1 = float(starts[i]), float(ends[i])
+            ops = b.get("ops") or []
+            # Only ops that paste an *asset* record: fx/wash/label/number/measure draw through
+            # other paths and never write into asset.records.
+            assets = {str(op["asset"]) for op in ops
+                      if op.get("op") in ("ship", "unit") and op.get("asset")}
+            assets |= {str(op["ship"]) for op in ops if op.get("op") == "route" and op.get("ship")}
+            for op in ops:
+                if op.get("op") == "strikes":
+                    assets |= {str(a) for a in (op.get("assets") or [])}
+            for aid in sorted(assets):
+                seen = any(t0 - 1e-3 <= t <= t1 + 1e-3 for t in by_id.get(aid, []))
+                if not seen:
+                    bad.append({"beat": b.get("id"), "asset": aid, "reason": "not drawn in its beat"})
+            if any(op.get("op") == "strikes" for op in ops):
+                n = sum(int(m.get("n") or 0) for m in marks if t0 - 1e-3 <= float(m.get("t")) <= t1 + 1e-3)
+                rows.append({"beat": b.get("id"), "marks": n})
+                if n == 0:
+                    bad.append({"beat": b.get("id"), "asset": "strike_marks", "reason": "no attack mark in the beat"})
+        self.res["G-ASSET-BEAT"] = _gate(
+            "FAIL" if bad else "PASS",
+            {"beats": len(beats), "missing": len(bad), "worst": bad[:5], "strike_beats": rows},
+            "an asset a beat stages never reached that beat" if bad else "", len(beats))
+
+    def _focus_subject(self) -> None:
+        """G-ASSET-FOCUS — the beat's own subject is what the shot is about.
+
+        Spec-driven (tags + focus + ops), so it runs for any new episode:
+          * an attack beat (a ``strikes`` op) carries its cluster — at least two concurrent
+            attack marks at some frame, not one lone projectile;
+          * a chokepoint/strait/canal beat keeps its focus box inside the frame and in the
+            upper reading band at the beat's midpoint;
+          * an ident hero belongs to the beat's own focus asset, never to an incidental
+            object sharing the shot.
+        """
+        spec = getattr(self.r, "spec", {}) or {}
+        scene = getattr(self.r, "scene", {}) or {}
+        beats = spec.get("beats") or []
+        sbeats = scene.get("beats") or []
+        timing = getattr(self.r, "timing", {}) or {}
+        starts, ends = timing.get("beat_starts") or [], timing.get("beat_ends") or []
+        if not beats or len(starts) != len(beats):
+            self.res["G-ASSET-FOCUS"] = _gate("SKIP", {"beats": len(beats)}, "no beat timing", 0)
+            return
+        narrow = {"chokepoint", "strait", "canal", "bottleneck", "narrow", "choke"}
+        marks = list(getattr(self.r, "attack_mark_frames", []) or [])
+        bad, rows = [], []
+        for i, b in enumerate(beats):
+            t0, t1 = float(starts[i]), float(ends[i])
+            tags = {str(t).lower() for t in (b.get("tags") or [])}
+            ops = b.get("ops") or []
+            if any(op.get("op") == "strikes" for op in ops):
+                seen = [m for m in marks if t0 - 1e-3 <= float(m.get("t")) <= t1 + 1e-3]
+                mx = max([int(m.get("n") or 0) for m in seen] or [0])
+                rows.append({"beat": b.get("id"), "kind": "attack", "max_marks": mx})
+                if mx < 2:
+                    bad.append({"beat": b.get("id"), "why": "attack cluster thinner than 2 marks", "max": mx})
+                continue
+            sb = sbeats[i] if i < len(sbeats) else {}
+            focus = sb.get("focus_bbox") or b.get("focus")
+            is_narrow = bool(tags & narrow) or any(
+                e.get("type") == "chokepoint_focus" for e in (sb.get("events") or []))
+            if not (is_narrow and focus) or self.r.plan is None:
+                continue
+            cx, cy = (float(focus[0]) + float(focus[2])) / 2.0, (float(focus[1]) + float(focus[3])) / 2.0
+            lon, lat, span, _ = self.r.plan.evaluate(0.5 * (t0 + t1))
+            hh = span / (1080.0 / 1920.0)
+            fx, fy = (cx - lon) / max(1e-9, span), (cy - lat) / max(1e-9, hh)
+            inside = abs(fx) <= 0.35 and abs(fy) <= 0.35
+            rows.append({"beat": b.get("id"), "kind": "narrow", "off_center": [round(fx, 3), round(fy, 3)]})
+            if not inside:
+                bad.append({"beat": b.get("id"), "why": "chokepoint focus drifted out of frame",
+                            "off_center": [round(fx, 3), round(fy, 3)]})
+        iz = getattr(self.r, "ident_zoom", None)
+        for op in (getattr(iz, "ops", []) or []):
+            bi = next((j for j, b in enumerate(beats) if b.get("id") == op.beat_id), None)
+            if bi is None:
+                continue
+            focus = {str(x) for x in (sbeats[bi].get("focus_assets") if bi < len(sbeats) else []) or []}
+            focus |= {str(x) for x in (beats[bi].get("focus_assets") or [])}
+            rows.append({"beat": op.beat_id, "kind": "hero", "asset": op.asset_id})
+            if focus and op.asset_id not in focus:
+                bad.append({"beat": op.beat_id, "why": "ident hero is not the beat's focus",
+                            "asset": op.asset_id, "focus": sorted(focus)})
+        self.res["G-ASSET-FOCUS"] = _gate(
+            "FAIL" if bad else "PASS",
+            {"beats": len(beats), "violations": len(bad), "worst": bad[:5], "rows": rows[:12]},
+            "the shot is not about the beat's subject" if bad else "", len(beats))
 
     # ---------------------------------------------------------------- 5 extras
     def _extras(self) -> None:

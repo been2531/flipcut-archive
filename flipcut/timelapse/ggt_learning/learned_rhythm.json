@@ -1,0 +1,239 @@
+{
+ "schema": "flipcut.learned_bot_requests/1.0",
+ "kind": "learned_rhythm",
+ "generated_by": "build_learned_bot_requests.py",
+ "source_docs": [
+  "flipcut/research/pickle_request_pr25_review_2026-11-29.md §2"
+ ],
+ "source": "measured 2026-11-29: rhythm.py on 6 reference shorts (270x480, 8 fps, segment_scenes transition detector); per-video values, p10-p90 is the between-episode spread",
+ "status": "measured_partial",
+ "per_video": {
+  "RFJ": {
+   "ref": "/workspace/research/ggt_japan/RFJhzBwVFSs.mp4",
+   "transitions_per_min": 17.0,
+   "beat_shot_median_s": 2.1,
+   "camera_moves_per_min": 13.1,
+   "move_dur_median_s": 2.7,
+   "zoom_pct_s": {
+    "p50": 15.3,
+    "p90": 105.9
+   },
+   "pan_H_s": {
+    "p50": 0.131,
+    "p90": 0.57
+   },
+   "static_frac": 0.155,
+   "static_run_p90_s": 1.2
+  },
+  "mtX": {
+   "ref": "/workspace/research/ggt_refs/ref_mtXDt-TJht4.mp4",
+   "transitions_per_min": 24.6,
+   "beat_shot_median_s": 1.65,
+   "camera_moves_per_min": 20.0,
+   "move_dur_median_s": 1.75,
+   "zoom_pct_s": {
+    "p50": 26.2,
+    "p90": 139.1
+   },
+   "pan_H_s": {
+    "p50": 0.18,
+    "p90": 0.73
+   },
+   "static_frac": 0.042,
+   "static_run_p90_s": 0.375
+  },
+  "6yq": {
+   "ref": "/workspace/research/ggt_refs/ref_6yqQ2N7Yy1Q.mp4",
+   "transitions_per_min": 3.0,
+   "beat_shot_median_s": 9.0,
+   "camera_moves_per_min": 11.0,
+   "move_dur_median_s": 5.9,
+   "zoom_pct_s": {
+    "p50": 9.5,
+    "p90": 49.5
+   },
+   "pan_H_s": {
+    "p50": 0.104,
+    "p90": 0.389
+   },
+   "static_frac": 0.495,
+   "static_run_p90_s": 6.0
+  }
+ },
+ "bands": {
+  "transitions_per_min": {
+   "p10": 3.0,
+   "p50": 18.5,
+   "p90": 24.6,
+   "values": [
+    17.0,
+    24.6,
+    3.0,
+    1.8,
+    3.9,
+    4.2
+   ]
+  },
+  "beat_shot_median_s": {
+   "p10": 0.75,
+   "p50": 2.1,
+   "p90": 9.0,
+   "values": [
+    2.1,
+    1.65,
+    9.0,
+    2.4,
+    2.4,
+    2.6
+   ]
+  },
+  "camera_moves_per_min": {
+   "p10": 7.0,
+   "p50": 13.1,
+   "p90": 20.0,
+   "values": [
+    13.1,
+    20.0,
+    11.0,
+    12.9,
+    17.4,
+    17.7
+   ]
+  },
+  "move_dur_median_s": {
+   "p10": 1.75,
+   "p50": 2.7,
+   "p90": 5.9,
+   "values": [
+    2.7,
+    1.75,
+    5.9,
+    1.9,
+    2.5,
+    1.5
+   ]
+  },
+  "zoom_pct_s_p90": {
+   "p10": 49.5,
+   "p50": 105.9,
+   "p90": 139.1,
+   "values": [
+    105.9,
+    139.1,
+    49.5,
+    62.9,
+    33.0,
+    41.5
+   ]
+  },
+  "pan_H_s_p90": {
+   "p10": 0.389,
+   "p50": 0.57,
+   "p90": 0.73,
+   "values": [
+    0.57,
+    0.73,
+    0.389,
+    0.112,
+    0.365,
+    0.201
+   ]
+  },
+  "static_frac": {
+   "p10": 0.042,
+   "p50": 0.155,
+   "p90": 0.495,
+   "values": [
+    0.155,
+    0.042,
+    0.495,
+    0.475,
+    0.284,
+    0.339
+   ]
+  },
+  "static_run_p90_s": {
+   "p10": 0.375,
+   "p50": 1.2,
+   "p90": 6.0,
+   "values": [
+    1.2,
+    0.375,
+    6.0,
+    2.25,
+    1.0,
+    1.1
+   ]
+  }
+ },
+ "transition_types": {
+  "status": "measured_partial",
+  "episodes_counted": 2,
+  "zoom_through_share": {
+   "p50": 0.845,
+   "values": [
+    0.824,
+    0.868
+   ],
+   "source": "RFJ 14/17, mtX 33/38"
+  }
+ },
+ "qc": {
+  "status": "warn_only",
+  "transitions_per_min_min": {
+   "from": "transitions_per_min.p10",
+   "value": 3.0
+  },
+  "beat_shot_median_s_max": {
+   "from": "beat_shot_median_s.p90",
+   "value": 9.0
+  },
+  "zoom_pct_s_p90_min": {
+   "from": "zoom_pct_s_p90.p10",
+   "value": 49.5
+  },
+  "pan_H_s_p90_min": {
+   "from": "pan_H_s_p90.p10",
+   "value": 0.389
+  },
+  "static_frac_max": {
+   "from": "static_frac.p90",
+   "value": 0.495
+  },
+  "static_run_p90_s_max": {
+   "from": "static_run_p90_s.p90",
+   "value": 6.0
+  },
+  "zoom_through_share_min": {
+   "from": "transition_types.zoom_through_share.p50",
+   "value": 0.845,
+   "note": "measured on 2 reference episodes only; reported as WARN"
+  },
+  "denominator_min": 1
+ },
+ "motion": {
+  "status": "measured_partial",
+  "speed_tau_s": 0.4,
+  "source": "measured: ident_hold_s_p10 = 0.4 s (learned_coverage.motion, GGT ident window 0.8-1.2 s) is the shortest measured settle window, so the hull's speed approaches its phase cap within it instead of stepping 28 -> 220 px/s in one frame",
+  "heading_window": "secant over one hull length (the hull's own px), i.e. a moving average of the course; no tuned angle constant",
+  "lane_end": "brake over speed x tau (the same settle window) instead of a dead stop"
+ },
+ "transition_rule": {
+  "status": "measured_partial",
+  "basis": "the reference changes scene with a fast zoom (zoom_through is 82-87 % of its detected transitions), so a beat boundary that must change zoom is a zoom-through, not a 0.9 s glide; a boundary whose new view does not overlap the old one at all is a cut",
+  "kinds": [
+   "zoom_through",
+   "cut",
+   "glide"
+  ],
+  "zoom_through": {
+   "min_span_ratio": 1.5,
+   "max_dur_s": 0.5,
+   "note": "min_span_ratio 1.5 x over 0.5 s = 300 %/s zoom, above the detector's measured 120 %/s zoom_through threshold; both are properties of the detector and the reference's fast-zoom grammar, not score targets"
+  },
+  "cut": {
+   "center_shift_views_min": 1.0,
+   "note": "the new view shares no area with the old one (centre moved by at least one full view height)"
+  }
+ }
+}

@@ -95,14 +95,33 @@ def advance_along(path: list[tuple[float, float]], start: tuple[float, float] | 
 
 
 class IdentMotion:
-    """Off-screen: approach at cruise cap. First on-screen: ident hold, then cruise."""
+    """Off-screen: approach at cruise cap. First on-screen: ident hold, then cruise.
+
+    The cap is approached with a first-order ramp instead of being switched: at the end of
+    the ident window the old code jumped 28 -> 220 px/s in one frame (a visible launch the
+    viewer read as "too fast"), and it stopped dead at the lane end. Both are now eased over
+    the measured settle window (``motion.speed_tau_s``, the ident-hold p10 of the reference).
+    """
 
     def __init__(self, tokens: dict):
         mot = tokens["motion"]
         self.hold = float(mot["ident_hold_s"])
         self.ident_cap = float(mot["ident_speed_max_px_s"])
         self.cruise_cap = float(mot["asset_speed_px_s_p90"])
+        self.tau = float(mot.get("speed_tau_s") or 0.4)
+        self.cap_smooth: dict[str, float] = {}
         self.state: dict[str, dict] = {}
+
+    def ease_cap(self, sid: str, cap: float, dt: float) -> float:
+        """First-order approach to the phase cap (no speed step at ident -> cruise)."""
+        prev = float(self.cap_smooth.get(sid, min(cap, self.ident_cap)))
+        if self.tau <= 1e-6 or dt <= 0.0:
+            out = float(cap)
+        else:
+            k = 1.0 - math.exp(-float(dt) / self.tau)
+            out = prev + (float(cap) - prev) * k
+        self.cap_smooth[sid] = out
+        return out
 
     def cap_for(self, sid: str, t: float, visible: bool) -> tuple[float, str]:
         st = self.state.setdefault(sid, {"phase": "approach", "t_on": None})
@@ -242,11 +261,21 @@ class GeoPathTraveler:
         self.ang: dict[str, float] = {}
 
     def step(self, sid: str, geo_pts: list[tuple[float, float]], scr_fn,
-             t: float, s_max: float, vis_margin: float = 8.0) -> TravelFrame:
+             t: float, s_max: float, vis_margin: float = 8.0,
+             tan_px: float = 0.0) -> TravelFrame:
         s = self.s.get(sid, 0.0)
         xy0 = scr_fn(interp_idx(geo_pts, s))
         vis0 = in_frame(xy0[0], xy0[1], margin=vis_margin)
         cap, phase = self.ident.cap_for(sid, t, vis0)
+        # Ease the cap (start / ident -> cruise) and brake into the lane end instead of a
+        # dead stop: both were single-frame steps before (request: "부드럽게 움직여져야해").
+        cap = self.ident.ease_cap(sid, cap, 1.0 / self.fps)
+        s_end = max(0.0, min(float(s_max), float(len(geo_pts) - 1)))
+        xy_end = scr_fn(interp_idx(geo_pts, s_end))
+        rem = math.hypot(xy_end[0] - xy0[0], xy_end[1] - xy0[1])
+        stop_zone = max(1e-6, cap * self.ident.tau)
+        if rem < stop_zone:
+            cap *= max(0.0, rem / stop_zone)
         s, xy = step_path_idx(geo_pts, s, scr_fn, cap / self.fps, float(s_max))
         self.s[sid] = s
         self.xy[sid] = xy
@@ -254,13 +283,37 @@ class GeoPathTraveler:
         if vis and phase == "approach":
             # Hull crossed the frame this step: start ident on this frame.
             cap, phase = self.ident.cap_for(sid, t, True)
-        s_tan = min(s + 0.4, float(s_max))
-        p0 = scr_fn(interp_idx(geo_pts, max(0.0, s - 0.2)))
-        p1 = scr_fn(interp_idx(geo_pts, s_tan))
+        # Heading from a secant over one hull length, not from a fixed index step: on a dense
+        # curved strait the old +-0.2/+0.4 index tangent turned with every vertex (the gold
+        # arrow rode a heading that twitched), while a secant over the hull's own length is a
+        # moving average of the course — the same rule for every route in every episode.
+        half = max(4.0, float(tan_px) * 0.5)
+        s0, s1 = float(s), float(s)
+        while s0 > 0.0:
+            q = scr_fn(interp_idx(geo_pts, s0))
+            if math.hypot(xy[0] - q[0], xy[1] - q[1]) >= half:
+                break
+            s0 = max(0.0, s0 - 0.05)
+        while s1 < float(len(geo_pts) - 1):
+            q = scr_fn(interp_idx(geo_pts, s1))
+            if math.hypot(q[0] - xy[0], q[1] - xy[1]) >= half:
+                break
+            s1 = min(float(len(geo_pts) - 1), s1 + 0.05)
+        p0 = scr_fn(interp_idx(geo_pts, s0))
+        p1 = scr_fn(interp_idx(geo_pts, s1))
         if math.hypot(p1[0] - p0[0], p1[1] - p0[1]) > 1e-3:
             ang = math.atan2(p1[1] - p0[1], p1[0] - p0[0])
         else:
             ang = self.ang.get(sid, 0.0)
+        # No hull can swing wider than the arc it actually sails: bound the per-frame turn by
+        # the angle subtended by half a hull length at this frame's speed. This only clips
+        # impossible flips (a switchback vertex, a lane re-entry), never a real turn.
+        prev = self.ang.get(sid)
+        if prev is not None:
+            radius = max(8.0, float(tan_px) * 0.5)
+            max_turn = max(0.02, (float(cap) / max(1.0, self.fps)) / radius)
+            d = (ang - prev + math.pi) % (2.0 * math.pi) - math.pi
+            ang = prev + max(-max_turn, min(max_turn, d))
         self.ang[sid] = ang
         t_on = self.ident.state.get(sid, {}).get("t_on")
         return TravelFrame(xy=xy, angle=ang, cap=cap, phase=phase,
@@ -486,7 +539,7 @@ class LabelSmoother:
         tr.block_until = max(float(getattr(tr, "block_until", 0.0)), tt + self.flicker_gap)
         return None
 
-    def _separate_numbers(self, requests: list[dict]) -> None:
+    def _separate_numbers(self, requests: list[dict], held_boxes: list | None = None) -> None:
         """Lay a value out around the place names it shares ground with, before placing it.
 
         Request §4 ("수치 상자가 지명과 겹치면 수치를 먼저 옮기고 그래도 겹치면 지명을 밀어").
@@ -495,6 +548,11 @@ class LabelSmoother:
         name that sits inside its box. Deciding the side here, on the preferred offsets, keeps
         the drawn position at the (adjusted) preferred offset, so the anchor gate still sees a
         layout choice instead of a dodge.
+
+        PR #25 §3.1: the name a value lands next to is often *held* from an earlier beat and
+        has no request this frame (panama t=30.4: the 14,000 block's reserve box overlapped
+        "Atlantic" by 4 px while neither asked again). Those drawn labels' ink boxes are
+        passed in and separated from as well, with the learned 4 px ink gap.
         """
         rows = []
         for i, req in enumerate(requests):
@@ -509,21 +567,47 @@ class LabelSmoother:
             y = float(req["ay"]) + float(req.get("pref_dy") or 0)
             return (x - row["w"] / 2.0, y - row["h"] / 2.0, x + row["w"] / 2.0, y + row["h"] / 2.0)
 
+        gap_px = float(getattr(self, "ink_gap_px", 4.0) or 4.0)
+        held = [tuple(float(v) for v in b) for b in (held_boxes or []) if len(b or []) == 4]
         for num in [r for r in rows if r["number"]]:
-            for lab in [r for r in rows if not r["number"]]:
-                nb, lb = box_of(num), box_of(lab)
-                if not (nb[0] < lb[2] and lb[0] < nb[2] and nb[1] < lb[3] and lb[1] < nb[3]):
+            lab_boxes = [box_of(lab) for lab in rows if not lab["number"]] + held
+            for lb in lab_boxes:
+                nb = box_of(num)
+                near = (nb[0] < lb[2] + gap_px and lb[0] - gap_px < nb[2]
+                        and nb[1] < lb[3] + gap_px and lb[1] - gap_px < nb[3])
+                if not near:
                     continue
                 h = num["h"]
-                # nearest clear side first; the band decides what is legal
-                steps = sorted((lb[1] - 14 - h - nb[1], lb[3] + 14 - nb[1]), key=abs)
+                # nearest side that leaves the learned ink gap; the band decides what is legal
+                steps = sorted((lb[1] - gap_px - h - nb[1], lb[3] + gap_px - nb[1]), key=abs)
                 for step in steps:
                     y = float(num["req"].get("pref_dy") or 0) + step
                     trial = (nb[0], nb[1] + step, nb[2], nb[3] + step)
                     if trial[1] < self.band[0] or trial[3] > self.band[1]:
                         continue
+                    other = [box_of(lab) for lab in rows if not lab["number"]] + held
+                    if any(trial[0] < o[2] + gap_px and o[0] - gap_px < trial[2]
+                           and trial[1] < o[3] + gap_px and o[1] - gap_px < trial[3]
+                           for o in other if o is not lb):
+                        continue
                     num["req"]["pref_dy"] = y
                     break
+
+    def _held_label_ink(self, requests: list[dict]) -> list[tuple[int, int, int, int]]:
+        """Ink boxes of labels still on screen this frame that asked for nothing.
+
+        A place name placed in an earlier beat keeps riding its anchor; it is not in this
+        frame's request list, so a value arriving later could not see it (§3.1).
+        """
+        asked = {r.get("id") for r in requests}
+        out: list[tuple[int, int, int, int]] = []
+        for rid, tr in self.tracks.items():
+            if rid in asked or not getattr(tr, "drawn", False):
+                continue
+            box = getattr(tr, "last_ink", None) or getattr(tr, "last_bbox", None)
+            if box and len(box) == 4 and float(box[2]) > float(box[0]):
+                out.append(tuple(int(v) for v in box))
+        return out
 
     def _anchor_step(self, tr, ax: float, ay: float) -> float:
         """How far the anchor itself moved since this label was last drawn (px/frame).
@@ -551,7 +635,7 @@ class LabelSmoother:
                      for r in requests)
         # Layout (a value steps off the place name it shares ground with) is always decided;
         # `moving` only governs whether a placed label hops to a new dodge this frame.
-        self._separate_numbers(requests)
+        self._separate_numbers(requests, self._held_label_ink(requests))
         reserved = list(asset_boxes or [])
         label_boxes: list[tuple[int, int, int, int]] = []
         offsets = _drift_offsets(self.drift_max)
@@ -1303,6 +1387,37 @@ _IDENT_GENERIC_KEYS = {
 }
 
 
+# Beat tags that make a beat's subject an *attack cluster* rather than one identifiable unit.
+_ATTACK_FX_TAGS = {"explosion", "explosions", "missile", "missiles", "drone", "drones",
+                   "strike", "strikes", "attack", "bombing", "shelling"}
+# Air/FX types that belong to that cluster.
+_AIR_TYPES = {"cruise_missile", "ballistic_missile", "drone", "fpv_drone", "fighter",
+              "helicopter", "bomber", "unknown_air"}
+
+
+def _is_air_or_fx_type(typ) -> bool:
+    t = str(typ or "").lower()
+    if t in _AIR_TYPES:
+        return True
+    return any(w in t for w in ("missile", "drone", "aircraft", "fighter", "jet", "bomber",
+                                "helicopter", "heli", "plane", "uav"))
+
+
+def _strike_asset_ids(spec: dict) -> set[str]:
+    """Assets a beat stages as an attack effect (a `strikes` op's `assets`).
+
+    Reads the staging scene (`strike_assets`, written by episode_render.staging_spec) and
+    falls back to the raw spec's ops, so the rule holds whether it is handed the scene or
+    the episode yaml.
+    """
+    out: set[str] = {str(a) for a in (spec.get("strike_assets") or [])}
+    for b in (spec.get("beats") or []):
+        for op in (b.get("ops") or []):
+            if op.get("op") == "strikes":
+                out |= {str(a) for a in (op.get("assets") or [])}
+    return out
+
+
 def _ident_key_is_generic(k: str, typ: str | None = None) -> bool:
     k = (k or "").strip().lower()
     if not k or " " in k:
@@ -1416,7 +1531,17 @@ class IdentZoom:
             picks = []
             seen_ids: set[str] = set()
             focus_ids = list(beat.get("focus_assets") or [])
+            # A projectile staged by a `strikes` op is part of the beat's attack cluster, not a
+            # unit the viewer is asked to identify: a hero zoom on one missile hides the raid
+            # (user: the beat's subject must carry the shot). Rule is keyed off the spec's ops
+            # and tags, so it holds for any new episode.
+            fx_ids = _strike_asset_ids(spec)
+            attack_beat = bool(set(t.lower() for t in tags) & _ATTACK_FX_TAGS)
             for a in hits:
+                if str(a.get("id") or "") in fx_ids:
+                    continue
+                if attack_beat and _is_air_or_fx_type(a.get("type")):
+                    continue
                 typ = a.get("type") or a.get("id") or "object"
                 aid = str(a.get("id") or "")
                 if typ in first or aid in focus_ids or typ in focus_ids:
@@ -1425,6 +1550,10 @@ class IdentZoom:
                         picks.append((a, reason))
                         seen_ids.add(aid)
             if not picks:
+                if attack_beat and hits:
+                    # The beat's only mentioned objects are its attack FX: the cluster is the
+                    # subject, so no hero zoom is mounted at all (a 264 px missile hid the raid).
+                    continue
                 if not model_fired:
                     continue
                 # beat itself is the focus (e.g. strike without parsed keys)
@@ -1625,13 +1754,21 @@ class IdentZoom:
                 return True
         return False
 
-    def size_px(self, t: float, design_px: float) -> float:
-        """On-screen size: grows to target_px during the ident zoom, else design."""
+    def size_px(self, t: float, design_px: float, aid: str | None = None) -> float:
+        """On-screen size: grows to target_px during the ident zoom, else design.
+
+        Only the *identified* unit grows. A hull that merely shares the shot used to be
+        scaled by the same camera factor (galaxy_tanker ident 2.13x put the neighbouring
+        container at 230 px), which is how every hull in a hero shot ended up oversized.
+        The reference holds its other units at the learned icon size across 5-40 deg spans
+        (``visibility.zoom`` constant-icon mode), so an unidentified asset keeps its design
+        size here unless the caller has no asset id (legacy call).
+        """
         op = self.op_at(t)
         if op is None:
             return float(design_px)
-        # use this opportunity's design if the caller is that asset; otherwise
-        # still scale slightly because the camera itself is tighter.
+        if aid is not None and str(aid) != str(op.asset_id):
+            return float(design_px)
         tgt = op.target_px if abs(design_px - op.design_px) < 1.0 or design_px <= 0 else design_px * op.factor
         if t <= op.t_hold0:
             u = 0.0 if op.t_hold0 <= op.t0 else (t - op.t0) / (op.t_hold0 - op.t0)

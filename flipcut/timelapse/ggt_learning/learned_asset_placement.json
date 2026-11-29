@@ -403,6 +403,22 @@
   },
   "flow": {
    "status": "measured",
+   "block_object_following": true,
+   "suppress_when": [
+    "route_line_drawn",
+    "single_hull_follow"
+   ],
+   "allowed_only_in": [
+    "formation_move",
+    "front_shift",
+    "coordinate_annotation"
+   ],
+   "aesthetic_decision": "user 2026-11-29 (request §1.6): the gold line duplicates the route line that is already drawn, and on a curved strait it shook with the hull, so it is not drawn on a beat that paints a route line or follows one hull. Kept for the reference's other use — a fixed map annotation of a formation / front movement with no route line and no single tracked hull (never 'off entirely', request §5).",
+   "follow_ratio_ref": {
+    "status": "unmeasured",
+    "value": null,
+    "note": "reference arrow-centroid displacement / hull displacement could not be measured: the reference MP4s are not on this host and YouTube refused the download (bot check). The rule (no shaft riding a hull) comes from the reference grammar (shafts beside the formation, RFJhzBwVFSs t=10.2/10.5, cmp_arrow_ours_vs_ref.png) plus the viewer report (§0-1). G-ARROW-FOLLOW therefore fails only on a definitional test (arrow moved with the hull within 2 px per axis) and never on a guessed reference band."
+   },
    "heading_arrow": {
     "length_hull_mul": 1.6,
     "len_px_abs_min": 40.0,
@@ -412,10 +428,28 @@
     "tail_gap_frac": 0.1,
     "max_per_frame": 2,
     "alpha": 0.9,
-    "length_note": "measured: the reference's 199 px arrow flies behind a 199 px reference hull; the absolute 199 px floor put a 199 px shaft behind a 104 px canal hull (Panama isthmus). Length = hull x 1.6, 40-324 px."
+    "draw_on_s": [
+     0.7,
+     1.1
+    ],
+    "event_len_s": {
+     "p50": 1.0,
+     "p90": 1.625,
+     "max": 1.75
+    },
+    "events_per_min": {
+     "p10": 1.3,
+     "p50": 3.5,
+     "p90": 5.9
+    },
+    "arrow_time_frac_max": 0.046,
+    "max_simultaneous": 2,
+    "anchor": "map",
+    "length_note": "measured: the reference's 199 px arrow flies behind a 199 px reference hull; the absolute 199 px floor put a 199 px shaft behind a 104 px canal hull (Panama isthmus). Length = hull x 1.6, 40-324 px.",
+    "dist_note": "arrow_summary.json, 6 refs: events/min 1.0-6.0 (p10 1.3 / p50 3.5 / p90 5.9), per-video longest event 0.25-1.75 s (p50 1.0 / p90 1.625), arrow-on-screen share 0.007-0.046 (max 0.046), max simultaneous 2. draw_on_s is the measured 0.7-1.1 s draw-on of the same fleet arrow."
    },
    "min_speed_px_s": 12.0,
-   "source": "measured: GGT RFJhzBwVFSs t=10.2/10.5 fleet heading arrows (attack_effects.heading_arrow); reused behind moving hulls, none for parked or turning units"
+   "source": "measured: GGT RFJhzBwVFSs t=10.2/10.5 fleet heading arrows (attack_effects.heading_arrow) as a map-pinned course annotation, budgeted by the 6-reference distribution (PR #25 review §1)"
   },
   "qc": {
    "min_delta_l": 30.8,

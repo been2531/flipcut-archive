@@ -41,6 +41,7 @@ DOC_TEXT = "flipcut/research/pickle_request_text_typography.md"
 DOC_EXTRAS = "flipcut/research/pickle_request_reference_extras.md"
 DOC_PLACEMENT = "flipcut/research/pickle_request_asset_marking.md §7–8"
 DOC_ENDINGS = "flipcut/research/pickle_request_reference_extras.md §7–9"
+DOC_PR25 = "flipcut/research/pickle_request_pr25_review_2026-11-29.md"
 
 # ---------------------------------------------------------------- 1. attack effects
 # Measured frames: GGT RFJhzBwVFSs t=13.0/13.4 s (Pearl Harbor gunfire), t=26.4 s
@@ -709,15 +710,52 @@ ASSET = {
         },
         "flow": {
             "status": "measured",
+            # PR #25 review §1: the arrow is a short annotation of the COURSE, pinned to the
+            # map. The reference (RFJhzBwVFSs t=10.2/10.5) draws shafts beside the fleet's
+            # heading, not behind one hull, and they are gone a moment later. Distribution
+            # below is pooled from the 6 committed reference measurements in
+            # research/evidence/pr25_review/arrow_summary.json (4 fps gold-shaft detector,
+            # documented LOWER bound: it misses thin/short shafts, so counts and durations
+            # are floors and the budget below is the measured ceiling, not a target).
+            "block_object_following": True,
+            "suppress_when": ["route_line_drawn", "single_hull_follow"],
+            "allowed_only_in": ["formation_move", "front_shift", "coordinate_annotation"],
+            "aesthetic_decision": "user 2026-11-29 (request §1.6): the gold line duplicates the route "
+                                  "line that is already drawn, and on a curved strait it shook with the "
+                                  "hull, so it is not drawn on a beat that paints a route line or follows "
+                                  "one hull. Kept for the reference's other use — a fixed map annotation "
+                                  "of a formation / front movement with no route line and no single "
+                                  "tracked hull (never 'off entirely', request §5).",
+            "follow_ratio_ref": {
+                "status": "unmeasured",
+                "value": None,
+                "note": "reference arrow-centroid displacement / hull displacement could not be "
+                        "measured: the reference MP4s are not on this host and YouTube refused the "
+                        "download (bot check). The rule (no shaft riding a hull) comes from the "
+                        "reference grammar (shafts beside the formation, RFJhzBwVFSs t=10.2/10.5, "
+                        "cmp_arrow_ours_vs_ref.png) plus the viewer report (§0-1). G-ARROW-FOLLOW "
+                        "therefore fails only on a definitional test (arrow moved with the hull "
+                        "within 2 px per axis) and never on a guessed reference band.",
+            },
             "heading_arrow": {"length_hull_mul": 1.6, "len_px_abs_min": 40.0, "len_frame_frac_max": 0.30,
                               "shaft_width_px": 10.6, "color_hex": "#B99F6D", "tail_gap_frac": 0.10,
                               "max_per_frame": 2, "alpha": 0.90,
+                              "draw_on_s": [0.7, 1.1],
+                              "event_len_s": {"p50": 1.0, "p90": 1.625, "max": 1.75},
+                              "events_per_min": {"p10": 1.3, "p50": 3.5, "p90": 5.9},
+                              "arrow_time_frac_max": 0.046,
+                              "max_simultaneous": 2,
+                              "anchor": "map",
                               "length_note": "measured: the reference's 199 px arrow flies behind a 199 px "
                                              "reference hull; the absolute 199 px floor put a 199 px shaft behind "
-                                             "a 104 px canal hull (Panama isthmus). Length = hull x 1.6, 40-324 px."},
+                                             "a 104 px canal hull (Panama isthmus). Length = hull x 1.6, 40-324 px.",
+                              "dist_note": "arrow_summary.json, 6 refs: events/min 1.0-6.0 (p10 1.3 / p50 3.5 / "
+                                           "p90 5.9), per-video longest event 0.25-1.75 s (p50 1.0 / p90 1.625), "
+                                           "arrow-on-screen share 0.007-0.046 (max 0.046), max simultaneous 2. "
+                                           "draw_on_s is the measured 0.7-1.1 s draw-on of the same fleet arrow."},
             "min_speed_px_s": 12.0,
-            "source": "measured: GGT RFJhzBwVFSs t=10.2/10.5 fleet heading arrows (attack_effects.heading_arrow); "
-                      "reused behind moving hulls, none for parked or turning units",
+            "source": "measured: GGT RFJhzBwVFSs t=10.2/10.5 fleet heading arrows (attack_effects.heading_arrow) "
+                      "as a map-pinned course annotation, budgeted by the 6-reference distribution (PR #25 review §1)",
         },
         "qc": {"min_delta_l": 30.8, "min_dev_frac": 0.30, "contrast_samples_min": 1,
                "source": "measured: reference hull vs water dL 30.8-136.2 over 8 hulls; the floor is the "
@@ -838,6 +876,100 @@ EXTRAS = {
     },
 }
 
+# ---------------------------------------------------------------- 6 rhythm (PR #25 §2)
+# Reference distribution measured 2026-11-29 by `research/evidence/pr25_review/rhythm.py`
+# (270x480, 8 fps samples, `qc_motion_strip.segment_scenes` + camera-move classification) on
+# the six `ggt_refs` / `ggt_japan` shorts. Per-video values, so p10/p50/p90 are the spread
+# BETWEEN episodes — the target band is p10-p90, not the median.
+RHYTHM_REF = {
+    "RFJ": {"ref": "/workspace/research/ggt_japan/RFJhzBwVFSs.mp4",
+            "transitions_per_min": 17.0, "beat_shot_median_s": 2.1, "camera_moves_per_min": 13.1,
+            "move_dur_median_s": 2.7, "zoom_pct_s": {"p50": 15.3, "p90": 105.9},
+            "pan_H_s": {"p50": 0.131, "p90": 0.57}, "static_frac": 0.155, "static_run_p90_s": 1.2},
+    "mtX": {"ref": "/workspace/research/ggt_refs/ref_mtXDt-TJht4.mp4",
+            "transitions_per_min": 24.6, "beat_shot_median_s": 1.65, "camera_moves_per_min": 20.0,
+            "move_dur_median_s": 1.75, "zoom_pct_s": {"p50": 26.2, "p90": 139.1},
+            "pan_H_s": {"p50": 0.18, "p90": 0.73}, "static_frac": 0.042, "static_run_p90_s": 0.375},
+    "6yq": {"ref": "/workspace/research/ggt_refs/ref_6yqQ2N7Yy1Q.mp4",
+            "transitions_per_min": 3.0, "beat_shot_median_s": 9.0, "camera_moves_per_min": 11.0,
+            "move_dur_median_s": 5.9, "zoom_pct_s": {"p50": 9.5, "p90": 49.5},
+            "pan_H_s": {"p50": 0.104, "p90": 0.389}, "static_frac": 0.495, "static_run_p90_s": 6.0},
+}
+# Transition-type mix, counted by the same detector (zoom_through / whip_pan / cut / dissolve):
+# RFJ 17 transitions, 14 zoom_through; mtX 38 transitions, 33 zoom_through. Only these two
+# episodes were counted type-by-type, so the share is reported as measured-on-2, not pooled.
+RHYTHM = {
+    "schema": SCHEMA_VERSION,
+    "kind": "learned_rhythm",
+    "generated_by": "build_learned_bot_requests.py",
+    "source_docs": [f"{DOC_PR25} §2"],
+    "source": "measured 2026-11-29: rhythm.py on 6 reference shorts (270x480, 8 fps, segment_scenes "
+              "transition detector); per-video values, p10-p90 is the between-episode spread",
+    "status": "measured_partial",
+    "per_video": RHYTHM_REF,
+    "bands": {
+        "transitions_per_min": {"p10": 3.0, "p50": 18.5, "p90": 24.6,
+                                "values": [17.0, 24.6, 3.0, 1.8, 3.9, 4.2]},
+        "beat_shot_median_s": {"p10": 0.75, "p50": 2.1, "p90": 9.0,
+                               "values": [2.1, 1.65, 9.0, 2.4, 2.4, 2.6]},
+        "camera_moves_per_min": {"p10": 7.0, "p50": 13.1, "p90": 20.0,
+                                 "values": [13.1, 20.0, 11.0, 12.9, 17.4, 17.7]},
+        "move_dur_median_s": {"p10": 1.75, "p50": 2.7, "p90": 5.9,
+                              "values": [2.7, 1.75, 5.9, 1.9, 2.5, 1.5]},
+        "zoom_pct_s_p90": {"p10": 49.5, "p50": 105.9, "p90": 139.1,
+                           "values": [105.9, 139.1, 49.5, 62.9, 33.0, 41.5]},
+        "pan_H_s_p90": {"p10": 0.389, "p50": 0.57, "p90": 0.73,
+                        "values": [0.57, 0.73, 0.389, 0.112, 0.365, 0.201]},
+        "static_frac": {"p10": 0.042, "p50": 0.155, "p90": 0.495,
+                        "values": [0.155, 0.042, 0.495, 0.475, 0.284, 0.339]},
+        "static_run_p90_s": {"p10": 0.375, "p50": 1.2, "p90": 6.0,
+                             "values": [1.2, 0.375, 6.0, 2.25, 1.0, 1.1]},
+    },
+    "transition_types": {"status": "measured_partial", "episodes_counted": 2,
+                         "zoom_through_share": {"p50": 0.845, "values": [0.824, 0.868],
+                                                "source": "RFJ 14/17, mtX 33/38"}},
+    # What the QC does with the bands. Every row is WARN-only: the reference spread itself runs
+    # from 3.0 to 24.6 transitions/min, so a slow episode is a reference-shaped choice, not a
+    # defect; only falling outside the measured spread is worth reporting.
+    "qc": {
+        "status": "warn_only",
+        "transitions_per_min_min": {"from": "transitions_per_min.p10", "value": 3.0},
+        "beat_shot_median_s_max": {"from": "beat_shot_median_s.p90", "value": 9.0},
+        "zoom_pct_s_p90_min": {"from": "zoom_pct_s_p90.p10", "value": 49.5},
+        "pan_H_s_p90_min": {"from": "pan_H_s_p90.p10", "value": 0.389},
+        "static_frac_max": {"from": "static_frac.p90", "value": 0.495},
+        "static_run_p90_s_max": {"from": "static_run_p90_s.p90", "value": 6.0},
+        "zoom_through_share_min": {"from": "transition_types.zoom_through_share.p50", "value": 0.845,
+                                   "note": "measured on 2 reference episodes only; reported as WARN"},
+        "denominator_min": 1,
+    },
+    "motion": {
+        "status": "measured_partial",
+        "speed_tau_s": 0.4,
+        "source": "measured: ident_hold_s_p10 = 0.4 s (learned_coverage.motion, GGT ident window 0.8-1.2 s) "
+                  "is the shortest measured settle window, so the hull's speed approaches its phase cap "
+                  "within it instead of stepping 28 -> 220 px/s in one frame",
+        "heading_window": "secant over one hull length (the hull's own px), i.e. a moving average of the "
+                          "course; no tuned angle constant",
+        "lane_end": "brake over speed x tau (the same settle window) instead of a dead stop",
+    },
+    "transition_rule": {
+        "status": "measured_partial",
+        "basis": "the reference changes scene with a fast zoom (zoom_through is 82-87 % of its "
+                 "detected transitions), so a beat boundary that must change zoom is a zoom-through, "
+                 "not a 0.9 s glide; a boundary whose new view does not overlap the old one at all is "
+                 "a cut",
+        "kinds": ["zoom_through", "cut", "glide"],
+        "zoom_through": {"min_span_ratio": 1.5, "max_dur_s": 0.5,
+                         "note": "min_span_ratio 1.5 x over 0.5 s = 300 %/s zoom, above the detector's "
+                                 "measured 120 %/s zoom_through threshold; both are properties of the "
+                                 "detector and the reference's fast-zoom grammar, not score targets"},
+        "cut": {"center_shift_views_min": 1.0,
+                "note": "the new view shares no area with the old one (centre moved by at least one "
+                        "full view height)"},
+    },
+}
+
 # ---------------------------------------------------------------- writer
 TABLES = {
     "learned_attack_effects.json": ATTACK,
@@ -845,6 +977,7 @@ TABLES = {
     "learned_text_styles.json": TEXT,
     "learned_asset_placement.json": ASSET,
     "learned_reference_extras.json": EXTRAS,
+    "learned_rhythm.json": RHYTHM,
 }
 
 
