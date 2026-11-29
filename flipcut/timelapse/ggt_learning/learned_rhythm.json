@@ -235,5 +235,19 @@
    "center_shift_views_min": 1.0,
    "note": "the new view shares no area with the old one (centre moved by at least one full view height)"
   }
+ },
+ "consumers": {
+  "schema": "meta",
+  "kind": "meta",
+  "generated_by": "meta",
+  "source_docs": "meta",
+  "source": "meta",
+  "status": "meta",
+  "per_video": "qc_only",
+  "bands": "qc_only",
+  "transition_types": "qc_only",
+  "qc": "qc_only",
+  "motion": "render",
+  "transition_rule": "render"
  }
 }

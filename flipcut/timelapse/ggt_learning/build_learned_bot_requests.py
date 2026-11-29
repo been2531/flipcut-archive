@@ -507,6 +507,13 @@ TEXT = {
                 "and stays in the reference teal family",
         "water_body_hex": "#6FD0B4",
         "min_ratio": 3.0,
+        # A label whose measured pixel contrast is below this is not painted at all, not
+        # "low contrast": the PR #25 review used 1.5 as the present/absent line for a box that
+        # was 1.14-1.3 (NOV 2023). It is a measurement floor of the same method as min_ratio.
+        "present_min_ratio": 1.5,
+        # Trace ink vs painted glyph box: the static labels in the same review agreed within
+        # 3 px (Yemen <= 3 px, moving BAB label 26-35 px). The gate fails past the static p95.
+        "ink_match_tol_px": 3.0,
     },
     "classifier": {
         "kind_order": ["percent", "quantity", "count", "year", "date", "water_body", "country", "place"],
@@ -558,6 +565,31 @@ TEXT = {
                               "family_class": "old_style_serif", "stem_h": [0.09, 0.11],
                               "stroke_contrast": [0.40, 0.45], "width_per_char_h": [0.65, 0.75],
                               "distance_to_historical_labels": 0.18},
+    },
+    # G-LEARN-USED (request §7.3): who reads each top-level key. "render" = the renderer takes
+    # the value; "qc_only" = only the QC/gates read it; "meta" = provenance. A key with no
+    # reader and no row here fails build --check and the render-side gate.
+    "consumers": {
+        "schema": "meta", "kind": "meta", "generated_by": "meta", "source_docs": "meta",
+        "looks": "render",
+        "ours_measured_2026_11_27": "qc_only",
+        "contrast_safe": "render+qc",
+        "classifier": "render",
+        "placement_rules": "render+qc",
+        "need_rules": "render",
+        "font_candidates": "qc_only",
+        # Within looks.<look>.kinds.<kind>.* — the fields a reader actually takes.
+        "kind_fields": {
+            "px": "render", "fill_hex": "render", "unit_fill_hex": "render", "unit_case": "render",
+            "outline": "render", "shadow": "render", "case": "render", "tilt_deg": "render",
+            "dwell_s": "render", "font_choice": "render", "stem_h": "render",
+            "historical_look_only": "render",
+            "n": "qc_only", "low_n": "qc_only", "height_pct_h": "qc_only", "pos_pct": "qc_only",
+            "stroke_contrast": "qc_only", "width_per_char_h": "qc_only", "font_candidates": "qc_only",
+            "fill_family": "qc_only", "episode_types": "render", "sample_videos": "meta",
+            "n_frames_measured": "meta", "default_on": "qc_only", "note": "meta",
+            "special_scenes_only": "render", "banner_only": "qc_only", "date_second_line": "render",
+        },
     },
 }
 
@@ -968,6 +1000,19 @@ RHYTHM = {
                 "note": "the new view shares no area with the old one (centre moved by at least one "
                         "full view height)"},
     },
+    # G-LEARN-USED: the camera planner reads `transition_rule` (these three numbers used to live
+    # as a second copy in camera_planner.py) and `motion`; the bands and the transition mix are
+    # measured reference distributions that only the QC reports.
+    "consumers": {
+        "schema": "meta", "kind": "meta", "generated_by": "meta", "source_docs": "meta",
+        "source": "meta", "status": "meta",
+        "per_video": "qc_only",
+        "bands": "qc_only",
+        "transition_types": "qc_only",
+        "qc": "qc_only",
+        "motion": "render",
+        "transition_rule": "render",
+    },
 }
 
 # ---------------------------------------------------------------- writer
@@ -979,6 +1024,10 @@ TABLES = {
     "learned_reference_extras.json": EXTRAS,
     "learned_rhythm.json": RHYTHM,
 }
+
+# Tables connected to the renderer by this change; their top-level keys must each declare a
+# consumer (G-LEARN-USED). The other tables keep their current consumers.
+AUDITED_TABLES = ("learned_text_styles.json", "learned_rhythm.json")
 
 
 def dumps(obj) -> str:
@@ -1002,10 +1051,25 @@ def main(argv=None) -> int:
             p.write_text(text)
             print(f"wrote {p.relative_to(HERE.parent.parent.parent) if HERE in p.parents else p} ({len(text)} B)")
     if args.check:
+        # G-LEARN-USED declaration consistency: a connected table has to say, for every
+        # top-level key, who reads it. The runtime half of the gate (learned_audit) then checks
+        # that the declared reader really takes the value.
+        missing = []
+        for name in AUDITED_TABLES:
+            obj = TABLES.get(name) or {}
+            decl = obj.get("consumers") or {}
+            for key in obj:
+                if key == "consumers":
+                    continue
+                if key not in decl:
+                    missing.append(f"{name}:{key}")
+        if missing:
+            print("UNDECLARED: " + ", ".join(missing))
+            return 1
         if bad:
             print("DIFF: " + ", ".join(bad))
             return 1
-        print(f"OK: {len(TABLES)} learned tables byte-exact")
+        print(f"OK: {len(TABLES)} learned tables byte-exact, consumers declared")
     return 0
 
 

@@ -125,6 +125,7 @@ def evaluate(traces: list[dict], tokens: dict, region_frames: list[dict] | None 
 
     rows = [r for r in traces if "t" in r and "lx" in r]
     dt = _sample_dt(rows)
+    sample_dt = dt  # the trace cadence; later loops reuse the name ``dt`` for a pair's gap
     by_id = _by_id(rows)
     n_tracks = len(by_id)
     n_frames = len({round(float(r["t"]), 4) for r in rows})
@@ -210,14 +211,64 @@ def evaluate(traces: list[dict], tokens: dict, region_frames: list[dict] | None 
             drift = max(dev) if dev else 0.0
             biggest = max(steps) if steps else 0.0
             allowed = number_drift if str(run[0].get("kind")) == "number" else drift_max
+            # drift_px_per_frame is a @30 fps token: one trace sample covers dt*30 frames, so a
+            # hop that is legal in the video (4 px/frame) reads 24 px at a 0.2 s cadence.
+            step_cap = step_max * max(1.0, sample_dt * 30.0)
             # traces store 3 decimals, so a 4 px/frame hop can read 4.0008
-            if drift > allowed + 0.5 or biggest > step_max + 0.05 or snaps > 3:
+            if drift > allowed + 0.5 or biggest > step_cap + 0.05 or snaps > 3:
                 anchor_fail.append({"id": rid, "t0": round(float(run[0]["t"]), 2),
                                     "drift_px": round(drift, 1), "step_px": round(biggest, 2)})
     clamp_used = sum(1 for r in rows if abs(float(r.get("cx", 0))) > 1 or abs(float(r.get("cy", 0))) > 1)
     gate("G-LBL-ANCHOR", n_tracks > 0 and not anchor_fail, drift_max_px=drift_max,
          number_drift_max_px=number_drift,
          step_max_px=step_max, clamp_frames=clamp_used, violations=anchor_fail[:12])
+
+    # ---- G-LBL-REST (request §7.2-6)
+    # A label that is not covered and whose preferred offset has not changed must not move: the
+    # collision offset is held by hysteresis, so its drift there is exactly 0. The old code kept
+    # re-running the offset spiral and eased the label toward a zero-overlap candidate every
+    # frame, which slid a still anchor's number 19.6 px/s (§7.1-c). Re-seating while covered is
+    # allowed and its speed cap is unmeasured (reported, not failed).
+    rest_fail, rest_rows = [], 0
+    hop_fail = []
+    max_hop_s = 2.0 * float(min_dwell)
+    hop_start: dict[str, float] = {}
+    for rid, rs in by_id.items():
+        rs = sorted(rs, key=lambda r: float(r["t"]))
+        for run in _runs(rs, _visible, sample_dt):
+            for a, b in zip(run, run[1:]):
+                converging = (abs(float(b.get("ox", 0.0)) - float(b.get("tx", b.get("ox", 0.0)))) > 1.0
+                              or abs(float(b.get("oy", 0.0)) - float(b.get("ty", b.get("oy", 0.0)))) > 1.0)
+                if converging:
+                    # A dodge may ease into place, but it may not slide: a hop that lasts
+                    # longer than two read-times is the drift, not the ease.
+                    t0 = hop_start.setdefault(rid, float(b.get("t", 0.0)))
+                    if float(b.get("t", 0.0)) - t0 > max_hop_s + EDGE_TOL_S:
+                        hop_fail.append({"id": rid, "t": round(float(b.get("t", 0.0)), 2),
+                                         "hop_s": round(float(b.get("t", 0.0)) - t0, 2)})
+                    continue
+                hop_start.pop(rid, None)
+                if float(a.get("occ", 0.0)) > 0.02 or float(b.get("occ", 0.0)) > 0.02:
+                    continue  # covered: moving out is the point
+                if (abs(float(a.get("tx", 0)) - float(b.get("tx", 0))) > 0.5
+                        or abs(float(a.get("ty", 0)) - float(b.get("ty", 0))) > 0.5):
+                    continue  # a new seat was chosen between these samples
+                if a.get("snap") or b.get("snap"):
+                    continue
+                if (abs(float(a.get("px", 0.0)) - float(b.get("px", 0.0))) > 0.5
+                        or abs(float(a.get("py", 0.0)) - float(b.get("py", 0.0))) > 0.5):
+                    continue  # the op itself asked for a new offset
+                rest_rows += 1
+                da = (float(a.get("ox", 0.0)) - float(a.get("px", 0.0)),
+                      float(a.get("oy", 0.0)) - float(a.get("py", 0.0)))
+                db = (float(b.get("ox", 0.0)) - float(b.get("px", 0.0)),
+                      float(b.get("oy", 0.0)) - float(b.get("py", 0.0)))
+                moved = ((db[0] - da[0]) ** 2 + (db[1] - da[1]) ** 2) ** 0.5
+                if moved > 1.0:
+                    rest_fail.append({"id": rid, "t": round(float(b.get("t", 0.0)), 2),
+                                      "moved_px": round(moved, 2)})
+    gate("G-LBL-REST", n_tracks > 0 and not rest_fail and not hop_fail, intervals=rest_rows,
+         max_hop_s=round(max_hop_s, 2), violations=(rest_fail + hop_fail)[:12])
 
     # ---- G-LBL-COUNT
     per_t: dict[float, int] = defaultdict(int)

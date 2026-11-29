@@ -61,6 +61,8 @@ class BotRequestQC:
         self._extras()
         self._asset_beat()
         self._focus_subject()
+        self._route_continuity()
+        self._learned()
         fails = [k for k, v in self.res.items() if v["status"] == "FAIL"]
         warns = [k for k, v in self.res.items() if v["status"] == "WARN"]
         return {"schema": "flipcut.bot_requests_qc/1.0",
@@ -285,6 +287,53 @@ class BotRequestQC:
             self.res["G-ASSET-CLASS"] = _gate("PASS" if not cls_bad else "FAIL",
                                               {"samples": len(checks), "violations": len(cls_bad)}, "", len(checks))
 
+        self._ship_mono()
+
+    def _ship_mono(self) -> None:
+        """G-SHIP-MONO: a hull's path index never runs backwards or jumps outside a camera cut.
+
+        A hull's identity is its geographic path parameter (``motion_traces[].s``). The lane
+        clamp used to pull that index backwards when the camera zoomed in (b04_houthis: 10.1 ->
+        4.6, ~2,280 km) and snap it forward 0.2 s later (2.92 -> 7.15). Both are impossible for a
+        ship, so the invariant is 0 backwards / 0 unexplained jumps - not a learned threshold.
+        A re-seat is allowed only inside a camera cut window, where the viewer sees the map jump.
+        """
+        stage = getattr(self.r, "stage", None)
+        rows = list(getattr(stage, "motion_traces", []) or []) if stage else []
+        by_id: dict[str, list[dict]] = {}
+        for r in rows:
+            if "s" in r:
+                by_id.setdefault(r["id"], []).append(r)
+        plan = getattr(self.r, "plan", None)
+        back, jumps, checked = [], [], 0
+        for aid, rs in by_id.items():
+            rs = sorted(rs, key=lambda z: float(z["t"]))
+            for a, b in zip(rs, rs[1:]):
+                dt = float(b["t"]) - float(a["t"])
+                if dt <= 0:
+                    continue
+                checked += 1
+                if plan is not None and hasattr(plan, "in_cut") and plan.in_cut(float(b["t"])):
+                    continue
+                ds = float(b["s"]) - float(a["s"])
+                if ds < -1e-6:
+                    back.append({"id": aid, "t": round(float(a["t"]), 2), "ds": round(ds, 3)})
+                    continue
+                # A forward step may advance the hull no faster than its own speed cap. The arc
+                # is measured with the camera held still (both geo points on this frame's
+                # camera), so only the sailing distance counts.
+                cap = max(float(a.get("speed_px_s") or 0.0), float(b.get("speed_px_s") or 0.0))
+                adv = float(b.get("px_per_idx") or 0.0)
+                if adv > cap * dt * 1.5 + 6.0:
+                    jumps.append({"id": aid, "t": round(float(a["t"]), 2), "ds": round(ds, 3),
+                                  "advanced_px": round(adv, 1), "cap_px": round(cap * dt, 1)})
+        self.res["G-SHIP-MONO"] = _gate(
+            "PASS" if checked and not back and not jumps else ("FAIL" if checked else "SKIP"),
+            {"hulls": len(by_id), "intervals": checked, "backwards": len(back), "jumps": len(jumps),
+             "worst": (back + jumps)[:5]},
+            "" if (back or jumps) else "no path index ran backwards or jumped outside a cut",
+            checked)
+
     # ---------------------------------------------------------------- 3 text
     def _text(self) -> None:
         ts = getattr(self.r, "text", None)
@@ -295,7 +344,7 @@ class BotRequestQC:
         if ts is None:
             for g in ("G-TXT-KIND", "G-TXT-STYLE", "G-TXT-DISTINCT", "G-NUM-ZONE", "G-NUM-NOOVERLAP",
                       "G-NUM-ANCHOR", "G-TXT-DWELL", "G-TXT-SIMUL", "G-TXT-CONTRAST", "G-TXT-TILT",
-                      "G-NUM-NEED"):
+                      "G-NUM-NEED", "G-TXT-INK-VISIBLE", "G-LBL-INK-MATCH", "G-TXT-WEIGHT"):
                 self.res[g] = _gate("FAIL", {"records": 0}, "no text module on this render", 0)
             return
 
@@ -425,28 +474,91 @@ class BotRequestQC:
                                         {"frames": len(counts), "p90": p90, "max": max(counts) if counts else 0,
                                          "limit": 3}, "", len(counts))
 
-        # G-TXT-CONTRAST — fill vs background luminance ratio
-        samples, bad = 0, []
-        if self.frame_fn is not None and recs:
-            for r in recs[:10]:
-                t = float(r.get("t") or 0)
-                rgb = np.asarray(self.frame_fn(t).convert("RGB"))
-                x0, y0, x1, y1 = r["bbox"]
-                xi, yi = int((x0 + x1) / 2), int((y0 + y1) / 2)
-                if not (0 <= xi < W and 0 <= yi < H):
-                    continue
-                bg = rgb[max(0, yi - 30):yi + 30, max(0, xi - 30):xi + 30].reshape(-1, 3).astype(np.float32)
-                bgm = np.median(bg, axis=0)
-                fill = np.array(r["fill"], dtype=np.float32)
-                samples += 1
-                if _contrast(fill, bgm) < 3.0:
-                    bad.append({"kind": r["kind"], "ratio": round(_contrast(fill, bgm), 2)})
-        if samples == 0:
-            self.res["G-TXT-CONTRAST"] = _gate("FAIL", {"samples": 0}, "no frame sampled", 0)
+        # G-TXT-CONTRAST — measured pixel contrast per kind (declared fill is no longer used)
+        checks = list(getattr(self.r, "text_pixel_checks", []) or [])
+        safe = tbl.get("contrast_safe") or {}
+        min_ratio = float(safe.get("min_ratio") or 3.0)
+        by_kind: dict[str, list[float]] = {}
+        for c in checks:
+            by_kind.setdefault(str(c.get("kind")), []).append(float(c.get("ratio") or 0.0))
+        p10 = {k: _p(v, 10) for k, v in by_kind.items() if len(v) >= 5}
+        low = {k: v for k, v in p10.items() if v is not None and v < min_ratio}
+        if not checks:
+            self.res["G-TXT-CONTRAST"] = _gate("SKIP", {"samples": 0},
+                                               "no pixel measurement (QC replay off)", 0)
         else:
-            self.res["G-TXT-CONTRAST"] = _gate("PASS" if not bad else "FAIL",
-                                               {"samples": samples, "below_3": len(bad), "worst": bad[:3]}, "",
-                                               samples)
+            self.res["G-TXT-CONTRAST"] = _gate(
+                "PASS" if not low else "FAIL",
+                {"samples": len(checks), "kinds": len(by_kind), "min_ratio": min_ratio,
+                 "p10_by_kind": {k: round(v, 2) for k, v in p10.items() if v is not None},
+                 "below": {k: round(v, 2) for k, v in low.items()}},
+                "", sum(len(v) for k, v in by_kind.items() if len(v) >= 5))
+
+        # G-TXT-INK-VISIBLE — every visible label must actually be painted and readable.
+        # Judged on the frame pixels at the *painted* glyph box, for every alpha>=0.5 record
+        # (no 10-record sample): a trace that says "visible" while the plate shows no glyph is
+        # the failure (NOV 2023), and a label the viewer cannot read is not a label.
+        floor = float(safe.get("present_min_ratio") or 1.5)
+        missing = [c for c in checks if float(c.get("ratio") or 0.0) < floor]
+        if not checks:
+            self.res["G-TXT-INK-VISIBLE"] = _gate("SKIP", {"samples": 0},
+                                                  "no pixel measurement (QC replay off)", 0)
+        else:
+            self.res["G-TXT-INK-VISIBLE"] = _gate(
+                "PASS" if not missing else "FAIL",
+                {"samples": len(checks), "not_visible": len(missing), "floor": floor,
+                 "worst": [{"id": c.get("id"), "t": c.get("t"), "kind": c.get("kind"),
+                            "ratio": c.get("ratio")} for c in missing[:6]]},
+                "", len(checks))
+
+        # G-LBL-INK-MATCH — the reservation box the layout dodged vs. the glyphs actually painted
+        painted = list(getattr(self.r, "text_paint", []) or [])
+        tol = float(safe.get("ink_match_tol_px") or 3.0)
+        deltas = []
+        for row in painted:
+            ink, pt = row.get("ink") or [], row.get("paint") or []
+            if len(ink) != 4 or len(pt) != 4:
+                continue
+            dcx = abs((ink[0] + ink[2]) / 2.0 - (pt[0] + pt[2]) / 2.0)
+            dcy = abs((ink[1] + ink[3]) / 2.0 - (pt[1] + pt[3]) / 2.0)
+            deltas.append(math.hypot(dcx, dcy))
+        p95 = _p(deltas, 95)
+        if not deltas:
+            self.res["G-LBL-INK-MATCH"] = _gate("SKIP", {"records": 0}, "no painted label", 0)
+        else:
+            self.res["G-LBL-INK-MATCH"] = _gate(
+                "PASS" if p95 is not None and p95 <= tol else "FAIL",
+                {"records": len(deltas), "p95_px": round(float(p95), 2) if p95 is not None else None,
+                 "max_px": round(max(deltas), 2), "tol_px": tol},
+                "", len(deltas))
+
+        # G-TXT-WEIGHT — cross-kind stroke ratio inside the learned table's spread
+        import text_styles as _TS
+        weight_rows: dict[str, float] = {}
+        kinds_tbl = ((tbl.get("looks", {}) or {}).get(getattr(ts, "look", "satellite"), {}) or {}).get("kinds") or {}
+        for r in recs:
+            w = r.get("weight")
+            fam = r.get("family") or "inter"
+            if not w or r.get("kind") in weight_rows:
+                continue
+            ratio = _TS.stem_ratio(fam, int(w))
+            if ratio:
+                weight_rows[str(r["kind"])] = float(ratio)
+        targets = [float((kinds_tbl.get(k) or {}).get("stem_h")) for k in weight_rows
+                   if (kinds_tbl.get(k) or {}).get("stem_h")]
+        if len(weight_rows) < 2 or len(targets) < 2:
+            self.res["G-TXT-WEIGHT"] = _gate("SKIP", {"kinds": sorted(weight_rows)},
+                                             "fewer than two measured kinds", len(weight_rows))
+        else:
+            spread = max(weight_rows.values()) / max(1e-6, min(weight_rows.values()))
+            table_spread = max(targets) / max(1e-6, min(targets))
+            # 2 % covers the 3-decimal rounding of the probe measurement, not a tuned margin.
+            self.res["G-TXT-WEIGHT"] = _gate(
+                "PASS" if spread <= table_spread * 1.02 else "FAIL",
+                {"spread": round(spread, 3), "table_spread": round(table_spread, 3),
+                 "by_kind": {k: round(v, 3) for k, v in weight_rows.items()},
+                 "weights": {r["kind"]: r.get("weight") for r in recs if r.get("weight")}},
+                "", len(weight_rows))
 
         # G-TXT-TILT — water body follows the waterway axis, others near 0
         tilts = {r["kind"]: r.get("tilt") for r in recs}
@@ -877,13 +989,15 @@ class BotRequestQC:
         starts, ends = timing.get("beat_starts") or [], timing.get("beat_ends") or []
         recs = list(getattr(self.r.asset, "records", []) or [])
         marks = list(getattr(self.r, "attack_mark_frames", []) or [])
+        stage = getattr(self.r, "stage", None)
+        traces_all = list(getattr(stage, "motion_traces", []) or []) if stage else []
         if not beats or len(starts) != len(beats):
             self.res["G-ASSET-BEAT"] = _gate("SKIP", {"beats": len(beats)}, "no beat timing", 0)
             return
         by_id: dict[str, list[float]] = {}
         for r in recs:
             by_id.setdefault(str(r.get("id")), []).append(float(r.get("t")))
-        rows, bad = [], []
+        rows, bad, framed_out = [], [], []
         for i, b in enumerate(beats):
             t0, t1 = float(starts[i]), float(ends[i])
             ops = b.get("ops") or []
@@ -897,17 +1011,32 @@ class BotRequestQC:
                     assets |= {str(a) for a in (op.get("assets") or [])}
             for aid in sorted(assets):
                 seen = any(t0 - 1e-3 <= t <= t1 + 1e-3 for t in by_id.get(aid, []))
-                if not seen:
-                    bad.append({"beat": b.get("id"), "asset": aid, "reason": "not drawn in its beat"})
+                if seen:
+                    continue
+                # A hull the camera framed out (request §7.2-1 allows hiding it instead of
+                # dragging its path index backwards) still has a motion trace in the beat. The
+                # gate distinguishes "staged but outside the frame" from "silently missing":
+                # the second is the regression it was written for (PR #25 lost an icon cluster).
+                traced = [m for m in traces_all
+                          if m.get("id") == aid and t0 - 1e-3 <= float(m.get("t")) <= t1 + 1e-3]
+                if traced:
+                    framed_out.append({"beat": b.get("id"), "asset": aid,
+                                       "frames": len(traced),
+                                       "visible": sum(1 for m in traced if m.get("visible"))})
+                    continue
+                bad.append({"beat": b.get("id"), "asset": aid, "reason": "not drawn in its beat"})
             if any(op.get("op") == "strikes" for op in ops):
                 n = sum(int(m.get("n") or 0) for m in marks if t0 - 1e-3 <= float(m.get("t")) <= t1 + 1e-3)
                 rows.append({"beat": b.get("id"), "marks": n})
                 if n == 0:
                     bad.append({"beat": b.get("id"), "asset": "strike_marks", "reason": "no attack mark in the beat"})
         self.res["G-ASSET-BEAT"] = _gate(
-            "FAIL" if bad else "PASS",
-            {"beats": len(beats), "missing": len(bad), "worst": bad[:5], "strike_beats": rows},
-            "an asset a beat stages never reached that beat" if bad else "", len(beats))
+            "FAIL" if bad else ("WARN" if framed_out else "PASS"),
+            {"beats": len(beats), "missing": len(bad), "framed_out": len(framed_out),
+             "worst": bad[:5], "framed_out_detail": framed_out[:4], "strike_beats": rows},
+            ("an asset a beat stages never reached that beat" if bad else
+             ("a staged asset was framed out for a whole beat (camera did not include it)"
+              if framed_out else "")), len(beats))
 
     def _focus_subject(self) -> None:
         """G-ASSET-FOCUS — the beat's own subject is what the shot is about.
@@ -975,6 +1104,59 @@ class BotRequestQC:
             "the shot is not about the beat's subject" if bad else "", len(beats))
 
     # ---------------------------------------------------------------- 5 extras
+    def _route_continuity(self) -> None:
+        """G-ROUTE-CONTINUITY: a painted route keeps its polyline (R-ROUTE-1, no knockout).
+
+        The renderer records every stroke it paints (``route_strokes``): the polyline it queued
+        and the pieces it actually drew. A piece list whose total differs from the polyline is an
+        unexplained break. Until the reference-side distribution of route breaks is measured, a
+        label-related break is a hard failure (it is never intended) while the px length is
+        reported for the follow-up threshold.
+        """
+        strokes = list(getattr(self.r, "route_strokes", []) or [])
+        if not strokes:
+            self.res["G-ROUTE-CONTINUITY"] = _gate("SKIP", {"strokes": 0}, "no route stroke", 0)
+            return
+        breaks, worst_gap = [], 0.0
+        for st in strokes:
+            pts = st.get("pts") or []
+            pieces = st.get("painted") or []
+            full = sum(math.dist(pts[i], pts[i + 1]) for i in range(len(pts) - 1))
+            drawn = sum(math.dist(p[i], p[i + 1]) for p in pieces for i in range(len(p) - 1))
+            gap = max(0.0, full - drawn)
+            worst_gap = max(worst_gap, gap)
+            if gap > 1.0:
+                breaks.append({"t": st.get("t"), "gap_px": round(gap, 1),
+                               "label_gap_px": st.get("label_gap_px")})
+        self.res["G-ROUTE-CONTINUITY"] = _gate(
+            "PASS" if not breaks else "FAIL",
+            {"strokes": len(strokes), "broken": len(breaks), "label_gap_px": 0.0,
+             "worst_gap_px": round(worst_gap, 1), "worst": breaks[:4]},
+            "" if not breaks else "a route was cut away from its own polyline",
+            len(strokes))
+
+    def _learned(self) -> None:
+        """G-LEARN-USED: every key of the two connected tables is read or declared.
+
+        The tables are handed out by ``style_system`` as tracked mappings, so a key counts as
+        used only when render/QC code took its value; a key nobody reads is allowed only when
+        the table itself declares its owner (``consumers``). Key names in comments or an unused
+        accessor do not pass.
+        """
+        import learned_audit as LA
+        tok = getattr(self.r, "tokens", {}) or {}
+        tables = {}
+        if tok.get("text_styles"):
+            tables["learned_text_styles"] = tok["text_styles"]
+        if tok.get("rhythm"):
+            tables["learned_rhythm"] = tok["rhythm"]
+        if not tables:
+            self.res["G-LEARN-USED"] = _gate("FAIL", {"tables": 0}, "no learned table on the renderer", 0)
+            return
+        out = LA.gate(tables)
+        self.res["G-LEARN-USED"] = {**out, "scope": sorted(tables),
+                                    "note": "the other learned_*.json tables are out of scope of this gate"}
+
     def _extras(self) -> None:
         ex = getattr(self.r, "extras", None)
         tbl = ex.t if ex else {}

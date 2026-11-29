@@ -15,6 +15,8 @@ from pathlib import Path
 
 import yaml
 
+import learned_audit as LA
+
 HERE = Path(__file__).resolve().parent
 
 
@@ -52,12 +54,12 @@ def load(root: Path | None = None) -> dict:
     ident_zoom = _load_json(root / "learned_ident_zoom.json")
     refs = _load_json(root / "best_reference_examples.json")
     cog = _load_json(root / "coggnize_premium_candidates.json")
-    learned_text = _load_json(root / "learned_text_styles.json")
+    learned_text = LA.track("learned_text_styles", _load_json(root / "learned_text_styles.json"))
     learned_attack = _load_json(root / "learned_attack_effects.json")
     learned_vessel = _load_json(root / "learned_vessel_water.json")
     learned_asset = _load_json(root / "learned_asset_placement.json")
     learned_extras = _load_json(root / "learned_reference_extras.json")
-    learned_rhythm = _load_json(root / "learned_rhythm.json")
+    learned_rhythm = LA.track("learned_rhythm", _load_json(root / "learned_rhythm.json"))
     cam = (presets.get("camera_policy") or {})
     qc = (presets.get("qc_thresholds") or {})
     typ_rules = (rules.get("typography") or rules.get("qc_thresholds") or {})

@@ -52,6 +52,7 @@ import asset_placement as AP  # noqa: E402
 import qc_bot_requests as BQ  # noqa: E402
 import reference_extras as RX  # noqa: E402
 import text_styles as TS  # noqa: E402
+import text_metrics as TM  # noqa: E402
 import vessel_water as VW  # noqa: E402
 import multi_plate as MP  # noqa: E402
 import qc_checklist as QC  # noqa: E402
@@ -569,6 +570,16 @@ class EpisodeRenderer:
         self.number_needs: list[dict] = []
         self._num_t0: dict[str, float] = {}
         self.occlusion_worst = 0.0
+        # G-ROUTE-CONTINUITY input: the polylines actually painted (full pts + pieces), so a
+        # break can be attributed instead of guessed from pixels.
+        self.route_strokes: list[dict] = []
+        # G-TEXT-ZORDER: the compositing order this frame actually used, plus the painted glyph
+        # box of every label record (G-LBL-INK-MATCH measures trace ink against it).
+        self.layer_order: list[str] = []
+        self.text_paint: list[dict] = []
+        self.text_pixel_checks: list[dict] = []
+        self._prev_route_pt: dict[str, tuple[float, float]] = {}
+        self.measure_text_pixels = False
 
         # Water graph + route snapping over the episode and every route waypoint.
         wb = list(spec["region"]["bbox"])
@@ -745,6 +756,7 @@ class EpisodeRenderer:
         frame = self.border_layer.render(frame, lon, lat, span)
         frame = np.clip(frame.astype(np.float32) * self.vignette, 0, 255).astype(np.uint8)
         pil = Image.fromarray(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)).convert("RGBA")
+        self.layer_order = ["plate"]
         ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         d = ImageDraw.Draw(ov)
         # Units are composited after the caption band dim: a hull that scored with the map
@@ -813,31 +825,44 @@ class EpisodeRenderer:
         placed = self.stage.labels.place(t, pending, asset_boxes, lines=lines, cam_busy=cam_busy,
                                         boundary=boundary) \
             if pending else self.stage.labels.place(t, [], asset_boxes, lines=lines, boundary=boundary)
-        # Routes were queued, not painted: knock them out under typography (ink box +
-        # typography.line_obstacle_px halo) so a path cannot run through a place name,
-        # then recompute occ against the gapped strokes. The G-LBL-OCC threshold is unchanged.
-        halo = float(self.tokens["typography"]["line_obstacle_px"])
+        # R-ROUTE-1 / R-Z-1: a route stroke is never cut away under a word. The letters paint on
+        # their own layer above the map, so a line under a label is continuous and still
+        # readable; the old knockout cut up to 180 px out of the route (request §8.2) and made
+        # the trace-ink and the painted glyphs disagree about where the gap was.
         ink_boxes = [tuple(int(v) for v in (r.get("ink") or r.get("bbox") or []))
                      for r in placed if (r.get("ink") or r.get("bbox"))]
         ink_boxes = [b for b in ink_boxes if len(b) == 4]
-        gapped_lines = LL.gap_line_entries(lines, ink_boxes, pad=halo)
-        self.stage.labels.revise_line_occ(gapped_lines)
-        # After knockout, withhold typography that still fails the existing G-LBL-OCC
-        # overlap limit (a hull on the letters, not a route — the route is already gapped).
+        self.stage.labels.revise_line_occ(lines)
+        # Withhold typography that still fails the existing G-LBL-OCC overlap limit (a hull on
+        # the letters; a route stroke is not an occlusion any more).
         placed = self.stage.labels.suppress_occluded(placed, QLR.OCC_OVERLAP_LIMIT)
-        self._paint_route_strokes(ctx, ink_boxes, pad=halo)
+        self._paint_route_strokes(ctx)
+        self.layer_order.append("route_strokes")
+        plate_luma = None
         for rec in placed:
             if float(rec.get("alpha") or 0.0) <= 0.0:
                 continue
             lead = rec.get("leader")
             if lead:
                 self._draw_leader(typ, lead, float(rec["alpha"]))
-            self._blit(typ, rec)
+            if plate_luma is None:
+                plate_luma = TM._lum(np.asarray(pil.convert("RGB")))
+            _box, paint = self._blit(typ, rec, bg_luma=self._label_bg_luma(plate_luma, rec))
+            rec["paint"] = paint
+            if paint:
+                # G-LBL-INK-MATCH: the reservation box the layout dodged vs. the pixels the
+                # viewer sees, both measured on the frame that was actually drawn.
+                self.text_paint.append({"t": round(float(t), 4), "id": rec.get("id"),
+                                        "kind": rec.get("kind"), "alpha": round(float(rec["alpha"]), 3),
+                                        "ink": list(rec.get("ink") or rec.get("bbox") or []),
+                                        "paint": [int(v) for v in paint],
+                                        "held": bool(rec.get("held"))})
 
         ova = np.asarray(ov).copy()
         ova[:, :, 3] = (ova[:, :, 3].astype(np.float32) * self.band_a).astype(np.uint8)
         ov = Image.fromarray(ova, "RGBA")
         ov.alpha_composite(asset_ov)
+        self.layer_order.append("assets")
         drawn_text = ink_boxes or [(int(r["bbox"][0]), int(r["bbox"][1]), int(r["bbox"][2]), int(r["bbox"][3]))
                                    for r in placed if r.get("bbox")]
         flow_clear = float(self.tokens["typography"]["line_obstacle_px"])
@@ -868,11 +893,33 @@ class EpisodeRenderer:
             self._flow_boxes.append((int(min(mark["x"], ex)) - 10, int(min(mark["y"], ey)) - 10,
                                      int(max(mark["x"], ex)) + 10, int(max(mark["y"], ey)) + 10))
         ov.alpha_composite(typ)
+        self.layer_order.append("typography")
+        self._assert_zorder()
+        composited = None
+        if self.measure_text_pixels:
+            composited = np.asarray(Image.alpha_composite(pil, ov).convert("RGB"))
+            self._measure_text_pixels(composited, placed, t)
         K.draw_captions(ov, self.chunks[bi], max(0.0, t_local), self.f_cap)
+        self.layer_order.append("captions")
         self._note_ident_visibility(t, drawn)
         out = np.asarray(Image.alpha_composite(pil, ov).convert("RGB"))[:, :, ::-1].copy()
         out = self.extras.ending_fade(out, t, self.duration)
+        self.layer_order.append("ending_fade")
         return Image.fromarray(out[:, :, ::-1])
+
+    def _assert_zorder(self) -> None:
+        """R-Z-1 / G-TEXT-ZORDER: after the typography layer only the caption band and the
+        ending fade may composite. Asserted at run time so a new layer added in the wrong
+        place fails the render instead of quietly covering the words.
+        """
+        order = self.layer_order
+        if "typography" not in order:
+            return
+        after = order[order.index("typography") + 1:]
+        allowed = {"captions", "ending_fade"}
+        bad = [n for n in after if n not in allowed]
+        if bad:
+            raise AssertionError(f"layer order violates G-TEXT-ZORDER: {order} (after typography: {bad})")
 
     def _camera_busy(self, t: float) -> bool:
         """True while the camera pans faster than the label settle token (a new label waits)."""
@@ -891,22 +938,28 @@ class EpisodeRenderer:
             vis = bool(xy and 0 <= xy[0] <= W and 0 <= xy[1] <= H)
             self.ident_frames.setdefault(op.asset_id, []).append((round(t, 4), vis))
 
-    def _lane_bounds(self, ctx: dict, dense: list, n: int, klass: str = "ocean_liner") -> tuple[float, float]:
+    def _lane_bounds(self, ctx: dict, dense: list, n: int, klass: str = "ocean_liner",
+                     hull_px: float = 96.0) -> tuple[float, float]:
         """Index range of a route that is actually in shot (hull-sized margin) and on water.
 
         The traveller used to ride the *drawn* route to its last vertex. Once a beat draws the
         whole route, that tip is off screen (the Mediterranean end while the camera holds the
         strait), so the hull left the frame and stayed there — the boat the plot was about
-        became a missing asset. The hull is now kept inside the visible lane: it enters at the
-        near end and stops at the far end instead of sailing out of shot. Points that the raster
-        reads as land (a canal vertex rounding onto the shore) are not lane stops.
+        became a missing asset.
+
+        The margin is half the hull's own on-screen length: the room a hull needs to be seen
+        as a hull. It used to be a flat ``m = 140.0`` px, which pulled a 60 px marker as far
+        from the edge as a 260 px liner and, because the lane shrinks when the camera zooms
+        in, clamped the index backwards (request §7.1-b). It is a length of *this* hull, not a
+        frame constant. The bounds only limit where the hull may enter and brake; they never
+        move a hull that is already further along (see ``_draw_ship``).
         """
         last = float(max(0, int(n) - 1))
         if not dense:
             return -1.0, last
         scr = ctx["scr"]
         grid = getattr(self, "water_grid", None)
-        m = 140.0
+        m = 0.5 * max(1.0, float(hull_px))
         idx = []
         for i in range(min(int(n), len(dense))):
             x, y = scr(dense[i])
@@ -1177,30 +1230,33 @@ class EpisodeRenderer:
         ctx["lines"].append({"pts": pts, "w": 12.0 if dashed else 11.0,
                              "duty": (24.0 / 39.0) if dashed else 1.0, "gap": True})
 
-    def _paint_route_strokes(self, ctx: dict, typo_boxes: list, pad: float) -> None:
-        """Paint queued routes with an under-label knockout (same halo as line_obstacle_px)."""
+    def _paint_route_strokes(self, ctx: dict) -> None:
+        """Paint queued routes as continuous strokes (R-ROUTE-1: no label knockout).
+
+        Each stroke records what was painted (``painted`` pieces and the full ``pts``) so
+        G-ROUTE-CONTINUITY can tell an intended break (progressive draw, frame clip) from an
+        unexplained one without guessing from pixels.
+        """
         d = ctx["d"]
         for st in ctx.get("route_strokes") or []:
-            pieces = LL.gap_polyline(st["pts"], typo_boxes, pad=pad)
-            if not pieces:
+            pts = [tuple(float(v) for v in p) for p in (st["pts"] or [])]
+            if len(pts) < 2:
                 continue
-            for pts in pieces:
-                if len(pts) < 2:
-                    continue
-                if st["dashed"]:
-                    on, off = st["dash"]
-                    K.dashed(d, pts, on=on, off=off, fill=st["outline_col"], width=st["outline"])
-                    K.dashed(d, pts, on=on, off=off, fill=st["col"], width=st["width"])
-                else:
-                    d.line(pts, fill=st["outline_col"], width=st["outline"], joint="curve")
-                    d.line(pts, fill=st["col"], width=st["width"], joint="curve")
+            if st["dashed"]:
+                on, off = st["dash"]
+                K.dashed(d, pts, on=on, off=off, fill=st["outline_col"], width=st["outline"])
+                K.dashed(d, pts, on=on, off=off, fill=st["col"], width=st["width"])
+            else:
+                d.line(pts, fill=st["outline_col"], width=st["outline"], joint="curve")
+                d.line(pts, fill=st["col"], width=st["width"], joint="curve")
             if st["arrow"]:
-                # Keep the route-end arrow only when the original tip is still on a piece.
-                tip = st["pts"][-1]
-                last = pieces[-1]
-                if math.hypot(last[-1][0] - tip[0], last[-1][1] - tip[1]) < 1.5:
-                    K.draw_arrowhead(d, last, st["col"], st["arrow_outline"] or (10, 14, 18, 225),
-                                     size=st["arrow_size"])
+                K.draw_arrowhead(d, pts, st["col"], st["arrow_outline"] or (10, 14, 18, 225),
+                                 size=st["arrow_size"])
+            self.route_strokes.append({"t": round(float(ctx["t"]), 4), "bi": ctx["bi"],
+                                       "pts": [[round(p[0], 2), round(p[1], 2)] for p in pts],
+                                       "painted": [[[round(p[0], 2), round(p[1], 2)] for p in pts]],
+                                       "dashed": bool(st["dashed"]),
+                                       "label_gap_px": 0.0})
 
     def _path_tangent_deg(self, aid: str, x: float, y: float, t: float,
                           commanded_deg: float) -> float:
@@ -1280,15 +1336,55 @@ class EpisodeRenderer:
         d.ellipse((p1[0] - r, p1[1] - r, p1[0] + r, p1[1] + r),
                   fill=(250, 250, 248, int(240 * a)))
 
-    def _blit(self, ov: Image.Image, rec: dict) -> None:
+    def _label_bg_luma(self, luma: np.ndarray, rec: dict) -> float:
+        """Median luminance of the plate under a label (the fill rule's input)."""
+        box = rec.get("ink") or rec.get("bbox")
+        if not box:
+            return 0.0
+        x0, y0, x1, y1 = [int(round(float(v))) for v in box]
+        x0, x1 = max(0, min(x0, W)), max(0, min(x1, W))
+        y0, y1 = max(0, min(y0, H)), max(0, min(y1, H))
+        if x1 - x0 < 2 or y1 - y0 < 2:
+            return 0.0
+        patch = luma[y0:y1:2, x0:x1:2]
+        # The brightest quarter of the word's own box, not its average: a fill has to clear the
+        # worst patch it will be read on, not the dark half of a coastline crossing.
+        return float(np.percentile(patch, 75)) if patch.size else 0.0
+
+    def _measure_text_pixels(self, rgb: np.ndarray, placed: list[dict], t: float) -> None:
+        """Measure each visible label on the composited frame (G-TXT-INK-VISIBLE).
+
+        Uses the *painted* glyph box, so a label that the trace says is visible but that the
+        frame does not show (or shows too faintly to read) is caught by pixels, not by the
+        renderer's own record. Run only on the QC replay cadence.
+        """
+        for rec in placed:
+            if float(rec.get("alpha") or 0.0) < 0.5:
+                continue
+            box = rec.get("paint") or rec.get("ink")
+            got = TM.pixel_text_contrast(rgb, box)
+            if got is None:
+                continue
+            ratio, ink, bg = got
+            self.text_pixel_checks.append({
+                "t": round(float(t), 3), "id": rec.get("id"), "kind": rec.get("kind"),
+                "text": rec.get("text"), "alpha": round(float(rec["alpha"]), 3),
+                "box": [int(v) for v in box], "ratio": round(float(ratio), 3),
+                "ink_luma": round(float(ink), 1), "bg_luma": round(float(bg), 1),
+                "held": bool(rec.get("held"))})
+
+    def _blit(self, ov: Image.Image, rec: dict, bg_luma: float | None = None):
         kind = rec["kind"]
         extra = rec.get("extra") or {}
         if kind == "number":
             kind = extra.get("num_kind") or "count"
         sub = extra.get("secondary")
-        self.text.draw(ov, (rec["x"], rec["y"]), rec["text"], kind, sub=sub,
-                       tilt_deg=float(rec.get("tilt") or 0.0), alpha=float(rec["alpha"]),
-                       font=rec.get("font") or None, px=rec.get("style_px"))
+        box = self.text.draw(ov, (rec["x"], rec["y"]), rec["text"], kind, sub=sub,
+                             tilt_deg=float(rec.get("tilt") or 0.0), alpha=float(rec["alpha"]),
+                             font=rec.get("font") or None, px=rec.get("style_px"),
+                             bg_luma=bg_luma)
+        paint = (self.text.records[-1].get("paint") if self.text.records else None)
+        return box, paint
 
 
 def _line_coords(geom) -> list[list[tuple[float, float]]]:
@@ -1309,10 +1405,14 @@ def _line_coords(geom) -> list[list[tuple[float, float]]]:
 
 def _queue_label(self, ctx, text, x, y, dx=0.0, dy=0.0, rid=None, kind="place", font=None, follow=False,
                  tilt=0.0, style_px=None):
+    # Reserve the box the painter actually covers (measured, tilt included), so layout, the
+    # safe-band clamp and G-LBL-INK-MATCH all talk about the same rectangle.
+    tw, th = self.text.ink_size(kind, text, None, px=style_px, tilt_deg=float(tilt or 0.0))
     ctx["pending"].append({"id": rid or f"{kind}:{text}", "text": text, "ax": float(x), "ay": float(y),
                            "pref_dx": float(dx), "pref_dy": float(dy), "kind": kind,
                            "font": font or self.f_lbl, "follow": follow, "extra": None,
-                           "tilt": float(tilt), "style_px": style_px})
+                           "tilt": float(tilt), "style_px": style_px,
+                           "block_w": tw, "block_h": th})
 
 
 def _queue_number(self, ctx, text, x, y, sub=None, dx=0.0, dy=0.0, follow=False, rid=None,
@@ -1476,7 +1576,9 @@ def _draw_ship(self, ctx, asset_id: str, rt: dict, n: int, route_name: str = "")
     if not src:
         return ctx
     dense = rt["dense"]
-    lane_lo, lane_hi = self._lane_bounds(ctx, dense, n, self.vessel.class_for(src.get("sprite", "")))
+    hull_px = float(self._hull_px.get(asset_id) or src.get("design_px") or 96.0)
+    lane_lo, lane_hi = self._lane_bounds(ctx, dense, n, self.vessel.class_for(src.get("sprite", "")),
+                                         hull_px=hull_px)
     if asset_id not in self.stage.traveler.s:
         # Seed the traveller at the object's own position on this route (Bab for the Red Sea
         # hull, the Cape for the detour hull). Starting at index 0 put the hull at the far end
@@ -1484,15 +1586,50 @@ def _draw_ship(self, ctx, asset_id: str, rt: dict, n: int, route_name: str = "")
         lonlat = src.get("lonlat") or [dense[0][0], dense[0][1]]
         idx = min(range(len(dense)), key=lambda i: (dense[i][0] - lonlat[0]) ** 2 + (dense[i][1] - lonlat[1]) ** 2)
         self.stage.traveler.s[asset_id] = float(idx)
-    if lane_lo >= 0:
-        # Keep the hull inside the stretch of lane this frame shows; a hull the camera left
-        # behind comes back on at the lane's near end instead of staying out of shot forever.
-        s_now = float(self.stage.traveler.s.get(asset_id, lane_lo))
+    s_now = float(self.stage.traveler.s[asset_id])
+    if lane_lo >= 0 and self.plan.in_cut(ctx["t"]) and not (lane_lo - 1e-6 <= s_now <= lane_hi + 1e-6):
+        # G-SHIP-MONO: the index may be re-seated on the visible lane only at a camera cut,
+        # where the viewer sees a hard jump anyway. Outside a cut the hull keeps its progress
+        # and simply leaves the shot; the old clamp pulled it backwards (2,280 km in b04).
         self.stage.traveler.s[asset_id] = min(max(s_now, lane_lo), lane_hi)
-    fr = self.stage.traveler.step(asset_id, dense, ctx["scr"], ctx["t"], lane_hi,
+    # Forward limit: brake into the lane's far end while the hull is still approaching it.
+    # Once it is past that end (the camera zoomed in and the lane shrank behind it) the hull
+    # holds its progress instead of being dragged back, and resumes when the lane reaches it
+    # again. ``s_max`` is never below the current index, which is what G-SHIP-MONO checks.
+    cap_s = lane_hi if lane_lo >= 0 else float(max(0, int(n) - 1))
+    s_max = max(s_now, cap_s)
+    fr = self.stage.traveler.step(asset_id, dense, ctx["scr"], ctx["t"], s_max,
                                   tan_px=float(self._hull_px.get(asset_id, 96.0)))
     t = ctx["t"]
     ctx["drawn"][asset_id] = (fr.xy[0], fr.xy[1])
+
+    def _px_per_idx(s_at: float) -> float:
+        i0 = int(min(len(dense) - 2, max(0, int(s_at))))
+        i1 = min(len(dense) - 1, i0 + 1)
+        if i1 <= i0:
+            return 0.0
+        q0, q1 = ctx["scr"](dense[i0]), ctx["scr"](dense[i1])
+        return float(math.hypot(q1[0] - q0[0], q1[1] - q0[1]))
+
+    def _arc_since_last(s_at: float) -> float:
+        """Screen arc travelled since this hull's previous sample, camera held still.
+
+        Both geo points are projected with *this* frame's camera, so the number is the sailing
+        distance only: a pan or zoom cannot look like a jump (G-SHIP-MONO).
+        """
+        cur = MOD.interp_idx(dense, s_at)
+        prev = self._prev_route_pt.get(asset_id)
+        self._prev_route_pt[asset_id] = cur
+        if prev is None:
+            return 0.0
+        q0, q1 = ctx["scr"](prev), ctx["scr"](cur)
+        return float(math.hypot(q1[0] - q0[0], q1[1] - q0[1]))
+
+    if not (-hull_px <= fr.xy[0] <= W + hull_px and -hull_px <= fr.xy[1] <= H + hull_px):
+        # Framed out and not a cut: the hull is not in this shot. Nothing is painted, the
+        # index is kept, and the trace still records the frame with visible=False.
+        self.stage.motion_traces.append(fr.motion_trace(t, asset_id, px_per_idx=_arc_since_last(fr.s)))
+        return ctx
     atype = self.asset.type_for(src.get("sprite", ""), src.get("keys"))
     design = float(src.get("design_px", 100.0))
     span = self._span(t)
@@ -1559,7 +1696,7 @@ def _draw_ship(self, ctx, asset_id: str, rt: dict, n: int, route_name: str = "")
             tracker=self.stage.wake_tracker, t_s=t, samples=self.stage.wake_samples,
             separate=self.asset.separate())
         ctx["asset_boxes"].extend(boxes)
-    self.stage.motion_traces.append(fr.motion_trace(t, asset_id))
+    self.stage.motion_traces.append(fr.motion_trace(t, asset_id, px_per_idx=_arc_since_last(fr.s)))
     return ctx
 
 
@@ -1863,6 +2000,9 @@ def qc_report(renderer: EpisodeRenderer, out_stem: Path, audio: Path, total: flo
         {"traces": renderer.stage.labels.traces}, indent=1))
     (out_stem.parent / f"{out_stem.name}.motion_traces.json").write_text(json.dumps(
         {"motion": renderer.stage.motion_traces}, indent=1))
+    (out_stem.parent / f"{out_stem.name}.text_paint.json").write_text(json.dumps(
+        {"paint": renderer.text_paint, "pixels": renderer.text_pixel_checks,
+         "route_strokes": renderer.route_strokes[:400]}, indent=0))
 
     audio_qc = None
     nar = out_stem.parent / f"{out_stem.name}.narration_meta.json"
@@ -2011,6 +2151,7 @@ def gate_replay(renderer: EpisodeRenderer, step_s: float = QC_GATE_STEP_S, log=p
     output differs.
     """
     n = 0
+    renderer.measure_text_pixels = True
     for t in np.arange(0.0, renderer.duration, max(0.02, float(step_s))):
         renderer.frame(float(t))
         n += 1

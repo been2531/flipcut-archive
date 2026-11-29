@@ -74,6 +74,9 @@ class LabelSpec:
     height: int
     kind: str = "place"  # place | number | callout
     pad: int = 6
+    # Rotation the label is painted with (learned tilt). A tilted word covers a larger
+    # axis-aligned box than its upright metrics, and the gates measure the painted box.
+    tilt: float = 0.0
 
 
 @dataclass

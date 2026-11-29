@@ -19,9 +19,12 @@ import json
 import math
 from dataclasses import dataclass
 from pathlib import Path
+from functools import lru_cache
 from typing import Any
 
 import numpy as np
+
+import style_system as SS
 
 PRESETS_DEFAULT = Path(__file__).resolve().parent / "geoglobetales_presets.json"
 
@@ -117,11 +120,34 @@ def sample_polyline(waypoints: list[list[float]], u: float) -> tuple[float, floa
 # transitions in the two episodes counted type by type) and almost never with a slow glide
 # or a hard cut. A beat boundary that must change zoom by this much is therefore a
 # zoom-through; a boundary whose new view shares no area with the old one is a cut.
-# Thresholds are properties of the measured detector (>= 120 %/s zoom, >= 1.2 H/s pan) and
-# the learned table, not score targets: 1.5x over 0.5 s = 300 %/s.
-ZOOM_THROUGH_MIN_SPAN_RATIO = 1.5
-ZOOM_THROUGH_MAX_DUR_S = 0.5
-CUT_CENTER_SHIFT_VIEWS = 1.0
+#
+# The three numbers used to live here as `ZOOM_THROUGH_MIN_SPAN_RATIO`, `ZOOM_THROUGH_MAX_DUR_S`
+# and `CUT_CENTER_SHIFT_VIEWS` - a second copy of values that `learned_rhythm.json` already
+# carries, so a re-measured table never reached the planner (request §7.5 / §10.1). They now
+# come from `style_system.load()` only. If the table is missing, planning fails loudly instead
+# of falling back to an invented threshold.
+
+
+@lru_cache(maxsize=1)
+def transition_rule() -> dict:
+    """The learned transition rule (``learned_rhythm.transition_rule``) via style_system."""
+    rule = (SS.load().get("rhythm") or {}).get("transition_rule") or {}
+    if not (rule.get("zoom_through") and rule.get("cut")):
+        raise KeyError("learned_rhythm.transition_rule is missing; run "
+                       "build_learned_bot_requests.py (no threshold is guessed here)")
+    return rule
+
+
+def zoom_through_min_span_ratio(rule: dict | None = None) -> float:
+    return float((rule or transition_rule())["zoom_through"]["min_span_ratio"])
+
+
+def zoom_through_max_dur_s(rule: dict | None = None) -> float:
+    return float((rule or transition_rule())["zoom_through"]["max_dur_s"])
+
+
+def cut_center_shift_views(rule: dict | None = None) -> float:
+    return float((rule or transition_rule())["cut"]["center_shift_views_min"])
 
 
 def _view_h(state: tuple[float, float, float]) -> float:
@@ -132,13 +158,15 @@ def _box_to_center_views(a: tuple[float, float, float], b: tuple[float, float, f
     return math.hypot(float(b[0]) - float(a[0]), float(b[1]) - float(a[1])) / _view_h(b)
 
 
-def transition_kind(a: tuple[float, float, float], b: tuple[float, float, float], window_s: float) -> str:
+def transition_kind(a: tuple[float, float, float], b: tuple[float, float, float], window_s: float,
+                    rule: dict | None = None) -> str:
     """'zoom_through' | 'cut' | 'glide' for a beat-boundary camera change."""
+    rule = rule or transition_rule()
     sa, sb = max(1e-9, float(a[2])), max(1e-9, float(b[2]))
     ratio = max(sa / sb, sb / sa)
-    if _box_to_center_views(a, b) >= CUT_CENTER_SHIFT_VIEWS:
+    if _box_to_center_views(a, b) >= cut_center_shift_views(rule):
         return "cut"
-    if ratio >= ZOOM_THROUGH_MIN_SPAN_RATIO and window_s >= ZOOM_THROUGH_MAX_DUR_S:
+    if ratio >= zoom_through_min_span_ratio(rule) and window_s >= zoom_through_max_dur_s(rule):
         return "zoom_through"
     return "glide"
 
@@ -192,6 +220,19 @@ class EventCameraPlan:
         self.aspect_wh = aspect_wh
         # Learned transition kinds used by this plan (request §2): reported by the QC sidecar.
         self.transition_counts: dict[str, int] = {}
+
+    def in_cut(self, t: float) -> bool:
+        """True inside a hard-cut window of this plan.
+
+        A cut is the only moment the viewer sees the map jump, so it is the only moment a
+        hull's path index may be re-seated (G-SHIP-MONO). The window is the camera's own
+        cut segment (``transition_segments`` marks both its hold and its jump ``easing='cut'``),
+        not a per-episode timer.
+        """
+        for s in self.segments:
+            if s.easing == "cut" and float(s.t0) - 1e-9 <= float(t) <= float(s.t1) + 1e-9:
+                return True
+        return False
 
     def evaluate(self, t: float) -> tuple[float, float, float, str]:
         """Return (center_lon, center_lat, span_lon_deg, active_kind) at time t."""

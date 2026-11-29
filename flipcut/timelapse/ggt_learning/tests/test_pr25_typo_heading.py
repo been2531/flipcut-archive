@@ -181,8 +181,8 @@ def test_heading_gate_uses_the_table_p90_and_does_not_loosen():
     assert "max_error_deg" in src
 
 
-def test_revise_line_occ_never_raises_and_clears_line_cover():
-    """Knockout may lower occ; it must not raise a place() value mid-hop."""
+def test_revise_line_occ_records_line_cover_without_hiding():
+    """R-ROUTE-1: a route under the type is recorded, never a reason to withhold the label."""
     import modules as MOD
     tokens = {
         "typography": {
@@ -193,29 +193,21 @@ def test_revise_line_occ_never_raises_and_clears_line_cover():
         },
         "motion": {"easing_k": 2.0},
     }
-    # LabelSmoother reads caption band from typography optional keys via style-less defaults.
-    # Provide the keys it actually reads in __init__.
     sm = MOD.LabelSmoother(tokens)
     sm._t_now = 29.2
     box = (12, 644, 468, 708)
     sm.traces.append({
         "t": 29.2, "id": "geo:SEA", "text": "SEA", "kind": "water_body",
-        "ink": list(box), "occ": 0.2729, "asset_occ": 0.0, "alpha": 1.0,
-    })
-    # A second label whose place() occ is already low, but a mid-hop asset_occ is high.
-    sm.traces.append({
-        "t": 29.2, "id": "geo:CANAL", "text": "CANAL", "kind": "place",
-        "ink": [678, 976, 1063, 1028], "occ": 0.031, "asset_occ": 0.1172, "alpha": 1.0,
+        "ink": list(box), "occ": 0.031, "asset_occ": 0.031, "alpha": 1.0,
     })
     route = {"pts": [(0, 676), (800, 676)], "w": 11.0, "duty": 1.0, "gap": True}
-    gapped = LL.gap_line_entries([route], [box], pad=10.0)
-    sm.revise_line_occ(gapped)
+    sm.revise_line_occ([route])
     sea = sm.traces[0]
-    canal = sm.traces[1]
-    assert sea["occ"] < 0.08, sea["occ"]
-    assert sea["occ"] <= 0.2729
-    assert canal["occ"] == pytest.approx(0.031)
-    assert canal["occ"] < 0.08
+    # `occ` is the asset-box fraction measured in place(): the route is not an occluder.
+    assert sea["occ"] == pytest.approx(0.031)
+    assert sea["line_occ"] > 0.05, "the stroke under the word is still reported"
+    recs = sm.suppress_occluded([{"id": "geo:SEA", "alpha": 1.0}], 0.08)
+    assert recs[0]["alpha"] == 1.0, "a route stroke must not hide a label"
 
 
 def test_arrow_hidden_when_clearance_needs_below_flow_band():
@@ -237,8 +229,8 @@ def test_paste_ship_heading_error_is_zero_against_commanded_path():
             assert err == pytest.approx(0.0, abs=1e-6), (native, motion, err)
 
 
-def test_suppress_occluded_after_knockout():
-    """Route-only coverage is cleared by the gap; a hull still in the ink is withheld."""
+def test_suppress_occluded_uses_asset_box_only():
+    """A hull in the ink is withheld; a route stroke under the same ink is not."""
     import modules as MOD
     import qc_labels_region as LQ
     tokens = {
@@ -253,25 +245,23 @@ def test_suppress_occluded_after_knockout():
     sm = MOD.LabelSmoother(tokens)
     sm._t_now = 29.2
     box = (12, 644, 468, 708)
-    # Route-only: place() occ is the line cover; box_occ is 0.
+    # Label whose only occupant is a route stroke: occ (asset) is 0.
     sm.traces.append({
         "t": 29.2, "id": "geo:SEA", "text": "SEA", "kind": "water_body",
-        "ink": list(box), "occ": 0.2729, "asset_occ": 0.0, "alpha": 1.0,
+        "ink": list(box), "occ": 0.0, "asset_occ": 0.0, "alpha": 1.0,
     })
-    # Hull still covers the ink after the route is gapped.
+    # Hull sits in the ink.
     sm.traces.append({
         "t": 29.2, "id": "geo:SEA2", "text": "SEA2", "kind": "water_body",
         "ink": list(box), "occ": 0.2729, "asset_occ": 0.2729, "alpha": 1.0,
     })
     route = {"pts": [(0, 676), (800, 676)], "w": 11.0, "duty": 1.0, "gap": True}
-    gapped = LL.gap_line_entries([route], [box], pad=10.0)
-    sm.revise_line_occ(gapped)
-    assert sm.traces[0]["occ"] < LQ.OCC_OVERLAP_LIMIT
-    assert sm.traces[1]["occ"] >= LQ.OCC_OVERLAP_LIMIT
+    sm.revise_line_occ([route])
     recs = [{"id": "geo:SEA", "alpha": 1.0}, {"id": "geo:SEA2", "alpha": 1.0}]
     recs = sm.suppress_occluded(recs, LQ.OCC_OVERLAP_LIMIT)
     assert recs[0]["alpha"] == 1.0
     assert recs[1]["alpha"] == 0.0
+    # Suppression is one decision: the trace alpha and the draw record agree.
     assert sm.traces[0]["alpha"] == 1.0
     assert sm.traces[1]["alpha"] == 0.0
     # The gate threshold itself is unchanged.
