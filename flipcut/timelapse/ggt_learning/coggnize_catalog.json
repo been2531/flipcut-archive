@@ -1,0 +1,245 @@
+{
+ "schema": "flipcut.coggnize_catalog/1.0",
+ "generated_by": "flipcut/timelapse/ggt_learning/build_coggnize_catalog.py",
+ "channel": {
+  "name": "Coggnize",
+  "url": "https://www.youtube.com/@Coggnize",
+  "subscribers_text": "548K subscribers",
+  "subscribers_n": 548000
+ },
+ "fetched": "2026-11-30",
+ "how": [
+  "yt-dlp --flat-playlist on https://www.youtube.com/@Coggnize/shorts (342 rows, view counts are YouTube's rounded figures)",
+  "headless Chromium page load per id (title, view count, publish date; the player response itself is bot-gated from this host so length/keywords/description are not available for the 6 new ids)"
+ ],
+ "selection": {
+  "rule": "top-viewed short that is not already in the 4-video audit, plus the military/strategy episodes the brief asks for; one per topic so a single 'tactics' look is not over-weighted",
+  "existing_audited": [
+   "OwwIxhPXheI",
+   "sBbMTPhw91U",
+   "LCHCTQCA7YY",
+   "DB7JrTfqbpE"
+  ]
+ },
+ "coverage": {
+  "n_catalog": 10,
+  "n_measured": 4,
+  "n_metadata_only": 6,
+  "audit_aggregate": "learned_coverage.json",
+  "audit_n_reported": 4,
+  "measured_ids": [
+   "OwwIxhPXheI",
+   "sBbMTPhw91U",
+   "LCHCTQCA7YY",
+   "DB7JrTfqbpE"
+  ],
+  "metadata_only_ids": [
+   "YYW8gmXmQyE",
+   "_NwUL3-o-I8",
+   "WrGEtN6Szm0",
+   "mzgh3y1UpKE",
+   "dVH_1ke1D1g",
+   "8fhTMC5ORcI"
+  ],
+  "limitation": "The 6 new ids are metadata-only on this host. Their pages are reachable but the player is bot-gated (playabilityStatus LOGIN_REQUIRED, no streamingData), plain yt-dlp clients are refused ('Sign in to confirm you're not a bot'), and a shell download of a googlevideo URL obtained from the page's own request is refused by the egress policy ('Requests to ... are not sent from this shell'). Only the 4 already-audited ids carry pixel evidence.",
+  "next_step": "Run `python -m flipcut.timelapse.ggt_learning.run_bot_learning` on a host where the MP4s can be fetched (the Grok bot PC); it merges the six-domain rows and promotes the ids automatically. The catalog rows and their title grammar stay valid either way because they come from metadata."
+ },
+ "title_grammar": {
+  "question_why": {
+   "n": 4,
+   "frac": 0.4,
+   "ids": [
+    "sBbMTPhw91U",
+    "YYW8gmXmQyE",
+    "_NwUL3-o-I8",
+    "8fhTMC5ORcI"
+   ]
+  },
+  "question_how": {
+   "n": 1,
+   "frac": 0.1,
+   "ids": [
+    "WrGEtN6Szm0"
+   ]
+  },
+  "question_what_if": {
+   "n": 1,
+   "frac": 0.1,
+   "ids": [
+    "dVH_1ke1D1g"
+   ]
+  },
+  "superlative_most": {
+   "n": 2,
+   "frac": 0.2,
+   "ids": [
+    "LCHCTQCA7YY",
+    "DB7JrTfqbpE"
+   ]
+  },
+  "number_in_title": {
+   "n": 0,
+   "frac": 0.0,
+   "ids": []
+  },
+  "contrast_marker": {
+   "n": 5,
+   "frac": 0.5,
+   "ids": [
+    "OwwIxhPXheI",
+    "sBbMTPhw91U",
+    "YYW8gmXmQyE",
+    "_NwUL3-o-I8",
+    "WrGEtN6Szm0"
+   ]
+  },
+  "caps_emphasis": {
+   "n": 9,
+   "frac": 0.9,
+   "ids": [
+    "OwwIxhPXheI",
+    "sBbMTPhw91U",
+    "LCHCTQCA7YY",
+    "DB7JrTfqbpE",
+    "_NwUL3-o-I8",
+    "WrGEtN6Szm0",
+    "mzgh3y1UpKE",
+    "dVH_1ke1D1g",
+    "8fhTMC5ORcI"
+   ]
+  },
+  "tactic_verb": {
+   "n": 4,
+   "frac": 0.4,
+   "ids": [
+    "WrGEtN6Szm0",
+    "mzgh3y1UpKE",
+    "dVH_1ke1D1g",
+    "8fhTMC5ORcI"
+   ]
+  },
+  "n": 10
+ },
+ "videos": [
+  {
+   "id": "OwwIxhPXheI",
+   "title": "Japan Surrendered For Something Far More Terrifying Than Nukes!",
+   "views": 12453977,
+   "published": "2026-01-06",
+   "evidence": "measured_mp4_audit",
+   "topic": "nuclear / surrender",
+   "why": "already audited (4-video baseline)",
+   "in_audit": true,
+   "views_in_presets": 12452642,
+   "title_in_presets": "Japan Surrendered For Something Far More Terrifying Than Nukes! #shorts"
+  },
+  {
+   "id": "sBbMTPhw91U",
+   "title": "Why Does Pakistan Have Horrible Geography?",
+   "views": 16208431,
+   "published": "2023-12-03",
+   "evidence": "measured_mp4_audit",
+   "topic": "geography",
+   "why": "already audited (4-video baseline)",
+   "in_audit": true,
+   "views_in_presets": 16205986,
+   "title_in_presets": "Why Does Pakistan Have Horrible Geography? #shorts #geography"
+  },
+  {
+   "id": "LCHCTQCA7YY",
+   "title": "Most POWERFUL Nuclear Bomb Ever Tested Tsar Bomba",
+   "views": 6012693,
+   "published": "2025-06-05",
+   "evidence": "measured_mp4_audit",
+   "topic": "military / weapon test",
+   "why": "already audited (4-video baseline)",
+   "in_audit": true,
+   "views_in_presets": 6011148,
+   "title_in_presets": "Most POWERFUL Nuclear Bomb Ever Tested Tsar Bomba #shorts"
+  },
+  {
+   "id": "DB7JrTfqbpE",
+   "title": "Most RIDICULOUS Thing Ever Done By Countries",
+   "views": 8331438,
+   "published": "2024-12-03",
+   "evidence": "measured_mp4_audit",
+   "topic": "country oddities",
+   "why": "already audited (4-video baseline)",
+   "in_audit": true,
+   "views_in_presets": 8331415,
+   "title_in_presets": "Most RIDICULOUS Thing Ever Done By Countries #shorts"
+  },
+  {
+   "id": "YYW8gmXmQyE",
+   "title": "Why Is The US So BIG?",
+   "views": 18802459,
+   "published": "2024-04-11",
+   "evidence": "metadata_only",
+   "topic": "territorial expansion",
+   "why": "highest-viewed short on the channel (18.8M) and a pure map-expansion arc — the closest analogue of our own format",
+   "in_audit": false
+  },
+  {
+   "id": "_NwUL3-o-I8",
+   "title": "Why there's no BRIDGE between Europe and Africa?",
+   "views": 17798739,
+   "published": "2024-01-25",
+   "evidence": "metadata_only",
+   "topic": "chokepoint / engineering",
+   "why": "second-highest hit; a strait/chokepoint 'why not' story, the exact narrative our Red Sea/Hormuz episodes use",
+   "in_audit": false
+  },
+  {
+   "id": "WrGEtN6Szm0",
+   "title": "How India Can CHECKMATE China?",
+   "views": 17709510,
+   "published": "2023-12-13",
+   "evidence": "metadata_only",
+   "topic": "military strategy",
+   "why": "top tactical/strategy episode (17.7M) — the 'counter-move' hook the brief asks for",
+   "in_audit": false
+  },
+  {
+   "id": "mzgh3y1UpKE",
+   "title": "Russia's Main WEAKNESS in Its Geography",
+   "views": 8773541,
+   "published": "2024-03-30",
+   "evidence": "metadata_only",
+   "topic": "military geography",
+   "why": "weakness-reveal military geography, the second tactic shape",
+   "in_audit": false
+  },
+  {
+   "id": "dVH_1ke1D1g",
+   "title": "What If China Attacks Taiwan",
+   "views": 5674866,
+   "published": "2024-01-21",
+   "evidence": "metadata_only",
+   "topic": "war scenario",
+   "why": "'what if it happens' scenario episode, the third tactic shape",
+   "in_audit": false
+  },
+  {
+   "id": "8fhTMC5ORcI",
+   "title": "Why is Japan Spending BILLIONS To Protect This Small Rock",
+   "views": 6481005,
+   "published": "2025-09-03",
+   "evidence": "metadata_only",
+   "topic": "military / outpost",
+   "why": "recent (2025) military-spend episode, so the 10-video set is not all from one era",
+   "in_audit": false
+  }
+ ],
+ "consumers": {
+  "schema": "meta",
+  "generated_by": "meta",
+  "channel": "meta",
+  "fetched": "meta",
+  "how": "meta",
+  "selection": "meta",
+  "coverage": "qc_only",
+  "title_grammar": "narration",
+  "videos": "narration",
+  "consumers": "meta"
+ }
+}

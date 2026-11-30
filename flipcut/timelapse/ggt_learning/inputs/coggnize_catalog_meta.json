@@ -1,0 +1,30 @@
+{
+ "schema": "flipcut.coggnize_catalog_meta/1.0",
+ "channel": {
+  "name": "Coggnize",
+  "url": "https://www.youtube.com/@Coggnize",
+  "subscribers_text": "548K subscribers",
+  "subscribers_n": 548000
+ },
+ "fetched": "2026-11-30",
+ "how": [
+  "yt-dlp --flat-playlist on https://www.youtube.com/@Coggnize/shorts (342 rows, view counts are YouTube's rounded figures)",
+  "headless Chromium page load per id (title, view count, publish date; the player response itself is bot-gated from this host so length/keywords/description are not available for the 6 new ids)"
+ ],
+ "selection": {
+  "rule": "top-viewed short that is not already in the 4-video audit, plus the military/strategy episodes the brief asks for; one per topic so a single 'tactics' look is not over-weighted",
+  "existing_audited": ["OwwIxhPXheI", "sBbMTPhw91U", "LCHCTQCA7YY", "DB7JrTfqbpE"]
+ },
+ "videos": [
+  {"id": "OwwIxhPXheI", "title": "Japan Surrendered For Something Far More Terrifying Than Nukes!", "views": 12453977, "published": "2026-01-06", "evidence": "measured_mp4_audit", "topic": "nuclear / surrender", "why": "already audited (4-video baseline)"},
+  {"id": "sBbMTPhw91U", "title": "Why Does Pakistan Have Horrible Geography?", "views": 16208431, "published": "2023-12-03", "evidence": "measured_mp4_audit", "topic": "geography", "why": "already audited (4-video baseline)"},
+  {"id": "LCHCTQCA7YY", "title": "Most POWERFUL Nuclear Bomb Ever Tested Tsar Bomba", "views": 6012693, "published": "2025-06-05", "evidence": "measured_mp4_audit", "topic": "military / weapon test", "why": "already audited (4-video baseline)"},
+  {"id": "DB7JrTfqbpE", "title": "Most RIDICULOUS Thing Ever Done By Countries", "views": 8331438, "published": "2024-12-03", "evidence": "measured_mp4_audit", "topic": "country oddities", "why": "already audited (4-video baseline)"},
+  {"id": "YYW8gmXmQyE", "title": "Why Is The US So BIG?", "views": 18802459, "published": "2024-04-11", "evidence": "metadata_only", "topic": "territorial expansion", "why": "highest-viewed short on the channel (18.8M) and a pure map-expansion arc — the closest analogue of our own format"},
+  {"id": "_NwUL3-o-I8", "title": "Why there's no BRIDGE between Europe and Africa?", "views": 17798739, "published": "2024-01-25", "evidence": "metadata_only", "topic": "chokepoint / engineering", "why": "second-highest hit; a strait/chokepoint 'why not' story, the exact narrative our Red Sea/Hormuz episodes use"},
+  {"id": "WrGEtN6Szm0", "title": "How India Can CHECKMATE China?", "views": 17709510, "published": "2023-12-13", "evidence": "metadata_only", "topic": "military strategy", "why": "top tactical/strategy episode (17.7M) — the 'counter-move' hook the brief asks for"},
+  {"id": "mzgh3y1UpKE", "title": "Russia's Main WEAKNESS in Its Geography", "views": 8773541, "published": "2024-03-30", "evidence": "metadata_only", "topic": "military geography", "why": "weakness-reveal military geography, the second tactic shape"},
+  {"id": "dVH_1ke1D1g", "title": "What If China Attacks Taiwan", "views": 5674866, "published": "2024-01-21", "evidence": "metadata_only", "topic": "war scenario", "why": "'what if it happens' scenario episode, the third tactic shape"},
+  {"id": "8fhTMC5ORcI", "title": "Why is Japan Spending BILLIONS To Protect This Small Rock", "views": 6481005, "published": "2025-09-03", "evidence": "metadata_only", "topic": "military / outpost", "why": "recent (2025) military-spend episode, so the 10-video set is not all from one era"}
+ ]
+}

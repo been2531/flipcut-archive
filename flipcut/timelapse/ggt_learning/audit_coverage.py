@@ -37,6 +37,11 @@ DEFAULT_CATALOG = HERE / "coverage_catalog.yaml"
 DEFAULT_PRESETS = HERE / "geoglobetales_presets.json"
 DEFAULT_SEG56 = Path("/workspace/research/ggt_scene_seg56.json")
 COG_IDS = ("OwwIxhPXheI", "sBbMTPhw91U", "LCHCTQCA7YY", "DB7JrTfqbpE")
+# The four ids above are the audit baseline. The catalog's other six ids become auditable as
+# soon as their MP4s exist (run_bot_learning.py on the Grok bot PC): pass them with --cog-ids so
+# they are tagged ``coggnize`` instead of falling into the GGT extra bucket. Kept as a CLI
+# override rather than a longer module constant so the committed tables stay byte-exact.
+COG_IDS_EXT = COG_IDS
 DEFAULT_SEARCH = [
     Path("/workspace/research/ggt_refs"),
     Path("/workspace/research/ggt_refs/dl"),
@@ -59,7 +64,16 @@ def _probe(mp4: str, key: str) -> str:
 
 
 def duration_s(mp4: str) -> float:
-    return float(_probe(mp4, "format=duration").split(",")[0])
+    raw = _probe(mp4, "format=duration")
+    try:
+        return float(raw.split(",")[0])
+    except ValueError:
+        pass
+    # Some hosts ship an ffprobe stand-in that always prints JSON (PyAV wrapper).
+    try:
+        return float(json.loads(raw)["format"]["duration"])
+    except Exception as e:  # pragma: no cover - broken ffprobe
+        raise SystemExit(f"ffprobe gave no duration for {mp4}: {e} ({raw[:120]!r})") from e
 
 
 def extract_frames(mp4: str, fps: float, w: int, h: int) -> np.ndarray:
@@ -298,6 +312,29 @@ def frame_cues(bgr: np.ndarray) -> dict:
     n_cap = sum(1 for x, y, ww, hh in boxes if y >= cap_y)
     n_map = len(boxes) - n_cap
     text_area = float((tmask > 0).mean())
+    # accent type ink: the yellow/amber label colour (accent_hex evidence)
+    accent_mask = (hh >= 18) & (hh <= 38) & (ss >= 140) & (vv >= 170) & tmask
+    accent = None
+    if int(accent_mask.sum()) >= 120:
+        px = bgr[y0:y1][accent_mask]
+        b, g, r = (int(np.median(px[:, i])) for i in range(3))
+        accent = f"#{r:02X}{g:02X}{b:02X}"
+
+    # mobile-UI safe zone ink (six-domain audit, safe_zone family): where type/graphics land
+    # relative to the Shorts/Reels chrome. Fractions of the frame, so they scale to 1080x1920.
+    ink = tmask > 0
+    y_header = int(h * 0.14)          # top 14 %: channel header / notch region
+    y_bottom = int(h * 0.70)          # below this: caption + UI band
+    side = max(1, int(round(w * 54.0 / 1080.0)))   # 54 px at 1080 wide
+    rail = max(1, int(round(w * 0.15)))            # right action rail, 15 % of width
+    safe = {
+        "header_ink": round(float(ink[:y_header].mean()), 5) if y_header else 0.0,
+        "bottom_ui_ink": round(float(ink[y_bottom:].mean()), 5),
+        "caption_band_ink": round(float(ink[int(h * 0.714):].mean()), 5),
+        "left_margin_ink": round(float(ink[:, :side].mean()), 5),
+        "right_margin_ink": round(float(ink[:, -side:].mean()), 5),
+        "right_rail_ink": round(float(ink[:, -rail:].mean()), 5),
+    }
 
     # fire / flash / smoke proxies
     fire = float((((hh <= 20) | (hh >= 175)) & (ss >= 120) & (vv >= 180)).mean())
@@ -324,6 +361,58 @@ def frame_cues(bgr: np.ndarray) -> dict:
         "fire": round(fire, 4),
         "smoke": round(smoke, 4),
         "tmask_area": int((tmask > 0).sum()),
+        "safe": safe,
+        "accent": accent,
+        "text_boxes_cap": [[int(x), int(y), int(ww), int(hh)] for x, y, ww, hh in boxes if y >= cap_y],
+        "text_boxes_map": [[int(x), int(y), int(ww), int(hh)] for x, y, ww, hh in boxes if y < cap_y],
+    }
+
+
+def palette_cues(bgr: np.ndarray) -> dict:
+    """Per-frame palette proxies: ocean/land hex, saturation, vignette, focus dim.
+
+    Audit-resolution measurement (not the committed 57-video table): it is evidence for the
+    per-video six-domain row, never a grammar value. Ocean = teal/blue cluster, land = olive /
+    khaki cluster; both medians over the mid-frame with type masked out.
+    """
+    h, w = bgr.shape[:2]
+    y0, y1 = int(h * 0.08), int(h * 0.74)
+    roi = bgr[y0:y1]
+    hsv = cv2.cvtColor(roi, cv2.COLOR_BGR2HSV)
+    hh, ss, vv = hsv[:, :, 0], hsv[:, :, 1], hsv[:, :, 2]
+    gray = cv2.cvtColor(roi, cv2.COLOR_BGR2GRAY)
+    tmask = _text_mask(gray) > 0
+    ocean = (hh >= 85) & (hh <= 118) & (ss >= 60) & (vv >= 25) & (~tmask)
+    land = (hh >= 22) & (hh <= 75) & (ss >= 18) & (ss <= 150) & (vv >= 35) & (vv <= 205) & (~tmask)
+
+    def med_hex(mask: np.ndarray):
+        if int(mask.sum()) < 500:
+            return None
+        px = roi[mask]
+        b, g, r = (int(np.median(px[:, i])) for i in range(3))
+        return f"#{r:02X}{g:02X}{b:02X}"
+
+    def med_hsv(mask: np.ndarray):
+        if int(mask.sum()) < 500:
+            return None
+        px = hsv[mask].astype(np.float32)
+        return [round(float(np.median(px[:, 0])) * 2.0, 1),            # OpenCV H (0-179) -> degrees
+                round(float(np.median(px[:, 1])) / 255.0, 3),
+                round(float(np.median(px[:, 2])) / 255.0, 3)]
+
+    center = gray[gray.shape[0] // 3: 2 * gray.shape[0] // 3, gray.shape[1] // 3: 2 * gray.shape[1] // 3]
+    corners = np.concatenate([gray[: gray.shape[0] // 5, : gray.shape[1] // 5].ravel(),
+                              gray[-gray.shape[0] // 5:, -gray.shape[1] // 5:].ravel()])
+    return {
+        "ocean_hex": med_hex(ocean),
+        "ocean_hsv": med_hsv(ocean),
+        "ocean_frac": round(float(ocean.mean()), 4),
+        "land_hex": med_hex(land),
+        "land_hsv": med_hsv(land),
+        "land_frac": round(float(land.mean()), 4),
+        "sat_hi_frac": round(float(((ss >= 200) & (vv >= 120)).mean()), 4),
+        "vignette": round(float(corners.mean() / max(1.0, center.mean())), 3),
+        "focus_dim": round(float(center.mean() - corners.mean()), 2),
     }
 
 
@@ -569,6 +658,16 @@ def analyze_audio(wav: Path) -> dict:
             events[-1]["t1"] = t
     for e in events:
         e["dur_s"] = round(e["t1"] - e["t0"] + 0.02, 3)
+    # pauses: silent runs between 0.05 s and 1.2 s (breaths/punctuation, not trailing silence)
+    pauses = []
+    run = 0
+    for s in silent:
+        if s:
+            run += 1
+        elif run:
+            pauses.append(run * 0.02)
+            run = 0
+    pauses = [p for p in pauses if 0.05 <= p <= 1.2]
     return {
         "ok": True,
         "dur_s": round(len(x) / sr, 2),
@@ -579,6 +678,9 @@ def analyze_audio(wav: Path) -> dict:
         "sfx_events_per_10s": round(len(events) / max(0.1, len(x) / sr) * 10.0, 2),
         "sfx_events": events[:40],
         "n_sfx_events": len(events),
+        "pause_s_p50": round(float(np.median(pauses)), 3) if pauses else 0.0,
+        "pause_s_p90": round(float(np.percentile(pauses, 90)), 3) if pauses else 0.0,
+        "n_pauses": len(pauses),
         "rms_p50": round(float(np.median(rms)), 4),
         "flux_p90": round(float(np.percentile(flux, 90)), 2),
         "speech_band_p50": round(float(np.median(speech)), 3),
@@ -588,6 +690,100 @@ def analyze_audio(wav: Path) -> dict:
 # ---------------------------------------------------------------------------
 # Per-video audit
 # ---------------------------------------------------------------------------
+
+def _mode(vals: list) -> str | None:
+    """Most frequent value (palette hex over the sampled frames)."""
+    if not vals:
+        return None
+    return Counter(str(v) for v in vals).most_common(1)[0][0]
+
+
+def _median_vec(rows: list) -> list | None:
+    """Component-wise median of equal-length numeric vectors."""
+    rows = [r for r in rows if isinstance(r, (list, tuple)) and r]
+    if not rows:
+        return None
+    k = min(len(r) for r in rows)
+    return [round(float(np.median([float(r[i]) for r in rows])), 3) for i in range(k)]
+
+
+def _median_vec(rows: list) -> list | None:
+    """Component-wise median of equal-length numeric vectors."""
+    rows = [r for r in rows if isinstance(r, (list, tuple)) and r]
+    if not rows:
+        return None
+    k = min(len(r) for r in rows)
+    return [round(float(np.median([float(r[i]) for r in rows])), 3) for i in range(k)]
+
+
+def _typography_block(cues: list[dict], w: int, h: int) -> dict:
+    """Type grammar the six-domain pass can read per video: sizes, accent ink, dwell."""
+    cap = [b for c in cues for b in c["text_boxes_cap"]]
+    mp = [b for c in cues for b in c["text_boxes_map"]]
+    scale = 1080.0 / max(1, w)          # audit pixels -> 1080-wide reference pixels
+    def px(boxes):
+        return round(float(np.median([b[3] for b in boxes])) * scale, 1) if boxes else 0.0
+    def pct(boxes):
+        return round(float(np.median([b[3] for b in boxes])) / max(1, h) * 100.0, 2) if boxes else 0.0
+    accents = Counter(c["accent"] for c in cues if c["accent"])
+    return {
+        "caption_px_p50": px(cap),
+        "caption_pct_h_p50": pct(cap),
+        "place_name_px_p50": px(mp),
+        "place_name_pct_h_p50": pct(mp),
+        "accent_hex": accents.most_common(1)[0][0] if accents else None,
+        "accent_frames": sum(accents.values()),
+        "max_labels_on_screen": int(max([c["n_map_label"] + c["n_caption"] for c in cues] or [0])),
+        "n_caption_frames": int(sum(1 for c in cues if c["n_caption"])),
+        "note": "sizes measured at audit width and scaled to 1080; stroke width / leader geometry "
+                "need a native-resolution crop, they are not in this block",
+    }
+
+
+def _narrative_block(dur: float, shots: list[dict], trans: list[dict], cam: dict, fps: float) -> dict:
+    """Hook timing, shot length, per-screen density, ending shape — per video."""
+    pans = cam.get("pans") or []
+    first_move = next(((i + 1) / fps for i, p in enumerate(pans) if p > 40), None)
+    first_cut = trans[0]["t"] if trans else round(dur, 2)
+    durs = [s["dur_s"] for s in shots] or [dur]
+    return {
+        "first_move_s": round(first_move, 2) if first_move is not None else None,
+        "first_cut_s": first_cut,
+        "bursts_3s": int(sum(1 for t in trans if t["t"] <= 3.0)),
+        "shot_s_p10": round(float(np.percentile(durs, 10)), 2),
+        "shot_s_p50": round(float(np.median(durs)), 2),
+        "shot_s_p90": round(float(np.percentile(durs, 90)), 2),
+        "n_shots": len(shots),
+        "shots_per_10s": round(len(shots) / max(0.1, dur) * 10.0, 2),
+        "duration_s": round(dur, 2),
+    }
+
+
+def _continuity_block(dur: float, shots: list[dict], trans: list[dict], audio: dict,
+                      fps: float) -> dict:
+    """Cut continuity: minimum shot, cut/SFX alignment, zoom-through length."""
+    durs = [s["dur_s"] for s in shots] or [dur]
+    sfx = [e["t0"] for e in (audio.get("sfx_events") or [])] if audio.get("ok") else []
+    aligned = sum(1 for t in trans if any(abs(t["t"] - s) <= 0.15 for s in sfx))
+    # a zoom-through runs from its cut to the next cut
+    zt = []
+    for i, t in enumerate(trans):
+        if t["type"] != "zoom_through":
+            continue
+        end = trans[i + 1]["t"] if i + 1 < len(trans) else round(dur, 2)
+        zt.append(round(end - t["t"], 2))
+    return {
+        "shot_min_s": round(min(durs), 2),
+        "n_cuts": len(trans),
+        "cut_sfx_align_frac": round(aligned / len(trans), 3) if trans and sfx else None,
+        "n_sfx_for_alignment": len(sfx),
+        "zoom_through_max_s": round(max(zt), 2) if zt else None,
+        "n_zoom_through": len(zt),
+        "transition_kinds": sorted({t["type"] for t in trans}),
+        "note": "edge smear, subtitle overlap and plate-seam luma are render-side gates "
+                "(qc_grammar / qc_checklist), not readable from the reference at 2 fps",
+    }
+
 
 def audit_video(vid: str, mp4: Path, fps: float, w: int, h: int, out: Path, force: bool) -> dict:
     dest = out / "per_video" / f"{vid}.json"
@@ -604,6 +800,7 @@ def audit_video(vid: str, mp4: Path, fps: float, w: int, h: int, out: Path, forc
     shots, chi, mad, luma = detect_shots(frames, fps)
     cam = camera_motion(frames, fps)
     cues = [frame_cues(f) for f in frames]
+    palettes = [palette_cues(f) for f in frames[:: max(1, int(fps))]]  # <= 1 sample/s
     # attach times
     for i, c in enumerate(cues):
         c["t"] = round(i / fps, 3)
@@ -682,6 +879,33 @@ def audit_video(vid: str, mp4: Path, fps: float, w: int, h: int, out: Path, forc
             "neon": freq(lambda c: c["neon"] >= 0.01),
         },
         "fill_onsets": fills,
+        "safe_zone": {
+            "header_ink_p50": round(float(np.median([c["safe"]["header_ink"] for c in cues])), 5),
+            "header_ink_p90": round(float(np.percentile([c["safe"]["header_ink"] for c in cues], 90)), 5),
+            "caption_band_ink_p50": round(float(np.median([c["safe"]["caption_band_ink"] for c in cues])), 5),
+            "bottom_ui_ink_p50": round(float(np.median([c["safe"]["bottom_ui_ink"] for c in cues])), 5),
+            "left_margin_ink_p50": round(float(np.median([c["safe"]["left_margin_ink"] for c in cues])), 5),
+            "right_margin_ink_p50": round(float(np.median([c["safe"]["right_margin_ink"] for c in cues])), 5),
+            "right_rail_ink_p50": round(float(np.median([c["safe"]["right_rail_ink"] for c in cues])), 5),
+            "rail_frames_with_ink": round(float(np.mean([c["safe"]["right_rail_ink"] > 0.002 for c in cues])), 3),
+            "caption_band_frames": round(float(np.mean([c["n_caption"] > 0 for c in cues])), 3),
+        },
+        "palette": {
+            "ocean_hex": _mode([p["ocean_hex"] for p in palettes if p["ocean_hex"]]),
+            "land_hex": _mode([p["land_hex"] for p in palettes if p["land_hex"]]),
+            "ocean_hsv_median": _median_vec([p["ocean_hsv"] for p in palettes if p["ocean_hsv"]]),
+            "land_hsv_median": _median_vec([p["land_hsv"] for p in palettes if p["land_hsv"]]),
+            "ocean_frac_p50": round(float(np.median([p["ocean_frac"] for p in palettes])), 4),
+            "land_frac_p50": round(float(np.median([p["land_frac"] for p in palettes])), 4),
+            "sat_hi_frac_p50": round(float(np.median([p["sat_hi_frac"] for p in palettes])), 4),
+            "vignette_p50": round(float(np.median([p["vignette"] for p in palettes])), 3),
+            "focus_dim_p50": round(float(np.median([p["focus_dim"] for p in palettes])), 2),
+            "note": "audit-resolution proxy from the six-domain pass; the grammar keeps the "
+                    "57-video preset values, this row is per-video evidence only",
+        },
+        "typography": _typography_block(cues, w, h),
+        "narrative": _narrative_block(dur, shots, trans, cam, fps),
+        "continuity": _continuity_block(dur, shots, trans, audio, fps),
         "color": {
             "temp_br_p50": round(float(np.median([c["temp_br"] for c in cues])), 2),
             "sat_mean_p50": round(float(np.median([c["sat_mean"] for c in cues])), 2),
@@ -1131,12 +1355,16 @@ def main() -> int:
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--ids", nargs="*", default=None,
                     help="Optional subset of YouTube ids to audit")
+    ap.add_argument("--cog-ids", nargs="*", default=None,
+                    help="YouTube ids to tag as Coggnize in addition to the audited 4 "
+                         "(the catalog's other six ids, once their MP4s exist)")
     ap.add_argument("--table-only", action="store_true",
                     help="Rebuild coverage table from existing per_video JSON; skip ffmpeg")
     args = ap.parse_args()
 
     out = Path(args.out_dir) if args.out_dir else (GE.out_dir() / "coverage_audit")
     out.mkdir(parents=True, exist_ok=True)
+    cog_set = set(COG_IDS) | set(args.cog_ids or ())
     presets = json.loads(args.presets.read_text()) if args.presets.exists() else {}
     catalog = load_yaml(args.catalog)
     seg56 = json.loads(args.seg56.read_text()) if args.seg56.exists() else None
@@ -1163,7 +1391,7 @@ def main() -> int:
 
     def channel_of(vid: str, path: Path | None = None) -> str:
         s = str(path or "")
-        if vid in COG_IDS or "coggnize" in s or any(
+        if vid in cog_set or "coggnize" in s or any(
             stem in s for stem in ("ref2_", "ref3_", "ref4_")
         ):
             return "coggnize"
@@ -1181,8 +1409,8 @@ def main() -> int:
             # skip duplicate ids (keep first after sort: prefer canonical filenames)
             if vid in seen:
                 continue
-            # skip coggnize extras outside the fixed 4
-            if rec["channel"] == "coggnize" and vid not in COG_IDS:
+            # skip coggnize extras outside the audited set + --cog-ids
+            if rec["channel"] == "coggnize" and vid not in cog_set:
                 continue
             # extra local GGT-like refs not in the 57 stay out of GGT rollup
             # but we still keep catalog GGT + official Coggnize 4
@@ -1217,7 +1445,7 @@ def main() -> int:
                 rec = rec2
             except Exception:
                 pass
-            if rec["channel"] == "coggnize" and vid not in COG_IDS:
+            if rec["channel"] == "coggnize" and vid not in cog_set:
                 continue
             if rec.get("channel") == "ggt" and vid not in catalog_set:
                 continue

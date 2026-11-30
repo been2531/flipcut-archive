@@ -1146,7 +1146,7 @@ class BotRequestQC:
             len(strokes))
 
     def _learned(self) -> None:
-        """G-LEARN-USED: every key of the two connected tables is read or declared.
+        """G-LEARN-USED: every key of the connected learned tables is read or declared.
 
         The tables are handed out by ``style_system`` as tracked mappings, so a key counts as
         used only when render/QC code took its value; a key nobody reads is allowed only when
@@ -1160,6 +1160,8 @@ class BotRequestQC:
             tables["learned_text_styles"] = tok["text_styles"]
         if tok.get("rhythm"):
             tables["learned_rhythm"] = tok["rhythm"]
+        if tok.get("grammar"):
+            tables["learned_grammar"] = tok["grammar"]
         if not tables:
             self.res["G-LEARN-USED"] = _gate("FAIL", {"tables": 0}, "no learned table on the renderer", 0)
             return
