@@ -250,6 +250,10 @@ def load(root: Path | None = None) -> dict:
     cam.setdefault("ident_zoom_target_px", 180.0)
     cam.setdefault("ident_zoom_word_offset_s", 0.0)
     tokens["usage_rules"] = usage
+    # Narration -> visual placement offsets (rules.yaml narration_visual). Layout only; the
+    # selector and its renderer read them, so no per-episode offset lives in code (§9).
+    tokens["narration_visual"] = {
+        "layout": dict((rules.get("narration_visual") or {}).get("layout") or {})}
     return tokens
 
 

@@ -55,6 +55,8 @@ import text_styles as TS  # noqa: E402
 import text_metrics as TM  # noqa: E402
 import vessel_water as VW  # noqa: E402
 import multi_plate as MP  # noqa: E402
+import mover_plan as MV  # noqa: E402
+import narr_visual as NV  # noqa: E402
 import qc_checklist as QC  # noqa: E402
 import qc_generic_tags as QGT  # noqa: E402
 import qc_labels_region as QLR  # noqa: E402
@@ -528,7 +530,11 @@ def _densify(pts: list) -> list[tuple[float, float]]:
 
 class EpisodeRenderer:
     def __init__(self, spec: dict, scene: dict, timing: dict, plan, plates_dir: Path,
-                 work_dir: Path, stage: Stage, ident_zoom: MOD.IdentZoom):
+                 work_dir: Path, stage: Stage, ident_zoom: MOD.IdentZoom,
+                 mover_anchors: dict[str, dict[str, float]] | None = None,
+                 narr_ops: dict[str, list[dict]] | None = None,
+                 narr_suppress: dict[str, list[int]] | None = None,
+                 narr_doc: dict | None = None):
         self.spec = spec
         self.scene = scene
         self.timing = timing
@@ -536,6 +542,19 @@ class EpisodeRenderer:
         self.stage = stage
         self.ident_zoom = ident_zoom
         self.work = work_dir
+        # Live-mover framing (request §7.2-1(i)): the path index each beat's subject sits at,
+        # and whether the hull was painted in the previous frame (a re-seat is only invisible
+        # when it was not).
+        self.mover_anchors = mover_anchors or {}
+        self._prev_seen: dict[str, bool] = {}
+        # Narration -> visual selector output (request §9): extra ops per beat, drawn after the
+        # spec's own ops so a topic's script never has to hand-place a counter or a bar.
+        self.narr_ops = narr_ops or {}
+        self.narr_doc = narr_doc or {}
+        # Ops the selector absorbed (a value that its comparison bar already shows), keyed by the
+        # op object's identity, so the spec file itself stays the script's own text.
+        self.narr_suppress: dict[str, tuple[int, ...]] = {
+            k: tuple(id(v) for v in vals) for k, vals in (narr_suppress or {}).items()}
         self.tokens = stage.tokens
         self.duration = float(timing["beat_ends"][-1])
         self.presets = json.loads((HERE / "geoglobetales_presets.json").read_text())
@@ -800,10 +819,15 @@ class EpisodeRenderer:
         if not has_route:
             self._draw_carry_route(ctx)
         for op in beat.get("ops") or []:
+            if id(op) in self.narr_suppress.get(bid, ()):
+                # A number the narration selector absorbed into a comparison bar's label:
+                # drawing both would put the same figure on screen twice.
+                continue
             handler = OPS.get(op["op"])
             if handler is None:
                 raise SpecError(f"beat {bid}: unknown op '{op['op']}'")
             ctx = handler(self, ctx, op) or ctx
+        _narr_draw(self, ctx)
         measure_layer = ctx.get("measure")
 
         if measure_layer is not None:
@@ -1587,6 +1611,19 @@ def _draw_ship(self, ctx, asset_id: str, rt: dict, n: int, route_name: str = "")
         idx = min(range(len(dense)), key=lambda i: (dense[i][0] - lonlat[0]) ** 2 + (dense[i][1] - lonlat[1]) ** 2)
         self.stage.traveler.s[asset_id] = float(idx)
     s_now = float(self.stage.traveler.s[asset_id])
+    anchor = (self.mover_anchors.get(str(ctx["bid"])) or {}).get(asset_id)
+    if anchor is not None and not self._prev_seen.get(asset_id, False):
+        idx_a = min(range(len(dense)), key=lambda i: (dense[i][0] - float(anchor[0])) ** 2
+                    + (dense[i][1] - float(anchor[1])) ** 2)
+        if abs(s_now - float(idx_a)) > 1e-6:
+            # Request §7.2-1(i): the beat's framing was computed with this hull's position in
+            # it (mover_plan -> camera_planner). A hull that is not painted in the previous
+            # frame can be re-seated onto that anchor without the viewer seeing a jump - the
+            # same licence a camera cut gives (G-SHIP-MONO), applied to the frames where the
+            # hull was hidden. From here the lane brakes it at the frame edge, so it stays in
+            # shot instead of being dragged back (the old clamp) or lost (P0's hide-only rule).
+            self.stage.traveler.s[asset_id] = float(idx_a)
+            s_now = float(idx_a)
     if lane_lo >= 0 and self.plan.in_cut(ctx["t"]) and not (lane_lo - 1e-6 <= s_now <= lane_hi + 1e-6):
         # G-SHIP-MONO: the index may be re-seated on the visible lane only at a camera cut,
         # where the viewer sees a hard jump anyway. Outside a cut the hull keeps its progress
@@ -1628,6 +1665,7 @@ def _draw_ship(self, ctx, asset_id: str, rt: dict, n: int, route_name: str = "")
     if not (-hull_px <= fr.xy[0] <= W + hull_px and -hull_px <= fr.xy[1] <= H + hull_px):
         # Framed out and not a cut: the hull is not in this shot. Nothing is painted, the
         # index is kept, and the trace still records the frame with visible=False.
+        self._prev_seen[asset_id] = bool(fr.visible)
         self.stage.motion_traces.append(fr.motion_trace(t, asset_id, px_per_idx=_arc_since_last(fr.s)))
         return ctx
     atype = self.asset.type_for(src.get("sprite", ""), src.get("keys"))
@@ -1696,6 +1734,7 @@ def _draw_ship(self, ctx, asset_id: str, rt: dict, n: int, route_name: str = "")
             tracker=self.stage.wake_tracker, t_s=t, samples=self.stage.wake_samples,
             separate=self.asset.separate())
         ctx["asset_boxes"].extend(boxes)
+    self._prev_seen[asset_id] = bool(fr.visible)
     self.stage.motion_traces.append(fr.motion_trace(t, asset_id, px_per_idx=_arc_since_last(fr.s)))
     return ctx
 
@@ -1922,6 +1961,240 @@ def op_wash(self, ctx, op):
     return ctx
 
 
+# ------------------------------------------------------- narration -> visual ops (§9)
+#
+# The ops below are not written in an episode's YAML: `narr_visual.plan()` derives them from the
+# narration's own words (a spoken number, a comparator, a period, an object noun, an action verb)
+# and this layer draws them. All of them are general primitives, so a new topic gets them for
+# free; nothing here knows a place, a value or a sentence.
+
+FAMILY_KIND = {"share": "percent", "distance": "quantity", "money": "count",
+               "count": "count", "duration": "count"}
+
+
+def _narr_alive(ctx, tokens: dict, fade_s: float | None = None) -> bool:
+    """A selected element's stay ends with its sentence.
+
+    A bar or a value belongs to the clause that said it; carrying it into the next beat put
+    "3x" on top of the next beat's "SUEZ Canal" label (G-NUM-NOOVERLAP). Stopping one exit
+    fade before the beat end lets it fade out where its sentence does.
+    """
+    fade = float(fade_s if fade_s is not None else
+                 (tokens.get("typography") or {}).get("exit_fade_s") or 0.2)
+    return float(ctx["dur"]) - float(ctx["t_local"]) > fade
+
+
+def _narr_ramp(op: dict, t: float, default: float = 0.6) -> float:
+    r = max(0.12, float(op.get("ramp_s") or default))
+    return max(0.0, min(1.0, (float(t) - float(op.get("t0", 0.0))) / r))
+
+
+def narr_number(self, ctx, op):
+    """A spoken figure, placed at the word that says it (R-NARR-VIS-2)."""
+    if not _narr_alive(ctx, self.tokens):
+        return ctx
+    if not op.get("at"):
+        return ctx
+    x, y = ctx["scr"](op["at"])
+    kind = self.text.number_kind(op["text"], None, op.get("type"))
+    rid = f"number:{ctx['bid']}:{op['text']}"
+    dwell = float(self.text.dwell(kind, 1.75, pct=50))
+    t0 = self._num_t0.setdefault(rid, float(op.get("t0", ctx["t"])))
+    if float(ctx["t"]) > t0 + dwell + 1e-6:
+        return ctx
+    if not any(n.get("id") == rid for n in self.number_needs):
+        self.number_needs.append({"id": rid, "kind": kind, "text": op["text"],
+                                  "beat": ctx["bid"],
+                                  "reason": op.get("why") or "spoken in the narration"})
+    st = self.text.style(kind)
+    ink_w, ink_h = self.text.ink_size(kind, op["text"], None, tilt_deg=self.text.tilt(kind))
+    _queue_number(self, ctx, op["text"], x + float(op.get("dx") or 0.0),
+                  y + float(op.get("dy") or 0.0), block_h=ink_h, block_w=ink_w,
+                  rid=rid, ax=x, ay=y, num_kind=kind, font=self.text.font(kind),
+                  tilt=self.text.tilt(kind), style_px=(st.get("px") or {}).get("p50"))
+    return ctx
+
+
+def narr_compare(self, ctx, op):
+    """A comparison as two bars of different height, plus the values spoken (R-NARR-VIS-3)."""
+    if not _narr_alive(ctx, self.tokens):
+        return ctx
+    if not op.get("at"):
+        return ctx
+    # The bars must finish growing early enough that their values can hold the minimum read
+    # time inside the sentence: the label is latched for label min_dwell once shown, and a
+    # value that outlives its clause lands on the next clause's labels (G-NUM-NOOVERLAP).
+    dwell = float(getattr(self.stage.labels, "min_dwell", 1.2) or 1.2)
+    remain = float(ctx["dur"]) - float(ctx["t_local"])
+    t_end = float(ctx["t"]) + remain
+    ramp = min(float(op.get("ramp_s") or 0.6),
+               max(0.15, (t_end - float(op.get("t0", 0.0))) - dwell))
+    u = max(0.0, min(1.0, (float(ctx["t"]) - float(op.get("t0", 0.0))) / max(1e-6, ramp)))
+    if u <= 0.0:
+        return ctx
+    x, y = ctx["scr"](op["at"])
+    lay = (self.tokens.get("narration_visual") or {}).get("layout") or {}
+    gap = float(lay.get("compare_gap_px") or 150)
+    bw = float(lay.get("compare_bar_w_px") or 74)
+    max_h = float(lay.get("compare_bar_max_h_px") or 300)
+    dy = float(lay.get("compare_dy_px") or 120)
+    base_v = max(0.0, float(op.get("base") or 0.0))
+    new_v = max(0.0, float(op.get("new") or 0.0))
+    top = max(base_v, new_v) or 1.0
+    # A 1x / 3x pair is read from the bars alone; a value pair keeps its two labels.
+    hb = max_h * (base_v / top) * u
+    hn = max_h * (new_v / top) * u
+    y0 = y + dy
+    gold = (255, 201, 60, 232)
+    red = (228, 68, 52, 232)
+    outline = (10, 14, 18, 235)
+    for cx, h, col in ((x - gap / 2.0, hb, gold), (x + gap / 2.0, hn, red if new_v < base_v else gold)):
+        if h < 1.0:
+            continue
+        box = (cx - bw / 2.0, y0 - h, cx + bw / 2.0, y0)
+        ctx["d"].rounded_rectangle(box, radius=6, fill=col, outline=outline, width=3)
+    ctx["lines"].append({"pts": [(x - gap / 2.0 - bw, y0 + 2), (x + gap / 2.0 + bw, y0 + 2)],
+                         "w": 3.0, "duty": 1.0})
+    if u >= 0.999:
+        kind = FAMILY_KIND.get(str(op.get("family") or "count"), "count")
+        for cx, val, txt in ((x - gap / 2.0, base_v, op.get("base_text")),
+                             (x + gap / 2.0, new_v, op.get("new_text"))):
+            if not txt:
+                continue
+            h = max_h * (val / top)
+            st = self.text.style(kind)
+            ink_w, ink_h = self.text.ink_size(kind, str(txt), None, tilt_deg=self.text.tilt(kind))
+            _queue_number(self, ctx, str(txt), cx, y0 - h - 18.0, block_h=ink_h, block_w=ink_w,
+                          rid=f"number:{ctx['bid']}:cmp:{txt}", ax=cx, ay=y0 - h,
+                          num_kind=kind, font=self.text.font(kind), tilt=self.text.tilt(kind),
+                          style_px=(st.get("px") or {}).get("p50"))
+    return ctx
+
+
+def narr_duration(self, ctx, op):
+    """A spoken period as a strip of days that fills in (R-NARR-VIS-3)."""
+    if not _narr_alive(ctx, self.tokens):
+        return ctx
+    if not op.get("at"):
+        return ctx
+    u = _narr_ramp(op, ctx["t"])
+    if u <= 0.0:
+        return ctx
+    x, y = ctx["scr"](op["at"])
+    lay = (self.tokens.get("narration_visual") or {}).get("layout") or {}
+    cell = float(lay.get("duration_cell_px") or 22)
+    dy = float(lay.get("duration_dy_px") or 150)
+    days = max(1, int(round(float(op.get("days") or 1))))
+    days = min(days, 21)
+    w = days * (cell + 4) - 4
+    x0 = x - w / 2.0
+    y0 = y + dy
+    filled = int(round(days * u))
+    for i in range(days):
+        bx = x0 + i * (cell + 4)
+        fill = (255, 201, 60, 235) if i < filled else (255, 255, 255, 40)
+        ctx["d"].rounded_rectangle((bx, y0, bx + cell, y0 + cell), radius=3, fill=fill,
+                                   outline=(10, 14, 18, 220), width=2)
+    # A bar / day strip is a background graphic: labels stay where they were (typography is
+    # painted above it, R-Z-1) instead of being re-placed or suppressed around it - that
+    # flicker is what G-LBL-DWELL measures.
+
+    kind = self.text.number_kind(str(op["text"]), None, None)
+    st = self.text.style(kind)
+    ink_w, ink_h = self.text.ink_size(kind, str(op["text"]), None, tilt_deg=self.text.tilt(kind))
+    _queue_number(self, ctx, str(op["text"]), x, y0 - 12.0, block_h=ink_h, block_w=ink_w,
+                  rid=f"number:{ctx['bid']}:dur", ax=x, ay=y0,
+                  num_kind=kind, font=self.text.font(kind), tilt=self.text.tilt(kind),
+                  style_px=(st.get("px") or {}).get("p50"))
+    return ctx
+
+
+def narr_sticker(self, ctx, op):
+    """The bank's own icon for a noun the narration names."""
+    if not _narr_alive(ctx, self.tokens):
+        return ctx
+    if not op.get("at"):
+        return ctx
+    aid = str(op.get("asset") or "")
+    if aid not in self.stage.bank:
+        return ctx
+    u = _narr_ramp(op, ctx["t"], default=float(self.tokens["typography"].get("appear_fade_s") or 0.2))
+    if u <= 0.0:
+        return ctx
+    x, y = ctx["scr"](op["at"])
+    lay = (self.tokens.get("narration_visual") or {}).get("layout") or {}
+    px = float(lay.get("sticker_px") or 190)
+    y = y + float(lay.get("sticker_dy_px") or 0.0)
+    # Pasted, not registered as an occlusion box: typography is painted above every graphic
+    # (R-Z-1), and a box here made the smoother drop a place name it could not dodge - the
+    # intermittent 0.5 s "RED SEA" run G-LBL-DWELL flagged at the b07/b08 boundary.
+    self.stage.bank.paste(ctx["asset_ov"], aid, x, y, canvas_px=px, alpha=min(1.0, u))
+    return ctx
+
+
+def narr_marker(self, ctx, op):
+    """A map annotation for an action verb (price rise, vessels leaving, a seizure, a focus)."""
+    if not _narr_alive(ctx, self.tokens):
+        return ctx
+    if not op.get("at"):
+        return ctx
+    u = _narr_ramp(op, ctx["t"])
+    if u <= 0.0:
+        return ctx
+    x, y = ctx["scr"](op["at"])
+    kind = str(op.get("kind") or "focus")
+    lay = (self.tokens.get("narration_visual") or {}).get("layout") or {}
+    s = float(lay.get("marker_px") or 70)
+    offs = (lay.get("marker_offsets") or {}).get(kind) or [0, 0]
+    x += float(offs[0])
+    y += float(offs[1])
+    gold = (255, 201, 60, 235)
+    red = (228, 68, 52, 235)
+    d = ctx["d"]
+    if kind == "rise":
+        # a short rising vector with a head, drawn upward from the subject
+        ex, ey = x, y - (s + 30) * u
+        d.line((x, y, ex, ey), fill=red, width=9)
+        d.polygon([(ex, ey - 16), (ex - 14, ey + 6), (ex + 14, ey + 6)], fill=red)
+    elif kind == "exit":
+        # a vessel icon heading out of the region, with the vector it takes
+        ship = next((aid for aid in self.stage.bank.assets
+                     if aid.startswith("unit_") and "ship" in aid and "container" in aid), None)
+        ex, ey = x + (s + 40) * u, y
+        d.line((x, y, ex, ey), fill=gold, width=8)
+        d.polygon([(ex + 14, ey), (ex - 8, ey - 12), (ex - 8, ey + 12)], fill=gold)
+        if ship:
+            # Painted on the asset layer only: typography stays above it (R-Z-1), and an
+            # occlusion box here dropped the place name it sits next to (G-LBL-DWELL).
+            self.stage.bank.paste(ctx["asset_ov"], ship, x, y - 10.0, canvas_px=s * 2.6,
+                                  alpha=min(1.0, u))
+    elif kind in ("seize", "strike"):
+        r = (s * 0.55) * u
+        d.ellipse((x - r, y - r, x + r, y + r), outline=red, width=5)
+        d.line((x - r * 1.35, y, x - r * 0.7, y), fill=red, width=4)
+        d.line((x + r * 0.7, y, x + r * 1.35, y), fill=red, width=4)
+        d.line((x, y - r * 1.35, x, y - r * 0.7), fill=red, width=4)
+        d.line((x, y + r * 0.7, x, y + r * 1.35), fill=red, width=4)
+    else:  # focus
+        r = 12 + 7 * math.sin(float(ctx["t"]) * 7.0)
+        d.ellipse((x - r, y - r, x + r, y + r), outline=gold, width=4)
+    return ctx
+
+
+NARR_OPS = {"number": narr_number, "compare": narr_compare, "duration": narr_duration,
+            "sticker": narr_sticker, "marker": narr_marker}
+
+
+def _narr_draw(self, ctx) -> None:
+    """Draw this beat's selected narration visuals (request §9)."""
+    for op in (self.narr_ops.get(str(ctx["bid"])) or []):
+        if float(ctx["t"]) < float(op.get("t0", 0.0)) - 1e-6:
+            continue
+        fn = NARR_OPS.get(str(op.get("op")))
+        if fn is not None:
+            fn(self, ctx, op)
+
+
 OPS = {"dot": op_dot, "ring": op_ring, "label": op_label, "number": op_number, "measure": op_measure,
        "route": op_route, "ship": op_ship, "strikes": op_strikes, "unit": op_unit, "fx": op_fx,
        "wash": op_wash}
@@ -2000,6 +2273,8 @@ def qc_report(renderer: EpisodeRenderer, out_stem: Path, audio: Path, total: flo
         {"traces": renderer.stage.labels.traces}, indent=1))
     (out_stem.parent / f"{out_stem.name}.motion_traces.json").write_text(json.dumps(
         {"motion": renderer.stage.motion_traces}, indent=1))
+    (out_stem.parent / f"{out_stem.name}.narr_visual.json").write_text(json.dumps(
+        renderer.narr_doc or {}, ensure_ascii=False, indent=1))
     (out_stem.parent / f"{out_stem.name}.text_paint.json").write_text(json.dumps(
         {"paint": renderer.text_paint, "pixels": renderer.text_pixel_checks,
          "route_strokes": renderer.route_strokes[:400]}, indent=0))
@@ -2020,6 +2295,10 @@ def qc_report(renderer: EpisodeRenderer, out_stem: Path, audio: Path, total: flo
     label_traces = list(renderer.stage.labels.traces)
     region_frames = list(renderer.region_frames)
     ident_ops = renderer.ident_zoom.sidecar()["ops"]
+    # The same applies to motion: the bot-request gates draw extra frames, which step the
+    # travellers again at times out of order. G-SHIP-MONO and G-ASSET-BEAT must judge the
+    # timeline the episode actually walked, not the QC's own re-sampling.
+    renderer.motion_snapshot = list(renderer.stage.motion_traces)
 
     bot = BQ.BotRequestQC(renderer, frame_fn=renderer.frame).run()
     (out_stem.parent / f"{out_stem.name}.bot_qc.json").write_text(json.dumps(bot, indent=1))
@@ -2127,19 +2406,53 @@ def spec_for_qc(renderer: EpisodeRenderer, labels_by_beat: dict[str, list[dict]]
 QC_GATE_STEP_S = 0.2
 
 
-def _new_renderer(spec_path: Path, plates_dir: Path, work_dir: Path) -> EpisodeRenderer:
-    """A fresh renderer for one pass (plan, stage, water graph, plates)."""
+def _plan_and_stage(spec_path: Path, plates_dir: Path, work_dir: Path):
+    """The one place a renderer's camera plan and live-mover framing are built.
+
+    Two passes, both deterministic: the first plan is the spec's own camera (no movers), the
+    second unions each beat's live mover into its framing boxes (request §7.2-1(i)). The ident
+    overlay is applied last, exactly as before.
+
+    Narration -> visual selection runs before the plan because it re-times a spoken number's
+    reveal to the word that says it (R-NARR-VIS-2); a number reveal is a camera read hold, so
+    the scene spec the planner consumes must already carry the word-timed value.
+    """
     spec = load_spec(spec_path)
     timing = load_timing(spec, work_dir)
     presets = json.loads((HERE / "geoglobetales_presets.json").read_text())
     scene = staging_spec(spec, timing)
     tokens = SS.load()
+    narr = NV.plan(spec, scene, timing, tokens)
+    NV.apply_retime(spec, narr)
+    if narr.get("retime"):
+        scene = staging_spec(spec, timing)
     plan = CP.build_event_camera_plan(scene, presets)
+    movers = MV.plan(spec, scene, timing)
+    plan = CP.build_event_camera_plan(scene, presets, movers=MV.camera_movers(movers))
     iz = MOD.IdentZoom(tokens)
     iz.opportunities(scene)
     plan = iz.overlay(plan, scene)
+    return spec, timing, presets, scene, tokens, plan, iz, movers, narr
+
+
+def _narr_kwargs(spec: dict, narr: dict) -> dict:
+    """Renderer arguments for the selected visuals: ops per beat and the ops they absorb."""
+    beats = {str(b.get("id")): b for b in spec.get("beats") or []}
+    suppress: dict[str, list] = {}
+    for bid, idxs in (narr.get("suppress") or {}).items():
+        ops = (beats.get(bid) or {}).get("ops") or []
+        suppress[bid] = [ops[i] for i in idxs if 0 <= i < len(ops)]
+    return {"narr_ops": narr.get("by_beat") or {}, "narr_suppress": suppress, "narr_doc": narr}
+
+
+def _new_renderer(spec_path: Path, plates_dir: Path, work_dir: Path) -> EpisodeRenderer:
+    """A fresh renderer for one pass (plan, stage, water graph, plates)."""
+    spec, timing, _presets, scene, tokens, plan, iz, movers, narr = _plan_and_stage(
+        spec_path, Path(plates_dir), work_dir)
     stage = Stage(spec, scene, tokens, SEL.load(), Path(spec_path))
-    return EpisodeRenderer(spec, scene, timing, plan, Path(plates_dir), work_dir, stage, iz)
+    return EpisodeRenderer(spec, scene, timing, plan, Path(plates_dir), work_dir, stage, iz,
+                           mover_anchors=MV.anchors_by_beat(movers),
+                           **_narr_kwargs(spec, narr))
 
 
 def gate_replay(renderer: EpisodeRenderer, step_s: float = QC_GATE_STEP_S, log=print) -> int:
@@ -2208,20 +2521,29 @@ def render(spec_path: Path, out_mp4: Path, plates_dir: Path, work_dir: Path,
 
     timing = load_timing(spec, work_dir)
     total = float(timing["beat_ends"][-1])
-    presets = json.loads((HERE / "geoglobetales_presets.json").read_text())
+    preouts = json.loads((HERE / "geoglobetales_presets.json").read_text())
     scene = staging_spec(spec, timing)
     tokens = SS.load()
-    plan = CP.build_event_camera_plan(scene, presets)
+    narr = NV.plan(spec, scene, timing, tokens)
+    NV.apply_retime(spec, narr)
+    if narr.get("retime"):
+        scene = staging_spec(spec, timing)
+    plan = CP.build_event_camera_plan(scene, preouts)
+    movers = MV.plan(spec, scene, timing)
+    plan = CP.build_event_camera_plan(scene, preouts, movers=MV.camera_movers(movers))
     iz = MOD.IdentZoom(tokens)
     iz.opportunities(scene)
     plan = iz.overlay(plan, scene)
+    presets = preouts
     cam_qc = CP.validate_plan(plan, scene, presets)
     m = cam_qc["metrics"]
     log(f"[2/6] camera passed={cam_qc['passed']} static={m['static_ratio']} zoom_p90={m['zoom_pct_s_p90']} "
         f"glide={m['longest_glide_s']} holds={m['holds_s']} viol={cam_qc['violations']}")
     sel_table = SEL.load()
     stage = Stage(spec, scene, tokens, sel_table, Path(spec_path))
-    renderer = EpisodeRenderer(spec, scene, timing, plan, Path(plates_dir), work_dir, stage, iz)
+    renderer = EpisodeRenderer(spec, scene, timing, plan, Path(plates_dir), work_dir, stage, iz,
+                               mover_anchors=MV.anchors_by_beat(movers),
+                               **_narr_kwargs(spec, narr))
     log(f"[3/6] plates {[p['name'] for p in renderer.stack.plates]} borders from {renderer.plate_js.name}")
 
     (stem.parent / f"{stem.name}.narration_meta.json").write_text(json.dumps({

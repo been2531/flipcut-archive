@@ -273,12 +273,29 @@ class EventCameraPlan:
         return (merc_x_to_lon(mx), merc_y_to_lat(my), span_mx * 360.0, seg.kind)
 
 
-def build_event_camera_plan(scene_spec: dict[str, Any], presets: dict[str, Any]) -> EventCameraPlan:
+def _with_mover(bbox: list[float], mover: list[float] | None) -> list[float]:
+    """Union a framing box with the live mover's own position (request §7.2-1(i)).
+
+    The mover is the hull a beat draws on a route (``mover_plan``). Framing it is what keeps the
+    actor the sentence is about inside the shot; the hull's lane then brakes at the frame edge
+    instead of being dragged back or lost off-screen. Only the mover's own position is added, so
+    a route that wanders far from the subject cannot widen the shot.
+    """
+    if mover is None:
+        return list(bbox)
+    x, y = float(mover[0]), float(mover[1])
+    return [min(float(bbox[0]), x), min(float(bbox[1]), y),
+            max(float(bbox[2]), x), max(float(bbox[3]), y)]
+
+
+def build_event_camera_plan(scene_spec: dict[str, Any], presets: dict[str, Any],
+                            movers: dict[str, list[float]] | None = None) -> EventCameraPlan:
     cam_pol = presets.get("camera_policy", {})
     easing_k = float((cam_pol.get("easing_curve_shape") or {}).get("k", 0.75))
     bounds = cam_pol.get("qc_bounds", {})
     hold_min = float(bounds.get("hold_min_s", 0.5))
     hold_max = float(bounds.get("hold_max_s", 2.5))
+    movers = movers or {}
 
     beats = scene_spec["beats"]
     total_dur = max(float(b["t_end"]) for b in beats)
@@ -293,6 +310,7 @@ def build_event_camera_plan(scene_spec: dict[str, Any], presets: dict[str, Any])
     for b in beats:
         t0 = float(b["t_start"])
         t1 = float(b["t_end"])
+        mover = movers.get(str(b.get("beat_id")))
         events = b.get("events", [])
         # Sort events chronologically
         events = sorted(events, key=lambda e: float(e["t"] if "t" in e else (e["t0"] if "t0" in e else e.get("t_appear", t0))))
@@ -305,7 +323,7 @@ def build_event_camera_plan(scene_spec: dict[str, Any], presets: dict[str, Any])
                 t_ev = max(cursor_t, float(ev.get("t", cursor_t)))
                 t_arr = min(t1, float(ev.get("t_arrive", t_ev + 0.9)))
                 target_state = bbox_to_cam_state(
-                    ev["bbox"],
+                    _with_mover(ev["bbox"], mover),
                     pad_frac=float(ev.get("pad_frac", 0.35)),
                     min_span_mx=float(ev.get("min_span_deg", 5.0)) / 360.0,
                 )
@@ -348,7 +366,7 @@ def build_event_camera_plan(scene_spec: dict[str, Any], presets: dict[str, Any])
                 t_hold_end = min(t1, t_app + hold_s)
                 if ev.get("bbox"):
                     target_state = bbox_to_cam_state(
-                        ev["bbox"],
+                        _with_mover(ev["bbox"], mover),
                         pad_frac=float(ev.get("pad_frac", 0.35)),
                         min_span_mx=float(ev.get("min_span_deg", 6.0)) / 360.0,
                     )

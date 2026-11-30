@@ -296,10 +296,16 @@ class BotRequestQC:
         clamp used to pull that index backwards when the camera zoomed in (b04_houthis: 10.1 ->
         4.6, ~2,280 km) and snap it forward 0.2 s later (2.92 -> 7.15). Both are impossible for a
         ship, so the invariant is 0 backwards / 0 unexplained jumps - not a learned threshold.
-        A re-seat is allowed only inside a camera cut window, where the viewer sees the map jump.
+        A re-seat is allowed only inside a camera cut window, where the viewer sees the map jump,
+        or on a hull that was *not painted in the previous sample*: an invisible re-seat puts the
+        beat's actor back into a framing that was computed to contain it (request §7.2-1(i)), and
+        nobody can see a jump on a hull that was not on screen.
         """
         stage = getattr(self.r, "stage", None)
-        rows = list(getattr(stage, "motion_traces", []) or []) if stage else []
+        # The canonical replay's traces, not the ones the gates themselves append while
+        # sampling extra frames out of order (see qc_report's motion_snapshot).
+        rows = list(getattr(self.r, "motion_snapshot", None)
+                    or (getattr(stage, "motion_traces", []) if stage else []) or [])
         by_id: dict[str, list[dict]] = {}
         for r in rows:
             if "s" in r:
@@ -314,6 +320,9 @@ class BotRequestQC:
                     continue
                 checked += 1
                 if plan is not None and hasattr(plan, "in_cut") and plan.in_cut(float(b["t"])):
+                    continue
+                if not bool(a.get("visible", True)):
+                    # Not painted last sample: the re-seat is invisible to the viewer.
                     continue
                 ds = float(b["s"]) - float(a["s"])
                 if ds < -1e-6:
@@ -990,7 +999,8 @@ class BotRequestQC:
         recs = list(getattr(self.r.asset, "records", []) or [])
         marks = list(getattr(self.r, "attack_mark_frames", []) or [])
         stage = getattr(self.r, "stage", None)
-        traces_all = list(getattr(stage, "motion_traces", []) or []) if stage else []
+        traces_all = list(getattr(self.r, "motion_snapshot", None)
+                          or (getattr(stage, "motion_traces", []) if stage else []) or [])
         if not beats or len(starts) != len(beats):
             self.res["G-ASSET-BEAT"] = _gate("SKIP", {"beats": len(beats)}, "no beat timing", 0)
             return
