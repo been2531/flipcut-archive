@@ -28,6 +28,17 @@ import six_domain as SD
 
 HERE = Path(__file__).resolve().parents[1]
 SIX_NEW = ["YYW8gmXmQyE", "_NwUL3-o-I8", "WrGEtN6Szm0", "mzgh3y1UpKE", "dVH_1ke1D1g", "8fhTMC5ORcI"]
+# The four ids that always carried pixel evidence, and the six the runner had to fetch. These
+# are the rule being tested, so they are written here: once inputs/coggnize_measured_extra.json
+# lands, the committed data has no metadata-only id left and a test read off it would assert
+# nothing (or fail) depending on which data commit is checked out.
+BASE_MEASURED = ("OwwIxhPXheI", "sBbMTPhw91U", "LCHCTQCA7YY", "DB7JrTfqbpE")
+PRE_MERGE_CATALOG = list(BASE_MEASURED) + SIX_NEW
+# learned_coverage.json as it stood with only the four baseline ids audited: no id folded in yet,
+# their pooled Coggnize transition counts, and the 4-video red-fill share (3 of 4 = 0.75).
+COGGNIZE_BASELINE = {"n_cog_audited": len(BASE_MEASURED), "red_fill_video_share_cog": 0.75,
+                     "transitions_coggnize": {"whip_pan": 9, "flash": 4, "hold_or_glide": 12,
+                                              "cut": 20}}
 
 
 def _args(**kw) -> SimpleNamespace:
@@ -40,12 +51,30 @@ def _args(**kw) -> SimpleNamespace:
     return SimpleNamespace(**base)
 
 
-def test_targets_are_the_metadata_only_ids(tmp_path):
-    t = RB.select_targets(_args())
+def _metadata_only_base(monkeypatch) -> None:
+    """Put the runner back on the day the six ids were still metadata-only."""
+    monkeypatch.setattr(RB, "catalog_ids", lambda: list(PRE_MERGE_CATALOG))
+    monkeypatch.setattr(RB, "_measured_ids", lambda: set(BASE_MEASURED))
+    monkeypatch.setattr(RB, "_search_mp4_dirs", lambda: [])
+
+
+def _pre_merge_coverage() -> dict:
+    """The committed coverage doc with the six-id merge not folded in yet."""
+    base = json.loads((HERE / "learned_coverage.json").read_text())
+    base.pop("coggnize_measured", None)
+    base["n_cog_audited"] = COGGNIZE_BASELINE["n_cog_audited"]
+    base["region"]["red_fill_video_share_cog"] = COGGNIZE_BASELINE["red_fill_video_share_cog"]
+    base["transitions"]["coggnize"] = dict(COGGNIZE_BASELINE["transitions_coggnize"])
+    return base
+
+
+def test_targets_are_the_metadata_only_ids(tmp_path, monkeypatch):
+    _metadata_only_base(monkeypatch)
+    t = RB.select_targets(_args(audit_dir=str(tmp_path)))
     todo = [r["id"] for r in t["todo"]]
     for vid in SIX_NEW:
         assert vid in todo, f"{vid} must be fetched: it has no pixel evidence yet"
-    assert not set(todo) & {"OwwIxhPXheI", "sBbMTPhw91U", "LCHCTQCA7YY", "DB7JrTfqbpE"}
+    assert not set(todo) & set(BASE_MEASURED), "an id with pixel evidence is never re-fetched"
     # an id whose per-video record already exists is skipped, not re-downloaded. Built here
     # instead of read off whatever a previous run left behind, so a clean clone tests the rule.
     (tmp_path / "per_video").mkdir()
@@ -55,10 +84,12 @@ def test_targets_are_the_metadata_only_ids(tmp_path):
     assert SIX_NEW[0] not in [r["id"] for r in again["todo"]]
 
 
-def test_dry_run_plans_every_stage_and_writes_nothing(capsys):
+def test_dry_run_plans_every_stage_and_writes_nothing(capsys, tmp_path, monkeypatch):
+    _metadata_only_base(monkeypatch)
     out_dir = HERE / "bot_learning_out"
     before = sorted(p.name for p in out_dir.glob("*")) if out_dir.exists() else []
-    rc = RB.main(["--dry-run"])
+    rc = RB.main(["--dry-run", "--audit-dir", str(tmp_path / "audit"),
+                  "--mp4-dir", str(tmp_path / "mp4")])
     out = capsys.readouterr().out
     assert rc == 0
     assert "DRY-RUN OK" in out
@@ -99,7 +130,7 @@ def _fake_row(vid: str, transitions=None, red_fill=0.5) -> dict:
 
 
 def test_merge_is_idempotent_and_keeps_ggt_stats():
-    base = json.loads((HERE / "learned_coverage.json").read_text())
+    base = _pre_merge_coverage()
     rows = [_fake_row("YYW8gmXmQyE"), _fake_row("_NwUL3-o-I8", red_fill=0.0)]
     once, rep1 = SD.merge_learned_coverage(base, rows)
     twice, rep2 = SD.merge_learned_coverage(once, rows)
@@ -120,7 +151,7 @@ def test_merge_is_idempotent_and_keeps_ggt_stats():
 
 
 def test_zero_red_fill_video_does_not_raise_the_cog_share():
-    base = json.loads((HERE / "learned_coverage.json").read_text())
+    base = _pre_merge_coverage()
     before = float(base["region"]["red_fill_video_share_cog"])
     merged, _ = SD.merge_learned_coverage(base, [_fake_row("mzgh3y1UpKE", red_fill=0.0)])
     assert float(merged["region"]["red_fill_video_share_cog"]) <= before

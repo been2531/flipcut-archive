@@ -31,11 +31,10 @@ def test_the_table_loads_and_promises_what_it_claims():
     assert cov["ggt_audited"] == 57 and cov["cog_catalog"] == 10
     rules = GS.rules(t)
     assert len(rules) >= 60
-    # Every rule points at an evidence file that is committed. The one exception is the
-    # Coggnize catalogue: it is the bot branch's measured artifact (build_coggnize_catalog.py
-    # lives on feat/grammar-ssot-bot), so this branch carries no copy of it. Keep the exception
-    # explicit and exact - a new missing evidence file must fail this test.
-    external = {"coggnize_catalog.json"}
+    # Every rule points at an evidence file that is committed. The Coggnize catalogue used to be
+    # the one exception while it lived only on the bot branch; once that branch is merged it ships
+    # here too, so nothing may be missing. A new missing evidence file must still fail this test.
+    external: set[str] = set()
     missing = {r["evidence"]["file"] for r in rules.values()
                if not (PKG / r["evidence"]["file"]).exists()}
     assert missing == external, f"evidence files missing: {sorted(missing - external)}"
