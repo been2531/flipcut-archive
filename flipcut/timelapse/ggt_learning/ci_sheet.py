@@ -2,7 +2,9 @@
 """One comparison sheet for the Actions run: a column per episode, QC status header, three representative frames.
 
 env: OUT_DIR, EPISODES (space separated). Writes OUT_DIR/ci_sheet.jpg. Needs ffmpeg/ffprobe on PATH and Pillow.
-Always writes a sheet (a missing render shows as a FAIL column) and exits 0.
+Always writes a sheet and exits 0: a missing render shows as a FAIL column with "no frame" cells,
+OUT_DIR is created when missing (the publish job runs on its own runner, so a failed render left no
+ci_out at all), and if drawing fails the step writes an error sheet instead of crashing.
 """
 from __future__ import annotations
 
@@ -10,6 +12,8 @@ import io
 import os
 import subprocess
 import sys
+import tempfile
+from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
@@ -51,37 +55,84 @@ def frame(path, t):
         return None
 
 
+def _ensure_dir(path: str) -> str:
+    """Create the sheet's directory (and any parents) before anything is written there.
+
+    The publish job runs on its own runner, so ``ci_out`` only exists when the render job's
+    upload step put it there. A failed render therefore left no directory at all and
+    ``sheet.save()`` raised ``FileNotFoundError`` - the CI failure this guard removes.
+    """
+    d = os.path.dirname(os.path.abspath(path))
+    os.makedirs(d, exist_ok=True)
+    return d
+
+
+def _save(sheet: "Image.Image", path: str) -> str:
+    """Save the sheet, creating its directory first; never lose the sheet to a write error."""
+    _ensure_dir(path)
+    try:
+        sheet.save(path, quality=85)
+        return path
+    except Exception as e:  # a read-only / full runner must still leave a readable sheet
+        fallback = str(Path(tempfile.gettempdir()) / Path(path).name)
+        sheet.save(fallback, quality=85)
+        print(f"WARN sheet not written to {path} ({type(e).__name__}: {e}); wrote {fallback}",
+              file=sys.stderr)
+        return fallback
+
+
+def error_sheet(path: str, eps: list[str], err: BaseException) -> str:
+    """A readable sheet for the case the sheet itself failed: the reason, on the red header."""
+    W = max(360, len(eps or ["(none)"]) * (FW + 8) + 8)
+    im = Image.new("RGB", (W, 200), (18, 18, 22))
+    d = ImageDraw.Draw(im)
+    f = ImageFont.load_default()
+    d.rectangle([0, 0, W, 64], fill=COL["FAIL"])
+    d.text((10, 10), "CI SHEET FAILED", font=f, fill=(255, 255, 255))
+    d.text((10, 80), f"{type(err).__name__}: {err}"[:160], font=f, fill=(240, 240, 240))
+    d.text((10, 104), "episodes: " + " ".join(eps or ["(none)"]), font=f, fill=(220, 220, 220))
+    d.text((10, 128), "the render did not produce this run's frames; see the render job log",
+           font=f, fill=(200, 200, 200))
+    return _save(im, path)
+
+
 def main() -> int:
-    out, eps = os.environ["OUT_DIR"], os.environ["EPISODES"].split()
-    hf, sf = font(20), font(11)
-    head_h = 96
-    W = len(eps) * (FW + 8) + 8
-    H = head_h + len(FRACS) * (FH + 6) + 8
-    sheet = Image.new("RGB", (W, H), (18, 18, 22))
-    d = ImageDraw.Draw(sheet)
-    for i, e in enumerate(eps):
-        x = 8 + i * (FW + 8)
-        v = C.verdict(out, e)
-        mp4 = f"{out}/{e}.mp4"
-        dur = duration(mp4) if os.path.isfile(mp4) else None
-        d.rectangle([x, 4, x + FW, head_h - 4], fill=COL[v["status"]])
-        d.text((x + 8, 8), e, font=hf, fill=(255, 255, 255))
-        d.text((x + 8, 34), f"{v['status']} {round(dur) if dur else '-'}s  motion {v['motion']}  audio {v['audio']}",
-               font=sf, fill=(255, 255, 255))
-        d.text((x + 8, 54), (", ".join(v["fails"]) or "no failing gate")[:46], font=sf, fill=(255, 255, 255))
-        d.text((x + 8, 72), (", ".join(v["fails"])[46:92]), font=sf, fill=(255, 255, 255))
-        for j, fr in enumerate(FRACS):
-            y = head_h + j * (FH + 6)
-            im = frame(mp4, dur * fr) if dur else None
-            if im is None:
-                d.rectangle([x, y, x + FW, y + FH], fill=(60, 60, 66))
-                d.text((x + 8, y + 8), "no frame", font=sf, fill=(220, 220, 220))
-            else:
-                sheet.paste(im, (x, y))
-                d.text((x + 6, y + 4), f"t={dur * fr:.1f}s", font=sf, fill=(255, 255, 255))
-    path = f"{out}/ci_sheet.jpg"
-    sheet.save(path, quality=85)
-    print("sheet", path, sheet.size)
+    out = os.environ.get("OUT_DIR") or "ci_out"
+    eps = (os.environ.get("EPISODES") or "").split()
+    path = os.path.join(out, "ci_sheet.jpg")
+    try:
+        _ensure_dir(path)
+        hf, sf = font(20), font(11)
+        head_h = 96
+        W = max(1, len(eps)) * (FW + 8) + 8
+        H = head_h + len(FRACS) * (FH + 6) + 8
+        sheet = Image.new("RGB", (W, H), (18, 18, 22))
+        d = ImageDraw.Draw(sheet)
+        for i, e in enumerate(eps):
+            x = 8 + i * (FW + 8)
+            v = C.verdict(out, e)
+            mp4 = f"{out}/{e}.mp4"
+            dur = duration(mp4) if os.path.isfile(mp4) else None
+            d.rectangle([x, 4, x + FW, head_h - 4], fill=COL[v["status"]])
+            d.text((x + 8, 8), e, font=hf, fill=(255, 255, 255))
+            d.text((x + 8, 34), f"{v['status']} {round(dur) if dur else '-'}s  motion {v['motion']}  audio {v['audio']}",
+                   font=sf, fill=(255, 255, 255))
+            d.text((x + 8, 54), (", ".join(v["fails"]) or "no failing gate")[:46], font=sf, fill=(255, 255, 255))
+            d.text((x + 8, 72), (", ".join(v["fails"])[46:92]), font=sf, fill=(255, 255, 255))
+            for j, fr in enumerate(FRACS):
+                y = head_h + j * (FH + 6)
+                im = frame(mp4, dur * fr) if dur else None
+                if im is None:
+                    d.rectangle([x, y, x + FW, y + FH], fill=(60, 60, 66))
+                    d.text((x + 8, y + 8), "no frame", font=sf, fill=(220, 220, 220))
+                else:
+                    sheet.paste(im, (x, y))
+                    d.text((x + 6, y + 4), f"t={dur * fr:.1f}s", font=sf, fill=(255, 255, 255))
+        path = _save(sheet, path)
+        print("sheet", path, sheet.size)
+    except Exception as e:  # the step promises a sheet and exit 0, even when it cannot draw one
+        fallback = error_sheet(path, eps, e)
+        print("sheet", fallback, "error fallback:", type(e).__name__, e, file=sys.stderr)
     return 0
 
 

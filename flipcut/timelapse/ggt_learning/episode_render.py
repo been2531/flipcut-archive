@@ -740,7 +740,10 @@ class EpisodeRenderer:
         self._poly_cache: dict[str, tuple] = {}
         self.level_frames: list[dict] = []
         # Flag branch (ggt_flag_rules): the decision per (beat, country) and the frames that
-        # actually painted a fill, so a sheet or a QC can read what the rule chose.
+        # actually painted a fill, so a sheet or a QC can read what the rule chose. The genre
+        # gate is recorded too: it is the fact that decides whether this playlist may draw any
+        # flag at all (modern_geo: no), and the QC reads it back.
+        self.flag_genre: dict = FRG.genre_gate(self.spec.get("playlist"))
         self.flag_decisions: dict[str, dict] = {}
         self.flag_frames: list[dict] = []
         self.tone_opts = dict(render_opts)
@@ -868,7 +871,14 @@ class EpisodeRenderer:
         변경되면서 보기에 너무 안 좋을 것 같다"). The mode is therefore decided once, from the
         country's *smallest* on-screen appearance (its most zoomed-out frame), and that one
         decision is what every beat draws.
+
+        The playlist's own measured flag usage comes first (``ggt_flag_rules.genre_gate``): a
+        modern_geo episode names its countries and gets ``mode='none'`` here even when a spec
+        op still carries ``flag:`` - the reference corpus for that playlist was measured as
+        "omit entirely", so a flag op in a modern_geo YAML is a spec bug the render refuses
+        instead of painting (a spec must not be able to override a measured grammar).
         """
+        playlist = self.spec.get("playlist")
         want: dict[str, list[dict]] = {}
         remote: dict[str, bool] = {}
         subject: dict[str, bool] = {}
@@ -896,15 +906,12 @@ class EpisodeRenderer:
                 # wide opening: the min-area rule keeps a zoom from swapping a card for a fill,
                 # but a subject country the narrator is about must not become a badge because
                 # the establishing shot makes it small for one second (user: 지부티 같은 초소형만
-                # 카드, 주역 국가는 국기 채움).
+                # 카드, 주역 국가는 국기 채움). Inside a playlist that uses flags - see the gate.
                 subject[str(country)] = bool(subject.get(str(country)) or op.get("subject"))
         self.flag_modes: dict[str, dict] = {}
         for k, v in want.items():
-            dec = FRG.decide_episode(v, remote=remote.get(k, False))
-            if subject.get(k) and not remote.get(k):
-                dec = dict(dec, mode="territory_flag_fill", reason="episode_subject_country",
-                           rule_area_min_px2=None)
-            self.flag_modes[k] = dec
+            self.flag_modes[k] = FRG.decide_episode(
+                v, remote=remote.get(k, False), playlist=playlist, subject=subject.get(k, False))
 
     def _plate_image(self, t: float, with_tilt: bool = False) -> np.ndarray:
         """The map under everything (BGR): terrain, grade, borders, night ink, country fills.
@@ -994,9 +1001,13 @@ class EpisodeRenderer:
                     key = f"{bid}:{name}"
                     # One form per country for the whole episode (ggt_flag_rules.decide_episode):
                     # the pinned mode was decided from this country's most zoomed-out frame, so
-                    # a zoom can never swap a territory fill for a card mid-shot.
+                    # a zoom can never swap a territory fill for a card mid-shot. The pin already
+                    # carries the playlist's genre gate, so a modern_geo episode lands here with
+                    # mode='none' (genre_omits_flags) and paints no flag.
                     dec = self.flag_modes.get(str(name)) or {"t": round(float(t), 3),
-                                                             **FRG.decide(meas, remote=bool(op.get("remote")))}
+                                                             **FRG.decide(
+                                                                 meas, remote=bool(op.get("remote")),
+                                                                 playlist=self.spec.get("playlist"))}
                     self.flag_decisions.setdefault(key, {"t": round(float(t), 3), **dec,
                                                         "here": meas})
                     if str(op.get("mode") or "auto") == "auto" and \
@@ -1306,6 +1317,15 @@ class EpisodeRenderer:
         in, clamped the index backwards (request §7.1-b). It is a length of *this* hull, not a
         frame constant. The bounds only limit where the hull may enter and brake; they never
         move a hull that is already further along (see ``_draw_ship``).
+
+        **Provenance: derived, not measured.** The reference corpus's own hull-entry margin is
+        unmeasured (request §7.2-1 `[unmeasured]`: the yellow blob's screen motion cannot be
+        separated from zoom/tilt), so the request asked for a hull-proportional *derived* value
+        instead of an invented threshold. The derivation (a hull whose centre sits closer than
+        half its own screen length to the frame edge is cut, so it no longer reads as a hull),
+        the before/after numbers and the plan to replace this with a measured table
+        (``learned_vessel_water.json`` p50/p95) are recorded in
+        ``flipcut/research/pr25_p0_implementation_2026-11-30.md`` §1.1.
         """
         last = float(max(0, int(n) - 1))
         if not dense:
@@ -2076,12 +2096,19 @@ def _draw_ship(self, ctx, asset_id: str, rt: dict, n: int, route_name: str = "",
             # same licence a camera cut gives (G-SHIP-MONO), applied to the frames where the
             # hull was hidden. From here the lane brakes it at the frame edge, so it stays in
             # shot instead of being dragged back (the old clamp) or lost (P0's hide-only rule).
+            #
+            # Allowed conditions, all three together (basis: pr25_p0_implementation_2026-11-30
+            # §1.1) - (a) only a hull that was NOT visible in the previous frame (the viewer
+            # cannot see this jump), (b) only onto the anchor the beat's own framing was built
+            # around, and (c) never outside the lane: the index may only move forward in view.
             self.stage.traveler.s[asset_id] = float(idx_a)
             s_now = float(idx_a)
     if lane_lo >= 0 and self.plan.in_cut(ctx["t"]) and not (lane_lo - 1e-6 <= s_now <= lane_hi + 1e-6):
         # G-SHIP-MONO: the index may be re-seated on the visible lane only at a camera cut,
         # where the viewer sees a hard jump anyway. Outside a cut the hull keeps its progress
         # and simply leaves the shot; the old clamp pulled it backwards (2,280 km in b04).
+        # G-SHIP-MONO is a physical invariant (backward distance allowed = 0), not a learned
+        # threshold; the cut is the only licence to jump (request §7.2-1(b)(ii), §7.3).
         self.stage.traveler.s[asset_id] = min(max(s_now, lane_lo), lane_hi)
     # Forward limit: brake into the lane's far end while the hull is still approaching it.
     # Once it is past that end (the camera zoomed in and the lane shrank behind it) the hull
@@ -2606,9 +2633,13 @@ def op_micro_flag(self, ctx, op):
         if dec is None:
             polys = self.country_polys(str(country))
             dec = ({"t": round(float(ctx["t"]), 3),
-                    **FRG.decide(FRG.measure(GL.project(polys, lambda p: ctx["scr"](p))))}
+                    **FRG.decide(FRG.measure(GL.project(polys, lambda p: ctx["scr"](p))),
+                                 playlist=self.spec.get("playlist"))}
                    if polys else None)
         if dec and dec.get("mode") == "territory_flag_fill":
+            return ctx
+        if dec and dec.get("mode") == "none":
+            # The playlist's corpus draws no flag (modern_geo): name the place, draw no badge.
             return ctx
     if op.get("at") is not None:
         x, y = ctx["scr"](_point(self.spec, op["at"]))
@@ -3206,14 +3237,20 @@ def _ggt_records(renderer: EpisodeRenderer) -> dict:
     for country, dec in (renderer.flag_modes or {}).items():
         badge = str(dec.get("mode")) == "floating_flag_card"
         # A badge record carries the GGT grammar label; a fill is the country's own flag, which
-        # the corpus only allows as a flat overlay (no extrusion, no tack).
-        modes.append({"country": country, "mode": dec.get("mode"),
-                      "grammar_ok": bool(dec.get("mode") in ("territory_flag_fill", "floating_flag_card")
-                                         and not dec.get("extruded") and not dec.get("tilt_deg")),
-                      "badge": badge})
+        # the corpus only allows as a flat overlay (no extrusion, no tack). A genre that the
+        # corpus measured WITHOUT flags (modern_geo) is on grammar when nothing is drawn:
+        # mode='none' + a genre reason is the compliant record, not a missing one.
+        ok = bool(dec.get("mode") in ("territory_flag_fill", "floating_flag_card")
+                  and not dec.get("extruded") and not dec.get("tilt_deg"))
+        if str(dec.get("mode")) == "none":
+            ok = str(dec.get("reason") or "") in ("genre_omits_flags",
+                                                  "genre_unmeasured_omits_flags")
+        modes.append({"country": country, "mode": dec.get("mode"), "reason": dec.get("reason"),
+                      "grammar_ok": ok, "badge": badge})
     return {"pins": list(renderer.pin_records), "rings": list(renderer.ring_records),
             "zones": list(renderer.zone_frames), "focus": list(renderer.focus_records),
             "tags": list(renderer.tag_records), "flag_modes": modes,
+            "flag_genre": dict(getattr(renderer, "flag_genre", None) or {}),
             "pin_band": {"w": size[0], "h": size[1]},
             "tag_band_s": tags_cfg.get("hold_bounds_s") or [1.0, 1.5]}
 

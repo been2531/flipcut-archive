@@ -559,6 +559,17 @@ def check_ggt_callout(table: dict, subject: dict) -> dict:
         ok = bool(m.get("grammar_ok"))
         _add("flag_callout", ok, [m.get("country"), m.get("mode")],
              "flat badge + dark name plate (no 3D tack)")
+    # The playlist's own measured flag usage: a genre the corpus measured without flags
+    # (modern_geo -> "omit entirely") must show no flag form at all; a flag that reached the
+    # frame there is a grammar failure even if the size rule would have allowed it.
+    fg = g.get("flag_genre") or {}
+    if str(fg.get("flags") or "") != "allow" and fg:
+        drawn = [m for m in (g.get("flag_modes") or [])
+                 if str(m.get("mode")) in ("territory_flag_fill", "floating_flag_card")]
+        _add("flag_genre", not drawn,
+             [m.get("country") for m in drawn] or [fg.get("playlist"), "no flag"],
+             [fg.get("playlist"), "flags=omit"],
+             detail=str(fg.get("reason") or ""))
     if not rows:
         return _result("ggt_callout", "SKIP", "episode drew none of the call-out parts",
                        None, None, "ggt_flag_callout_visual.json")

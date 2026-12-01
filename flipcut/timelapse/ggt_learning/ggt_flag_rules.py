@@ -4,6 +4,9 @@
 A place is identified three ways, and which one is used is a *rule*, not a taste of the
 frame's author (``flag_representation_rules.json`` is the single source):
 
+  * a playlist the corpus measured WITHOUT flags (``modern_geo``) gets no flag at all: the
+    country is named on/near its land and may take the ordinary ink fill; the size rule below
+    is not consulted (``genre_gate`` -> ``mode='none'``, ``genre_omits_flags``).
   * ``territory_flag_fill``  - the country polygon is filled with its own flag, blended with
     the plate's relief, ringed with a cream rim and named on the territory. Used when the
     episode is naming the country itself and its smallest on-screen appearance is still big
@@ -51,6 +54,30 @@ def rule() -> dict:
     return json.loads(RULE_PATH.read_text())
 
 
+def genre_gate(playlist: str | None) -> dict:
+    """Does this episode's playlist use flags at all, per the measured corpus?
+
+    The size rule only chooses BETWEEN a territory fill and a badge; it cannot say that a
+    playlist uses no flag at all. That is a separate, measured fact and `flag_representation_
+    rules.json` -> ``genre_gate`` carries it: ``ggt_flag_callout_visual.json`` measured the GGT
+    corpus as ``modern_geo_route`` = "country names sit on or near the land ... No flag, no 3D
+    tack" and ``red_sea_v5_policy.flags`` = "omit entirely", while historical_war uses both a
+    flag-striped country fill and a flag badge + name plate. An episode outside those two
+    playlists is unmeasured, and an unmeasured genre does not get an invented flag.
+    """
+    g = rule().get("genre_gate") or {}
+    pl = str(playlist or "").strip()
+    playlists = g.get("playlists") or {}
+    rec = dict(playlists.get(pl) or g.get("default") or {"flags": "omit",
+                                                       "reason": "genre_unmeasured_omits_flags"})
+    return rec | {"playlist": pl, "matched": pl in playlists}
+
+
+def flags_allowed(playlist: str | None) -> bool:
+    """True only when the playlist's reference corpus is measured to draw flags."""
+    return str(genre_gate(playlist).get("flags")) == "allow"
+
+
 def thresholds() -> tuple[float, float]:
     t = rule()["thresholds"]
     return float(t["area_min_px2"]), float(t["min_side_px"])
@@ -78,25 +105,49 @@ def measure(scr_polys, frame: tuple[int, int] = (W, H)) -> dict:
     return {"area_px2": area, "bbox_px": [bw, bh], "min_side_px": min(bw, bh)}
 
 
-def decide_episode(measures: list[dict], remote: bool = False) -> dict:
+def decide_episode(measures: list[dict], remote: bool = False, playlist: str | None = None,
+                   subject: bool = False) -> dict:
     """Pin one country's mode for the whole episode from its most zoomed-out appearance.
+
+    Two gates, in this order: the playlist's own measured flag usage (``genre_gate``) and then
+    the size rule. A playlist the corpus measured without flags returns ``mode='none'`` whatever
+    the country's size - the episode names the country instead (user, 2026-12-01: modern_geo
+    실측은 "flags: omit entirely").
 
     ``measures`` is every frame the country is the flag subject (its polygons projected by
     that frame's own camera). The episode uses the *smallest* footprint: a country that is
     big in a close-up but 40 px wide in the wide shot would otherwise change from a flag
     fill to a card (or back) as the camera moves, which reads as a glitch (user, 2026-12-01).
+
+    ``subject`` marks the episode's own subject country: inside a flag playlist it is filled
+    even in the wide opening - the min-area rule keeps a zoom from swapping a card for a fill,
+    but the country the narration is about must not become a badge because the establishing
+    shot makes it small for one second.
     """
+    gate = genre_gate(playlist)
+    if str(gate.get("flags")) != "allow":
+        rows = [m for m in measures if m]
+        worst = min(rows, key=lambda m: (int(m.get("area_px2") or 0),
+                                         int(m.get("min_side_px") or 0))) if rows else {}
+        return {"mode": "none", "reason": str(gate.get("reason") or "genre_omits_flags"),
+                "genre": gate.get("playlist"), "genre_matched": gate.get("matched"),
+                "frames": len(rows), "area_px2": int(worst.get("area_px2") or 0),
+                "min_side_px": int(worst.get("min_side_px") or 0),
+                "evidence": gate.get("evidence") or []}
     area_min, side_min = episode_thresholds()
     rows = [m for m in measures if m]
     if not rows:
         return {"mode": "floating_flag_card", "reason": "not_on_screen", "frames": 0,
-                "area_px2": 0, "min_side_px": 0}
+                "area_px2": 0, "min_side_px": 0, "genre": gate.get("playlist")}
     worst = min(rows, key=lambda m: (int(m.get("area_px2") or 0), int(m.get("min_side_px") or 0)))
     area, side = int(worst.get("area_px2") or 0), int(worst.get("min_side_px") or 0)
     rec = {"frames": len(rows), "area_px2": area, "min_side_px": side,
-           "episode_area_min_px2": int(area_min), "episode_min_side_px": int(side_min)}
+           "episode_area_min_px2": int(area_min), "episode_min_side_px": int(side_min),
+           "genre": gate.get("playlist")}
     if remote:
         return rec | {"mode": "floating_flag_card", "reason": "remote_power_out_of_view"}
+    if subject:
+        return rec | {"mode": "territory_flag_fill", "reason": "episode_subject_country"}
     if area < area_min:
         return rec | {"mode": "floating_flag_card", "reason": "micro_territory_area",
                       "failed": f"smallest area {area} < {int(area_min)}"}
@@ -106,12 +157,23 @@ def decide_episode(measures: list[dict], remote: bool = False) -> dict:
     return rec | {"mode": "territory_flag_fill", "reason": "visible_in_every_frame"}
 
 
-def decide(meas: dict, remote: bool = False) -> dict:
+def decide(meas: dict, remote: bool = False, playlist: str | None = None,
+           subject: bool = False) -> dict:
     """Single-frame decision (kept for a one-shot op and the rule's own unit tests)."""
+    gate = genre_gate(playlist)
+    if str(gate.get("flags")) != "allow":
+        return {"mode": "none", "reason": str(gate.get("reason") or "genre_omits_flags"),
+                "genre": gate.get("playlist"), "genre_matched": gate.get("matched"),
+                "area_px2": int((meas or {}).get("area_px2") or 0),
+                "min_side_px": int((meas or {}).get("min_side_px") or 0),
+                "evidence": gate.get("evidence") or []}
     area_min, side_min = thresholds()
     area, side = int(meas.get("area_px2") or 0), int(meas.get("min_side_px") or 0)
     if remote:
         return {"mode": "floating_flag_card", "reason": "remote_power_out_of_view",
+                "area_px2": area, "min_side_px": side}
+    if subject:
+        return {"mode": "territory_flag_fill", "reason": "episode_subject_country",
                 "area_px2": area, "min_side_px": side}
     if area < area_min:
         return {"mode": "floating_flag_card", "reason": "micro_territory_area",

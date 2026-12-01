@@ -32,8 +32,28 @@ MP4 실측으로 **생성**하며 손으로 넣은 키는 재생성에서 지워
 | `floating_flag_card` | **평면 사각 국기 배지 + 어두운 이름표**(`ggt_level.flag_badge`) + 3.5 px 크림 지시선(어두운 외곽) | ① **화면 밖 원격 세력** ② **초소형 영토·섬·해협**(지부티·바브엘만데브) — 에피소드 최소 면적 미달 |
 | `hatch_fill` | **45° 사선 빗금** rgba(226,74,60,70), 간격 7 px + 같은 적색 옅은 워시 + 5 px 크림 테두리 | 국가가 아니라 **상태·범위**를 말할 때: 후티 실효 지배 영역, 봉쇄·분쟁 해역, 위협 범위 |
 
-판정 순서(`ggt_flag_rules.decide`): `remote` → `area < 에피소드 최소` → `min_side < 150` → 그 외 채움.
+판정 순서(`ggt_flag_rules`): **장르 게이트**(`genre_gate`, 아래) → `remote` → `area < 에피소드 최소` → `min_side < 150` → 그 외 채움.
 **한 나라·한 폴리곤에 국기 채움과 빗금을 겹치지 않는다** — 국가 자체는 국기/배지, 세력권·위험구역은 빗금.
+
+### 장르 게이트 — 이 플레이리스트에 국기를 그려도 되는가 (실측)
+
+임계값보다 먼저 물어야 하는 것: **그 장르의 레퍼런스가 국기를 쓰는가.** `ggt_flag_callout_visual.json`
+(16편 6키프레임 아틀라스 + 1080p 스틸) 실측 결과:
+
+| 플레이리스트 | 국기 | 근거(실측 필드) | 남는 표현 |
+|---|---|---|---|
+| `modern_geo` | **금지(omit)** | `flags.modern_geo_route` = "country names sit on or near the land … **No flag, no 3D tack.**", `red_sea_v5_policy.flags` = "**omit entirely**" | 그 나라 **잉크 채움**(solid_fill: 색+헤치+크림 림) + 지명, 빗금(상태·세력권), 핀·링 |
+| `historical_war` | 허용 | `flags.flag_fill_on_country_polygon` = "historical_war_identity_only (Korea t2: NK/SK flag-striped country fills)", `flags.flag_badge_plus_name` = "rectangular flag immediately above a dark name plate … **Not used in modern_geo**" | 채움·배지·빗금 3종 모두 |
+| `biblical`(미측정) | 보류(omit) | 측정 없음 | 지명·핀만. 측정 전에 국기를 그리면 창작 |
+
+* 규칙 단일 출처: `flag_representation_rules.json` → `genre_gate` (`ggt_flag_rules.genre_gate()` / `flags_allowed()`).
+* 구현: `_pin_episode_flags` 가 `spec.playlist` 로 게이트를 먼저 통과시키고, 금지 장르면 국가별 판정이
+  `mode='none', reason='genre_omits_flags'` 로 고정된다. 그래도 스펙에 `flag:`/`micro_flag` 가 남아 있으면
+  렌더는 **그리지 않고** `flag_frames` 에 거부 기록만 남긴다(스펙이 실측 문법을 이기지 못한다).
+* QC: `qc_grammar.check_ggt_callout` 의 `flag_genre` 행 — `modern_geo` 에서 국기 채움/배지가 한 번이라도
+  그려지면 FAIL.
+* 실측 예: `red_sea.yaml` 은 `modern_geo` 이므로 b01/b06 의 예멘 국기 채움과 지부티 배지를 **걷어냈다**(잉크 채움 +
+  지명으로 대체). 위 "실측(2026-12-01)" 표의 면적·판정은 `historical_war` 류 에피소드에서 쓰는 크기 규칙의 근거다.
 
 **에피소드 단위 1종 고정**: 같은 국가는 처음부터 끝까지 한 표현만 쓴다. 판정은 그 국가가 등장하는
 **가장 줌아웃된 프레임(최소 면적)**에서 1회 계산해 영상 전체에 고정한다(줌인·줌아웃 중 카드↔채움 전환 금지,
@@ -72,14 +92,18 @@ MP4 실측으로 **생성**하며 손으로 넣은 키는 재생성에서 지워
 | 테두리 | 크림 `#F8F4E6` 3 px + 외곽 글로우 0.28 | 국경 헤어라인이 국기 밖에서도 이어진다 |
 | 국가명 | 영토 위, **국기의 가장 어두운 띠** 위 | 흰 띠 위 cream 글자는 1.75:1, 검은 띠 위는 **4.88:1** (실측) |
 
-### 쓰는 법 (스펙 op)
+### 쓰는 법 (스펙 op — 국기 허용 장르에서만)
 
 ```yaml
+# flag_representation_rules.json genre_gate.playlists.<playlist>.flags == "allow" 인 에피소드에서만.
 - {op: fill, country: Yemen, flag: YE, mode: auto, at_frac: 0.16,
    alpha: 0.58, relief: 0.85, rim_w: 3, glow: 0.28}          # auto = 규칙이 채움/스킵 결정
 - {op: micro_flag, at: [42.85, 11.75], country: Djibouti, code: DJ, mode: auto,
    w: 62, dx: 46, dy: -74, at_frac: 0.26, label: DJIBOUTI}
 ```
+
+`modern_geo`(현재 red_sea·hormuz·panama 전부)에서는 위 두 op 을 쓰지 않는다 — 국가는
+`{op: fill, country: …}`(잉크) + `{op: label, …}` 로 지명만 한다.
 
 ### 폐기한 안
 

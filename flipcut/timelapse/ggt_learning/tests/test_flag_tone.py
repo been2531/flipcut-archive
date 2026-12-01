@@ -31,13 +31,18 @@ def test_rule_document_is_committed_and_consistent():
 
 
 def test_decide_order_remote_then_area_then_side():
-    assert FRG.decide({"area_px2": 900000, "min_side_px": 900}, remote=True)["mode"] == "floating_flag_card"
-    assert FRG.decide({"area_px2": 900000, "min_side_px": 900}, remote=True)["reason"] == "remote_power_out_of_view"
-    d = FRG.decide({"area_px2": 38007, "min_side_px": 239})
+    # The size rule decides BETWEEN flag forms inside a playlist that uses flags; the genre
+    # gate (test_flag_genre.py) decides whether this playlist uses them at all.
+    FLAGS = "historical_war"
+    assert FRG.decide({"area_px2": 900000, "min_side_px": 900}, remote=True,
+                      playlist=FLAGS)["mode"] == "floating_flag_card"
+    assert FRG.decide({"area_px2": 900000, "min_side_px": 900}, remote=True,
+                      playlist=FLAGS)["reason"] == "remote_power_out_of_view"
+    d = FRG.decide({"area_px2": 38007, "min_side_px": 239}, playlist=FLAGS)
     assert d["mode"] == "floating_flag_card" and d["reason"] == "micro_territory_area"
-    d = FRG.decide({"area_px2": 90000, "min_side_px": 120})
+    d = FRG.decide({"area_px2": 90000, "min_side_px": 120}, playlist=FLAGS)
     assert d["mode"] == "floating_flag_card" and d["reason"] == "micro_territory_side"
-    d = FRG.decide({"area_px2": 311836, "min_side_px": 584})
+    d = FRG.decide({"area_px2": 311836, "min_side_px": 584}, playlist=FLAGS)
     assert d["mode"] == "territory_flag_fill" and d["reason"] == "visible_territory"
 
 

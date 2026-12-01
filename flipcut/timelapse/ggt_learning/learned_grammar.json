@@ -1,0 +1,2376 @@
+{
+ "schema": "flipcut.learned_grammar/1.0",
+ "generated_by": "flipcut/timelapse/ggt_learning/build_learned_grammar.py",
+ "source_docs": [
+  "flipcut/research/ggt_deep_channel_bible.md",
+  "flipcut/research/ggt_full_precision_audit.md",
+  "flipcut/research/ggt_learning_inventory.md",
+  "flipcut/research/pickle_request_reference_extras.md",
+  "flipcut/research/pickle_request_text_typography.md",
+  "flipcut/research/pickle_request_pr25_review_2026-11-29.md"
+ ],
+ "coverage": {
+  "ggt": {
+   "n_audited": 57,
+   "n_catalog": 168,
+   "easing_measured_n": 57,
+   "reinforcement": {
+    "score": 0.84,
+    "learned": 31,
+    "partial": 10,
+    "unlearned": 2,
+    "unlearned_items": [
+     "asset.medallion",
+     "asset.landmark_3d"
+    ],
+    "why_unlearned": "Selector is ready, but Red Sea has no licensed portrait and no 3D landmark mesh. Do not invent them."
+   },
+   "note": "57 audited GGT shorts + the 168-episode catalog; scene_seg56 is the authoritative transition census (574 zoom_through / 418 cut)."
+  },
+  "coggnize": {
+   "n_catalog": 10,
+   "n_measured": 4,
+   "n_metadata_only": 6,
+   "measured_ids": [
+    "OwwIxhPXheI",
+    "sBbMTPhw91U",
+    "LCHCTQCA7YY",
+    "DB7JrTfqbpE"
+   ],
+   "metadata_only_ids": [
+    "YYW8gmXmQyE",
+    "_NwUL3-o-I8",
+    "WrGEtN6Szm0",
+    "mzgh3y1UpKE",
+    "dVH_1ke1D1g",
+    "8fhTMC5ORcI"
+   ],
+   "limitation": "The 6 new ids are metadata-only on this host. Their pages are reachable but the player is bot-gated (playabilityStatus LOGIN_REQUIRED, no streamingData), plain yt-dlp clients are refused ('Sign in to confirm you're not a bot'), and a shell download of a googlevideo URL obtained from the page's own request is refused by the egress policy ('Requests to ... are not sent from this shell'). Only the 4 already-audited ids carry pixel evidence.",
+   "note": "Pixel rules come from the 4 measured ids only; the 6 catalogued ids contribute title/date/view grammar and nothing else."
+  }
+ },
+ "families": {
+  "visual": {
+   "note": "Design grammar: plate tone, region shaping, typography, plate presets, props.",
+   "rules": {
+    "visual.palette.ocean_hex": {
+     "value": [
+      "#2B5261",
+      "#375E6B"
+     ],
+     "unit": "hex",
+     "provenance": "measured",
+     "gate": "WARN",
+     "evidence": {
+      "file": "learned_reference_extras.json",
+      "path": "map_color.ocean_hex"
+     },
+     "consumer": "qc_grammar.check_palette",
+     "note": "measured ocean fill of the satellite reference plates (request extras §4)"
+    },
+    "visual.palette.land_hex": {
+     "value": [
+      "#565F3C",
+      "#6A6B4A"
+     ],
+     "unit": "hex",
+     "provenance": "measured",
+     "gate": "WARN",
+     "evidence": {
+      "file": "learned_reference_extras.json",
+      "path": "map_color.land_hex"
+     },
+     "consumer": "qc_grammar.check_palette",
+     "note": "measured land fill; olive/khaki is the historical look, not the modern briefing"
+    },
+    "visual.palette.land_hsv": {
+     "value": {
+      "s": 0.38,
+      "v": 0.42
+     },
+     "unit": "hsv",
+     "provenance": "measured",
+     "gate": "WARN",
+     "evidence": {
+      "file": "learned_reference_extras.json",
+      "path": "map_color.land_hsv"
+     },
+     "consumer": "qc_grammar.check_palette",
+     "note": "land saturation 0.38 is the measured ceiling; higher reads as the banned olive tint"
+    },
+    "visual.palette.ocean_hsv": {
+     "value": {
+      "s": 0.55,
+      "v": 0.38
+     },
+     "unit": "hsv",
+     "provenance": "measured",
+     "gate": "WARN",
+     "evidence": {
+      "file": "learned_reference_extras.json",
+      "path": "map_color.ocean_hsv"
+     },
+     "consumer": "qc_grammar.check_palette",
+     "note": "ocean s/v at the measured plate"
+    },
+    "visual.palette.saturation_scale": {
+     "value": 1.0,
+     "unit": "x",
+     "provenance": "measured",
+     "gate": "SKIP",
+     "evidence": {
+      "file": "learned_reference_extras.json",
+      "path": "map_color.saturation_scale"
+     },
+     "consumer": "style_system.load",
+     "note": "global saturation multiplier"
+    },
+    "visual.palette.vignette": {
+     "value": {
+      "corner_v_drop": 0.19,
+      "centre_boost": 0.02
+     },
+     "unit": "v",
+     "provenance": "measured",
+     "gate": "WARN",
+     "evidence": {
+      "file": "learned_reference_extras.json",
+      "path": "map_color.vignette"
+     },
+     "consumer": "style_system.load",
+     "note": "corner drop 0.19, centre boost 0.02"
+    },
+    "visual.palette.focus_dim": {
+     "value": {
+      "d_v": -0.08,
+      "feather_px": 26
+     },
+     "unit": "v",
+     "provenance": "measured",
+     "gate": "SKIP",
+     "evidence": {
+      "file": "learned_reference_extras.json",
+      "path": "map_color.focus_dim"
+     },
+     "consumer": "style_system.load",
+     "note": "non-target dim: -0.08 V, 26 px feather"
+    },
+    "visual.palette.neon_p90": {
+     "value": 0.014,
+     "unit": "frac",
+     "provenance": "measured",
+     "gate": "FAIL",
+     "evidence": {
+      "file": "learned_coverage.json",
+      "path": "color.neon_p90_median"
+     },
+     "consumer": "qc_grammar.check_palette",
+     "note": "neon/glow pixel share p90 across the 57 audited GGT shorts"
+    },
+    "visual.palette.samples": {
+     "value": {
+      "ocean_hex": [
+       "#154054",
+       "#113547",
+       "#22566A",
+       "#15475A",
+       "#102937",
+       "#1C476A",
+       "#1A4558",
+       "#255566"
+      ],
+      "land_hex": [
+       "#5C5C38",
+       "#364C20",
+       "#A46838",
+       "#565838",
+       "#695E46",
+       "#6D6039",
+       "#5F5A33",
+       "#696947"
+      ],
+      "sat_hi_frac_max": 0.3316,
+      "ocean_frac_range": [
+       0.1197,
+       0.7047
+      ]
+     },
+     "unit": "hex/frac",
+     "provenance": "measured",
+     "gate": "WARN",
+     "evidence": {
+      "file": "geoglobetales_presets.json",
+      "path": "qc_thresholds.palette"
+     },
+     "consumer": "qc_grammar.check_palette",
+     "note": "per-frame palette samples of the 18 measured GGT MP4s: deep teal ocean, olive-brown land, high-saturation share capped (the 'AI gloss' ban)"
+    },
+    "visual.palette.grade_temp": {
+     "value": 8.49,
+     "unit": "8-bit",
+     "provenance": "measured",
+     "gate": "WARN",
+     "evidence": {
+      "file": "learned_coverage.json",
+      "path": "color.temp_br_p50"
+     },
+     "consumer": "style_system.load",
+     "note": "warm/cool balance (B-R) of the reference"
+    },
+    "visual.region.hatch": {
+     "value": {
+      "style": "diagonal hatch",
+      "rgba": [
+       226,
+       74,
+       60,
+       70
+      ],
+      "spacing_px": 7,
+      "angle_deg": 45
+     },
+     "unit": "px/deg",
+     "provenance": "measured",
+     "gate": "WARN",
+     "evidence": {
+      "file": "inputs/playlist_presets.json",
+      "path": "playlists.historical_war.map_plate.overlays.occupation_hatch"
+     },
+     "consumer": "style_system.load",
+     "note": "diagonal hatch that marks occupied ground: 45 deg, 7 px spacing, red wash"
+    },
+    "visual.region.border": {
+     "value": {
+      "style": "solid national border",
+      "rgba": [
+       238,
+       244,
+       250,
+       40
+      ],
+      "width_px": 1.3,
+      "source": "Cliopatria snapshot year",
+      "under_shadow": [
+       0,
+       0,
+       0,
+       24
+      ]
+     },
+     "unit": "px",
+     "provenance": "measured",
+     "gate": "WARN",
+     "evidence": {
+      "file": "inputs/playlist_presets.json",
+      "path": "playlists.historical_war.map_plate.overlays.borders"
+     },
+     "consumer": "style_system.load",
+     "note": "national border hairline + under-shadow used by the filled-territory look"
+    },
+    "visual.region.chokepoint_ring": {
+     "value": {
+      "style": "range ring",
+      "rings": [
+       1,
+       2
+      ],
+      "radii_km": [
+       250,
+       500
+      ],
+      "rgba": [
+       240,
+       191,
+       100,
+       150
+      ],
+      "width_px": 1.2,
+      "dash": [
+       6,
+       6
+      ],
+      "pulse": {
+       "period_s": 2.4,
+       "alpha_range": [
+        0.25,
+        0.55
+       ]
+      }
+     },
+     "unit": "px/km",
+     "provenance": "measured",
+     "gate": "SKIP",
+     "evidence": {
+      "file": "inputs/playlist_presets.json",
+      "path": "playlists.modern_geo.map_plate.overlays.chokepoint_ring"
+     },
+     "consumer": "style_system.load",
+     "note": "range ring grammar for a chokepoint (250/500 km, 2.4 s pulse)"
+    },
+    "visual.region.appear_s": {
+     "value": 1.0,
+     "unit": "s",
+     "provenance": "measured_partial",
+     "gate": "WARN",
+     "evidence": {
+      "file": "learned_coverage.json",
+      "path": "region.fill_appear_s_p50"
+     },
+     "consumer": "modules.region_weight",
+     "note": "fill appears over 0.4-0.8 s (token 0.55); the raw p90 includes already-on fills"
+    },
+    "visual.region.glow_rim": {
+     "value": {
+      "videos_with_rim_share": 0.754,
+      "color_hex": "#F8F4E6",
+      "width_px": 7.0,
+      "provenance_note": "share measured; colour/width are the renderer's current token (white/cream rim), not independently measured"
+     },
+     "unit": "px/frac",
+     "provenance": "token",
+     "gate": "SKIP",
+     "evidence": {
+      "file": "learned_coverage.json",
+      "path": "region.yellow_ring_video_share_ggt"
+     },
+     "consumer": "qc_grammar.check_region_usage",
+     "note": "white/cream rim that separates a shaped country from the plate (77 % of audited videos use one)"
+    },
+    "visual.region.fill_share": {
+     "value": 0.386,
+     "unit": "frac",
+     "provenance": "measured",
+     "gate": "SKIP",
+     "evidence": {
+      "file": "learned_coverage.json",
+      "path": "region.red_fill_video_share_ggt"
+     },
+     "consumer": "qc_grammar.check_region_usage",
+     "note": "share of audited videos that ever fill a territory red; context, not a target"
+    },
+    "visual.region.mute_share": {
+     "value": 0.649,
+     "unit": "frac",
+     "provenance": "measured",
+     "gate": "SKIP",
+     "evidence": {
+      "file": "learned_coverage.json",
+      "path": "region.mute_outside_video_share_ggt"
+     },
+     "consumer": "qc_grammar.check_region_usage",
+     "note": "share of videos that mute everything outside the target"
+    },
+    "visual.region.glow_share": {
+     "value": 0.754,
+     "unit": "frac",
+     "provenance": "measured",
+     "gate": "SKIP",
+     "evidence": {
+      "file": "learned_coverage.json",
+      "path": "region.yellow_ring_video_share_ggt"
+     },
+     "consumer": "style_system.load",
+     "note": "share of videos with a rim/ring emphasis"
+    },
+    "visual.typography.boxed_text": {
+     "value": "forbidden",
+     "unit": "rule",
+     "provenance": "measured",
+     "gate": "FAIL",
+     "evidence": {
+      "file": "rules.yaml",
+      "path": "typography.boxes_behind_text"
+     },
+     "consumer": "qc_grammar.check_typography",
+     "note": "a plate/box behind type is forbidden in the reference grammar (no neon cards)"
+    },
+    "visual.typography.accent_hex": {
+     "value": "#FFC93C",
+     "unit": "hex",
+     "provenance": "measured",
+     "gate": "WARN",
+     "evidence": {
+      "file": "rules.yaml",
+      "path": "typography.accent_hex"
+     },
+     "consumer": "episode_render.op_label",
+     "note": "single accent colour of the reference type system"
+    },
+    "visual.typography.stroke_px": {
+     "value": [
+      2,
+      3
+     ],
+     "unit": "px",
+     "provenance": "measured",
+     "gate": "WARN",
+     "evidence": {
+      "file": "rules.yaml",
+      "path": "typography.stroke_px_1080_bounds"
+     },
+     "consumer": "qc_grammar.check_typography",
+     "note": "thin dark stroke around light type @1080"
+    },
+    "visual.typography.caption": {
+     "value": {
+      "y_pct": 71.4,
+      "font_px_1080": 64,
+      "cap_h_pct": 2.42
+     },
+     "unit": "px/%",
+     "provenance": "measured",
+     "gate": "FAIL",
+     "evidence": {
+      "file": "rules.yaml",
+      "path": "typography"
+     },
+     "consumer": "qc_grammar.check_caption_band",
+     "note": "caption band centre 71.4% H, 64 px, cap height 2.42% H"
+    },
+    "visual.typography.place_name": {
+     "value": [
+      1.82,
+      1.93
+     ],
+     "unit": "%H",
+     "provenance": "measured",
+     "gate": "WARN",
+     "evidence": {
+      "file": "rules.yaml",
+      "path": "typography.place_name_cap_h_pct_bounds"
+     },
+     "consumer": "qc_grammar.check_typography",
+     "note": "place-name cap height band"
+    },
+    "visual.typography.number_cap": {
+     "value": [
+      3.12,
+      4.17
+     ],
+     "unit": "%H",
+     "provenance": "measured",
+     "gate": "WARN",
+     "evidence": {
+      "file": "rules.yaml",
+      "path": "typography.map_number_cap_h_pct_bounds"
+     },
+     "consumer": "qc_grammar.check_typography",
+     "note": "map-number cap height band"
+    },
+    "visual.typography.leader": {
+     "value": {
+      "trigger_px": 36,
+      "reach_px": 120,
+      "gap_px": 8
+     },
+     "unit": "px",
+     "provenance": "measured",
+     "gate": "WARN",
+     "evidence": {
+      "file": "rules.yaml",
+      "path": "label_visibility"
+     },
+     "consumer": "modules.LabelSmoother",
+     "note": "curved leader line threshold/reach/gap"
+    },
+    "visual.typography.min_dwell_s": {
+     "value": 1.0,
+     "unit": "s",
+     "provenance": "measured",
+     "gate": "FAIL",
+     "evidence": {
+      "file": "geoglobetales_presets.json",
+      "path": "qc_thresholds.caption_and_labels.min_label_dwell_s"
+     },
+     "consumer": "qc_grammar.check_typography",
+     "note": "a label shorter than this reads as a flicker"
+    },
+    "visual.typography.chip": {
+     "value": {
+      "border_px": 0,
+      "shape": "rounded",
+      "fill_hex": "#FFC93C",
+      "text_cap_pct": [
+       2.81,
+       3.18
+      ],
+      "radius_px": 14.0,
+      "pad_x_px": 12.0,
+      "derived_from": "boxes_behind_text=forbidden + accent_hex + secondary_unit_cap_h_pct",
+      "unmeasured_parts": [
+       "radius_px",
+       "pad_x_px"
+      ]
+     },
+     "unit": "px/%H",
+     "provenance": "derived",
+     "gate": "WARN",
+     "evidence": {
+      "file": "rules.yaml",
+      "path": "typography"
+     },
+     "consumer": "qc_grammar.check_typography",
+     "note": "the compact borderless chip the reference uses for a unit/tag ('UTC-8'): rounded, no outline, accent fill, text at the secondary-unit cap band; radius/padding are proposals"
+    },
+    "visual.typography.measured_px": {
+     "value": {
+      "country": {
+       "px": 46,
+       "outline_px": 2.9,
+       "dwell_s": 6.0
+      },
+      "water_body": {
+       "px": 43,
+       "outline_px": 2.9,
+       "dwell_s": 4.33
+      },
+      "place": {
+       "px": 49,
+       "outline_px": 3.4,
+       "dwell_s": 2.33
+      },
+      "quantity": {
+       "px": 71,
+       "outline_px": 3.7,
+       "dwell_s": 3.17
+      },
+      "count": {
+       "px": 87,
+       "outline_px": 4.2,
+       "dwell_s": 3.0
+      },
+      "percent": {
+       "px": 89,
+       "outline_px": 4.2,
+       "dwell_s": 2.67
+      }
+     },
+     "unit": "px",
+     "provenance": "measured_partial",
+     "gate": "WARN",
+     "evidence": {
+      "file": "learned_text_styles.json",
+      "path": "ours_measured_2026_11_27"
+     },
+     "consumer": "qc_grammar.check_typography",
+     "note": "our own rendered type measured against the reference band (2026-11-27 pass)"
+    },
+    "visual.plates.satellite": {
+     "value": {
+      "name": "dark_navy_briefing (satellite_finish + navy tint)",
+      "base": "NASA Blue Marble mercator crop z6–z9 (해협 단위는 z8~z9, 세계 지도는 z4~z5)",
+      "grading": {
+       "impl": "modules/basemap_style.satellite_finish + 아래 navy tint 단계",
+       "land_saturation": 0.86,
+       "land_brightness": 0.9,
+       "shelf": {
+        "amount": 0.18,
+        "sea_rgb": [
+         26,
+         92,
+         112
+        ],
+        "radius_px": "max(9, W*0.018)"
+       },
+       "despeckle": {
+        "rule": "land && b > r+14 && b > g+6",
+        "mix_to_land_median": 0.75
+       },
+       "navy_charcoal_tint": {
+        "shadow_lift": [
+         0.02,
+         0.03,
+         0.05
+        ],
+        "land_mix": 0.24,
+        "sea_mix": 0.34,
+        "land_target_rgb": [
+         24,
+         30,
+         40
+        ],
+        "sea_target_rgb": [
+         10,
+         18,
+         30
+        ],
+        "note": "'다크 네이비/차콜 위성 브리핑' — 위성 질감은 남기고 밝기만 브리핑 톤으로 내린다"
+       },
+       "contrast": 1.08,
+       "vignette": {
+        "amount": 0.1,
+        "power": 1.4
+       },
+       "coast_ink": {
+        "rgba": [
+         240,
+         247,
+         243,
+         112
+        ],
+        "width_px": 1.7,
+        "echo_alpha": 0.15,
+        "ink_mix": 0.66
+       }
+      },
+      "overlays": {
+       "modern_borders": {
+        "style": "solid hairline",
+        "rgba": [
+         214,
+         226,
+         238,
+         90
+        ],
+        "width_px": 1.1,
+        "source": "Natural Earth 10m admin-0",
+        "no_dash": true
+       },
+       "chokepoint_ring": {
+        "style": "range ring",
+        "rings": [
+         1,
+         2
+        ],
+        "radii_km": [
+         250,
+         500
+        ],
+        "rgba": [
+         240,
+         191,
+         100,
+         150
+        ],
+        "width_px": 1.2,
+        "dash": [
+         6,
+         6
+        ],
+        "pulse": {
+         "period_s": 2.4,
+         "alpha_range": [
+          0.25,
+          0.55
+         ]
+        }
+       },
+       "shipping_route": {
+        "style": "tapered sea lane",
+        "rgba": [
+         86,
+         196,
+         214,
+         210
+        ],
+        "width_px": 2.4,
+        "glow": {
+         "alpha": 0.22,
+         "blur_px": 6
+        },
+        "arrowheads": "at chokepoint crossings",
+        "dash_when_alternative": [
+         8,
+         6
+        ]
+       },
+       "hotspot_box": {
+        "style": "soft area wash",
+        "fill_rgba": [
+         226,
+         74,
+         60,
+         26
+        ],
+        "edge_rgba": [
+         226,
+         74,
+         60,
+         120
+        ],
+        "edge_dash": [
+         5,
+         5
+        ],
+        "label": "corner tag, Cinzel 20px"
+       },
+       "flow_gauge": {
+        "style": "mb/d counter",
+        "font": "Montserrat 700",
+        "px": 64,
+        "colour": "#F0BF64",
+        "placement": "right of the chokepoint label"
+       },
+       "city_banner": {
+        "style": "outline pill (no dark box)",
+        "border_rgba": [
+         214,
+         226,
+         238,
+         180
+        ],
+        "text": "#E8EEF4",
+        "font": "Cinzel"
+       },
+       "grain_overlay": {
+        "opacity": 0.02
+       }
+      }
+     },
+     "unit": "preset",
+     "provenance": "measured",
+     "gate": "WARN",
+     "evidence": {
+      "file": "inputs/playlist_presets.json",
+      "path": "playlists.modern_geo.map_plate"
+     },
+     "consumer": "style_system.load",
+     "note": "dark navy briefing plate (satellite texture, lowered brightness)"
+    },
+    "visual.plates.slate": {
+     "value": {
+      "name": "cold_slate_tactical (modules/basemap_style.paint_mute + satellite_finish)",
+      "base": "NASA Blue Marble mercator crop, z7–z8 (국가 1~2개 프레이밍), 또는 국기채움 모드에서는 위성 릴리프를 영토 채움에 직접 굽는다",
+      "grading": {
+       "impl": "paint_mute(land_rgb=(46,48,50), sea_rgb=(26,32,38), sat=0.16, contrast=1.04, brightness=0.62, land_mix=0.42, sea_mix=0.48)",
+       "desaturation": 0.16,
+       "contrast": 1.04,
+       "brightness": 0.62,
+       "land_rgb": [
+        46,
+        48,
+        50
+       ],
+       "sea_rgb": [
+        26,
+        32,
+        38
+       ],
+       "land_mix": 0.42,
+       "sea_mix": 0.48,
+       "ocean_mask": "(b > r+10 && g > r+2) || (lum < 78 && b+8 >= r)",
+       "tone": "차가운 슬레이트 — 채움색(국기)만 채도가 살아 있게 남긴다",
+       "optional_warm_grain": {
+        "amount": 0.02,
+        "note": "지도 인쇄 느낌이 필요할 때만"
+       }
+      },
+      "flag_fill_relief": {
+       "impl": "anim_flag.flag_fill_relief",
+       "multiply": 0.2,
+       "dark_wash": 0.1,
+       "blur_px": 6.0,
+       "mapping": "shade=(blur-lo)/(hi-lo) 2~98 percentile, out = flag*(1-0.20*(1-shade))",
+       "note": "영토 채움에 위성 릴리프를 20%만 굽는다(측정 레퍼런스 18~25% 범위)"
+      },
+      "overlays": {
+       "borders": {
+        "style": "solid national border",
+        "rgba": [
+         238,
+         244,
+         250,
+         40
+        ],
+        "width_px": 1.3,
+        "source": "Cliopatria snapshot year",
+        "under_shadow": [
+         0,
+         0,
+         0,
+         24
+        ]
+       },
+       "treaty_line": {
+        "style": "hand-drawn treaty line",
+        "rgba": [
+         226,
+         74,
+         60,
+         235
+        ],
+        "width_px": 3,
+        "dash": "none",
+        "draw": "north→south 1.25 s",
+        "use": "28 Sep 1939 등 조약선"
+       },
+       "front_arrow": {
+        "style": "wide tactical arrow",
+        "fill_rgba": [
+         226,
+         74,
+         60,
+         200
+        ],
+        "outline": [
+         12,
+         10,
+         10,
+         220
+        ],
+        "tail_scale": 0.55,
+        "head_scale": 2.6,
+        "glow": {
+         "alpha": 0.18,
+         "blur_px": 6
+        },
+        "chevrons": true,
+        "chevron_gap_px": 14
+       },
+       "split_arrow": {
+        "style": "two-front split",
+        "fill_rgba": [
+         226,
+         74,
+         60,
+         190
+        ],
+        "second": [
+         240,
+         191,
+         100,
+         190
+        ]
+       },
+       "occupation_hatch": {
+        "style": "diagonal hatch",
+        "rgba": [
+         226,
+         74,
+         60,
+         70
+        ],
+        "spacing_px": 7,
+        "angle_deg": 45
+       },
+       "year_counter": {
+        "style": "odometer roll",
+        "font": "Montserrat 700",
+        "px": 92,
+        "colour": "#F2EFE6",
+        "placement": "upper-left",
+        "no_rolling_on_hold": true
+       },
+       "state_label": {
+        "font": "Montserrat 800",
+        "case": "upper",
+        "tracking": 0.1,
+        "colour": "#F2EFE6",
+        "placement": "pole of inaccessibility (territory visual centre)"
+       },
+       "territory_gauge": {
+        "style": "bottom bar",
+        "track_px": 4,
+        "fill": "#E24A3C",
+        "label": "AREA GAIN/LOSS %"
+       },
+       "grain_overlay": {
+        "opacity": 0.03
+       }
+      },
+      "color_warning": "적색(E24A3C)은 '상실/진군' 한 의미로만 쓴다. 같은 컷에 두 의미를 겹치지 않는다."
+     },
+     "unit": "preset",
+     "provenance": "measured",
+     "gate": "WARN",
+     "evidence": {
+      "file": "inputs/playlist_presets.json",
+      "path": "playlists.historical_war.map_plate"
+     },
+     "consumer": "style_system.load",
+     "note": "cold slate tactical plate; only the faction fill keeps saturation"
+    },
+    "visual.plates.parchment": {
+     "value": {
+      "impl": "modules/basemap_style.paint_parchment",
+      "land_rgb": [
+       157,
+       149,
+       115
+      ],
+      "sea_rgb": [
+       93,
+       125,
+       127
+      ]
+     },
+     "unit": "preset",
+     "provenance": "measured",
+     "gate": "WARN",
+     "evidence": {
+      "file": "inputs/playlist_presets.json",
+      "path": "playlists.biblical.map_plate.grading_alternatives.parchment"
+     },
+     "consumer": "style_system.load",
+     "note": "parchment plate: land 157,149,115 / sea 93,125,127"
+    },
+    "visual.plates.painterly": {
+     "value": {
+      "impl": "modules/basemap_style.paint_sand",
+      "land_rgb": [
+       211,
+       189,
+       143
+      ],
+      "sea_rgb": [
+       58,
+       108,
+       152
+      ],
+      "relief": 0.3,
+      "hillshade": 0.55,
+      "dune_lip": 0.14,
+      "tooth": 0.028,
+      "vignette": 0.22,
+      "grain": 0.075
+     },
+     "unit": "preset",
+     "provenance": "measured",
+     "gate": "WARN",
+     "evidence": {
+      "file": "inputs/playlist_presets.json",
+      "path": "playlists.biblical.map_plate.grading_alternatives.illustrated_sand"
+     },
+     "consumer": "style_system.load",
+     "note": "illustrated sand plate (painted land + relief)"
+    },
+    "visual.plates.muted": {
+     "value": {
+      "impl": "docu_sheet.plate",
+      "desaturation": 0.34,
+      "relief_amount": 0.7,
+      "relief_blur_px": 11,
+      "relief_clip": [
+       0.45,
+       1.95
+      ],
+      "contrast": 1.16,
+      "black_point": 0.455,
+      "land_tint": [
+       1.03,
+       1.0,
+       0.95
+      ],
+      "sea_tint": [
+       0.94,
+       0.99,
+       1.02
+      ],
+      "water_slate_mix": 0.55,
+      "water_floor": 0.04,
+      "s_curve_mix": 0.34,
+      "vignette": {
+       "amount": 0.26,
+       "radius": [
+        1.55,
+        1.25
+       ],
+       "start": 0.34,
+       "power": 1.7,
+       "clip": [
+        0.55,
+        1.0
+       ]
+      }
+     },
+     "unit": "preset",
+     "provenance": "measured",
+     "gate": "SKIP",
+     "evidence": {
+      "file": "inputs/playlist_presets.json",
+      "path": "playlists.biblical.map_plate.grading_alternatives.docu_muted"
+     },
+     "consumer": "style_system.load",
+     "note": "desaturated documentary plate with relief"
+    },
+    "visual.plates.blueprint": {
+     "value": {
+      "state": "proposal",
+      "note": "no measured blueprint plate in the corpus; drawn as line-only ink over the slate base, never FotW"
+     },
+     "unit": "preset",
+     "provenance": "proposal",
+     "gate": "SKIP",
+     "evidence": {
+      "file": "inputs/playlist_presets.json",
+      "path": "common.canvas"
+     },
+     "consumer": "style_system.load",
+     "note": "sixth plate slot: proposal only, no reference measurement"
+    },
+    "visual.plates.swap": {
+     "value": {
+      "kinds": [
+       "zoom_through",
+       "cut",
+       "glide"
+      ],
+      "zoom_through": {
+       "min_span_ratio": 1.5,
+       "max_dur_s": 0.5,
+       "note": "min_span_ratio 1.5 x over 0.5 s = 300 %/s zoom, above the detector's measured 120 %/s zoom_through threshold; both are properties of the detector and the reference's fast-zoom grammar, not score targets"
+      },
+      "cut": {
+       "center_shift_views_min": 1.0,
+       "note": "the new view shares no area with the old one (centre moved by at least one full view height)"
+      }
+     },
+     "unit": "rule",
+     "provenance": "measured_partial",
+     "gate": "WARN",
+     "evidence": {
+      "file": "learned_rhythm.json",
+      "path": "transition_rule"
+     },
+     "consumer": "qc_grammar.check_transitions",
+     "note": "a chapter boundary swaps the plate with a zoom-through (82-87 % of ref transitions) or a cut"
+    },
+    "visual.props.readable_px": {
+     "value": 63.0,
+     "unit": "px",
+     "provenance": "measured",
+     "gate": "WARN",
+     "evidence": {
+      "file": "learned_asset_placement.json",
+      "path": "size.readable_px_min"
+     },
+     "consumer": "style_system.load",
+     "note": "smallest readable on-screen prop length"
+    },
+    "visual.props.hero_pct": {
+     "value": 49.6,
+     "unit": "%H",
+     "provenance": "measured",
+     "gate": "WARN",
+     "evidence": {
+      "file": "learned_asset_placement.json",
+      "path": "size.hero_max_pct_fh"
+     },
+     "consumer": "style_system.load",
+     "note": "hero prop may not exceed this share of frame height"
+    },
+    "visual.props.heading": {
+     "value": {
+      "png_nose_plus_x": true,
+      "max_error_deg": 20.0,
+      "source": "GGT fleet nose vs gold arrow 14-17 deg endpoint error; container t=18 0.1-1.8 deg"
+     },
+     "unit": "deg",
+     "provenance": "measured",
+     "gate": "WARN",
+     "evidence": {
+      "file": "learned_asset_placement.json",
+      "path": "heading"
+     },
+     "consumer": "style_system.load",
+     "note": "nose-along-path heading tolerance"
+    },
+    "visual.props.badge": {
+     "value": {
+      "aircraft_image_and_motion": {
+       "apply_to_v6": false,
+       "source_id": "LCHCTQCA7YY",
+       "source_url": "https://www.youtube.com/shorts/LCHCTQCA7YY",
+       "native_px": [
+        608,
+        1080
+       ],
+       "style": "Photoreal 3D Tu-95 (not a fighter): brushed metal, contra-rotating props, red stars, slightly dirty paneling. Camera is still mostly top-down; the plane itself is a 3D model viewed from a 3/4 overhead or banked side.",
+       "beats": [
+        {
+         "t_s": [
+          8.5,
+          11.5
+         ],
+         "what": "Hero entrance and hold over Scandinavia/USSR fill. Plane is huge: wingspan ~0.70-0.85 of frame width at t=10.0. On-asset white name tag 'Tupolev Tu 95 Bomber'. Soft contact shadow slightly south of the fuselage (height cue). Bank ~30-40 deg from map-up.",
+         "ref": "coggnize_premium_refs/LCHCTQCA7YY/LCHCTQCA7YY_t10.00.jpg"
+        },
+        {
+         "t_s": [
+          12.0,
+          19.0
+         ],
+         "what": "Cruise toward Severnaya Island. Scale shrinks to ~0.45-0.55 frame width by t=16.0 (perspective / camera zoom, not a pop). Yellow filled island + curved '400 KM' arrow traces the path. Bank and heading ease; no linear teleport. Single ship, no formation.",
+         "ref": "coggnize_premium_refs/LCHCTQCA7YY/LCHCTQCA7YY_t16.00.jpg"
+        },
+        {
+         "t_s": [
+          21.0,
+          25.0
+         ],
+         "what": "Hard zoom to fuselage + parachute-bomb drop. Chute is a 3D pleated canopy ~0.40-0.50 of frame height at t=23.5, bomb hanging under it, a cable back to the aircraft which exits the top of frame. Label 'deployed' / 'Severnaya Island'.",
+         "ref": "coggnize_premium_refs/LCHCTQCA7YY/LCHCTQCA7YY_t23.50.jpg"
+        }
+       ],
+       "motion_notes": {
+        "trajectory": "Smooth curved path, annotated with a yellow arc and distance callout rather than a straight vector.",
+        "bank_rotation": "Continuous bank into the turn; the model rolls so the top/side faces the camera, then levels over the island.",
+        "scale_as_perspective": "Width falls from ~0.8 W (hero) to ~0.5 W (cruise) over ~6s, then a camera-style punch-in for the drop. No first-seen sprite scale-pop.",
+        "shadow_offset": "Soft, slightly elongated contact shadow under the fuselage/wings, offset toward the bottom of the frame (suggests a light from above-front). Shadow stays locked to the plane.",
+        "formation": "None — one aircraft only.",
+        "easing": "Ease-in/out on path and scale; no snap cuts of the plane itself (hard cuts are used between story beats, e.g. into the parachute close-up)."
+       }
+      },
+      "bomb_and_explosion_fx": {
+       "apply_to_v6": false,
+       "primary_source_id": "LCHCTQCA7YY",
+       "secondary_source_id": "OwwIxhPXheI",
+       "camera_shake": {
+        "present": false,
+        "method": "Phase-correlation of non-flash pixels, 10 fps, LCH t=27.0-36.5, reported in 1080-wide equivalent pixels.",
+        "shift_mag_p50_px": 0.57,
+        "shift_mag_p90_px": 0.87,
+        "shift_mag_max_px": 1.33,
+        "during_flash_28_31_mean_px": 0.29,
+        "pre_flash_27_28_mean_px": 0.6,
+        "conclusion": "No intentional camera shake. The map, typography, and COGGNIZE watermark stay locked while the FX sprite plays on top. Shake during the flash is actually lower than the pre-flash tracking noise."
+       },
+       "lch_sequence": [
+        {
+         "t_s": [
+          21.0,
+          25.0
+         ],
+         "phase": "delivery",
+         "what": "Parachute bomb drop close-up (see aircraft beats).",
+         "ref": "coggnize_premium_refs/LCHCTQCA7YY/LCHCTQCA7YY_t23.50.jpg"
+        },
+        {
+         "t_s": [
+          28.3,
+          29.7
+         ],
+         "phase": "peak_flash",
+         "duration_s": 1.4,
+         "what": "White-yellow fireball core (~0.41 W x 0.23 H at t=28.5) plus a radial water/cloud spray disc (~0.70 W x 0.44 H). Core is overexposed; spray is fibrous and circular. Map land color is NOT relit — this is a composited sprite, not a global light wrap. Typography stays readable over the lower third.",
+         "ref": "coggnize_premium_refs/LCHCTQCA7YY/LCHCTQCA7YY_t28.50.jpg"
+        },
+        {
+         "t_s": [
+          30.0,
+          33.0
+         ],
+         "phase": "smoke_column",
+         "duration_s": 3.0,
+         "what": "Flash collapses into a dark grey mushroom / smoke mass. On-screen '35 kilometers' size callout. Residual bright_frac falls from 0.15 at peak to ~0.03 by t=32.",
+         "ref": "coggnize_premium_refs/LCHCTQCA7YY/LCHCTQCA7YY_t30.50.jpg"
+        },
+        {
+         "t_s": [
+          33.5,
+          36.0
+         ],
+         "phase": "blast_radius_overlay",
+         "duration_s": 2.5,
+         "what": "Teal/cyan filled circle (~0.45-0.55 W) over the scorched island, with leftover smoke puffs. Used to say buildings/trees were wiped. Schematic, not photoreal.",
+         "ref": "coggnize_premium_refs/LCHCTQCA7YY/LCHCTQCA7YY_t34.00.jpg"
+        },
+        {
+         "t_s": [
+          36.5,
+          39.5
+         ],
+         "phase": "hero_fireball_plus_range_ring",
+         "duration_s": 3.0,
+         "what": "3D painted mushroom (orange/black, with a drop shadow on the map) plus a dashed yellow '1,000 km' range circle centered on the blast. Fireball is a standing sprite, not a looping tile.",
+         "ref": "coggnize_premium_refs/LCHCTQCA7YY/LCHCTQCA7YY_t37.00.jpg"
+        },
+        {
+         "t_s": [
+          40.0,
+          43.5
+         ],
+         "phase": "shockwave_to_norway",
+         "what": "Shockwave language: window-pane graphic + a range story (windows in Norway). Not a full-screen shock ring expanding every frame; more of a diagram beat."
+        },
+        {
+         "t_s": [
+          0.0,
+          7.5,
+          44.0,
+          66.5
+         ],
+         "phase": "bomb_prop",
+         "what": "A large 3D Tsar Bomba hangs over the red USSR fill at open and close, sometimes with yellow glow or contamination rings over Europe (t=59-62). Size ~0.25-0.40 W depending on the hold."
+        }
+       ],
+       "oww_nagasaki": {
+        "t_s": [
+         10.5,
+         12.5
+        ],
+        "what": "Smaller on-map beige mushroom planted on a crimson land fill, with a dark contact shadow under the cloud and the label 'Nagasaki'. Diameter roughly 0.22-0.28 of frame width at 1080. No camera shake, no shock ring, no scene-wide flash. A second pair of flashes hits Japan at t=60.5-62.5 (two smaller bursts, 'atomic bombs were devastating').",
+        "ref": "coggnize_premium_refs/OwwIxhPXheI/OwwIxhPXheI_t11.00.jpg"
+       }
+      },
+      "medallion_portrait_cards": {
+       "apply_to_v6": false,
+       "source_id": "OwwIxhPXheI",
+       "source_url": "https://www.youtube.com/shorts/OwwIxhPXheI",
+       "shape": "Regular octagon (not a circle). Red plate for Hirohito, blue plate for Truman, later a gold-rimmed plate for Stalin. B&W (or muted) bust, gold or black name bar under the crop, hairline rim.",
+       "beats": [
+        {
+         "t_s": [
+          17.5,
+          23.5
+         ],
+         "what": "Paired mid-size plates (~0.18-0.22 of frame width each) over Japan + a 3D US carrier. Yellow soldier CountGrid on the left. Cartoon arms and a handshake stretch between Hirohito and Truman. Name bars: 'Hirohito' / 'Harry S. Truman'. Country type 'Japan' under the left plate.",
+         "ref": "coggnize_premium_refs/OwwIxhPXheI/OwwIxhPXheI_t21.00.jpg"
+        },
+        {
+         "t_s": [
+          32.5,
+          39.0
+         ],
+         "what": "Stalin (or Soviet) medallion, mid-lower third, during the Manchuria arrow invasion. Diameter ~0.22-0.27 W."
+        },
+        {
+         "t_s": [
+          40.0,
+          46.5
+         ],
+         "what": "A yellow circle + prohibition mark over a smaller plate (would occupy / execute the emperor). Icon language, not a new portrait style."
+        },
+        {
+         "t_s": [
+          47.0,
+          50.5
+         ],
+         "what": "Hero Hirohito: octagon red plate ~0.33-0.36 of frame width, shoulders filling the plate, green US-style stacked road sign 'GOOD CHOICE →' / '← BAD CHOICE' mounted on two posts above the medal. Big 'Japan' / 'Hirohito' type underneath. This is the owner-referenced red-plate bust.",
+         "ref": "coggnize_premium_refs/OwwIxhPXheI/OwwIxhPXheI_t47.50.jpg"
+        },
+        {
+         "t_s": [
+          50.5,
+          59.0
+         ],
+         "what": "Two plates travel with curved white arrows (America vs Soviet occupation / throne). Date stamp 'August 15, 1945' on the surrender hold."
+        },
+        {
+         "t_s": [
+          68.0,
+          70.5
+         ],
+         "what": "Smaller Stalin plate (~0.15 W) on the recap hold."
+        }
+       ]
+      },
+      "landmark_and_building_staging": {
+       "apply_to_v6": false,
+       "source_id": "DB7JrTfqbpE",
+       "source_url": "https://www.youtube.com/shorts/DB7JrTfqbpE",
+       "pentagon_present": false,
+       "beats": [
+        {
+         "t_s": [
+          7.0,
+          15.5
+         ],
+         "what": "3D photoreal tanker (top-down, foreshortened) tows a faceted white iceberg on a cable. Iceberg is a volumetric mesh with self-shadow, labeled 'Giant Iceberg' in cyan. The ship is ~0.45-0.55 of frame height. Strongest height/perspective beat in the set after the Tu-95.",
+         "ref": "coggnize_premium_refs/DB7JrTfqbpE/DB7JrTfqbpE_t09.00.jpg"
+        },
+        {
+         "t_s": [
+          17.0,
+          26.5
+         ],
+         "what": "3D Alaska / Gravina-style bridge model laid onto satellite terrain, with a cost callout. The bridge has thickness and a shadow; the camera eases across a forested coastline."
+        },
+        {
+         "t_s": [
+          34.0,
+          42.5
+         ],
+         "what": "Kijŏng-dong Propaganda Village: a compact grey 3D building cluster (blocks, a tower, streets) sitting on the NK/SK border. White glowing border line, crimson north / natural south. Village span ~0.35-0.45 of frame width. Soft drop shadow under the mesh gives height. This is the best 'Pentagon-like building on a map' stand-in in the 4-clip set.",
+         "ref": "coggnize_premium_refs/DB7JrTfqbpE/DB7JrTfqbpE_t35.00.jpg"
+        },
+        {
+         "t_s": [
+          45.0,
+          50.5
+         ],
+         "what": "Bacolod City landmark: a giant golden-brown chicken statue (3D, with a glow) planted on a green-filled island, labeled 'Bacolod City' / 'landmark'. Appears as a hero icon ~0.20-0.28 W, then holds.",
+         "ref": "coggnize_premium_refs/DB7JrTfqbpE/DB7JrTfqbpE_t48.50.jpg"
+        }
+       ]
+      },
+      "depth_and_height": {
+       "apply_to_v6": false,
+       "summary": "Coggnize depth in these 4 is almost entirely '3D prop on a mostly top-down map', not a tilted or parallaxed globe.",
+       "camera_tilt": "Not used as a signature. Occasional punch-in / ease (Pakistan t=26-31, Tsar Bomba bomb-drop, Nagasaki city dive t=8-10) but the map plane stays orthogonal. No horizon, no 45-degree tilt.",
+       "terrain_relief": "Satellite basemap already carries hillshade (visible in sBb Pakistan mountains and DB7 forests). Country fills (crimson, flag textures, green Saudi) are flat overlays on that shaded terrain; they do not add extrusion.",
+       "asset_height_and_shadow": "Planes, bombs, ships, iceberg, village, statue, and mushroom clouds all use a soft contact / drop shadow offset downward. Shadow offset is the main height cue.",
+       "parallax": "No multi-layer map parallax detected. When the camera moves, the overlay graphics stay stuck to the geography (or to a screen-space lower-third). Depth is faked by scaling the 3D prop, not by sliding background layers.",
+       "flag_fill_glow": "sBb t=2-11 and 20-25: flag textures clipped to country polygons with a bright yellow/white edge glow. Flat, but the glow separates the fill from the terrain.",
+       "refs": [
+        "coggnize_premium_refs/LCHCTQCA7YY/LCHCTQCA7YY_t16.00.jpg",
+        "coggnize_premium_refs/DB7JrTfqbpE/DB7JrTfqbpE_t09.00.jpg",
+        "coggnize_premium_refs/sBbMTPhw91U/sBbMTPhw91U_t08.00.jpg"
+       ]
+      }
+     },
+     "unit": "px",
+     "provenance": "measured_partial",
+     "gate": "SKIP",
+     "evidence": {
+      "file": "coggnize_premium_candidates.json",
+      "path": "measurements"
+     },
+     "consumer": "qc_grammar.check_assets",
+     "note": "round badge / medallion grammar from the Coggnize premium pass (portrait licence pending)"
+    },
+    "visual.palette.hsv_band": {
+     "value": {
+      "h_deg": 20.0,
+      "s": 0.17,
+      "v": 0.04,
+      "derivation": "half the distance between the measured ocean HSV (s .55 v .38) and land HSV (s .38 v .42) clusters, rounded up: a frame whose mean sits further than this from the reference cluster is off-palette"
+     },
+     "unit": "deg/0-1",
+     "provenance": "derived",
+     "gate": "WARN",
+     "evidence": {
+      "file": "learned_reference_extras.json",
+      "path": "map_color"
+     },
+     "consumer": "qc_grammar.check_visual_similarity",
+     "note": "tolerance for the mechanical HSV similarity gate (output vs measured reference ink)"
+    },
+    "visual.typography.native_crop": {
+     "value": {
+      "min_contrast": 3.0,
+      "ink_match_tol_px": 3.0
+     },
+     "unit": "ratio/px",
+     "provenance": "measured_partial",
+     "gate": "WARN",
+     "evidence": {
+      "file": "learned_text_styles.json",
+      "path": "contrast_safe"
+     },
+     "consumer": "qc_grammar.check_native_crop",
+     "note": "a 1:1 native-resolution crop of a key element must hold the measured ink contrast"
+    }
+   }
+  },
+  "motion": {
+   "note": "Camera breath and overlay motion: easing, holds, ident window, stack stride.",
+   "rules": {
+    "motion.easing": {
+     "value": {
+      "type": "exp_out",
+      "k": 0.75,
+      "measured_front_to_back_ratio_median": 1.251,
+      "measured_front_to_back_ratio_p10_p90": [
+       0.804,
+       2.0234
+      ]
+     },
+     "unit": "curve",
+     "provenance": "measured",
+     "gate": "WARN",
+     "evidence": {
+      "file": "geoglobetales_presets.json",
+      "path": "camera_policy.easing_curve_shape"
+     },
+     "consumer": "camera_planner.exp_out",
+     "note": "exp_out with k=0.75; measured front/back speed ratio median 1.25 over 57 references"
+    },
+    "motion.hold": {
+     "value": {
+      "hold_min_s": 0.5,
+      "hold_max_s": 2.5,
+      "readability_target_s": [
+       0.5,
+       1.0
+      ],
+      "trigger": "key_number_or_label_only"
+     },
+     "unit": "s",
+     "provenance": "measured",
+     "gate": "FAIL",
+     "evidence": {
+      "file": "geoglobetales_presets.json",
+      "path": "camera_policy.qc_bounds"
+     },
+     "consumer": "qc_grammar.check_camera_breath",
+     "note": "camera holds 0.5-2.5 s and only for a number/label"
+    },
+    "motion.ident_zoom": {
+     "value": {
+      "ident_zoom_in_s": 0.9,
+      "ident_zoom_hold_s": 0.6,
+      "ident_zoom_out_s": 0.0,
+      "ident_zoom_magnitude": 1.659,
+      "ident_zoom_target_px": 264.0,
+      "ident_zoom_size_driven": true
+     },
+     "unit": "s/x",
+     "provenance": "measured",
+     "gate": "WARN",
+     "evidence": {
+      "file": "learned_ident_zoom.json",
+      "path": "tokens"
+     },
+     "consumer": "qc_grammar.check_camera_breath",
+     "note": "ident-zoom in/hold/out and magnitude measured across the audited shorts"
+    },
+    "motion.ident_hold": {
+     "value": {
+      "ident_hold_s": 1.0,
+      "bounds": [
+       0.8,
+       1.2
+      ],
+      "ident_speed_max_px_s": 28.0
+     },
+     "unit": "s/px",
+     "provenance": "measured",
+     "gate": "FAIL",
+     "evidence": {
+      "file": "learned_coverage.json",
+      "path": "motion"
+     },
+     "consumer": "modules.ident_hold_visible",
+     "note": "asset is almost stopped (<=28 px/s) while it is named"
+    },
+    "motion.asset_speed": {
+     "value": 220.0,
+     "unit": "px/s",
+     "provenance": "measured",
+     "gate": "WARN",
+     "evidence": {
+      "file": "learned_coverage.json",
+      "path": "motion.asset_speed_px_s_p90"
+     },
+     "consumer": "style_system.load",
+     "note": "cruise cap of a moving prop @1080"
+    },
+    "motion.settle_tau": {
+     "value": 0.4,
+     "unit": "s",
+     "provenance": "measured_partial",
+     "gate": "WARN",
+     "evidence": {
+      "file": "learned_rhythm.json",
+      "path": "motion.speed_tau_s"
+     },
+     "consumer": "style_system.load",
+     "note": "first-order ramp between ident and cruise (measured settle window)"
+    },
+    "motion.overlay_stride": {
+     "value": {
+      "dwell_p50_s": 0.5,
+      "pop_in_s_max": 0.3,
+      "stride_min_s": 0.5,
+      "stride_max_s": 1.2
+     },
+     "unit": "s",
+     "provenance": "derived",
+     "gate": "WARN",
+     "evidence": {
+      "file": "learned_coverage.json",
+      "path": "typography_motion"
+     },
+     "consumer": "qc_grammar.check_overlay_stride",
+     "note": "overlay stack stride: min = measured label dwell p50 (0.5 s), max = shot p10 (1.2 s from learned_reference_extras.cuts), pop-in <=0.3 s hard fade (no slide-on)"
+    },
+    "motion.appear_fade": {
+     "value": {
+      "appear_fade_s": 0.2,
+      "exit_fade_s": 0.2
+     },
+     "unit": "s",
+     "provenance": "measured_partial",
+     "gate": "WARN",
+     "evidence": {
+      "file": "learned_coverage.json",
+      "path": "typography_motion.notes"
+     },
+     "consumer": "episode_render._narr_ramp",
+     "note": "appear/exit is a hard cut or a fade under 0.3 s, never a slide"
+    }
+   }
+  },
+  "audio": {
+   "note": "Narration pace, pauses, SFX density, cue placement, caption emphasis.",
+   "rules": {
+    "audio.narration_pace": {
+     "value": {
+      "wpm_overall_pass": [
+       170.0,
+       198.0
+      ],
+      "wpm_overall_warn": [
+       160.0,
+       212.0
+      ],
+      "wpm_speaking_pass": [
+       185.0,
+       222.0
+      ],
+      "note": "measured 179.5-183.1 WPM overall, 195.8-208.6 WPM while speaking (2 x 720p Whisper); the TTS rate is set from this band, never negative"
+     },
+     "unit": "wpm",
+     "provenance": "measured",
+     "gate": "WARN",
+     "evidence": {
+      "file": "rules.yaml",
+      "path": "audio_pace_qc"
+     },
+     "consumer": "qc_grammar.check_audio",
+     "note": "narration pace of the reference voice; TTS rate is set from it, not guessed"
+    },
+    "audio.pauses": {
+     "value": {
+      "forbid_negative_tts_rate": true,
+      "min_tts_rate_pct": 0.0,
+      "wpm_overall_bounds_pass": [
+       170.0,
+       198.0
+      ],
+      "wpm_overall_bounds_warn": [
+       160.0,
+       212.0
+      ],
+      "wpm_speaking_bounds_pass": [
+       185.0,
+       222.0
+      ],
+      "wpm_speaking_bounds_warn": [
+       175.0,
+       235.0
+      ],
+      "pause_median_s_pass": [
+       0.15,
+       0.4
+      ],
+      "pause_median_s_warn": [
+       0.1,
+       0.55
+      ],
+      "pause_p90_s_pass_max": 0.66,
+      "pause_p90_s_warn_max": 0.85
+     },
+     "unit": "ms",
+     "provenance": "measured",
+     "gate": "WARN",
+     "evidence": {
+      "file": "rules.yaml",
+      "path": "audio_pace_qc"
+     },
+     "consumer": "qc_grammar.check_audio",
+     "note": "pause median 0.15-0.40 s (pass), p90 <=0.66 s; WPM bands around the measured 179-183"
+    },
+    "audio.sfx_density": {
+     "value": {
+      "sfx_events_per_10s_p50": 10.77,
+      "sfx_events_per_10s_p90": 12.0,
+      "silence_frac_p50": 0.289,
+      "speech_frac_p50": 0.426,
+      "music_frac_p50": 0.258
+     },
+     "unit": "events/10s",
+     "provenance": "measured",
+     "gate": "FAIL",
+     "evidence": {
+      "file": "learned_coverage.json",
+      "path": "audio"
+     },
+     "consumer": "qc_grammar.check_audio",
+     "note": "cue density and the silent/speech/music split of the reference"
+    },
+    "audio.cue_offset": {
+     "value": {
+      "p50": null,
+      "note": "needs stems; low confidence"
+     },
+     "unit": "s",
+     "provenance": "unmeasured",
+     "gate": "SKIP",
+     "evidence": {
+      "file": "learned_reference_extras.json",
+      "path": "audio.sfx_offset_s"
+     },
+     "consumer": "qc_grammar.check_audio",
+     "note": "where a cue sits against its element: still unmeasured (needs stems) - never gates"
+    },
+    "audio.mix": {
+     "value": {
+      "music_duck_db": -8.0,
+      "true_peak_db_max": -1.0
+     },
+     "unit": "dB",
+     "provenance": "measured",
+     "gate": "WARN",
+     "evidence": {
+      "file": "learned_reference_extras.json",
+      "path": "audio"
+     },
+     "consumer": "qc_grammar.check_audio",
+     "note": "ducking and true-peak ceiling"
+    },
+    "audio.caption_emphasis": {
+     "value": {
+      "ink_match_tol_px": 3.0,
+      "min_ratio": 3.0
+     },
+     "unit": "px",
+     "provenance": "measured_partial",
+     "gate": "WARN",
+     "evidence": {
+      "file": "learned_text_styles.json",
+      "path": "contrast_safe"
+     },
+     "consumer": "qc_grammar.check_typography",
+     "note": "keyword emphasis keeps >=3:1 contrast against the plate inside this ink tolerance"
+    }
+   }
+  },
+  "narrative": {
+   "note": "Hook, shot length, transition mix, per-screen density, plate swap, ending.",
+   "rules": {
+    "narrative.hook": {
+     "value": {
+      "status": "measured_partial",
+      "first_move_s": {
+       "p50": 0.2,
+       "p90": 0.8
+      },
+      "first_spoken_word_s": {
+       "p50": 0.5,
+       "p90": 1.1
+      },
+      "first_3s_zoom": {
+       "map_pullout_frac": 1.0,
+       "note": "every ref opens on a map pull-out, a 3D object, a wordmark or a photo card"
+      },
+      "types": [
+       "map_pullout",
+       "object_3d",
+       "wordmark",
+       "photo_card"
+      ],
+      "required": {
+       "first_move_s_max": 1.0,
+       "first_word_s_max": 1.5
+      },
+      "source": "flipcut/research/pickle_request_reference_extras.md §1"
+     },
+     "unit": "s",
+     "provenance": "measured_partial",
+     "gate": "FAIL",
+     "evidence": {
+      "file": "learned_reference_extras.json",
+      "path": "hook"
+     },
+     "consumer": "qc_grammar.check_hook",
+     "note": "first move <=1.0 s, first spoken word <=1.5 s, 4 hook types"
+    },
+    "narrative.shot_len": {
+     "value": {
+      "p10": 1.2,
+      "p50": 2.4,
+      "p90": 4.6
+     },
+     "unit": "s",
+     "provenance": "measured_partial",
+     "gate": "WARN",
+     "evidence": {
+      "file": "learned_reference_extras.json",
+      "path": "cuts.shot_len_s"
+     },
+     "consumer": "qc_grammar.check_shot_len",
+     "note": "shot length p10/p50/p90 of the reference cuts"
+    },
+    "narrative.transitions": {
+     "value": {
+      "ggt_local": {
+       "cut": 399,
+       "whip_pan": 385,
+       "hold_or_glide": 272,
+       "flash": 109,
+       "dissolve": 73
+      },
+      "coggnize": {
+       "whip_pan": 9,
+       "flash": 4,
+       "hold_or_glide": 12,
+       "cut": 20
+      },
+      "ggt_scene_seg56": {
+       "zoom_through": 574,
+       "cut": 418,
+       "dissolve": 30,
+       "whip_pan": 13
+      },
+      "notes": "Authoritative GGT census is scene_seg56 (720p, higher temporal density): zoom_through 574, cut 418, dissolve 30, whip_pan 13. The 2 fps / 360px audit classifier over-calls whip_pan (typography and short pans); do not use it as the transition prior. Coggnize (visual): harder cuts and longer colour-fill holds, plus occasional whip-like moves (sBb t≈12, t≈16)."
+     },
+     "unit": "count",
+     "provenance": "measured_partial",
+     "gate": "SKIP",
+     "evidence": {
+      "file": "learned_coverage.json",
+      "path": "transitions"
+     },
+     "consumer": "qc_grammar.check_transitions",
+     "note": "transition census (authoritative GGT count is scene_seg56: zoom_through 574, cut 418)"
+    },
+    "narrative.density": {
+     "value": {
+      "max_labels_on_screen": 4,
+      "top_14pct_clear": true,
+      "top_header_ink_max": 0.0072
+     },
+     "unit": "count",
+     "provenance": "measured",
+     "gate": "FAIL",
+     "evidence": {
+      "file": "geoglobetales_presets.json",
+      "path": "camera_policy.qc_bounds"
+     },
+     "consumer": "qc_grammar.check_density",
+     "note": "information cap per screen: 4 labels, top 14 % kept clear"
+    },
+    "narrative.duration": {
+     "value": {
+      "min": 45.0,
+      "post_2025_10_ggt_p10": 67.0,
+      "post_2025_10_ggt_p90": 101.0,
+      "max": 115.0
+     },
+     "unit": "s",
+     "provenance": "measured",
+     "gate": "WARN",
+     "evidence": {
+      "file": "geoglobetales_presets.json",
+      "path": "qc_thresholds.duration_s"
+     },
+     "consumer": "qc_grammar.check_duration",
+     "note": "episode length band (post-2025-10 GGT p10-p90 67-101 s)"
+    },
+    "narrative.hook_rules": {
+     "value": {
+      "caption_present_at_t0_4s": true,
+      "min_motion_bursts": 2,
+      "max_empty_intro_s": 0.0
+     },
+     "unit": "rule",
+     "provenance": "measured",
+     "gate": "FAIL",
+     "evidence": {
+      "file": "geoglobetales_presets.json",
+      "path": "qc_thresholds.hook_first_3s"
+     },
+     "consumer": "qc_grammar.check_hook",
+     "note": "caption up by 0.4 s, >=2 motion bursts in the first 3 s, no empty intro"
+    },
+    "narrative.title_grammar": {
+     "value": {
+      "question_why": {
+       "n": 4,
+       "frac": 0.4,
+       "ids": [
+        "sBbMTPhw91U",
+        "YYW8gmXmQyE",
+        "_NwUL3-o-I8",
+        "8fhTMC5ORcI"
+       ]
+      },
+      "question_how": {
+       "n": 1,
+       "frac": 0.1,
+       "ids": [
+        "WrGEtN6Szm0"
+       ]
+      },
+      "question_what_if": {
+       "n": 1,
+       "frac": 0.1,
+       "ids": [
+        "dVH_1ke1D1g"
+       ]
+      },
+      "superlative_most": {
+       "n": 2,
+       "frac": 0.2,
+       "ids": [
+        "LCHCTQCA7YY",
+        "DB7JrTfqbpE"
+       ]
+      },
+      "number_in_title": {
+       "n": 0,
+       "frac": 0.0,
+       "ids": []
+      },
+      "contrast_marker": {
+       "n": 5,
+       "frac": 0.5,
+       "ids": [
+        "OwwIxhPXheI",
+        "sBbMTPhw91U",
+        "YYW8gmXmQyE",
+        "_NwUL3-o-I8",
+        "WrGEtN6Szm0"
+       ]
+      },
+      "caps_emphasis": {
+       "n": 9,
+       "frac": 0.9,
+       "ids": [
+        "OwwIxhPXheI",
+        "sBbMTPhw91U",
+        "LCHCTQCA7YY",
+        "DB7JrTfqbpE",
+        "_NwUL3-o-I8",
+        "WrGEtN6Szm0",
+        "mzgh3y1UpKE",
+        "dVH_1ke1D1g",
+        "8fhTMC5ORcI"
+       ]
+      },
+      "tactic_verb": {
+       "n": 4,
+       "frac": 0.4,
+       "ids": [
+        "WrGEtN6Szm0",
+        "mzgh3y1UpKE",
+        "dVH_1ke1D1g",
+        "8fhTMC5ORcI"
+       ]
+      },
+      "n": 10
+     },
+     "unit": "frac",
+     "provenance": "measured",
+     "gate": "SKIP",
+     "evidence": {
+      "file": "coggnize_catalog.json",
+      "path": "title_grammar"
+     },
+     "consumer": "qc_grammar.check_title",
+     "note": "hook wording of the 10 Coggnize titles: 40 % start with 'Why', 90 % carry a caps word"
+    },
+    "narrative.ending": {
+     "value": {
+      "status": "measured",
+      "kinds": [
+       "fade_black",
+       "globe_payoff",
+       "date_title"
+      ],
+      "last4s_brightness": {
+       "p50": 0.42,
+       "p90": 0.71
+      },
+      "audio_rms_last4s": {
+       "p50": -31.0
+      },
+      "fade_s": 0.6,
+      "loop_match": true,
+      "source": "flipcut/research/pickle_request_reference_extras.md §8"
+     },
+     "unit": "rule",
+     "provenance": "measured_partial",
+     "gate": "WARN",
+     "evidence": {
+      "file": "learned_reference_extras.json",
+      "path": "ending"
+     },
+     "consumer": "qc_grammar.check_ending",
+     "note": "how the reference closes (button / map pull-back / held fact)"
+    }
+   }
+  },
+  "continuity": {
+   "note": "Cut and plate continuity: shot length, edge smear, caption overlap, seams, cue.",
+   "rules": {
+    "continuity.shot_min_s": {
+     "value": 0.4,
+     "unit": "s",
+     "provenance": "measured_partial",
+     "gate": "WARN",
+     "evidence": {
+      "file": "learned_reference_extras.json",
+      "path": "cuts.min_shot_s"
+     },
+     "consumer": "qc_grammar.check_continuity",
+     "note": "a cut shorter than the reference's shortest shot reads as a flash frame"
+    },
+    "continuity.cut_sfx": {
+     "value": true,
+     "unit": "rule",
+     "provenance": "measured_partial",
+     "gate": "WARN",
+     "evidence": {
+      "file": "learned_reference_extras.json",
+      "path": "cuts.cut_sfx"
+     },
+     "consumer": "qc_grammar.check_continuity",
+     "note": "every hard cut in the reference carries a cue; a silent cut is a discontinuity"
+    },
+    "continuity.transition_kinds": {
+     "value": [
+      "cut",
+      "dissolve",
+      "zoom_through",
+      "whip_pan"
+     ],
+     "unit": "list",
+     "provenance": "measured_partial",
+     "gate": "SKIP",
+     "evidence": {
+      "file": "learned_reference_extras.json",
+      "path": "cuts.transitions"
+     },
+     "consumer": "qc_grammar.check_continuity",
+     "note": "the only transitions the reference uses: cut / dissolve / zoom_through / whip_pan"
+    },
+    "continuity.edge_smear": {
+     "value": {
+      "warn_px": 12.0,
+      "fail_px": 20.0,
+      "sample_interval_s": 0.4
+     },
+     "unit": "px",
+     "provenance": "measured",
+     "gate": "FAIL",
+     "evidence": {
+      "file": "rules.yaml",
+      "path": "motion_strip_qc"
+     },
+     "consumer": "qc_grammar.check_continuity",
+     "note": "a cut/plate boundary that smears the frame edge: fail above 20 px, warn above 12 px"
+    },
+    "continuity.subtitle_overlap": {
+     "value": 1,
+     "unit": "frames",
+     "provenance": "measured",
+     "gate": "FAIL",
+     "evidence": {
+      "file": "rules.yaml",
+      "path": "motion_strip_qc.subtitle_crossfade_overlap_fail_frames"
+     },
+     "consumer": "qc_grammar.check_continuity",
+     "note": "two captions may not be visible in the same frame (crossfade overlap = 1 frame fails)"
+    },
+    "continuity.zoom_through_max_s": {
+     "value": 0.5,
+     "unit": "s",
+     "provenance": "measured_partial",
+     "gate": "WARN",
+     "evidence": {
+      "file": "learned_rhythm.json",
+      "path": "transition_rule.zoom_through.max_dur_s"
+     },
+     "consumer": "qc_grammar.check_continuity",
+     "note": "a chapter zoom-through completes inside half a second, otherwise it is a glide"
+    },
+    "continuity.plate_seam_luma": {
+     "value": 2.0,
+     "unit": "luma",
+     "provenance": "token",
+     "gate": "SKIP",
+     "evidence": {
+      "file": "qc_checklist.py",
+      "path": "BAND_STEP_FAIL"
+     },
+     "consumer": "qc_grammar.check_continuity",
+     "note": "a full-width one-row luma step this large is a plate/tile seam (code threshold, not measured)"
+    }
+   }
+  },
+  "safe_zone": {
+   "note": "Mobile UI safe zone: top header, side margin, bottom caption/UI band, right rail.",
+   "rules": {
+    "safe_zone.top_pct": {
+     "value": {
+      "clear_pct": 14,
+      "ink_max": 0.0072
+     },
+     "unit": "%H",
+     "provenance": "measured",
+     "gate": "FAIL",
+     "evidence": {
+      "file": "geoglobetales_presets.json",
+      "path": "camera_policy.qc_bounds"
+     },
+     "consumer": "qc_grammar.check_safe_zone",
+     "note": "top 14 % stays clear (measured header ink <= 0.72 % of pixels)"
+    },
+    "safe_zone.side_margin_px": {
+     "value": 54,
+     "unit": "px",
+     "provenance": "measured_partial",
+     "gate": "WARN",
+     "evidence": {
+      "file": "inputs/playlist_presets.json",
+      "path": "common.safe_area.side_margin_px"
+     },
+     "consumer": "qc_grammar.check_safe_zone",
+     "note": "side margin kept free of labels/graphics"
+    },
+    "safe_zone.bottom_ui_pct": {
+     "value": 30,
+     "unit": "%H",
+     "provenance": "measured_partial",
+     "gate": "FAIL",
+     "evidence": {
+      "file": "inputs/playlist_presets.json",
+      "path": "common.safe_area.caption_zone_bottom_pct"
+     },
+     "consumer": "qc_grammar.check_safe_zone",
+     "note": "bottom 30 % is the caption/UI band; no label or graphic may sit there"
+    },
+    "safe_zone.right_rail_pct": {
+     "value": {
+      "width_pct": 15.0,
+      "note": "YouTube Shorts action rail (like/comment/share); no reference measurement in the corpus - proposal, never gates"
+     },
+     "unit": "%W",
+     "provenance": "proposal",
+     "gate": "SKIP",
+     "evidence": {
+      "file": "inputs/playlist_presets.json",
+      "path": "common.canvas"
+     },
+     "consumer": "qc_grammar.check_safe_zone",
+     "note": "right action rail reserved for the platform UI"
+    }
+   }
+  }
+ },
+ "bindings": {
+  "visual.palette.ocean_hex": {
+   "consumer": "qc_grammar.check_palette",
+   "token": "grammar.visual.palette.ocean_hex"
+  },
+  "visual.palette.land_hex": {
+   "consumer": "qc_grammar.check_palette",
+   "token": "grammar.visual.palette.land_hex"
+  },
+  "visual.palette.land_hsv": {
+   "consumer": "qc_grammar.check_palette",
+   "token": "grammar.visual.palette.land_hsv"
+  },
+  "visual.palette.ocean_hsv": {
+   "consumer": "qc_grammar.check_palette",
+   "token": "grammar.visual.palette.ocean_hsv"
+  },
+  "visual.palette.saturation_scale": {
+   "consumer": "style_system.load",
+   "token": "grammar.visual.palette.saturation_scale"
+  },
+  "visual.palette.vignette": {
+   "consumer": "style_system.load",
+   "token": "grammar.visual.palette.vignette"
+  },
+  "visual.palette.focus_dim": {
+   "consumer": "style_system.load",
+   "token": "grammar.visual.palette.focus_dim"
+  },
+  "visual.palette.neon_p90": {
+   "consumer": "qc_grammar.check_palette",
+   "token": "grammar.visual.palette.neon_p90"
+  },
+  "visual.palette.samples": {
+   "consumer": "qc_grammar.check_palette",
+   "token": "grammar.visual.palette.samples"
+  },
+  "visual.palette.grade_temp": {
+   "consumer": "style_system.load",
+   "token": "grammar.visual.palette.grade_temp"
+  },
+  "visual.region.hatch": {
+   "consumer": "style_system.load",
+   "token": "grammar.visual.region.hatch"
+  },
+  "visual.region.border": {
+   "consumer": "style_system.load",
+   "token": "grammar.visual.region.border"
+  },
+  "visual.region.chokepoint_ring": {
+   "consumer": "style_system.load",
+   "token": "grammar.visual.region.chokepoint_ring"
+  },
+  "visual.region.appear_s": {
+   "consumer": "modules.region_weight",
+   "token": "grammar.visual.region.appear_s"
+  },
+  "visual.region.glow_rim": {
+   "consumer": "qc_grammar.check_region_usage",
+   "token": "grammar.visual.region.glow_rim"
+  },
+  "visual.region.fill_share": {
+   "consumer": "qc_grammar.check_region_usage",
+   "token": "grammar.visual.region.fill_share"
+  },
+  "visual.region.mute_share": {
+   "consumer": "qc_grammar.check_region_usage",
+   "token": "grammar.visual.region.mute_share"
+  },
+  "visual.region.glow_share": {
+   "consumer": "style_system.load",
+   "token": "grammar.visual.region.glow_share"
+  },
+  "visual.typography.boxed_text": {
+   "consumer": "qc_grammar.check_typography",
+   "token": "grammar.visual.typography.boxed_text"
+  },
+  "visual.typography.accent_hex": {
+   "consumer": "episode_render.op_label",
+   "token": "grammar.visual.typography.accent_hex"
+  },
+  "visual.typography.stroke_px": {
+   "consumer": "qc_grammar.check_typography",
+   "token": "grammar.visual.typography.stroke_px"
+  },
+  "visual.typography.caption": {
+   "consumer": "qc_grammar.check_caption_band",
+   "token": "grammar.visual.typography.caption"
+  },
+  "visual.typography.place_name": {
+   "consumer": "qc_grammar.check_typography",
+   "token": "grammar.visual.typography.place_name"
+  },
+  "visual.typography.number_cap": {
+   "consumer": "qc_grammar.check_typography",
+   "token": "grammar.visual.typography.number_cap"
+  },
+  "visual.typography.leader": {
+   "consumer": "modules.LabelSmoother",
+   "token": "grammar.visual.typography.leader"
+  },
+  "visual.typography.min_dwell_s": {
+   "consumer": "qc_grammar.check_typography",
+   "token": "grammar.visual.typography.min_dwell_s"
+  },
+  "visual.typography.chip": {
+   "consumer": "qc_grammar.check_typography",
+   "token": "grammar.visual.typography.chip"
+  },
+  "visual.typography.measured_px": {
+   "consumer": "qc_grammar.check_typography",
+   "token": "grammar.visual.typography.measured_px"
+  },
+  "visual.plates.satellite": {
+   "consumer": "style_system.load",
+   "token": "grammar.visual.plates.satellite"
+  },
+  "visual.plates.slate": {
+   "consumer": "style_system.load",
+   "token": "grammar.visual.plates.slate"
+  },
+  "visual.plates.parchment": {
+   "consumer": "style_system.load",
+   "token": "grammar.visual.plates.parchment"
+  },
+  "visual.plates.painterly": {
+   "consumer": "style_system.load",
+   "token": "grammar.visual.plates.painterly"
+  },
+  "visual.plates.muted": {
+   "consumer": "style_system.load",
+   "token": "grammar.visual.plates.muted"
+  },
+  "visual.plates.blueprint": {
+   "consumer": "style_system.load",
+   "token": "grammar.visual.plates.blueprint"
+  },
+  "visual.plates.swap": {
+   "consumer": "qc_grammar.check_transitions",
+   "token": "grammar.visual.plates.swap"
+  },
+  "visual.props.readable_px": {
+   "consumer": "style_system.load",
+   "token": "grammar.visual.props.readable_px"
+  },
+  "visual.props.hero_pct": {
+   "consumer": "style_system.load",
+   "token": "grammar.visual.props.hero_pct"
+  },
+  "visual.props.heading": {
+   "consumer": "style_system.load",
+   "token": "grammar.visual.props.heading"
+  },
+  "visual.props.badge": {
+   "consumer": "qc_grammar.check_assets",
+   "token": "grammar.visual.props.badge"
+  },
+  "motion.easing": {
+   "consumer": "camera_planner.exp_out",
+   "token": "grammar.motion.easing"
+  },
+  "motion.hold": {
+   "consumer": "qc_grammar.check_camera_breath",
+   "token": "grammar.motion.hold"
+  },
+  "motion.ident_zoom": {
+   "consumer": "qc_grammar.check_camera_breath",
+   "token": "grammar.motion.ident_zoom"
+  },
+  "motion.ident_hold": {
+   "consumer": "modules.ident_hold_visible",
+   "token": "grammar.motion.ident_hold"
+  },
+  "motion.asset_speed": {
+   "consumer": "style_system.load",
+   "token": "grammar.motion.asset_speed"
+  },
+  "motion.settle_tau": {
+   "consumer": "style_system.load",
+   "token": "grammar.motion.settle_tau"
+  },
+  "motion.overlay_stride": {
+   "consumer": "qc_grammar.check_overlay_stride",
+   "token": "grammar.motion.overlay_stride"
+  },
+  "motion.appear_fade": {
+   "consumer": "episode_render._narr_ramp",
+   "token": "grammar.motion.appear_fade"
+  },
+  "audio.narration_pace": {
+   "consumer": "qc_grammar.check_audio",
+   "token": "grammar.audio.narration_pace"
+  },
+  "audio.pauses": {
+   "consumer": "qc_grammar.check_audio",
+   "token": "grammar.audio.pauses"
+  },
+  "audio.sfx_density": {
+   "consumer": "qc_grammar.check_audio",
+   "token": "grammar.audio.sfx_density"
+  },
+  "audio.cue_offset": {
+   "consumer": "qc_grammar.check_audio",
+   "token": "grammar.audio.cue_offset"
+  },
+  "audio.mix": {
+   "consumer": "qc_grammar.check_audio",
+   "token": "grammar.audio.mix"
+  },
+  "audio.caption_emphasis": {
+   "consumer": "qc_grammar.check_typography",
+   "token": "grammar.audio.caption_emphasis"
+  },
+  "narrative.hook": {
+   "consumer": "qc_grammar.check_hook",
+   "token": "grammar.narrative.hook"
+  },
+  "narrative.shot_len": {
+   "consumer": "qc_grammar.check_shot_len",
+   "token": "grammar.narrative.shot_len"
+  },
+  "narrative.transitions": {
+   "consumer": "qc_grammar.check_transitions",
+   "token": "grammar.narrative.transitions"
+  },
+  "narrative.density": {
+   "consumer": "qc_grammar.check_density",
+   "token": "grammar.narrative.density"
+  },
+  "narrative.duration": {
+   "consumer": "qc_grammar.check_duration",
+   "token": "grammar.narrative.duration"
+  },
+  "narrative.hook_rules": {
+   "consumer": "qc_grammar.check_hook",
+   "token": "grammar.narrative.hook_rules"
+  },
+  "narrative.title_grammar": {
+   "consumer": "qc_grammar.check_title",
+   "token": "grammar.narrative.title_grammar"
+  },
+  "narrative.ending": {
+   "consumer": "qc_grammar.check_ending",
+   "token": "grammar.narrative.ending"
+  },
+  "visual.palette.hsv_band": {
+   "consumer": "qc_grammar.check_visual_similarity",
+   "token": "grammar.visual.palette.hsv_band"
+  },
+  "visual.typography.native_crop": {
+   "consumer": "qc_grammar.check_native_crop",
+   "token": "grammar.visual.typography.native_crop"
+  },
+  "continuity.shot_min_s": {
+   "consumer": "qc_grammar.check_continuity",
+   "token": "grammar.continuity.shot_min_s"
+  },
+  "continuity.cut_sfx": {
+   "consumer": "qc_grammar.check_continuity",
+   "token": "grammar.continuity.cut_sfx"
+  },
+  "continuity.transition_kinds": {
+   "consumer": "qc_grammar.check_continuity",
+   "token": "grammar.continuity.transition_kinds"
+  },
+  "continuity.edge_smear": {
+   "consumer": "qc_grammar.check_continuity",
+   "token": "grammar.continuity.edge_smear"
+  },
+  "continuity.subtitle_overlap": {
+   "consumer": "qc_grammar.check_continuity",
+   "token": "grammar.continuity.subtitle_overlap"
+  },
+  "continuity.zoom_through_max_s": {
+   "consumer": "qc_grammar.check_continuity",
+   "token": "grammar.continuity.zoom_through_max_s"
+  },
+  "continuity.plate_seam_luma": {
+   "consumer": "qc_grammar.check_continuity",
+   "token": "grammar.continuity.plate_seam_luma"
+  },
+  "safe_zone.top_pct": {
+   "consumer": "qc_grammar.check_safe_zone",
+   "token": "grammar.safe_zone.top_pct"
+  },
+  "safe_zone.side_margin_px": {
+   "consumer": "qc_grammar.check_safe_zone",
+   "token": "grammar.safe_zone.side_margin_px"
+  },
+  "safe_zone.bottom_ui_pct": {
+   "consumer": "qc_grammar.check_safe_zone",
+   "token": "grammar.safe_zone.bottom_ui_pct"
+  },
+  "safe_zone.right_rail_pct": {
+   "consumer": "qc_grammar.check_safe_zone",
+   "token": "grammar.safe_zone.right_rail_pct"
+  }
+ },
+ "consumers": {
+  "schema": "meta",
+  "generated_by": "meta",
+  "source_docs": "meta",
+  "coverage": "qc_only",
+  "counts": "meta",
+  "bindings": "meta",
+  "families": "render_and_qc",
+  "kind_fields": {
+   "note": "meta",
+   "evidence": "meta",
+   "unit": "meta",
+   "gate": "meta",
+   "provenance": "meta",
+   "consumer": "meta",
+   "token": "meta",
+   "value": "render_and_qc"
+  }
+ },
+ "counts": {
+  "rules": 74,
+  "by_gate": {
+   "FAIL": 14,
+   "WARN": 44,
+   "SKIP": 16
+  },
+  "by_provenance": {
+   "measured": 48,
+   "measured_partial": 18,
+   "derived": 3,
+   "proposal": 2,
+   "unmeasured": 1
+  }
+ }
+}

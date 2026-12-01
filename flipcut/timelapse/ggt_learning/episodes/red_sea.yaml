@@ -130,14 +130,15 @@ beats:
       - {at_s: [1.55, 2.95], bbox: [37.0, 8.5, 46.8, 20.5], pad: 0.18, min_span: 12}
     ops:
       - {op: chokepoint_ring, at: BAB, pulse: true, label: {text: "BAB EL-MANDEB", until: 1.2, dy: 70}}
-      # the subject shape reads as ink in the hook: the country itself gets its flag fill
-      # (territory_flag_fill, 3-tier rule), the micro neighbour Djibouti gets a flat flag badge
-      # over a dark name plate (never a 3D tack - GGT grammar), and the zone hatch is reserved
-      # for a state/range beat (b04).
-      - {op: fill, country: Yemen, flag: YE, subject: true, alpha: 0.62, at_frac: 0.12,
-         rim_w: 4, glow: 0.6}
-      - {op: micro_flag, country: Djibouti, code: DJ, label: "DJIBOUTI", w: 84,
-         dx: 70, dy: -54, at_frac: 0.18}
+      # The subject shape reads as ink in the hook. This episode's playlist is `modern_geo`, and
+      # the GGT corpus was measured as drawing NO flag in it (ggt_flag_callout_visual.json ->
+      # flags.modern_geo_route "No flag, no 3D tack.", red_sea_v5_policy.flags "omit entirely").
+      # So the country takes the ordinary ink fill + its name, and the micro neighbour is named
+      # with a label - no flag fill, no flag badge. Do not write `flag:` / `micro_flag` into a
+      # modern_geo episode: the genre gate (ggt_flag_rules.genre_gate) refuses it anyway and
+      # records mode='none' / reason=genre_omits_flags instead of painting.
+      - {op: fill, country: Yemen, subject: true, alpha: 0.55, at_frac: 0.12, rim_w: 4, glow: 0.55}
+      - {op: label, at: DJIBOUTI_LBL, text: "DJIBOUTI", after_frac: 0.18}
       # level-up 1: the hook card (heavy type, accent word with a neon bloom) plus a thick
       # hand-drawn curve down to the strait. Screen-anchored type, geo-tracking arrow tip.
       - {op: hook_text, accent: "12%", lines: ["of world trade", "one 30-km gap"],
@@ -190,8 +191,8 @@ beats:
     ops:
       - {op: route, route: asia, ship: asia_container}
       # 3-tier rule, one meaning per beat: this beat is about a STATE OF THE GROUND (the Houthi
-      # northwest), so the zone takes the 45-degree occupation hatch and the country keeps its
-      # flag for the beats that name it (b01/b06). Never both on one polygon.
+      # northwest), so the zone takes the 45-degree occupation hatch (the one flag-branch mode
+      # modern_geo keeps) and the country is named on its own land. Never both on one polygon.
       - {op: label, at: YEMEN_LBL, text: "YEMEN"}
       - {op: hatch_zone, zone: houthi, at_frac: 0.05, rim_w: 5}
       - {op: focus_dim, at: BAB, r_km: 260, at_frac: 0.05}
@@ -238,11 +239,11 @@ beats:
     ops:
       - {op: route, route: asia, ship: asia_container}
       - {op: measure, line: strait, draw: [0.0, 1.2], at_frac: 0.42}   # the 30 km figure is the number op; no duplicate label
-      # Yemen = the named country (flag fill); Djibouti = micro territory (flat badge + name
-      # plate). Replaces the pair of 3D flag cards that buried the measure line.
-      - {op: fill, country: Yemen, flag: YE, subject: true, alpha: 0.60, at_frac: 0.30, rim_w: 4, glow: 0.55}
-      - {op: micro_flag, country: Djibouti, code: DJ, label: "DJIBOUTI", w: 84,
-         dx: 96, dy: 26, at_frac: 0.30}
+      # Yemen is the named country and Djibouti the micro neighbour, both written as type on
+      # the land (modern_geo: no flag fill, no flag badge - see the genre gate note in b01).
+      # This replaces the pair of 3D flag cards that buried the measure line.
+      - {op: fill, country: Yemen, subject: true, alpha: 0.55, at_frac: 0.30, rim_w: 4, glow: 0.55}
+      - {op: label, at: DJIBOUTI_LBL, text: "DJIBOUTI", after_frac: 0.30}
       - {op: label, at: YEMEN_COAST_LBL, text: "YEMEN"}
       - {op: number, at_mid_of: strait, text: "30 km", sub: "19 mi", type: quantity, dx: -150, dy: -190, at_frac: 0.42}
   - id: b07_pullout_lines
@@ -309,7 +310,8 @@ beats:
       - {at_frac: [0.0, 0.35], bbox: [24.5, 21.5, 36.5, 32.0], pad: 0.25, min_span: 15}
     ops:
       - {op: wash, country: Egypt}
-      - {op: fill, country: Egypt, flag: EG, subject: true, alpha: 0.60, at_frac: 0.10, rim_w: 4, glow: 0.55}
+      # Egypt is the named country - ink fill + name (modern_geo has no flag; genre gate).
+      - {op: fill, country: Egypt, subject: true, alpha: 0.50, at_frac: 0.10, rim_w: 4, glow: 0.55}
       - {op: label, at: EGYPT_LBL, text: "EGYPT", dy: 80}
       - {op: number, at: EGYPT_LBL, text: "$4.0B", sub: "from $10.2B", type: count, dy: -60, at_frac: 0.55}
   - id: b12_ending
