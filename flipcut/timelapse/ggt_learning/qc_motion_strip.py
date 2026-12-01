@@ -46,8 +46,13 @@ SHADOW_STROKE_R = 2
 # A measured offset outside this envelope cannot be a drop shadow of the drawn style (dx 2,
 # dy 3, blur 5 in the learned table): it is dark structure under the glyph, rejected rather
 # than averaged into the spread.
-SHADOW_DX_BOUND = (-10.0, 10.0)
-SHADOW_DY_BOUND = (-8.0, 14.0)
+SHADOW_DX_BOUND = (-12.0, 12.0)
+SHADOW_DY_BOUND = (-10.0, 16.0)
+# A drop shadow is only measurable where there is light for it to darken: on a near-black plate
+# the ring's "dark pixels" are the plate itself, and the measured offset is noise (teal labels
+# on the night sea read dy -2.5 to -6 with a 3.7 spread while every label carries the same
+# dy 3 shadow). The same rule the edge-streak walk already uses (EDGE_CONTENT_MIN_LUMA).
+SHADOW_BG_MIN_LUMA = 70.0
 
 
 def load_font(size: int) -> ImageFont.ImageFont:
@@ -101,14 +106,24 @@ def sample_frames_interval(mp4: Path, interval_s: float = 0.4) -> list[tuple[flo
     return frames
 
 
-def _stroked_glyph_mask(bgr_roi: np.ndarray, min_h: int = 8, max_h: int = 44, max_w: int = 46) -> np.ndarray:
+def _stroked_glyph_mask(bgr_roi: np.ndarray, min_h: int = 8, max_h: int = 44, max_w: int = 46,
+                        colored: bool = False) -> np.ndarray:
     """Isolate crisp dark-stroked character glyphs; rejects terrain sand & long route curves."""
     hsv = cv2.cvtColor(bgr_roi, cv2.COLOR_BGR2HSV)
     gray = cv2.cvtColor(bgr_roi, cv2.COLOR_BGR2GRAY)
     s_ch, v_ch = hsv[:, :, 1], hsv[:, :, 2]
     white = (v_ch >= 198) & (s_ch <= 75)
     yellow = (v_ch >= 175) & (s_ch >= 95)
-    raw = ((white | yellow).astype(np.uint8)) * 255
+    # A label's fill is not always white. The learned water_body teal (#59C2A6 -> v 194 / s 138)
+    # and the accent golds are drawn with the same dark contour as the white names, and reading
+    # only the white and yellow pixels made a teal word arrive in pieces as it moved over the
+    # plate: "SUEZ" of SUEZ CANAL was measured 13 px tall on one sample and 24 px on the next
+    # (a 46 % "pop" on a word that never changed size). The label-line detector therefore reads
+    # bright ink of any hue; the dark-stroke ring test below is what keeps terrain out. (The
+    # shadow measurement keeps the strict white/yellow mask: it is calibrated on the white names
+    # whose shadow sits on a light ground.)
+    sel = (white | yellow | ((v_ch >= 165) & (s_ch <= 168))) if colored else (white | yellow)
+    raw = (sel.astype(np.uint8)) * 255
 
     n, lab, st, _ = cv2.connectedComponentsWithStats(raw)
     clean = np.zeros_like(raw)
@@ -204,7 +219,7 @@ def extract_map_label_lines(bgr: np.ndarray) -> list[dict]:
     """Segment horizontal text lines in map region (14%..64% H)."""
     y0, y1 = int(ANALYZE_H * 0.14), int(ANALYZE_H * 0.64)
     roi = bgr[y0:y1, :]
-    clean = _stroked_glyph_mask(roi, min_h=8, max_h=46, max_w=46)
+    clean = _stroked_glyph_mask(roi, min_h=8, max_h=46, max_w=46, colored=True)
     # Reject saturated yellow/amber route dashes before grouping (same guard as analyze_captions)
     n_c, lab_c, st_c, _ = cv2.connectedComponentsWithStats(clean)
     hsv_roi = cv2.cvtColor(roi, cv2.COLOR_BGR2HSV)
@@ -493,8 +508,8 @@ def measure_shadow_offsets(bgr: np.ndarray, stats: dict | None = None,
                 stats["clusters"] += 1
                 stats["skipped_boundary"] += 1
             continue
-        # Only sample where background is uniform enough not to confuse coastline with shadow
-        if bg_med < 44.0 or bg_std > 13.5:
+        # Only sample where background is uniform and light enough for a shadow to be visible
+        if bg_med < SHADOW_BG_MIN_LUMA or bg_std > 13.5:
             continue
         if stats is not None and int(foreign.sum()) > 0:
             stats["neighbour_trim"] += 1
