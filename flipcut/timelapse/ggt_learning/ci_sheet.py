@@ -69,30 +69,37 @@ def _ensure_dir(path: str) -> str:
 
 def _save(sheet: "Image.Image", path: str) -> str:
     """Save the sheet, creating its directory first; never lose the sheet to a write error."""
-    _ensure_dir(path)
     try:
+        _ensure_dir(path)
         sheet.save(path, quality=85)
         return path
-    except Exception as e:  # a read-only / full runner must still leave a readable sheet
+    except Exception as e:  # an uncreatable / read-only / full runner still gets a sheet
         fallback = str(Path(tempfile.gettempdir()) / Path(path).name)
-        sheet.save(fallback, quality=85)
+        try:
+            sheet.save(fallback, quality=85)
+        except Exception:  # nothing left to try; the reason is printed below and main() exits 0
+            pass
         print(f"WARN sheet not written to {path} ({type(e).__name__}: {e}); wrote {fallback}",
               file=sys.stderr)
         return fallback
 
 
-def error_sheet(path: str, eps: list[str], err: BaseException) -> str:
+def error_sheet(path: str, eps: list[str], err: BaseException) -> str | None:
     """A readable sheet for the case the sheet itself failed: the reason, on the red header."""
     W = max(360, len(eps or ["(none)"]) * (FW + 8) + 8)
-    im = Image.new("RGB", (W, 200), (18, 18, 22))
-    d = ImageDraw.Draw(im)
-    f = ImageFont.load_default()
-    d.rectangle([0, 0, W, 64], fill=COL["FAIL"])
-    d.text((10, 10), "CI SHEET FAILED", font=f, fill=(255, 255, 255))
-    d.text((10, 80), f"{type(err).__name__}: {err}"[:160], font=f, fill=(240, 240, 240))
-    d.text((10, 104), "episodes: " + " ".join(eps or ["(none)"]), font=f, fill=(220, 220, 220))
-    d.text((10, 128), "the render did not produce this run's frames; see the render job log",
-           font=f, fill=(200, 200, 200))
+    try:
+        im = Image.new("RGB", (W, 200), (18, 18, 22))
+        d = ImageDraw.Draw(im)
+        f = ImageFont.load_default()
+        d.rectangle([0, 0, W, 64], fill=COL["FAIL"])
+        d.text((10, 10), "CI SHEET FAILED", font=f, fill=(255, 255, 255))
+        d.text((10, 80), f"{type(err).__name__}: {err}"[:160], font=f, fill=(240, 240, 240))
+        d.text((10, 104), "episodes: " + " ".join(eps or ["(none)"]), font=f, fill=(220, 220, 220))
+        d.text((10, 128), "the render did not produce this run's frames; see the render job log",
+               font=f, fill=(200, 200, 200))
+    except Exception as e:  # even drawing must not break the step's contract
+        print(f"WARN could not draw an error sheet ({type(e).__name__}: {e})", file=sys.stderr)
+        return None
     return _save(im, path)
 
 

@@ -96,3 +96,18 @@ def test_unexpected_error_writes_an_error_sheet(tmp_path, monkeypatch):
     assert CS.main() == 0
     path = out / "ci_sheet.jpg"
     assert path.is_file() and path.stat().st_size > 0
+
+
+def test_an_uncreatable_output_dir_still_exits_zero(tmp_path, monkeypatch):
+    """The last hole: the directory itself cannot be created (read-only / bad path).
+
+    The step's contract is "always writes a sheet and exits 0"; when nothing can be written it
+    must at least exit 0 with the reason on stderr, never a traceback that fails the job.
+    """
+    import ci_sheet as CS
+
+    bad = tmp_path / "a_file"
+    bad.write_text("not a directory")
+    monkeypatch.setenv("OUT_DIR", str(bad / "ci_out"))   # parent is a file -> makedirs fails
+    monkeypatch.setenv("EPISODES", "red_sea")
+    assert CS.main() == 0
