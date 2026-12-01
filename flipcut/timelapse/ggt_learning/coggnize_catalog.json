@@ -23,17 +23,15 @@
  },
  "coverage": {
   "n_catalog": 10,
-  "n_measured": 4,
-  "n_metadata_only": 6,
+  "n_measured": 10,
+  "n_metadata_only": 0,
   "audit_aggregate": "learned_coverage.json",
-  "audit_n_reported": 4,
+  "audit_n_reported": 10,
   "measured_ids": [
    "OwwIxhPXheI",
    "sBbMTPhw91U",
    "LCHCTQCA7YY",
-   "DB7JrTfqbpE"
-  ],
-  "metadata_only_ids": [
+   "DB7JrTfqbpE",
    "YYW8gmXmQyE",
    "_NwUL3-o-I8",
    "WrGEtN6Szm0",
@@ -41,8 +39,9 @@
    "dVH_1ke1D1g",
    "8fhTMC5ORcI"
   ],
-  "limitation": "The 6 new ids are metadata-only on this host. Their pages are reachable but the player is bot-gated (playabilityStatus LOGIN_REQUIRED, no streamingData), plain yt-dlp clients are refused ('Sign in to confirm you're not a bot'), and a shell download of a googlevideo URL obtained from the page's own request is refused by the egress policy ('Requests to ... are not sent from this shell'). Only the 4 already-audited ids carry pixel evidence.",
-  "next_step": "Run `python -m flipcut.timelapse.ggt_learning.run_bot_learning` on a host where the MP4s can be fetched (the Grok bot PC); it merges the six-domain rows and promotes the ids automatically. The catalog rows and their title grammar stay valid either way because they come from metadata."
+  "metadata_only_ids": [],
+  "limitation": "None: all 10 catalogued ids carry pixel measurements. Six ids were measured on the Grok bot PC (yt-dlp MP4 -> audit_coverage six-domain pass) and merged through inputs/coggnize_measured_extra.json.",
+  "next_step": "Nothing outstanding for this catalog: all 10 ids are measured. A new batch means adding ids to inputs/coggnize_catalog_meta.json and re-running run_bot_learning.py."
  },
  "title_grammar": {
   "question_why": {
@@ -177,7 +176,10 @@
    "evidence": "metadata_only",
    "topic": "territorial expansion",
    "why": "highest-viewed short on the channel (18.8M) and a pure map-expansion arc — the closest analogue of our own format",
-   "in_audit": false
+   "in_audit": true,
+   "measured_in": "inputs/coggnize_measured_extra.json",
+   "measured_rules": 39,
+   "measured_on": "2026-12-01 14:00:47 KST"
   },
   {
    "id": "_NwUL3-o-I8",
@@ -187,7 +189,10 @@
    "evidence": "metadata_only",
    "topic": "chokepoint / engineering",
    "why": "second-highest hit; a strait/chokepoint 'why not' story, the exact narrative our Red Sea/Hormuz episodes use",
-   "in_audit": false
+   "in_audit": true,
+   "measured_in": "inputs/coggnize_measured_extra.json",
+   "measured_rules": 39,
+   "measured_on": "2026-12-01 14:00:50 KST"
   },
   {
    "id": "WrGEtN6Szm0",
@@ -197,7 +202,10 @@
    "evidence": "metadata_only",
    "topic": "military strategy",
    "why": "top tactical/strategy episode (17.7M) — the 'counter-move' hook the brief asks for",
-   "in_audit": false
+   "in_audit": true,
+   "measured_in": "inputs/coggnize_measured_extra.json",
+   "measured_rules": 40,
+   "measured_on": "2026-12-01 14:00:54 KST"
   },
   {
    "id": "mzgh3y1UpKE",
@@ -207,7 +215,10 @@
    "evidence": "metadata_only",
    "topic": "military geography",
    "why": "weakness-reveal military geography, the second tactic shape",
-   "in_audit": false
+   "in_audit": true,
+   "measured_in": "inputs/coggnize_measured_extra.json",
+   "measured_rules": 39,
+   "measured_on": "2026-12-01 14:00:58 KST"
   },
   {
    "id": "dVH_1ke1D1g",
@@ -217,7 +228,10 @@
    "evidence": "metadata_only",
    "topic": "war scenario",
    "why": "'what if it happens' scenario episode, the third tactic shape",
-   "in_audit": false
+   "in_audit": true,
+   "measured_in": "inputs/coggnize_measured_extra.json",
+   "measured_rules": 40,
+   "measured_on": "2026-12-01 14:01:02 KST"
   },
   {
    "id": "8fhTMC5ORcI",
@@ -227,7 +241,10 @@
    "evidence": "metadata_only",
    "topic": "military / outpost",
    "why": "recent (2025) military-spend episode, so the 10-video set is not all from one era",
-   "in_audit": false
+   "in_audit": true,
+   "measured_in": "inputs/coggnize_measured_extra.json",
+   "measured_rules": 40,
+   "measured_on": "2026-12-01 14:01:06 KST"
   }
  ],
  "consumers": {
