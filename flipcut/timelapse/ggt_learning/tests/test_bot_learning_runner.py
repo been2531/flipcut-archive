@@ -34,19 +34,25 @@ def _args(**kw) -> SimpleNamespace:
     base = dict(ids=[], ids_file=[], mp4_dir=[], audit_dir=str(HERE / "bot_learning_out" / "audit"),
                 force=False, yt_clients=list(RB.DEFAULT_CLIENTS), cookies=None,
                 cookies_from_browser=None, yt_extra=[], channel=None, channel_limit=5,
-                sample_fps=2.0, width=360, height=640)
+                sample_fps=2.0, width=360, height=640, mode="skip-download", skip_tests=True,
+                skip_extract=False)
     base.update(kw)
     return SimpleNamespace(**base)
 
 
-def test_targets_are_the_metadata_only_ids():
+def test_targets_are_the_metadata_only_ids(tmp_path):
     t = RB.select_targets(_args())
     todo = [r["id"] for r in t["todo"]]
     for vid in SIX_NEW:
         assert vid in todo, f"{vid} must be fetched: it has no pixel evidence yet"
     assert not set(todo) & {"OwwIxhPXheI", "sBbMTPhw91U", "LCHCTQCA7YY", "DB7JrTfqbpE"}
-    # an id whose per-video record already exists is skipped, not re-downloaded
-    assert any(r["id"] in SIX_NEW for r in t["skipped"]) or (HERE / "bot_learning_out").exists()
+    # an id whose per-video record already exists is skipped, not re-downloaded. Built here
+    # instead of read off whatever a previous run left behind, so a clean clone tests the rule.
+    (tmp_path / "per_video").mkdir()
+    (tmp_path / "per_video" / f"{SIX_NEW[0]}.json").write_text("{}")
+    again = RB.select_targets(_args(audit_dir=str(tmp_path)))
+    assert SIX_NEW[0] in [r["id"] for r in again["skipped"]], again["skipped"]
+    assert SIX_NEW[0] not in [r["id"] for r in again["todo"]]
 
 
 def test_dry_run_plans_every_stage_and_writes_nothing(capsys):
@@ -134,6 +140,19 @@ def test_promotion_roundtrip_keeps_gates_green(tmp_path, monkeypatch):
     assert "5 of the 10" in cat["coverage"]["limitation"]
     # the metadata-only promise still holds: promoted ids are gone from that list
     assert "YYW8gmXmQyE" not in cat["coverage"]["metadata_only_ids"]
+
+
+def test_preflight_accepts_a_cookies_browser_argument():
+    """S0 must not die on its own argument list (add() takes 4-5, the call passed 6)."""
+    ok = RB.preflight(_args(mode="full", skip_tests=False, skip_extract=False,
+                            cookies_from_browser="chrome"))
+    row = {c["name"]: c for c in ok["checks"]}["cookies-browser"]
+    assert row["ok"] is True and row["needed"] is True and row["detail"] == "chrome"
+    bad = RB.preflight(_args(mode="full", skip_tests=False, skip_extract=False,
+                             cookies_from_browser="netscape"))
+    row = {c["name"]: c for c in bad["checks"]}["cookies-browser"]
+    assert row["ok"] is False, "an unknown browser name must stop the run at preflight"
+    assert bad["ok"] is False
 
 
 def test_skip_download_ends_green(tmp_path):

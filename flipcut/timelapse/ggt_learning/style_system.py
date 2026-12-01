@@ -16,6 +16,7 @@ from pathlib import Path
 import yaml
 
 import learned_audit as LA
+import grammar_ssot as GS
 
 HERE = Path(__file__).resolve().parent
 
@@ -60,6 +61,17 @@ def load(root: Path | None = None) -> dict:
     learned_asset = _load_json(root / "learned_asset_placement.json")
     learned_extras = _load_json(root / "learned_reference_extras.json")
     learned_rhythm = LA.track("learned_rhythm", _load_json(root / "learned_rhythm.json"))
+    # Design / motion / audio / narrative grammar (learned_grammar.json). The bytes that used to be
+    # hand-copied into this file below are now read from this table, so a re-measurement moves both
+    # the renderer and the QC gate at once.
+    grammar = GS.tracked(root)
+    # The measured flag / pin / ring / focus grammar of the reference corpus. The projector
+    # (ggt_flag_callout_visual.json) is the primary measurement; learned_grammar.json carries
+    # the same numbers as named rules, so a re-measurement moves the renderer and its gate.
+    flag_callout = _load_json(root / "ggt_flag_callout_visual.json")
+
+    def g(rule_id: str, default=None):
+        return GS.value(grammar, rule_id, default)
     cam = (presets.get("camera_policy") or {})
     qc = (presets.get("qc_thresholds") or {})
     typ_rules = (rules.get("typography") or rules.get("qc_thresholds") or {})
@@ -203,6 +215,29 @@ def load(root: Path | None = None) -> dict:
             "medallion_requires_licensed_person": True,
             "landmark_3d_requires_mesh": True,
         },
+        "ggt": {
+            "chokepoint_ring": g("visual.region.chokepoint_ring", {
+                "style": "range ring", "rings": [1, 2], "radii_km": [250, 500],
+                "rgba": [240, 191, 100, 150], "width_px": 1.2, "dash": [6, 6],
+                "pulse": {"period_s": 2.4, "alpha_range": [0.25, 0.55]}}),
+            "focus_dim": g("visual.palette.focus_dim", {"d_v": -0.08, "feather_px": 26}),
+            "hatch": g("visual.region.hatch", {"style": "diagonal hatch",
+                                                "rgba": [226, 74, 60, 70],
+                                                "spacing_px": 7, "angle_deg": 45}),
+            "pins": flag_callout.get("pins") or {},
+            "ident_tag": {
+                # ggt_flag_callout_visual.json fast_object_identification:
+                # "first appearance of a type: 1.0-1.5s short name tag + brief sprite scale
+                #  pop; omit on repeats of the same type"
+                "hold_s": 1.3,
+                "hold_bounds_s": [1.0, 1.5],
+                "sprite_pop_peak": 1.12,
+                "sprite_pop_s": 0.30,
+                "omit_on_repeat": True,
+                "allow_type_name": True,
+                "source": "ggt_flag_callout_visual.json fast_object_identification",
+            },
+        },
         "text_styles": learned_text,
         "attack_effects": learned_attack,
         "vessel_water": learned_vessel,
@@ -250,6 +285,40 @@ def load(root: Path | None = None) -> dict:
     cam.setdefault("ident_zoom_target_px", 180.0)
     cam.setdefault("ident_zoom_word_offset_s", 0.0)
     tokens["usage_rules"] = usage
+    tokens["grammar"] = grammar
+    # --- grammar-backed tokens (same values the renderer used before, now single-sourced) ------
+    g_fade = g("motion.appear_fade", {}) or {}
+    tokens["typography"]["appear_fade_s"] = float(g_fade.get("appear_fade_s") or 0.2)
+    tokens["typography"]["exit_fade_s"] = float(g_fade.get("exit_fade_s") or 0.2)
+    g_density = g("narrative.density", {}) or {}
+    tokens["typography"]["max_labels"] = int(g_density.get("max_labels_on_screen") or 4)
+    g_lead = g("visual.typography.leader", {}) or {}
+    tokens["typography"]["leader_trigger_px"] = float(g_lead.get("trigger_px") or 36.0)
+    tokens["typography"]["leader_reach_px"] = float(g_lead.get("reach_px") or 120.0)
+    tokens["typography"]["leader_gap_px"] = float(g_lead.get("gap_px") or 8.0)
+    g_ease = g("motion.easing", {}) or {}
+    tokens["motion"]["easing"] = g_ease.get("type") or "exp_out"
+    tokens["motion"]["easing_k"] = float(g_ease.get("k") or 0.75)
+    g_ident = g("motion.ident_hold", {}) or {}
+    tokens["motion"]["ident_hold_s"] = float(g_ident.get("ident_hold_s") or 1.0)
+    tokens["motion"]["ident_hold_s_bounds"] = list(g_ident.get("bounds") or [0.8, 1.2])
+    tokens["motion"]["ident_speed_max_px_s"] = float(g_ident.get("ident_speed_max_px_s") or 28.0)
+    g_mix = g("audio.mix", {}) or {}
+    tokens["audio"]["music_duck_db"] = float(g_mix.get("music_duck_db") or -8.0)
+    tokens["audio"]["true_peak_db_max"] = float(g_mix.get("true_peak_db_max") or -1.0)
+    g_props = {k: g(f"visual.props.{k}") for k in ("readable_px", "hero_pct", "heading")}
+    tokens["asset_scale"] = {
+        "readable_px_min": g_props["readable_px"],
+        "hero_max_pct_fh": g_props["hero_pct"],
+        "heading": dict(g_props["heading"]) if isinstance(g_props["heading"], dict) else g_props["heading"],
+    }
+    tokens["accent_hex"] = g("visual.typography.accent_hex") or "#FFC93C"
+    # Measured plate look (dark navy briefing): the grade that turns a raw hillshade into the
+    # reference's plate. Read by ggt_level.satellite_look from the same table qc_grammar uses.
+    tokens["plate_look"] = dict(g("visual.plates.satellite", {}) or {})
+    tokens["hatch"] = dict(g("visual.region.hatch", {}) or {})
+    tokens["glow_rim"] = dict(g("visual.region.glow_rim", {}) or {})
+    tokens["palette_samples"] = dict(g("visual.palette.samples", {}) or {})
     # Narration -> visual placement offsets (rules.yaml narration_visual). Layout only; the
     # selector and its renderer read them, so no per-episode offset lives in code (§9).
     tokens["narration_visual"] = {

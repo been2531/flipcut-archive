@@ -1453,10 +1453,21 @@ def _queue_number(self, ctx, text, x, y, sub=None, dx=0.0, dy=0.0, follow=False,
                                      "fill_p": None, "fill_s": None}})
 
 
+def accent_rgba(tokens: dict, alpha: int = 235) -> tuple[int, int, int, int]:
+    """Accent ink of the type system, single-sourced from learned_grammar.json.
+
+    The reference type system has one accent colour (rules.yaml typography.accent_hex, carried
+    by the grammar table); the renderer used to keep three copies of its RGB bytes.
+    """
+    hexv = str(tokens.get("accent_hex") or "#FFC93C").lstrip("#")
+    r, g, b = (int(hexv[i:i + 2], 16) for i in (0, 2, 4))
+    return (r, g, b, alpha)
+
+
 def op_dot(self, ctx, op):
     p = _point(self.spec, op["at"])
     x, y = ctx["scr"](p)
-    color = {"accent": (255, 201, 60, 235), "red": (228, 68, 52, 235)}.get(op.get("color"), (255, 201, 60, 235))
+    color = {"accent": accent_rgba(self.tokens), "red": (228, 68, 52, 235)}.get(op.get("color"), accent_rgba(self.tokens))
     r = 11
     ctx["d"].ellipse((x - r, y - r, x + r, y + r), fill=color, outline=(12, 16, 20, 255), width=3)
     ctx["box_around"](x, y, r + 5, r + 5)
@@ -1477,7 +1488,7 @@ def op_ring(self, ctx, op):
     if until is not None and ctx["t_local"] >= float(until):
         return ctx
     r = 10 + 4 * math.sin(t * 9) if op.get("pulse", True) else 14
-    ctx["d"].ellipse((x - r, y - r, x + r, y + r), fill=(255, 201, 60, 235), outline=(12, 16, 20, 255), width=3)
+    ctx["d"].ellipse((x - r, y - r, x + r, y + r), fill=accent_rgba(self.tokens), outline=(12, 16, 20, 255), width=3)
     ctx["box_around"](x, y, r + 4, r + 4)
     lb = op.get("label")
     if lb and (lb.get("until") is None or ctx["t_local"] < float(lb["until"])):
@@ -1579,7 +1590,7 @@ def op_route(self, ctx, op):
     fade = 1.0
     if red:
         fade = 1.0 - 0.55 * EASE(min(1.0, (ctx["t_local"] - float(op["red_after"]) * ctx["dur"]) / 0.8))
-    col = (RED[:3] + (int(240 * fade),)) if red else (255, 201, 60, 238)
+    col = (RED[:3] + (int(240 * fade),)) if red else accent_rgba(self.tokens, 238)
     pl = self.extras.path_line()
     dashed_here = rt["style"] == "dashed" or bool(op.get("dashed"))
     want_arrow = bool(op.get("arrow") and len(pts) >= 2 and frac >= 1.0)
@@ -2045,7 +2056,7 @@ def narr_compare(self, ctx, op):
     hb = max_h * (base_v / top) * u
     hn = max_h * (new_v / top) * u
     y0 = y + dy
-    gold = (255, 201, 60, 232)
+    gold = accent_rgba(self.tokens, 232)
     red = (228, 68, 52, 232)
     outline = (10, 14, 18, 235)
     for cx, h, col in ((x - gap / 2.0, hb, gold), (x + gap / 2.0, hn, red if new_v < base_v else gold)):
@@ -2092,7 +2103,7 @@ def narr_duration(self, ctx, op):
     filled = int(round(days * u))
     for i in range(days):
         bx = x0 + i * (cell + 4)
-        fill = (255, 201, 60, 235) if i < filled else (255, 255, 255, 40)
+        fill = accent_rgba(self.tokens) if i < filled else (255, 255, 255, 40)
         ctx["d"].rounded_rectangle((bx, y0, bx + cell, y0 + cell), radius=3, fill=fill,
                                    outline=(10, 14, 18, 220), width=2)
     # A bar / day strip is a background graphic: labels stay where they were (typography is
@@ -2148,7 +2159,7 @@ def narr_marker(self, ctx, op):
     offs = (lay.get("marker_offsets") or {}).get(kind) or [0, 0]
     x += float(offs[0])
     y += float(offs[1])
-    gold = (255, 201, 60, 235)
+    gold = accent_rgba(self.tokens)
     red = (228, 68, 52, 235)
     d = ctx["d"]
     if kind == "rise":

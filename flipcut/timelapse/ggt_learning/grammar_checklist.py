@@ -99,9 +99,12 @@ def cog_label(cov: dict) -> str:
 
 
 def _runtime_reads() -> set[str]:
+    """Rule paths the runtime actually read: the renderer token bag plus the grammar QC pass."""
     LA.reset()
-    tokens = SS.load()
-    tab = tokens["grammar"]
+    tokens = SS.load()                 # renderer side: tracks every grammar rule render code draws
+    # The grammar table itself, not a key guessed off another module's return value: SS.load()
+    # carries it as "grammar" today, but this audit must not depend on that staying true.
+    tab = tokens.get("grammar") or GS.tracked()
     QC.run(tab, {"title": "Why is Hormuz a chokepoint?", "duration_s": 80,
                  "first_move_s": 0.3, "first_word_s": 0.6, "motion_bursts_3s": 3,
                  "beats": [{"t0": 0, "t1": 2.0, "hold": 1.0}, {"t0": 2, "t1": 6, "hold": 0.8}],

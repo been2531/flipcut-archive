@@ -55,6 +55,9 @@ SCHEMA = "flipcut.bot_learning_run/1.0"
 # Catalogued ids are read from the meta snapshot; these are only the fallbacks the brief names.
 BRIEF_IDS = ("YYW8gmXmQyE", "_NwUL3-o-I8", "WrGEtN6Szm0", "mzgh3y1UpKE", "dVH_1ke1D1g", "8fhTMC5ORcI")
 DEFAULT_CLIENTS = ("default", "web_safari", "tv", "ios", "android_vr", "mweb", "tv_embedded")
+# Browser names yt-dlp's --cookies-from-browser accepts (pickle: validate before the fetch dies)
+COOKIE_BROWSERS = ("chrome", "chromium", "firefox", "edge", "brave", "safari", "opera",
+                   "vivaldi", "whale")
 PY_MODULES = (("numpy", "numpy"), ("cv2", "opencv-python-headless"), ("yaml", "PyYAML"),
               ("PIL", "Pillow"), ("pytest", "pytest"))
 
@@ -166,9 +169,8 @@ def preflight(args) -> dict:
     add("cognize_meta", bool(meta.get("videos")), True,
         f"{len(meta.get('videos') or [])} catalogued videos", "inputs/coggnize_catalog_meta.json")
     if full and args.cookies_from_browser:
-        add("cookies-browser", args.cookies_from_browser in
-            ("chrome", "chromium", "firefox", "edge", "brave", "safari", "opera", "vivaldi",
-             "whale"), True, False, args.cookies_from_browser, "yt-dlp browser name")
+        add("cookies-browser", args.cookies_from_browser in COOKIE_BROWSERS, True,
+            args.cookies_from_browser, "yt-dlp --cookies-from-browser browser name")
     if args.cookies:
         add("cookies-file", Path(args.cookies).is_file(), True, str(args.cookies),
             "Netscape cookies.txt exported from a signed-in browser")
@@ -775,7 +777,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--channel-limit", type=int, default=10)
     ap.add_argument("--cookies", default=None, help="Netscape cookies.txt")
     ap.add_argument("--cookies-from-browser", default=None,
-                    help="chrome|chromium|firefox|edge|brave|safari|opera|vivaldi|whale")
+                    help="|".join(COOKIE_BROWSERS))
     ap.add_argument("--yt-clients", default=",".join(DEFAULT_CLIENTS),
                     help="yt-dlp player_client 재시도 순서")
     ap.add_argument("--yt-extra", nargs="*", default=[], help="yt-dlp 추가 인자")
