@@ -22,6 +22,8 @@ from __future__ import annotations
 import functools
 import json
 import math
+import os
+import tempfile
 from pathlib import Path
 
 import cv2
@@ -187,7 +189,7 @@ def baked_plate(meta_path: Path, relief: float = 1.0, shadow: float = 1.0) -> Pa
     out_json = CACHE / f"{tag}.json"
     out_jpg = CACHE / f"{tag}.jpg"
     src = Path(meta["file"])
-    if out_json.is_file() and out_jpg.is_file():
+    if baked_cache_ok(out_json, out_jpg):
         return out_json
     dem = plate_dem(meta)
     img = cv2.imread(str(src))
@@ -198,15 +200,63 @@ def baked_plate(meta_path: Path, relief: float = 1.0, shadow: float = 1.0) -> Pa
         / (111320.0 * math.cos(math.radians(mid_lat)))
     shaded = shade_plate(img, dem, ppm, relief=relief, shadow=shadow)
     CACHE.mkdir(parents=True, exist_ok=True)
-    cv2.imwrite(str(out_jpg), shaded, [int(cv2.IMWRITE_JPEG_QUALITY), 95])
     meta = dict(meta)
     meta["name"] = tag
     meta["file"] = str(out_jpg)
     meta["terrain_25d"] = {"hillshade": True, "cast_shadow": round(float(shadow), 2),
                            "relief": round(float(relief), 2), "clouds": 0.0,
                            "source": str(meta_path)}
-    out_json.write_text(json.dumps(meta, indent=1))
+    # Atomic publish, in the order a reader can trust: the image first, then the JSON that
+    # points at it. A render killed between the two used to leave a 0-byte JSON (or a JSON
+    # without its JPEG) that the next run accepted as a cache hit and died on.
+    _atomic_write_bytes(out_jpg, cv2.imencode(".jpg", shaded,
+                                              [int(cv2.IMWRITE_JPEG_QUALITY), 95])[1].tobytes())
+    _atomic_write_text(out_json, json.dumps(meta, indent=1))
     return out_json
+
+
+def _atomic_write_bytes(dest: Path, data: bytes) -> None:
+    """Write ``dest`` through a temp file in the same directory + ``os.replace``."""
+    dest = Path(dest)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=str(dest.parent), prefix=f".{dest.name}.", suffix=".tmp")
+    try:
+        with os.fdopen(fd, "wb") as fh:
+            fh.write(data)
+            fh.flush()
+            os.fsync(fh.fileno())
+        os.replace(tmp, dest)
+    finally:
+        try:
+            os.unlink(tmp)
+        except FileNotFoundError:
+            pass
+
+
+def _atomic_write_text(dest: Path, text: str) -> None:
+    _atomic_write_bytes(Path(dest), text.encode("utf-8"))
+
+
+def baked_cache_ok(out_json: Path, out_jpg: Path) -> bool:
+    """True only for a bake that can actually be used: a JPEG with bytes and a JSON that parses.
+
+    A file existing is not a cache hit: an interrupted bake (the CI runner is killed at the
+    job timeout) leaves a 0-byte jpg or a half-written json, and the old check returned it as
+    the plate - every later render then failed on a file that was never a plate.
+    """
+    try:
+        out_json = Path(out_json)
+        out_jpg = Path(out_jpg)
+        if not out_json.is_file() or not out_jpg.is_file():
+            return False
+        if out_json.stat().st_size <= 0 or out_jpg.stat().st_size <= 0:
+            return False
+        doc = json.loads(out_json.read_text())
+        if not isinstance(doc, dict) or not doc.get("file"):
+            return False
+        return True
+    except (OSError, ValueError, UnicodeDecodeError):
+        return False
 
 
 def bake_cli(argv=None) -> int:

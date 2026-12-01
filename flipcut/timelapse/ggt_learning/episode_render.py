@@ -642,6 +642,12 @@ class EpisodeRenderer:
         self.layer_order: list[str] = []
         self.text_paint: list[dict] = []
         self.text_pixel_checks: list[dict] = []
+        # Plate luma a label's style was decided on, per label id, for the length of one
+        # visible run: the fill rule must not re-decide mid-hold (a teal word turning white is
+        # the style jump the motion strip measures as a scale pop).
+        self._label_bg_lock: dict[str, float] = {}
+        # Contrast plate state per label run (hysteresis, so it cannot blink on the threshold).
+        self._scrim_state: dict[str, bool] = {}
         self._prev_route_pt: dict[str, tuple[float, float]] = {}
         self.measure_text_pixels = False
 
@@ -1177,8 +1183,9 @@ class EpisodeRenderer:
             core_w = max(2.0, float(rgn["default_border_px"]) * float(rgn["emphasis_stroke_mult"]) * 0.45)
             boundary = boundary.with_strokes(glow_rings, width_px=core_w + 2.0, closed=True)
         placed = self.stage.labels.place(t, pending, asset_boxes, lines=lines, cam_busy=cam_busy,
-                                        boundary=boundary) \
-            if pending else self.stage.labels.place(t, [], asset_boxes, lines=lines, boundary=boundary)
+                                        boundary=boundary, beat_end=be) \
+            if pending else self.stage.labels.place(t, [], asset_boxes, lines=lines,
+                                                    boundary=boundary, beat_end=be)
         # R-ROUTE-1 / R-Z-1: a route stroke is never cut away under a word. The letters paint on
         # their own layer above the map, so a line under a label is continuous and still
         # readable; the old knockout cut up to 180 px out of the route (request §8.2) and made
@@ -1200,8 +1207,19 @@ class EpisodeRenderer:
             if lead:
                 self._draw_leader(typ, lead, float(rec["alpha"]))
             if plate_luma is None:
-                plate_luma = TM._lum(np.asarray(pil.convert("RGB")))
-            _box, paint = self._blit(typ, rec, bg_luma=self._label_bg_luma(plate_luma, rec))
+                # The ground a label is read on is the *composited* one: a country wash, the
+                # 45-degree occupation hatch or a territory fill sits on ``ov`` above the plate,
+                # so reading the bare plate made a white word on a sunlit hatch look like white
+                # on navy (measured 2.2:1 in the pixels, 6:1 by the plate). The fill rule and
+                # the contrast plate below both need the ground the viewer sees.
+                ground = Image.alpha_composite(pil.convert("RGBA"), ov).convert("RGB")
+                plate_luma = TM._lum(np.asarray(ground))
+            key = str(rec.get("id"))
+            _box, paint = self._blit(typ, rec, bg_luma=self._label_bg_for(rec, plate_luma),
+                                     scrim_luma=self._label_bg_luma(plate_luma, rec),
+                                     scrim_state=self._scrim_state.get(key))
+            if self.text.records:
+                self._scrim_state[key] = bool(self.text.records[-1].get("scrim"))
             rec["paint"] = paint
             if paint:
                 # G-LBL-INK-MATCH: the reservation box the layout dodged vs. the pixels the
@@ -1211,6 +1229,12 @@ class EpisodeRenderer:
                                         "ink": list(rec.get("ink") or rec.get("bbox") or []),
                                         "paint": [int(v) for v in paint],
                                         "held": bool(rec.get("held"))})
+
+        painted_ids = {str(r.get("id")) for r in placed if float(r.get("alpha") or 0.0) > 0.0}
+        if len(self._label_bg_lock) > len(painted_ids):
+            self._label_bg_lock = {k: v for k, v in self._label_bg_lock.items() if k in painted_ids}
+        if len(self._scrim_state) > len(painted_ids):
+            self._scrim_state = {k: v for k, v in self._scrim_state.items() if k in painted_ids}
 
         ova = np.asarray(ov).copy()
         ova[:, :, 3] = (ova[:, :, 3].astype(np.float32) * self.band_a).astype(np.uint8)
@@ -1737,6 +1761,15 @@ class EpisodeRenderer:
             vals.append(float(luma[yy, xx]))
         return float(np.median(vals)) if vals else None
 
+    def _label_bg_for(self, rec: dict, luma: np.ndarray) -> float:
+        """Background luma for this label record, fixed for the run it belongs to."""
+        key = str(rec.get("id"))
+        val = self._label_bg_lock.get(key)
+        if val is None:
+            val = self._label_bg_luma(luma, rec)
+            self._label_bg_lock[key] = val
+        return val
+
     def _label_bg_luma(self, luma: np.ndarray, rec: dict) -> float:
         """Median luminance of the plate under a label (the fill rule's input)."""
         box = rec.get("ink") or rec.get("bbox")
@@ -1774,7 +1807,8 @@ class EpisodeRenderer:
                 "ink_luma": round(float(ink), 1), "bg_luma": round(float(bg), 1),
                 "held": bool(rec.get("held"))})
 
-    def _blit(self, ov: Image.Image, rec: dict, bg_luma: float | None = None):
+    def _blit(self, ov: Image.Image, rec: dict, bg_luma: float | None = None,
+              scrim_luma: float | None = None, scrim_state: bool | None = None):
         kind = rec["kind"]
         extra = rec.get("extra") or {}
         if kind == "number":
@@ -1783,7 +1817,7 @@ class EpisodeRenderer:
         box = self.text.draw(ov, (rec["x"], rec["y"]), rec["text"], kind, sub=sub,
                              tilt_deg=float(rec.get("tilt") or 0.0), alpha=float(rec["alpha"]),
                              font=rec.get("font") or None, px=rec.get("style_px"),
-                             bg_luma=bg_luma)
+                             bg_luma=bg_luma, scrim_luma=scrim_luma, scrim_state=scrim_state)
         paint = (self.text.records[-1].get("paint") if self.text.records else None)
         return box, paint
 
@@ -2804,7 +2838,11 @@ def narr_compare(self, ctx, op):
     # The bars must finish growing early enough that their values can hold the minimum read
     # time inside the sentence: the label is latched for label min_dwell once shown, and a
     # value that outlives its clause lands on the next clause's labels (G-NUM-NOOVERLAP).
-    dwell = float(getattr(self.stage.labels, "min_dwell", 1.2) or 1.2)
+    # The read time AND the exit fade have to fit before the beat ends, or the value's last
+    # frames land on the next beat's label (red_sea: the "1x" of the rates comparison still on
+    # screen at t=66.8 when b10's "SUEZ CANAL" pin arrives).
+    labels = self.stage.labels
+    dwell = float(getattr(labels, "min_dwell", 1.2) or 1.2) + float(getattr(labels, "exit_s", 0.2) or 0.2)
     remain = float(ctx["dur"]) - float(ctx["t_local"])
     t_end = float(ctx["t"]) + remain
     ramp = min(float(op.get("ramp_s") or 0.6),
