@@ -133,12 +133,12 @@ beats:
       # The subject shape reads as ink in the hook. This episode's playlist is `modern_geo`, and
       # the GGT corpus was measured as drawing NO flag in it (ggt_flag_callout_visual.json ->
       # flags.modern_geo_route "No flag, no 3D tack.", red_sea_v5_policy.flags "omit entirely").
-      # So the country takes the ordinary ink fill + its name, and the micro neighbour is named
-      # with a label - no flag fill, no flag badge. Do not write `flag:` / `micro_flag` into a
+      # So the country takes the ordinary ink fill + its name, and the micro neighbour is left to
+      # the beats that measure the strait (b06) - naming it here too put a label on top of the
+      # hook's own type (G-NUM-NOOVERLAP, 2026-12-01). Do not write `flag:` / `micro_flag` into a
       # modern_geo episode: the genre gate (ggt_flag_rules.genre_gate) refuses it anyway and
       # records mode='none' / reason=genre_omits_flags instead of painting.
       - {op: fill, country: Yemen, subject: true, alpha: 0.55, at_frac: 0.12, rim_w: 4, glow: 0.55}
-      - {op: label, at: DJIBOUTI_LBL, text: "DJIBOUTI", after_frac: 0.18}
       # level-up 1: the hook card (heavy type, accent word with a neon bloom) plus a thick
       # hand-drawn curve down to the strait. Screen-anchored type, geo-tracking arrow tip.
       - {op: hook_text, accent: "12%", lines: ["of world trade", "one 30-km gap"],
