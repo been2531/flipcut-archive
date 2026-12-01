@@ -19,9 +19,12 @@ import json
 import math
 from dataclasses import dataclass
 from pathlib import Path
+from functools import lru_cache
 from typing import Any
 
 import numpy as np
+
+import style_system as SS
 
 PRESETS_DEFAULT = Path(__file__).resolve().parent / "geoglobetales_presets.json"
 
@@ -111,6 +114,87 @@ def sample_polyline(waypoints: list[list[float]], u: float) -> tuple[float, floa
     return (waypoints[-1][0], waypoints[-1][1])
 
 
+
+# ---------------------------------------------------------------- transition kinds (§2)
+# The reference changes scene with a fast zoom (zoom_through = 82-87 % of its detected
+# transitions in the two episodes counted type by type) and almost never with a slow glide
+# or a hard cut. A beat boundary that must change zoom by this much is therefore a
+# zoom-through; a boundary whose new view shares no area with the old one is a cut.
+#
+# The three numbers used to live here as `ZOOM_THROUGH_MIN_SPAN_RATIO`, `ZOOM_THROUGH_MAX_DUR_S`
+# and `CUT_CENTER_SHIFT_VIEWS` - a second copy of values that `learned_rhythm.json` already
+# carries, so a re-measured table never reached the planner (request §7.5 / §10.1). They now
+# come from `style_system.load()` only. If the table is missing, planning fails loudly instead
+# of falling back to an invented threshold.
+
+
+@lru_cache(maxsize=1)
+def transition_rule() -> dict:
+    """The learned transition rule (``learned_rhythm.transition_rule``) via style_system."""
+    rule = (SS.load().get("rhythm") or {}).get("transition_rule") or {}
+    if not (rule.get("zoom_through") and rule.get("cut")):
+        raise KeyError("learned_rhythm.transition_rule is missing; run "
+                       "build_learned_bot_requests.py (no threshold is guessed here)")
+    return rule
+
+
+def zoom_through_min_span_ratio(rule: dict | None = None) -> float:
+    return float((rule or transition_rule())["zoom_through"]["min_span_ratio"])
+
+
+def zoom_through_max_dur_s(rule: dict | None = None) -> float:
+    return float((rule or transition_rule())["zoom_through"]["max_dur_s"])
+
+
+def cut_center_shift_views(rule: dict | None = None) -> float:
+    return float((rule or transition_rule())["cut"]["center_shift_views_min"])
+
+
+def _view_h(state: tuple[float, float, float]) -> float:
+    return max(1e-9, float(state[2]) / (1080.0 / 1920.0))
+
+
+def _box_to_center_views(a: tuple[float, float, float], b: tuple[float, float, float]) -> float:
+    return math.hypot(float(b[0]) - float(a[0]), float(b[1]) - float(a[1])) / _view_h(b)
+
+
+def transition_kind(a: tuple[float, float, float], b: tuple[float, float, float], window_s: float,
+                    rule: dict | None = None) -> str:
+    """'zoom_through' | 'cut' | 'glide' for a beat-boundary camera change."""
+    rule = rule or transition_rule()
+    sa, sb = max(1e-9, float(a[2])), max(1e-9, float(b[2]))
+    ratio = max(sa / sb, sb / sa)
+    if _box_to_center_views(a, b) >= cut_center_shift_views(rule):
+        return "cut"
+    if ratio >= zoom_through_min_span_ratio(rule) and window_s >= zoom_through_max_dur_s(rule):
+        return "zoom_through"
+    return "glide"
+
+
+def transition_segments(t0: float, t1: float, a, b, reason: str,
+                        counts: dict | None = None) -> list["Segment"]:
+    """One beat-boundary bridge, with the learned transition kind on ``Segment.easing``.
+
+    The kind changes the easing only, never the time budget: the reference's zoom-through is
+    a fast zoom that still fills its bridge, and compressing it into a hold would just move
+    time from "slow glide" to "static shot" (red_sea static_ratio 0.29 -> 0.44, over the
+    camera gate). A cut is a hard jump at the end of the window for a boundary whose new view
+    shares no area with the old one.
+    """
+    kind = transition_kind(a, b, t1 - t0)
+    if counts is not None:
+        counts[kind] = counts.get(kind, 0) + 1
+    if kind == "cut" and t1 - t0 > 1e-3:
+        hold = max(0.0, (t1 - t0) - 1.0 / 30.0)
+        segs = [Segment(t0=t0, t1=t0 + hold, kind="hold_read", state_a=a, state_b=a,
+                        reason=reason + ":cut_hold", easing="cut")] if hold > 1e-3 else []
+        segs.append(Segment(t0=t0 + hold, t1=t1, kind="transition", state_a=b, state_b=b,
+                            reason=reason + ":cut", easing="cut"))
+        return segs
+    return [Segment(t0=t0, t1=t1, kind="transition", state_a=a, state_b=b,
+                    reason=reason + ":" + kind, easing=kind)]
+
+
 @dataclass
 class Segment:
     t0: float
@@ -122,6 +206,9 @@ class Segment:
     span_mx_start: float | None = None
     span_mx_end: float | None = None
     reason: str = ""
+    # Learned transition kind for this bridge ("zoom_through" | "glide" | "cut"); the segment
+    # stays kind="transition" so the camera gate keeps measuring it as a move.
+    easing: str = ""
 
 
 class EventCameraPlan:
@@ -131,6 +218,21 @@ class EventCameraPlan:
         self.easing_k = easing_k
         self.safe_y_band = safe_y_band
         self.aspect_wh = aspect_wh
+        # Learned transition kinds used by this plan (request §2): reported by the QC sidecar.
+        self.transition_counts: dict[str, int] = {}
+
+    def in_cut(self, t: float) -> bool:
+        """True inside a hard-cut window of this plan.
+
+        A cut is the only moment the viewer sees the map jump, so it is the only moment a
+        hull's path index may be re-seated (G-SHIP-MONO). The window is the camera's own
+        cut segment (``transition_segments`` marks both its hold and its jump ``easing='cut'``),
+        not a per-episode timer.
+        """
+        for s in self.segments:
+            if s.easing == "cut" and float(s.t0) - 1e-9 <= float(t) <= float(s.t1) + 1e-9:
+                return True
+        return False
 
     def evaluate(self, t: float) -> tuple[float, float, float, str]:
         """Return (center_lon, center_lat, span_lon_deg, active_kind) at time t."""
@@ -160,21 +262,45 @@ class EventCameraPlan:
             frame_cy = my_tip + (0.5 - safe_center_y) * span_my
             return (merc_x_to_lon(mx_tip), merc_y_to_lat(frame_cy), span_mx * 360.0, seg.kind)
 
-        w = exp_out(u, k=self.easing_k)
+        if seg.easing == "zoom_through":
+            # Constant-speed bridge: the reference's zoom-through is a fast even zoom, and a
+            # linear bridge has no near-static head or tail for the hold gate to flag (an
+            # ease-in head or S-curve tail reads as a 0.2-0.4 s hold).
+            w = u
+        else:
+            w = exp_out(u, k=self.easing_k)
         mx, my, span_mx = lerp_cam(seg.state_a, seg.state_b, w)
         return (merc_x_to_lon(mx), merc_y_to_lat(my), span_mx * 360.0, seg.kind)
 
 
-def build_event_camera_plan(scene_spec: dict[str, Any], presets: dict[str, Any]) -> EventCameraPlan:
+def _with_mover(bbox: list[float], mover: list[float] | None) -> list[float]:
+    """Union a framing box with the live mover's own position (request §7.2-1(i)).
+
+    The mover is the hull a beat draws on a route (``mover_plan``). Framing it is what keeps the
+    actor the sentence is about inside the shot; the hull's lane then brakes at the frame edge
+    instead of being dragged back or lost off-screen. Only the mover's own position is added, so
+    a route that wanders far from the subject cannot widen the shot.
+    """
+    if mover is None:
+        return list(bbox)
+    x, y = float(mover[0]), float(mover[1])
+    return [min(float(bbox[0]), x), min(float(bbox[1]), y),
+            max(float(bbox[2]), x), max(float(bbox[3]), y)]
+
+
+def build_event_camera_plan(scene_spec: dict[str, Any], presets: dict[str, Any],
+                            movers: dict[str, list[float]] | None = None) -> EventCameraPlan:
     cam_pol = presets.get("camera_policy", {})
     easing_k = float((cam_pol.get("easing_curve_shape") or {}).get("k", 0.75))
     bounds = cam_pol.get("qc_bounds", {})
     hold_min = float(bounds.get("hold_min_s", 0.5))
     hold_max = float(bounds.get("hold_max_s", 2.5))
+    movers = movers or {}
 
     beats = scene_spec["beats"]
     total_dur = max(float(b["t_end"]) for b in beats)
     segments: list[Segment] = []
+    counts: dict[str, int] = {}
 
     # Initial state: slightly zoomed-out context around first beat's primary asset
     first_beat = beats[0]
@@ -184,6 +310,7 @@ def build_event_camera_plan(scene_spec: dict[str, Any], presets: dict[str, Any])
     for b in beats:
         t0 = float(b["t_start"])
         t1 = float(b["t_end"])
+        mover = movers.get(str(b.get("beat_id")))
         events = b.get("events", [])
         # Sort events chronologically
         events = sorted(events, key=lambda e: float(e["t"] if "t" in e else (e["t0"] if "t0" in e else e.get("t_appear", t0))))
@@ -196,16 +323,14 @@ def build_event_camera_plan(scene_spec: dict[str, Any], presets: dict[str, Any])
                 t_ev = max(cursor_t, float(ev.get("t", cursor_t)))
                 t_arr = min(t1, float(ev.get("t_arrive", t_ev + 0.9)))
                 target_state = bbox_to_cam_state(
-                    ev["bbox"],
+                    _with_mover(ev["bbox"], mover),
                     pad_frac=float(ev.get("pad_frac", 0.35)),
                     min_span_mx=float(ev.get("min_span_deg", 5.0)) / 360.0,
                 )
                 if t_arr > cursor_t + 1e-3:
-                    segments.append(Segment(
-                        t0=cursor_t, t1=t_arr, kind="transition",
-                        state_a=cur_state, state_b=target_state,
-                        reason=f"{b['beat_id']}:{et}",
-                    ))
+                    segments.extend(transition_segments(
+                        cursor_t, t_arr, cur_state, target_state, f"{b['beat_id']}:{et}",
+                        counts=counts))
                     cur_state = target_state
                     cursor_t = t_arr
 
@@ -217,11 +342,9 @@ def build_event_camera_plan(scene_spec: dict[str, Any], presets: dict[str, Any])
                 start_bbox = [wps[0][0] - 1.5, wps[0][1] - 1.5, wps[0][0] + 1.5, wps[0][1] + 1.5]
                 start_state = bbox_to_cam_state(start_bbox, pad_frac=0.6, min_span_mx=float(ev.get("span_deg_start", 12.0)) / 360.0)
                 if t_draw0 > cursor_t + 0.05:
-                    segments.append(Segment(
-                        t0=cursor_t, t1=t_draw0, kind="transition",
-                        state_a=cur_state, state_b=start_state,
-                        reason=f"{b['beat_id']}:to_route_start",
-                    ))
+                    segments.extend(transition_segments(
+                        cursor_t, t_draw0, cur_state, start_state,
+                        f"{b['beat_id']}:to_route_start", counts=counts))
                     cur_state = start_state
                 span_start_mx = float(ev.get("span_deg_start", cur_state[2] * 360.0)) / 360.0
                 span_end_mx = float(ev.get("span_deg_end", span_start_mx * 360.0)) / 360.0
@@ -243,18 +366,16 @@ def build_event_camera_plan(scene_spec: dict[str, Any], presets: dict[str, Any])
                 t_hold_end = min(t1, t_app + hold_s)
                 if ev.get("bbox"):
                     target_state = bbox_to_cam_state(
-                        ev["bbox"],
+                        _with_mover(ev["bbox"], mover),
                         pad_frac=float(ev.get("pad_frac", 0.35)),
                         min_span_mx=float(ev.get("min_span_deg", 6.0)) / 360.0,
                     )
                 else:
                     target_state = cur_state
                 if t_app > cursor_t + 0.05:
-                    segments.append(Segment(
-                        t0=cursor_t, t1=t_app, kind="transition",
-                        state_a=cur_state, state_b=target_state,
-                        reason=f"{b['beat_id']}:to_number_{ev.get('text','')}",
-                    ))
+                    segments.extend(transition_segments(
+                        cursor_t, t_app, cur_state, target_state,
+                        f"{b['beat_id']}:to_number_{ev.get('text','')}", counts=counts))
                     cur_state = target_state
                 if t_hold_end > t_app + 0.05:
                     segments.append(Segment(
@@ -275,11 +396,9 @@ def build_event_camera_plan(scene_spec: dict[str, Any], presets: dict[str, Any])
                 s_state = bbox_to_cam_state(drift_bbox, pad_frac=float(b.get("settle_pad_frac", 0.45)))
                 tail = min(float(hold_min), max(0.0, (t1 - cursor_t) * 0.5))
                 t_arrive = max(cursor_t + 0.02, t1 - tail)
-                segments.append(Segment(
-                    t0=cursor_t, t1=t_arrive, kind="transition",
-                    state_a=cur_state, state_b=s_state,
-                    reason=f"{b['beat_id']}:settle",
-                ))
+                segments.extend(transition_segments(
+                    cursor_t, t_arrive, cur_state, s_state, f"{b['beat_id']}:settle",
+                    counts=counts))
                 if t1 - t_arrive > 1e-3:
                     segments.append(Segment(
                         t0=t_arrive, t1=t1, kind="hold_read",
@@ -294,7 +413,9 @@ def build_event_camera_plan(scene_spec: dict[str, Any], presets: dict[str, Any])
                     reason=f"{b['beat_id']}:tail_hold",
                 ))
 
-    return EventCameraPlan(segments=segments, duration_s=total_dur, easing_k=easing_k)
+    plan = EventCameraPlan(segments=segments, duration_s=total_dur, easing_k=easing_k)
+    plan.transition_counts = dict(counts)
+    return plan
 
 
 GLIDE_ZOOM_PCT_S = 8.0   # same thresholds as extract_ggt_presets glide runs

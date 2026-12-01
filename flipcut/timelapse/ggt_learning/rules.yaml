@@ -69,15 +69,39 @@ label_visibility:                         # map-label rules (dwell, edge, drift,
   anchor_drift_max_px: 60                 # collision offsets may not drift further than this from the preferred offset (request proposed 40; 60 clears a hull beside a dot label)
   number_drift_max_px: 96                 # big display numbers float wider: a 2-line figure needs room off a missile cluster
   drift_px_per_frame: 4.0                 # eased hop speed cap @30fps (request G-LBL-ANCHOR)
+  anchor_freeze_px: 6.0                   # the label rides a moving camera above this px/frame (offset frozen, no dodge) – request §3.3
   line_obstacle_px: 10                    # route / measurement stroke + clearance treated as a label obstacle
   settle_pan_h_s: 0.1002                  # reveal waits while the camera pans faster than presets camera_presets.pan_h_s_median_range[1]
   max_speed_px_s: 406.08                  # presets camera_policy.qc_bounds.pan_h_s_p90_upper_bound 0.376 x 1080 (request G-LBL-SPEED)
   callout_gap_px: 14                      # gap between an ident tag and the sprite's top edge
   ident_hold_overflow_s: 0.4              # an ident hold may run past its narration line by this much to keep ident_hold_s_bounds
+  edge_ink_penalty: 1.0                   # a candidate whose ink sits on the plate's bright coastline/border hairline scores as if that fraction were occluded (0 = no brightness avoidance)
+  leader_trigger_px: 36                   # a label that dodged this far from its op's offset is connected to its anchor by a hairline (reference rank-badge leader 56 px)
+  leader_reach_px: 120                    # longest leader drawn; GGT LeaderLabel (Diomede 28.1 s) measured hairline 120 px + 7 px end dot
+  leader_gap_px: 8                        # the hairline starts this far outside the label box, so it never touches a glyph
+  label_gap_px: 0                         # minimum air between two labels' ink boxes (a value's unit line must not touch the next name)
 
 route_policy:                             # how a route line lives across beats (v8c carry-over look; visual match, not measured)
   carryover_alpha: 0.25                   # a red route from an earlier beat stays faintly on the map in the beats that follow
   carryover_max_beats: 6                  # how many beats a carried route survives without its own route op (b09 red route -> b12 = 4 beats)
+
+narration_visual:                         # narration -> visual selector output placement (request §9). Layout only: no quality threshold lives here
+  layout:
+    compare_gap_px: 150                   # centre-to-centre gap of the two comparison bars
+    compare_bar_w_px: 74                  # bar width
+    compare_bar_max_h_px: 300             # the taller bar's height; the shorter one is proportional
+    compare_dy_px: 120                     # bars sit this far below the beat's subject point
+    duration_cell_px: 22                  # one day cell of a duration strip
+    duration_dy_px: 150                   # the day strip sits this far below the subject point
+    sticker_px: 190                       # canvas size of a bank icon picked for a spoken noun
+    sticker_dy_px: -170                   # the icon sits above the subject point, clear of its label
+    marker_px: 70                         # base size of an action annotation (rise / exit / seize / focus)
+    marker_offsets:                       # where each annotation starts, relative to the subject point (px)
+      rise: [-130, -40]                   # a rising vector leaves upward from the subject, off to one side
+      exit: [140, 70]                     # a vessel leaving starts well to the right of it
+      seize: [0, 0]                       # a seizure ring sits on the seized object
+      strike: [0, 0]
+      focus: [0, 0]
 
 audio_pace_qc:                            # measured from GGT refs: overall ~179.5-183.1 WPM, speaking ~195.8-208.6 WPM
   forbid_negative_tts_rate: true          # strictly forbid slowdowns like -13%

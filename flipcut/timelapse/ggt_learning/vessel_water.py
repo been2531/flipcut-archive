@@ -508,23 +508,46 @@ class WaterGrid:
         return {"land_km": round(step * len(bad), 2), "land_samples": len(bad), "samples": n,
                 "frac": round(len(bad) / max(1, n), 4), "worst": bad[:8]}
 
+    def near_corridor(self, lon: float, lat: float, r: int = 2) -> bool:
+        """True when the point sits on, or within ``r`` cells of, a canal/lake/river corridor.
+
+        A 0.3 km cut and a 10-24 km lake centreline are both rasterised here. The hull
+        placement uses this to keep the learned water marker wherever the waterway itself
+        is narrower than a readable hull: that is the Panama isthmus case (a 104 px hull
+        over the cut covered the green land on both banks).
+        """
+        iy, ix = self.cell(lon, lat)
+        if iy is None:
+            return False
+        corridors = (CLS["canal"], CLS["lake_centerline"], CLS["river"])
+        for yy in range(max(0, iy - r), min(self.ny, iy + r + 1)):
+            for xx in range(max(0, ix - r), min(self.nx, ix + r + 1)):
+                if int(self.wcls[yy, xx]) in corridors:
+                    return True
+        return False
+
     def footprint_land_frac(self, lon: float, lat: float, angle_deg: float,
                             len_km: float, width_km: float) -> float:
+        """Share of the hull footprint on land, sampled on a 9 x 3 grid.
+
+        The first version sampled five points (centre, four tips) and reported 0.2 for a
+        104 px hull lying across the Panama isthmus: a long thin rectangle only touches
+        the tips in one row. The grid walks the actual drawn rectangle instead.
+        """
         if len_km <= 0:
             return 0.0
         rad = math.radians(angle_deg)
         ux, uy = math.cos(rad), math.sin(rad)
-        pts = [(0.0, 0.0)]
-        for f in (0.5, -0.5):
-            pts.append((ux * f * len_km, uy * f * len_km))
-        for f in (0.5, -0.5):
-            pts.append((-uy * f * width_km, ux * f * width_km))
-        land = 0
-        for dx_km, dy_km in pts:
-            lat2 = lat + dy_km / KM_PER_DEG_LAT
-            lon2 = lon + dx_km / km_per_deg_lon(lat)
-            land += int(self.is_land(lon2, lat2))
-        return land / len(pts)
+        land = n = 0
+        for fa in (-0.5, -0.25, 0.0, 0.25, 0.5):
+            for fw in (-0.5, 0.0, 0.5):
+                dx_km = ux * fa * len_km - uy * fw * width_km
+                dy_km = uy * fa * len_km + ux * fw * width_km
+                lat2 = lat + dy_km / KM_PER_DEG_LAT
+                lon2 = lon + dx_km / km_per_deg_lon(lat)
+                land += int(self.is_land(lon2, lat2))
+                n += 1
+        return land / max(1, n)
 
 
 def release_routing(grid) -> None:
@@ -570,24 +593,68 @@ class VesselPlacement:
         return float(km) * 1080.0 / max(1e-9, denom)
 
     def solve(self, aid: str, sprite: str, lon: float, lat: float, t: float, design_px: float,
-              angle_deg: float = -90.0) -> dict:
+              angle_deg: float = -90.0, min_px: float | None = None) -> dict:
+        """Pick the representation for this frame: geo, clamped, readable or water_marker.
+
+        ``readable`` is the visibility floor (``learned_asset_placement.json ->
+        visibility``): where the learned marker used to shrink a liner to a 22-34 px icon
+        in a strait, the hull now stays at its readable size as long as its footprint is
+        still mostly on water. Where a hull at that size would lie on land (a 0.3 km
+        canal), the marker stays — land intrusion 0 and the marker band are unchanged.
+
+        Two guards were added after PR #25 drew hulls across the Panama isthmus:
+        ``near_corridor`` keeps the marker wherever the waterway itself is narrower than
+        a readable hull, and every candidate size must pass the footprint test on a 9 x 3
+        grid before it may be drawn as a hull.
+        """
         span = float(self.span_fn(t))
         cls = self.class_for(sprite)
         design_px = float(design_px)
+        floor_px = float(min_px) if min_px else 0.0
         geo = self.geo_len_km(design_px, span, lat)
         width_km, wcls = (self.grid.channel_width_km(lon, lat) if self.grid else (200.0, "ocean"))
         channel_px = self.px_for_km(width_km, span, lat)
         icon = self.t["placement"]
+        lim = float(icon.get("readable_max_land_frac") or 0.6)
+
+        def footprint(px: float) -> float:
+            if not self.grid:
+                return 0.0
+            length_km = self.geo_len_km(px, span, lat)
+            return float(self.grid.footprint_land_frac(lon, lat, angle_deg, length_km,
+                                                       max(0.2, length_km * 0.18)))
+
+        corridor = bool(self.grid is not None and self.grid.near_corridor(lon, lat))
         mode, px = "geo", design_px
         ratio = float(icon["max_geo_len_over_channel"])
-        if geo > ratio * width_km:
+        marker_lo, marker_hi = float(icon["water_marker_px"][0]), float(icon["water_marker_px"][1])
+
+        def marker() -> tuple[str, float]:
+            return "water_marker", min(marker_hi, max(marker_lo, design_px, channel_px))
+
+        if corridor and geo > float(icon["channel_resolved_px"]):
+            # The waterway here is narrower than the hull: any drawn hull covers the banks.
+            mode, px = marker()
+        elif geo > ratio * width_km:
             if channel_px < float(icon["channel_resolved_px"]):
-                mode = "water_marker"
-                lo, hi = float(icon["water_marker_px"][0]), float(icon["water_marker_px"][1])
-                px = min(hi, max(lo, design_px, channel_px))
+                cand = max(design_px, floor_px)
+                open_water = (not bool(icon.get("readable_center_must_be_open_water"))
+                              or self.grid is None or not self.grid.is_land(lon, lat))
+                readable_ratio = float(icon.get("readable_max_geo_over_channel") or 6.0)
+                fits_channel = self.geo_len_km(cand, span, lat) <= readable_ratio * max(1e-6, width_km)
+                if floor_px > 0.0 and open_water and not corridor and fits_channel and footprint(cand) <= lim:
+                    mode, px = "readable", cand
+                else:
+                    mode, px = marker()
             else:
                 mode = "clamped"
                 px = max(8.0, min(design_px, self.px_for_km(ratio * width_km, span, lat)))
+                if footprint(px) > lim:
+                    mode, px = marker()
+        elif footprint(design_px) > lim:
+            # A geographically right hull can still straddle a shore at a tight span (the
+            # isthmus shot): draw the learned marker instead of a hull on the land.
+            mode, px = marker()
         rec = {"id": aid, "t": round(float(t), 3), "lon": round(lon, 4), "lat": round(lat, 4),
                "class": cls, "mode": mode, "design_px": design_px, "px": round(px, 2),
                "span_deg": round(span, 3), "geo_len_km": round(self.geo_len_km(px, span, lat), 2),
@@ -601,5 +668,6 @@ class VesselPlacement:
         if self.grid:
             rec["footprint_land_frac"] = round(self.grid.footprint_land_frac(
                 lon, lat, angle_deg, rec["geo_len_km"], max(0.2, rec["geo_len_km"] * 0.18)), 3)
+            rec["near_corridor"] = int(corridor)
         self.checks.append(rec)
         return rec

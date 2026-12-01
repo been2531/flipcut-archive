@@ -721,7 +721,9 @@
  "contrast_safe": {
   "note": "teal at #59C2A6 measures 2.75:1 over this plate's ocean; #6FD0B4 measures >=3.0 and stays in the reference teal family",
   "water_body_hex": "#6FD0B4",
-  "min_ratio": 3.0
+  "min_ratio": 3.0,
+  "present_min_ratio": 1.5,
+  "ink_match_tol_px": 3.0
  },
  "classifier": {
   "kind_order": [
@@ -900,6 +902,49 @@
     0.75
    ],
    "distance_to_historical_labels": 0.18
+  }
+ },
+ "consumers": {
+  "schema": "meta",
+  "kind": "meta",
+  "generated_by": "meta",
+  "source_docs": "meta",
+  "looks": "render",
+  "ours_measured_2026_11_27": "qc_only",
+  "contrast_safe": "render+qc",
+  "classifier": "render",
+  "placement_rules": "render+qc",
+  "need_rules": "render",
+  "font_candidates": "qc_only",
+  "kind_fields": {
+   "px": "render",
+   "fill_hex": "render",
+   "unit_fill_hex": "render",
+   "unit_case": "render",
+   "outline": "render",
+   "shadow": "render",
+   "case": "render",
+   "tilt_deg": "render",
+   "dwell_s": "render",
+   "font_choice": "render",
+   "stem_h": "render",
+   "historical_look_only": "render",
+   "n": "qc_only",
+   "low_n": "qc_only",
+   "height_pct_h": "qc_only",
+   "pos_pct": "qc_only",
+   "stroke_contrast": "qc_only",
+   "width_per_char_h": "qc_only",
+   "font_candidates": "qc_only",
+   "fill_family": "qc_only",
+   "episode_types": "render",
+   "sample_videos": "meta",
+   "n_frames_measured": "meta",
+   "default_on": "qc_only",
+   "note": "meta",
+   "special_scenes_only": "render",
+   "banner_only": "qc_only",
+   "date_second_line": "render"
   }
  }
 }

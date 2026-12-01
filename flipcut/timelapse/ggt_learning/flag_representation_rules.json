@@ -1,0 +1,149 @@
+{
+  "schema": "flipcut.flag_rules/1.0",
+  "date": "2026-12-01",
+  "owner": "flipcut/timelapse/ggt_learning",
+  "question": "When does a country get its flag INSIDE its own territory, when does it get a flag badge call-out, and when does a zone get a hatch?",
+  "modes": {
+    "territory_flag_fill": {
+      "what": "The country polygon itself is filled with the national flag (relief-preserving blend) + cream/neon rim + the country name on the territory or on a hairline leader.",
+      "use_when": "the episode's playlist uses flags (genre_gate: historical_war measured yes, modern_geo measured NO) AND the country polygon is on screen and big enough that the pattern AND the name can sit inside it",
+      "consumer": "ggt_flag_rules.territory_flag_fill"
+    },
+    "floating_flag_card": {
+      "what": "A FLAT rectangular flag badge over a dark name plate (ggt_level.flag_badge), with a 3.5 px cream leader (dark casing) to the point it identifies. GeoGlobeTales grammar: a planted 3D flag tack / plate is not observed in the reference corpus (ggt_flag_callout_visual.json flags.planted_3d_or_plate_flags_observed = false), so no tilted 3D card is used.",
+      "use_when": "the playlist uses flags (genre_gate) AND the subject is NOT a visible territory: a remote power acting from outside the frame, or a micro territory / island / strait where a fill would be unreadable",
+      "consumer": "ggt_flag_rules.micro_flag_pin / ggt_flag_rules.remote_flag_card"
+    },
+    "hatch_fill": {
+      "what": "A 45-degree diagonal hatch (rgba(226,74,60,70), 7 px spacing) over a light wash of the same red, with a 5 px cream rim on a dark casing - GeoGlobeTales occupation_hatch (learned_grammar.json visual.region.hatch).",
+      "use_when": "the beat is describing a STATE OF THE GROUND, not a country: an occupied pocket, a blockaded / disputed water, a threat range (the only flag-branch mode modern_geo keeps)",
+      "consumer": "ggt_flag_rules.hatch_zone"
+    }
+  },
+  "hatch": {
+    "rgba": [226, 74, 60, 70],
+    "spacing_px": 7,
+    "line_width_px": 2.6,
+    "angle_deg": 45,
+    "wash_alpha": 0.16,
+    "rim_w": 5,
+    "line_alpha": 0.42,
+    "source": "learned_grammar.json visual.region.hatch -> inputs/playlist_presets.json playlists.historical_war.map_plate.overlays.occupation_hatch",
+    "why_line_width": "the grammar's 7 px spacing is a line period at 1080 wide; 2.2 px inside it holds the stripe at phone size without turning the zone into a solid block",
+    "not_on_flag_fill": "a country the beat names gets its flag (or badge); a zone gets the hatch. Never both on one polygon (user, 2026-12-01)"
+  },
+  "genre_gate": {
+    "question": "Does this playlist's measured reference corpus use flags at all?",
+    "single_source": "ggt_flag_callout_visual.json (16 first-preset GGT references: 6-keyframe atlases + 1080p stills)",
+    "rule": "A flag form (a territory fill OR a flag badge) is drawn only when the episode's own playlist is MEASURED to use flags. modern_geo is measured to use none, so a modern_geo episode identifies a country with type on or near its land (plus dots/pins for points) and never with a flag, however big the country is on screen. The size rule below then decides only between the two flag forms, inside a playlist that uses flags.",
+    "decide_order": [
+      "genre.flags == 'omit'      -> none (genre_omits_flags): no fill, no badge; the size rule is not even consulted",
+      "genre.flags == 'allow'     -> decide()/decide_episode() (remote -> card, area/side -> card, else fill)"
+    ],
+    "playlists": {
+      "modern_geo": {
+        "flags": "omit",
+        "allowed_modes": ["hatch_fill"],
+        "reason": "genre_omits_flags",
+        "evidence": [
+          {
+            "file": "ggt_flag_callout_visual.json",
+            "path": "flags.modern_geo_route",
+            "quote": "country names sit on or near the land (Gibraltar: large italic Spain/Morocco on color fills). No flag, no 3D tack."
+          },
+          {
+            "file": "ggt_flag_callout_visual.json",
+            "path": "red_sea_v5_policy.flags",
+            "quote": "omit entirely"
+          }
+        ],
+        "what_still_reads": "the country's INK fill (solid_fill: colour + reference hatch + cream rim) and its name label are in-grammar; only the flag form is out"
+      },
+      "historical_war": {
+        "flags": "allow",
+        "allowed_modes": ["territory_flag_fill", "floating_flag_card", "hatch_fill"],
+        "reason": "genre_allows_flags",
+        "evidence": [
+          {
+            "file": "ggt_flag_callout_visual.json",
+            "path": "flags.flag_fill_on_country_polygon",
+            "quote": "historical_war_identity_only (Korea t2: NK/SK flag-striped country fills)"
+          },
+          {
+            "file": "ggt_flag_callout_visual.json",
+            "path": "flags.flag_badge_plus_name",
+            "quote": "rectangular flag immediately above a dark name plate, centered on the country; ... Not used in modern_geo route/size/compare shorts."
+          }
+        ]
+      }
+    },
+    "default": {
+      "flags": "omit",
+      "provenance": "unmeasured",
+      "reason": "genre_unmeasured_omits_flags",
+      "why": "the corpus measurement covers modern_geo and historical_war only (biblical is not measured); drawing a flag on an unmeasured playlist would be an invention, so the rule names the country and waits for that playlist to be measured"
+    }
+  },
+  "thresholds": {
+    "area_min_px2": 60000,
+    "min_side_px": 150,
+    "frame": [1080, 1920],
+    "measure_at": "the frame the element first appears (the op's at_frac), pinned for the rest of the beat - the camera keeps pushing in (b06 span 8.18 -> 5.0), so a per-frame area crosses the threshold mid-beat and the fill would pop out under the viewer",
+    "why_area": "60000 px2 = 5.1% of one 1080x1920 frame: below it the flag bands read as stripes rather than as the country, and a 44 px caps name with the learned 24 px pad no longer fits inside the territory",
+    "why_min_side": "150 px = the shortest span that holds a 3-line flag at readable band height; a 90 px sliver turns any flag into a coloured smear"
+  },
+  "decide_order": [
+    "remote==true            -> floating_flag_card (remote_power_out_of_view)",
+    "area < area_min_px2    -> floating_flag_card (micro_territory_area)",
+    "min_side < min_side_px -> floating_flag_card (micro_territory_side)",
+    "else                   -> territory_flag_fill (visible_territory)"
+  ],
+  "measured_2026_12_01": {
+    "spec": "episodes/red_sea.yaml",
+    "method": "country_polygons (Natural Earth 10m admin-0) projected with the frame's own scr (tilt included) at the frame the flag element first appears",
+    "b06_30km": {
+      "t_s": 42.58,
+      "camera_span_deg": 8.18,
+      "Yemen": {"area_px2": 311836, "bbox_px": [584, 682], "min_side_px": 584, "mode": "territory_flag_fill"},
+      "Djibouti": {"area_px2": 38007, "bbox_px": [239, 259], "min_side_px": 239, "mode": "floating_flag_card", "failed": "area 38007 < 60000"}
+    },
+    "b04_houthis": {
+      "t_s": 23.34,
+      "camera_span_deg": 23.03,
+      "Yemen": {"area_px2": 96286, "bbox_px": [475, 335], "min_side_px": 335, "mode": "territory_flag_fill"},
+      "Djibouti": {"area_px2": 5064, "bbox_px": [86, 95], "min_side_px": 86, "mode": "floating_flag_card", "failed": "area 5064 < 60000, min_side 86 < 150"}
+    },
+    "drift_note": "same beat, 2.4 s later (t=46.8, span 5.0): Djibouti projects to 90,297 px2 and would pass the area test. That is why the decision is pinned to the appearance frame instead of re-evaluated per frame."
+  },
+  "episode": {
+    "area_min_px2": 30000,
+    "min_side_px": 150,
+    "rule": "one form per country per episode, pinned from the country's SMALLEST on-screen appearance (its most zoomed-out frame), so a zoom in/out can never swap a badge for a fill mid-shot (user, 2026-12-01)"
+  },
+  "style": {
+    "fill": {
+      "alpha": 0.58,
+      "relief": 0.85,
+      "note": "the flag is multiplied by the plate's own luma detail, so the hillshade reads through the cloth instead of sitting under a flat sticker",
+      "rim": "#F8F4E6",
+      "rim_w": 4,
+      "glow": 0.55,
+      "name": "country caps, 44 px, cream, no box, on the territory; a hairline leader when the interior is tight"
+    },
+    "card": {
+      "micro_w_px": 84,
+      "remote_w_px": 96,
+      "badge_aspect": 1.5,
+      "plate_rgb": [10, 14, 20],
+      "plate_alpha": 226,
+      "name_px": 26,
+      "leader_px": 3.5,
+      "note": "flat rectangular flag immediately above a dark name plate, centred; a 3.5 px cream leader with a dark casing and an end tick points at the subject"
+    }
+  },
+  "rejected": {
+    "flag_pair_at_every_border": "episodes/red_sea.yaml b06 before 2026-12-01: two 96-128 px cards sat on Bab el-Mandeb and buried the 30 km measure line and the coast they explain",
+    "flag_on_every_country": "at b09 (whole-world detour) Yemen is 40 px wide; a fill there is a coloured pixel, so the card is the only readable form",
+    "tiled_fill": "tiling the flag across a large territory (tried 2026-12-01, tile 300-430 px, mirrored) seams on the bank flag's own edge outline and mirrors its bands upside down; the single cover-fitted flag reads as the country's flag, the tiling reads as broken texture"
+  }
+}

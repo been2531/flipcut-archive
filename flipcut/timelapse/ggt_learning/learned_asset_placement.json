@@ -14,15 +14,16 @@
     "comparison",
     "chokepoint"
    ],
-   "style_class": "stylized_3d",
+   "style_class": "photoreal_3d",
    "allowed_classes": [
-    "stylized_3d",
+    "photoreal_3d",
+    "stylized_3d"
+   ],
+   "forbidden_classes": [
     "flat_cartoon",
     "sticker_white_outline"
    ],
-   "forbidden_classes": [
-    "photoreal_3d"
-   ],
+   "style_source": "measured 2026-11-28: the hulls this look draws are rendered 3D (container_neopanamax_photoreal_3d.png: 112 quantised colours, edge density 0.237; tanker 0.336) and the GGT reference hulls are renders too. The old row declared stylized_3d and forbade photoreal_3d while every drawn sprite was '*_photoreal_3d.png' — the gate compared the field with itself.",
    "map_bg": "flat_cartographic_hillshade",
    "outline": {
     "present": false,
@@ -347,6 +348,121 @@
    "constant_icon"
   ]
  },
+ "visibility": {
+  "status": "measured_partial",
+  "frame_w_ref": 1080,
+  "zoom": {
+   "tight_span_deg": 9.0,
+   "wide_span_deg": 45.0,
+   "wide_bonus": 0.15,
+   "source": "proposal: GGT keeps a near-constant hull px across 5-40 deg spans; the bonus keeps the wide pull-out from shrinking the unit relative to the map"
+  },
+  "floor_by_class": {
+   "ocean_liner": {
+    "min_px": 96.0,
+    "min_pct_w": 8.0,
+    "source": "measured: GGT RFJhzBwVFSs t=26.4 hulls 84.1-153.6 px (7.8-14.2 %W), p50 108 px; t=10.4 destroyers 75.9 px (7.0 %W)"
+   },
+   "air": {
+    "min_px": 63.0,
+    "min_pct_w": 5.8,
+    "source": "measured: GGT Pearl t=13.0 aircraft are 63-65 px (3.3-3.4 %FH, 5.8-6.0 %W). PR #25 raised this floor to 84 px and then raised the per-type ceiling to fit it; the floor is back on the measured reference and the ceiling back to 3.4/3.5/4.0 %FH (request §4.3)."
+   },
+   "ground": {
+    "min_px": 76.0,
+    "min_pct_w": 7.0,
+    "source": "proposal (no ground unit in the refs)"
+   },
+   "unknown": {
+    "min_px": 84.0,
+    "min_pct_w": 7.8,
+    "source": "proposal: unresolved type never draws a red vector, it takes the air floor"
+   }
+  },
+  "type_overrides": {
+   "fpv_drone": 64.0,
+   "cruise_missile": 74.0,
+   "helicopter": 74.0
+  },
+  "type_overrides_note": "proposal: each sits inside its type band's ceiling (3.5 / 4.0 / 5.0 %FH) with 1.5-3 px of slack, so the readability floor and the scale band can never contradict each other",
+  "separate": {
+   "status": "proposal",
+   "shadow_offset_frac": [
+    0.05,
+    0.08
+   ],
+   "shadow_alpha": 0.46,
+   "shadow_blur_frac": 0.05,
+   "rim_px": 2.0,
+   "rim_hex": "#EAF2F6",
+   "rim_alpha": 0.55,
+   "halo_px": 3.0,
+   "halo_hex": "#0B1116",
+   "halo_alpha": 0.32,
+   "source": "reference tone: GGT Midway hulls carry a soft dark offset shadow plus a light top edge; the halo+rim pair separates a hull from both dark water and bright sand"
+  },
+  "flow": {
+   "status": "measured",
+   "block_object_following": true,
+   "suppress_when": [
+    "route_line_drawn",
+    "single_hull_follow"
+   ],
+   "allowed_only_in": [
+    "formation_move",
+    "front_shift",
+    "coordinate_annotation"
+   ],
+   "aesthetic_decision": "user 2026-11-29 (request §1.6): the gold line duplicates the route line that is already drawn, and on a curved strait it shook with the hull, so it is not drawn on a beat that paints a route line or follows one hull. Kept for the reference's other use — a fixed map annotation of a formation / front movement with no route line and no single tracked hull (never 'off entirely', request §5).",
+   "follow_ratio_ref": {
+    "status": "unmeasured",
+    "value": null,
+    "note": "reference arrow-centroid displacement / hull displacement could not be measured: the reference MP4s are not on this host and YouTube refused the download (bot check). The rule (no shaft riding a hull) comes from the reference grammar (shafts beside the formation, RFJhzBwVFSs t=10.2/10.5, cmp_arrow_ours_vs_ref.png) plus the viewer report (§0-1). G-ARROW-FOLLOW therefore fails only on a definitional test (arrow moved with the hull within 2 px per axis) and never on a guessed reference band."
+   },
+   "heading_arrow": {
+    "length_hull_mul": 1.6,
+    "len_px_abs_min": 40.0,
+    "len_frame_frac_max": 0.3,
+    "shaft_width_px": 10.6,
+    "color_hex": "#B99F6D",
+    "tail_gap_frac": 0.1,
+    "max_per_frame": 2,
+    "alpha": 0.9,
+    "draw_on_s": [
+     0.7,
+     1.1
+    ],
+    "event_len_s": {
+     "p50": 1.0,
+     "p90": 1.625,
+     "max": 1.75
+    },
+    "events_per_min": {
+     "p10": 1.3,
+     "p50": 3.5,
+     "p90": 5.9
+    },
+    "arrow_time_frac_max": 0.046,
+    "max_simultaneous": 2,
+    "anchor": "map",
+    "length_note": "measured: the reference's 199 px arrow flies behind a 199 px reference hull; the absolute 199 px floor put a 199 px shaft behind a 104 px canal hull (Panama isthmus). Length = hull x 1.6, 40-324 px.",
+    "dist_note": "arrow_summary.json, 6 refs: events/min 1.0-6.0 (p10 1.3 / p50 3.5 / p90 5.9), per-video longest event 0.25-1.75 s (p50 1.0 / p90 1.625), arrow-on-screen share 0.007-0.046 (max 0.046), max simultaneous 2. draw_on_s is the measured 0.7-1.1 s draw-on of the same fleet arrow."
+   },
+   "min_speed_px_s": 12.0,
+   "source": "measured: GGT RFJhzBwVFSs t=10.2/10.5 fleet heading arrows (attack_effects.heading_arrow) as a map-pinned course annotation, budgeted by the 6-reference distribution (PR #25 review §1)"
+  },
+  "qc": {
+   "min_delta_l": 30.8,
+   "min_dev_frac": 0.3,
+   "contrast_samples_min": 1,
+   "source": "measured: reference hull vs water dL 30.8-136.2 over 8 hulls; the floor is the measured minimum itself (PR #25 had lowered it to 28). The footprint mask is the sprite's outline (0.84 L x 0.22 L) and the ring is the water just outside it."
+  },
+  "ident_hero": {
+   "max_span_deg": 12.0,
+   "target_px_ref": 264.0,
+   "source": "measured: the reference ident hull (265 px, v8c) sits inside a regional shot that holds the waterway (span ~9-10 deg). PR #25 drew the same 264 px on a 14.4 deg Horn-of-Africa pull-out, where the hull covered two countries; outside 12 deg the unit goes back to its design size."
+  }
+ },
  "motion": {
   "rotate_to_tangent": true,
   "turn_bank_max_deg": 18.0,
@@ -367,7 +483,7 @@
    1.8,
    6.0
   ],
-  "style_class": "stylized_3d",
+  "style_class": "photoreal_3d",
   "occlude_max_px": 0,
   "denominator_min": 1
  }

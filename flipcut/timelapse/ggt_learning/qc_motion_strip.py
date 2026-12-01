@@ -30,6 +30,29 @@ from PIL import Image, ImageDraw, ImageFont
 RULES_DEFAULT = Path(__file__).resolve().parent / "rules.yaml"
 ANALYZE_W, ANALYZE_H = 540, 960  # exact 0.5x of 1080x1920 -> scale_to_1080 = 2.0
 SCALE_TO_1080 = 2.0
+# An edge streak is only measurable while the outermost row still carries light. The bound
+# sits inside the fade-only band measured on the PR #25 hormuz tail (content rows: luma >= 79;
+# the fade frame at t=60.8: luma <= 20, the 12 %-brightness variant: luma <= 13.5), so no
+# frame that still shows the map is skipped.
+EDGE_CONTENT_MIN_LUMA = 20.0
+# Shadow ring geometry (analyze scale, 540x960 = 0.5x of 1080p): the ring the shadow is read
+# in reaches SHADOW_HALO_R px past the ink (the 9x9 halo kernel), and the dark stroke drawn
+# around every glyph is SHADOW_STROKE_R px wide. Dark ink closer than the sum to *another*
+# glyph's ink is that glyph's stroke or shadow, not this one's (PR #26 hormuz: the leftmost
+# label glyph read its neighbour's stroke as a 16.8 px shadow while every real shadow sat at
+# dx 2.0-3.9 px).
+SHADOW_HALO_R = 4
+SHADOW_STROKE_R = 2
+# A measured offset outside this envelope cannot be a drop shadow of the drawn style (dx 2,
+# dy 3, blur 5 in the learned table): it is dark structure under the glyph, rejected rather
+# than averaged into the spread.
+SHADOW_DX_BOUND = (-12.0, 12.0)
+SHADOW_DY_BOUND = (-10.0, 16.0)
+# A drop shadow is only measurable where there is light for it to darken: on a near-black plate
+# the ring's "dark pixels" are the plate itself, and the measured offset is noise (teal labels
+# on the night sea read dy -2.5 to -6 with a 3.7 spread while every label carries the same
+# dy 3 shadow). The same rule the edge-streak walk already uses (EDGE_CONTENT_MIN_LUMA).
+SHADOW_BG_MIN_LUMA = 70.0
 
 
 def load_font(size: int) -> ImageFont.ImageFont:
@@ -83,14 +106,24 @@ def sample_frames_interval(mp4: Path, interval_s: float = 0.4) -> list[tuple[flo
     return frames
 
 
-def _stroked_glyph_mask(bgr_roi: np.ndarray, min_h: int = 8, max_h: int = 44, max_w: int = 46) -> np.ndarray:
+def _stroked_glyph_mask(bgr_roi: np.ndarray, min_h: int = 8, max_h: int = 44, max_w: int = 46,
+                        colored: bool = False) -> np.ndarray:
     """Isolate crisp dark-stroked character glyphs; rejects terrain sand & long route curves."""
     hsv = cv2.cvtColor(bgr_roi, cv2.COLOR_BGR2HSV)
     gray = cv2.cvtColor(bgr_roi, cv2.COLOR_BGR2GRAY)
     s_ch, v_ch = hsv[:, :, 1], hsv[:, :, 2]
     white = (v_ch >= 198) & (s_ch <= 75)
     yellow = (v_ch >= 175) & (s_ch >= 95)
-    raw = ((white | yellow).astype(np.uint8)) * 255
+    # A label's fill is not always white. The learned water_body teal (#59C2A6 -> v 194 / s 138)
+    # and the accent golds are drawn with the same dark contour as the white names, and reading
+    # only the white and yellow pixels made a teal word arrive in pieces as it moved over the
+    # plate: "SUEZ" of SUEZ CANAL was measured 13 px tall on one sample and 24 px on the next
+    # (a 46 % "pop" on a word that never changed size). The label-line detector therefore reads
+    # bright ink of any hue; the dark-stroke ring test below is what keeps terrain out. (The
+    # shadow measurement keeps the strict white/yellow mask: it is calibrated on the white names
+    # whose shadow sits on a light ground.)
+    sel = (white | yellow | ((v_ch >= 165) & (s_ch <= 168))) if colored else (white | yellow)
+    raw = (sel.astype(np.uint8)) * 255
 
     n, lab, st, _ = cv2.connectedComponentsWithStats(raw)
     clean = np.zeros_like(raw)
@@ -116,11 +149,77 @@ def _stroked_glyph_mask(bgr_roi: np.ndarray, min_h: int = 8, max_h: int = 44, ma
     return clean
 
 
+def glyph_scale_h(comp_heights: list[int]) -> float:
+    """Scale of a text line from its glyph components, not from the line's bounding box.
+
+    The dilated line box swallows or drops neighbouring glyphs, punctuation and the descender of
+    a `y` / `g` from one sample to the next, so its height jumps +-35% on a label that never
+    changed size (Galaxy Leader, +6,000 km). The median height of the glyphs that are at least
+    60% of the tallest one (drops dots, commas, thin fragments) follows the font size only: a
+    true pop scales every glyph, a regrouped line does not.
+    """
+    if not comp_heights:
+        return 0.0
+    tall = max(comp_heights)
+    core = [h for h in comp_heights if h >= 0.6 * tall]
+    return float(np.median(core))
+
+
+def _split_rows(clean: np.ndarray, x: int, y: int, w: int, h: int,
+                tall_ratio: float = 1.45) -> list[tuple[int, int, int, int]]:
+    """Split one dilated line cluster into its ink rows (a stacked block is two lines).
+
+    Only a block that is clearly taller than its own glyphs is split: a value and its unit line
+    are two text rows of ~25 px in a 75 px cluster, while a single line with a descender is
+    ~1.1x its glyph height. Splitting on a blank row alone was not enough - the sub line's
+    descenders reach within one row of the value line - and splitting every line is not wanted
+    either (a line would fragment around the dot of an ``i``).
+    """
+    sub = (clean[y:y + h, x:x + w] > 0)
+    if sub.size == 0:
+        return [(x, y, w, h)]
+    n_c, _lab, st_c, _ = cv2.connectedComponentsWithStats(sub.astype(np.uint8))
+    glyph_h = [int(g[3]) for g in st_c[1:] if int(g[2]) >= 3 and int(g[4]) >= 8]
+    if not glyph_h or h <= tall_ratio * max(glyph_h):
+        return [(x, y, w, h)]
+    rowh = sub.sum(axis=1).astype(float)
+    peak = float(rowh.max())
+    if peak <= 0:
+        return [(x, y, w, h)]
+    # The split point is the deepest valley in the middle of the block, not a blank row: a
+    # value's descenders reach into the unit line's row, so the two rows usually touch.
+    lo, hi = int(0.25 * h), int(0.75 * h)
+    if hi <= lo:
+        return [(x, y, w, h)]
+    seg = rowh[lo:hi + 1]
+    cut = lo + int(np.argmin(seg))
+    if float(rowh[cut]) > 0.35 * peak:
+        return [(x, y, w, h)]
+    bands: list[tuple[int, int]] = []
+    for a0, b0 in ((0, cut - 1), (cut, h - 1)):
+        rows = rowh[a0:b0 + 1]
+        idx = np.where(rows > 0)[0]
+        if idx.size == 0:
+            continue
+        bands.append((a0 + int(idx[0]), a0 + int(idx[-1])))
+    if len(bands) <= 1:
+        return [(x, y, w, h)]
+    out = []
+    for a, b in bands:
+        rows = sub[a:b + 1]
+        cols = np.where(rows.any(axis=0))[0]
+        if cols.size == 0:
+            continue
+        bx0, bx1 = int(cols[0]), int(cols[-1])
+        out.append((x + bx0, y + a, bx1 - bx0 + 1, b - a + 1))
+    return out or [(x, y, w, h)]
+
+
 def extract_map_label_lines(bgr: np.ndarray) -> list[dict]:
     """Segment horizontal text lines in map region (14%..64% H)."""
     y0, y1 = int(ANALYZE_H * 0.14), int(ANALYZE_H * 0.64)
     roi = bgr[y0:y1, :]
-    clean = _stroked_glyph_mask(roi, min_h=8, max_h=46, max_w=46)
+    clean = _stroked_glyph_mask(roi, min_h=8, max_h=46, max_w=46, colored=True)
     # Reject saturated yellow/amber route dashes before grouping (same guard as analyze_captions)
     n_c, lab_c, st_c, _ = cv2.connectedComponentsWithStats(clean)
     hsv_roi = cv2.cvtColor(roi, cv2.COLOR_BGR2HSV)
@@ -136,8 +235,18 @@ def extract_map_label_lines(bgr: np.ndarray) -> list[dict]:
     line_mask = cv2.dilate(clean, np.ones((2, 13), np.uint8))
     n, lab, st, _ = cv2.connectedComponentsWithStats(line_mask)
     out = []
+    boxes: list[tuple[int, int, int, int, int]] = []
     for i in range(1, n):
         x, y, w, h, area = st[i]
+        if w < 18 or h < 8 or area < 85:
+            continue
+        # A two-line block (a value + its unit) can chain into one component when the rows
+        # touch after the glyph mask: the block is then measured as ONE line whose height and
+        # glyph median jump as the second row enters or leaves the cluster (+56 % on red_sea
+        # t=15.2 -> 15.6). Rows separated by a blank row are two lines, so split them here and
+        # judge each row against its own row in the previous sample.
+        boxes.extend((bx, by, bw, bh, area) for bx, by, bw, bh in _split_rows(clean, x, y, w, h))
+    for x, y, w, h, area in boxes:
         if w < 18 or h < 8 or area < 85:
             continue
         if x <= 4 or (x + w) >= (ANALYZE_W - 4):
@@ -147,9 +256,11 @@ def extract_map_label_lines(bgr: np.ndarray) -> list[dict]:
             continue
         # text lines are >= 2 glyph components laid out horizontally; a lone route dash / map
         # stroke (whose bbox height changes with its angle) is not a label (t177u false pops)
-        n_glyph = cv2.connectedComponents((clean[y : y + h, x : x + w] > 0).astype(np.uint8))[0] - 1
+        n_glyph, _, gst, _ = cv2.connectedComponentsWithStats((clean[y : y + h, x : x + w] > 0).astype(np.uint8))
+        n_glyph -= 1
         if n_glyph < 2 or w < 1.2 * h:
             continue
+        gh = glyph_scale_h([int(g[3]) for g in gst[1:]])
         tx0, ty0 = x + int(xs.min()), y0 + y + int(ys.min())
         tx1, ty1 = x + int(xs.max()) + 1, y0 + y + int(ys.max()) + 1
         tw, th = tx1 - tx0, ty1 - ty0
@@ -160,6 +271,7 @@ def extract_map_label_lines(bgr: np.ndarray) -> list[dict]:
             "w": tw,
             "h": th,
             "area": int(ys.size),
+            "glyph_h": gh,
         })
     return out
 
@@ -212,6 +324,57 @@ def analyze_captions(bgr: np.ndarray) -> dict:
     if not sig_bands:
         return {"present": False, "ink_px": ink_px}
 
+    # Captions are centred on one line. Map/asset ink that happens to sit in the band (a
+    # hull's container stacks, a route dash) is not a second caption line: at red_sea
+    # t=31.57 s a ship at the right edge counted as a 122 px "crossfade overlap". Bands are
+    # therefore re-measured inside the caption line's own horizontal window first.
+    primary = max(sig_bands, key=lambda b: b[2])
+    col_ink0 = np.sum(clean[primary[0] : primary[1] + 1] > 0, axis=0) > 0
+    cols0 = np.where(col_ink0)[0]
+    win = (0, clean.shape[1] - 1)
+    if cols0.size:
+        runs0, a0 = [], int(cols0[0])
+        for c0, c1 in zip(cols0[:-1], cols0[1:]):
+            if c1 - c0 > 1:
+                runs0.append((a0, int(c0)))
+                a0 = int(c1)
+        runs0.append((a0, int(cols0[-1])))
+        cx0 = ANALYZE_W / 2.0
+        k0 = min(range(len(runs0)), key=lambda i: 0 if runs0[i][0] <= cx0 <= runs0[i][1]
+                 else min(abs(runs0[i][0] - cx0), abs(runs0[i][1] - cx0)))
+        gap_max0 = 56.0 / SCALE_TO_1080
+        lo0 = hi0 = k0
+        while lo0 > 0 and runs0[lo0][0] - runs0[lo0 - 1][1] <= gap_max0:
+            lo0 -= 1
+        while hi0 < len(runs0) - 1 and runs0[hi0 + 1][0] - runs0[hi0][1] <= gap_max0:
+            hi0 += 1
+        win = (runs0[lo0][0], runs0[hi0][1])
+    win_pad = int(round(24.0 / SCALE_TO_1080))
+    inside = np.zeros_like(clean)
+    inside[:, max(0, win[0] - win_pad): min(clean.shape[1], win[1] + win_pad + 1)] = 1
+    clean = clean * inside
+    row_ink = np.sum(clean > 0, axis=1)
+    active_rows = np.where(row_ink >= 5)[0]
+    bands = []
+    if active_rows.size:
+        b_start = int(active_rows[0])
+        prev = int(active_rows[0])
+        for r in active_rows[1:]:
+            r = int(r)
+            if r - prev <= 3:
+                prev = r
+            else:
+                bands.append((b_start, prev))
+                b_start, prev = r, r
+        bands.append((b_start, prev))
+    sig_bands = []
+    for r0, r1 in bands:
+        b_ink = int(np.sum(row_ink[r0 : r1 + 1]))
+        if (r1 - r0 + 1) >= 8 and b_ink >= 45:
+            sig_bands.append((r0, r1, b_ink))
+    if not sig_bands:
+        return {"present": False, "ink_px": ink_px}
+
     # Baseline (t177u fix): cap-top medians jumped when a chunk was lowercase-only (x-height
     # tops ~10px lower) -> false "YJ". Captions are drawn on a fixed baseline (anchor 'ms'), so
     # measure the baseline: in the primary (densest) band, the last row whose ink is still
@@ -260,13 +423,40 @@ def analyze_captions(bgr: np.ndarray) -> dict:
     }
 
 
-def measure_shadow_offsets(bgr: np.ndarray) -> list[dict]:
-    """Measure soft shadow offset (dx, dy) per isolated tall glyph over uniform map bg."""
+def measure_shadow_offsets(bgr: np.ndarray, stats: dict | None = None,
+                           line_boxes: list[list[int]] | None = None) -> list[dict]:
+    """Measure soft shadow offset (dx, dy) per isolated tall glyph over uniform map bg.
+
+    Two structural exclusions keep the sample a *shadow* measurement (PR #26, hormuz
+    shadow_offset_std_px=5.4 with real glyph shadows at dx 2.0-3.9 px):
+
+    * neighbour ink: dark pixels within ``SHADOW_HALO_R + SHADOW_STROKE_R`` of another
+      glyph's ink are that glyph's stroke/shadow, not this one's - the leftmost glyph of a
+      label read its neighbour's stroke as a 16.8 px shadow;
+    * bright boundary ink: a coastline / country-border hairline inside the ring makes the
+      local background non-uniform (the same line the typography now avoids), so the
+      cluster is skipped instead of measured.
+
+    ``stats`` (optional) collects how many clusters each rule skipped, for the QC report.
+
+    ``line_boxes`` (optional) restricts the sample to glyphs that sit inside a text line the
+    label detector found: this check is about *label* shadows, and without it a caption glyph
+    (same 3 px stroke, different shadow), a sprite's white hull stroke or a hatched fill's
+    bright dash is measured as if it were a label — the population that gave 24 "clusters" and
+    an 11.24 px spread on a render whose labels all share one shadow.
+    """
     gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY).astype(np.float32)
     hsv = cv2.cvtColor(bgr, cv2.COLOR_BGR2HSV)
     clean = _stroked_glyph_mask(bgr, min_h=16, max_h=46, max_w=40)
     n, lab, st, _ = cv2.connectedComponentsWithStats(clean)
     samples = []
+    if stats is not None:
+        stats.setdefault("clusters", 0)
+        stats.setdefault("neighbour_trim", 0)
+        stats.setdefault("skipped_boundary", 0)
+    # Reach of another glyph's stroke+shadow: the halo ring plus the drawn stroke.
+    near = SHADOW_HALO_R + SHADOW_STROKE_R
+    k_near = np.ones((2 * near + 1, 2 * near + 1), np.uint8)
     # Precompute centers so we only sample glyphs that have a nearby horizontal neighbor (real text, not lone route curves)
     cands = []
     for i in range(1, n):
@@ -296,18 +486,77 @@ def measure_shadow_offsets(bgr: np.ndarray) -> list[dict]:
             continue
         bg_med = float(np.median(bg_outer))
         bg_std = float(np.std(bg_outer))
-        # Only sample where background is uniform enough not to confuse coastline with shadow
-        if bg_med < 44.0 or bg_std > 13.5:
+        # A bright coastline / country-border line inside the ring: the local contrast the
+        # shadow is measured against is not uniform, skip the cluster. Dark ink that belongs
+        # to another glyph's stroke/shadow is trimmed the same way. This is tested before the
+        # uniformity floor so the reason a cluster is dropped is reported as what it is.
+        crop_lab = lab[y0:y1, x0:x1].copy()
+        crop_lab[crop_lab == i] = 0
+        # The neighbour's *bright fill* may start outside this tight crop, so the interference
+        # test reads a wider window: otherwise its dark stroke two pixels away is invisible.
+        wx0, wy0 = max(0, x - near - pad), max(0, y - near - pad)
+        wx1, wy1 = min(ANALYZE_W, x + w + near + pad), min(ANALYZE_H, y + h + near + pad)
+        wide = lab[wy0:wy1, wx0:wx1].copy()
+        wide[wide == i] = 0
+        foreign_wide = cv2.dilate((wide > 0).astype(np.uint8), k_near) > 0
+        ox, oy = x0 - wx0, y0 - wy0
+        foreign = foreign_wide[oy:oy + (y1 - y0), ox:ox + (x1 - x0)] & halo_zone
+        halo_free = halo_zone & (~foreign)
+        bright = halo_free & (sub_g > (bg_med + 40.0))
+        if int(bright.sum()) > max(6, 0.02 * int(halo_zone.sum())):
+            if stats is not None:
+                stats["clusters"] += 1
+                stats["skipped_boundary"] += 1
             continue
-        dark_halo = halo_zone & (sub_g < (bg_med - 16.0))
+        # Only sample where background is uniform and light enough for a shadow to be visible
+        if bg_med < SHADOW_BG_MIN_LUMA or bg_std > 13.5:
+            continue
+        if stats is not None and int(foreign.sum()) > 0:
+            stats["neighbour_trim"] += 1
+        dark_halo = halo_free & (sub_g < (bg_med - 16.0))
         if np.sum(dark_halo) < 28:
             continue
         gy, gx = np.where(sub_m > 0)
         sy, sx = np.where(dark_halo)
         dx = (float(np.mean(sx)) - float(np.mean(gx))) * SCALE_TO_1080
         dy = (float(np.mean(sy)) - float(np.mean(gy))) * SCALE_TO_1080
+        if not (SHADOW_DX_BOUND[0] <= dx <= SHADOW_DX_BOUND[1]
+                and SHADOW_DY_BOUND[0] <= dy <= SHADOW_DY_BOUND[1]):
+            # Not a drop shadow: the learned shadow is dx 2 / dy 3 px with a 5 px blur, so a
+            # dark mass 20-50 px under a glyph is something else (a route stroke, a border
+            # line, a hull's wake) and measuring it as this glyph's shadow is what turned the
+            # spread into a fail. The cluster is reported as rejected, not averaged in.
+            if stats is not None:
+                stats["clusters"] += 1
+                stats["rejected_offset"] = int(stats.get("rejected_offset") or 0) + 1
+            continue
+        if stats is not None:
+            stats["clusters"] += 1
         samples.append({"dx": round(dx, 2), "dy": round(dy, 2)})
     return samples
+
+
+def summarize_shadow_offsets(samples: list[dict], rules: dict) -> dict:
+    """Median / std / status of the measured shadow offsets.
+
+    The pass/warn/fail bounds stay the learned rules.yaml values; this only names the
+    statistic so the same code decides the strip verdict and a unit test can pin it.
+    """
+    if len(samples) >= 3:
+        dx_std = round(float(np.std([s["dx"] for s in samples])), 2)
+        dy_std = round(float(np.std([s["dy"] for s in samples])), 2)
+        dx_med = round(float(np.median([s["dx"] for s in samples])), 2)
+        dy_med = round(float(np.median([s["dy"] for s in samples])), 2)
+        worst = max(dx_std, dy_std)
+        sh_w = float(rules.get("shadow_offset_std_px_warn", 2.5))
+        sh_f = float(rules.get("shadow_offset_std_px_fail", 4.5))
+        status = "FAIL" if worst > sh_f else ("WARN" if worst > sh_w else "PASS")
+    else:
+        dx_std = dy_std = worst = 0.0
+        dx_med = dy_med = 0.0
+        status = "PASS"
+    return {"n": len(samples), "median": [dx_med, dy_med], "std": [dx_std, dy_std],
+            "std_max": worst, "status": status}
 
 
 def measure_bottom_strip_anomaly(bgr: np.ndarray) -> float:
@@ -336,12 +585,21 @@ def measure_bottom_strip_anomaly(bgr: np.ndarray) -> float:
     return round(min(drop, 12.0), 2)
 
 
-def measure_edge_smear(bgr: np.ndarray) -> dict:
-    """Detect BORDER_REPLICATE edge-smearing streaks along the 4 outer edges (in 1080p px)."""
+def measure_edge_smear(bgr: np.ndarray, min_luma: float = EDGE_CONTENT_MIN_LUMA) -> dict:
+    """Detect BORDER_REPLICATE edge-smearing streaks along the 4 outer edges (in 1080p px).
+
+    A replicated edge repeats the outermost map row, so the streak is only meaningful while
+    that row still carries light. On a fade-out frame it does not: every row-to-row
+    difference falls under the flat-row threshold and the walk runs down the strip (hormuz
+    t=60.8 in PR #25: 22 px on a frame whose luma had dropped to 15.7, measured 0 px at
+    t=58.0 with the same camera and plate). An edge whose outer rows carry less than
+    ``EDGE_CONTENT_MIN_LUMA`` is skipped and reported in ``skipped_edges``.
+    """
     if bgr.shape[1] != ANALYZE_W or bgr.shape[0] != ANALYZE_H:
         bgr = cv2.resize(bgr, (ANALYZE_W, ANALYZE_H), interpolation=cv2.INTER_AREA)
     gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY).astype(np.float32)
     edges = {}
+    skipped = []
     max_run_1080 = 0.0
     for name, strip, ax in (
         ("left", gray[:, :60], 1),
@@ -349,6 +607,14 @@ def measure_edge_smear(bgr: np.ndarray) -> dict:
         ("top", gray[:60, :], 0),
         ("bottom", gray[-60:, :][::-1, :], 0),
     ):
+        luma = float(np.mean(strip[:3]))
+        # No light on the edge row = nothing for a replicated line to repeat; the walk would
+        # only be counting fade noise. A texture test was tried first and rejected: at 12 %
+        # brightness the quantiser lifts row texture back to 0.44 on this very frame.
+        if luma < float(min_luma):
+            edges[name] = 0.0
+            skipped.append(name)
+            continue
         diffs = np.mean(np.abs(np.diff(strip, axis=ax)), axis=1 - ax)
         perp_std = np.std(strip, axis=1 - ax)
         run = 0
@@ -361,7 +627,7 @@ def measure_edge_smear(bgr: np.ndarray) -> dict:
         edges[name] = px_1080
         if px_1080 > max_run_1080:
             max_run_1080 = px_1080
-    return {"max_smear_1080_px": max_run_1080, "edges_1080_px": edges}
+    return {"max_smear_1080_px": max_run_1080, "edges_1080_px": edges, "skipped_edges": skipped}
 
 
 def symmetric_border_flicker_pair(a_bgr: np.ndarray, b_bgr: np.ndarray) -> float | None:
@@ -405,6 +671,112 @@ def symmetric_border_flicker_pair(a_bgr: np.ndarray, b_bgr: np.ndarray) -> float
     diff = np.abs(ra - rb)[bmask]
     mean_r = float(np.mean(0.5 * (ra + rb)[bmask]))
     return float(np.mean(diff) / max(1.0, mean_r))
+
+
+def measure_rhythm(video_path: Path, fps: float = 8.0) -> dict:
+    """Reference-shaped rhythm metrics for one video (PR #25 §2).
+
+    Same code path as ``research/evidence/pr25_review/rhythm.py``: 270x480 decode at 8 fps,
+    ``segment_scenes.pass_motion`` + transition detector + ``measure_reference_extras.camera_moves``.
+    Works on any episode, so the numbers are comparable with the six measured references.
+    """
+    import segment_scenes as SS
+    import measure_reference_extras as M
+
+    w0, h0, _fps0, dur = SS.probe(Path(video_path))
+    crop = SS.crop_filter(w0, h0)
+    fr = SS.decode(Path(video_path), 270, 480, fps, vf_pre=crop)
+    if not float(dur or 0.0) > 0.0 and len(fr):
+        # chunked renders report 0 packets on some containers; the decoded length is exact
+        dur = len(fr) / float(fps)
+    rows = SS.pass_motion(fr, fps)
+    trans = SS.detect_transitions(rows, fps)
+    beats = SS.camera_beats(rows, fps)
+    bb = [0.0]
+    for t in sorted(set([x["t"] for x in trans] + beats)) + [dur]:
+        if t - bb[-1] >= 0.35:
+            bb.append(t)
+    if bb[-1] < dur - 0.05:
+        bb.append(dur)
+    shots = [b - a for a, b in zip(bb, bb[1:])]
+    mv = M.camera_moves(rows, fps)
+
+    def q(a, p):
+        a = sorted(float(v) for v in a)
+        return round(a[min(len(a) - 1, int(round(p / 100.0 * (len(a) - 1))))], 3) if a else None
+
+    zs, ps, static = [], [], []
+    for r in rows:
+        if r.get("zoom") is None:
+            continue
+        z = abs(float(r["zoom"]))
+        p = float(r["pan"] or 0.0)
+        zs.append(z)
+        ps.append(p)
+        static.append(math.hypot(z / 200.0, p) < 0.025)
+    runs, cur = [], 0
+    for st in static:
+        if st:
+            cur += 1
+        else:
+            if cur:
+                runs.append(cur / fps)
+            cur = 0
+    if cur:
+        runs.append(cur / fps)
+    kinds: dict[str, int] = {}
+    for tr in trans:
+        kinds[tr["type"]] = kinds.get(tr["type"], 0) + 1
+    n_tr = max(1, len(trans))
+    return {
+        "dur_s": round(float(dur), 2),
+        "transitions_per_min": round(len(trans) / max(1e-6, dur / 60.0), 1),
+        "transition_types": kinds,
+        "zoom_through_share": round(kinds.get("zoom_through", 0) / n_tr, 3) if trans else None,
+        "beat_shot_median_s": q(shots, 50),
+        "beat_shots": len(shots),
+        "camera_moves_per_min": round(len(mv) / max(1e-6, dur / 60.0), 1),
+        "move_dur_median_s": q([m["dur_s"] for m in mv], 50),
+        "zoom_pct_s_p90": q(zs, 90),
+        "pan_H_s_p90": q(ps, 90),
+        "static_frac": round(float(sum(static)) / max(1, len(static)), 3) if static else None,
+        "static_run_p90_s": q(runs, 90),
+    }
+
+
+def rhythm_checks(m: dict, table: dict) -> list[dict]:
+    """WARN-only checks against the measured reference spread (PR #25 §2).
+
+    The spread itself runs from 3.0 to 24.6 transitions/min and 0.75 to 9.0 s beat shots,
+    so a slow episode is inside the reference grammar as often as not: falling outside the
+    measured spread is reported, never failed, and no target is set to the median.
+    """
+    q = (table or {}).get("qc") or {}
+    if not q or m.get("dur_s", 0.0) < 5.0:
+        return []
+    out: list[dict] = []
+
+    def add(name, val, limit, side, detail):
+        bad = val is not None and ((val < limit) if side == "min" else (val > limit))
+        out.append({"metric": name, "value": val, "status": "WARN" if bad else "PASS",
+                    "detail": f"{detail} (measured reference {'p10' if side == 'min' else 'p90'} "
+                              f"{limit}; WARN only)"})
+
+    rows = (
+        ("float_transitions_per_min", "transitions_per_min", "transitions_per_min_min", "min"),
+        ("float_beat_shot_median_s", "beat_shot_median_s", "beat_shot_median_s_max", "max"),
+        ("float_zoom_pct_s_p90", "zoom_pct_s_p90", "zoom_pct_s_p90_min", "min"),
+        ("float_pan_H_s_p90", "pan_H_s_p90", "pan_H_s_p90_min", "min"),
+        ("float_static_frac", "static_frac", "static_frac_max", "max"),
+        ("float_static_run_p90_s", "static_run_p90_s", "static_run_p90_s_max", "max"),
+        ("float_zoom_through_share", "zoom_through_share", "zoom_through_share_min", "min"),
+    )
+    for name, key, ref, side in rows:
+        lim = (q.get(ref) or {})
+        if lim.get("value") is None:
+            continue
+        add(name, m.get(key), float(lim["value"]), side, f"{key} outside the reference spread")
+    return out
 
 
 def measure_temporal_border_flicker(video_path: Path, dur_s: float) -> dict:
@@ -489,7 +861,11 @@ def evaluate_motion_strip(
     out_png: Path,
     rules_path: Path = RULES_DEFAULT,
     interval_s: float = 0.4,
+    rhythm_table: dict | None = None,
+    rhythm: dict | None = None,
 ) -> dict:
+    """Motion-strip QC. ``rhythm`` may pass pre-measured ``measure_rhythm`` output (and
+    ``rhythm_table`` the learned bands) to add the WARN-only reference-spread checks (§2)."""
     rules = yaml.safe_load(rules_path.read_text(encoding="utf-8")).get("motion_strip_qc", {})
     frames = sample_frames_interval(video_path, interval_s=interval_s)
     if not frames:
@@ -500,6 +876,7 @@ def evaluate_motion_strip(
     caption_records: list[dict] = []
     crossfade_overlaps: list[dict] = []
     shadow_samples: list[dict] = []
+    shadow_stats: dict = {}
     bottom_drops: list[tuple[float, float]] = []
     edge_smears: list[tuple[float, float, dict]] = []
     flagged_t: dict[float, list[str]] = {}
@@ -509,6 +886,11 @@ def evaluate_motion_strip(
         if code not in flagged_t[t_s]:
             flagged_t[t_s].append(code)
 
+    # Fade floor for the edge-streak walk: a frame much darker than this clip's own median is
+    # in a fade, and an edge there has no map content to repeat (see measure_edge_smear).
+    _means = [float(cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR).mean()) for _t, rgb in frames]
+    _med = float(np.median(_means)) if _means else 0.0
+    edge_min_luma = max(8.0, 0.4 * _med)
     warn_pop = float(rules.get("label_scale_pop_pct_warn", 12.0))
     for t_s, rgb in frames:
         bgr = cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR)
@@ -532,12 +914,13 @@ def evaluate_motion_strip(
                         continue
                     w_diff_frac = abs(cl["w"] - best["w"]) / max(1.0, min(cl["w"], best["w"]))
                     a_diff_frac = abs(cl["area"] - best["area"]) / max(1.0, min(cl["area"], best["area"]))
-                    h_pop_pct = abs(cl["h"] - best["h"]) / max(1.0, min(cl["h"], best["h"])) * 100.0
+                    ch, bh = cl.get("glyph_h") or cl["h"], best.get("glyph_h") or best["h"]
+                    h_pop_pct = abs(ch - bh) / max(1.0, min(ch, bh)) * 100.0
                     if w_diff_frac < 0.30 and a_diff_frac >= 0.08 and h_pop_pct >= warn_pop:
                         scale_pops.append({
                             "t_s": t_s,
-                            "h_prev_1080": round(best["h"] * SCALE_TO_1080, 1),
-                            "h_cur_1080": round(cl["h"] * SCALE_TO_1080, 1),
+                            "h_prev_1080": round(bh * SCALE_TO_1080, 1),
+                            "h_cur_1080": round(ch * SCALE_TO_1080, 1),
                             "pop_pct": round(h_pop_pct, 1),
                         })
                         flag(t_s, "POP")
@@ -553,7 +936,8 @@ def evaluate_motion_strip(
                 flag(t_s, "XFD")
 
         # 4. Shadow offset samples
-        sh = measure_shadow_offsets(bgr)
+        sh = measure_shadow_offsets(bgr, stats=shadow_stats,
+                                    line_boxes=[c["bbox"] for c in cur_labels])
         for s in sh:
             s["t_s"] = t_s
             shadow_samples.append(s)
@@ -563,7 +947,7 @@ def evaluate_motion_strip(
         bottom_drops.append((t_s, drop))
 
         # 6. Outer edge smearing (BORDER_REPLICATE streaks)
-        es = measure_edge_smear(bgr)
+        es = measure_edge_smear(bgr, min_luma=edge_min_luma)
         edge_smears.append((t_s, es["max_smear_1080_px"], es["edges_1080_px"]))
 
     if len(caption_records) >= 2:
@@ -587,15 +971,10 @@ def evaluate_motion_strip(
     max_pop_pct = round(max([p["pop_pct"] for p in scale_pops], default=0.0), 2)
     n_xfd = len(crossfade_overlaps)
 
-    if len(shadow_samples) >= 3:
-        dx_std = round(float(np.std([s["dx"] for s in shadow_samples])), 2)
-        dy_std = round(float(np.std([s["dy"] for s in shadow_samples])), 2)
-        shadow_std_max = max(dx_std, dy_std)
-        dx_med = round(float(np.median([s["dx"] for s in shadow_samples])), 2)
-        dy_med = round(float(np.median([s["dy"] for s in shadow_samples])), 2)
-    else:
-        dx_std = dy_std = shadow_std_max = 0.0
-        dx_med = dy_med = 0.0
+    sh_sum = summarize_shadow_offsets(shadow_samples, rules)
+    dx_std, dy_std = sh_sum["std"]
+    shadow_std_max = sh_sum["std_max"]
+    dx_med, dy_med = sh_sum["median"]
 
     max_bottom_drop = round(max(d for _, d in bottom_drops), 2)
     max_drop_t = max(bottom_drops, key=lambda x: x[1])[0]
@@ -643,12 +1022,9 @@ def evaluate_motion_strip(
         f"{n_xfd} frames with simultaneous double-line captions (FAIL >= {xfd_f})",
     )
 
-    sh_w = float(rules.get("shadow_offset_std_px_warn", 2.5))
-    sh_f = float(rules.get("shadow_offset_std_px_fail", 4.5))
     if len(shadow_samples) >= 3:
         add_check(
-            "shadow_offset_std_px", shadow_std_max,
-            "FAIL" if shadow_std_max > sh_f else ("WARN" if shadow_std_max > sh_w else "PASS"),
+            "shadow_offset_std_px", shadow_std_max, sh_sum["status"],
             f"median=({dx_med}, {dy_med})px, std=({dx_std}, {dy_std})px across {len(shadow_samples)} clusters",
         )
     else:
@@ -685,6 +1061,21 @@ def evaluate_motion_strip(
         f"median={bf['median']}, p90={bf['p90']} across {bf['samples']} aligned pairs (FAIL >= {bf_f})",
     )
 
+    rhythm_metrics = None
+    if rhythm_table is None:
+        try:
+            _rt = Path(__file__).resolve().parent / "learned_rhythm.json"
+            rhythm_table = json.loads(_rt.read_text()) if _rt.is_file() else None
+        except Exception:
+            rhythm_table = None
+    if rhythm_table:
+        try:
+            rhythm_metrics = rhythm if rhythm is not None else measure_rhythm(video_path)
+        except Exception as exc:  # a rhythm pass must never break the strip QC
+            rhythm_metrics = {"error": str(exc)[:200]}
+        if rhythm_metrics and "error" not in rhythm_metrics:
+            checks.extend(rhythm_checks(rhythm_metrics, rhythm_table))
+
     statuses = [c["status"] for c in checks]
     overall = "FAIL" if "FAIL" in statuses else ("WARN" if "WARN" in statuses else "PASS")
     header = (
@@ -710,6 +1101,10 @@ def evaluate_motion_strip(
             "subtitle_crossfade_overlap_frames": n_xfd,
             "subtitle_crossfade_events": crossfade_overlaps,
             "shadow_clusters_measured": len(shadow_samples),
+            "shadow_clusters_skipped_boundary": int(shadow_stats.get("skipped_boundary") or 0),
+            "shadow_clusters_neighbour_trim": int(shadow_stats.get("neighbour_trim") or 0),
+            "shadow_clusters_rejected_offset": int(shadow_stats.get("rejected_offset") or 0),
+            "shadow_clusters_off_line": int(shadow_stats.get("off_line") or 0),
             "shadow_offset_median_px": [dx_med, dy_med],
             "shadow_offset_std_px": [dx_std, dy_std],
             "bottom_edge_luma_drop_max": max_bottom_drop,
@@ -719,6 +1114,7 @@ def evaluate_motion_strip(
             "border_flicker_rel_median": bf["median"],
             "border_flicker_rel_p90": bf["p90"],
             "border_flicker_samples": bf["samples"],
+            "rhythm": rhythm_metrics,
         },
         "checks": checks,
     }

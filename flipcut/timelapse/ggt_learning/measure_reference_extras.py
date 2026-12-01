@@ -31,9 +31,13 @@ from collections import defaultdict
 from pathlib import Path
 
 import cv2
-import librosa
 import numpy as np
 from scipy import signal
+
+try:  # audio-only dependency: the camera/motion measurements below do not need it
+    import librosa
+except Exception:  # pragma: no cover - host without librosa still measures motion
+    librosa = None
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -230,6 +234,8 @@ def rms_of_windows(y, sr, wins):
 
 
 def band_rms_series(y, sr, lo, hi, hop=512, n_fft=2048):
+    if librosa is None:
+        raise RuntimeError("librosa is required for audio measurements (pip install librosa)")
     s = librosa.stft(y, n_fft=n_fft, hop_length=hop)
     freqs = librosa.fft_frequencies(sr=sr, n_fft=n_fft)
     mask = (freqs >= lo) & (freqs <= hi)
@@ -240,6 +246,8 @@ def band_rms_series(y, sr, lo, hi, hop=512, n_fft=2048):
 
 
 def acoustic_speech_onset(y, sr):
+    if librosa is None:
+        raise RuntimeError("librosa is required for audio measurements (pip install librosa)")
     """First time a speech-band envelope stays up for >=180 ms.
 
     Music beds can still trigger this; caption/narration time is the preferred
@@ -276,6 +284,8 @@ def acoustic_speech_onset(y, sr):
 
 
 def acoustic_pause_windows(y, sr, min_s=0.45):
+    if librosa is None:
+        raise RuntimeError("librosa is required for audio measurements (pip install librosa)")
     """Intervals where the speech-band envelope stays below a threshold for >= min_s.
 
     Used as music-only (or near-pause) windows when captions cover almost the whole Short.
@@ -313,6 +323,8 @@ def acoustic_pause_windows(y, sr, min_s=0.45):
 
 
 def audio_onsets_and_beats(y, sr):
+    if librosa is None:
+        raise RuntimeError("librosa is required for audio measurements (pip install librosa)")
     onsets = librosa.onset.onset_detect(y=y, sr=sr, units="time", backtrack=True, delta=0.07)
     try:
         tempo, beats = librosa.beat.beat_track(y=y, sr=sr, units="time")

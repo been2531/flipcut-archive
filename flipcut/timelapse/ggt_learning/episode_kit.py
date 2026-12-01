@@ -12,7 +12,7 @@ import math
 import cv2
 import numpy as np
 import yaml
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -208,6 +208,115 @@ class WakeTracker:
         return e
 
 
+def _hex_rgba(s: str, a: int) -> tuple[int, int, int, int]:
+    s = str(s or "").lstrip("#")
+    if len(s) != 6:
+        s = "EAF2F6"
+    return (int(s[0:2], 16), int(s[2:4], 16), int(s[4:6], 16), int(a))
+
+
+def hull_layers(spr: Image.Image, sep: dict | None
+                ) -> tuple[list[Image.Image], int]:
+    """Halo + rim overlays that lift a hull off dark water and bright sand alike.
+
+    ``spr`` is the already rotated sprite. Returns (layers, offset): every layer is
+    pasted at (x - offset, y - offset) relative to the sprite's own paste point, because
+    the canvas is padded so the rim is not clipped (``offset`` = the pad).
+
+    Two tones, both from ``visibility.separate``: a soft dark halo outside the
+    silhouette (separation on bright land) and a thin light rim riding the silhouette
+    (separation on dark ocean) — the GGT Midway hulls carry the same pair.
+    """
+    sep = sep or {}
+    rim_px = float(sep.get("rim_px") or 0.0)
+    halo_px = float(sep.get("halo_px") or 0.0)
+    if rim_px <= 0.0 and halo_px <= 0.0:
+        return [], 0
+    m = int(round(max(rim_px, halo_px))) + 1
+    big = Image.new("RGBA", (spr.width + 2 * m, spr.height + 2 * m), (0, 0, 0, 0))
+    big.paste(spr, (m, m))
+    a = big.getchannel("A")
+    layers: list[Image.Image] = []
+    if rim_px > 0.0:
+        size = max(3, 2 * int(round(rim_px)) + 1)
+        ring = ImageChops.subtract(a.filter(ImageFilter.MaxFilter(size)), a)
+        if halo_px > 0.0:
+            halo = Image.new("RGBA", big.size, _hex_rgba(sep.get("halo_hex"), 0))
+            blur = ring.filter(ImageFilter.GaussianBlur(radius=max(1.0, halo_px * 0.8)))
+            halo.putalpha(blur.point(lambda v, k=float(sep.get("halo_alpha") or 0.0): int(v * k)))
+            layers.append(halo)
+        rim = Image.new("RGBA", big.size, _hex_rgba(sep.get("rim_hex"), 0))
+        rim.putalpha(ring.point(lambda v, k=float(sep.get("rim_alpha") or 0.0): int(v * k)))
+        layers.append(rim)
+    return layers, m
+
+
+def _separation_lift(spr: Image.Image, bg_luma: float, sep: dict | None = None) -> Image.Image:
+    """Lift a hull off a dark plate until it separates from the water it sits on.
+
+    G-ASSET-CONTRAST measures the hull's own pixels against the water ring around it, and a
+    grey container on a dark-navy 2.5D sea measured dL 9.2 (threshold 30.8): the rim and halo
+    sit *outside* the silhouette, so they cannot help a hull that is the same value as the
+    water. This raises the hull toward the reference's light grey "ship on a dark chart" and
+    adds a cream top edge inside the silhouette, which is what moves the 90th-percentile
+    deviation the gate reads.
+
+    A hull already separated from its plate (or one on a bright plate) is returned untouched.
+    """
+    if bg_luma is None:
+        return spr
+    sep = sep or {}
+    a = spr.getchannel("A")
+    px = np.asarray(spr.convert("RGB"), dtype=np.float32)
+    m = np.asarray(a) > 96
+    if not m.any():
+        return spr
+    lum = 0.299 * px[..., 0] + 0.587 * px[..., 1] + 0.114 * px[..., 2]
+    hull_l = float(np.median(lum[m]))
+    if float(bg_luma) > 150.0 or abs(hull_l - float(bg_luma)) >= 30.0:
+        return spr
+    add = float(np.clip((float(bg_luma) + 40.0) - hull_l, 0.0, 46.0))
+    if add < 2.0:
+        return spr
+    out = spr.copy()
+    rgb = np.clip(px + add, 0, 255).astype(np.uint8)
+    out.paste(Image.fromarray(rgb), (0, 0), spr)
+    # inner top edge: a cream hairline on the silhouette's own edge, inside the hull
+    edge = np.asarray(a) - np.asarray(a.filter(ImageFilter.MinFilter(3)))
+    if edge.any():
+        e = np.clip(edge.astype(np.float32) / 255.0 * 0.55, 0, 1)[..., None]
+        base = np.asarray(out.convert("RGB"), dtype=np.float32)
+        base = base * (1 - e) + np.array([236, 242, 246], np.float32)[None, None, :] * e
+        out.paste(Image.fromarray(np.clip(base, 0, 255).astype(np.uint8)), (0, 0), spr)
+    return out
+
+
+def paste_hull(ov: Image.Image, spr: Image.Image, x: float, y: float, sep: dict | None,
+               shadow: bool = True, bg_luma: float | None = None) -> tuple[int, int, int, int]:
+    """Drop shadow + halo + rim + sprite, centred on (x, y)."""
+    sep = sep or {}
+    spr = _separation_lift(spr, bg_luma, sep) if bg_luma is not None else spr
+    L = float(max(1, spr.width))
+    if shadow:
+        sh_alpha = float(sep.get("shadow_alpha") or 0.42)
+        blur = max(2.0, float(sep.get("shadow_blur_frac") or 0.05) * L)
+        off = sep.get("shadow_offset_frac") or [0.05, 0.08]
+        dx, dy = float(off[0]) * L, float(off[1]) * L
+        sh = Image.new("RGBA", spr.size, (8, 12, 16, 0))
+        sh.putalpha(spr.getchannel("A").point(lambda v, k=sh_alpha: int(v * k)))
+        sh = sh.filter(ImageFilter.GaussianBlur(radius=blur))
+        ov.alpha_composite(sh, (int(round(x - spr.width * 0.5 + dx)),
+                                int(round(y - spr.height * 0.5 + dy))))
+    layers, m = hull_layers(spr, sep)
+    px = int(round(x - spr.width * 0.5))
+    py = int(round(y - spr.height * 0.5))
+    for lay in layers:
+        ov.alpha_composite(lay, (px - m, py - m))
+    ov.alpha_composite(spr, (px, py))
+    pad = int(round(max(4.0, 0.08 * L)))
+    return (px - pad, py - pad, px + spr.width + pad, py + spr.height + pad)
+
+
 def paste_ship_with_wake(
     ov: Image.Image,
     x: float,
@@ -224,6 +333,8 @@ def paste_ship_with_wake(
     t_s: float = 0.0,
     samples: list | None = None,
     scale_mul: float = 1.0,
+    separate: dict | None = None,
+    bg_luma: float | None = None,
 ) -> list[tuple[int, int, int, int]]:
     """Photoreal ship + Kelvin V-wake. Length/alpha follow speed; fade when stopped.
 
@@ -263,15 +374,9 @@ def paste_ship_with_wake(
     s_h = max(8, int(round(s_len * (ship_im.height / ship_im.width))))
     sh = ship_im.resize((s_len, s_h), Image.Resampling.LANCZOS)
     sh_rot = sh.rotate(deg, expand=True, resample=Image.Resampling.BICUBIC)
-    alpha_mask = sh_rot.getchannel("A")
-    shad = Image.new("RGBA", sh_rot.size, (8, 12, 16, 0))
-    shad.putalpha(alpha_mask.point(lambda a: int(a * 0.42)))
-    shad = shad.filter(ImageFilter.GaussianBlur(radius=4))
-    px = int(round(x - sh_rot.width * 0.5))
-    py = int(round(y - sh_rot.height * 0.5))
-    ov.alpha_composite(shad, (px + 4, py + 6))
-    ov.alpha_composite(sh_rot, (px, py))
-    boxes.append((px, py, px + sh_rot.width, py + sh_rot.height))
+    boxes.append(paste_hull(ov, sh_rot, x, y, separate, shadow=not separate or
+                            float((separate or {}).get("shadow_alpha") or 0) > 0,
+                            bg_luma=bg_luma))
 
     if samples is not None:
         samples.append({

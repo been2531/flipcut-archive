@@ -59,6 +59,8 @@ python3 episode_render.py --spec episodes/<id>.yaml --out-mp4 out/<id>.mp4 \
   (`qc_generic_tags`).
 * Narration timing ships with the spec (`episodes/<id>.timing.json` + `episodes/tts/<id>/*.mp3`);
   a render never calls TTS and the same spec produces the same frames.
+  Regenerate with `python3 make_episode_timing.py --spec episodes/<id>.yaml` (real edge-tts; it refuses
+  silent audio, and a test checks every committed mp3 is speech).
 * QC sidecars per render: `.episode_qc.json` (camera/border/banding/generic tags/occlusion/
   audio/label gates), `.camera_qc.json`, `.border_qc.json`, `.ident_zoom.json`, `.label_traces.json`,
   `.region_frames.json`, `.label_qc.json`, `.spec_echo.json`, `.motion_traces.json`, plus

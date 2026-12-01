@@ -46,7 +46,7 @@ assets:
     route: canal
     keys: [ship, ships, vessel, lock]
 
-gaps: [0.30, 0.28, 0.30, 0.28, 0.32]
+gaps: [0.30, 0.28, 0.30, 0.28, 0.30, 0.28, 0.30, 0.32]
 
 beats:
   - id: p01_hook
@@ -81,6 +81,30 @@ beats:
       - {op: measure, line: strait, draw: [0.0, 1.2], label: "80 KM", at_frac: 0.45}
       - {op: number, at_mid_of: strait, text: "80 km", sub: "50 mi", type: quantity, dx: -140, dy: -180, at_frac: 0.45}
 
+  - id: p02b_history
+    type: comparison_or_reveal
+    tags: [modern_geo]
+    narration: "The canal opened in nineteen fourteen. Before it, ships sailed around the tip of South America, a detour of up to thirteen thousand kilometres."
+    settle: [-80.6, 8.3, -78.6, 9.9]
+    camera:
+      - {at_frac: [0.0, 0.45], bbox: [-80.6, 8.3, -78.6, 9.9], pad: 0.22, min_span: 4.5}
+    ops:
+      - {op: ring, at: CANAL, pulse: true}
+      - {op: number, at: CANAL, text: "1914", sub: "canal opens", type: date, white: false, dy: -150, at_frac: 0.40}
+
+  - id: p02c_traffic
+    type: comparison_or_reveal
+    tags: [modern_geo]
+    narration: "In a normal year around fourteen thousand ships pass through, and most of their cargo is going to or from the United States."
+    settle: [-82.5, 5.5, -76.5, 12.5]
+    camera:
+      - {at_frac: [0.0, 0.45], bbox: [-82.5, 5.5, -76.5, 12.5], pad: 0.18, min_span: 9}
+    ops:
+      - {op: dot, at: CANAL}
+      - {op: label, at: ATLANTIC, text: "ATLANTIC"}
+      - {op: label, at: PACIFIC, text: "PACIFIC"}
+      - {op: number, at: CANAL, text: "14,000", sub: "ships a year", type: count, dy: -150, at_frac: 0.45}
+
   - id: p03_locks
     type: route_or_corridor
     tags: [modern_geo_route, moving_asset, ident_asset]
@@ -94,6 +118,17 @@ beats:
       - {op: label, at: COLOMBIA_LBL, text: "COLOMBIA"}
       - {op: dot, at: GATUN, label: {text: "GATUN", dx: 10, dy: 50}}
       - {op: number, at: LAKE, text: "85 ft", sub: "per lift", type: quantity, dy: -140, at_frac: 0.55}
+
+  - id: p03b_water
+    type: comparison_or_reveal
+    tags: [modern_geo]
+    narration: "Every crossing releases about two hundred million litres of fresh water into the sea, so the lake has to be refilled by rain."
+    settle: [-80.6, 8.2, -78.6, 9.9]
+    camera:
+      - {at_frac: [0.0, 0.45], bbox: [-80.6, 8.2, -78.6, 9.9], pad: 0.22, min_span: 5}
+    ops:
+      - {op: dot, at: GATUN, label: {text: "GATUN LAKE", dx: 10, dy: 50}}
+      - {op: number, at: LAKE, text: "200 M", sub: "litres a crossing", type: quantity, dy: -140, at_frac: 0.45}
 
   - id: p04_drought
     type: comparison_or_reveal

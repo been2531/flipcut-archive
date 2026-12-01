@@ -13,6 +13,10 @@ import style_system as SS
 
 W, H = 1080, 1920
 
+# Boundary ink below this cover is a pixel of anti-aliasing around a candidate box, not a
+# line the type sits on; only a real coastline / border crossing is worth moving for.
+EDGE_EPS = 0.03
+
 
 # ---------------------------------------------------------------------------
 # Motion profile (ident hold + speed cap)
@@ -95,14 +99,33 @@ def advance_along(path: list[tuple[float, float]], start: tuple[float, float] | 
 
 
 class IdentMotion:
-    """Off-screen: approach at cruise cap. First on-screen: ident hold, then cruise."""
+    """Off-screen: approach at cruise cap. First on-screen: ident hold, then cruise.
+
+    The cap is approached with a first-order ramp instead of being switched: at the end of
+    the ident window the old code jumped 28 -> 220 px/s in one frame (a visible launch the
+    viewer read as "too fast"), and it stopped dead at the lane end. Both are now eased over
+    the measured settle window (``motion.speed_tau_s``, the ident-hold p10 of the reference).
+    """
 
     def __init__(self, tokens: dict):
         mot = tokens["motion"]
         self.hold = float(mot["ident_hold_s"])
         self.ident_cap = float(mot["ident_speed_max_px_s"])
         self.cruise_cap = float(mot["asset_speed_px_s_p90"])
+        self.tau = float(mot.get("speed_tau_s") or 0.4)
+        self.cap_smooth: dict[str, float] = {}
         self.state: dict[str, dict] = {}
+
+    def ease_cap(self, sid: str, cap: float, dt: float) -> float:
+        """First-order approach to the phase cap (no speed step at ident -> cruise)."""
+        prev = float(self.cap_smooth.get(sid, min(cap, self.ident_cap)))
+        if self.tau <= 1e-6 or dt <= 0.0:
+            out = float(cap)
+        else:
+            k = 1.0 - math.exp(-float(dt) / self.tau)
+            out = prev + (float(cap) - prev) * k
+        self.cap_smooth[sid] = out
+        return out
 
     def cap_for(self, sid: str, t: float, visible: bool) -> tuple[float, str]:
         st = self.state.setdefault(sid, {"phase": "approach", "t_on": None})
@@ -216,14 +239,23 @@ class TravelFrame:
     s: float
     t_on: float | None
 
-    def motion_trace(self, t: float, sid: str) -> dict:
-        return {
+    def motion_trace(self, t: float, sid: str, px_per_idx: float | None = None) -> dict:
+        # ``s`` is the geographic path index (G-SHIP-MONO): a hull's progress may not run
+        # backwards or jump outside a camera cut window, and a trace with the index makes
+        # that a measurement instead of a claim. ``px_per_idx`` converts an index step to the
+        # screen distance it would mean in a still camera, so a jump can be told apart from
+        # the camera's own pan.
+        out = {
             "t": round(float(t), 4), "id": sid,
             "x": self.xy[0], "y": self.xy[1],
             "speed_px_s": round(self.cap, 2),
             "intrinsic_px_s": round(self.cap, 2),
             "phase": self.phase, "visible": bool(self.visible),
+            "s": round(float(self.s), 4),
         }
+        if px_per_idx is not None:
+            out["px_per_idx"] = round(float(px_per_idx), 4)
+        return out
 
 
 class GeoPathTraveler:
@@ -240,27 +272,73 @@ class GeoPathTraveler:
         self.s: dict[str, float] = {}
         self.xy: dict[str, tuple[float, float]] = {}
         self.ang: dict[str, float] = {}
+        # Last time this hull was stepped. The path budget is speed x *elapsed* time, so a
+        # QC replay at 0.2 s and the 30 fps encode put the hull in the same place; a fixed
+        # 1/fps budget made the trace describe a ship 30x slower than the video
+        # (request §8.2: trace ink and painted glyphs disagreed by 26-35 px).
+        self._t_last: dict[str, float] = {}
 
     def step(self, sid: str, geo_pts: list[tuple[float, float]], scr_fn,
-             t: float, s_max: float, vis_margin: float = 8.0) -> TravelFrame:
+             t: float, s_max: float, vis_margin: float = 8.0,
+             tan_px: float = 0.0) -> TravelFrame:
         s = self.s.get(sid, 0.0)
+        t_prev = self._t_last.get(sid)
+        dt = (float(t) - float(t_prev)) if t_prev is not None else (1.0 / self.fps)
+        if not (0.0 < dt <= 1.0):
+            # a chunked render may jump backwards or hold still; then this frame advances
+            # exactly as one frame would
+            dt = 1.0 / self.fps
+        self._t_last[sid] = float(t)
         xy0 = scr_fn(interp_idx(geo_pts, s))
         vis0 = in_frame(xy0[0], xy0[1], margin=vis_margin)
         cap, phase = self.ident.cap_for(sid, t, vis0)
-        s, xy = step_path_idx(geo_pts, s, scr_fn, cap / self.fps, float(s_max))
+        # Ease the cap (start / ident -> cruise) and brake into the lane end instead of a
+        # dead stop: both were single-frame steps before (request: "부드럽게 움직여져야해").
+        cap = self.ident.ease_cap(sid, cap, dt)
+        s_end = max(0.0, min(float(s_max), float(len(geo_pts) - 1)))
+        xy_end = scr_fn(interp_idx(geo_pts, s_end))
+        rem = math.hypot(xy_end[0] - xy0[0], xy_end[1] - xy0[1])
+        stop_zone = max(1e-6, cap * self.ident.tau)
+        if rem < stop_zone:
+            cap *= max(0.0, rem / stop_zone)
+        s, xy = step_path_idx(geo_pts, s, scr_fn, cap * dt, float(s_max))
         self.s[sid] = s
         self.xy[sid] = xy
         vis = in_frame(xy[0], xy[1], margin=vis_margin)
         if vis and phase == "approach":
             # Hull crossed the frame this step: start ident on this frame.
             cap, phase = self.ident.cap_for(sid, t, True)
-        s_tan = min(s + 0.4, float(s_max))
-        p0 = scr_fn(interp_idx(geo_pts, max(0.0, s - 0.2)))
-        p1 = scr_fn(interp_idx(geo_pts, s_tan))
+        # Heading from a secant over one hull length, not from a fixed index step: on a dense
+        # curved strait the old +-0.2/+0.4 index tangent turned with every vertex (the gold
+        # arrow rode a heading that twitched), while a secant over the hull's own length is a
+        # moving average of the course — the same rule for every route in every episode.
+        half = max(4.0, float(tan_px) * 0.5)
+        s0, s1 = float(s), float(s)
+        while s0 > 0.0:
+            q = scr_fn(interp_idx(geo_pts, s0))
+            if math.hypot(xy[0] - q[0], xy[1] - q[1]) >= half:
+                break
+            s0 = max(0.0, s0 - 0.05)
+        while s1 < float(len(geo_pts) - 1):
+            q = scr_fn(interp_idx(geo_pts, s1))
+            if math.hypot(q[0] - xy[0], q[1] - xy[1]) >= half:
+                break
+            s1 = min(float(len(geo_pts) - 1), s1 + 0.05)
+        p0 = scr_fn(interp_idx(geo_pts, s0))
+        p1 = scr_fn(interp_idx(geo_pts, s1))
         if math.hypot(p1[0] - p0[0], p1[1] - p0[1]) > 1e-3:
             ang = math.atan2(p1[1] - p0[1], p1[0] - p0[0])
         else:
             ang = self.ang.get(sid, 0.0)
+        # No hull can swing wider than the arc it actually sails: bound the per-frame turn by
+        # the angle subtended by half a hull length at this frame's speed. This only clips
+        # impossible flips (a switchback vertex, a lane re-entry), never a real turn.
+        prev = self.ang.get(sid)
+        if prev is not None:
+            radius = max(8.0, float(tan_px) * 0.5)
+            max_turn = max(0.02, (float(cap) / max(1.0, self.fps)) / radius)
+            d = (ang - prev + math.pi) % (2.0 * math.pi) - math.pi
+            ang = prev + max(-max_turn, min(max_turn, d))
         self.ang[sid] = ang
         t_on = self.ident.state.get(sid, {}).get("t_on")
         return TravelFrame(xy=xy, angle=ang, cap=cap, phase=phase,
@@ -279,11 +357,34 @@ class IdentCallouts:
         # GGT: no sprite scale-pop; the camera zoom does the work.
         return 1.0 if self.tokens["motion"].get("no_sprite_scale_pop", True) else 1.0
 
+    def _ggt(self) -> dict:
+        return (self.tokens.get("ggt") or {}).get("ident_tag") or {}
+
+    def pop_mul(self, key: str, t: float) -> float:
+        """Brief scale pop on an icon's first appearance (ggt_flag_callout_visual.json).
+
+        The projector's ``fast_object_identification`` reads: "first appearance of a type:
+        1.0-1.5s short name tag + brief sprite scale pop; omit on repeats of the same type".
+        The pop is one half-sine over ``sprite_pop_s`` starting at the tag's own first frame,
+        so it dies out long before the icon is measured for heading or contrast.
+        """
+        ggt = self._ggt()
+        peak = float(ggt.get("sprite_pop_peak") or 1.0)
+        dur = float(ggt.get("sprite_pop_s") or 0.0)
+        first = self.done.get(key)
+        if peak <= 1.0 or dur <= 0 or first is None:
+            return 1.0
+        age = float(t) - float(first)
+        if age < 0 or age > dur:
+            return 1.0
+        import math as _m
+        return 1.0 + (peak - 1.0) * _m.sin(_m.pi * age / dur)
+
     def request(self, kind: str, x: float, y: float, tag: str,
                 first_t: float, t: float, follow_id: str | None = None,
                 proper_name: str | None = None,
                 asset_half_h: float | None = None,
-                label_half_h: float = 22.0) -> dict | None:
+                label_half_h: float = 22.0, text_is_type: bool = False) -> dict | None:
         typ = self.tokens["typography"]
         margin = float(typ.get("callout_on_screen_margin", 24.0))
         dy = float(typ.get("callout_dy", -60.0))
@@ -294,35 +395,41 @@ class IdentCallouts:
             # tag chase a moving preferred offset.
             gap = float(typ.get("callout_gap_px", 14.0))
             dy = -(float(asset_half_h) + gap + float(label_half_h))
-        # Tags only for a proper name (episode-spec field). Generic type
-        # labels such as MISSILE / DRONE / TANKER never appear.
+        # Tags only for a proper name (episode-spec field) by default. With the GGT call-out
+        # grammar on (ggt.ident_tag.allow_type_name) a *type* name is also allowed, exactly once
+        # per type per episode for the grammar's short hold, which is the reference's
+        # "first appearance of a type" rule.
         require = bool(typ.get("ident_tag_requires_proper_name", True))
+        ggt = self._ggt()
+        allow_type = bool(ggt.get("allow_type_name")) and bool(text_is_type)
         generics = {g.strip().lower() for g in (typ.get("generic_type_names") or [])}
         name = (proper_name or "").strip()
         text = name or (tag or "").strip()
         key_l = " ".join(text.lower().split())
-        if require and not name:
+        if require and not name and not allow_type:
             return None
-        if key_l in generics or (not name and key_l in generics):
+        if not allow_type and (key_l in generics or (not name and key_l in generics)):
             return None
         if not text:
             return None
         # Do not arm the hold clock while the asset is still off the short.
         if not in_frame(x, y, margin=margin):
             return None
-        key = follow_id or kind
+        key = ("type:" + key_l) if allow_type else (follow_id or kind)
         self.done.setdefault(key, first_t)
         dy = self.dy.setdefault(key, dy)
         first_t = self.done[key]
         age = t - first_t
-        hold = float(self.tokens["motion"]["ident_hold_s"]) + 0.2
+        hold = (float(ggt.get("hold_s") or 1.3) if allow_type
+                else float(self.tokens["motion"]["ident_hold_s"]) + 0.2)
         fade = float(typ["exit_fade_s"])
         if 0 <= age <= hold + fade:
             return {
-                "id": follow_id or f"callout:{kind}",
+                "id": key if allow_type else (follow_id or f"callout:{kind}"),
                 "text": text, "ax": float(x), "ay": float(y),
                 "pref_dx": 0.0, "pref_dy": dy,
                 "kind": "callout", "follow": True,
+                "type_tag": bool(allow_type),
             }
         return None
 
@@ -352,7 +459,9 @@ class _Track:
     last_clamp: tuple[float, float] = (0.0, 0.0)
     last_alpha: float = 0.0
     block_until: float = 0.0
+    suppressed: bool = False       # the last visible run ended on an asset overlap (not an op end)
     last_req: dict | None = None   # the last real request, so a held record keeps its style
+    last_leader: dict | None = None  # leader hairline geometry at the last drawn frame
 
 
 def _drift_offsets(drift_px: float, step: float = 12.0) -> list[tuple[float, float]]:
@@ -401,14 +510,42 @@ class LabelSmoother:
         self.exit_s = float(typ["exit_fade_s"])
         self.min_dwell = float(typ["min_dwell_s"]) + self.appear_s
         self.flicker_gap = float(typ["flicker_gap_s"])
+        # Occlusion suppressions of this pass, for the QC sidecar (frame, hidden ids, kept ids).
+        self.suppress_log: list[dict] = []
+        # End of the beat the frame being placed belongs to: a latched label may not be held
+        # past it (see the latch at the end of ``place``).
+        self.beat_end: float | None = None
         self.drift_max = float(typ["anchor_drift_max_px"])
         self.number_drift = float(typ.get("number_drift_max_px") or self.drift_max)
         self.step_px = float(typ["drift_px_per_frame"])
+        # Above this anchor step (px/frame) the label is riding a moving camera: keep its
+        # offset steady instead of dodging, so the camera cannot drag it off its anchor.
+        self.freeze_px = float(typ.get("anchor_freeze_px") or 6.0)
         self.clamp_max = float(typ["clamp_max_px"])
         self.edge = float(typ["edge_margin_px"])
         self.line_px = float(typ["line_obstacle_px"])
+        # A candidate whose ink sits on the plate's bright boundary hairline (coastline /
+        # country border) would be white type on a white line; score it like a partial
+        # occlusion. Below EDGE_EPS the cover is a pixel of anti-aliasing, not a line.
+        self.edge_penalty = float(typ.get("edge_ink_penalty") or 1.0)
+        # Reference device (GGT LeaderLabel / rank badge): when the anchor's own area is too
+        # busy for the word, the word steps aside and a hairline + dot keeps the link. The
+        # trigger is how far the label had to dodge from where its op wanted it; an ident tag
+        # that sits above a hull by design is at its preferred offset and gets no leader.
+        self.leader_trigger = float(typ.get("leader_trigger_px") if typ.get("leader_trigger_px") is not None else 1e9)
+        self.leader_reach = float(typ.get("leader_reach_px") or 0.0)
+        self.leader_gap = float(typ.get("leader_gap_px") or 8.0)
+        # Minimum air between two labels' ink boxes: without it a place name can land with its
+        # unit line touching the next name (panama t=9.8 "Panama"/"Pacific" read as one block).
+        self.label_gap = float(typ.get("label_gap_px") or 0.0)
+        # Learned ink gap between a value and a name (the same 4 px _separate_numbers uses).
+        self.ink_gap_px = float(typ.get("label_ink_gap_px") or 4.0)
         cap_top = float(LL.CAPTION_BAND_TOP) - float(LL.CAPTION_BAND_FEATHER) - float(typ["caption_clear_px"])
         self.band = (LL.SAFE_TOP, min(LL.LABEL_Y_MAX, cap_top))
+        # G-NUM-ZONE requires a number's bottom to stay 12% of the frame above the caption line
+        # (qc_bot_requests.CAPTION_Y). Placement has to obey the gate it will be judged by, or a
+        # value pushed below a place name is legal for layout and fails the run.
+        self.number_band = (self.band[0], min(self.band[1], LL.CAPTION_CENTER - 0.12 * LL.FRAME_H))
         self.k = float(tokens["motion"]["easing_k"])
         self.tracks: dict[str, _Track] = {}
         self.traces: list[dict] = []
@@ -419,21 +556,33 @@ class LabelSmoother:
                 del self.tracks[kid]
 
     # ---- geometry helpers
+    @staticmethod
+    def _tilted(w: float, h: float, tilt: float) -> tuple[float, float]:
+        """Axis-aligned size of a w x h box rotated by ``tilt`` degrees (the painted box)."""
+        if abs(float(tilt)) <= 0.05:
+            return float(w), float(h)
+        a = math.radians(abs(float(tilt)))
+        return (w * math.cos(a) + h * math.sin(a), h * math.cos(a) + w * math.sin(a))
+
     def _bbox(self, spec: LL.LabelSpec, x: float, y: float) -> tuple[int, int, int, int]:
         """Reservation box: the glyph box plus the layout pad (used for label-label collisions)."""
-        hw, hh = spec.width // 2 + spec.pad, spec.height // 2 + spec.pad
+        w, h = self._tilted(spec.width, spec.height, getattr(spec, "tilt", 0.0))
+        hw, hh = w // 2 + spec.pad, h // 2 + spec.pad
         return (int(round(x - hw)), int(round(y - hh)), int(round(x + hw)), int(round(y + hh)))
 
     @staticmethod
     def _ink(spec: LL.LabelSpec, x: float, y: float) -> tuple[int, int, int, int]:
         """Ink box: what the type actually covers (no layout pad), used for occlusion / clipping
-        fractions the way the request measured them on pixels."""
-        hw, hh = spec.width / 2.0, spec.height / 2.0
+        fractions the way the request measured them on pixels. A tilted label covers its
+        rotated axis-aligned box, which is what the frame shows (G-LBL-INK-MATCH)."""
+        w, h = LabelSmoother._tilted(spec.width, spec.height, getattr(spec, "tilt", 0.0))
+        hw, hh = w / 2.0, h / 2.0
         return (int(round(x - hw)), int(round(y - hh)), int(round(x + hw)), int(round(y + hh)))
 
-    def _band_fit(self, box: tuple[int, int, int, int]) -> tuple[float, float] | None:
+    def _band_fit(self, box: tuple[int, int, int, int],
+                  band: tuple[float, float] | None = None) -> tuple[float, float] | None:
         """(cx, cy) needed to fit the box in frame + band, or None if past clamp_max."""
-        top, bottom = self.band
+        top, bottom = band if band is not None else self.band
         dx = 0.0
         dy = 0.0
         if box[0] < self.edge:
@@ -451,6 +600,13 @@ class LabelSmoother:
     @staticmethod
     def _area(box) -> float:
         return max(1.0, float(box[2] - box[0])) * max(1.0, float(box[3] - box[1]))
+
+    def _edge_frac(self, boundary, ink) -> float:
+        """Fraction of the ink box the plate's bright boundary ink runs through (0 if none)."""
+        if boundary is None:
+            return 0.0
+        cover = float(boundary.cover(ink))
+        return cover if cover > EDGE_EPS else 0.0
 
     def _channel_fracs(self, box) -> tuple[float, float, float]:
         """(in_frame, caption_band, line) fractions of a bbox."""
@@ -483,7 +639,7 @@ class LabelSmoother:
         tr.block_until = max(float(getattr(tr, "block_until", 0.0)), tt + self.flicker_gap)
         return None
 
-    def _separate_numbers(self, requests: list[dict]) -> None:
+    def _separate_numbers(self, requests: list[dict], held_boxes: list | None = None) -> None:
         """Lay a value out around the place names it shares ground with, before placing it.
 
         Request §4 ("수치 상자가 지명과 겹치면 수치를 먼저 옮기고 그래도 겹치면 지명을 밀어").
@@ -492,10 +648,16 @@ class LabelSmoother:
         name that sits inside its box. Deciding the side here, on the preferred offsets, keeps
         the drawn position at the (adjusted) preferred offset, so the anchor gate still sees a
         layout choice instead of a dodge.
+
+        PR #25 §3.1: the name a value lands next to is often *held* from an earlier beat and
+        has no request this frame (panama t=30.4: the 14,000 block's reserve box overlapped
+        "Atlantic" by 4 px while neither asked again). Those drawn labels' ink boxes are
+        passed in and separated from as well, with the learned 4 px ink gap.
         """
         rows = []
         for i, req in enumerate(requests):
             tw, th = LL.text_size(req["text"], req["font"])
+            tw = max(tw, float(req.get("block_w") or 0.0))
             th = max(th, float(req.get("block_h") or 0.0))
             rows.append({"i": i, "number": (req.get("kind") or "place") == "number",
                          "req": req, "w": tw, "h": th})
@@ -506,48 +668,104 @@ class LabelSmoother:
             y = float(req["ay"]) + float(req.get("pref_dy") or 0)
             return (x - row["w"] / 2.0, y - row["h"] / 2.0, x + row["w"] / 2.0, y + row["h"] / 2.0)
 
+        gap_px = float(getattr(self, "ink_gap_px", 4.0) or 4.0)
+        held = [tuple(float(v) for v in b) for b in (held_boxes or []) if len(b or []) == 4]
         for num in [r for r in rows if r["number"]]:
-            for lab in [r for r in rows if not r["number"]]:
-                nb, lb = box_of(num), box_of(lab)
-                if not (nb[0] < lb[2] and lb[0] < nb[2] and nb[1] < lb[3] and lb[1] < nb[3]):
+            lab_boxes = [box_of(lab) for lab in rows if not lab["number"]] + held
+            for lb in lab_boxes:
+                nb = box_of(num)
+                near = (nb[0] < lb[2] + gap_px and lb[0] - gap_px < nb[2]
+                        and nb[1] < lb[3] + gap_px and lb[1] - gap_px < nb[3])
+                if not near:
                     continue
                 h = num["h"]
-                # nearest clear side first; the band decides what is legal
-                steps = sorted((lb[1] - 14 - h - nb[1], lb[3] + 14 - nb[1]), key=abs)
+                # nearest side that leaves the learned ink gap; the band decides what is legal
+                steps = sorted((lb[1] - gap_px - h - nb[1], lb[3] + gap_px - nb[1]), key=abs)
                 for step in steps:
                     y = float(num["req"].get("pref_dy") or 0) + step
                     trial = (nb[0], nb[1] + step, nb[2], nb[3] + step)
-                    if trial[1] < self.band[0] or trial[3] > self.band[1]:
+                    if trial[1] < self.number_band[0] or trial[3] > self.number_band[1]:
+                        continue
+                    other = [box_of(lab) for lab in rows if not lab["number"]] + held
+                    if any(trial[0] < o[2] + gap_px and o[0] - gap_px < trial[2]
+                           and trial[1] < o[3] + gap_px and o[1] - gap_px < trial[3]
+                           for o in other if o is not lb):
                         continue
                     num["req"]["pref_dy"] = y
                     break
 
+    def _held_label_ink(self, requests: list[dict]) -> list[tuple[int, int, int, int]]:
+        """Ink boxes of labels still on screen this frame that asked for nothing.
+
+        A place name placed in an earlier beat keeps riding its anchor; it is not in this
+        frame's request list, so a value arriving later could not see it (§3.1).
+        """
+        asked = {r.get("id") for r in requests}
+        out: list[tuple[int, int, int, int]] = []
+        for rid, tr in self.tracks.items():
+            if rid in asked or not getattr(tr, "drawn", False):
+                continue
+            box = getattr(tr, "last_ink", None) or getattr(tr, "last_bbox", None)
+            if box and len(box) == 4 and float(box[2]) > float(box[0]):
+                out.append(tuple(int(v) for v in box))
+        return out
+
+    def _anchor_step(self, tr, ax: float, ay: float) -> float:
+        """How far the anchor itself moved since this label was last drawn (px/frame).
+
+        A label that hops while the camera is whipping is being re-seated by the camera,
+        not by a collision (the same rule the anchor gate applies to its step cap).
+        """
+        if tr is None or not getattr(tr, "drawn", False):
+            return 0.0
+        return math.hypot(float(ax) - float(tr.last_asset[0]), float(ay) - float(tr.last_asset[1]))
+
     def place(self, tt: float, requests: list[dict],
               asset_boxes: list[tuple[int, int, int, int]],
               lines: list[list[tuple[float, float]]] | None = None,
-              cam_busy: bool = False) -> list[dict]:
+              cam_busy: bool = False,
+              boundary=None,
+              beat_end: float | None = None) -> list[dict]:
         """requests: {id, text, ax, ay, kind, pref_dx, pref_dy, follow, font, extra}
 
         ax, ay must already be the *current frame* screen position of the asset or geo
         anchor. Returns draw records with sub-pixel xy + alpha.
+
+        ``boundary`` is the frame's ``label_layout.BoundaryInkMap``: a candidate whose ink
+        lands on the plate's bright coastline / border hairline is penalised, so white type
+        steps off the line onto open map instead of sitting on it (PR #26 t=51.8).
         """
         live: set[str] = set()
         out: list[dict] = []
         self._t_now = tt
-        self._separate_numbers(requests)
+        self.beat_end = float(beat_end) if beat_end is not None else None
+        moving = any(self._anchor_step(self.tracks.get(r["id"]), r["ax"], r["ay"]) > self.freeze_px
+                     for r in requests)
+        # Layout (a value steps off the place name it shares ground with) is always decided;
+        # `moving` only governs whether a placed label hops to a new dodge this frame.
+        self._separate_numbers(requests, self._held_label_ink(requests))
         reserved = list(asset_boxes or [])
-        label_boxes: list[tuple[int, int, int, int]] = []
+        # Text already on screen this frame (a held label from an earlier beat, or the name a
+        # value shares ground with) is an obstacle for a value's offset search too, not only for
+        # the pre-placement pass: a number that drifts back under a held name is a collision the
+        # G-NUM-NOOVERLAP gate sees (panama t=62.8, 1 px).
+        label_boxes: list[tuple[int, int, int, int]] = list(self._held_label_ink(requests))
         offsets = _drift_offsets(self.drift_max)
         for req in requests:
             rid = req["id"]
             live.add(rid)
             tw, th = LL.text_size(req["text"], req["font"])
-            # A two-line numeric block is taller than its primary line; reserve the drawn
-            # height so the label layout cannot put another label inside it.
+            # A two-line numeric block is taller AND wider than its primary line; reserve
+            # the drawn block, so layout and the edge clamp see the line that is painted
+            # (a wider unit line under "20%" ran off the left edge at hormuz t=30.5).
+            tw = max(tw, float(req.get("block_w") or 0.0))
             th = max(th, float(req.get("block_h") or 0.0))
             pref = (float(req.get("pref_dx") or 0), float(req.get("pref_dy") or 0))
             kind = req.get("kind") or "place"
-            spec = LL.LabelSpec(req["text"], 0.0, 0.0, tw, th, kind=kind)
+            band_k = self.number_band if kind == "number" else self.band
+            # tw/th already come from the painter's measured box (tilt included), so the spec
+            # carries no extra rotation: one rectangle for layout, clamp and pixel gate.
+            spec = LL.LabelSpec(req["text"], 0.0, 0.0, tw, th, kind=kind, tilt=0.0)
             tr = self.tracks.get(rid)
             if tr is None:
                 tr = _Track(offset=pref, from_off=pref, to_off=pref, appear_t0=tt,
@@ -557,6 +775,12 @@ class LabelSmoother:
                 offsets = _drift_offsets(self.drift_max)
             ax, ay = float(req["ax"]), float(req["ay"])
             if tt < float(getattr(tr, "block_until", 0.0)):
+                continue
+            if (getattr(tr, "suppressed", False) and beat_end is not None
+                    and float(beat_end) - tt < self.min_dwell - 1e-9):
+                # A run cut by an asset overlap may only come back if its own minimum read time
+                # still fits before the beat ends; otherwise the return is the 0.2 s tail the
+                # dwell gate counts as a flash. Stay hidden and let the label end with its beat.
                 continue
             # The caller may refine the preferred offset frame to frame (an ident tag sits above
             # the sprite's top edge, which grows with the ident zoom). Keep the track in step so
@@ -573,35 +797,76 @@ class LabelSmoother:
             # anchored inside a place name never saw the name it was covering (G-NUM-NOOVERLAP).
             own = [b for b in (asset_boxes or []) if b[0] <= ax <= b[2] and b[1] <= ay <= b[3]]
             obstacles = [b for b in reserved if b not in own]
+            if kind == "number":
+                # A value must not sit on a place name either: text already on screen from an
+                # earlier beat is an obstacle for the hold test as well as for the search
+                # (otherwise the hold pins the value and the step-past block is the only
+                # thing that could move it, which is a re-seat the gate would read as drift).
+                obstacles = obstacles + [b for b in label_boxes if b not in obstacles]
             budget = self.number_drift if kind == "number" else self.drift_max
             if budget > self.drift_max + 1e-6:
                 offsets = _drift_offsets(budget)
+            frozen = self._anchor_step(tr, ax, ay) > self.freeze_px
             chosen = None
+            pinned = False
+            if tr.drawn:
+                # G-LBL-REST hysteresis: a label holds the offset it already has while that
+                # offset is still clear, instead of re-running the spiral and hopping toward
+                # a different zero-overlap candidate every frame. The old code only did this
+                # while the camera whipped, so a still anchor's number slid 19.6 px/s toward
+                # the preferred offset (request §7.1-c). A label that is actually covered
+                # still dodges: the hold is about not moving for free, not about staying
+                # under a hull.
+                off_now = (tr.offset[0], tr.offset[1])
+                box_now = self._bbox(spec, ax + off_now[0], ay + off_now[1])
+                clamp_now = self._band_fit(box_now, band_k)
+                if clamp_now is not None:
+                    cbox_now = (box_now[0] + int(round(clamp_now[0])), box_now[1] + int(round(clamp_now[1])),
+                                box_now[2] + int(round(clamp_now[0])), box_now[3] + int(round(clamp_now[1])))
+                    ink_now = self._ink(spec, ax + off_now[0] + clamp_now[0], ay + off_now[1] + clamp_now[1])
+                    occ_now = LL.occluded_frac(ink_now, obstacles)
+                    line_now = LL.line_cover_frac(ink_now, lines, self.line_px)
+                    edge_now = self._edge_frac(boundary, ink_now)
+                    if occ_now <= 0.02:
+                        # A route stroke or a plate coastline under the type is a *preference*,
+                        # not coverage: the letters paint above the line, and the coastline
+                        # penalty only decides where a label first appears. Holding on it is
+                        # what keeps a clear label still; re-optimising it every frame is what
+                        # slid SUEZ CANAL 4 px per step forever.
+                        chosen = (off_now, clamp_now, cbox_now, occ_now, edge_now,
+                                  occ_now + line_now + self.edge_penalty * edge_now)
+                        pinned = True
             for dx, dy in offsets:
+                if pinned:
+                    break
                 off = (tr.pref[0] + dx, tr.pref[1] + dy)
                 if abs(off[0] - tr.pref[0]) > budget + 1e-6:
                     continue
                 box = self._bbox(spec, ax + off[0], ay + off[1])
-                clamp = self._band_fit(box)
+                clamp = self._band_fit(box, band_k)
                 if clamp is None:
                     continue
                 # clamp shifts the box, which shifts its overlap test with it
                 cbox = (box[0] + int(round(clamp[0])), box[1] + int(round(clamp[1])),
                         box[2] + int(round(clamp[0])), box[3] + int(round(clamp[1])))
                 ink = self._ink(spec, ax + off[0] + clamp[0], ay + off[1] + clamp[1])
-                occ = max(LL.occluded_frac(ink, obstacles),
-                          LL.line_cover_frac(ink, lines, self.line_px))
-                if chosen is None or occ < chosen[3] - 1e-9:
-                    chosen = (off, clamp, cbox, occ)
-                if occ <= 0.02:
+                occ = LL.occluded_frac(ink, obstacles)
+                line = LL.line_cover_frac(ink, lines, self.line_px)
+                edge = self._edge_frac(boundary, ink)
+                score = occ + line + self.edge_penalty * edge
+                if chosen is None or score < chosen[5] - 1e-9:
+                    chosen = (off, clamp, cbox, occ, edge, score)
+                if score <= 0.02:
                     break
             if chosen is None:
                 rec = self._hide_or_hold(tr, tt, rid)
                 if rec:
                     out.append(rec)
                 continue
-            off, clamp, cbox, occ = chosen
-            if kind == "number" and label_boxes and LL.occluded_frac(cbox, label_boxes) > 1e-6:
+            off, clamp, cbox, occ, edge, _score = chosen
+            tr.to_off = (off[0], off[1])
+            if kind == "number" and label_boxes and not pinned and LL.occluded_frac(
+                    LL.expand_box(cbox, self.ink_gap_px), label_boxes) > 1e-6:
                 # A value never sits on a place name (request §4: "30% OF CONTAINER TRAFFIC"
                 # over "RED SEA"). The offset spiral stays inside the number's drift budget,
                 # which a 200 px two-line block cannot use to clear a label that sits inside
@@ -618,22 +883,24 @@ class LabelSmoother:
                     for step_y in steps:
                         trial = (off[0], off[1] + step_y)
                         box = self._bbox(spec, ax + trial[0], ay + trial[1])
-                        cl = self._band_fit(box)
+                        cl = self._band_fit(box, band_k)
                         if cl is None:
                             continue
                         tbox = (box[0] + int(round(cl[0])), box[1] + int(round(cl[1])),
                                 box[2] + int(round(cl[0])), box[3] + int(round(cl[1])))
                         ink = self._ink(spec, ax + trial[0] + cl[0], ay + trial[1] + cl[1])
-                        oc = max(LL.occluded_frac(ink, obstacles),
-                                 LL.line_cover_frac(ink, lines, self.line_px))
-                        if (LL.occluded_frac(ink, label_boxes) <= 1e-6 and oc <= 0.5
-                                and abs(trial[1] - tr.pref[1]) <= budget + 1e-6):
-                            moved = (trial, cl, tbox, oc)
+                        oc = LL.occluded_frac(ink, obstacles)
+                        eg = self._edge_frac(boundary, ink)
+                        if (LL.occluded_frac(LL.expand_box(ink, self.ink_gap_px), label_boxes) <= 1e-6
+                                and oc + self.edge_penalty * eg <= 0.5
+                                and math.hypot(trial[0] - tr.pref[0],
+                                               trial[1] - tr.pref[1]) <= budget + 1e-6):
+                            moved = (trial, cl, tbox, oc, eg)
                             break
                     if moved is not None:
                         break
                 if moved is not None:
-                    off, clamp, cbox, occ = moved
+                    off, clamp, cbox, occ, edge = moved
             if occ > 0.5:
                 # An asset or a route line covers most of the box: not drawing the label is
                 # better than drawing it under a ship (G-LBL-OCC).
@@ -641,35 +908,56 @@ class LabelSmoother:
                 if rec:
                     out.append(rec)
                 continue
-            # eased hop toward the chosen offset, at most drift_px_per_frame
+            # Box-only occupancy at the same ink that produced `occ` (before the eased hop).
+            # Route knockout later replaces the line term; this value must not include it.
+            ink_occ = self._ink(spec, ax + off[0] + clamp[0], ay + off[1] + clamp[1])
+            box_occ = LL.occluded_frac(ink_occ, obstacles)
+            # eased hop toward the chosen offset, capped per *second* (drift_px_per_frame is a
+            # @30 fps token). A per-sample cap made the hop 6x slower in the 0.2 s QC replay
+            # than in the video, so a dodge that took 0.5 s on screen was recorded as a 3 s
+            # slide (G-LBL-REST).
             jump = math.hypot(off[0] - tr.offset[0], off[1] - tr.offset[1])
-            max_step = self.step_px  # drift_px_per_frame (tokens are @30fps, the render fps)
+            t_prev = getattr(self, "_t_hop", None)
+            dt_hop = (float(tt) - float(t_prev)) if (t_prev is not None and 0 < tt - t_prev <= 1.0) else (1.0 / 30.0)
+            self._t_hop = float(tt)
+            max_step = self.step_px * max(1.0, dt_hop * 30.0)
             if jump > 1e-6:
-                step = min(jump, max_step)
-                tr.offset = (tr.offset[0] + (off[0] - tr.offset[0]) * step / jump,
-                             tr.offset[1] + (off[1] - tr.offset[1]) * step / jump)
+                if not tr.drawn:
+                    # A label that is not on screen yet appears at its chosen spot. The eased
+                    # hop exists so a visible word does not teleport, not to drag a new one
+                    # across the map - that slide crosses other labels and snaps every frame
+                    # (hormuz t=50: a number appearing 96 px off its anchor snapped 6 times).
+                    tr.offset = (off[0], off[1])
+                else:
+                    step = min(jump, max_step)
+                    tr.offset = (tr.offset[0] + (off[0] - tr.offset[0]) * step / jump,
+                                 tr.offset[1] + (off[1] - tr.offset[1]) * step / jump)
             # The clamp has to be measured on the position actually drawn this frame (the
             # eased offset can be mid-hop), otherwise a label slips into the caption band.
             box_now = self._bbox(spec, ax + tr.offset[0], ay + tr.offset[1])
-            clamp = self._band_fit(box_now)
+            clamp = self._band_fit(box_now, band_k)
             snapped = False
-            if clamp is not None and kind == "number" and label_boxes:
+            if clamp is not None and kind == "number" and label_boxes and not pinned:
                 # The drawn position is the eased offset, which can still be mid-hop; a value
                 # must not cross a place name on its way to a clear spot (G-NUM-NOOVERLAP),
                 # so the hop finishes now when the eased box hits text the target clears.
                 ink_now = self._ink(spec, ax + tr.offset[0] + clamp[0], ay + tr.offset[1] + clamp[1])
                 if LL.occluded_frac(ink_now, label_boxes) > 1e-6:
+                    # A snap is the end of a hop, not a frame that is already standing on its
+                    # target: marking a steady position every frame made one label report six
+                    # "snaps" (gate allows 3).
+                    if math.hypot(tr.offset[0] - off[0], tr.offset[1] - off[1]) > 1e-6:
+                        snapped = True
                     tr.offset = off
-                    snapped = True
                     box_now = self._bbox(spec, ax + tr.offset[0], ay + tr.offset[1])
-                    clamp = self._band_fit(box_now)
+                    clamp = self._band_fit(box_now, band_k)
             if clamp is None:
                 # Mid-hop the box is still out of band: being legal on screen outranks the ease,
                 # so finish the hop now (the chosen offset was already validated).
                 tr.offset = off
                 snapped = True
                 box_now = self._bbox(spec, ax + tr.offset[0], ay + tr.offset[1])
-                clamp = self._band_fit(box_now)
+                clamp = self._band_fit(box_now, band_k)
             if clamp is None:
                 rec = self._hide_or_hold(tr, tt, rid)
                 if rec:
@@ -692,6 +980,14 @@ class LabelSmoother:
                 tr.vis_t0 = tt
                 continue
             alpha = min(1.0, (tt - tr.vis_t0) / max(1e-3, self.appear_s))
+            # Leader hairline to the anchor when the word had to step away from where its op
+            # wanted it (the reference's LeaderLabel form; an ident tag at its own preferred
+            # offset does not move, so it gets no leader).
+            leader = None
+            dodge = math.hypot(tr.offset[0] - tr.pref[0], tr.offset[1] - tr.pref[1])
+            if dodge >= self.leader_trigger and not pinned:
+                leader = LL.leader_line(self._ink(spec, x, y), (ax, ay),
+                                        max_len=self.leader_reach, gap_px=self.leader_gap)
             tr.last_xy = (x, y)
             tr.last_off = tr.offset
             tr.last_clamp = clamp
@@ -699,11 +995,18 @@ class LabelSmoother:
             tr.last_bbox = cbox
             tr.last_alpha = alpha
             tr.last_req = req
+            tr.last_leader = leader
+            tr.suppressed = False
+            if beat_end is not None:
+                tr.beat_end = float(beat_end)
             out.append(self._record(tr, rid, req, spec, ax, ay, x, y, alpha, occ, held=False,
-                                    snapped=snapped))
+                                    snapped=snapped, box_occ=box_occ, edge=edge, leader=leader))
             reserved.append(cbox)
             if kind != "number":
                 label_boxes.append(cbox)
+                if self.label_gap > 0.0:
+                    g = self.label_gap / 2.0
+                    reserved.append((cbox[0] - g, cbox[1] - g, cbox[2] + g, cbox[3] + g))
         # latched labels: hold for min dwell, release after it
         for rid, tr in self.tracks.items():
             if rid in live or not tr.drawn:
@@ -730,24 +1033,96 @@ class LabelSmoother:
         self.reset_unused(live)
         return out
 
+    def revise_line_occ(self, lines: list | None) -> None:
+        """Record the route-line cover of this frame's labels (report only, never a reason to hide).
+
+        Routes are no longer knocked out under typography (R-ROUTE-1: the letters are painted
+        above the line, so a stroke under a word is not an occlusion). ``occ`` therefore stays
+        the asset-box fraction measured in ``place``; the line term is kept as ``line_occ`` so
+        the route-continuity and label reports still carry it.
+        """
+        t = round(float(self._t_now), 4)
+        for tr in self.traces:
+            if tr.get("t") != t:
+                continue
+            ink = tr.get("ink")
+            if not ink or lines is None:
+                continue
+            tr["line_occ"] = round(LL.line_cover_frac(tuple(int(v) for v in ink), lines,
+                                                      self.line_px), 4)
+
+    def suppress_occluded(self, recs: list[dict], limit: float, hard_occ: float = 0.5) -> list[dict]:
+        """Do not paint typography whose *asset* occupancy still exceeds G-LBL-OCC.
+
+        A hull that sits in the ink cannot be cleared inside the drift budget, so the label is
+        withheld this frame (alpha 0) rather than drawn under a ship. A route stroke is not a
+        reason to hide a label any more (R-ROUTE-1); ``place`` already prefers offsets that
+        cross fewer strokes, and the letters paint above the line. Suppression is one decision:
+        the trace alpha and the draw record alpha are set together here.
+
+        Two rules keep a momentary overlap from reading as a blink (the label gates measure
+        *runs*: a one-sample hole splits a 1.4 s tag into 0.8 s + 0.4 s, and the second piece
+        is a sub-second flash):
+
+        * while the minimum read time is still owed, a hull passing over the words does not
+          hide them - the tag keeps the read it was promised instead of becoming a flash;
+        * once a label *is* suppressed the run ends there (``drawn=False`` + a flicker-gap
+          block), so it cannot come back for a 0.2 s tail.
+        """
+        t = round(float(self._t_now), 4)
+        hide = set()
+        held: list[str] = []
+        for tr in self.traces:
+            if tr.get("t") != t:
+                continue
+            if float(tr.get("alpha") or 0.0) < 0.5 or float(tr.get("occ") or 0.0) < float(limit):
+                continue
+            track = self.tracks.get(str(tr.get("id")))
+            occ = float(tr.get("occ") or 0.0)
+            if (track is not None and track.drawn and occ < float(hard_occ)
+                    and (t - float(track.vis_t0)) < self.min_dwell - 1e-9):
+                held.append(str(tr.get("id")))
+                continue
+            tr["alpha"] = 0.0
+            hide.add(tr.get("id"))
+            if track is not None:
+                track.drawn = False
+                track.rel_t0 = None
+                track.vis_last = t
+                track.suppressed = True
+                track.block_until = max(float(getattr(track, "block_until", 0.0)),
+                                        t + self.flicker_gap)
+        for rec in recs:
+            if rec.get("id") in hide:
+                rec["alpha"] = 0.0
+        if hide or held:
+            self.suppress_log.append({"t": t, "hidden": sorted(hide), "held": held})
+        return recs
+
     def _record(self, tr: _Track, rid: str, req: dict | None, spec: LL.LabelSpec,
                 ax: float, ay: float, x: float, y: float, alpha: float, occ: float,
-                held: bool, snapped: bool = False) -> dict:
+                held: bool, snapped: bool = False, box_occ: float | None = None,
+                edge: float = 0.0, leader: dict | None = None) -> dict:
         bbox = self._bbox(spec, x, y) if req is not None else tr.last_bbox
-        ink = self._ink(spec, x, y) if req is not None else tr.last_bbox
+        ink = self._ink(spec, x, y) if req is not None else getattr(tr, "last_ink", tr.last_bbox)
+        if req is not None:
+            tr.last_ink = ink
         in_frac, cap_frac, _ = self._channel_fracs(ink)
         # A held record has no request of its own: reuse the track's last one so the label is
         # drawn with its own kind/font/extra (a number kept for its read time must not come
         # back as a default "count" block at a different size than it was placed at).
         src = req if req is not None else (tr.last_req or {})
+        asset_occ = 0.0 if box_occ is None else float(box_occ)
         rec = {
             "id": rid, "text": tr.text, "kind": spec.kind,
-            "x": x, "y": y, "alpha": alpha, "bbox": bbox,
+            "x": x, "y": y, "alpha": alpha, "bbox": bbox, "ink": list(ink),
             "ax": ax, "ay": ay, "ox": tr.offset[0], "oy": tr.offset[1],
             "cx": tr.last_clamp[0], "cy": tr.last_clamp[1],
             "extra": src.get("extra"), "held": held,
             "font": src.get("font"), "tilt": src.get("tilt"),
             "style_px": src.get("style_px"),
+            "asset_occ": round(float(asset_occ), 4),
+            "leader": leader,
         }
         self.traces.append({
             "t": round(float(self._t_now), 4),
@@ -756,10 +1131,16 @@ class LabelSmoother:
             "lx": round(x, 3), "ly": round(y, 3),
             "ox": round(tr.offset[0], 3), "oy": round(tr.offset[1], 3),
             "cx": round(tr.last_clamp[0], 3), "cy": round(tr.last_clamp[1], 3),
-            "bbox": list(bbox), "alpha": round(float(alpha), 4),
+            "bbox": list(bbox), "ink": list(ink),
+            "alpha": round(float(alpha), 4),
             "in_frac": round(float(in_frac), 4), "cap_frac": round(float(cap_frac), 4),
-            "occ": round(float(occ), 4), "held": bool(held), "snap": bool(snapped),
+            "occ": round(float(occ), 4), "asset_occ": round(float(asset_occ), 4),
+            "edge": round(float(edge), 4),
+            "lead": (round(float(leader["len"]), 1) if leader else 0.0),
+            "held": bool(held), "snap": bool(snapped),
             "px": round(float(tr.pref[0]), 3), "py": round(float(tr.pref[1]), 3),
+            "tx": round(float(getattr(tr, "to_off", tr.pref)[0]), 3),
+            "ty": round(float(getattr(tr, "to_off", tr.pref)[1]), 3),
         })
         return rec
 
@@ -936,12 +1317,14 @@ class Tu95Motion:
 
     def composite(self, ov: Image.Image, im: Image.Image, pose: FlightPose,
                   length_px: float, tokens: dict | None = None,
-                  alpha: float = 1.0, nose_deg: float = 0.0) -> tuple[int, int, int, int]:
+                  alpha: float = 1.0, nose_deg: float = 0.0,
+                  separate: dict | None = None) -> tuple[int, int, int, int]:
         """Resize, rotate to heading, draw height shadow, paste.
 
         ``nose_deg`` is the sprite's native nose direction (PIL CCW from +X, y-up).
         Supplying it makes a missile whose PNG points left fly nose-first instead of
-        keeping the baked orientation.
+        keeping the baked orientation. ``separate`` is the learned halo+rim pair that
+        keeps a unit from dissolving into a dark sea or a bright desert.
         """
         tokens = tokens or self.tokens
         length_px = max(8.0, float(length_px) * float(pose.scale))
@@ -953,12 +1336,22 @@ class Tu95Motion:
             a = rot.getchannel("A").point(lambda v, al=alpha: int(v * al))
             rot.putalpha(a)
         x, y = pose.xy
+        if separate:
+            # height shadow stays; the hull only swaps its flat offset shadow for the
+            # halo+rim pair so the unit reads over water and sand alike.
+            draw_contact_shadow(ov, rot, x, y, tokens, lift_px=pose.lift_px, alpha=alpha)
+            return self._paste_separated(ov, rot, x, y - pose.lift_px, separate)
         # shadow under the rotated sprite
         draw_contact_shadow(ov, rot, x, y, tokens, lift_px=pose.lift_px, alpha=alpha)
         px = int(round(x - rot.width * 0.5))
         py = int(round(y - rot.height * 0.5 - pose.lift_px))
         ov.alpha_composite(rot, (px, py))
         return (px, py, px + rot.width, py + rot.height)
+
+    def _paste_separated(self, ov, rot, x, y, separate: dict):
+        """Halo + rim under the sprite (no second shadow; the height shadow is already drawn)."""
+        import episode_kit as K
+        return K.paste_hull(ov, rot, x, y, separate, shadow=False)
 
 
 # ---------------------------------------------------------------------------
@@ -1201,6 +1594,37 @@ _IDENT_GENERIC_KEYS = {
 }
 
 
+# Beat tags that make a beat's subject an *attack cluster* rather than one identifiable unit.
+_ATTACK_FX_TAGS = {"explosion", "explosions", "missile", "missiles", "drone", "drones",
+                   "strike", "strikes", "attack", "bombing", "shelling"}
+# Air/FX types that belong to that cluster.
+_AIR_TYPES = {"cruise_missile", "ballistic_missile", "drone", "fpv_drone", "fighter",
+              "helicopter", "bomber", "unknown_air"}
+
+
+def _is_air_or_fx_type(typ) -> bool:
+    t = str(typ or "").lower()
+    if t in _AIR_TYPES:
+        return True
+    return any(w in t for w in ("missile", "drone", "aircraft", "fighter", "jet", "bomber",
+                                "helicopter", "heli", "plane", "uav"))
+
+
+def _strike_asset_ids(spec: dict) -> set[str]:
+    """Assets a beat stages as an attack effect (a `strikes` op's `assets`).
+
+    Reads the staging scene (`strike_assets`, written by episode_render.staging_spec) and
+    falls back to the raw spec's ops, so the rule holds whether it is handed the scene or
+    the episode yaml.
+    """
+    out: set[str] = {str(a) for a in (spec.get("strike_assets") or [])}
+    for b in (spec.get("beats") or []):
+        for op in (b.get("ops") or []):
+            if op.get("op") == "strikes":
+                out |= {str(a) for a in (op.get("assets") or [])}
+    return out
+
+
 def _ident_key_is_generic(k: str, typ: str | None = None) -> bool:
     k = (k or "").strip().lower()
     if not k or " " in k:
@@ -1314,7 +1738,17 @@ class IdentZoom:
             picks = []
             seen_ids: set[str] = set()
             focus_ids = list(beat.get("focus_assets") or [])
+            # A projectile staged by a `strikes` op is part of the beat's attack cluster, not a
+            # unit the viewer is asked to identify: a hero zoom on one missile hides the raid
+            # (user: the beat's subject must carry the shot). Rule is keyed off the spec's ops
+            # and tags, so it holds for any new episode.
+            fx_ids = _strike_asset_ids(spec)
+            attack_beat = bool(set(t.lower() for t in tags) & _ATTACK_FX_TAGS)
             for a in hits:
+                if str(a.get("id") or "") in fx_ids:
+                    continue
+                if attack_beat and _is_air_or_fx_type(a.get("type")):
+                    continue
                 typ = a.get("type") or a.get("id") or "object"
                 aid = str(a.get("id") or "")
                 if typ in first or aid in focus_ids or typ in focus_ids:
@@ -1323,6 +1757,10 @@ class IdentZoom:
                         picks.append((a, reason))
                         seen_ids.add(aid)
             if not picks:
+                if attack_beat and hits:
+                    # The beat's only mentioned objects are its attack FX: the cluster is the
+                    # subject, so no hero zoom is mounted at all (a 264 px missile hid the raid).
+                    continue
                 if not model_fired:
                     continue
                 # beat itself is the focus (e.g. strike without parsed keys)
@@ -1523,13 +1961,21 @@ class IdentZoom:
                 return True
         return False
 
-    def size_px(self, t: float, design_px: float) -> float:
-        """On-screen size: grows to target_px during the ident zoom, else design."""
+    def size_px(self, t: float, design_px: float, aid: str | None = None) -> float:
+        """On-screen size: grows to target_px during the ident zoom, else design.
+
+        Only the *identified* unit grows. A hull that merely shares the shot used to be
+        scaled by the same camera factor (galaxy_tanker ident 2.13x put the neighbouring
+        container at 230 px), which is how every hull in a hero shot ended up oversized.
+        The reference holds its other units at the learned icon size across 5-40 deg spans
+        (``visibility.zoom`` constant-icon mode), so an unidentified asset keeps its design
+        size here unless the caller has no asset id (legacy call).
+        """
         op = self.op_at(t)
         if op is None:
             return float(design_px)
-        # use this opportunity's design if the caller is that asset; otherwise
-        # still scale slightly because the camera itself is tighter.
+        if aid is not None and str(aid) != str(op.asset_id):
+            return float(design_px)
         tgt = op.target_px if abs(design_px - op.design_px) < 1.0 or design_px <= 0 else design_px * op.factor
         if t <= op.t_hold0:
             u = 0.0 if op.t_hold0 <= op.t0 else (t - op.t0) / (op.t_hold0 - op.t0)

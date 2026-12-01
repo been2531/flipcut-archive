@@ -1,0 +1,2075 @@
+{
+ "voice": "en-US-BrianNeural",
+ "rate": "+0%",
+ "total": 60.975,
+ "beat_starts": [
+  0.08,
+  6.24,
+  11.9425,
+  18.09,
+  22.055,
+  27.2775,
+  32.9925,
+  39.59,
+  47.13,
+  54.3025
+ ],
+ "beat_ends": [
+  6.24,
+  11.9425,
+  18.09,
+  22.055,
+  27.2775,
+  32.9925,
+  39.59,
+  47.13,
+  54.3025,
+  60.975
+ ],
+ "lines": [
+  "About one fifth of all seaborne oil has to pass through this single narrow gap between Iran and Oman.",
+  "Iran holds the northern shore. Oman holds the Musandam peninsula on the southern side of the strait.",
+  "Ships squeeze through two shipping lanes, each only about three kilometres wide, with a buffer lane between them.",
+  "About twenty million barrels of oil pass through here every single day.",
+  "Most of that oil is bound for Asia, mainly China, India, Japan and South Korea.",
+  "Natural gas from Qatar takes the same route, roughly a fifth of the world's liquefied gas trade.",
+  "Tankers leaving the Persian Gulf slow down here, then turn east into the Gulf of Oman and the open Arabian Sea.",
+  "Only two pipelines go around it, one across Saudi Arabia and one to Fujairah on the Gulf of Oman, and neither can carry the full flow.",
+  "Iran has threatened to close the strait in past crises, and tankers were attacked here during the Tanker War of the nineteen eighties.",
+  "One narrow gap, two thin lanes, and a fifth of the world's oil. That is why the whole world watches the Strait of Hormuz."
+ ],
+ "words": [
+  {
+   "text": "About",
+   "t0": 0.105,
+   "dur": 0.35
+  },
+  {
+   "text": "one",
+   "t0": 0.4675,
+   "dur": 0.2125
+  },
+  {
+   "text": "fifth",
+   "t0": 0.6925,
+   "dur": 0.325
+  },
+  {
+   "text": "of",
+   "t0": 1.03,
+   "dur": 0.1125
+  },
+  {
+   "text": "all",
+   "t0": 1.155,
+   "dur": 0.2375
+  },
+  {
+   "text": "seaborne",
+   "t0": 1.405,
+   "dur": 0.5
+  },
+  {
+   "text": "oil",
+   "t0": 1.9175,
+   "dur": 0.3125
+  },
+  {
+   "text": "has",
+   "t0": 2.2425,
+   "dur": 0.25
+  },
+  {
+   "text": "to",
+   "t0": 2.505,
+   "dur": 0.1
+  },
+  {
+   "text": "pass",
+   "t0": 2.6175,
+   "dur": 0.375
+  },
+  {
+   "text": "through",
+   "t0": 3.005,
+   "dur": 0.1625
+  },
+  {
+   "text": "this",
+   "t0": 3.18,
+   "dur": 0.1625
+  },
+  {
+   "text": "single",
+   "t0": 3.355,
+   "dur": 0.35
+  },
+  {
+   "text": "narrow",
+   "t0": 3.7175,
+   "dur": 0.35
+  },
+  {
+   "text": "gap",
+   "t0": 4.08,
+   "dur": 0.3
+  },
+  {
+   "text": "between",
+   "t0": 4.3925,
+   "dur": 0.3625
+  },
+  {
+   "text": "Iran",
+   "t0": 4.805,
+   "dur": 0.5625
+  },
+  {
+   "text": "and",
+   "t0": 5.38,
+   "dur": 0.125
+  },
+  {
+   "text": "Oman",
+   "t0": 5.5175,
+   "dur": 0.3875
+  },
+  {
+   "text": "Iran",
+   "t0": 6.265,
+   "dur": 0.375
+  },
+  {
+   "text": "holds",
+   "t0": 6.6525,
+   "dur": 0.275
+  },
+  {
+   "text": "the",
+   "t0": 6.94,
+   "dur": 0.075
+  },
+  {
+   "text": "northern",
+   "t0": 7.0275,
+   "dur": 0.3625
+  },
+  {
+   "text": "shore",
+   "t0": 7.4025,
+   "dur": 0.3625
+  },
+  {
+   "text": "Oman",
+   "t0": 8.1275,
+   "dur": 0.375
+  },
+  {
+   "text": "holds",
+   "t0": 8.515,
+   "dur": 0.3125
+  },
+  {
+   "text": "the",
+   "t0": 8.84,
+   "dur": 0.075
+  },
+  {
+   "text": "Musandam",
+   "t0": 8.9275,
+   "dur": 0.55
+  },
+  {
+   "text": "peninsula",
+   "t0": 9.49,
+   "dur": 0.65
+  },
+  {
+   "text": "on",
+   "t0": 10.1525,
+   "dur": 0.1
+  },
+  {
+   "text": "the",
+   "t0": 10.265,
+   "dur": 0.0625
+  },
+  {
+   "text": "southern",
+   "t0": 10.34,
+   "dur": 0.4
+  },
+  {
+   "text": "side",
+   "t0": 10.7525,
+   "dur": 0.3125
+  },
+  {
+   "text": "of",
+   "t0": 11.0775,
+   "dur": 0.0875
+  },
+  {
+   "text": "the",
+   "t0": 11.1775,
+   "dur": 0.075
+  },
+  {
+   "text": "strait",
+   "t0": 11.265,
+   "dur": 0.3625
+  },
+  {
+   "text": "Ships",
+   "t0": 11.9675,
+   "dur": 0.3625
+  },
+  {
+   "text": "squeeze",
+   "t0": 12.3425,
+   "dur": 0.3375
+  },
+  {
+   "text": "through",
+   "t0": 12.6925,
+   "dur": 0.1875
+  },
+  {
+   "text": "two",
+   "t0": 12.8925,
+   "dur": 0.25
+  },
+  {
+   "text": "shipping",
+   "t0": 13.155,
+   "dur": 0.3625
+  },
+  {
+   "text": "lanes",
+   "t0": 13.53,
+   "dur": 0.3875
+  },
+  {
+   "text": "each",
+   "t0": 14.0175,
+   "dur": 0.1875
+  },
+  {
+   "text": "only",
+   "t0": 14.28,
+   "dur": 0.2875
+  },
+  {
+   "text": "about",
+   "t0": 14.58,
+   "dur": 0.2375
+  },
+  {
+   "text": "three",
+   "t0": 14.83,
+   "dur": 0.3125
+  },
+  {
+   "text": "kilometres",
+   "t0": 15.155,
+   "dur": 0.575
+  },
+  {
+   "text": "wide",
+   "t0": 15.7425,
+   "dur": 0.4375
+  },
+  {
+   "text": "with",
+   "t0": 16.23,
+   "dur": 0.175
+  },
+  {
+   "text": "a",
+   "t0": 16.43,
+   "dur": 0.0625
+  },
+  {
+   "text": "buffer",
+   "t0": 16.505,
+   "dur": 0.3375
+  },
+  {
+   "text": "lane",
+   "t0": 16.855,
+   "dur": 0.25
+  },
+  {
+   "text": "between",
+   "t0": 17.1175,
+   "dur": 0.375
+  },
+  {
+   "text": "them",
+   "t0": 17.505,
+   "dur": 0.25
+  },
+  {
+   "text": "About",
+   "t0": 18.115,
+   "dur": 0.3375
+  },
+  {
+   "text": "twenty",
+   "t0": 18.465,
+   "dur": 0.3125
+  },
+  {
+   "text": "million",
+   "t0": 18.79,
+   "dur": 0.35
+  },
+  {
+   "text": "barrels",
+   "t0": 19.1525,
+   "dur": 0.4125
+  },
+  {
+   "text": "of",
+   "t0": 19.5775,
+   "dur": 0.1
+  },
+  {
+   "text": "oil",
+   "t0": 19.69,
+   "dur": 0.35
+  },
+  {
+   "text": "pass",
+   "t0": 20.0525,
+   "dur": 0.35
+  },
+  {
+   "text": "through",
+   "t0": 20.415,
+   "dur": 0.1875
+  },
+  {
+   "text": "here",
+   "t0": 20.615,
+   "dur": 0.2875
+  },
+  {
+   "text": "every",
+   "t0": 20.94,
+   "dur": 0.2125
+  },
+  {
+   "text": "single",
+   "t0": 21.165,
+   "dur": 0.325
+  },
+  {
+   "text": "day",
+   "t0": 21.5025,
+   "dur": 0.2375
+  },
+  {
+   "text": "Most",
+   "t0": 22.08,
+   "dur": 0.325
+  },
+  {
+   "text": "of",
+   "t0": 22.4175,
+   "dur": 0.05
+  },
+  {
+   "text": "that",
+   "t0": 22.48,
+   "dur": 0.175
+  },
+  {
+   "text": "oil",
+   "t0": 22.6675,
+   "dur": 0.3
+  },
+  {
+   "text": "is",
+   "t0": 22.98,
+   "dur": 0.1625
+  },
+  {
+   "text": "bound",
+   "t0": 23.155,
+   "dur": 0.2875
+  },
+  {
+   "text": "for",
+   "t0": 23.455,
+   "dur": 0.175
+  },
+  {
+   "text": "Asia",
+   "t0": 23.73,
+   "dur": 0.3125
+  },
+  {
+   "text": "mainly",
+   "t0": 24.155,
+   "dur": 0.2875
+  },
+  {
+   "text": "China",
+   "t0": 24.455,
+   "dur": 0.425
+  },
+  {
+   "text": "India",
+   "t0": 25.005,
+   "dur": 0.4375
+  },
+  {
+   "text": "Japan",
+   "t0": 25.505,
+   "dur": 0.5625
+  },
+  {
+   "text": "and",
+   "t0": 26.0925,
+   "dur": 0.15
+  },
+  {
+   "text": "South",
+   "t0": 26.255,
+   "dur": 0.2875
+  },
+  {
+   "text": "Korea",
+   "t0": 26.555,
+   "dur": 0.3875
+  },
+  {
+   "text": "Natural",
+   "t0": 27.3025,
+   "dur": 0.4875
+  },
+  {
+   "text": "gas",
+   "t0": 27.8025,
+   "dur": 0.35
+  },
+  {
+   "text": "from",
+   "t0": 28.165,
+   "dur": 0.175
+  },
+  {
+   "text": "Qatar",
+   "t0": 28.3525,
+   "dur": 0.475
+  },
+  {
+   "text": "takes",
+   "t0": 28.84,
+   "dur": 0.3375
+  },
+  {
+   "text": "the",
+   "t0": 29.19,
+   "dur": 0.1
+  },
+  {
+   "text": "same",
+   "t0": 29.3025,
+   "dur": 0.3375
+  },
+  {
+   "text": "route",
+   "t0": 29.6525,
+   "dur": 0.35
+  },
+  {
+   "text": "roughly",
+   "t0": 30.0525,
+   "dur": 0.3
+  },
+  {
+   "text": "a",
+   "t0": 30.365,
+   "dur": 0.05
+  },
+  {
+   "text": "fifth",
+   "t0": 30.4275,
+   "dur": 0.3
+  },
+  {
+   "text": "of",
+   "t0": 30.74,
+   "dur": 0.0875
+  },
+  {
+   "text": "the",
+   "t0": 30.84,
+   "dur": 0.075
+  },
+  {
+   "text": "world's",
+   "t0": 30.9275,
+   "dur": 0.475
+  },
+  {
+   "text": "liquefied",
+   "t0": 31.415,
+   "dur": 0.5875
+  },
+  {
+   "text": "gas",
+   "t0": 32.015,
+   "dur": 0.3
+  },
+  {
+   "text": "trade",
+   "t0": 32.3275,
+   "dur": 0.35
+  },
+  {
+   "text": "Tankers",
+   "t0": 33.0175,
+   "dur": 0.5125
+  },
+  {
+   "text": "leaving",
+   "t0": 33.5425,
+   "dur": 0.2625
+  },
+  {
+   "text": "the",
+   "t0": 33.8175,
+   "dur": 0.0875
+  },
+  {
+   "text": "Persian",
+   "t0": 33.9175,
+   "dur": 0.4
+  },
+  {
+   "text": "Gulf",
+   "t0": 34.33,
+   "dur": 0.2875
+  },
+  {
+   "text": "slow",
+   "t0": 34.63,
+   "dur": 0.2875
+  },
+  {
+   "text": "down",
+   "t0": 34.93,
+   "dur": 0.275
+  },
+  {
+   "text": "here",
+   "t0": 35.2175,
+   "dur": 0.35
+  },
+  {
+   "text": "then",
+   "t0": 35.6675,
+   "dur": 0.1875
+  },
+  {
+   "text": "turn",
+   "t0": 35.8675,
+   "dur": 0.3125
+  },
+  {
+   "text": "east",
+   "t0": 36.23,
+   "dur": 0.3
+  },
+  {
+   "text": "into",
+   "t0": 36.5425,
+   "dur": 0.2625
+  },
+  {
+   "text": "the",
+   "t0": 36.8175,
+   "dur": 0.0875
+  },
+  {
+   "text": "Gulf",
+   "t0": 36.9175,
+   "dur": 0.3125
+  },
+  {
+   "text": "of",
+   "t0": 37.2425,
+   "dur": 0.1
+  },
+  {
+   "text": "Oman",
+   "t0": 37.3675,
+   "dur": 0.475
+  },
+  {
+   "text": "and",
+   "t0": 37.855,
+   "dur": 0.1125
+  },
+  {
+   "text": "the",
+   "t0": 37.98,
+   "dur": 0.1125
+  },
+  {
+   "text": "open",
+   "t0": 38.1175,
+   "dur": 0.3125
+  },
+  {
+   "text": "Arabian",
+   "t0": 38.4425,
+   "dur": 0.475
+  },
+  {
+   "text": "Sea",
+   "t0": 38.93,
+   "dur": 0.325
+  },
+  {
+   "text": "Only",
+   "t0": 39.615,
+   "dur": 0.3375
+  },
+  {
+   "text": "two",
+   "t0": 39.965,
+   "dur": 0.2125
+  },
+  {
+   "text": "pipelines",
+   "t0": 40.19,
+   "dur": 0.6
+  },
+  {
+   "text": "go",
+   "t0": 40.8025,
+   "dur": 0.1375
+  },
+  {
+   "text": "around",
+   "t0": 40.9525,
+   "dur": 0.3625
+  },
+  {
+   "text": "it",
+   "t0": 41.3275,
+   "dur": 0.1125
+  },
+  {
+   "text": "one",
+   "t0": 41.465,
+   "dur": 0.15
+  },
+  {
+   "text": "across",
+   "t0": 41.6275,
+   "dur": 0.375
+  },
+  {
+   "text": "Saudi",
+   "t0": 42.015,
+   "dur": 0.35
+  },
+  {
+   "text": "Arabia",
+   "t0": 42.3775,
+   "dur": 0.55
+  },
+  {
+   "text": "and",
+   "t0": 42.94,
+   "dur": 0.1875
+  },
+  {
+   "text": "one",
+   "t0": 43.14,
+   "dur": 0.1625
+  },
+  {
+   "text": "to",
+   "t0": 43.315,
+   "dur": 0.0875
+  },
+  {
+   "text": "Fujairah",
+   "t0": 43.415,
+   "dur": 0.625
+  },
+  {
+   "text": "on",
+   "t0": 44.065,
+   "dur": 0.1
+  },
+  {
+   "text": "the",
+   "t0": 44.1775,
+   "dur": 0.075
+  },
+  {
+   "text": "Gulf",
+   "t0": 44.265,
+   "dur": 0.3
+  },
+  {
+   "text": "of",
+   "t0": 44.5775,
+   "dur": 0.1
+  },
+  {
+   "text": "Oman",
+   "t0": 44.69,
+   "dur": 0.4625
+  },
+  {
+   "text": "and",
+   "t0": 45.2275,
+   "dur": 0.125
+  },
+  {
+   "text": "neither",
+   "t0": 45.365,
+   "dur": 0.2625
+  },
+  {
+   "text": "can",
+   "t0": 45.64,
+   "dur": 0.15
+  },
+  {
+   "text": "carry",
+   "t0": 45.8025,
+   "dur": 0.3
+  },
+  {
+   "text": "the",
+   "t0": 46.115,
+   "dur": 0.0875
+  },
+  {
+   "text": "full",
+   "t0": 46.215,
+   "dur": 0.225
+  },
+  {
+   "text": "flow",
+   "t0": 46.4525,
+   "dur": 0.3625
+  },
+  {
+   "text": "Iran",
+   "t0": 47.155,
+   "dur": 0.3875
+  },
+  {
+   "text": "has",
+   "t0": 47.555,
+   "dur": 0.2375
+  },
+  {
+   "text": "threatened",
+   "t0": 47.805,
+   "dur": 0.325
+  },
+  {
+   "text": "to",
+   "t0": 48.1425,
+   "dur": 0.0625
+  },
+  {
+   "text": "close",
+   "t0": 48.2175,
+   "dur": 0.35
+  },
+  {
+   "text": "the",
+   "t0": 48.58,
+   "dur": 0.1
+  },
+  {
+   "text": "strait",
+   "t0": 48.6925,
+   "dur": 0.35
+  },
+  {
+   "text": "in",
+   "t0": 49.055,
+   "dur": 0.1375
+  },
+  {
+   "text": "past",
+   "t0": 49.205,
+   "dur": 0.35
+  },
+  {
+   "text": "crises",
+   "t0": 49.5675,
+   "dur": 0.575
+  },
+  {
+   "text": "and",
+   "t0": 50.1675,
+   "dur": 0.15
+  },
+  {
+   "text": "tankers",
+   "t0": 50.33,
+   "dur": 0.5125
+  },
+  {
+   "text": "were",
+   "t0": 50.855,
+   "dur": 0.125
+  },
+  {
+   "text": "attacked",
+   "t0": 50.9925,
+   "dur": 0.3875
+  },
+  {
+   "text": "here",
+   "t0": 51.3925,
+   "dur": 0.225
+  },
+  {
+   "text": "during",
+   "t0": 51.63,
+   "dur": 0.2375
+  },
+  {
+   "text": "the",
+   "t0": 51.88,
+   "dur": 0.0875
+  },
+  {
+   "text": "Tanker",
+   "t0": 51.98,
+   "dur": 0.4375
+  },
+  {
+   "text": "War",
+   "t0": 52.43,
+   "dur": 0.35
+  },
+  {
+   "text": "of",
+   "t0": 52.7925,
+   "dur": 0.0875
+  },
+  {
+   "text": "the",
+   "t0": 52.8925,
+   "dur": 0.05
+  },
+  {
+   "text": "nineteen",
+   "t0": 52.955,
+   "dur": 0.575
+  },
+  {
+   "text": "eighties",
+   "t0": 53.5425,
+   "dur": 0.425
+  },
+  {
+   "text": "One",
+   "t0": 54.3275,
+   "dur": 0.275
+  },
+  {
+   "text": "narrow",
+   "t0": 54.615,
+   "dur": 0.2875
+  },
+  {
+   "text": "gap",
+   "t0": 54.915,
+   "dur": 0.35
+  },
+  {
+   "text": "two",
+   "t0": 55.39,
+   "dur": 0.2
+  },
+  {
+   "text": "thin",
+   "t0": 55.6025,
+   "dur": 0.1875
+  },
+  {
+   "text": "lanes",
+   "t0": 55.8025,
+   "dur": 0.425
+  },
+  {
+   "text": "and",
+   "t0": 56.265,
+   "dur": 0.15
+  },
+  {
+   "text": "a",
+   "t0": 56.4275,
+   "dur": 0.0375
+  },
+  {
+   "text": "fifth",
+   "t0": 56.4775,
+   "dur": 0.275
+  },
+  {
+   "text": "of",
+   "t0": 56.765,
+   "dur": 0.075
+  },
+  {
+   "text": "the",
+   "t0": 56.8525,
+   "dur": 0.0625
+  },
+  {
+   "text": "world's",
+   "t0": 56.9275,
+   "dur": 0.475
+  },
+  {
+   "text": "oil",
+   "t0": 57.415,
+   "dur": 0.325
+  },
+  {
+   "text": "That",
+   "t0": 58.1025,
+   "dur": 0.2125
+  },
+  {
+   "text": "is",
+   "t0": 58.3275,
+   "dur": 0.0875
+  },
+  {
+   "text": "why",
+   "t0": 58.4275,
+   "dur": 0.1375
+  },
+  {
+   "text": "the",
+   "t0": 58.5775,
+   "dur": 0.0875
+  },
+  {
+   "text": "whole",
+   "t0": 58.6775,
+   "dur": 0.3
+  },
+  {
+   "text": "world",
+   "t0": 58.99,
+   "dur": 0.4125
+  },
+  {
+   "text": "watches",
+   "t0": 59.415,
+   "dur": 0.425
+  },
+  {
+   "text": "the",
+   "t0": 59.8525,
+   "dur": 0.1125
+  },
+  {
+   "text": "Strait",
+   "t0": 59.9775,
+   "dur": 0.325
+  },
+  {
+   "text": "of",
+   "t0": 60.315,
+   "dur": 0.075
+  },
+  {
+   "text": "Hormuz",
+   "t0": 60.4025,
+   "dur": 0.5375
+  }
+ ],
+ "infos": [
+  {
+   "text": "About one fifth of all seaborne oil has to pass through this single narrow gap between Iran and Oman.",
+   "mp3": "tts/hormuz_strait/line_0.mp3",
+   "trim": [
+    0.075,
+    5.935
+   ],
+   "dur": 5.86,
+   "words": [
+    {
+     "text": "About",
+     "t0": 0.025,
+     "dur": 0.35
+    },
+    {
+     "text": "one",
+     "t0": 0.3875,
+     "dur": 0.2125
+    },
+    {
+     "text": "fifth",
+     "t0": 0.6125,
+     "dur": 0.325
+    },
+    {
+     "text": "of",
+     "t0": 0.95,
+     "dur": 0.1125
+    },
+    {
+     "text": "all",
+     "t0": 1.075,
+     "dur": 0.2375
+    },
+    {
+     "text": "seaborne",
+     "t0": 1.325,
+     "dur": 0.5
+    },
+    {
+     "text": "oil",
+     "t0": 1.8375,
+     "dur": 0.3125
+    },
+    {
+     "text": "has",
+     "t0": 2.1625,
+     "dur": 0.25
+    },
+    {
+     "text": "to",
+     "t0": 2.425,
+     "dur": 0.1
+    },
+    {
+     "text": "pass",
+     "t0": 2.5375,
+     "dur": 0.375
+    },
+    {
+     "text": "through",
+     "t0": 2.925,
+     "dur": 0.1625
+    },
+    {
+     "text": "this",
+     "t0": 3.1,
+     "dur": 0.1625
+    },
+    {
+     "text": "single",
+     "t0": 3.275,
+     "dur": 0.35
+    },
+    {
+     "text": "narrow",
+     "t0": 3.6375,
+     "dur": 0.35
+    },
+    {
+     "text": "gap",
+     "t0": 4.0,
+     "dur": 0.3
+    },
+    {
+     "text": "between",
+     "t0": 4.3125,
+     "dur": 0.3625
+    },
+    {
+     "text": "Iran",
+     "t0": 4.725,
+     "dur": 0.5625
+    },
+    {
+     "text": "and",
+     "t0": 5.3,
+     "dur": 0.125
+    },
+    {
+     "text": "Oman",
+     "t0": 5.4375,
+     "dur": 0.3875
+    }
+   ]
+  },
+  {
+   "text": "Iran holds the northern shore. Oman holds the Musandam peninsula on the southern side of the strait.",
+   "mp3": "tts/hormuz_strait/line_1.mp3",
+   "trim": [
+    0.075,
+    5.4975
+   ],
+   "dur": 5.4225,
+   "words": [
+    {
+     "text": "Iran",
+     "t0": 0.025,
+     "dur": 0.375
+    },
+    {
+     "text": "holds",
+     "t0": 0.4125,
+     "dur": 0.275
+    },
+    {
+     "text": "the",
+     "t0": 0.7,
+     "dur": 0.075
+    },
+    {
+     "text": "northern",
+     "t0": 0.7875,
+     "dur": 0.3625
+    },
+    {
+     "text": "shore",
+     "t0": 1.1625,
+     "dur": 0.3625
+    },
+    {
+     "text": "Oman",
+     "t0": 1.8875,
+     "dur": 0.375
+    },
+    {
+     "text": "holds",
+     "t0": 2.275,
+     "dur": 0.3125
+    },
+    {
+     "text": "the",
+     "t0": 2.6,
+     "dur": 0.075
+    },
+    {
+     "text": "Musandam",
+     "t0": 2.6875,
+     "dur": 0.55
+    },
+    {
+     "text": "peninsula",
+     "t0": 3.25,
+     "dur": 0.65
+    },
+    {
+     "text": "on",
+     "t0": 3.9125,
+     "dur": 0.1
+    },
+    {
+     "text": "the",
+     "t0": 4.025,
+     "dur": 0.0625
+    },
+    {
+     "text": "southern",
+     "t0": 4.1,
+     "dur": 0.4
+    },
+    {
+     "text": "side",
+     "t0": 4.5125,
+     "dur": 0.3125
+    },
+    {
+     "text": "of",
+     "t0": 4.8375,
+     "dur": 0.0875
+    },
+    {
+     "text": "the",
+     "t0": 4.9375,
+     "dur": 0.075
+    },
+    {
+     "text": "strait",
+     "t0": 5.025,
+     "dur": 0.3625
+    }
+   ]
+  },
+  {
+   "text": "Ships squeeze through two shipping lanes, each only about three kilometres wide, with a buffer lane between them.",
+   "mp3": "tts/hormuz_strait/line_2.mp3",
+   "trim": [
+    0.075,
+    5.9225
+   ],
+   "dur": 5.8475,
+   "words": [
+    {
+     "text": "Ships",
+     "t0": 0.025,
+     "dur": 0.3625
+    },
+    {
+     "text": "squeeze",
+     "t0": 0.4,
+     "dur": 0.3375
+    },
+    {
+     "text": "through",
+     "t0": 0.75,
+     "dur": 0.1875
+    },
+    {
+     "text": "two",
+     "t0": 0.95,
+     "dur": 0.25
+    },
+    {
+     "text": "shipping",
+     "t0": 1.2125,
+     "dur": 0.3625
+    },
+    {
+     "text": "lanes",
+     "t0": 1.5875,
+     "dur": 0.3875
+    },
+    {
+     "text": "each",
+     "t0": 2.075,
+     "dur": 0.1875
+    },
+    {
+     "text": "only",
+     "t0": 2.3375,
+     "dur": 0.2875
+    },
+    {
+     "text": "about",
+     "t0": 2.6375,
+     "dur": 0.2375
+    },
+    {
+     "text": "three",
+     "t0": 2.8875,
+     "dur": 0.3125
+    },
+    {
+     "text": "kilometres",
+     "t0": 3.2125,
+     "dur": 0.575
+    },
+    {
+     "text": "wide",
+     "t0": 3.8,
+     "dur": 0.4375
+    },
+    {
+     "text": "with",
+     "t0": 4.2875,
+     "dur": 0.175
+    },
+    {
+     "text": "a",
+     "t0": 4.4875,
+     "dur": 0.0625
+    },
+    {
+     "text": "buffer",
+     "t0": 4.5625,
+     "dur": 0.3375
+    },
+    {
+     "text": "lane",
+     "t0": 4.9125,
+     "dur": 0.25
+    },
+    {
+     "text": "between",
+     "t0": 5.175,
+     "dur": 0.375
+    },
+    {
+     "text": "them",
+     "t0": 5.5625,
+     "dur": 0.25
+    }
+   ]
+  },
+  {
+   "text": "About twenty million barrels of oil pass through here every single day.",
+   "mp3": "tts/hormuz_strait/line_3.mp3",
+   "trim": [
+    0.075,
+    3.76
+   ],
+   "dur": 3.685,
+   "words": [
+    {
+     "text": "About",
+     "t0": 0.025,
+     "dur": 0.3375
+    },
+    {
+     "text": "twenty",
+     "t0": 0.375,
+     "dur": 0.3125
+    },
+    {
+     "text": "million",
+     "t0": 0.7,
+     "dur": 0.35
+    },
+    {
+     "text": "barrels",
+     "t0": 1.0625,
+     "dur": 0.4125
+    },
+    {
+     "text": "of",
+     "t0": 1.4875,
+     "dur": 0.1
+    },
+    {
+     "text": "oil",
+     "t0": 1.6,
+     "dur": 0.35
+    },
+    {
+     "text": "pass",
+     "t0": 1.9625,
+     "dur": 0.35
+    },
+    {
+     "text": "through",
+     "t0": 2.325,
+     "dur": 0.1875
+    },
+    {
+     "text": "here",
+     "t0": 2.525,
+     "dur": 0.2875
+    },
+    {
+     "text": "every",
+     "t0": 2.85,
+     "dur": 0.2125
+    },
+    {
+     "text": "single",
+     "t0": 3.075,
+     "dur": 0.325
+    },
+    {
+     "text": "day",
+     "t0": 3.4125,
+     "dur": 0.2375
+    }
+   ]
+  },
+  {
+   "text": "Most of that oil is bound for Asia, mainly China, India, Japan and South Korea.",
+   "mp3": "tts/hormuz_strait/line_4.mp3",
+   "trim": [
+    0.075,
+    4.9975
+   ],
+   "dur": 4.9225,
+   "words": [
+    {
+     "text": "Most",
+     "t0": 0.025,
+     "dur": 0.325
+    },
+    {
+     "text": "of",
+     "t0": 0.3625,
+     "dur": 0.05
+    },
+    {
+     "text": "that",
+     "t0": 0.425,
+     "dur": 0.175
+    },
+    {
+     "text": "oil",
+     "t0": 0.6125,
+     "dur": 0.3
+    },
+    {
+     "text": "is",
+     "t0": 0.925,
+     "dur": 0.1625
+    },
+    {
+     "text": "bound",
+     "t0": 1.1,
+     "dur": 0.2875
+    },
+    {
+     "text": "for",
+     "t0": 1.4,
+     "dur": 0.175
+    },
+    {
+     "text": "Asia",
+     "t0": 1.675,
+     "dur": 0.3125
+    },
+    {
+     "text": "mainly",
+     "t0": 2.1,
+     "dur": 0.2875
+    },
+    {
+     "text": "China",
+     "t0": 2.4,
+     "dur": 0.425
+    },
+    {
+     "text": "India",
+     "t0": 2.95,
+     "dur": 0.4375
+    },
+    {
+     "text": "Japan",
+     "t0": 3.45,
+     "dur": 0.5625
+    },
+    {
+     "text": "and",
+     "t0": 4.0375,
+     "dur": 0.15
+    },
+    {
+     "text": "South",
+     "t0": 4.2,
+     "dur": 0.2875
+    },
+    {
+     "text": "Korea",
+     "t0": 4.5,
+     "dur": 0.3875
+    }
+   ]
+  },
+  {
+   "text": "Natural gas from Qatar takes the same route, roughly a fifth of the world's liquefied gas trade.",
+   "mp3": "tts/hormuz_strait/line_5.mp3",
+   "trim": [
+    0.075,
+    5.51
+   ],
+   "dur": 5.435,
+   "words": [
+    {
+     "text": "Natural",
+     "t0": 0.025,
+     "dur": 0.4875
+    },
+    {
+     "text": "gas",
+     "t0": 0.525,
+     "dur": 0.35
+    },
+    {
+     "text": "from",
+     "t0": 0.8875,
+     "dur": 0.175
+    },
+    {
+     "text": "Qatar",
+     "t0": 1.075,
+     "dur": 0.475
+    },
+    {
+     "text": "takes",
+     "t0": 1.5625,
+     "dur": 0.3375
+    },
+    {
+     "text": "the",
+     "t0": 1.9125,
+     "dur": 0.1
+    },
+    {
+     "text": "same",
+     "t0": 2.025,
+     "dur": 0.3375
+    },
+    {
+     "text": "route",
+     "t0": 2.375,
+     "dur": 0.35
+    },
+    {
+     "text": "roughly",
+     "t0": 2.775,
+     "dur": 0.3
+    },
+    {
+     "text": "a",
+     "t0": 3.0875,
+     "dur": 0.05
+    },
+    {
+     "text": "fifth",
+     "t0": 3.15,
+     "dur": 0.3
+    },
+    {
+     "text": "of",
+     "t0": 3.4625,
+     "dur": 0.0875
+    },
+    {
+     "text": "the",
+     "t0": 3.5625,
+     "dur": 0.075
+    },
+    {
+     "text": "world's",
+     "t0": 3.65,
+     "dur": 0.475
+    },
+    {
+     "text": "liquefied",
+     "t0": 4.1375,
+     "dur": 0.5875
+    },
+    {
+     "text": "gas",
+     "t0": 4.7375,
+     "dur": 0.3
+    },
+    {
+     "text": "trade",
+     "t0": 5.05,
+     "dur": 0.35
+    }
+   ]
+  },
+  {
+   "text": "Tankers leaving the Persian Gulf slow down here, then turn east into the Gulf of Oman and the open Arabian Sea.",
+   "mp3": "tts/hormuz_strait/line_6.mp3",
+   "trim": [
+    0.075,
+    6.3725
+   ],
+   "dur": 6.2975,
+   "words": [
+    {
+     "text": "Tankers",
+     "t0": 0.025,
+     "dur": 0.5125
+    },
+    {
+     "text": "leaving",
+     "t0": 0.55,
+     "dur": 0.2625
+    },
+    {
+     "text": "the",
+     "t0": 0.825,
+     "dur": 0.0875
+    },
+    {
+     "text": "Persian",
+     "t0": 0.925,
+     "dur": 0.4
+    },
+    {
+     "text": "Gulf",
+     "t0": 1.3375,
+     "dur": 0.2875
+    },
+    {
+     "text": "slow",
+     "t0": 1.6375,
+     "dur": 0.2875
+    },
+    {
+     "text": "down",
+     "t0": 1.9375,
+     "dur": 0.275
+    },
+    {
+     "text": "here",
+     "t0": 2.225,
+     "dur": 0.35
+    },
+    {
+     "text": "then",
+     "t0": 2.675,
+     "dur": 0.1875
+    },
+    {
+     "text": "turn",
+     "t0": 2.875,
+     "dur": 0.3125
+    },
+    {
+     "text": "east",
+     "t0": 3.2375,
+     "dur": 0.3
+    },
+    {
+     "text": "into",
+     "t0": 3.55,
+     "dur": 0.2625
+    },
+    {
+     "text": "the",
+     "t0": 3.825,
+     "dur": 0.0875
+    },
+    {
+     "text": "Gulf",
+     "t0": 3.925,
+     "dur": 0.3125
+    },
+    {
+     "text": "of",
+     "t0": 4.25,
+     "dur": 0.1
+    },
+    {
+     "text": "Oman",
+     "t0": 4.375,
+     "dur": 0.475
+    },
+    {
+     "text": "and",
+     "t0": 4.8625,
+     "dur": 0.1125
+    },
+    {
+     "text": "the",
+     "t0": 4.9875,
+     "dur": 0.1125
+    },
+    {
+     "text": "open",
+     "t0": 5.125,
+     "dur": 0.3125
+    },
+    {
+     "text": "Arabian",
+     "t0": 5.45,
+     "dur": 0.475
+    },
+    {
+     "text": "Sea",
+     "t0": 5.9375,
+     "dur": 0.325
+    }
+   ]
+  },
+  {
+   "text": "Only two pipelines go around it, one across Saudi Arabia and one to Fujairah on the Gulf of Oman, and neither can carry the full flow.",
+   "mp3": "tts/hormuz_strait/line_7.mp3",
+   "trim": [
+    0.075,
+    7.335
+   ],
+   "dur": 7.26,
+   "words": [
+    {
+     "text": "Only",
+     "t0": 0.025,
+     "dur": 0.3375
+    },
+    {
+     "text": "two",
+     "t0": 0.375,
+     "dur": 0.2125
+    },
+    {
+     "text": "pipelines",
+     "t0": 0.6,
+     "dur": 0.6
+    },
+    {
+     "text": "go",
+     "t0": 1.2125,
+     "dur": 0.1375
+    },
+    {
+     "text": "around",
+     "t0": 1.3625,
+     "dur": 0.3625
+    },
+    {
+     "text": "it",
+     "t0": 1.7375,
+     "dur": 0.1125
+    },
+    {
+     "text": "one",
+     "t0": 1.875,
+     "dur": 0.15
+    },
+    {
+     "text": "across",
+     "t0": 2.0375,
+     "dur": 0.375
+    },
+    {
+     "text": "Saudi",
+     "t0": 2.425,
+     "dur": 0.35
+    },
+    {
+     "text": "Arabia",
+     "t0": 2.7875,
+     "dur": 0.55
+    },
+    {
+     "text": "and",
+     "t0": 3.35,
+     "dur": 0.1875
+    },
+    {
+     "text": "one",
+     "t0": 3.55,
+     "dur": 0.1625
+    },
+    {
+     "text": "to",
+     "t0": 3.725,
+     "dur": 0.0875
+    },
+    {
+     "text": "Fujairah",
+     "t0": 3.825,
+     "dur": 0.625
+    },
+    {
+     "text": "on",
+     "t0": 4.475,
+     "dur": 0.1
+    },
+    {
+     "text": "the",
+     "t0": 4.5875,
+     "dur": 0.075
+    },
+    {
+     "text": "Gulf",
+     "t0": 4.675,
+     "dur": 0.3
+    },
+    {
+     "text": "of",
+     "t0": 4.9875,
+     "dur": 0.1
+    },
+    {
+     "text": "Oman",
+     "t0": 5.1,
+     "dur": 0.4625
+    },
+    {
+     "text": "and",
+     "t0": 5.6375,
+     "dur": 0.125
+    },
+    {
+     "text": "neither",
+     "t0": 5.775,
+     "dur": 0.2625
+    },
+    {
+     "text": "can",
+     "t0": 6.05,
+     "dur": 0.15
+    },
+    {
+     "text": "carry",
+     "t0": 6.2125,
+     "dur": 0.3
+    },
+    {
+     "text": "the",
+     "t0": 6.525,
+     "dur": 0.0875
+    },
+    {
+     "text": "full",
+     "t0": 6.625,
+     "dur": 0.225
+    },
+    {
+     "text": "flow",
+     "t0": 6.8625,
+     "dur": 0.3625
+    }
+   ]
+  },
+  {
+   "text": "Iran has threatened to close the strait in past crises, and tankers were attacked here during the Tanker War of the nineteen eighties.",
+   "mp3": "tts/hormuz_strait/line_8.mp3",
+   "trim": [
+    0.075,
+    6.9475
+   ],
+   "dur": 6.8725,
+   "words": [
+    {
+     "text": "Iran",
+     "t0": 0.025,
+     "dur": 0.3875
+    },
+    {
+     "text": "has",
+     "t0": 0.425,
+     "dur": 0.2375
+    },
+    {
+     "text": "threatened",
+     "t0": 0.675,
+     "dur": 0.325
+    },
+    {
+     "text": "to",
+     "t0": 1.0125,
+     "dur": 0.0625
+    },
+    {
+     "text": "close",
+     "t0": 1.0875,
+     "dur": 0.35
+    },
+    {
+     "text": "the",
+     "t0": 1.45,
+     "dur": 0.1
+    },
+    {
+     "text": "strait",
+     "t0": 1.5625,
+     "dur": 0.35
+    },
+    {
+     "text": "in",
+     "t0": 1.925,
+     "dur": 0.1375
+    },
+    {
+     "text": "past",
+     "t0": 2.075,
+     "dur": 0.35
+    },
+    {
+     "text": "crises",
+     "t0": 2.4375,
+     "dur": 0.575
+    },
+    {
+     "text": "and",
+     "t0": 3.0375,
+     "dur": 0.15
+    },
+    {
+     "text": "tankers",
+     "t0": 3.2,
+     "dur": 0.5125
+    },
+    {
+     "text": "were",
+     "t0": 3.725,
+     "dur": 0.125
+    },
+    {
+     "text": "attacked",
+     "t0": 3.8625,
+     "dur": 0.3875
+    },
+    {
+     "text": "here",
+     "t0": 4.2625,
+     "dur": 0.225
+    },
+    {
+     "text": "during",
+     "t0": 4.5,
+     "dur": 0.2375
+    },
+    {
+     "text": "the",
+     "t0": 4.75,
+     "dur": 0.0875
+    },
+    {
+     "text": "Tanker",
+     "t0": 4.85,
+     "dur": 0.4375
+    },
+    {
+     "text": "War",
+     "t0": 5.3,
+     "dur": 0.35
+    },
+    {
+     "text": "of",
+     "t0": 5.6625,
+     "dur": 0.0875
+    },
+    {
+     "text": "the",
+     "t0": 5.7625,
+     "dur": 0.05
+    },
+    {
+     "text": "nineteen",
+     "t0": 5.825,
+     "dur": 0.575
+    },
+    {
+     "text": "eighties",
+     "t0": 6.4125,
+     "dur": 0.425
+    }
+   ]
+  },
+  {
+   "text": "One narrow gap, two thin lanes, and a fifth of the world's oil. That is why the whole world watches the Strait of Hormuz.",
+   "mp3": "tts/hormuz_strait/line_9.mp3",
+   "trim": [
+    0.075,
+    6.7475
+   ],
+   "dur": 6.6725,
+   "words": [
+    {
+     "text": "One",
+     "t0": 0.025,
+     "dur": 0.275
+    },
+    {
+     "text": "narrow",
+     "t0": 0.3125,
+     "dur": 0.2875
+    },
+    {
+     "text": "gap",
+     "t0": 0.6125,
+     "dur": 0.35
+    },
+    {
+     "text": "two",
+     "t0": 1.0875,
+     "dur": 0.2
+    },
+    {
+     "text": "thin",
+     "t0": 1.3,
+     "dur": 0.1875
+    },
+    {
+     "text": "lanes",
+     "t0": 1.5,
+     "dur": 0.425
+    },
+    {
+     "text": "and",
+     "t0": 1.9625,
+     "dur": 0.15
+    },
+    {
+     "text": "a",
+     "t0": 2.125,
+     "dur": 0.0375
+    },
+    {
+     "text": "fifth",
+     "t0": 2.175,
+     "dur": 0.275
+    },
+    {
+     "text": "of",
+     "t0": 2.4625,
+     "dur": 0.075
+    },
+    {
+     "text": "the",
+     "t0": 2.55,
+     "dur": 0.0625
+    },
+    {
+     "text": "world's",
+     "t0": 2.625,
+     "dur": 0.475
+    },
+    {
+     "text": "oil",
+     "t0": 3.1125,
+     "dur": 0.325
+    },
+    {
+     "text": "That",
+     "t0": 3.8,
+     "dur": 0.2125
+    },
+    {
+     "text": "is",
+     "t0": 4.025,
+     "dur": 0.0875
+    },
+    {
+     "text": "why",
+     "t0": 4.125,
+     "dur": 0.1375
+    },
+    {
+     "text": "the",
+     "t0": 4.275,
+     "dur": 0.0875
+    },
+    {
+     "text": "whole",
+     "t0": 4.375,
+     "dur": 0.3
+    },
+    {
+     "text": "world",
+     "t0": 4.6875,
+     "dur": 0.4125
+    },
+    {
+     "text": "watches",
+     "t0": 5.1125,
+     "dur": 0.425
+    },
+    {
+     "text": "the",
+     "t0": 5.55,
+     "dur": 0.1125
+    },
+    {
+     "text": "Strait",
+     "t0": 5.675,
+     "dur": 0.325
+    },
+    {
+     "text": "of",
+     "t0": 6.0125,
+     "dur": 0.075
+    },
+    {
+     "text": "Hormuz",
+     "t0": 6.1,
+     "dur": 0.5375
+    }
+   ]
+  }
+ ]
+}

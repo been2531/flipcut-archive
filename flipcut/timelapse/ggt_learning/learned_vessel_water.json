@@ -160,12 +160,18 @@
  "placement": {
   "center_on_water": true,
   "max_footprint_land_frac": 0.3,
+  "readable_max_land_frac": 0.6,
+  "readable_max_geo_over_channel": 6.0,
+  "readable_center_must_be_open_water": true,
+  "readable_max_geo_note": "a readable hull is a visibility device, not a licence to draw a 84 km ship over a 6.6 km channel: the Panama isthmus frame (t=23.4, geo/channel 12.7) keeps the marker. Real straits stay inside 6x (Red Sea 1-2x).",
+  "readable_note": "a liner may overhang a coast the way the reference hulls do (GGT t=26.4 carriers overhang the atolls), but only where its centre sits on open water; a centre on a canal/lake corridor inside land keeps the learned marker",
   "min_visible_ship_frames": 1,
   "icon_mode": "water_marker",
   "water_marker_px": [
-   22.0,
-   34.0
+   40.0,
+   56.0
   ],
+  "water_marker_note": "was 22-34 px: a hull this small read as a dot in a canal close-up, so the marker takes the visibility floor's lower half while still fitting between the banks (40-56 px at a 1080 frame; a 0.3 km canal is under 1 px at these spans)",
   "channel_resolved_px": 40.0,
   "max_geo_len_over_channel": 3.0,
   "wake_only_in_icon_mode_off": true,

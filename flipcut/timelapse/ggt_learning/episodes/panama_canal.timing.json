@@ -1,25 +1,34 @@
 {
  "voice": "en-US-BrianNeural",
  "rate": "+0%",
- "total": 43.26,
+ "total": 65.22,
  "beat_starts": [
   0.08,
   9.165,
   18.9675,
-  27.99,
-  35.9175
+  27.4025,
+  33.955,
+  42.9775,
+  49.93,
+  57.8775
  ],
  "beat_ends": [
   9.165,
   18.9675,
-  27.99,
-  35.9175,
-  43.26
+  27.4025,
+  33.955,
+  42.9775,
+  49.93,
+  57.8775,
+  65.22
  ],
  "lines": [
   "This channel carries five percent of world sea trade through a single stretch of lock gates. Every container from Asia to the American east coast is routed through them.",
   "Panama is a thin country, and the canal cuts it at its narrowest point between two oceans. The distance from the Atlantic to the Pacific is only about eighty kilometres.",
+  "The canal opened in nineteen fourteen. Before it, ships sailed around the tip of South America, a detour of up to thirteen thousand kilometres.",
+  "In a normal year around fourteen thousand ships pass through, and most of their cargo is going to or from the United States.",
   "Ships are lifted eighty five feet by fresh water, lock by lock, from the Atlantic to the Pacific. Every lift drains a lake that a single bad season can empty.",
+  "Every crossing releases about two hundred million litres of fresh water into the sea, so the lake has to be refilled by rain.",
   "In a bad drought the lake feeding the locks falls, and daily crossings drop from thirty six to fourteen. That is a third of the traffic, gone for a year.",
   "So the queues grow offshore, and shippers pay millions for the few remaining slots. Some hulls wait weeks for a single crossing date."
  ],
@@ -320,418 +329,768 @@
    "dur": 0.7125
   },
   {
-   "text": "Ships",
+   "text": "The",
    "t0": 18.9925,
-   "dur": 0.375
-  },
-  {
-   "text": "are",
-   "t0": 19.38,
-   "dur": 0.1
-  },
-  {
-   "text": "lifted",
-   "t0": 19.4925,
-   "dur": 0.4375
-  },
-  {
-   "text": "eighty",
-   "t0": 20.0425,
-   "dur": 0.2125
-  },
-  {
-   "text": "five",
-   "t0": 20.2675,
-   "dur": 0.3375
-  },
-  {
-   "text": "feet",
-   "t0": 20.6175,
-   "dur": 0.2875
-  },
-  {
-   "text": "by",
-   "t0": 20.9175,
    "dur": 0.1625
   },
   {
-   "text": "fresh",
-   "t0": 21.0925,
-   "dur": 0.3125
-  },
-  {
-   "text": "water",
-   "t0": 21.4175,
-   "dur": 0.3375
-  },
-  {
-   "text": "lock",
-   "t0": 21.8675,
-   "dur": 0.2625
-  },
-  {
-   "text": "by",
-   "t0": 22.1425,
-   "dur": 0.1375
-  },
-  {
-   "text": "lock",
-   "t0": 22.2925,
+   "text": "canal",
+   "t0": 19.1675,
    "dur": 0.375
   },
   {
-   "text": "from",
-   "t0": 22.755,
-   "dur": 0.15
-  },
-  {
-   "text": "the",
-   "t0": 22.9175,
-   "dur": 0.075
-  },
-  {
-   "text": "Atlantic",
-   "t0": 23.005,
-   "dur": 0.5125
-  },
-  {
-   "text": "to",
-   "t0": 23.53,
-   "dur": 0.1
-  },
-  {
-   "text": "the",
-   "t0": 23.6425,
-   "dur": 0.0875
-  },
-  {
-   "text": "Pacific",
-   "t0": 23.7425,
-   "dur": 0.4875
-  },
-  {
-   "text": "Every",
-   "t0": 24.5925,
-   "dur": 0.3125
-  },
-  {
-   "text": "lift",
-   "t0": 24.9175,
-   "dur": 0.2875
-  },
-  {
-   "text": "drains",
-   "t0": 25.2175,
-   "dur": 0.3375
-  },
-  {
-   "text": "a",
-   "t0": 25.5675,
-   "dur": 0.0625
-  },
-  {
-   "text": "lake",
-   "t0": 25.6425,
-   "dur": 0.25
-  },
-  {
-   "text": "that",
-   "t0": 25.905,
-   "dur": 0.1
-  },
-  {
-   "text": "a",
-   "t0": 26.0175,
-   "dur": 0.0375
-  },
-  {
-   "text": "single",
-   "t0": 26.0675,
-   "dur": 0.3625
-  },
-  {
-   "text": "bad",
-   "t0": 26.4425,
-   "dur": 0.25
-  },
-  {
-   "text": "season",
-   "t0": 26.705,
-   "dur": 0.3875
-  },
-  {
-   "text": "can",
-   "t0": 27.105,
-   "dur": 0.175
-  },
-  {
-   "text": "empty",
-   "t0": 27.2925,
-   "dur": 0.3625
-  },
-  {
-   "text": "In",
-   "t0": 28.015,
-   "dur": 0.175
-  },
-  {
-   "text": "a",
-   "t0": 28.2025,
-   "dur": 0.05
-  },
-  {
-   "text": "bad",
-   "t0": 28.265,
-   "dur": 0.25
-  },
-  {
-   "text": "drought",
-   "t0": 28.5275,
-   "dur": 0.2875
-  },
-  {
-   "text": "the",
-   "t0": 28.8275,
-   "dur": 0.0875
-  },
-  {
-   "text": "lake",
-   "t0": 28.9275,
-   "dur": 0.2375
-  },
-  {
-   "text": "feeding",
-   "t0": 29.1775,
-   "dur": 0.2875
-  },
-  {
-   "text": "the",
-   "t0": 29.4775,
-   "dur": 0.0875
-  },
-  {
-   "text": "locks",
-   "t0": 29.5775,
-   "dur": 0.3375
-  },
-  {
-   "text": "falls",
-   "t0": 29.9275,
-   "dur": 0.425
-  },
-  {
-   "text": "and",
-   "t0": 30.3775,
-   "dur": 0.1375
-  },
-  {
-   "text": "daily",
-   "t0": 30.5275,
-   "dur": 0.3125
-  },
-  {
-   "text": "crossings",
-   "t0": 30.8525,
-   "dur": 0.525
-  },
-  {
-   "text": "drop",
-   "t0": 31.39,
-   "dur": 0.2625
-  },
-  {
-   "text": "from",
-   "t0": 31.665,
-   "dur": 0.1625
-  },
-  {
-   "text": "thirty",
-   "t0": 31.84,
+   "text": "opened",
+   "t0": 19.5925,
    "dur": 0.3
   },
   {
-   "text": "six",
-   "t0": 32.1525,
-   "dur": 0.375
+   "text": "in",
+   "t0": 19.905,
+   "dur": 0.1375
   },
   {
-   "text": "to",
-   "t0": 32.54,
-   "dur": 0.1
+   "text": "nineteen",
+   "t0": 20.055,
+   "dur": 0.5125
   },
   {
    "text": "fourteen",
-   "t0": 32.6525,
-   "dur": 0.5875
+   "t0": 20.5925,
+   "dur": 0.625
   },
   {
-   "text": "That",
-   "t0": 33.6025,
-   "dur": 0.1875
+   "text": "Before",
+   "t0": 21.58,
+   "dur": 0.45
   },
   {
-   "text": "is",
-   "t0": 33.8025,
-   "dur": 0.0875
+   "text": "it",
+   "t0": 22.0425,
+   "dur": 0.1375
   },
   {
-   "text": "a",
-   "t0": 33.9025,
-   "dur": 0.05
+   "text": "ships",
+   "t0": 22.2175,
+   "dur": 0.3
   },
   {
-   "text": "third",
-   "t0": 33.965,
+   "text": "sailed",
+   "t0": 22.53,
+   "dur": 0.2875
+  },
+  {
+   "text": "around",
+   "t0": 22.83,
+   "dur": 0.3125
+  },
+  {
+   "text": "the",
+   "t0": 23.155,
+   "dur": 0.075
+  },
+  {
+   "text": "tip",
+   "t0": 23.2425,
    "dur": 0.2375
   },
   {
    "text": "of",
-   "t0": 34.215,
-   "dur": 0.0375
-  },
-  {
-   "text": "the",
-   "t0": 34.265,
-   "dur": 0.075
-  },
-  {
-   "text": "traffic",
-   "t0": 34.3525,
-   "dur": 0.5125
-  },
-  {
-   "text": "gone",
-   "t0": 34.89,
-   "dur": 0.2125
-  },
-  {
-   "text": "for",
-   "t0": 35.115,
-   "dur": 0.15
-  },
-  {
-   "text": "a",
-   "t0": 35.2775,
-   "dur": 0.0375
-  },
-  {
-   "text": "year",
-   "t0": 35.3275,
-   "dur": 0.275
-  },
-  {
-   "text": "So",
-   "t0": 35.9425,
-   "dur": 0.25
-  },
-  {
-   "text": "the",
-   "t0": 36.205,
+   "t0": 23.4925,
    "dur": 0.0875
   },
   {
-   "text": "queues",
-   "t0": 36.305,
-   "dur": 0.2625
+   "text": "South",
+   "t0": 23.5925,
+   "dur": 0.325
   },
   {
-   "text": "grow",
-   "t0": 36.58,
-   "dur": 0.275
-  },
-  {
-   "text": "offshore",
-   "t0": 36.8675,
-   "dur": 0.5875
-  },
-  {
-   "text": "and",
-   "t0": 37.5175,
-   "dur": 0.1
-  },
-  {
-   "text": "shippers",
-   "t0": 37.63,
-   "dur": 0.375
-  },
-  {
-   "text": "pay",
-   "t0": 38.0175,
-   "dur": 0.2125
-  },
-  {
-   "text": "millions",
-   "t0": 38.2425,
-   "dur": 0.55
-  },
-  {
-   "text": "for",
-   "t0": 38.805,
-   "dur": 0.1125
-  },
-  {
-   "text": "the",
-   "t0": 38.93,
-   "dur": 0.075
-  },
-  {
-   "text": "few",
-   "t0": 39.0175,
-   "dur": 0.3
-  },
-  {
-   "text": "remaining",
-   "t0": 39.33,
-   "dur": 0.3875
-  },
-  {
-   "text": "slots",
-   "t0": 39.73,
-   "dur": 0.475
-  },
-  {
-   "text": "Some",
-   "t0": 40.5675,
-   "dur": 0.275
-  },
-  {
-   "text": "hulls",
-   "t0": 40.855,
-   "dur": 0.3
-  },
-  {
-   "text": "wait",
-   "t0": 41.1675,
-   "dur": 0.175
-  },
-  {
-   "text": "weeks",
-   "t0": 41.355,
-   "dur": 0.25
-  },
-  {
-   "text": "for",
-   "t0": 41.6175,
-   "dur": 0.1375
+   "text": "America",
+   "t0": 23.93,
+   "dur": 0.525
   },
   {
    "text": "a",
-   "t0": 41.7675,
+   "t0": 24.5425,
+   "dur": 0.0625
+  },
+  {
+   "text": "detour",
+   "t0": 24.6175,
+   "dur": 0.3875
+  },
+  {
+   "text": "of",
+   "t0": 25.0175,
+   "dur": 0.1
+  },
+  {
+   "text": "up",
+   "t0": 25.13,
+   "dur": 0.1125
+  },
+  {
+   "text": "to",
+   "t0": 25.255,
+   "dur": 0.1
+  },
+  {
+   "text": "thirteen",
+   "t0": 25.3675,
+   "dur": 0.575
+  },
+  {
+   "text": "thousand",
+   "t0": 25.955,
+   "dur": 0.425
+  },
+  {
+   "text": "kilometres",
+   "t0": 26.3925,
+   "dur": 0.675
+  },
+  {
+   "text": "In",
+   "t0": 27.4275,
+   "dur": 0.175
+  },
+  {
+   "text": "a",
+   "t0": 27.615,
+   "dur": 0.025
+  },
+  {
+   "text": "normal",
+   "t0": 27.6525,
+   "dur": 0.325
+  },
+  {
+   "text": "year",
+   "t0": 27.99,
+   "dur": 0.2125
+  },
+  {
+   "text": "around",
+   "t0": 28.215,
+   "dur": 0.325
+  },
+  {
+   "text": "fourteen",
+   "t0": 28.5525,
+   "dur": 0.55
+  },
+  {
+   "text": "thousand",
+   "t0": 29.115,
+   "dur": 0.4375
+  },
+  {
+   "text": "ships",
+   "t0": 29.565,
+   "dur": 0.3
+  },
+  {
+   "text": "pass",
+   "t0": 29.8775,
+   "dur": 0.3375
+  },
+  {
+   "text": "through",
+   "t0": 30.2275,
+   "dur": 0.2625
+  },
+  {
+   "text": "and",
+   "t0": 30.515,
+   "dur": 0.1125
+  },
+  {
+   "text": "most",
+   "t0": 30.64,
+   "dur": 0.2375
+  },
+  {
+   "text": "of",
+   "t0": 30.89,
    "dur": 0.05
   },
   {
+   "text": "their",
+   "t0": 30.9525,
+   "dur": 0.15
+  },
+  {
+   "text": "cargo",
+   "t0": 31.115,
+   "dur": 0.5125
+  },
+  {
+   "text": "is",
+   "t0": 31.64,
+   "dur": 0.1625
+  },
+  {
+   "text": "going",
+   "t0": 31.815,
+   "dur": 0.275
+  },
+  {
+   "text": "to",
+   "t0": 32.1025,
+   "dur": 0.2875
+  },
+  {
+   "text": "or",
+   "t0": 32.4025,
+   "dur": 0.2
+  },
+  {
+   "text": "from",
+   "t0": 32.615,
+   "dur": 0.1625
+  },
+  {
+   "text": "the",
+   "t0": 32.79,
+   "dur": 0.05
+  },
+  {
+   "text": "United",
+   "t0": 32.8525,
+   "dur": 0.325
+  },
+  {
+   "text": "States",
+   "t0": 33.19,
+   "dur": 0.45
+  },
+  {
+   "text": "Ships",
+   "t0": 33.98,
+   "dur": 0.375
+  },
+  {
+   "text": "are",
+   "t0": 34.3675,
+   "dur": 0.1
+  },
+  {
+   "text": "lifted",
+   "t0": 34.48,
+   "dur": 0.4375
+  },
+  {
+   "text": "eighty",
+   "t0": 35.03,
+   "dur": 0.2125
+  },
+  {
+   "text": "five",
+   "t0": 35.255,
+   "dur": 0.3375
+  },
+  {
+   "text": "feet",
+   "t0": 35.605,
+   "dur": 0.2875
+  },
+  {
+   "text": "by",
+   "t0": 35.905,
+   "dur": 0.1625
+  },
+  {
+   "text": "fresh",
+   "t0": 36.08,
+   "dur": 0.3125
+  },
+  {
+   "text": "water",
+   "t0": 36.405,
+   "dur": 0.3375
+  },
+  {
+   "text": "lock",
+   "t0": 36.855,
+   "dur": 0.2625
+  },
+  {
+   "text": "by",
+   "t0": 37.13,
+   "dur": 0.1375
+  },
+  {
+   "text": "lock",
+   "t0": 37.28,
+   "dur": 0.375
+  },
+  {
+   "text": "from",
+   "t0": 37.7425,
+   "dur": 0.15
+  },
+  {
+   "text": "the",
+   "t0": 37.905,
+   "dur": 0.075
+  },
+  {
+   "text": "Atlantic",
+   "t0": 37.9925,
+   "dur": 0.5125
+  },
+  {
+   "text": "to",
+   "t0": 38.5175,
+   "dur": 0.1
+  },
+  {
+   "text": "the",
+   "t0": 38.63,
+   "dur": 0.0875
+  },
+  {
+   "text": "Pacific",
+   "t0": 38.73,
+   "dur": 0.4875
+  },
+  {
+   "text": "Every",
+   "t0": 39.58,
+   "dur": 0.3125
+  },
+  {
+   "text": "lift",
+   "t0": 39.905,
+   "dur": 0.2875
+  },
+  {
+   "text": "drains",
+   "t0": 40.205,
+   "dur": 0.3375
+  },
+  {
+   "text": "a",
+   "t0": 40.555,
+   "dur": 0.0625
+  },
+  {
+   "text": "lake",
+   "t0": 40.63,
+   "dur": 0.25
+  },
+  {
+   "text": "that",
+   "t0": 40.8925,
+   "dur": 0.1
+  },
+  {
+   "text": "a",
+   "t0": 41.005,
+   "dur": 0.0375
+  },
+  {
    "text": "single",
-   "t0": 41.83,
+   "t0": 41.055,
+   "dur": 0.3625
+  },
+  {
+   "text": "bad",
+   "t0": 41.43,
+   "dur": 0.25
+  },
+  {
+   "text": "season",
+   "t0": 41.6925,
+   "dur": 0.3875
+  },
+  {
+   "text": "can",
+   "t0": 42.0925,
+   "dur": 0.175
+  },
+  {
+   "text": "empty",
+   "t0": 42.28,
+   "dur": 0.3625
+  },
+  {
+   "text": "Every",
+   "t0": 43.0025,
    "dur": 0.3375
   },
   {
    "text": "crossing",
-   "t0": 42.18,
+   "t0": 43.3525,
+   "dur": 0.4875
+  },
+  {
+   "text": "releases",
+   "t0": 43.8525,
+   "dur": 0.4875
+  },
+  {
+   "text": "about",
+   "t0": 44.3525,
+   "dur": 0.2625
+  },
+  {
+   "text": "two",
+   "t0": 44.6275,
+   "dur": 0.2375
+  },
+  {
+   "text": "hundred",
+   "t0": 44.8775,
+   "dur": 0.4125
+  },
+  {
+   "text": "million",
+   "t0": 45.3025,
+   "dur": 0.4125
+  },
+  {
+   "text": "litres",
+   "t0": 45.7275,
+   "dur": 0.3875
+  },
+  {
+   "text": "of",
+   "t0": 46.1275,
+   "dur": 0.0875
+  },
+  {
+   "text": "fresh",
+   "t0": 46.2275,
+   "dur": 0.3
+  },
+  {
+   "text": "water",
+   "t0": 46.54,
+   "dur": 0.325
+  },
+  {
+   "text": "into",
+   "t0": 46.8775,
+   "dur": 0.2625
+  },
+  {
+   "text": "the",
+   "t0": 47.1525,
+   "dur": 0.0875
+  },
+  {
+   "text": "sea",
+   "t0": 47.2525,
+   "dur": 0.4
+  },
+  {
+   "text": "so",
+   "t0": 47.69,
+   "dur": 0.15
+  },
+  {
+   "text": "the",
+   "t0": 47.8525,
+   "dur": 0.1125
+  },
+  {
+   "text": "lake",
+   "t0": 47.9775,
+   "dur": 0.2125
+  },
+  {
+   "text": "has",
+   "t0": 48.2025,
+   "dur": 0.1875
+  },
+  {
+   "text": "to",
+   "t0": 48.4025,
+   "dur": 0.0875
+  },
+  {
+   "text": "be",
+   "t0": 48.5025,
+   "dur": 0.15
+  },
+  {
+   "text": "refilled",
+   "t0": 48.665,
+   "dur": 0.425
+  },
+  {
+   "text": "by",
+   "t0": 49.1025,
+   "dur": 0.15
+  },
+  {
+   "text": "rain",
+   "t0": 49.265,
+   "dur": 0.35
+  },
+  {
+   "text": "In",
+   "t0": 49.955,
+   "dur": 0.175
+  },
+  {
+   "text": "a",
+   "t0": 50.1425,
+   "dur": 0.05
+  },
+  {
+   "text": "bad",
+   "t0": 50.205,
+   "dur": 0.25
+  },
+  {
+   "text": "drought",
+   "t0": 50.4675,
+   "dur": 0.2875
+  },
+  {
+   "text": "the",
+   "t0": 50.7675,
+   "dur": 0.0875
+  },
+  {
+   "text": "lake",
+   "t0": 50.8675,
+   "dur": 0.2375
+  },
+  {
+   "text": "feeding",
+   "t0": 51.1175,
+   "dur": 0.2875
+  },
+  {
+   "text": "the",
+   "t0": 51.4175,
+   "dur": 0.0875
+  },
+  {
+   "text": "locks",
+   "t0": 51.5175,
+   "dur": 0.3375
+  },
+  {
+   "text": "falls",
+   "t0": 51.8675,
+   "dur": 0.425
+  },
+  {
+   "text": "and",
+   "t0": 52.3175,
+   "dur": 0.1375
+  },
+  {
+   "text": "daily",
+   "t0": 52.4675,
+   "dur": 0.3125
+  },
+  {
+   "text": "crossings",
+   "t0": 52.7925,
+   "dur": 0.525
+  },
+  {
+   "text": "drop",
+   "t0": 53.33,
+   "dur": 0.2625
+  },
+  {
+   "text": "from",
+   "t0": 53.605,
+   "dur": 0.1625
+  },
+  {
+   "text": "thirty",
+   "t0": 53.78,
+   "dur": 0.3
+  },
+  {
+   "text": "six",
+   "t0": 54.0925,
+   "dur": 0.375
+  },
+  {
+   "text": "to",
+   "t0": 54.48,
+   "dur": 0.1
+  },
+  {
+   "text": "fourteen",
+   "t0": 54.5925,
+   "dur": 0.5875
+  },
+  {
+   "text": "That",
+   "t0": 55.5425,
+   "dur": 0.1875
+  },
+  {
+   "text": "is",
+   "t0": 55.7425,
+   "dur": 0.0875
+  },
+  {
+   "text": "a",
+   "t0": 55.8425,
+   "dur": 0.05
+  },
+  {
+   "text": "third",
+   "t0": 55.905,
+   "dur": 0.2375
+  },
+  {
+   "text": "of",
+   "t0": 56.155,
+   "dur": 0.0375
+  },
+  {
+   "text": "the",
+   "t0": 56.205,
+   "dur": 0.075
+  },
+  {
+   "text": "traffic",
+   "t0": 56.2925,
+   "dur": 0.5125
+  },
+  {
+   "text": "gone",
+   "t0": 56.83,
+   "dur": 0.2125
+  },
+  {
+   "text": "for",
+   "t0": 57.055,
+   "dur": 0.15
+  },
+  {
+   "text": "a",
+   "t0": 57.2175,
+   "dur": 0.0375
+  },
+  {
+   "text": "year",
+   "t0": 57.2675,
+   "dur": 0.275
+  },
+  {
+   "text": "So",
+   "t0": 57.9025,
+   "dur": 0.25
+  },
+  {
+   "text": "the",
+   "t0": 58.165,
+   "dur": 0.0875
+  },
+  {
+   "text": "queues",
+   "t0": 58.265,
+   "dur": 0.2625
+  },
+  {
+   "text": "grow",
+   "t0": 58.54,
+   "dur": 0.275
+  },
+  {
+   "text": "offshore",
+   "t0": 58.8275,
+   "dur": 0.5875
+  },
+  {
+   "text": "and",
+   "t0": 59.4775,
+   "dur": 0.1
+  },
+  {
+   "text": "shippers",
+   "t0": 59.59,
+   "dur": 0.375
+  },
+  {
+   "text": "pay",
+   "t0": 59.9775,
+   "dur": 0.2125
+  },
+  {
+   "text": "millions",
+   "t0": 60.2025,
+   "dur": 0.55
+  },
+  {
+   "text": "for",
+   "t0": 60.765,
+   "dur": 0.1125
+  },
+  {
+   "text": "the",
+   "t0": 60.89,
+   "dur": 0.075
+  },
+  {
+   "text": "few",
+   "t0": 60.9775,
+   "dur": 0.3
+  },
+  {
+   "text": "remaining",
+   "t0": 61.29,
+   "dur": 0.3875
+  },
+  {
+   "text": "slots",
+   "t0": 61.69,
+   "dur": 0.475
+  },
+  {
+   "text": "Some",
+   "t0": 62.5275,
+   "dur": 0.275
+  },
+  {
+   "text": "hulls",
+   "t0": 62.815,
+   "dur": 0.3
+  },
+  {
+   "text": "wait",
+   "t0": 63.1275,
+   "dur": 0.175
+  },
+  {
+   "text": "weeks",
+   "t0": 63.315,
+   "dur": 0.25
+  },
+  {
+   "text": "for",
+   "t0": 63.5775,
+   "dur": 0.1375
+  },
+  {
+   "text": "a",
+   "t0": 63.7275,
+   "dur": 0.05
+  },
+  {
+   "text": "single",
+   "t0": 63.79,
+   "dur": 0.3375
+  },
+  {
+   "text": "crossing",
+   "t0": 64.14,
    "dur": 0.425
   },
   {
    "text": "date",
-   "t0": 42.6175,
+   "t0": 64.5775,
    "dur": 0.2875
   }
  ],
@@ -740,8 +1099,8 @@
    "text": "This channel carries five percent of world sea trade through a single stretch of lock gates. Every container from Asia to the American east coast is routed through them.",
    "mp3": "tts/panama_canal/line_0.mp3",
    "trim": [
-    0.0,
-    8.785
+    0.075,
+    8.86
    ],
    "dur": 8.785,
    "words": [
@@ -896,8 +1255,8 @@
    "text": "Panama is a thin country, and the canal cuts it at its narrowest point between two oceans. The distance from the Atlantic to the Pacific is only about eighty kilometres.",
    "mp3": "tts/panama_canal/line_1.mp3",
    "trim": [
-    0.0,
-    9.5225
+    0.075,
+    9.5975
    ],
    "dur": 9.5225,
    "words": [
@@ -1054,11 +1413,268 @@
    ]
   },
   {
-   "text": "Ships are lifted eighty five feet by fresh water, lock by lock, from the Atlantic to the Pacific. Every lift drains a lake that a single bad season can empty.",
+   "text": "The canal opened in nineteen fourteen. Before it, ships sailed around the tip of South America, a detour of up to thirteen thousand kilometres.",
    "mp3": "tts/panama_canal/line_2.mp3",
    "trim": [
-    0.0,
-    8.7225
+    0.075,
+    8.21
+   ],
+   "dur": 8.135,
+   "words": [
+    {
+     "text": "The",
+     "t0": 0.025,
+     "dur": 0.1625
+    },
+    {
+     "text": "canal",
+     "t0": 0.2,
+     "dur": 0.375
+    },
+    {
+     "text": "opened",
+     "t0": 0.625,
+     "dur": 0.3
+    },
+    {
+     "text": "in",
+     "t0": 0.9375,
+     "dur": 0.1375
+    },
+    {
+     "text": "nineteen",
+     "t0": 1.0875,
+     "dur": 0.5125
+    },
+    {
+     "text": "fourteen",
+     "t0": 1.625,
+     "dur": 0.625
+    },
+    {
+     "text": "Before",
+     "t0": 2.6125,
+     "dur": 0.45
+    },
+    {
+     "text": "it",
+     "t0": 3.075,
+     "dur": 0.1375
+    },
+    {
+     "text": "ships",
+     "t0": 3.25,
+     "dur": 0.3
+    },
+    {
+     "text": "sailed",
+     "t0": 3.5625,
+     "dur": 0.2875
+    },
+    {
+     "text": "around",
+     "t0": 3.8625,
+     "dur": 0.3125
+    },
+    {
+     "text": "the",
+     "t0": 4.1875,
+     "dur": 0.075
+    },
+    {
+     "text": "tip",
+     "t0": 4.275,
+     "dur": 0.2375
+    },
+    {
+     "text": "of",
+     "t0": 4.525,
+     "dur": 0.0875
+    },
+    {
+     "text": "South",
+     "t0": 4.625,
+     "dur": 0.325
+    },
+    {
+     "text": "America",
+     "t0": 4.9625,
+     "dur": 0.525
+    },
+    {
+     "text": "a",
+     "t0": 5.575,
+     "dur": 0.0625
+    },
+    {
+     "text": "detour",
+     "t0": 5.65,
+     "dur": 0.3875
+    },
+    {
+     "text": "of",
+     "t0": 6.05,
+     "dur": 0.1
+    },
+    {
+     "text": "up",
+     "t0": 6.1625,
+     "dur": 0.1125
+    },
+    {
+     "text": "to",
+     "t0": 6.2875,
+     "dur": 0.1
+    },
+    {
+     "text": "thirteen",
+     "t0": 6.4,
+     "dur": 0.575
+    },
+    {
+     "text": "thousand",
+     "t0": 6.9875,
+     "dur": 0.425
+    },
+    {
+     "text": "kilometres",
+     "t0": 7.425,
+     "dur": 0.675
+    }
+   ]
+  },
+  {
+   "text": "In a normal year around fourteen thousand ships pass through, and most of their cargo is going to or from the United States.",
+   "mp3": "tts/panama_canal/line_3.mp3",
+   "trim": [
+    0.075,
+    6.3475
+   ],
+   "dur": 6.2725,
+   "words": [
+    {
+     "text": "In",
+     "t0": 0.025,
+     "dur": 0.175
+    },
+    {
+     "text": "a",
+     "t0": 0.2125,
+     "dur": 0.025
+    },
+    {
+     "text": "normal",
+     "t0": 0.25,
+     "dur": 0.325
+    },
+    {
+     "text": "year",
+     "t0": 0.5875,
+     "dur": 0.2125
+    },
+    {
+     "text": "around",
+     "t0": 0.8125,
+     "dur": 0.325
+    },
+    {
+     "text": "fourteen",
+     "t0": 1.15,
+     "dur": 0.55
+    },
+    {
+     "text": "thousand",
+     "t0": 1.7125,
+     "dur": 0.4375
+    },
+    {
+     "text": "ships",
+     "t0": 2.1625,
+     "dur": 0.3
+    },
+    {
+     "text": "pass",
+     "t0": 2.475,
+     "dur": 0.3375
+    },
+    {
+     "text": "through",
+     "t0": 2.825,
+     "dur": 0.2625
+    },
+    {
+     "text": "and",
+     "t0": 3.1125,
+     "dur": 0.1125
+    },
+    {
+     "text": "most",
+     "t0": 3.2375,
+     "dur": 0.2375
+    },
+    {
+     "text": "of",
+     "t0": 3.4875,
+     "dur": 0.05
+    },
+    {
+     "text": "their",
+     "t0": 3.55,
+     "dur": 0.15
+    },
+    {
+     "text": "cargo",
+     "t0": 3.7125,
+     "dur": 0.5125
+    },
+    {
+     "text": "is",
+     "t0": 4.2375,
+     "dur": 0.1625
+    },
+    {
+     "text": "going",
+     "t0": 4.4125,
+     "dur": 0.275
+    },
+    {
+     "text": "to",
+     "t0": 4.7,
+     "dur": 0.2875
+    },
+    {
+     "text": "or",
+     "t0": 5.0,
+     "dur": 0.2
+    },
+    {
+     "text": "from",
+     "t0": 5.2125,
+     "dur": 0.1625
+    },
+    {
+     "text": "the",
+     "t0": 5.3875,
+     "dur": 0.05
+    },
+    {
+     "text": "United",
+     "t0": 5.45,
+     "dur": 0.325
+    },
+    {
+     "text": "States",
+     "t0": 5.7875,
+     "dur": 0.45
+    }
+   ]
+  },
+  {
+   "text": "Ships are lifted eighty five feet by fresh water, lock by lock, from the Atlantic to the Pacific. Every lift drains a lake that a single bad season can empty.",
+   "mp3": "tts/panama_canal/line_4.mp3",
+   "trim": [
+    0.075,
+    8.7975
    ],
    "dur": 8.7225,
    "words": [
@@ -1215,11 +1831,137 @@
    ]
   },
   {
-   "text": "In a bad drought the lake feeding the locks falls, and daily crossings drop from thirty six to fourteen. That is a third of the traffic, gone for a year.",
-   "mp3": "tts/panama_canal/line_3.mp3",
+   "text": "Every crossing releases about two hundred million litres of fresh water into the sea, so the lake has to be refilled by rain.",
+   "mp3": "tts/panama_canal/line_5.mp3",
    "trim": [
-    0.0,
-    7.6475
+    0.075,
+    6.7475
+   ],
+   "dur": 6.6725,
+   "words": [
+    {
+     "text": "Every",
+     "t0": 0.025,
+     "dur": 0.3375
+    },
+    {
+     "text": "crossing",
+     "t0": 0.375,
+     "dur": 0.4875
+    },
+    {
+     "text": "releases",
+     "t0": 0.875,
+     "dur": 0.4875
+    },
+    {
+     "text": "about",
+     "t0": 1.375,
+     "dur": 0.2625
+    },
+    {
+     "text": "two",
+     "t0": 1.65,
+     "dur": 0.2375
+    },
+    {
+     "text": "hundred",
+     "t0": 1.9,
+     "dur": 0.4125
+    },
+    {
+     "text": "million",
+     "t0": 2.325,
+     "dur": 0.4125
+    },
+    {
+     "text": "litres",
+     "t0": 2.75,
+     "dur": 0.3875
+    },
+    {
+     "text": "of",
+     "t0": 3.15,
+     "dur": 0.0875
+    },
+    {
+     "text": "fresh",
+     "t0": 3.25,
+     "dur": 0.3
+    },
+    {
+     "text": "water",
+     "t0": 3.5625,
+     "dur": 0.325
+    },
+    {
+     "text": "into",
+     "t0": 3.9,
+     "dur": 0.2625
+    },
+    {
+     "text": "the",
+     "t0": 4.175,
+     "dur": 0.0875
+    },
+    {
+     "text": "sea",
+     "t0": 4.275,
+     "dur": 0.4
+    },
+    {
+     "text": "so",
+     "t0": 4.7125,
+     "dur": 0.15
+    },
+    {
+     "text": "the",
+     "t0": 4.875,
+     "dur": 0.1125
+    },
+    {
+     "text": "lake",
+     "t0": 5.0,
+     "dur": 0.2125
+    },
+    {
+     "text": "has",
+     "t0": 5.225,
+     "dur": 0.1875
+    },
+    {
+     "text": "to",
+     "t0": 5.425,
+     "dur": 0.0875
+    },
+    {
+     "text": "be",
+     "t0": 5.525,
+     "dur": 0.15
+    },
+    {
+     "text": "refilled",
+     "t0": 5.6875,
+     "dur": 0.425
+    },
+    {
+     "text": "by",
+     "t0": 6.125,
+     "dur": 0.15
+    },
+    {
+     "text": "rain",
+     "t0": 6.2875,
+     "dur": 0.35
+    }
+   ]
+  },
+  {
+   "text": "In a bad drought the lake feeding the locks falls, and daily crossings drop from thirty six to fourteen. That is a third of the traffic, gone for a year.",
+   "mp3": "tts/panama_canal/line_6.mp3",
+   "trim": [
+    0.075,
+    7.7225
    ],
    "dur": 7.6475,
    "words": [
@@ -1377,10 +2119,10 @@
   },
   {
    "text": "So the queues grow offshore, and shippers pay millions for the few remaining slots. Some hulls wait weeks for a single crossing date.",
-   "mp3": "tts/panama_canal/line_4.mp3",
+   "mp3": "tts/panama_canal/line_7.mp3",
    "trim": [
-    0.0,
-    7.0225
+    0.075,
+    7.0975
    ],
    "dur": 7.0225,
    "words": [

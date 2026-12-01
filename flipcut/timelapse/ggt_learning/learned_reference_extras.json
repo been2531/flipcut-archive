@@ -163,6 +163,17 @@
   "curve_fit": "unmeasured",
   "source": "flipcut/research/pickle_request_reference_extras.md §9"
  },
+ "duration": {
+  "status": "measured",
+  "episode_s": {
+   "n": 10,
+   "p10": 49.478,
+   "median": 60.0,
+   "p90": 76.167
+  },
+  "rule": "lower bound only: an episode shorter than the reference p10 FAILs; longer is allowed",
+  "source": "flipcut/research/evidence/reference_extras/data/summary.json groups.refs_all.duration_s"
+ },
  "qc": {
   "hook": {
    "first_move_s_max": 1.0,
@@ -171,6 +182,10 @@
   },
   "cut": {
    "min_shot_s": 0.4,
+   "denominator_min": 1
+  },
+  "duration": {
+   "min_s_from": "duration.episode_s.p10",
    "denominator_min": 1
   },
   "color": {
