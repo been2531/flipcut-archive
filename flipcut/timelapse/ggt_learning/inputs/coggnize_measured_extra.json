@@ -1,0 +1,1376 @@
+{
+ "schema": "flipcut.coggnize_measured_extra/1.0",
+ "generated_by": "flipcut.timelapse.ggt_learning.run_bot_learning",
+ "what": "Per-video six-domain measurements taken on a host that can fetch the MP4s (the Grok bot PC). build_coggnize_catalog.py reads this file to mark an id measured; learned_coverage.json gets the exactly-addable fields folded in.",
+ "videos": [
+  {
+   "id": "8fhTMC5ORcI",
+   "measured_on": "2026-12-01 14:01:06 KST",
+   "mp4": "/workspace/flipcut-grammar-bot/flipcut/timelapse/ggt_learning/bot_learning_out/mp4/8fhTMC5ORcI.mp4",
+   "duration_s": 63.4,
+   "sample_fps": 2.0,
+   "n_shots": 25,
+   "transitions": {
+    "cut": 10,
+    "hold_or_glide": 5,
+    "whip_pan": 1,
+    "flash": 8
+   },
+   "region_freq": {
+    "red_fill": 0.22,
+    "green_fill": 0.504,
+    "crimson_fill": 0.22,
+    "yellow_ring": 0.252,
+    "mute_outside": 0.094,
+    "arrows": 0.079,
+    "fire": 0.252,
+    "neon": 0.346
+   },
+   "audio": {
+    "ok": true,
+    "silence_frac": 0.362,
+    "speech_frac": 0.235,
+    "music_frac": 0.385,
+    "sfx_events_per_10s": 7.41,
+    "pause_s_p50": 0.1,
+    "pause_s_p90": 0.262
+   },
+   "typography": {
+    "caption_px_p50": 18.0,
+    "caption_pct_h_p50": 0.94,
+    "place_name_px_p50": 24.0,
+    "place_name_pct_h_p50": 1.25,
+    "accent_hex": "#4C4C4C",
+    "accent_frames": 5,
+    "max_labels_on_screen": 312,
+    "n_caption_frames": 126,
+    "note": "sizes measured at audit width and scaled to 1080; stroke width / leader geometry need a native-resolution crop, they are not in this block"
+   },
+   "narrative": {
+    "first_move_s": 5.5,
+    "first_cut_s": 0.5,
+    "bursts_3s": 1,
+    "shot_s_p10": 0.5,
+    "shot_s_p50": 1.5,
+    "shot_s_p90": 5.3,
+    "n_shots": 25,
+    "shots_per_10s": 3.94,
+    "duration_s": 63.4
+   },
+   "continuity": {
+    "shot_min_s": 0.5,
+    "n_cuts": 24,
+    "cut_sfx_align_frac": 0.25,
+    "n_sfx_for_alignment": 40,
+    "zoom_through_max_s": null,
+    "n_zoom_through": 0,
+    "transition_kinds": [
+     "cut",
+     "flash",
+     "hold_or_glide",
+     "whip_pan"
+    ],
+    "note": "edge smear, subtitle overlap and plate-seam luma are render-side gates (qc_grammar / qc_checklist), not readable from the reference at 2 fps"
+   },
+   "safe_zone": {
+    "header_ink_p50": 0.06142,
+    "header_ink_p90": 0.14954,
+    "caption_band_ink_p50": 0.05187,
+    "bottom_ui_ink_p50": 0.05054,
+    "left_margin_ink_p50": 0.03724,
+    "right_margin_ink_p50": 0.02734,
+    "right_rail_ink_p50": 0.04352,
+    "rail_frames_with_ink": 0.992,
+    "caption_band_frames": 0.992
+   },
+   "palette": {
+    "ocean_hex": "#012336",
+    "land_hex": "#3F4835",
+    "ocean_hsv_median": [
+     198.0,
+     0.765,
+     0.282
+    ],
+    "land_hsv_median": [
+     82.0,
+     0.376,
+     0.322
+    ],
+    "ocean_frac_p50": 0.5004,
+    "land_frac_p50": 0.0102,
+    "sat_hi_frac_p50": 0.0319,
+    "vignette_p50": 0.802,
+    "focus_dim_p50": 14.61,
+    "note": "audit-resolution proxy from the six-domain pass; the grammar keeps the 57-video preset values, this row is per-video evidence only"
+   },
+   "six_domain": {
+    "visual": {
+     "n_measured": 23,
+     "values": {
+      "visual.palette.focus_dim": 14.61,
+      "visual.palette.grade_temp": 15.75,
+      "visual.palette.hsv_band": [
+       198.0,
+       0.765,
+       0.282
+      ],
+      "visual.palette.land_hex": "#3F4835",
+      "visual.palette.land_hsv": [
+       82.0,
+       0.376,
+       0.322
+      ],
+      "visual.palette.neon_p90": 0.04856,
+      "visual.palette.ocean_hex": "#012336",
+      "visual.palette.ocean_hsv": [
+       198.0,
+       0.765,
+       0.282
+      ],
+      "visual.palette.samples": 0.5004,
+      "visual.palette.saturation_scale": 0.0319,
+      "visual.palette.vignette": 0.802,
+      "visual.region.appear_s": 0.5,
+      "visual.region.chokepoint_ring": 0.252,
+      "visual.region.fill_share": 0.22,
+      "visual.region.glow_rim": 0.252,
+      "visual.region.glow_share": 0.252,
+      "visual.region.mute_share": 0.094,
+      "visual.typography.accent_hex": "#4C4C4C",
+      "visual.typography.caption": 0.94,
+      "visual.typography.measured_px": 24.0,
+      "visual.typography.min_dwell_s": 0.5,
+      "visual.typography.number_cap": 1.25,
+      "visual.typography.place_name": 1.25
+     }
+    },
+    "motion": {
+     "n_measured": 1,
+     "values": {
+      "motion.hold": 0.841
+     }
+    },
+    "audio": {
+     "n_measured": 3,
+     "values": {
+      "audio.mix": 0.235,
+      "audio.pauses": 0.1,
+      "audio.sfx_density": 7.41
+     }
+    },
+    "narrative": {
+     "n_measured": 6,
+     "values": {
+      "narrative.density": 194.0,
+      "narrative.duration": 63.4,
+      "narrative.hook": 5.5,
+      "narrative.hook_rules": 1,
+      "narrative.shot_len": 1.5,
+      "narrative.transitions": {
+       "cut": 10,
+       "hold_or_glide": 5,
+       "whip_pan": 1,
+       "flash": 8
+      }
+     }
+    },
+    "continuity": {
+     "n_measured": 3,
+     "values": {
+      "continuity.cut_sfx": 0.25,
+      "continuity.shot_min_s": 0.5,
+      "continuity.transition_kinds": [
+       "cut",
+       "flash",
+       "hold_or_glide",
+       "whip_pan"
+      ]
+     }
+    },
+    "safe_zone": {
+     "n_measured": 4,
+     "values": {
+      "safe_zone.bottom_ui_pct": 0.05054,
+      "safe_zone.right_rail_pct": 0.992,
+      "safe_zone.side_margin_px": 0.03724,
+      "safe_zone.top_pct": 0.14954
+     }
+    }
+   },
+   "not_per_video": {
+    "visual.plates.blueprint": "proposal preset, no reference sample",
+    "visual.plates.muted": "plate choice is a style decision",
+    "visual.plates.painterly": "plate choice is a style decision",
+    "visual.plates.parchment": "plate choice is a style decision",
+    "visual.plates.satellite": "plate choice is a style decision, not a video measurement",
+    "visual.plates.slate": "plate choice is a style decision",
+    "visual.plates.swap": "swap cadence needs a plate-identity classifier",
+    "visual.props.badge": "prop badge is asset-level",
+    "visual.props.heading": "prop heading is asset-level",
+    "visual.props.hero_pct": "prop size is asset-level",
+    "visual.props.readable_px": "prop size is asset-level, not measurable per video",
+    "visual.region.border": "border hairline width: linework_policy, native res",
+    "visual.region.hatch": "45-degree hatch stroke width: linework_policy, native res",
+    "visual.typography.boxed_text": "a negative grammar rule; judged on renders by qc_grammar",
+    "visual.typography.chip": "round-chip detector not part of the audit pass",
+    "visual.typography.leader": "curved leader geometry needs native resolution",
+    "visual.typography.native_crop": "render-side gate (qc_grammar.check_native_crop)",
+    "visual.typography.stroke_px": "needs a native-resolution stroke measurement",
+    "motion.appear_fade": "fade length is under the 2 fps sampling floor",
+    "motion.asset_speed": "needs asset tracking (optical flow residual)",
+    "motion.easing": "needs an onset-curve fit between cuts; presets carry the GGT value",
+    "motion.ident_hold": "needs event-aligned caption timing",
+    "motion.ident_zoom": "needs event-aligned caption timing",
+    "motion.overlay_stride": "overlay stacking needs per-overlay identity",
+    "motion.settle_tau": "settle needs sub-cut camera trace at full fps",
+    "audio.caption_emphasis": "render-side gate",
+    "audio.cue_offset": "needs separated stems",
+    "audio.narration_pace": "needs a transcript (WPM) — GGT corpus supplies the value",
+    "narrative.ending": "ending shape needs a last-3-s classifier",
+    "narrative.title_grammar": "channel-level metadata grammar (catalog, not pixels)",
+    "continuity.edge_smear": "render-side gate (edge smear at cut boundary)",
+    "continuity.plate_seam_luma": "render-side gate (plate seam luma)",
+    "continuity.subtitle_overlap": "render-side gate (caption crossfade)"
+   }
+  },
+  {
+   "id": "WrGEtN6Szm0",
+   "measured_on": "2026-12-01 14:00:54 KST",
+   "mp4": "/workspace/flipcut-grammar-bot/flipcut/timelapse/ggt_learning/bot_learning_out/mp4/WrGEtN6Szm0.mp4",
+   "duration_s": 47.9,
+   "sample_fps": 2.0,
+   "n_shots": 10,
+   "transitions": {
+    "cut": 3,
+    "flash": 4,
+    "hold_or_glide": 1,
+    "whip_pan": 1
+   },
+   "region_freq": {
+    "red_fill": 0.354,
+    "green_fill": 0.24,
+    "crimson_fill": 0.365,
+    "yellow_ring": 0.135,
+    "mute_outside": 0.021,
+    "arrows": 0.01,
+    "fire": 0.531,
+    "neon": 0.792
+   },
+   "audio": {
+    "ok": true,
+    "silence_frac": 0.255,
+    "speech_frac": 0.219,
+    "music_frac": 0.471,
+    "sfx_events_per_10s": 16.49,
+    "pause_s_p50": 0.08,
+    "pause_s_p90": 0.4
+   },
+   "typography": {
+    "caption_px_p50": 21.0,
+    "caption_pct_h_p50": 1.09,
+    "place_name_px_p50": 24.0,
+    "place_name_pct_h_p50": 1.25,
+    "accent_hex": "#393939",
+    "accent_frames": 3,
+    "max_labels_on_screen": 269,
+    "n_caption_frames": 92,
+    "note": "sizes measured at audit width and scaled to 1080; stroke width / leader geometry need a native-resolution crop, they are not in this block"
+   },
+   "narrative": {
+    "first_move_s": 1.0,
+    "first_cut_s": 6.0,
+    "bursts_3s": 0,
+    "shot_s_p10": 0.5,
+    "shot_s_p50": 2.0,
+    "shot_s_p90": 12.05,
+    "n_shots": 10,
+    "shots_per_10s": 2.09,
+    "duration_s": 47.9
+   },
+   "continuity": {
+    "shot_min_s": 0.5,
+    "n_cuts": 9,
+    "cut_sfx_align_frac": 0.111,
+    "n_sfx_for_alignment": 40,
+    "zoom_through_max_s": null,
+    "n_zoom_through": 0,
+    "transition_kinds": [
+     "cut",
+     "flash",
+     "hold_or_glide",
+     "whip_pan"
+    ],
+    "note": "edge smear, subtitle overlap and plate-seam luma are render-side gates (qc_grammar / qc_checklist), not readable from the reference at 2 fps"
+   },
+   "safe_zone": {
+    "header_ink_p50": 0.11434,
+    "header_ink_p90": 0.14451,
+    "caption_band_ink_p50": 0.03021,
+    "bottom_ui_ink_p50": 0.03086,
+    "left_margin_ink_p50": 0.05257,
+    "right_margin_ink_p50": 0.05907,
+    "right_rail_ink_p50": 0.07474,
+    "rail_frames_with_ink": 1.0,
+    "caption_band_frames": 0.958
+   },
+   "palette": {
+    "ocean_hex": "#194E5D",
+    "land_hex": "#4F5933",
+    "ocean_hsv_median": [
+     194.0,
+     0.739,
+     0.367
+    ],
+    "land_hsv_median": [
+     74.0,
+     0.443,
+     0.353
+    ],
+    "ocean_frac_p50": 0.5026,
+    "land_frac_p50": 0.1441,
+    "sat_hi_frac_p50": 0.0736,
+    "vignette_p50": 0.952,
+    "focus_dim_p50": 3.81,
+    "note": "audit-resolution proxy from the six-domain pass; the grammar keeps the 57-video preset values, this row is per-video evidence only"
+   },
+   "six_domain": {
+    "visual": {
+     "n_measured": 23,
+     "values": {
+      "visual.palette.focus_dim": 3.81,
+      "visual.palette.grade_temp": 4.57,
+      "visual.palette.hsv_band": [
+       194.0,
+       0.739,
+       0.367
+      ],
+      "visual.palette.land_hex": "#4F5933",
+      "visual.palette.land_hsv": [
+       74.0,
+       0.443,
+       0.353
+      ],
+      "visual.palette.neon_p90": 0.13212,
+      "visual.palette.ocean_hex": "#194E5D",
+      "visual.palette.ocean_hsv": [
+       194.0,
+       0.739,
+       0.367
+      ],
+      "visual.palette.samples": 0.5026,
+      "visual.palette.saturation_scale": 0.0736,
+      "visual.palette.vignette": 0.952,
+      "visual.region.appear_s": 2.0,
+      "visual.region.chokepoint_ring": 0.135,
+      "visual.region.fill_share": 0.354,
+      "visual.region.glow_rim": 0.135,
+      "visual.region.glow_share": 0.135,
+      "visual.region.mute_share": 0.021,
+      "visual.typography.accent_hex": "#393939",
+      "visual.typography.caption": 1.09,
+      "visual.typography.measured_px": 24.0,
+      "visual.typography.min_dwell_s": 0.5,
+      "visual.typography.number_cap": 1.25,
+      "visual.typography.place_name": 1.25
+     }
+    },
+    "motion": {
+     "n_measured": 1,
+     "values": {
+      "motion.hold": 0.611
+     }
+    },
+    "audio": {
+     "n_measured": 3,
+     "values": {
+      "audio.mix": 0.219,
+      "audio.pauses": 0.08,
+      "audio.sfx_density": 16.49
+     }
+    },
+    "narrative": {
+     "n_measured": 6,
+     "values": {
+      "narrative.density": 208.5,
+      "narrative.duration": 47.9,
+      "narrative.hook": 1.0,
+      "narrative.hook_rules": 0,
+      "narrative.shot_len": 2.0,
+      "narrative.transitions": {
+       "cut": 3,
+       "flash": 4,
+       "hold_or_glide": 1,
+       "whip_pan": 1
+      }
+     }
+    },
+    "continuity": {
+     "n_measured": 3,
+     "values": {
+      "continuity.cut_sfx": 0.111,
+      "continuity.shot_min_s": 0.5,
+      "continuity.transition_kinds": [
+       "cut",
+       "flash",
+       "hold_or_glide",
+       "whip_pan"
+      ]
+     }
+    },
+    "safe_zone": {
+     "n_measured": 4,
+     "values": {
+      "safe_zone.bottom_ui_pct": 0.03086,
+      "safe_zone.right_rail_pct": 1.0,
+      "safe_zone.side_margin_px": 0.05257,
+      "safe_zone.top_pct": 0.14451
+     }
+    }
+   },
+   "not_per_video": {
+    "visual.plates.blueprint": "proposal preset, no reference sample",
+    "visual.plates.muted": "plate choice is a style decision",
+    "visual.plates.painterly": "plate choice is a style decision",
+    "visual.plates.parchment": "plate choice is a style decision",
+    "visual.plates.satellite": "plate choice is a style decision, not a video measurement",
+    "visual.plates.slate": "plate choice is a style decision",
+    "visual.plates.swap": "swap cadence needs a plate-identity classifier",
+    "visual.props.badge": "prop badge is asset-level",
+    "visual.props.heading": "prop heading is asset-level",
+    "visual.props.hero_pct": "prop size is asset-level",
+    "visual.props.readable_px": "prop size is asset-level, not measurable per video",
+    "visual.region.border": "border hairline width: linework_policy, native res",
+    "visual.region.hatch": "45-degree hatch stroke width: linework_policy, native res",
+    "visual.typography.boxed_text": "a negative grammar rule; judged on renders by qc_grammar",
+    "visual.typography.chip": "round-chip detector not part of the audit pass",
+    "visual.typography.leader": "curved leader geometry needs native resolution",
+    "visual.typography.native_crop": "render-side gate (qc_grammar.check_native_crop)",
+    "visual.typography.stroke_px": "needs a native-resolution stroke measurement",
+    "motion.appear_fade": "fade length is under the 2 fps sampling floor",
+    "motion.asset_speed": "needs asset tracking (optical flow residual)",
+    "motion.easing": "needs an onset-curve fit between cuts; presets carry the GGT value",
+    "motion.ident_hold": "needs event-aligned caption timing",
+    "motion.ident_zoom": "needs event-aligned caption timing",
+    "motion.overlay_stride": "overlay stacking needs per-overlay identity",
+    "motion.settle_tau": "settle needs sub-cut camera trace at full fps",
+    "audio.caption_emphasis": "render-side gate",
+    "audio.cue_offset": "needs separated stems",
+    "audio.narration_pace": "needs a transcript (WPM) — GGT corpus supplies the value",
+    "narrative.ending": "ending shape needs a last-3-s classifier",
+    "narrative.title_grammar": "channel-level metadata grammar (catalog, not pixels)",
+    "continuity.edge_smear": "render-side gate (edge smear at cut boundary)",
+    "continuity.plate_seam_luma": "render-side gate (plate seam luma)",
+    "continuity.subtitle_overlap": "render-side gate (caption crossfade)"
+   }
+  },
+  {
+   "id": "YYW8gmXmQyE",
+   "measured_on": "2026-12-01 14:00:47 KST",
+   "mp4": "/workspace/flipcut-grammar-bot/flipcut/timelapse/ggt_learning/bot_learning_out/mp4/YYW8gmXmQyE.mp4",
+   "duration_s": 60.02,
+   "sample_fps": 2.0,
+   "n_shots": 8,
+   "transitions": {
+    "hold_or_glide": 3,
+    "cut": 3,
+    "dissolve": 1
+   },
+   "region_freq": {
+    "red_fill": 0.133,
+    "green_fill": 0.483,
+    "crimson_fill": 0.158,
+    "yellow_ring": 0.325,
+    "mute_outside": 0.05,
+    "arrows": 0.017,
+    "fire": 0.417,
+    "neon": 0.425
+   },
+   "audio": {
+    "ok": true,
+    "silence_frac": 0.26,
+    "speech_frac": 0.242,
+    "music_frac": 0.449,
+    "sfx_events_per_10s": 19.5,
+    "pause_s_p50": 0.1,
+    "pause_s_p90": 0.376
+   },
+   "typography": {
+    "caption_px_p50": 21.0,
+    "caption_pct_h_p50": 1.09,
+    "place_name_px_p50": 24.0,
+    "place_name_pct_h_p50": 1.25,
+    "accent_hex": null,
+    "accent_frames": 0,
+    "max_labels_on_screen": 380,
+    "n_caption_frames": 120,
+    "note": "sizes measured at audit width and scaled to 1080; stroke width / leader geometry need a native-resolution crop, they are not in this block"
+   },
+   "narrative": {
+    "first_move_s": 3.5,
+    "first_cut_s": 19.5,
+    "bursts_3s": 0,
+    "shot_s_p10": 0.5,
+    "shot_s_p50": 1.75,
+    "shot_s_p90": 23.25,
+    "n_shots": 8,
+    "shots_per_10s": 1.33,
+    "duration_s": 60.02
+   },
+   "continuity": {
+    "shot_min_s": 0.5,
+    "n_cuts": 7,
+    "cut_sfx_align_frac": 0.0,
+    "n_sfx_for_alignment": 40,
+    "zoom_through_max_s": null,
+    "n_zoom_through": 0,
+    "transition_kinds": [
+     "cut",
+     "dissolve",
+     "hold_or_glide"
+    ],
+    "note": "edge smear, subtitle overlap and plate-seam luma are render-side gates (qc_grammar / qc_checklist), not readable from the reference at 2 fps"
+   },
+   "safe_zone": {
+    "header_ink_p50": 0.09638,
+    "header_ink_p90": 0.17286,
+    "caption_band_ink_p50": 0.07193,
+    "bottom_ui_ink_p50": 0.07197,
+    "left_margin_ink_p50": 0.05452,
+    "right_margin_ink_p50": 0.07469,
+    "right_rail_ink_p50": 0.08954,
+    "rail_frames_with_ink": 1.0,
+    "caption_band_frames": 1.0
+   },
+   "palette": {
+    "ocean_hex": "#134456",
+    "land_hex": "#4E5132",
+    "ocean_hsv_median": [
+     194.0,
+     0.729,
+     0.39
+    ],
+    "land_hsv_median": [
+     68.0,
+     0.414,
+     0.337
+    ],
+    "ocean_frac_p50": 0.4123,
+    "land_frac_p50": 0.2638,
+    "sat_hi_frac_p50": 0.0546,
+    "vignette_p50": 0.708,
+    "focus_dim_p50": 35.23,
+    "note": "audit-resolution proxy from the six-domain pass; the grammar keeps the 57-video preset values, this row is per-video evidence only"
+   },
+   "six_domain": {
+    "visual": {
+     "n_measured": 22,
+     "values": {
+      "visual.palette.focus_dim": 35.23,
+      "visual.palette.grade_temp": 13.99,
+      "visual.palette.hsv_band": [
+       194.0,
+       0.729,
+       0.39
+      ],
+      "visual.palette.land_hex": "#4E5132",
+      "visual.palette.land_hsv": [
+       68.0,
+       0.414,
+       0.337
+      ],
+      "visual.palette.neon_p90": 0.07005,
+      "visual.palette.ocean_hex": "#134456",
+      "visual.palette.ocean_hsv": [
+       194.0,
+       0.729,
+       0.39
+      ],
+      "visual.palette.samples": 0.4123,
+      "visual.palette.saturation_scale": 0.0546,
+      "visual.palette.vignette": 0.708,
+      "visual.region.appear_s": 1.0,
+      "visual.region.chokepoint_ring": 0.325,
+      "visual.region.fill_share": 0.133,
+      "visual.region.glow_rim": 0.325,
+      "visual.region.glow_share": 0.325,
+      "visual.region.mute_share": 0.05,
+      "visual.typography.caption": 1.09,
+      "visual.typography.measured_px": 24.0,
+      "visual.typography.min_dwell_s": 0.5,
+      "visual.typography.number_cap": 1.25,
+      "visual.typography.place_name": 1.25
+     }
+    },
+    "motion": {
+     "n_measured": 1,
+     "values": {
+      "motion.hold": 0.731
+     }
+    },
+    "audio": {
+     "n_measured": 3,
+     "values": {
+      "audio.mix": 0.242,
+      "audio.pauses": 0.1,
+      "audio.sfx_density": 19.5
+     }
+    },
+    "narrative": {
+     "n_measured": 6,
+     "values": {
+      "narrative.density": 203.1,
+      "narrative.duration": 60.02,
+      "narrative.hook": 3.5,
+      "narrative.hook_rules": 0,
+      "narrative.shot_len": 1.75,
+      "narrative.transitions": {
+       "hold_or_glide": 3,
+       "cut": 3,
+       "dissolve": 1
+      }
+     }
+    },
+    "continuity": {
+     "n_measured": 3,
+     "values": {
+      "continuity.cut_sfx": 0.0,
+      "continuity.shot_min_s": 0.5,
+      "continuity.transition_kinds": [
+       "cut",
+       "dissolve",
+       "hold_or_glide"
+      ]
+     }
+    },
+    "safe_zone": {
+     "n_measured": 4,
+     "values": {
+      "safe_zone.bottom_ui_pct": 0.07197,
+      "safe_zone.right_rail_pct": 1.0,
+      "safe_zone.side_margin_px": 0.05452,
+      "safe_zone.top_pct": 0.17286
+     }
+    }
+   },
+   "not_per_video": {
+    "visual.plates.blueprint": "proposal preset, no reference sample",
+    "visual.plates.muted": "plate choice is a style decision",
+    "visual.plates.painterly": "plate choice is a style decision",
+    "visual.plates.parchment": "plate choice is a style decision",
+    "visual.plates.satellite": "plate choice is a style decision, not a video measurement",
+    "visual.plates.slate": "plate choice is a style decision",
+    "visual.plates.swap": "swap cadence needs a plate-identity classifier",
+    "visual.props.badge": "prop badge is asset-level",
+    "visual.props.heading": "prop heading is asset-level",
+    "visual.props.hero_pct": "prop size is asset-level",
+    "visual.props.readable_px": "prop size is asset-level, not measurable per video",
+    "visual.region.border": "border hairline width: linework_policy, native res",
+    "visual.region.hatch": "45-degree hatch stroke width: linework_policy, native res",
+    "visual.typography.boxed_text": "a negative grammar rule; judged on renders by qc_grammar",
+    "visual.typography.chip": "round-chip detector not part of the audit pass",
+    "visual.typography.leader": "curved leader geometry needs native resolution",
+    "visual.typography.native_crop": "render-side gate (qc_grammar.check_native_crop)",
+    "visual.typography.stroke_px": "needs a native-resolution stroke measurement",
+    "motion.appear_fade": "fade length is under the 2 fps sampling floor",
+    "motion.asset_speed": "needs asset tracking (optical flow residual)",
+    "motion.easing": "needs an onset-curve fit between cuts; presets carry the GGT value",
+    "motion.ident_hold": "needs event-aligned caption timing",
+    "motion.ident_zoom": "needs event-aligned caption timing",
+    "motion.overlay_stride": "overlay stacking needs per-overlay identity",
+    "motion.settle_tau": "settle needs sub-cut camera trace at full fps",
+    "audio.caption_emphasis": "render-side gate",
+    "audio.cue_offset": "needs separated stems",
+    "audio.narration_pace": "needs a transcript (WPM) — GGT corpus supplies the value",
+    "narrative.ending": "ending shape needs a last-3-s classifier",
+    "narrative.title_grammar": "channel-level metadata grammar (catalog, not pixels)",
+    "continuity.edge_smear": "render-side gate (edge smear at cut boundary)",
+    "continuity.plate_seam_luma": "render-side gate (plate seam luma)",
+    "continuity.subtitle_overlap": "render-side gate (caption crossfade)"
+   }
+  },
+  {
+   "id": "_NwUL3-o-I8",
+   "measured_on": "2026-12-01 14:00:50 KST",
+   "mp4": "/workspace/flipcut-grammar-bot/flipcut/timelapse/ggt_learning/bot_learning_out/mp4/_NwUL3-o-I8.mp4",
+   "duration_s": 47.7,
+   "sample_fps": 2.0,
+   "n_shots": 17,
+   "transitions": {
+    "flash": 2,
+    "hold_or_glide": 5,
+    "cut": 4,
+    "whip_pan": 5
+   },
+   "region_freq": {
+    "red_fill": 0.263,
+    "green_fill": 0.116,
+    "crimson_fill": 0.305,
+    "yellow_ring": 0.547,
+    "mute_outside": 0.021,
+    "arrows": 0.021,
+    "fire": 0.716,
+    "neon": 0.821
+   },
+   "audio": {
+    "ok": true,
+    "silence_frac": 0.311,
+    "speech_frac": 0.238,
+    "music_frac": 0.405,
+    "sfx_events_per_10s": 19.08,
+    "pause_s_p50": 0.08,
+    "pause_s_p90": 0.224
+   },
+   "typography": {
+    "caption_px_p50": 21.0,
+    "caption_pct_h_p50": 1.09,
+    "place_name_px_p50": 24.0,
+    "place_name_pct_h_p50": 1.25,
+    "accent_hex": null,
+    "accent_frames": 0,
+    "max_labels_on_screen": 409,
+    "n_caption_frames": 95,
+    "note": "sizes measured at audit width and scaled to 1080; stroke width / leader geometry need a native-resolution crop, they are not in this block"
+   },
+   "narrative": {
+    "first_move_s": 1.0,
+    "first_cut_s": 0.5,
+    "bursts_3s": 5,
+    "shot_s_p10": 0.5,
+    "shot_s_p50": 0.5,
+    "shot_s_p90": 8.2,
+    "n_shots": 17,
+    "shots_per_10s": 3.56,
+    "duration_s": 47.7
+   },
+   "continuity": {
+    "shot_min_s": 0.5,
+    "n_cuts": 16,
+    "cut_sfx_align_frac": 0.312,
+    "n_sfx_for_alignment": 40,
+    "zoom_through_max_s": null,
+    "n_zoom_through": 0,
+    "transition_kinds": [
+     "cut",
+     "flash",
+     "hold_or_glide",
+     "whip_pan"
+    ],
+    "note": "edge smear, subtitle overlap and plate-seam luma are render-side gates (qc_grammar / qc_checklist), not readable from the reference at 2 fps"
+   },
+   "safe_zone": {
+    "header_ink_p50": 0.09048,
+    "header_ink_p90": 0.21674,
+    "caption_band_ink_p50": 0.04968,
+    "bottom_ui_ink_p50": 0.04936,
+    "left_margin_ink_p50": 0.06493,
+    "right_margin_ink_p50": 0.07457,
+    "right_rail_ink_p50": 0.08791,
+    "rail_frames_with_ink": 1.0,
+    "caption_band_frames": 1.0
+   },
+   "palette": {
+    "ocean_hex": "#07212E",
+    "land_hex": "#60663E",
+    "ocean_hsv_median": [
+     201.0,
+     0.827,
+     0.237
+    ],
+    "land_hsv_median": [
+     74.0,
+     0.412,
+     0.396
+    ],
+    "ocean_frac_p50": 0.4823,
+    "land_frac_p50": 0.0056,
+    "sat_hi_frac_p50": 0.136,
+    "vignette_p50": 0.979,
+    "focus_dim_p50": 2.89,
+    "note": "audit-resolution proxy from the six-domain pass; the grammar keeps the 57-video preset values, this row is per-video evidence only"
+   },
+   "six_domain": {
+    "visual": {
+     "n_measured": 22,
+     "values": {
+      "visual.palette.focus_dim": 2.89,
+      "visual.palette.grade_temp": -11.11,
+      "visual.palette.hsv_band": [
+       201.0,
+       0.827,
+       0.237
+      ],
+      "visual.palette.land_hex": "#60663E",
+      "visual.palette.land_hsv": [
+       74.0,
+       0.412,
+       0.396
+      ],
+      "visual.palette.neon_p90": 0.08221,
+      "visual.palette.ocean_hex": "#07212E",
+      "visual.palette.ocean_hsv": [
+       201.0,
+       0.827,
+       0.237
+      ],
+      "visual.palette.samples": 0.4823,
+      "visual.palette.saturation_scale": 0.136,
+      "visual.palette.vignette": 0.979,
+      "visual.region.appear_s": 1.0,
+      "visual.region.chokepoint_ring": 0.547,
+      "visual.region.fill_share": 0.263,
+      "visual.region.glow_rim": 0.547,
+      "visual.region.glow_share": 0.547,
+      "visual.region.mute_share": 0.021,
+      "visual.typography.caption": 1.09,
+      "visual.typography.measured_px": 24.0,
+      "visual.typography.min_dwell_s": 0.5,
+      "visual.typography.number_cap": 1.25,
+      "visual.typography.place_name": 1.25
+     }
+    },
+    "motion": {
+     "n_measured": 1,
+     "values": {
+      "motion.hold": 0.617
+     }
+    },
+    "audio": {
+     "n_measured": 3,
+     "values": {
+      "audio.mix": 0.238,
+      "audio.pauses": 0.08,
+      "audio.sfx_density": 19.08
+     }
+    },
+    "narrative": {
+     "n_measured": 6,
+     "values": {
+      "narrative.density": 233.2,
+      "narrative.duration": 47.7,
+      "narrative.hook": 1.0,
+      "narrative.hook_rules": 5,
+      "narrative.shot_len": 0.5,
+      "narrative.transitions": {
+       "flash": 2,
+       "hold_or_glide": 5,
+       "cut": 4,
+       "whip_pan": 5
+      }
+     }
+    },
+    "continuity": {
+     "n_measured": 3,
+     "values": {
+      "continuity.cut_sfx": 0.312,
+      "continuity.shot_min_s": 0.5,
+      "continuity.transition_kinds": [
+       "cut",
+       "flash",
+       "hold_or_glide",
+       "whip_pan"
+      ]
+     }
+    },
+    "safe_zone": {
+     "n_measured": 4,
+     "values": {
+      "safe_zone.bottom_ui_pct": 0.04936,
+      "safe_zone.right_rail_pct": 1.0,
+      "safe_zone.side_margin_px": 0.06493,
+      "safe_zone.top_pct": 0.21674
+     }
+    }
+   },
+   "not_per_video": {
+    "visual.plates.blueprint": "proposal preset, no reference sample",
+    "visual.plates.muted": "plate choice is a style decision",
+    "visual.plates.painterly": "plate choice is a style decision",
+    "visual.plates.parchment": "plate choice is a style decision",
+    "visual.plates.satellite": "plate choice is a style decision, not a video measurement",
+    "visual.plates.slate": "plate choice is a style decision",
+    "visual.plates.swap": "swap cadence needs a plate-identity classifier",
+    "visual.props.badge": "prop badge is asset-level",
+    "visual.props.heading": "prop heading is asset-level",
+    "visual.props.hero_pct": "prop size is asset-level",
+    "visual.props.readable_px": "prop size is asset-level, not measurable per video",
+    "visual.region.border": "border hairline width: linework_policy, native res",
+    "visual.region.hatch": "45-degree hatch stroke width: linework_policy, native res",
+    "visual.typography.boxed_text": "a negative grammar rule; judged on renders by qc_grammar",
+    "visual.typography.chip": "round-chip detector not part of the audit pass",
+    "visual.typography.leader": "curved leader geometry needs native resolution",
+    "visual.typography.native_crop": "render-side gate (qc_grammar.check_native_crop)",
+    "visual.typography.stroke_px": "needs a native-resolution stroke measurement",
+    "motion.appear_fade": "fade length is under the 2 fps sampling floor",
+    "motion.asset_speed": "needs asset tracking (optical flow residual)",
+    "motion.easing": "needs an onset-curve fit between cuts; presets carry the GGT value",
+    "motion.ident_hold": "needs event-aligned caption timing",
+    "motion.ident_zoom": "needs event-aligned caption timing",
+    "motion.overlay_stride": "overlay stacking needs per-overlay identity",
+    "motion.settle_tau": "settle needs sub-cut camera trace at full fps",
+    "audio.caption_emphasis": "render-side gate",
+    "audio.cue_offset": "needs separated stems",
+    "audio.narration_pace": "needs a transcript (WPM) — GGT corpus supplies the value",
+    "narrative.ending": "ending shape needs a last-3-s classifier",
+    "narrative.title_grammar": "channel-level metadata grammar (catalog, not pixels)",
+    "continuity.edge_smear": "render-side gate (edge smear at cut boundary)",
+    "continuity.plate_seam_luma": "render-side gate (plate seam luma)",
+    "continuity.subtitle_overlap": "render-side gate (caption crossfade)"
+   }
+  },
+  {
+   "id": "dVH_1ke1D1g",
+   "measured_on": "2026-12-01 14:01:02 KST",
+   "mp4": "/workspace/flipcut-grammar-bot/flipcut/timelapse/ggt_learning/bot_learning_out/mp4/dVH_1ke1D1g.mp4",
+   "duration_s": 47.46,
+   "sample_fps": 2.0,
+   "n_shots": 8,
+   "transitions": {
+    "whip_pan": 4,
+    "hold_or_glide": 1,
+    "cut": 2
+   },
+   "region_freq": {
+    "red_fill": 0.011,
+    "green_fill": 0.211,
+    "crimson_fill": 0.337,
+    "yellow_ring": 0.484,
+    "mute_outside": 0.189,
+    "arrows": 0.011,
+    "fire": 0.421,
+    "neon": 0.358
+   },
+   "audio": {
+    "ok": true,
+    "silence_frac": 0.339,
+    "speech_frac": 0.421,
+    "music_frac": 0.221,
+    "sfx_events_per_10s": 8.01,
+    "pause_s_p50": 0.1,
+    "pause_s_p90": 0.182
+   },
+   "typography": {
+    "caption_px_p50": 24.0,
+    "caption_pct_h_p50": 1.25,
+    "place_name_px_p50": 24.0,
+    "place_name_pct_h_p50": 1.25,
+    "accent_hex": "#232323",
+    "accent_frames": 1,
+    "max_labels_on_screen": 417,
+    "n_caption_frames": 94,
+    "note": "sizes measured at audit width and scaled to 1080; stroke width / leader geometry need a native-resolution crop, they are not in this block"
+   },
+   "narrative": {
+    "first_move_s": 3.0,
+    "first_cut_s": 17.0,
+    "bursts_3s": 0,
+    "shot_s_p10": 0.5,
+    "shot_s_p50": 3.25,
+    "shot_s_p90": 15.95,
+    "n_shots": 8,
+    "shots_per_10s": 1.69,
+    "duration_s": 47.46
+   },
+   "continuity": {
+    "shot_min_s": 0.5,
+    "n_cuts": 7,
+    "cut_sfx_align_frac": 0.429,
+    "n_sfx_for_alignment": 38,
+    "zoom_through_max_s": null,
+    "n_zoom_through": 0,
+    "transition_kinds": [
+     "cut",
+     "hold_or_glide",
+     "whip_pan"
+    ],
+    "note": "edge smear, subtitle overlap and plate-seam luma are render-side gates (qc_grammar / qc_checklist), not readable from the reference at 2 fps"
+   },
+   "safe_zone": {
+    "header_ink_p50": 0.13783,
+    "header_ink_p90": 0.18825,
+    "caption_band_ink_p50": 0.0361,
+    "bottom_ui_ink_p50": 0.03584,
+    "left_margin_ink_p50": 0.07778,
+    "right_margin_ink_p50": 0.03533,
+    "right_rail_ink_p50": 0.05608,
+    "rail_frames_with_ink": 1.0,
+    "caption_band_frames": 0.989
+   },
+   "palette": {
+    "ocean_hex": "#031926",
+    "land_hex": "#33462E",
+    "ocean_hsv_median": [
+     198.0,
+     0.757,
+     0.18
+    ],
+    "land_hsv_median": [
+     97.0,
+     0.367,
+     0.335
+    ],
+    "ocean_frac_p50": 0.3459,
+    "land_frac_p50": 0.1462,
+    "sat_hi_frac_p50": 0.0685,
+    "vignette_p50": 0.702,
+    "focus_dim_p50": 34.87,
+    "note": "audit-resolution proxy from the six-domain pass; the grammar keeps the 57-video preset values, this row is per-video evidence only"
+   },
+   "six_domain": {
+    "visual": {
+     "n_measured": 23,
+     "values": {
+      "visual.palette.focus_dim": 34.87,
+      "visual.palette.grade_temp": -19.2,
+      "visual.palette.hsv_band": [
+       198.0,
+       0.757,
+       0.18
+      ],
+      "visual.palette.land_hex": "#33462E",
+      "visual.palette.land_hsv": [
+       97.0,
+       0.367,
+       0.335
+      ],
+      "visual.palette.neon_p90": 0.01572,
+      "visual.palette.ocean_hex": "#031926",
+      "visual.palette.ocean_hsv": [
+       198.0,
+       0.757,
+       0.18
+      ],
+      "visual.palette.samples": 0.3459,
+      "visual.palette.saturation_scale": 0.0685,
+      "visual.palette.vignette": 0.702,
+      "visual.region.appear_s": 1.0,
+      "visual.region.chokepoint_ring": 0.484,
+      "visual.region.fill_share": 0.011,
+      "visual.region.glow_rim": 0.484,
+      "visual.region.glow_share": 0.484,
+      "visual.region.mute_share": 0.189,
+      "visual.typography.accent_hex": "#232323",
+      "visual.typography.caption": 1.25,
+      "visual.typography.measured_px": 24.0,
+      "visual.typography.min_dwell_s": 0.5,
+      "visual.typography.number_cap": 1.25,
+      "visual.typography.place_name": 1.25
+     }
+    },
+    "motion": {
+     "n_measured": 1,
+     "values": {
+      "motion.hold": 0.617
+     }
+    },
+    "audio": {
+     "n_measured": 3,
+     "values": {
+      "audio.mix": 0.421,
+      "audio.pauses": 0.1,
+      "audio.sfx_density": 8.01
+     }
+    },
+    "narrative": {
+     "n_measured": 6,
+     "values": {
+      "narrative.density": 291.6,
+      "narrative.duration": 47.46,
+      "narrative.hook": 3.0,
+      "narrative.hook_rules": 0,
+      "narrative.shot_len": 3.25,
+      "narrative.transitions": {
+       "whip_pan": 4,
+       "hold_or_glide": 1,
+       "cut": 2
+      }
+     }
+    },
+    "continuity": {
+     "n_measured": 3,
+     "values": {
+      "continuity.cut_sfx": 0.429,
+      "continuity.shot_min_s": 0.5,
+      "continuity.transition_kinds": [
+       "cut",
+       "hold_or_glide",
+       "whip_pan"
+      ]
+     }
+    },
+    "safe_zone": {
+     "n_measured": 4,
+     "values": {
+      "safe_zone.bottom_ui_pct": 0.03584,
+      "safe_zone.right_rail_pct": 1.0,
+      "safe_zone.side_margin_px": 0.07778,
+      "safe_zone.top_pct": 0.18825
+     }
+    }
+   },
+   "not_per_video": {
+    "visual.plates.blueprint": "proposal preset, no reference sample",
+    "visual.plates.muted": "plate choice is a style decision",
+    "visual.plates.painterly": "plate choice is a style decision",
+    "visual.plates.parchment": "plate choice is a style decision",
+    "visual.plates.satellite": "plate choice is a style decision, not a video measurement",
+    "visual.plates.slate": "plate choice is a style decision",
+    "visual.plates.swap": "swap cadence needs a plate-identity classifier",
+    "visual.props.badge": "prop badge is asset-level",
+    "visual.props.heading": "prop heading is asset-level",
+    "visual.props.hero_pct": "prop size is asset-level",
+    "visual.props.readable_px": "prop size is asset-level, not measurable per video",
+    "visual.region.border": "border hairline width: linework_policy, native res",
+    "visual.region.hatch": "45-degree hatch stroke width: linework_policy, native res",
+    "visual.typography.boxed_text": "a negative grammar rule; judged on renders by qc_grammar",
+    "visual.typography.chip": "round-chip detector not part of the audit pass",
+    "visual.typography.leader": "curved leader geometry needs native resolution",
+    "visual.typography.native_crop": "render-side gate (qc_grammar.check_native_crop)",
+    "visual.typography.stroke_px": "needs a native-resolution stroke measurement",
+    "motion.appear_fade": "fade length is under the 2 fps sampling floor",
+    "motion.asset_speed": "needs asset tracking (optical flow residual)",
+    "motion.easing": "needs an onset-curve fit between cuts; presets carry the GGT value",
+    "motion.ident_hold": "needs event-aligned caption timing",
+    "motion.ident_zoom": "needs event-aligned caption timing",
+    "motion.overlay_stride": "overlay stacking needs per-overlay identity",
+    "motion.settle_tau": "settle needs sub-cut camera trace at full fps",
+    "audio.caption_emphasis": "render-side gate",
+    "audio.cue_offset": "needs separated stems",
+    "audio.narration_pace": "needs a transcript (WPM) — GGT corpus supplies the value",
+    "narrative.ending": "ending shape needs a last-3-s classifier",
+    "narrative.title_grammar": "channel-level metadata grammar (catalog, not pixels)",
+    "continuity.edge_smear": "render-side gate (edge smear at cut boundary)",
+    "continuity.plate_seam_luma": "render-side gate (plate seam luma)",
+    "continuity.subtitle_overlap": "render-side gate (caption crossfade)"
+   }
+  },
+  {
+   "id": "mzgh3y1UpKE",
+   "measured_on": "2026-12-01 14:00:58 KST",
+   "mp4": "/workspace/flipcut-grammar-bot/flipcut/timelapse/ggt_learning/bot_learning_out/mp4/mzgh3y1UpKE.mp4",
+   "duration_s": 55.86,
+   "sample_fps": 2.0,
+   "n_shots": 17,
+   "transitions": {
+    "hold_or_glide": 5,
+    "whip_pan": 5,
+    "cut": 5,
+    "flash": 1
+   },
+   "region_freq": {
+    "red_fill": 0.643,
+    "green_fill": 0.518,
+    "crimson_fill": 0.643,
+    "yellow_ring": 0.598,
+    "mute_outside": 0.152,
+    "arrows": 0.018,
+    "fire": 0.732,
+    "neon": 0.821
+   },
+   "audio": {
+    "ok": true,
+    "silence_frac": 0.24,
+    "speech_frac": 0.224,
+    "music_frac": 0.482,
+    "sfx_events_per_10s": 17.72,
+    "pause_s_p50": 0.12,
+    "pause_s_p90": 0.588
+   },
+   "typography": {
+    "caption_px_p50": 21.0,
+    "caption_pct_h_p50": 1.09,
+    "place_name_px_p50": 24.0,
+    "place_name_pct_h_p50": 1.25,
+    "accent_hex": null,
+    "accent_frames": 0,
+    "max_labels_on_screen": 379,
+    "n_caption_frames": 112,
+    "note": "sizes measured at audit width and scaled to 1080; stroke width / leader geometry need a native-resolution crop, they are not in this block"
+   },
+   "narrative": {
+    "first_move_s": 5.0,
+    "first_cut_s": 2.0,
+    "bursts_3s": 1,
+    "shot_s_p10": 0.5,
+    "shot_s_p50": 1.5,
+    "shot_s_p90": 10.9,
+    "n_shots": 17,
+    "shots_per_10s": 3.04,
+    "duration_s": 55.86
+   },
+   "continuity": {
+    "shot_min_s": 0.5,
+    "n_cuts": 16,
+    "cut_sfx_align_frac": 0.25,
+    "n_sfx_for_alignment": 40,
+    "zoom_through_max_s": null,
+    "n_zoom_through": 0,
+    "transition_kinds": [
+     "cut",
+     "flash",
+     "hold_or_glide",
+     "whip_pan"
+    ],
+    "note": "edge smear, subtitle overlap and plate-seam luma are render-side gates (qc_grammar / qc_checklist), not readable from the reference at 2 fps"
+   },
+   "safe_zone": {
+    "header_ink_p50": 0.06934,
+    "header_ink_p90": 0.12863,
+    "caption_band_ink_p50": 0.10983,
+    "bottom_ui_ink_p50": 0.11183,
+    "left_margin_ink_p50": 0.07435,
+    "right_margin_ink_p50": 0.09137,
+    "right_rail_ink_p50": 0.10137,
+    "rail_frames_with_ink": 1.0,
+    "caption_band_frames": 1.0
+   },
+   "palette": {
+    "ocean_hex": "#2B717F",
+    "land_hex": "#5D633B",
+    "ocean_hsv_median": [
+     192.0,
+     0.694,
+     0.445
+    ],
+    "land_hsv_median": [
+     74.0,
+     0.42,
+     0.361
+    ],
+    "ocean_frac_p50": 0.33,
+    "land_frac_p50": 0.1015,
+    "sat_hi_frac_p50": 0.21,
+    "vignette_p50": 0.852,
+    "focus_dim_p50": 15.32,
+    "note": "audit-resolution proxy from the six-domain pass; the grammar keeps the 57-video preset values, this row is per-video evidence only"
+   },
+   "six_domain": {
+    "visual": {
+     "n_measured": 22,
+     "values": {
+      "visual.palette.focus_dim": 15.32,
+      "visual.palette.grade_temp": -5.32,
+      "visual.palette.hsv_band": [
+       192.0,
+       0.694,
+       0.445
+      ],
+      "visual.palette.land_hex": "#5D633B",
+      "visual.palette.land_hsv": [
+       74.0,
+       0.42,
+       0.361
+      ],
+      "visual.palette.neon_p90": 0.18643,
+      "visual.palette.ocean_hex": "#2B717F",
+      "visual.palette.ocean_hsv": [
+       192.0,
+       0.694,
+       0.445
+      ],
+      "visual.palette.samples": 0.33,
+      "visual.palette.saturation_scale": 0.21,
+      "visual.palette.vignette": 0.852,
+      "visual.region.appear_s": 2.5,
+      "visual.region.chokepoint_ring": 0.598,
+      "visual.region.fill_share": 0.643,
+      "visual.region.glow_rim": 0.598,
+      "visual.region.glow_share": 0.598,
+      "visual.region.mute_share": 0.152,
+      "visual.typography.caption": 1.09,
+      "visual.typography.measured_px": 24.0,
+      "visual.typography.min_dwell_s": 0.5,
+      "visual.typography.number_cap": 1.25,
+      "visual.typography.place_name": 1.25
+     }
+    },
+    "motion": {
+     "n_measured": 1,
+     "values": {
+      "motion.hold": 0.514
+     }
+    },
+    "audio": {
+     "n_measured": 3,
+     "values": {
+      "audio.mix": 0.224,
+      "audio.pauses": 0.12,
+      "audio.sfx_density": 17.72
+     }
+    },
+    "narrative": {
+     "n_measured": 6,
+     "values": {
+      "narrative.density": 200.9,
+      "narrative.duration": 55.86,
+      "narrative.hook": 5.0,
+      "narrative.hook_rules": 1,
+      "narrative.shot_len": 1.5,
+      "narrative.transitions": {
+       "hold_or_glide": 5,
+       "whip_pan": 5,
+       "cut": 5,
+       "flash": 1
+      }
+     }
+    },
+    "continuity": {
+     "n_measured": 3,
+     "values": {
+      "continuity.cut_sfx": 0.25,
+      "continuity.shot_min_s": 0.5,
+      "continuity.transition_kinds": [
+       "cut",
+       "flash",
+       "hold_or_glide",
+       "whip_pan"
+      ]
+     }
+    },
+    "safe_zone": {
+     "n_measured": 4,
+     "values": {
+      "safe_zone.bottom_ui_pct": 0.11183,
+      "safe_zone.right_rail_pct": 1.0,
+      "safe_zone.side_margin_px": 0.07435,
+      "safe_zone.top_pct": 0.12863
+     }
+    }
+   },
+   "not_per_video": {
+    "visual.plates.blueprint": "proposal preset, no reference sample",
+    "visual.plates.muted": "plate choice is a style decision",
+    "visual.plates.painterly": "plate choice is a style decision",
+    "visual.plates.parchment": "plate choice is a style decision",
+    "visual.plates.satellite": "plate choice is a style decision, not a video measurement",
+    "visual.plates.slate": "plate choice is a style decision",
+    "visual.plates.swap": "swap cadence needs a plate-identity classifier",
+    "visual.props.badge": "prop badge is asset-level",
+    "visual.props.heading": "prop heading is asset-level",
+    "visual.props.hero_pct": "prop size is asset-level",
+    "visual.props.readable_px": "prop size is asset-level, not measurable per video",
+    "visual.region.border": "border hairline width: linework_policy, native res",
+    "visual.region.hatch": "45-degree hatch stroke width: linework_policy, native res",
+    "visual.typography.boxed_text": "a negative grammar rule; judged on renders by qc_grammar",
+    "visual.typography.chip": "round-chip detector not part of the audit pass",
+    "visual.typography.leader": "curved leader geometry needs native resolution",
+    "visual.typography.native_crop": "render-side gate (qc_grammar.check_native_crop)",
+    "visual.typography.stroke_px": "needs a native-resolution stroke measurement",
+    "motion.appear_fade": "fade length is under the 2 fps sampling floor",
+    "motion.asset_speed": "needs asset tracking (optical flow residual)",
+    "motion.easing": "needs an onset-curve fit between cuts; presets carry the GGT value",
+    "motion.ident_hold": "needs event-aligned caption timing",
+    "motion.ident_zoom": "needs event-aligned caption timing",
+    "motion.overlay_stride": "overlay stacking needs per-overlay identity",
+    "motion.settle_tau": "settle needs sub-cut camera trace at full fps",
+    "audio.caption_emphasis": "render-side gate",
+    "audio.cue_offset": "needs separated stems",
+    "audio.narration_pace": "needs a transcript (WPM) — GGT corpus supplies the value",
+    "narrative.ending": "ending shape needs a last-3-s classifier",
+    "narrative.title_grammar": "channel-level metadata grammar (catalog, not pixels)",
+    "continuity.edge_smear": "render-side gate (edge smear at cut boundary)",
+    "continuity.plate_seam_luma": "render-side gate (plate seam luma)",
+    "continuity.subtitle_overlap": "render-side gate (caption crossfade)"
+   }
+  }
+ ]
+}

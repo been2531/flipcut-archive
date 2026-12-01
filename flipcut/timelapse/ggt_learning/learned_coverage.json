@@ -1,226 +1,501 @@
 {
-  "schema": "flipcut.learned_coverage/1.0",
-  "n_ggt_audited": 57,
-  "n_cog_audited": 4,
-  "transitions": {
-    "ggt_local": {
-      "cut": 399,
-      "whip_pan": 385,
-      "hold_or_glide": 272,
-      "flash": 109,
-      "dissolve": 73
+ "schema": "flipcut.learned_coverage/1.0",
+ "n_ggt_audited": 57,
+ "n_cog_audited": 10,
+ "transitions": {
+  "ggt_local": {
+   "cut": 399,
+   "whip_pan": 385,
+   "hold_or_glide": 272,
+   "flash": 109,
+   "dissolve": 73
+  },
+  "coggnize": {
+   "whip_pan": 25,
+   "flash": 19,
+   "hold_or_glide": 32,
+   "cut": 47,
+   "dissolve": 1
+  },
+  "ggt_scene_seg56": {
+   "zoom_through": 574,
+   "cut": 418,
+   "dissolve": 30,
+   "whip_pan": 13
+  },
+  "notes": "Authoritative GGT census is scene_seg56 (720p, higher temporal density): zoom_through 574, cut 418, dissolve 30, whip_pan 13. The 2 fps / 360px audit classifier over-calls whip_pan (typography and short pans); do not use it as the transition prior. Coggnize (visual): harder cuts and longer colour-fill holds, plus occasional whip-like moves (sBb t≈12, t≈16)."
+ },
+ "region": {
+  "red_fill_video_share_ggt": 0.386,
+  "red_fill_video_share_cog": 0.8,
+  "mute_outside_video_share_ggt": 0.649,
+  "yellow_ring_video_share_ggt": 0.754,
+  "fill_appear_s_p50": 1.0,
+  "fill_appear_s_p90": 5.1,
+  "exemplars": {
+   "red_fill": [
+    {
+     "id": "-VWk5IDn3CA",
+     "t": 64.5,
+     "path": "/workspace/ggt_learning_test_output/coverage_audit/exemplars/-VWk5IDn3CA/-VWk5IDn3CA_red_fill_t064.50.jpg",
+     "channel": "ggt"
     },
-    "coggnize": {
-      "whip_pan": 9,
-      "flash": 4,
-      "hold_or_glide": 12,
-      "cut": 20
+    {
+     "id": "-VWk5IDn3CA",
+     "t": 64.0,
+     "path": "/workspace/ggt_learning_test_output/coverage_audit/exemplars/-VWk5IDn3CA/-VWk5IDn3CA_red_fill_t064.00.jpg",
+     "channel": "ggt"
     },
-    "ggt_scene_seg56": {
-      "zoom_through": 574,
-      "cut": 418,
-      "dissolve": 30,
-      "whip_pan": 13
+    {
+     "id": "2JFg1dLdufY",
+     "t": 49.0,
+     "path": "/workspace/ggt_learning_test_output/coverage_audit/exemplars/2JFg1dLdufY/2JFg1dLdufY_red_fill_t049.00.jpg",
+     "channel": "ggt"
+    }
+   ],
+   "green_fill": [
+    {
+     "id": "-VWk5IDn3CA",
+     "t": 45.5,
+     "path": "/workspace/ggt_learning_test_output/coverage_audit/exemplars/-VWk5IDn3CA/-VWk5IDn3CA_green_fill_t045.50.jpg",
+     "channel": "ggt"
     },
-    "notes": "Authoritative GGT census is scene_seg56 (720p, higher temporal density): zoom_through 574, cut 418, dissolve 30, whip_pan 13. The 2 fps / 360px audit classifier over-calls whip_pan (typography and short pans); do not use it as the transition prior. Coggnize (visual): harder cuts and longer colour-fill holds, plus occasional whip-like moves (sBb t\u224812, t\u224816)."
-  },
-  "region": {
-    "red_fill_video_share_ggt": 0.386,
-    "red_fill_video_share_cog": 0.75,
-    "mute_outside_video_share_ggt": 0.649,
-    "yellow_ring_video_share_ggt": 0.754,
-    "fill_appear_s_p50": 1.0,
-    "fill_appear_s_p90": 5.1,
-    "exemplars": {
-      "red_fill": [
-        {
-          "id": "-VWk5IDn3CA",
-          "t": 64.5,
-          "path": "/workspace/ggt_learning_test_output/coverage_audit/exemplars/-VWk5IDn3CA/-VWk5IDn3CA_red_fill_t064.50.jpg",
-          "channel": "ggt"
-        },
-        {
-          "id": "-VWk5IDn3CA",
-          "t": 64.0,
-          "path": "/workspace/ggt_learning_test_output/coverage_audit/exemplars/-VWk5IDn3CA/-VWk5IDn3CA_red_fill_t064.00.jpg",
-          "channel": "ggt"
-        },
-        {
-          "id": "2JFg1dLdufY",
-          "t": 49.0,
-          "path": "/workspace/ggt_learning_test_output/coverage_audit/exemplars/2JFg1dLdufY/2JFg1dLdufY_red_fill_t049.00.jpg",
-          "channel": "ggt"
-        }
-      ],
-      "green_fill": [
-        {
-          "id": "-VWk5IDn3CA",
-          "t": 45.5,
-          "path": "/workspace/ggt_learning_test_output/coverage_audit/exemplars/-VWk5IDn3CA/-VWk5IDn3CA_green_fill_t045.50.jpg",
-          "channel": "ggt"
-        },
-        {
-          "id": "-VWk5IDn3CA",
-          "t": 68.0,
-          "path": "/workspace/ggt_learning_test_output/coverage_audit/exemplars/-VWk5IDn3CA/-VWk5IDn3CA_green_fill_t068.00.jpg",
-          "channel": "ggt"
-        },
-        {
-          "id": "1uNHTEsV5ww",
-          "t": 63.0,
-          "path": "/workspace/ggt_learning_test_output/coverage_audit/exemplars/1uNHTEsV5ww/1uNHTEsV5ww_green_fill_t063.00.jpg",
-          "channel": "ggt"
-        }
-      ],
-      "yellow_ring": [
-        {
-          "id": "-VWk5IDn3CA",
-          "t": 89.5,
-          "path": "/workspace/ggt_learning_test_output/coverage_audit/exemplars/-VWk5IDn3CA/-VWk5IDn3CA_yellow_ring_t089.50.jpg",
-          "channel": "ggt"
-        },
-        {
-          "id": "-VWk5IDn3CA",
-          "t": 90.0,
-          "path": "/workspace/ggt_learning_test_output/coverage_audit/exemplars/-VWk5IDn3CA/-VWk5IDn3CA_yellow_ring_t090.00.jpg",
-          "channel": "ggt"
-        },
-        {
-          "id": "1uNHTEsV5ww",
-          "t": 63.5,
-          "path": "/workspace/ggt_learning_test_output/coverage_audit/exemplars/1uNHTEsV5ww/1uNHTEsV5ww_yellow_ring_t063.50.jpg",
-          "channel": "ggt"
-        }
-      ],
-      "mute": [
-        {
-          "id": "-VWk5IDn3CA",
-          "t": 31.0,
-          "path": "/workspace/ggt_learning_test_output/coverage_audit/exemplars/-VWk5IDn3CA/-VWk5IDn3CA_mute_t031.00.jpg",
-          "channel": "ggt"
-        },
-        {
-          "id": "-VWk5IDn3CA",
-          "t": 84.5,
-          "path": "/workspace/ggt_learning_test_output/coverage_audit/exemplars/-VWk5IDn3CA/-VWk5IDn3CA_mute_t084.50.jpg",
-          "channel": "ggt"
-        },
-        {
-          "id": "1uNHTEsV5ww",
-          "t": 68.0,
-          "path": "/workspace/ggt_learning_test_output/coverage_audit/exemplars/1uNHTEsV5ww/1uNHTEsV5ww_mute_t068.00.jpg",
-          "channel": "ggt"
-        }
-      ]
+    {
+     "id": "-VWk5IDn3CA",
+     "t": 68.0,
+     "path": "/workspace/ggt_learning_test_output/coverage_audit/exemplars/-VWk5IDn3CA/-VWk5IDn3CA_green_fill_t068.00.jpg",
+     "channel": "ggt"
     },
-    "fill_appear_s_note": "Use 0.4-0.8s ease-in or a cut-synced appear (token region.appear_s=0.55). Raw appear_s p90 includes already-on fills and should not be used as a fade length."
+    {
+     "id": "1uNHTEsV5ww",
+     "t": 63.0,
+     "path": "/workspace/ggt_learning_test_output/coverage_audit/exemplars/1uNHTEsV5ww/1uNHTEsV5ww_green_fill_t063.00.jpg",
+     "channel": "ggt"
+    }
+   ],
+   "yellow_ring": [
+    {
+     "id": "-VWk5IDn3CA",
+     "t": 89.5,
+     "path": "/workspace/ggt_learning_test_output/coverage_audit/exemplars/-VWk5IDn3CA/-VWk5IDn3CA_yellow_ring_t089.50.jpg",
+     "channel": "ggt"
+    },
+    {
+     "id": "-VWk5IDn3CA",
+     "t": 90.0,
+     "path": "/workspace/ggt_learning_test_output/coverage_audit/exemplars/-VWk5IDn3CA/-VWk5IDn3CA_yellow_ring_t090.00.jpg",
+     "channel": "ggt"
+    },
+    {
+     "id": "1uNHTEsV5ww",
+     "t": 63.5,
+     "path": "/workspace/ggt_learning_test_output/coverage_audit/exemplars/1uNHTEsV5ww/1uNHTEsV5ww_yellow_ring_t063.50.jpg",
+     "channel": "ggt"
+    }
+   ],
+   "mute": [
+    {
+     "id": "-VWk5IDn3CA",
+     "t": 31.0,
+     "path": "/workspace/ggt_learning_test_output/coverage_audit/exemplars/-VWk5IDn3CA/-VWk5IDn3CA_mute_t031.00.jpg",
+     "channel": "ggt"
+    },
+    {
+     "id": "-VWk5IDn3CA",
+     "t": 84.5,
+     "path": "/workspace/ggt_learning_test_output/coverage_audit/exemplars/-VWk5IDn3CA/-VWk5IDn3CA_mute_t084.50.jpg",
+     "channel": "ggt"
+    },
+    {
+     "id": "1uNHTEsV5ww",
+     "t": 68.0,
+     "path": "/workspace/ggt_learning_test_output/coverage_audit/exemplars/1uNHTEsV5ww/1uNHTEsV5ww_mute_t068.00.jpg",
+     "channel": "ggt"
+    }
+   ]
   },
-  "typography_motion": {
-    "dwell_s_p50": 0.5,
-    "count_spike_video_share": 1.0,
-    "notes": "GGT label counts usually hold ~1-2s; sudden count spikes are cuts, not eased in-shot morphs. Appear/exit is typically a hard cut or a short fade under 0.3s, not a slide."
+  "fill_appear_s_note": "Use 0.4-0.8s ease-in or a cut-synced appear (token region.appear_s=0.55). Raw appear_s p90 includes already-on fills and should not be used as a fade length."
+ },
+ "typography_motion": {
+  "dwell_s_p50": 0.5,
+  "count_spike_video_share": 1.0,
+  "notes": "GGT label counts usually hold ~1-2s; sudden count spikes are cuts, not eased in-shot morphs. Appear/exit is typically a hard cut or a short fade under 0.3s, not a slide."
+ },
+ "audio": {
+  "silence_frac_p50": 0.289,
+  "speech_frac_p50": 0.426,
+  "music_frac_p50": 0.258,
+  "sfx_events_per_10s_p50": 10.77,
+  "sfx_events_per_10s_p90": 12.0
+ },
+ "color": {
+  "temp_br_p50": 8.49,
+  "neon_p90_median": 0.014
+ },
+ "fx": {
+  "flash_video_share": 0.82,
+  "fire_video_share": 0.951,
+  "exemplars_fire": [
+   {
+    "id": "-VWk5IDn3CA",
+    "t": 10.5,
+    "path": "/workspace/ggt_learning_test_output/coverage_audit/exemplars/-VWk5IDn3CA/-VWk5IDn3CA_fire_t010.50.jpg",
+    "channel": "ggt"
+   },
+   {
+    "id": "-VWk5IDn3CA",
+    "t": 11.0,
+    "path": "/workspace/ggt_learning_test_output/coverage_audit/exemplars/-VWk5IDn3CA/-VWk5IDn3CA_fire_t011.00.jpg",
+    "channel": "ggt"
+   },
+   {
+    "id": "1uNHTEsV5ww",
+    "t": 36.0,
+    "path": "/workspace/ggt_learning_test_output/coverage_audit/exemplars/1uNHTEsV5ww/1uNHTEsV5ww_fire_t036.00.jpg",
+    "channel": "ggt"
+   }
+  ],
+  "exemplars_flash": [
+   {
+    "id": "-VWk5IDn3CA",
+    "t": 27.0,
+    "path": "/workspace/ggt_learning_test_output/coverage_audit/exemplars/-VWk5IDn3CA/-VWk5IDn3CA_flash_t027.00.jpg",
+    "channel": "ggt"
+   },
+   {
+    "id": "-VWk5IDn3CA",
+    "t": 40.5,
+    "path": "/workspace/ggt_learning_test_output/coverage_audit/exemplars/-VWk5IDn3CA/-VWk5IDn3CA_flash_t040.50.jpg",
+    "channel": "ggt"
+   },
+   {
+    "id": "2JFg1dLdufY",
+    "t": 39.5,
+    "path": "/workspace/ggt_learning_test_output/coverage_audit/exemplars/2JFg1dLdufY/2JFg1dLdufY_flash_t039.50.jpg",
+    "channel": "ggt"
+   }
+  ]
+ },
+ "arrows": {
+  "video_share": 0.377,
+  "exemplars": [
+   {
+    "id": "-VWk5IDn3CA",
+    "t": 23.5,
+    "path": "/workspace/ggt_learning_test_output/coverage_audit/exemplars/-VWk5IDn3CA/-VWk5IDn3CA_arrows_t023.50.jpg",
+    "channel": "ggt"
+   },
+   {
+    "id": "-VWk5IDn3CA",
+    "t": 24.5,
+    "path": "/workspace/ggt_learning_test_output/coverage_audit/exemplars/-VWk5IDn3CA/-VWk5IDn3CA_arrows_t024.50.jpg",
+    "channel": "ggt"
+   },
+   {
+    "id": "1uNHTEsV5ww",
+    "t": 91.5,
+    "path": "/workspace/ggt_learning_test_output/coverage_audit/exemplars/1uNHTEsV5ww/1uNHTEsV5ww_arrows_t091.50.jpg",
+    "channel": "ggt"
+   }
+  ]
+ },
+ "n_ggt_catalog": 57,
+ "missing_ggt_mp4s": [],
+ "motion": {
+  "asset_speed_px_s_p90": 220.0,
+  "source": "RFJhzBwVFSs residual optical flow after camera-pan compensation, 4 fps, scaled to 1080. Median of per-frame p99 ≈ 207 px/s; cap rounded to 220. p90-of-field-p90 ≈ 371 includes cuts — not used as the cruise cap.",
+  "ident_hold_s": 1.0,
+  "ident_hold_s_bounds": [
+   0.8,
+   1.2
+  ],
+  "ident_speed_max_px_s": 28.0,
+  "easing": "exp_out",
+  "easing_k": 0.75
+ },
+ "coverage_after_reinforcement": {
+  "score": 0.84,
+  "learned": 31,
+  "partial": 10,
+  "unlearned": 2,
+  "unlearned_items": [
+   "asset.medallion",
+   "asset.landmark_3d"
+  ],
+  "why_unlearned": "Selector is ready, but Red Sea has no licensed portrait and no 3D landmark mesh. Do not invent them."
+ },
+ "coggnize_measured": {
+  "n_videos": 10,
+  "ids_added": [
+   "8fhTMC5ORcI",
+   "WrGEtN6Szm0",
+   "YYW8gmXmQyE",
+   "_NwUL3-o-I8",
+   "dVH_1ke1D1g",
+   "mzgh3y1UpKE"
+  ],
+  "measured_on": "2026-12-01 14:00:47 KST",
+  "source": "inputs/coggnize_measured_extra.json",
+  "per_video": {
+   "YYW8gmXmQyE": {
+    "duration_s": 60.02,
+    "transitions": {
+     "hold_or_glide": 3,
+     "cut": 3,
+     "dissolve": 1
+    },
+    "audio": {
+     "ok": true,
+     "silence_frac": 0.26,
+     "speech_frac": 0.242,
+     "music_frac": 0.449,
+     "sfx_events_per_10s": 19.5,
+     "pause_s_p50": 0.1,
+     "pause_s_p90": 0.376
+    },
+    "typography": {
+     "caption_px_p50": 21.0,
+     "place_name_px_p50": 24.0,
+     "accent_hex": null,
+     "max_labels_on_screen": 380
+    },
+    "safe_zone": {
+     "header_ink_p50": 0.09638,
+     "header_ink_p90": 0.17286,
+     "caption_band_ink_p50": 0.07193,
+     "bottom_ui_ink_p50": 0.07197,
+     "left_margin_ink_p50": 0.05452,
+     "right_margin_ink_p50": 0.07469,
+     "right_rail_ink_p50": 0.08954,
+     "rail_frames_with_ink": 1.0,
+     "caption_band_frames": 1.0
+    },
+    "palette": {
+     "ocean_hex": "#134456",
+     "land_hex": "#4E5132",
+     "vignette_p50": 0.708
+    }
+   },
+   "_NwUL3-o-I8": {
+    "duration_s": 47.7,
+    "transitions": {
+     "flash": 2,
+     "hold_or_glide": 5,
+     "cut": 4,
+     "whip_pan": 5
+    },
+    "audio": {
+     "ok": true,
+     "silence_frac": 0.311,
+     "speech_frac": 0.238,
+     "music_frac": 0.405,
+     "sfx_events_per_10s": 19.08,
+     "pause_s_p50": 0.08,
+     "pause_s_p90": 0.224
+    },
+    "typography": {
+     "caption_px_p50": 21.0,
+     "place_name_px_p50": 24.0,
+     "accent_hex": null,
+     "max_labels_on_screen": 409
+    },
+    "safe_zone": {
+     "header_ink_p50": 0.09048,
+     "header_ink_p90": 0.21674,
+     "caption_band_ink_p50": 0.04968,
+     "bottom_ui_ink_p50": 0.04936,
+     "left_margin_ink_p50": 0.06493,
+     "right_margin_ink_p50": 0.07457,
+     "right_rail_ink_p50": 0.08791,
+     "rail_frames_with_ink": 1.0,
+     "caption_band_frames": 1.0
+    },
+    "palette": {
+     "ocean_hex": "#07212E",
+     "land_hex": "#60663E",
+     "vignette_p50": 0.979
+    }
+   },
+   "WrGEtN6Szm0": {
+    "duration_s": 47.9,
+    "transitions": {
+     "cut": 3,
+     "flash": 4,
+     "hold_or_glide": 1,
+     "whip_pan": 1
+    },
+    "audio": {
+     "ok": true,
+     "silence_frac": 0.255,
+     "speech_frac": 0.219,
+     "music_frac": 0.471,
+     "sfx_events_per_10s": 16.49,
+     "pause_s_p50": 0.08,
+     "pause_s_p90": 0.4
+    },
+    "typography": {
+     "caption_px_p50": 21.0,
+     "place_name_px_p50": 24.0,
+     "accent_hex": "#393939",
+     "max_labels_on_screen": 269
+    },
+    "safe_zone": {
+     "header_ink_p50": 0.11434,
+     "header_ink_p90": 0.14451,
+     "caption_band_ink_p50": 0.03021,
+     "bottom_ui_ink_p50": 0.03086,
+     "left_margin_ink_p50": 0.05257,
+     "right_margin_ink_p50": 0.05907,
+     "right_rail_ink_p50": 0.07474,
+     "rail_frames_with_ink": 1.0,
+     "caption_band_frames": 0.958
+    },
+    "palette": {
+     "ocean_hex": "#194E5D",
+     "land_hex": "#4F5933",
+     "vignette_p50": 0.952
+    }
+   },
+   "mzgh3y1UpKE": {
+    "duration_s": 55.86,
+    "transitions": {
+     "hold_or_glide": 5,
+     "whip_pan": 5,
+     "cut": 5,
+     "flash": 1
+    },
+    "audio": {
+     "ok": true,
+     "silence_frac": 0.24,
+     "speech_frac": 0.224,
+     "music_frac": 0.482,
+     "sfx_events_per_10s": 17.72,
+     "pause_s_p50": 0.12,
+     "pause_s_p90": 0.588
+    },
+    "typography": {
+     "caption_px_p50": 21.0,
+     "place_name_px_p50": 24.0,
+     "accent_hex": null,
+     "max_labels_on_screen": 379
+    },
+    "safe_zone": {
+     "header_ink_p50": 0.06934,
+     "header_ink_p90": 0.12863,
+     "caption_band_ink_p50": 0.10983,
+     "bottom_ui_ink_p50": 0.11183,
+     "left_margin_ink_p50": 0.07435,
+     "right_margin_ink_p50": 0.09137,
+     "right_rail_ink_p50": 0.10137,
+     "rail_frames_with_ink": 1.0,
+     "caption_band_frames": 1.0
+    },
+    "palette": {
+     "ocean_hex": "#2B717F",
+     "land_hex": "#5D633B",
+     "vignette_p50": 0.852
+    }
+   },
+   "dVH_1ke1D1g": {
+    "duration_s": 47.46,
+    "transitions": {
+     "whip_pan": 4,
+     "hold_or_glide": 1,
+     "cut": 2
+    },
+    "audio": {
+     "ok": true,
+     "silence_frac": 0.339,
+     "speech_frac": 0.421,
+     "music_frac": 0.221,
+     "sfx_events_per_10s": 8.01,
+     "pause_s_p50": 0.1,
+     "pause_s_p90": 0.182
+    },
+    "typography": {
+     "caption_px_p50": 24.0,
+     "place_name_px_p50": 24.0,
+     "accent_hex": "#232323",
+     "max_labels_on_screen": 417
+    },
+    "safe_zone": {
+     "header_ink_p50": 0.13783,
+     "header_ink_p90": 0.18825,
+     "caption_band_ink_p50": 0.0361,
+     "bottom_ui_ink_p50": 0.03584,
+     "left_margin_ink_p50": 0.07778,
+     "right_margin_ink_p50": 0.03533,
+     "right_rail_ink_p50": 0.05608,
+     "rail_frames_with_ink": 1.0,
+     "caption_band_frames": 0.989
+    },
+    "palette": {
+     "ocean_hex": "#031926",
+     "land_hex": "#33462E",
+     "vignette_p50": 0.702
+    }
+   },
+   "8fhTMC5ORcI": {
+    "duration_s": 63.4,
+    "transitions": {
+     "cut": 10,
+     "hold_or_glide": 5,
+     "whip_pan": 1,
+     "flash": 8
+    },
+    "audio": {
+     "ok": true,
+     "silence_frac": 0.362,
+     "speech_frac": 0.235,
+     "music_frac": 0.385,
+     "sfx_events_per_10s": 7.41,
+     "pause_s_p50": 0.1,
+     "pause_s_p90": 0.262
+    },
+    "typography": {
+     "caption_px_p50": 18.0,
+     "place_name_px_p50": 24.0,
+     "accent_hex": "#4C4C4C",
+     "max_labels_on_screen": 312
+    },
+    "safe_zone": {
+     "header_ink_p50": 0.06142,
+     "header_ink_p90": 0.14954,
+     "caption_band_ink_p50": 0.05187,
+     "bottom_ui_ink_p50": 0.05054,
+     "left_margin_ink_p50": 0.03724,
+     "right_margin_ink_p50": 0.02734,
+     "right_rail_ink_p50": 0.04352,
+     "rail_frames_with_ink": 0.992,
+     "caption_band_frames": 0.992
+    },
+    "palette": {
+     "ocean_hex": "#012336",
+     "land_hex": "#3F4835",
+     "vignette_p50": 0.802
+    }
+   }
   },
-  "audio": {
-    "silence_frac_p50": 0.289,
-    "speech_frac_p50": 0.426,
-    "music_frac_p50": 0.258,
-    "sfx_events_per_10s_p50": 10.77,
-    "sfx_events_per_10s_p90": 12.0
-  },
-  "color": {
-    "temp_br_p50": 8.49,
-    "neon_p90_median": 0.014
-  },
-  "fx": {
-    "flash_video_share": 0.82,
-    "fire_video_share": 0.951,
-    "exemplars_fire": [
-      {
-        "id": "-VWk5IDn3CA",
-        "t": 10.5,
-        "path": "/workspace/ggt_learning_test_output/coverage_audit/exemplars/-VWk5IDn3CA/-VWk5IDn3CA_fire_t010.50.jpg",
-        "channel": "ggt"
-      },
-      {
-        "id": "-VWk5IDn3CA",
-        "t": 11.0,
-        "path": "/workspace/ggt_learning_test_output/coverage_audit/exemplars/-VWk5IDn3CA/-VWk5IDn3CA_fire_t011.00.jpg",
-        "channel": "ggt"
-      },
-      {
-        "id": "1uNHTEsV5ww",
-        "t": 36.0,
-        "path": "/workspace/ggt_learning_test_output/coverage_audit/exemplars/1uNHTEsV5ww/1uNHTEsV5ww_fire_t036.00.jpg",
-        "channel": "ggt"
-      }
-    ],
-    "exemplars_flash": [
-      {
-        "id": "-VWk5IDn3CA",
-        "t": 27.0,
-        "path": "/workspace/ggt_learning_test_output/coverage_audit/exemplars/-VWk5IDn3CA/-VWk5IDn3CA_flash_t027.00.jpg",
-        "channel": "ggt"
-      },
-      {
-        "id": "-VWk5IDn3CA",
-        "t": 40.5,
-        "path": "/workspace/ggt_learning_test_output/coverage_audit/exemplars/-VWk5IDn3CA/-VWk5IDn3CA_flash_t040.50.jpg",
-        "channel": "ggt"
-      },
-      {
-        "id": "2JFg1dLdufY",
-        "t": 39.5,
-        "path": "/workspace/ggt_learning_test_output/coverage_audit/exemplars/2JFg1dLdufY/2JFg1dLdufY_flash_t039.50.jpg",
-        "channel": "ggt"
-      }
-    ]
-  },
-  "arrows": {
-    "video_share": 0.377,
-    "exemplars": [
-      {
-        "id": "-VWk5IDn3CA",
-        "t": 23.5,
-        "path": "/workspace/ggt_learning_test_output/coverage_audit/exemplars/-VWk5IDn3CA/-VWk5IDn3CA_arrows_t023.50.jpg",
-        "channel": "ggt"
-      },
-      {
-        "id": "-VWk5IDn3CA",
-        "t": 24.5,
-        "path": "/workspace/ggt_learning_test_output/coverage_audit/exemplars/-VWk5IDn3CA/-VWk5IDn3CA_arrows_t024.50.jpg",
-        "channel": "ggt"
-      },
-      {
-        "id": "1uNHTEsV5ww",
-        "t": 91.5,
-        "path": "/workspace/ggt_learning_test_output/coverage_audit/exemplars/1uNHTEsV5ww/1uNHTEsV5ww_arrows_t091.50.jpg",
-        "channel": "ggt"
-      }
-    ]
-  },
-  "n_ggt_catalog": 57,
-  "missing_ggt_mp4s": [],
-  "motion": {
-    "asset_speed_px_s_p90": 220.0,
-    "source": "RFJhzBwVFSs residual optical flow after camera-pan compensation, 4 fps, scaled to 1080. Median of per-frame p99 \u2248 207 px/s; cap rounded to 220. p90-of-field-p90 \u2248 371 includes cuts \u2014 not used as the cruise cap.",
-    "ident_hold_s": 1.0,
-    "ident_hold_s_bounds": [
-      0.8,
-      1.2
-    ],
-    "ident_speed_max_px_s": 28.0,
-    "easing": "exp_out",
-    "easing_k": 0.75
-  },
-  "coverage_after_reinforcement": {
-    "score": 0.84,
-    "learned": 31,
-    "partial": 10,
-    "unlearned": 2,
-    "unlearned_items": [
-      "asset.medallion",
-      "asset.landmark_3d"
-    ],
-    "why_unlearned": "Selector is ready, but Red Sea has no licensed portrait and no 3D landmark mesh. Do not invent them."
-  }
+  "folded_fields": [
+   "n_cog_audited",
+   "transitions.coggnize",
+   "region.red_fill_video_share_cog"
+  ],
+  "pooled_fields_kept": [
+   "color.temp_br_p50",
+   "color.neon_p90_median",
+   "typography_motion.*",
+   "audio.*",
+   "region.fill_appear_s_p50",
+   "region.red_fill_video_share_ggt",
+   "region.mute_outside_video_share_ggt",
+   "region.yellow_ring_video_share_ggt",
+   "transitions.ggt_local",
+   "transitions.ggt_scene_seg56",
+   "motion.*",
+   "fx.*",
+   "arrows.*"
+  ],
+  "note": "Pooled medians (57 GGT + 4 Coggnize) are unchanged: folding 6 more Coggnize videos into them needs the 57 GGT MP4s present and --full-corpus, which recomputes learned_coverage.json wholesale instead of merging."
+ }
 }

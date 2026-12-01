@@ -33,6 +33,62 @@ PO-token provider and `--remote-components ejs:github`, `-f "bv*[height<=640]+ba
   prepared plates (~95 s). The committed run is `BATCH_QC_REPORT.md` + `batch_qc_result.json` +
   `BATCH_QC_SHEET.png` in this directory.
 
+## Grammar tables (design / motion / audio / narrative)
+
+`learned_grammar.json` is the single source of truth for how a copy should look, move, sound, be
+told, and where it must stay clear of the mobile UI. 74 rules in six families:
+
+| family | rules |
+|---|---|
+| `visual` | plate ink (ocean/land hex+HSV, saturation cap, vignette, focus dim, neon p90, grade temp), country shaping (diagonal hatch, border hairline, glow rim, chokepoint ring, fill/mute/glow shares, fill appear), typography grammar (no box behind type, accent ink, stroke, caption band, place/number caps, leader line, compact chip, min dwell, our measured px), six plate presets + swap, prop scale/heading/badge |
+| `motion` | exp_out easing+k, camera hold window, ident zoom, ident hold + speed cap, asset cruise cap, settle tau, overlay stack stride + pop-in fade |
+| `audio` | narration WPM + pause bands, SFX density per 10 s, silence/speech/music split, cue offset (unmeasured), mix duck + true peak, caption emphasis contrast |
+| `narrative` | 0-3 s hook, shot length, transition census, per-screen density cap, episode length band, Coggnize title grammar, ending shape |
+| `continuity` | min shot, cut cue, transition kinds, edge smear (12/20 px), caption crossfade overlap, zoom-through <=0.5 s, plate seam luma |
+| `safe_zone` | top 14 % header, bottom 30 % UI/caption band, 54 px side margin, right action rail |
+
+Every rule is pulled from a committed measurement file at build time (the build stops if that path
+is gone) and carries `provenance` (measured / measured_partial / derived / proposal / unmeasured),
+a `gate` (FAIL / WARN / SKIP - a proposal never fails a render) and a `consumer` (`module.symbol`).
+
+```
+make coggnize-catalog                 # -> coggnize_catalog.json (10 videos: 4 measured, 6 metadata-only)
+make grammar                          # -> learned_grammar.json
+make check-grammar                    # byte-exact + declared consumers + 57/10 coverage
+make grammar-checklist                # -> GRAMMAR_CHECKLIST.md (21 items, 6 domains)
+make qc-grammar SUBJECT=subject.json  # G-GRAMMAR over one episode subject
+```
+
+Linkage is tested, not asserted: `tests/test_grammar_render_link.py` writes a modified copy of the
+learned JSON, renders through the renderer's own draw functions (`episode_render.op_dot`,
+`text_styles.TextStyles.draw`, `episode_render._narr_ramp`) and fails unless the pixels move.
+
+## One command on the Grok bot PC (`run_bot_learning.py`)
+
+The six catalogued Coggnize ids have no pixels yet on the dev box (bot-gated player, see
+`flipcut/research/grok_bot_learning_request.md`). On a host that can fetch them, one command does
+everything:
+
+```
+python -m flipcut.timelapse.ggt_learning.run_bot_learning --cookies-from-browser chrome
+python -m flipcut.timelapse.ggt_learning.run_bot_learning --dry-run      # plan only, writes nothing
+python -m flipcut.timelapse.ggt_learning.run_bot_learning --skip-download # rebuild + verify, no network
+```
+
+| stage | what it does | where it lands |
+|---|---|---|
+| S0 preflight | python/deps, real `ffmpeg`+`ffprobe` (csv output), `yt-dlp`, fonts, every SSOT source file | console + report |
+| S1 download | catalogued ids without a `per_video` record + `--ids`/`--ids-file`/`--channel`; skips measured ids and existing MP4s; tries several `player_client`s, honours cookies, verifies duration with ffprobe | `bot_learning_out/mp4/<id>.mp4` |
+| S2 extract | `audit_coverage.audit_video` (pixels, colour, motion, audio, type/cuts, mobile safe zone) then `six_domain.summarise` against all 74 rules (41 are readable from one video; the rest are style choices or need native res / a transcript / event alignment, each with a written reason) | `…/coverage_audit/per_video/<id>.json`, `…/six_domain/<id>.json` |
+| S3 merge | `inputs/coggnize_measured_extra.json` + the exactly-addable fields of `learned_coverage.json` (`n_cog_audited`, `transitions.coggnize`, `region.red_fill_video_share_cog`); pooled 57-video statistics are kept untouched (`--full-corpus` recomputes them when the GGT MP4s are present) | those two files (+ `.bak`) |
+| S4 rebuild | catalog → grammar → checklist `--check` → byte-exact `--check` ×2 → `pytest tests/test_grammar_ssot.py tests/test_grammar_render_link.py` | the committed tables |
+| S5 report | preflight, targets, per-video six-domain table, merge diff, gate results, next commands | `bot_learning_out/SUMMARY.md`, `summary.json` |
+
+Exit codes: `0` ok · `2` missing tool/precondition · `3` gate or test failure · `4` download failure.
+Re-running is safe: fetched MP4s and existing `per_video` records are skipped, and a merged id is
+never counted twice. `make bot-learning`, `make bot-learning-dry`, `make bot-learning-existing`
+wrap the three modes.
+
 ## Tests
 `make test` / `python3 -m pytest -q tests` — dark-box detector (incl. the outline-less plate), caption
 baseline/width, glide bound, border stroke / LOD crossfade, presets reproducibility, env/font

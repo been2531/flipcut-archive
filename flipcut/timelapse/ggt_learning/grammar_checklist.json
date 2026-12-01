@@ -1,0 +1,884 @@
+{
+ "schema": "flipcut.grammar_checklist/1.0",
+ "counts": {
+  "PASS": 20,
+  "PARTIAL": 1,
+  "MISSING": 0
+ },
+ "rules_total": 74,
+ "items": [
+  {
+   "domain": "visual",
+   "item": "바다/육지 색감 톤 (딥 틸·네이비 바다, 올리브 틴트 배제)",
+   "verdict": "PASS",
+   "rules": [
+    {
+     "rule": "visual.palette.samples",
+     "gate": "WARN",
+     "provenance": "measured",
+     "consumer": "qc_grammar.check_palette",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "geoglobetales_presets.json:qc_thresholds.palette"
+    },
+    {
+     "rule": "visual.palette.ocean_hex",
+     "gate": "WARN",
+     "provenance": "measured",
+     "consumer": "qc_grammar.check_palette",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "learned_reference_extras.json:map_color.ocean_hex"
+    },
+    {
+     "rule": "visual.palette.land_hex",
+     "gate": "WARN",
+     "provenance": "measured",
+     "consumer": "qc_grammar.check_palette",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "learned_reference_extras.json:map_color.land_hex"
+    },
+    {
+     "rule": "visual.palette.land_hsv",
+     "gate": "WARN",
+     "provenance": "measured",
+     "consumer": "qc_grammar.check_palette",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "learned_reference_extras.json:map_color.land_hsv"
+    },
+    {
+     "rule": "visual.palette.ocean_hsv",
+     "gate": "WARN",
+     "provenance": "measured",
+     "consumer": "qc_grammar.check_palette",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "learned_reference_extras.json:map_color.ocean_hsv"
+    },
+    {
+     "rule": "visual.palette.neon_p90",
+     "gate": "FAIL",
+     "provenance": "measured",
+     "consumer": "qc_grammar.check_palette",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "learned_coverage.json:color.neon_p90_median"
+    },
+    {
+     "rule": "visual.palette.grade_temp",
+     "gate": "WARN",
+     "provenance": "measured",
+     "consumer": "style_system.load",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "learned_coverage.json:color.temp_br_p50"
+    },
+    {
+     "rule": "visual.palette.saturation_scale",
+     "gate": "SKIP",
+     "provenance": "measured",
+     "consumer": "style_system.load",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "learned_reference_extras.json:map_color.saturation_scale"
+    },
+    {
+     "rule": "visual.palette.vignette",
+     "gate": "WARN",
+     "provenance": "measured",
+     "consumer": "style_system.load",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "learned_reference_extras.json:map_color.vignette"
+    },
+    {
+     "rule": "visual.palette.focus_dim",
+     "gate": "SKIP",
+     "provenance": "measured",
+     "consumer": "style_system.load",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "learned_reference_extras.json:map_color.focus_dim"
+    }
+   ]
+  },
+  {
+   "domain": "visual",
+   "item": "국가 성형 스타일 (사선 해치·흰 글로우 테두리·다색 세력 성형)",
+   "verdict": "PASS",
+   "rules": [
+    {
+     "rule": "visual.region.hatch",
+     "gate": "WARN",
+     "provenance": "measured",
+     "consumer": "style_system.load",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "inputs/playlist_presets.json:playlists.historical_war.map_plate.overlays.occupation_hatch"
+    },
+    {
+     "rule": "visual.region.border",
+     "gate": "WARN",
+     "provenance": "measured",
+     "consumer": "style_system.load",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "inputs/playlist_presets.json:playlists.historical_war.map_plate.overlays.borders"
+    },
+    {
+     "rule": "visual.region.glow_rim",
+     "gate": "SKIP",
+     "provenance": "token",
+     "consumer": "qc_grammar.check_region_usage",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "learned_coverage.json:region.yellow_ring_video_share_ggt"
+    },
+    {
+     "rule": "visual.region.fill_share",
+     "gate": "SKIP",
+     "provenance": "measured",
+     "consumer": "qc_grammar.check_region_usage",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "learned_coverage.json:region.red_fill_video_share_ggt"
+    },
+    {
+     "rule": "visual.region.mute_share",
+     "gate": "SKIP",
+     "provenance": "measured",
+     "consumer": "qc_grammar.check_region_usage",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "learned_coverage.json:region.mute_outside_video_share_ggt"
+    },
+    {
+     "rule": "visual.region.glow_share",
+     "gate": "SKIP",
+     "provenance": "measured",
+     "consumer": "style_system.load",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "learned_coverage.json:region.yellow_ring_video_share_ggt"
+    },
+    {
+     "rule": "visual.region.appear_s",
+     "gate": "WARN",
+     "provenance": "measured_partial",
+     "consumer": "modules.region_weight",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "learned_coverage.json:region.fill_appear_s_p50"
+    },
+    {
+     "rule": "visual.region.chokepoint_ring",
+     "gate": "SKIP",
+     "provenance": "measured",
+     "consumer": "style_system.load",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "inputs/playlist_presets.json:playlists.modern_geo.map_plate.overlays.chokepoint_ring"
+    }
+   ]
+  },
+  {
+   "domain": "visual",
+   "item": "텍스트·배지 문법 (박스 금지·오픈 발광 타이포·곡선 지시선·테두리 없는 칩)",
+   "verdict": "PASS",
+   "rules": [
+    {
+     "rule": "visual.typography.boxed_text",
+     "gate": "FAIL",
+     "provenance": "measured",
+     "consumer": "qc_grammar.check_typography",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "rules.yaml:typography.boxes_behind_text"
+    },
+    {
+     "rule": "visual.typography.accent_hex",
+     "gate": "WARN",
+     "provenance": "measured",
+     "consumer": "episode_render.op_label",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "rules.yaml:typography.accent_hex"
+    },
+    {
+     "rule": "visual.typography.stroke_px",
+     "gate": "WARN",
+     "provenance": "measured",
+     "consumer": "qc_grammar.check_typography",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "rules.yaml:typography.stroke_px_1080_bounds"
+    },
+    {
+     "rule": "visual.typography.leader",
+     "gate": "WARN",
+     "provenance": "measured",
+     "consumer": "modules.LabelSmoother",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "rules.yaml:label_visibility"
+    },
+    {
+     "rule": "visual.typography.chip",
+     "gate": "WARN",
+     "provenance": "derived",
+     "consumer": "qc_grammar.check_typography",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "rules.yaml:typography"
+    },
+    {
+     "rule": "visual.typography.caption",
+     "gate": "FAIL",
+     "provenance": "measured",
+     "consumer": "qc_grammar.check_caption_band",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "rules.yaml:typography"
+    },
+    {
+     "rule": "visual.typography.place_name",
+     "gate": "WARN",
+     "provenance": "measured",
+     "consumer": "qc_grammar.check_typography",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "rules.yaml:typography.place_name_cap_h_pct_bounds"
+    },
+    {
+     "rule": "visual.typography.number_cap",
+     "gate": "WARN",
+     "provenance": "measured",
+     "consumer": "qc_grammar.check_typography",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "rules.yaml:typography.map_number_cap_h_pct_bounds"
+    },
+    {
+     "rule": "visual.typography.min_dwell_s",
+     "gate": "FAIL",
+     "provenance": "measured",
+     "consumer": "qc_grammar.check_typography",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "geoglobetales_presets.json:qc_thresholds.caption_and_labels.min_label_dwell_s"
+    },
+    {
+     "rule": "visual.typography.measured_px",
+     "gate": "WARN",
+     "provenance": "measured_partial",
+     "consumer": "qc_grammar.check_typography",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "learned_text_styles.json:ours_measured_2026_11_27"
+    }
+   ]
+  },
+  {
+   "domain": "visual",
+   "item": "판 프리셋 6종 + 3D 프롭/핀/원형 배지 규칙",
+   "verdict": "PASS",
+   "rules": [
+    {
+     "rule": "visual.plates.satellite",
+     "gate": "WARN",
+     "provenance": "measured",
+     "consumer": "style_system.load",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "inputs/playlist_presets.json:playlists.modern_geo.map_plate"
+    },
+    {
+     "rule": "visual.plates.slate",
+     "gate": "WARN",
+     "provenance": "measured",
+     "consumer": "style_system.load",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "inputs/playlist_presets.json:playlists.historical_war.map_plate"
+    },
+    {
+     "rule": "visual.plates.parchment",
+     "gate": "WARN",
+     "provenance": "measured",
+     "consumer": "style_system.load",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "inputs/playlist_presets.json:playlists.biblical.map_plate.grading_alternatives.parchment"
+    },
+    {
+     "rule": "visual.plates.painterly",
+     "gate": "WARN",
+     "provenance": "measured",
+     "consumer": "style_system.load",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "inputs/playlist_presets.json:playlists.biblical.map_plate.grading_alternatives.illustrated_sand"
+    },
+    {
+     "rule": "visual.plates.muted",
+     "gate": "SKIP",
+     "provenance": "measured",
+     "consumer": "style_system.load",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "inputs/playlist_presets.json:playlists.biblical.map_plate.grading_alternatives.docu_muted"
+    },
+    {
+     "rule": "visual.plates.blueprint",
+     "gate": "SKIP",
+     "provenance": "proposal",
+     "consumer": "style_system.load",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "inputs/playlist_presets.json:common.canvas"
+    },
+    {
+     "rule": "visual.plates.swap",
+     "gate": "WARN",
+     "provenance": "measured_partial",
+     "consumer": "qc_grammar.check_transitions",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "learned_rhythm.json:transition_rule"
+    },
+    {
+     "rule": "visual.props.readable_px",
+     "gate": "WARN",
+     "provenance": "measured",
+     "consumer": "style_system.load",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "learned_asset_placement.json:size.readable_px_min"
+    },
+    {
+     "rule": "visual.props.hero_pct",
+     "gate": "WARN",
+     "provenance": "measured",
+     "consumer": "style_system.load",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "learned_asset_placement.json:size.hero_max_pct_fh"
+    },
+    {
+     "rule": "visual.props.heading",
+     "gate": "WARN",
+     "provenance": "measured",
+     "consumer": "style_system.load",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "learned_asset_placement.json:heading"
+    },
+    {
+     "rule": "visual.props.badge",
+     "gate": "SKIP",
+     "provenance": "measured_partial",
+     "consumer": "qc_grammar.check_assets",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "coggnize_premium_candidates.json:measurements"
+    }
+   ]
+  },
+  {
+   "domain": "motion",
+   "item": "그래픽/라벨 등장 시 카메라 감속·홀드",
+   "verdict": "PASS",
+   "rules": [
+    {
+     "rule": "motion.easing",
+     "gate": "WARN",
+     "provenance": "measured",
+     "consumer": "camera_planner.exp_out",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "geoglobetales_presets.json:camera_policy.easing_curve_shape"
+    },
+    {
+     "rule": "motion.hold",
+     "gate": "FAIL",
+     "provenance": "measured",
+     "consumer": "qc_grammar.check_camera_breath",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "geoglobetales_presets.json:camera_policy.qc_bounds"
+    },
+    {
+     "rule": "motion.ident_zoom",
+     "gate": "WARN",
+     "provenance": "measured",
+     "consumer": "qc_grammar.check_camera_breath",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "learned_ident_zoom.json:tokens"
+    },
+    {
+     "rule": "motion.ident_hold",
+     "gate": "FAIL",
+     "provenance": "measured",
+     "consumer": "modules.ident_hold_visible",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "learned_coverage.json:motion"
+    },
+    {
+     "rule": "motion.settle_tau",
+     "gate": "WARN",
+     "provenance": "measured_partial",
+     "consumer": "style_system.load",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "learned_rhythm.json:motion.speed_tau_s"
+    },
+    {
+     "rule": "motion.asset_speed",
+     "gate": "WARN",
+     "provenance": "measured",
+     "consumer": "style_system.load",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "learned_coverage.json:motion.asset_speed_px_s_p90"
+    }
+   ]
+  },
+  {
+   "domain": "motion",
+   "item": "0.5~2초 간격 오버레이 적층(pop-in) 이징",
+   "verdict": "PASS",
+   "rules": [
+    {
+     "rule": "motion.overlay_stride",
+     "gate": "WARN",
+     "provenance": "derived",
+     "consumer": "qc_grammar.check_overlay_stride",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "learned_coverage.json:typography_motion"
+    },
+    {
+     "rule": "motion.appear_fade",
+     "gate": "WARN",
+     "provenance": "measured_partial",
+     "consumer": "episode_render._narr_ramp",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "learned_coverage.json:typography_motion.notes"
+    }
+   ]
+  },
+  {
+   "domain": "audio",
+   "item": "내레이션 속도·포즈 호흡",
+   "verdict": "PASS",
+   "rules": [
+    {
+     "rule": "audio.narration_pace",
+     "gate": "WARN",
+     "provenance": "measured",
+     "consumer": "qc_grammar.check_audio",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "rules.yaml:audio_pace_qc"
+    },
+    {
+     "rule": "audio.pauses",
+     "gate": "WARN",
+     "provenance": "measured",
+     "consumer": "qc_grammar.check_audio",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "rules.yaml:audio_pace_qc"
+    }
+   ]
+  },
+  {
+   "domain": "audio",
+   "item": "요소 등장별 SFX 큐",
+   "verdict": "PASS",
+   "rules": [
+    {
+     "rule": "audio.sfx_density",
+     "gate": "FAIL",
+     "provenance": "measured",
+     "consumer": "qc_grammar.check_audio",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "learned_coverage.json:audio"
+    },
+    {
+     "rule": "audio.cue_offset",
+     "gate": "SKIP",
+     "provenance": "unmeasured",
+     "consumer": "qc_grammar.check_audio",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "learned_reference_extras.json:audio.sfx_offset_s"
+    },
+    {
+     "rule": "audio.mix",
+     "gate": "WARN",
+     "provenance": "measured",
+     "consumer": "qc_grammar.check_audio",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "learned_reference_extras.json:audio"
+    }
+   ]
+  },
+  {
+   "domain": "audio",
+   "item": "자막 키워드 컬러 강조 타이밍",
+   "verdict": "PASS",
+   "rules": [
+    {
+     "rule": "audio.caption_emphasis",
+     "gate": "WARN",
+     "provenance": "measured_partial",
+     "consumer": "qc_grammar.check_typography",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "learned_text_styles.json:contrast_safe"
+    }
+   ]
+  },
+  {
+   "domain": "narrative",
+   "item": "0~3초 훅의 반전/교정 제스처",
+   "verdict": "PASS",
+   "rules": [
+    {
+     "rule": "narrative.hook",
+     "gate": "FAIL",
+     "provenance": "measured_partial",
+     "consumer": "qc_grammar.check_hook",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "learned_reference_extras.json:hook"
+    },
+    {
+     "rule": "narrative.hook_rules",
+     "gate": "FAIL",
+     "provenance": "measured",
+     "consumer": "qc_grammar.check_hook",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "geoglobetales_presets.json:qc_thresholds.hook_first_3s"
+    },
+    {
+     "rule": "narrative.title_grammar",
+     "gate": "SKIP",
+     "provenance": "measured",
+     "consumer": "qc_grammar.check_title",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "coggnize_catalog.json:title_grammar"
+    }
+   ]
+  },
+  {
+   "domain": "narrative",
+   "item": "한 화면 정보 밀도 상한",
+   "verdict": "PASS",
+   "rules": [
+    {
+     "rule": "narrative.density",
+     "gate": "FAIL",
+     "provenance": "measured",
+     "consumer": "qc_grammar.check_density",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "geoglobetales_presets.json:camera_policy.qc_bounds"
+    }
+   ]
+  },
+  {
+   "domain": "narrative",
+   "item": "챕터 전환용 판 교체 규칙",
+   "verdict": "PASS",
+   "rules": [
+    {
+     "rule": "visual.plates.swap",
+     "gate": "WARN",
+     "provenance": "measured_partial",
+     "consumer": "qc_grammar.check_transitions",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "learned_rhythm.json:transition_rule"
+    },
+    {
+     "rule": "narrative.transitions",
+     "gate": "SKIP",
+     "provenance": "measured_partial",
+     "consumer": "qc_grammar.check_transitions",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "learned_coverage.json:transitions"
+    }
+   ]
+  },
+  {
+   "domain": "narrative",
+   "item": "길이·샷·엔딩",
+   "verdict": "PASS",
+   "rules": [
+    {
+     "rule": "narrative.duration",
+     "gate": "WARN",
+     "provenance": "measured",
+     "consumer": "qc_grammar.check_duration",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "geoglobetales_presets.json:qc_thresholds.duration_s"
+    },
+    {
+     "rule": "narrative.shot_len",
+     "gate": "WARN",
+     "provenance": "measured_partial",
+     "consumer": "qc_grammar.check_shot_len",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "learned_reference_extras.json:cuts.shot_len_s"
+    },
+    {
+     "rule": "narrative.ending",
+     "gate": "WARN",
+     "provenance": "measured_partial",
+     "consumer": "qc_grammar.check_ending",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "learned_reference_extras.json:ending"
+    }
+   ]
+  },
+  {
+   "domain": "continuity",
+   "item": "컷 전환·연속성 (플래시 프레임·에지 스미어·자막 크로스페이드·컷 큐)",
+   "verdict": "PASS",
+   "rules": [
+    {
+     "rule": "continuity.shot_min_s",
+     "gate": "WARN",
+     "provenance": "measured_partial",
+     "consumer": "qc_grammar.check_continuity",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "learned_reference_extras.json:cuts.min_shot_s"
+    },
+    {
+     "rule": "continuity.edge_smear",
+     "gate": "FAIL",
+     "provenance": "measured",
+     "consumer": "qc_grammar.check_continuity",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "rules.yaml:motion_strip_qc"
+    },
+    {
+     "rule": "continuity.subtitle_overlap",
+     "gate": "FAIL",
+     "provenance": "measured",
+     "consumer": "qc_grammar.check_continuity",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "rules.yaml:motion_strip_qc.subtitle_crossfade_overlap_fail_frames"
+    },
+    {
+     "rule": "continuity.zoom_through_max_s",
+     "gate": "WARN",
+     "provenance": "measured_partial",
+     "consumer": "qc_grammar.check_continuity",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "learned_rhythm.json:transition_rule.zoom_through.max_dur_s"
+    },
+    {
+     "rule": "continuity.cut_sfx",
+     "gate": "WARN",
+     "provenance": "measured_partial",
+     "consumer": "qc_grammar.check_continuity",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "learned_reference_extras.json:cuts.cut_sfx"
+    },
+    {
+     "rule": "continuity.transition_kinds",
+     "gate": "SKIP",
+     "provenance": "measured_partial",
+     "consumer": "qc_grammar.check_continuity",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "learned_reference_extras.json:cuts.transitions"
+    }
+   ]
+  },
+  {
+   "domain": "continuity",
+   "item": "플레이트 이음매 0 (밴드 스텝 루마)",
+   "verdict": "PARTIAL",
+   "rules": [
+    {
+     "rule": "continuity.plate_seam_luma",
+     "gate": "SKIP",
+     "provenance": "token",
+     "consumer": "qc_grammar.check_continuity",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "qc_checklist.py:BAND_STEP_FAIL"
+    }
+   ]
+  },
+  {
+   "domain": "safe_zone",
+   "item": "모바일 실환경 세이프존 (상단 헤더·하단 제목/검색바·우측 액션 레일·측면 마진)",
+   "verdict": "PASS",
+   "rules": [
+    {
+     "rule": "safe_zone.top_pct",
+     "gate": "FAIL",
+     "provenance": "measured",
+     "consumer": "qc_grammar.check_safe_zone",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "geoglobetales_presets.json:camera_policy.qc_bounds"
+    },
+    {
+     "rule": "safe_zone.bottom_ui_pct",
+     "gate": "FAIL",
+     "provenance": "measured_partial",
+     "consumer": "qc_grammar.check_safe_zone",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "inputs/playlist_presets.json:common.safe_area.caption_zone_bottom_pct"
+    },
+    {
+     "rule": "safe_zone.right_rail_pct",
+     "gate": "SKIP",
+     "provenance": "proposal",
+     "consumer": "qc_grammar.check_safe_zone",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "inputs/playlist_presets.json:common.canvas"
+    },
+    {
+     "rule": "safe_zone.side_margin_px",
+     "gate": "WARN",
+     "provenance": "measured_partial",
+     "consumer": "qc_grammar.check_safe_zone",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "inputs/playlist_presets.json:common.safe_area.side_margin_px"
+    }
+   ]
+  },
+  {
+   "domain": "verify",
+   "item": "HSV 색·명도·채도 분포 유사도 (레퍼런스 vs 출력)",
+   "verdict": "PASS",
+   "rules": [
+    {
+     "rule": "visual.palette.hsv_band",
+     "gate": "WARN",
+     "provenance": "derived",
+     "consumer": "qc_grammar.check_visual_similarity",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "learned_reference_extras.json:map_color"
+    },
+    {
+     "rule": "visual.palette.samples",
+     "gate": "WARN",
+     "provenance": "measured",
+     "consumer": "qc_grammar.check_palette",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "geoglobetales_presets.json:qc_thresholds.palette"
+    },
+    {
+     "rule": "visual.palette.ocean_hsv",
+     "gate": "WARN",
+     "provenance": "measured",
+     "consumer": "qc_grammar.check_palette",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "learned_reference_extras.json:map_color.ocean_hsv"
+    },
+    {
+     "rule": "visual.palette.land_hsv",
+     "gate": "WARN",
+     "provenance": "measured",
+     "consumer": "qc_grammar.check_palette",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "learned_reference_extras.json:map_color.land_hsv"
+    }
+   ]
+  },
+  {
+   "domain": "verify",
+   "item": "1:1 원본 해상도 크롭 검증 (축소 시트 대체)",
+   "verdict": "PASS",
+   "rules": [
+    {
+     "rule": "visual.typography.native_crop",
+     "gate": "WARN",
+     "provenance": "measured_partial",
+     "consumer": "qc_grammar.check_native_crop",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "learned_text_styles.json:contrast_safe"
+    }
+   ]
+  },
+  {
+   "domain": "verify",
+   "item": "세이프존 마스크 겹침 0px 검증",
+   "verdict": "PASS",
+   "rules": [
+    {
+     "rule": "safe_zone.bottom_ui_pct",
+     "gate": "FAIL",
+     "provenance": "measured_partial",
+     "consumer": "qc_grammar.check_safe_zone",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "inputs/playlist_presets.json:common.safe_area.caption_zone_bottom_pct"
+    },
+    {
+     "rule": "safe_zone.right_rail_pct",
+     "gate": "SKIP",
+     "provenance": "proposal",
+     "consumer": "qc_grammar.check_safe_zone",
+     "consumer_ok": true,
+     "read_at_runtime": true,
+     "evidence": "inputs/playlist_presets.json:common.canvas"
+    }
+   ]
+  },
+  {
+   "domain": "coverage",
+   "item": "@GeoGlobeTales 57편 전수",
+   "verdict": "PASS",
+   "value": {
+    "n_audited": 57,
+    "n_catalog": 168
+   }
+  },
+  {
+   "domain": "coverage",
+   "item": "@Coggnize 10편 (4 실측 + 6 메타)",
+   "verdict": "PASS",
+   "value": {
+    "n_catalog": 10,
+    "n_measured": 4,
+    "n_metadata_only": 6
+   }
+  }
+ ],
+ "unused_rules": []
+}

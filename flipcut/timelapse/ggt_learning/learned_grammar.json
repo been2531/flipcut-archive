@@ -29,15 +29,13 @@
   },
   "coggnize": {
    "n_catalog": 10,
-   "n_measured": 4,
-   "n_metadata_only": 6,
+   "n_measured": 10,
+   "n_metadata_only": 0,
    "measured_ids": [
     "OwwIxhPXheI",
     "sBbMTPhw91U",
     "LCHCTQCA7YY",
-    "DB7JrTfqbpE"
-   ],
-   "metadata_only_ids": [
+    "DB7JrTfqbpE",
     "YYW8gmXmQyE",
     "_NwUL3-o-I8",
     "WrGEtN6Szm0",
@@ -45,8 +43,9 @@
     "dVH_1ke1D1g",
     "8fhTMC5ORcI"
    ],
-   "limitation": "The 6 new ids are metadata-only on this host. Their pages are reachable but the player is bot-gated (playabilityStatus LOGIN_REQUIRED, no streamingData), plain yt-dlp clients are refused ('Sign in to confirm you're not a bot'), and a shell download of a googlevideo URL obtained from the page's own request is refused by the egress policy ('Requests to ... are not sent from this shell'). Only the 4 already-audited ids carry pixel evidence.",
-   "note": "Pixel rules come from the 4 measured ids only; the 6 catalogued ids contribute title/date/view grammar and nothing else."
+   "metadata_only_ids": [],
+   "limitation": "None: all 10 catalogued ids carry pixel measurements. Six ids were measured on the Grok bot PC (yt-dlp MP4 -> audit_coverage six-domain pass) and merged through inputs/coggnize_measured_extra.json.",
+   "note": "Pixel rules come from the 10 measured ids (OwwIxhPXheI, sBbMTPhw91U, LCHCTQCA7YY, DB7JrTfqbpE, YYW8gmXmQyE, _NwUL3-o-I8, WrGEtN6Szm0, mzgh3y1UpKE, dVH_1ke1D1g, 8fhTMC5ORcI); the 0 metadata-only ids contribute title/date/view grammar only."
   }
  },
  "families": {
@@ -1693,10 +1692,11 @@
        "dissolve": 73
       },
       "coggnize": {
-       "whip_pan": 9,
-       "flash": 4,
-       "hold_or_glide": 12,
-       "cut": 20
+       "whip_pan": 25,
+       "flash": 19,
+       "hold_or_glide": 32,
+       "cut": 47,
+       "dissolve": 1
       },
       "ggt_scene_seg56": {
        "zoom_through": 574,
