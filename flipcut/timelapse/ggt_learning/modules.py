@@ -357,11 +357,34 @@ class IdentCallouts:
         # GGT: no sprite scale-pop; the camera zoom does the work.
         return 1.0 if self.tokens["motion"].get("no_sprite_scale_pop", True) else 1.0
 
+    def _ggt(self) -> dict:
+        return (self.tokens.get("ggt") or {}).get("ident_tag") or {}
+
+    def pop_mul(self, key: str, t: float) -> float:
+        """Brief scale pop on an icon's first appearance (ggt_flag_callout_visual.json).
+
+        The projector's ``fast_object_identification`` reads: "first appearance of a type:
+        1.0-1.5s short name tag + brief sprite scale pop; omit on repeats of the same type".
+        The pop is one half-sine over ``sprite_pop_s`` starting at the tag's own first frame,
+        so it dies out long before the icon is measured for heading or contrast.
+        """
+        ggt = self._ggt()
+        peak = float(ggt.get("sprite_pop_peak") or 1.0)
+        dur = float(ggt.get("sprite_pop_s") or 0.0)
+        first = self.done.get(key)
+        if peak <= 1.0 or dur <= 0 or first is None:
+            return 1.0
+        age = float(t) - float(first)
+        if age < 0 or age > dur:
+            return 1.0
+        import math as _m
+        return 1.0 + (peak - 1.0) * _m.sin(_m.pi * age / dur)
+
     def request(self, kind: str, x: float, y: float, tag: str,
                 first_t: float, t: float, follow_id: str | None = None,
                 proper_name: str | None = None,
                 asset_half_h: float | None = None,
-                label_half_h: float = 22.0) -> dict | None:
+                label_half_h: float = 22.0, text_is_type: bool = False) -> dict | None:
         typ = self.tokens["typography"]
         margin = float(typ.get("callout_on_screen_margin", 24.0))
         dy = float(typ.get("callout_dy", -60.0))
@@ -372,35 +395,41 @@ class IdentCallouts:
             # tag chase a moving preferred offset.
             gap = float(typ.get("callout_gap_px", 14.0))
             dy = -(float(asset_half_h) + gap + float(label_half_h))
-        # Tags only for a proper name (episode-spec field). Generic type
-        # labels such as MISSILE / DRONE / TANKER never appear.
+        # Tags only for a proper name (episode-spec field) by default. With the GGT call-out
+        # grammar on (ggt.ident_tag.allow_type_name) a *type* name is also allowed, exactly once
+        # per type per episode for the grammar's short hold, which is the reference's
+        # "first appearance of a type" rule.
         require = bool(typ.get("ident_tag_requires_proper_name", True))
+        ggt = self._ggt()
+        allow_type = bool(ggt.get("allow_type_name")) and bool(text_is_type)
         generics = {g.strip().lower() for g in (typ.get("generic_type_names") or [])}
         name = (proper_name or "").strip()
         text = name or (tag or "").strip()
         key_l = " ".join(text.lower().split())
-        if require and not name:
+        if require and not name and not allow_type:
             return None
-        if key_l in generics or (not name and key_l in generics):
+        if not allow_type and (key_l in generics or (not name and key_l in generics)):
             return None
         if not text:
             return None
         # Do not arm the hold clock while the asset is still off the short.
         if not in_frame(x, y, margin=margin):
             return None
-        key = follow_id or kind
+        key = ("type:" + key_l) if allow_type else (follow_id or kind)
         self.done.setdefault(key, first_t)
         dy = self.dy.setdefault(key, dy)
         first_t = self.done[key]
         age = t - first_t
-        hold = float(self.tokens["motion"]["ident_hold_s"]) + 0.2
+        hold = (float(ggt.get("hold_s") or 1.3) if allow_type
+                else float(self.tokens["motion"]["ident_hold_s"]) + 0.2)
         fade = float(typ["exit_fade_s"])
         if 0 <= age <= hold + fade:
             return {
-                "id": follow_id or f"callout:{kind}",
+                "id": key if allow_type else (follow_id or f"callout:{kind}"),
                 "text": text, "ax": float(x), "ay": float(y),
                 "pref_dx": 0.0, "pref_dy": dy,
                 "kind": "callout", "follow": True,
+                "type_tag": bool(allow_type),
             }
         return None
 

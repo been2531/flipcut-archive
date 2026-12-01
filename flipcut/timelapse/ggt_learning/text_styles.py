@@ -292,7 +292,10 @@ class TextStyles:
         return alt if TM.wcag(la, bg_luma) > TM.wcag(lf, bg_luma) else fill
 
     def case(self, kind: str, text: str) -> str:
-        c = (self.style(kind) or {}).get("case") or "title"
+        # A spec can pin the letter case (`labels: {case: upper}`) where the reference look is
+        # all-caps on the map (GGT writes SPAIN / GIBRALTAR). The table stays the default.
+        forced = str(((self.tokens or {}).get("label_case") or "")).strip().lower()
+        c = forced or (self.style(kind) or {}).get("case") or "title"
         if c in ("title", "title_case"):
             return _title(text)
         if c in ("upper", "allcaps"):
@@ -369,13 +372,25 @@ class TextStyles:
         outline = st.get("outline") or {}
         stroke_px = int(round(float(outline.get("width_px") or 0.0)))
         stroke_col = _hex(outline.get("hex") or "#00000000")
+        # Spec-pinned halo (`labels: {halo_px: 3}`): the reference separates a map name from a
+        # bright plate with a dark contour, and a 1 px learned outline drops to WCAG 1.9 on a
+        # sunlit desert. The learned table stays the default; a spec that renders over 2.5D
+        # relief asks for the heavier halo.
+        halo = int(float((self.tokens or {}).get("label_halo_px") or 0))
+        if halo and kind != "number":
+            stroke_px = max(stroke_px, halo)
+            stroke_col = (10, 12, 14, 235)
         shadow = st.get("shadow") or {}
         shadow_off = (int(shadow.get("dx", 2)), int(shadow.get("dy", 3)))
         shadow_r = float(shadow.get("blur", 4))
         shadow_a = int(255 * float(shadow.get("alpha", 0.35)))
         f_main = font or self.font(kind, px)
         text_main = self.case(kind, text)
-        text_sub = self.case(kind, sub) if sub else None
+        # The unit / explainer line is NOT an all-caps line: the learned case is the *main*
+        # number's case, and applying it to the sub line produced ALL-CAPS explainers
+        # ('SHIPS IN 2023'), which the reference never writes and G-NUM-NEED forbids. The spec's
+        # own wording is kept; only the table's value_unit case lowercases it.
+        text_sub = (str(sub) if sub else None)
         if text_sub and (st.get("case") or "").startswith("value_unit"):
             text_sub = str(sub).lower()
 

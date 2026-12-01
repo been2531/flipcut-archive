@@ -43,6 +43,10 @@ import camera_planner as CP  # noqa: E402
 import docu_bank as DB  # noqa: E402
 import episode_kit as K  # noqa: E402
 import ggt_env as GE  # noqa: E402
+import ggt_level as GL  # noqa: E402  (hook type / tilt / night plate / flag pair / glow pin)
+import ggt_25d as GL25D  # noqa: E402  (2.5D terrain shading baked into the plate ladder)
+import ggt_flag_rules as FRG  # noqa: E402  (flag branch rule: territory fill vs flag card)
+import ggt_docu_tone as DTL  # noqa: E402  (tactical markers / thin lines / hairline leaders)
 import ident_zoom_model as IZM  # noqa: E402
 import label_layout as LL  # noqa: E402,F401
 import linework as LW  # noqa: E402
@@ -389,6 +393,15 @@ def build_scene_spec(spec: dict, timing: dict) -> dict:
         beats.append(beat)
     out = {"episode_id": spec["id"], "playlist": spec.get("playlist", "modern_geo"),
            "beats": beats, "assets": [a for b in beats for a in b["_assets"]][:0], "duration": float(be[-1])}
+    # Wide foreground -> point opening (level-up 4): `region.wide_bbox` is the continent / sea
+    # foreground the episode opens on; the planner zooms from it into the first beat's framing
+    # with the learned exp_out curve, so no episode starts already cropped to its subject.
+    region = spec.get("region") or {}
+    if region.get("wide_bbox"):
+        out["wide_open"] = {"bbox": [float(v) for v in region["wide_bbox"]],
+                            "t1": float(region.get("wide_open_s", 1.5)),
+                            "pad": float(region.get("wide_pad", 0.0)),
+                            "min_span_deg": float(region.get("wide_min_span", 30.0))}
     # assets are episode-level: attach the ones a beat stages (camera ident needs lonlat/path)
     out["assets"] = [_asset_entry(a) for a in spec["assets"]]
     for b in beats:
@@ -463,6 +476,27 @@ def staging_spec(spec: dict, timing: dict) -> dict:
     return scene
 
 
+# --------------------------------------------------------------------------- plate passes
+def focus_dim(frame_bgr: np.ndarray, x: float, y: float, radius_px: float,
+              amount: float = 0.08, feather_px: float = 26.0) -> np.ndarray:
+    """Mute everything outside a radius around the beat's subject (visual.palette.focus_dim).
+
+    The reference pulls the eye to the chokepoint by lowering the value of the non-target map
+    by 0.08 V with a 26 px feather instead of drawing attention on top of it. Applied to the
+    plate before the country fills, so the subject country keeps its own ink.
+    """
+    if radius_px <= 0 or amount <= 0:
+        return frame_bgr
+    h, w = frame_bgr.shape[:2]
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    d = np.sqrt((xx - float(x)) ** 2 + (yy - float(y)) ** 2)
+    f = float(max(1.0, feather_px))
+    keep = np.clip((float(radius_px) - d) / f + 0.5, 0.0, 1.0)          # 1 inside, 0 outside
+    mul = (1.0 - float(amount) * (1.0 - keep))[..., None]
+    out = frame_bgr.astype(np.float32) * mul
+    return np.clip(out, 0, 255).astype(np.uint8)
+
+
 # --------------------------------------------------------------------------- staging
 
 class Stage:
@@ -499,6 +533,11 @@ class Stage:
             flags = {"has_mesh": False, "licensed": False,
                      "has_proper_name": any(a.get("proper_name") for a in scene["assets"]
                                             if a.get("beat_id") == b["beat_id"]),
+                     # GGT call-out grammar: a type's first appearance also earns a short tag
+                     # (ggt_flag_callout_visual.json fast_object_identification), so the hard
+                     # "proper name only" gate opens when the grammar allows type names.
+                     "ident_tag_type_names": bool((((tokens or {}).get("ggt") or {})
+                                                    .get("ident_tag") or {}).get("allow_type_name")),
                      "ship_hero_scale": False}
             ctx = {"beat_type": b.get("beat_type"), "first_mentions": first, "repeat_mentions": repeat,
                    "focus_assets": list(b.get("focus_assets") or []), "line": b.get("narration") or "",
@@ -556,6 +595,12 @@ class EpisodeRenderer:
         self.narr_suppress: dict[str, tuple[int, ...]] = {
             k: tuple(id(v) for v in vals) for k, vals in (narr_suppress or {}).items()}
         self.tokens = stage.tokens
+        # Map labels are all-caps in the reference look; a spec pins that here (the learned
+        # table stays the default for every other look).
+        if (spec.get("labels") or {}).get("case"):
+            self.tokens["label_case"] = str(spec["labels"]["case"])
+        if (spec.get("labels") or {}).get("halo_px"):
+            self.tokens["label_halo_px"] = float(spec["labels"]["halo_px"])
         self.duration = float(timing["beat_ends"][-1])
         self.presets = json.loads((HERE / "geoglobetales_presets.json").read_text())
 
@@ -632,7 +677,21 @@ class EpisodeRenderer:
                                   log=print)
         self.plate_paths = {str(Path(p).stem).rsplit("_", 1)[0]: Path(p) for p in [*world, *ladder]}
         self.plate_paths.update({Path(p).stem: Path(p) for p in [*world, *ladder]})
-        self.stack = MP.PlateStack([*world, *ladder])
+        plate_jsons = [*world, *ladder]
+        t25 = (spec.get("region") or {}).get("terrain_25d")
+        if t25:
+            # 2.5D terrain shading (hillshade + cast shadow + warm/cool light) baked into the
+            # plate ladder once, clouds off (ggt_25d). Perspective stays the frame homography.
+            baked = GL25D.bake_stack(plate_jsons, relief=float((t25 or {}).get("relief", 1.0)),
+                                     shadow=float((t25 or {}).get("shadow", 1.0)))
+            for js in baked:
+                try:
+                    m = json.loads(Path(js).read_text())
+                    self.plate_paths[str(m["name"])] = Path(js)
+                except Exception:  # noqa: BLE001
+                    pass
+            plate_jsons = baked
+        self.stack = MP.PlateStack(plate_jsons)
         self.plate_js = self._border_plate(spec["region"]["bbox"])
         gj = Path(json.loads(Path(self.plate_js).read_text())["smoothed_borders_geojson"])
         self.border_layer = VB.VectorBorderLayer([gj])
@@ -670,6 +729,24 @@ class EpisodeRenderer:
         self.route_log: list[dict] = []
         self.ident_frames: dict[str, list[tuple[float, bool]]] = {}
 
+        # --- GGT level pack: the four look upgrades as shared parts (ggt_level.py) ------------
+        # 3D horizon tilt (subtle; `render: {tilt: 0.0}` in a spec turns it off), the night /
+        # tactical plate flag, and the country-fill geometry cache. The homography is applied to
+        # the plate *and* to every overlay screen point, so nothing drifts.
+        render_opts = spec.get("render") or {}
+        self.tilt = GL.TiltProjection(float(render_opts.get("tilt", 0.10)))
+        self.night_beats = {str(b.get("id")) for b in spec["beats"]
+                            if str(b.get("plate") or "") == "night"}
+        self._poly_cache: dict[str, tuple] = {}
+        self.level_frames: list[dict] = []
+        # Flag branch (ggt_flag_rules): the decision per (beat, country) and the frames that
+        # actually painted a fill, so a sheet or a QC can read what the rule chose.
+        self.flag_decisions: dict[str, dict] = {}
+        self.flag_frames: list[dict] = []
+        self.tone_opts = dict(render_opts)
+        self.hsv_samples: list[dict] = []
+        self._hsv_next = 0.0
+
         self.ocean_tile = cv2.imread(str(K.ASSETS_DIR / "ocean_photo_seamless.jpg"))
         self.vignette = self.extras.vignette()
         self.band_a = K.caption_band_alpha()
@@ -682,6 +759,21 @@ class EpisodeRenderer:
             self.chunks = self._chunks_from_words(timing)
         self.occ_frames: list[dict] = []
         self.region_frames: list[dict] = []
+        self.zone_frames: list[dict] = []
+        # GeoGlobeTales parts (2026-12-01): chokepoint range rings, red teardrop route pins and
+        # first-appearance type tags. Recorded so the grammar gate judges what was drawn.
+        self.ring_records: list[dict] = []
+        self.pin_records: list[dict] = []
+        self.tag_records: list[dict] = []
+        self.focus_records: list[dict] = []
+        # The beat that stages each asset first: a type's name tag belongs to the beat that
+        # introduces the type, not to every later beat that happens to draw it.
+        self.asset_first_beat: dict[str, str] = {}
+        for _a in (self.scene.get("assets") or []):
+            if _a.get("id") and _a.get("beat_id"):
+                self.asset_first_beat.setdefault(str(_a["id"]), str(_a["beat_id"]))
+        # One country, one flag form for the whole episode (pinned from the smallest frame).
+        self._pin_episode_flags()
 
     # ---- helpers
     @staticmethod
@@ -734,13 +826,97 @@ class EpisodeRenderer:
         return idx
 
     # ---- frame
-    def plate_frame(self, t: float) -> Image.Image:
-        """The map under everything: terrain, grade, borders, vignette - no hulls, labels or routes.
+    def country_polys(self, name: str) -> tuple:
+        """Exterior rings of one country (Natural Earth 10m), cached per render."""
+        if name not in self._poly_cache:
+            self._poly_cache[name] = GL.country_polygons(name)
+        return self._poly_cache[name]
 
-        G-ASSET-PLATE reads this, so a hull's own colour (a red tanker) can never read as land.
+    def _fill_ops(self, beat: dict, t_local: float, dur: float) -> list[tuple[dict, float]]:
+        """This beat's country fills and their appear alpha (+ optional exit fade)."""
+        out = []
+        for op in beat.get("ops") or []:
+            if op.get("op") != "fill":
+                continue
+            t_in = float(op.get("at_frac", 0.0)) * dur
+            t_out = float(op.get("until_frac", 1.0)) * dur
+            a = GL.envelope(t_local, t_in, t_out, float(op.get("fade_s", 0.35)),
+                            float(op.get("exit_fade_s", 0.2)))
+            if a > 0:
+                out.append((op, a))
+        return out
+
+    def _zone_ops(self, beat: dict, t_local: float, dur: float) -> list[tuple[dict, float]]:
+        """This beat's hatch zones (`hatch_zone`) and their appear alpha."""
+        out = []
+        for op in beat.get("ops") or []:
+            if op.get("op") != "hatch_zone":
+                continue
+            t_in = float(op.get("at_frac", 0.0)) * dur
+            t_out = float(op.get("until_frac", 1.0)) * dur
+            a = GL.envelope(t_local, t_in, t_out, float(op.get("fade_s", 0.35)),
+                            float(op.get("exit_fade_s", 0.2)))
+            if a > 0:
+                out.append((op, a))
+        return out
+
+    def _pin_episode_flags(self) -> None:
+        """Pin each named country to one flag form for the whole episode.
+
+        The camera zooms in and out, so a per-frame decision made a country flip between a
+        territory fill and a card mid-shot (user, 2026-12-01: "줌인·줌아웃 시에 표현이 엄청
+        변경되면서 보기에 너무 안 좋을 것 같다"). The mode is therefore decided once, from the
+        country's *smallest* on-screen appearance (its most zoomed-out frame), and that one
+        decision is what every beat draws.
+        """
+        want: dict[str, list[dict]] = {}
+        remote: dict[str, bool] = {}
+        subject: dict[str, bool] = {}
+        for bi, beat in enumerate(self.spec["beats"]):
+            bs = float(self.timing["beat_starts"][bi])
+            dur = max(1e-3, float(self.timing["beat_ends"][bi]) - bs)
+            for op in beat.get("ops") or []:
+                kind = op.get("op")
+                if kind not in ("fill", "micro_flag"):
+                    continue
+                if kind == "fill" and not op.get("flag"):
+                    continue
+                country = op.get("country")
+                if not country:
+                    continue
+                polys = self.country_polys(str(country))
+                if not polys:
+                    continue
+                t = bs + float(op.get("at_frac", 0.0)) * dur
+                lon, lat, span, _ = self.plan.evaluate(t)
+                m = FRG.measure(GL.project(polys, lambda p: K.MP_screen(p, lon, lat, span)))
+                want.setdefault(str(country), []).append({"t": round(float(t), 2), **m})
+                remote[str(country)] = bool(remote.get(str(country)) or op.get("remote"))
+                # The episode's own subject country (spec `subject: true`) is filled even in the
+                # wide opening: the min-area rule keeps a zoom from swapping a card for a fill,
+                # but a subject country the narrator is about must not become a badge because
+                # the establishing shot makes it small for one second (user: 지부티 같은 초소형만
+                # 카드, 주역 국가는 국기 채움).
+                subject[str(country)] = bool(subject.get(str(country)) or op.get("subject"))
+        self.flag_modes: dict[str, dict] = {}
+        for k, v in want.items():
+            dec = FRG.decide_episode(v, remote=remote.get(k, False))
+            if subject.get(k) and not remote.get(k):
+                dec = dict(dec, mode="territory_flag_fill", reason="episode_subject_country",
+                           rule_area_min_px2=None)
+            self.flag_modes[k] = dec
+
+    def _plate_image(self, t: float, with_tilt: bool = False) -> np.ndarray:
+        """The map under everything (BGR): terrain, grade, borders, night ink, country fills.
+
+        ``with_tilt`` applies the shared perspective homography - the plate and every overlay
+        point go through the same matrix, so the map and its annotation stay registered.
+        G-ASSET-PLATE asks for the untilted plate (it samples a hull's own pixel by ortho
+        geometry), so the QC reads the same projection it measures in.
         """
         bi = self.beat_index(t)
-        bid = self.spec["beats"][bi]["id"]
+        beat = self.spec["beats"][bi]
+        bid = beat["id"]
         bs = float(self.timing["beat_starts"][bi])
         dur = max(1e-3, float(self.timing["beat_ends"][bi]) - bs)
         lon, lat, span, _ = self.plan.evaluate(t)
@@ -749,9 +925,130 @@ class EpisodeRenderer:
         if self.ocean_tile is not None:
             frame = K.blend_ocean_texture(frame, self.ocean_tile, lon, lat, span)
         frame = self.extras.grade(frame)
+        # The measured GGT plate grade (visual.plates.satellite): raw hillshade -> the
+        # reference's dark-navy briefing plate. One token, so a re-measurement moves the
+        # look and the grammar gate together.
+        frame = GL.satellite_look(frame, self.tokens.get("plate_look"),
+                                  amount=float((self.spec.get("render") or {}).get("look", 1.0)))
+        # Night / tactical plate: solid ink, no hatch stripes (the brief's level-up 2). Applied
+        # before the borders, so the national hairlines keep their normal ink instead of being
+        # darkened with the photograph underneath them.
+        night = bid in self.night_beats
+        if night:
+            frame = GL.night_frame(frame)
         frame = self.extras.canal_water(frame, self.water_grid, lon, lat, span)
         frame = self.border_layer.render(frame, lon, lat, span)
         frame = np.clip(frame.astype(np.float32) * self.vignette, 0, 255).astype(np.uint8)
+        # Focus dim (visual.palette.focus_dim): a beat that names a chokepoint mutes the rest of
+        # the plate by its own measured -0.08 V / 26 px feather, before any country ink.
+        fd = next((op for op in (beat.get("ops") or []) if op.get("op") == "focus_dim"), None)
+        if fd is not None:
+            a_fd = GL.envelope(t - bs, float(fd.get("at_frac", 0.0)) * dur,
+                               float(fd.get("until_frac", 1.0)) * dur, 0.4, 0.25)
+            if a_fd > 0:
+                cfg = dict(self.tokens["ggt"].get("focus_dim") or {})
+                fpt = fd.get("at") or beat.get("focus")
+                if fpt is None:
+                    fpt = [lon, lat]
+                fx, fy = K.MP_screen(_point(self.spec, fpt), lon, lat, span)
+                r_px = float(fd.get("r_px") or 0.0)
+                if not r_px and fd.get("r_km"):
+                    p1 = [float(_point(self.spec, fpt)[0]) + 1.0, float(_point(self.spec, fpt)[1])]
+                    qx, _qy = K.MP_screen(p1, lon, lat, span)
+                    px_per_km = abs(qx - fx) / max(1e-6, 111.32 * max(0.15, math.cos(math.radians(float(_point(self.spec, fpt)[1])))))
+                    r_px = float(fd["r_km"]) * px_per_km
+                if not r_px:
+                    r_px = 0.42 * W
+                frame = focus_dim(frame, fx, fy, r_px * 1.0,
+                                  amount=abs(float(cfg.get("d_v") or -0.08)) * a_fd,
+                                  feather_px=float(fd.get("feather_px") or cfg.get("feather_px") or 26.0))
+                self.focus_records.append({"t": round(float(t), 3), "beat": bid,
+                                           "at": [round(fx, 1), round(fy, 1)],
+                                           "r_px": round(r_px, 1), "alpha": round(a_fd, 3),
+                                           "d_v": cfg.get("d_v"),
+                                           "feather_px": cfg.get("feather_px")})
+        # Documentary broadcast tone (ggt_docu_tone): a 5-10 % centre-weighted spotlight so
+        # cream type keeps its contrast on a dark sea or a desert. Off unless the spec asks.
+        tone = self.tone_opts
+        if tone.get("tone") == "docu":
+            frame = DTL.spotlight(frame, float(tone.get("spotlight", DTL.TONE["spotlight"])))
+
+        # Country fills: solid ink (+hatch on a day plate) with a cream rim and outer glow.
+        fills = self._fill_ops(beat, t - bs, dur)
+        if fills:
+            base_scr = lambda p: K.MP_screen(p, lon, lat, span)  # noqa: E731
+            for op, a in fills:
+                name = op.get("country") or op.get("name") or ""
+                polys = self.country_polys(name)
+                if not polys:
+                    continue
+                scr_polys = GL.project(polys, base_scr)
+                # Flag representation (ggt_flag_rules): `flag: YE` fills the territory with the
+                # national flag instead of a flat ink. `mode: auto` asks the committed rule
+                # (area/min-side at the beat anchor camera) and paints nothing when the rule
+                # says the subject is too small to read - a `micro_flag`/`flag_pair` op then
+                # carries the card instead.
+                code = op.get("flag")
+                if code:
+                    meas = FRG.measure(scr_polys)
+                    key = f"{bid}:{name}"
+                    # One form per country for the whole episode (ggt_flag_rules.decide_episode):
+                    # the pinned mode was decided from this country's most zoomed-out frame, so
+                    # a zoom can never swap a territory fill for a card mid-shot.
+                    dec = self.flag_modes.get(str(name)) or {"t": round(float(t), 3),
+                                                             **FRG.decide(meas, remote=bool(op.get("remote")))}
+                    self.flag_decisions.setdefault(key, {"t": round(float(t), 3), **dec,
+                                                        "here": meas})
+                    if str(op.get("mode") or "auto") == "auto" and \
+                            dec["mode"] != "territory_flag_fill":
+                        self.flag_frames.append({"t": round(float(t), 3), "beat": bid,
+                                                 "country": name, "drawn": False, **dec})
+                        continue
+                    frame, frec = FRG.territory_flag_fill(
+                        frame, scr_polys, str(code), alpha=float(op.get("alpha", 0.58)) * a,
+                        relief=float(op.get("relief", 0.85)),
+                        rim=GL.hex_rgb(op.get("rim") or "#F8F4E6", GL.CREAM),
+                        rim_w=int(op.get("rim_w", 4)), glow=float(op.get("glow", 0.55)) * a,
+                        desat=float(op.get("desat", 0.0)))
+                    self.flag_frames.append({"t": round(float(t), 3), "beat": bid,
+                                             "country": name, **dec, **frec})
+                    continue
+                hatch = bool(op.get("hatch", True)) and not night and not bool(op.get("solid"))
+                frame = GL.solid_fill(
+                    frame, scr_polys, op.get("color") or "#E2762C",
+                    alpha=float(op.get("alpha", 0.86)) * a, hatch=hatch,
+                    hatch_alpha=float(op.get("hatch_alpha", 0.92)) * a if hatch else 0.0,
+                    rim=GL.hex_rgb(op.get("rim") or "#F8F4E6", GL.CREAM),
+                    rim_w=int(op.get("rim_w", 3)),
+                    glow=float(op.get("glow", 0.5)),
+                    rim_backing=float(op.get("rim_backing", 0.0)))
+        # Zones a beat is describing (a controlled pocket, a blockaded water, a threat range):
+        # diagonal hatch, never the country's own flag fill (ggt_flag_rules.hatch_zone).
+        for op, a in self._zone_ops(beat, t - bs, dur):
+            zname = str(op.get("zone") or op.get("name") or "")
+            zone = (self.spec.get("geo", {}).get("zones") or {}).get(zname) or {}
+            ring = zone.get("polygon") or []
+            if len(ring) < 3:
+                continue
+            scr = [[K.MP_screen(p, lon, lat, span) for p in ring]]
+            frame, zrec = FRG.hatch_zone(
+                frame, scr, color=str(op.get("color") or "#E2762C"),
+                alpha=float(op.get("alpha", 0.34)) * a,
+                hatch_alpha=float(op.get("hatch_alpha", 0.62)) * a,
+                rim=GL.hex_rgb(op.get("rim") or "#F8F4E6", GL.CREAM),
+                rim_w=int(op.get("rim_w", 5)), glow=float(op.get("glow", 0.40)) * a,
+                gap_px=float(op.get("gap_px", 26.0)), width_px=float(op.get("width_px", 4.0)))
+            self.zone_frames.append({"t": round(float(t), 3), "beat": bid, "zone": zname, **zrec})
+        if with_tilt:
+            frame = self.tilt.warp(frame)
+        return frame
+
+    def plate_frame(self, t: float) -> Image.Image:
+        """The map under everything: terrain, grade, borders, vignette - no hulls, labels or routes.
+
+        G-ASSET-PLATE reads this, so a hull's own colour (a red tanker) can never read as land.
+        """
+        frame = self._plate_image(t, with_tilt=False)
         return Image.fromarray(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
 
     def frame(self, t: float) -> Image.Image:
@@ -767,13 +1064,7 @@ class EpisodeRenderer:
 
         lon, lat, span, _ = self.plan.evaluate(t)
         tint, tw = self._tint_for(bid, mods, t, bs, dur)
-        frame, _ = self.stack.render(lon, lat, span, tint, tw)
-        if self.ocean_tile is not None:
-            frame = K.blend_ocean_texture(frame, self.ocean_tile, lon, lat, span)
-        frame = self.extras.grade(frame)
-        frame = self.extras.canal_water(frame, self.water_grid, lon, lat, span)
-        frame = self.border_layer.render(frame, lon, lat, span)
-        frame = np.clip(frame.astype(np.float32) * self.vignette, 0, 255).astype(np.uint8)
+        frame = self._plate_image(t, with_tilt=True)
         pil = Image.fromarray(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)).convert("RGBA")
         self.layer_order = ["plate"]
         ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
@@ -782,9 +1073,24 @@ class EpisodeRenderer:
         # annotation would dissolve to 30 % exactly where a beat frames it low in shot.
         asset_ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         asset_d = ImageDraw.Draw(asset_ov)
+        # Additive light layer for the level pack (pin halo, flag pair light). Kept apart from
+        # `ov` so a glow never dims with the caption-band alpha: light adds, ink fades.
+        glow_ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
 
         def scr(p):
-            return K.MP_screen(p, lon, lat, span)
+            # One projection for plate ink and annotation: the tilt is the frame's, not a
+            # per-element choice, so a border and a route on it cannot drift apart.
+            return self.tilt.map(K.MP_screen(p, lon, lat, span))
+
+        _luma_box: dict = {}
+
+        def plate_luma_fn():
+            """Plate luma of this frame in 0..255 (cached): the water ring under a hull is read
+            from it, so it must be the same scale G-ASSET-CONTRAST and _separation_lift use."""
+            if "a" not in _luma_box:
+                arr = np.asarray(pil.convert("RGB"), dtype=np.float32)
+                _luma_box["a"] = 0.299 * arr[..., 0] + 0.587 * arr[..., 1] + 0.114 * arr[..., 2]
+            return _luma_box["a"]
 
         pending: list[dict] = []
         asset_boxes: list[tuple[int, int, int, int]] = []
@@ -810,8 +1116,16 @@ class EpisodeRenderer:
             self.region_frames.append({"t": round(float(t), 4), "beat": bid,
                                        "tw": round(float(tw), 4), "glow": bool(glow)})
 
+        # Documentary tone: a 1/4-res luma map of the plate so a hairline label can pick its
+        # own ink instead of printing cream on a bright wash (brief: "지명 대비 보완").
+        if (self.spec.get("render") or {}).get("tone") == "docu":
+            small = np.asarray(pil.convert("RGB").resize((270, 480)), dtype=np.float32)
+            ctx_luma = 0.2126 * small[..., 0] + 0.7152 * small[..., 1] + 0.0722 * small[..., 2]
+        else:
+            ctx_luma = None
         ctx = {"ov": ov, "d": d, "scr": scr, "box_around": box_around, "pending": pending,
-               "asset_ov": asset_ov, "asset_d": asset_d,
+               "luma_small": ctx_luma, "plate_luma_fn": plate_luma_fn,
+               "asset_ov": asset_ov, "asset_d": asset_d, "glow_ov": glow_ov,
                "asset_boxes": asset_boxes, "beat": beat, "bid": bid, "bi": bi, "t": t,
                "t_local": t_local, "dur": dur, "mods": mods, "measure": None,
                "lines": lines, "drawn": drawn}
@@ -832,6 +1146,11 @@ class EpisodeRenderer:
 
         if measure_layer is not None:
             pil = measure_layer.composite(pil.convert("RGB")).convert("RGBA")
+        if glow_ov.getbbox() is not None:
+            # Light goes on the plate, under every ink stroke and letter: the bloom must never
+            # wash out the words that sit on top of it.
+            pil = Image.fromarray(GL.add_bloom(np.asarray(pil.convert("RGB")), glow_ov,
+                                               strength=0.85, radius=16.0)).convert("RGBA")
 
         # Typography goes on its own layer: the caption band alpha must not dim labels
         # (red_sea lost 30% label alpha on 142 frames) - placement keeps them out of the band.
@@ -923,6 +1242,16 @@ class EpisodeRenderer:
         if self.measure_text_pixels:
             composited = np.asarray(Image.alpha_composite(pil, ov).convert("RGB"))
             self._measure_text_pixels(composited, placed, t)
+            # G-GRAMMAR visual-similarity input: one HSV mean per second of the composited
+            # frame, measured on the same playthrough the video comes from.
+            if t >= self._hsv_next - 1e-9:
+                small = cv2.resize(composited, (270, 480), interpolation=cv2.INTER_AREA)
+                hsv = cv2.cvtColor(small, cv2.COLOR_RGB2HSV)
+                self.hsv_samples.append({"t": round(float(t), 2),
+                                         "hsv_mean": [round(float(hsv[..., 0].mean()), 1),
+                                                      round(float(hsv[..., 1].mean()) / 255.0, 4),
+                                                      round(float(hsv[..., 2].mean()) / 255.0, 4)]})
+                self._hsv_next = float(t) + 1.0
         K.draw_captions(ov, self.chunks[bi], max(0.0, t_local), self.f_cap)
         self.layer_order.append("captions")
         self._note_ident_visibility(t, drawn)
@@ -1242,16 +1571,18 @@ class EpisodeRenderer:
     def _queue_route_stroke(self, ctx: dict, pts: list, *, outline: int, width: int,
                             outline_col: tuple, col: tuple, fade: float,
                             dashed: bool, dash: tuple, arrow: bool = False,
-                            arrow_outline: tuple | None = None, arrow_size: float = 14.0) -> None:
+                            arrow_outline: tuple | None = None, arrow_size: float = 14.0,
+                            thin: bool = False, thin_px: float = 2.0) -> None:
         """Defer a route stroke until typography is placed so it can be gapped under labels."""
         ctx.setdefault("route_strokes", []).append({
             "pts": pts, "outline": int(outline), "width": int(width),
             "outline_col": outline_col, "col": col, "fade": float(fade),
             "dashed": bool(dashed), "dash": dash, "arrow": bool(arrow),
             "arrow_outline": arrow_outline, "arrow_size": float(arrow_size),
+            "thin": bool(thin), "thin_px": float(thin_px),
         })
         # Full polyline is still an obstacle for placement; occ is revised after the knockout.
-        ctx["lines"].append({"pts": pts, "w": 12.0 if dashed else 11.0,
+        ctx["lines"].append({"pts": pts, "w": float(thin_px) * 2.0 if thin else (12.0 if dashed else 11.0),
                              "duty": (24.0 / 39.0) if dashed else 1.0, "gap": True})
 
     def _paint_route_strokes(self, ctx: dict) -> None:
@@ -1266,7 +1597,13 @@ class EpisodeRenderer:
             pts = [tuple(float(v) for v in p) for p in (st["pts"] or [])]
             if len(pts) < 2:
                 continue
-            if st["dashed"]:
+            if st.get("thin"):
+                # Documentary tone: a hairline route, antialiased, with a small open head.
+                DTL.thin_line(ctx["ov"], pts, width=float(st.get("thin_px") or 2.0),
+                              col=tuple(st["col"][:3]), alpha=float(st["col"][3]) / 255.0 * float(st["fade"]),
+                              dashed=st["dashed"], arrow=st["arrow"],
+                              head_px=float(st.get("arrow_size") or 9.0))
+            elif st["dashed"]:
                 on, off = st["dash"]
                 K.dashed(d, pts, on=on, off=off, fill=st["outline_col"], width=st["outline"])
                 K.dashed(d, pts, on=on, off=off, fill=st["col"], width=st["width"])
@@ -1359,6 +1696,26 @@ class EpisodeRenderer:
                   fill=(8, 10, 14, int(220 * a)))
         d.ellipse((p1[0] - r, p1[1] - r, p1[0] + r, p1[1] + r),
                   fill=(250, 250, 248, int(240 * a)))
+
+    def _water_luma(self, ctx: dict, x: float, y: float, hull_px: float) -> float | None:
+        """Median plate luma on a ring just outside the hull (the gate's own water ring).
+
+        G-ASSET-CONTRAST compares the hull's pixels with the water around it, so the hull's
+        separation lift has to be driven by the same ring. The plate (before any hull) is read
+        once per frame and cached on the ctx.
+        """
+        fn = ctx.get("plate_luma_fn")
+        if fn is None:
+            return None
+        luma = fn()
+        r = max(18.0, float(hull_px) * 0.85)
+        vals = []
+        for k in range(12):
+            ang = 2 * math.pi * k / 12.0
+            xx = int(max(0, min(W - 1, x + r * math.cos(ang))))
+            yy = int(max(0, min(H - 1, y + r * math.sin(ang))))
+            vals.append(float(luma[yy, xx]))
+        return float(np.median(vals)) if vals else None
 
     def _label_bg_luma(self, luma: np.ndarray, rec: dict) -> float:
         """Median luminance of the plate under a label (the fill rule's input)."""
@@ -1453,10 +1810,30 @@ def _queue_number(self, ctx, text, x, y, sub=None, dx=0.0, dy=0.0, follow=False,
                                      "fill_p": None, "fill_s": None}})
 
 
+
+# GeoGlobeTales first-appearance type tags: the generic name a type shows ONCE, on the
+# picture (ggt_flag_callout_visual.json red_sea_v5_policy: "CONTAINER SHIP on first Asia-route
+# appearance ... a repeat so no tag; MISSILE and DRONE once each on the attack beat").
+_TYPE_TAG = {"container_ship": "CONTAINER SHIP", "tanker": "TANKER", "car_carrier": "CAR CARRIER",
+             "cruise_missile": "MISSILE", "fpv_drone": "DRONE", "fighter": "FIGHTER",
+             "helicopter": "HELICOPTER", "warship": "WARSHIP"}
+
+
+def accent_rgba(tokens: dict, alpha: int = 235) -> tuple[int, int, int, int]:
+    """Accent ink of the type system, single-sourced from learned_grammar.json.
+
+    The reference type system has one accent colour (rules.yaml typography.accent_hex, carried
+    by the grammar table); the renderer used to keep three copies of its RGB bytes.
+    """
+    hexv = str(tokens.get("accent_hex") or "#FFC93C").lstrip("#")
+    r, g, b = (int(hexv[i:i + 2], 16) for i in (0, 2, 4))
+    return (r, g, b, alpha)
+
+
 def op_dot(self, ctx, op):
     p = _point(self.spec, op["at"])
     x, y = ctx["scr"](p)
-    color = {"accent": (255, 201, 60, 235), "red": (228, 68, 52, 235)}.get(op.get("color"), (255, 201, 60, 235))
+    color = {"accent": accent_rgba(self.tokens), "red": (228, 68, 52, 235)}.get(op.get("color"), accent_rgba(self.tokens))
     r = 11
     ctx["d"].ellipse((x - r, y - r, x + r, y + r), fill=color, outline=(12, 16, 20, 255), width=3)
     ctx["box_around"](x, y, r + 5, r + 5)
@@ -1477,7 +1854,7 @@ def op_ring(self, ctx, op):
     if until is not None and ctx["t_local"] >= float(until):
         return ctx
     r = 10 + 4 * math.sin(t * 9) if op.get("pulse", True) else 14
-    ctx["d"].ellipse((x - r, y - r, x + r, y + r), fill=(255, 201, 60, 235), outline=(12, 16, 20, 255), width=3)
+    ctx["d"].ellipse((x - r, y - r, x + r, y + r), fill=accent_rgba(self.tokens), outline=(12, 16, 20, 255), width=3)
     ctx["box_around"](x, y, r + 4, r + 4)
     lb = op.get("label")
     if lb and (lb.get("until") is None or ctx["t_local"] < float(lb["until"])):
@@ -1485,6 +1862,69 @@ def op_ring(self, ctx, op):
         _queue_label(self, ctx, self.text.case(kind, lb["text"]), x, y, dx=lb.get("dx", 0), dy=lb.get("dy", 64),
                      rid=f"geo:{lb['text']}", kind=kind, font=self.text.font(kind),
                      tilt=self.text.tilt(kind), style_px=(self.text.style(kind).get("px") or {}).get("p50"))
+    return ctx
+
+
+def op_chokepoint_ring(self, ctx, op):
+    """GeoGlobeTales chokepoint range rings (visual.region.chokepoint_ring).
+
+    Two dashed gold rings at the grammar's own radii (250 / 500 km), pulsing at its own period:
+    the reference way of saying "this gap is the thing" without a call-out. The radii are
+    kilometres, so they are projected with this frame's scale and stay on the strait while the
+    camera pushes in (a screen-fixed ring would detach from the water it marks).
+    """
+    a = _level_alpha(ctx, op)
+    if a <= 0:
+        return ctx
+    p = _point(self.spec, op["at"])
+    x, y = ctx["scr"](p)
+    if not MOD.on_screen(x, y, margin=-40):
+        return ctx
+    cfg = dict(self.tokens["ggt"]["chokepoint_ring"])
+    if op.get("radii_km"):
+        cfg["radii_km"] = list(op["radii_km"])
+    if op.get("pulse") is False:
+        cfg["pulse"] = {}
+    # km -> px from this frame's own projection (never a fixed px radius)
+    p1 = [float(p[0]) + 1.0, float(p[1])]
+    x1, _y1 = ctx["scr"](p1)
+    px_per_deg = abs(x1 - x)
+    px_per_km = px_per_deg / max(1e-6, 111.32 * max(0.15, math.cos(math.radians(float(p[1])))))
+    rec = GL.range_rings(ctx["ov"], ctx["glow_ov"], x, y, px_per_km, cfg, alpha=a, t=ctx["t"])
+    if rec.get("drawn"):
+        biggest = max(r["r_px"] for r in rec["rings"])
+        ctx["box_around"](x, y, min(biggest, W * 0.5), min(biggest, H * 0.5))
+        self.ring_records.append({"t": round(float(ctx["t"]), 3), "beat": ctx["bid"],
+                                  "px_per_km": round(px_per_km, 2), **rec})
+    return ctx
+
+
+def op_pin(self, ctx, op):
+    """Route-point pin: the GGT red teardrop (53x72 px), tip on the place.
+
+    The reference marks a point on a route with this, not with a 3D photo tack or a glowing
+    ball (ggt_flag_callout_visual.json pins.style). Height comes from the call-out grammar.
+    """
+    a = _level_alpha(ctx, op)
+    if a <= 0:
+        return ctx
+    x, y = ctx["scr"](_point(self.spec, op["at"]))
+    if not MOD.on_screen(x, y, margin=30):
+        return ctx
+    size = (self.tokens["ggt"].get("pins") or {}).get("size_px_1080x1920") or [53, 72]
+    h = float(op.get("h") or size[1])
+    rec = GL.red_pin(ctx["asset_ov"], ctx["glow_ov"], x, y, h=h, alpha=a)
+    if rec.get("drawn"):
+        ctx["box_around"](x, y - h * 0.5, rec["w_px"] * 0.6, h * 0.62)
+        self.pin_records.append({"t": round(float(ctx["t"]), 3), "beat": ctx["bid"],
+                                 "x": round(x, 1), "y": round(y, 1), **rec})
+    lb = op.get("label")
+    if lb and (lb.get("until") is None or ctx["t_local"] < float(lb["until"])):
+        kind = self.text.label_kind(lb["text"], lb.get("type"))
+        _queue_label(self, ctx, self.text.case(kind, lb["text"]), x, y,
+                     dx=lb.get("dx", 0), dy=lb.get("dy", -h - 26), rid=f"geo:{lb['text']}",
+                     kind=kind, font=self.text.font(kind), tilt=self.text.tilt(kind),
+                     style_px=(self.text.style(kind).get("px") or {}).get("p50"))
     return ctx
 
 
@@ -1579,23 +2019,37 @@ def op_route(self, ctx, op):
     fade = 1.0
     if red:
         fade = 1.0 - 0.55 * EASE(min(1.0, (ctx["t_local"] - float(op["red_after"]) * ctx["dur"]) / 0.8))
-    col = (RED[:3] + (int(240 * fade),)) if red else (255, 201, 60, 238)
+    col = (RED[:3] + (int(240 * fade),)) if red else accent_rgba(self.tokens, 238)
     pl = self.extras.path_line()
     dashed_here = rt["style"] == "dashed" or bool(op.get("dashed"))
     want_arrow = bool(op.get("arrow") and len(pts) >= 2 and frac >= 1.0)
-    self._queue_route_stroke(ctx, pts, outline=pl["outline"], width=pl["width"],
-                             outline_col=(10, 14, 18, 175 if dashed_here else int(215 * fade)),
-                             col=col, fade=fade, dashed=dashed_here, dash=pl["dash"],
-                             arrow=want_arrow, arrow_outline=(10, 14, 18, 225), arrow_size=14.0)
+    # Documentary broadcast tone (ggt_docu_tone): a 1.5-2.5 px sharp line with a small open
+    # arrowhead instead of the 6-8 px gold stroke + dark outline. `tone: docu` also switches
+    # the hull to its tactical plot silhouette (see _draw_ship).
+    thin = bool(op.get("thin")) or str(op.get("tone") or "") == "docu"
+    if thin:
+        col = (tuple(op.get("color_rgb") or DTL.HAIRLINE) + (int(238 * fade),))
+        self._queue_route_stroke(ctx, pts, outline=0, width=0,
+                                 outline_col=(0, 0, 0, 0), col=col, fade=fade,
+                                 dashed=dashed_here, dash=pl["dash"], arrow=want_arrow,
+                                 arrow_outline=None, arrow_size=float(op.get("head_px", DTL.TONE["arrow_px"])),
+                                 thin=True, thin_px=float(op.get("width_px", DTL.TONE["route_px"][1])))
+    else:
+        self._queue_route_stroke(ctx, pts, outline=pl["outline"], width=pl["width"],
+                                 outline_col=(10, 14, 18, 175 if dashed_here else int(215 * fade)),
+                                 col=col, fade=fade, dashed=dashed_here, dash=pl["dash"],
+                                 arrow=want_arrow, arrow_outline=(10, 14, 18, 225), arrow_size=14.0)
     self.route_log.append({"bi": ctx["bi"], "name": name, "red": bool(red),
-                           "drawn": round(float(frac), 3)})
+                           "drawn": round(float(frac), 3), "thin": bool(thin)})
     ship = op.get("ship")
     if ship:
-        ctx = _draw_ship(self, ctx, ship, rt, n, route_name=name)
+        ctx = _draw_ship(self, ctx, ship, rt, n, route_name=name,
+                         tone=str(op.get("tone") or ""))
     return ctx
 
 
-def _draw_ship(self, ctx, asset_id: str, rt: dict, n: int, route_name: str = ""):
+def _draw_ship(self, ctx, asset_id: str, rt: dict, n: int, route_name: str = "",
+               tone: str = ""):
     src = next((a for a in self.spec["assets"] if a["id"] == asset_id), None)
     if not src:
         return ctx
@@ -1673,19 +2127,39 @@ def _draw_ship(self, ctx, asset_id: str, rt: dict, n: int, route_name: str = "")
     span = self._span(t)
     size = self.asset.visible_len(atype, self._hero_capped(self.ident_zoom.size_px(t, design, asset_id), span, design),
                                  span_deg=span, frame_w=K.W)
-    want_callout = self.stage.has(ctx["bid"], "ident_tag") and src.get("proper_name")
-    if want_callout:
-        req = self.stage.callouts.request("ship", fr.xy[0], fr.xy[1], src["proper_name"],
+    # First appearance of a TYPE gets the GGT short name tag + brief scale pop; a repeat of the
+    # same type is silent (ggt_flag_callout_visual.json fast_object_identification). A proper
+    # name (GALAXY LEADER) keeps riding its own hull as before.
+    type_label = str(src.get("type_label") or _TYPE_TAG.get(atype, ""))
+    want_callout = bool(self.stage.has(ctx["bid"], "ident_tag"))
+    # A type tag belongs to the beat that INTRODUCES the type (first appearance, GGT rule).
+    # Without this a later beat whose hull happens to be on screen could open a second window.
+    first_beat = self.asset_first_beat.get(asset_id)
+    if type_label and first_beat and first_beat != ctx["bid"] and not src.get("proper_name"):
+        type_label = ""
+    tag_key = asset_id if src.get("proper_name") else f"type:{' '.join(type_label.lower().split())}"
+    if want_callout and (src.get("proper_name") or type_label):
+        text = str(src.get("proper_name") or type_label)
+        req = self.stage.callouts.request("ship", fr.xy[0], fr.xy[1], text,
                                           fr.t_on or t, t, follow_id=asset_id,
-                                          proper_name=src["proper_name"],
+                                          proper_name=src.get("proper_name"),
                                           asset_half_h=size * 0.5,
-                                          label_half_h=LL.text_size(src["proper_name"], self.f_lbl)[1] * 0.5 + 6)
+                                          label_half_h=LL.text_size(text, self.f_lbl)[1] * 0.5 + 6,
+                                          text_is_type=not src.get("proper_name"))
         if req:
             kind = self.text.label_kind(req["text"], "event_title" if req.get("kind") == "proper_name" else None)
             _queue_label(self, ctx, self.text.case(kind, req["text"]), req["ax"], req["ay"], dx=req["pref_dx"],
                          dy=req["pref_dy"], rid=req["id"], kind=kind, follow=True,
                          font=self.text.font(kind), tilt=self.text.tilt(kind),
                          style_px=(self.text.style(kind).get("px") or {}).get("p50"))
+            if req.get("type_tag") and not any(t.get("text") == req["text"] for t in self.tag_records):
+                self.tag_records.append({"t": round(float(t), 3), "beat": ctx["bid"],
+                                         "asset": asset_id, "text": req["text"],
+                                         "hold_s": float((self.tokens["ggt"]["ident_tag"] or {}).get("hold_s") or 1.3),
+                                         "first_appearance": True})
+    pop = self.stage.callouts.pop_mul(tag_key, t)
+    if pop != 1.0:
+        size = size * pop
     ll = MOD.interp_idx(dense, fr.s)
     sprite_key = self.asset.single_sprite(atype, src.get("sprite", ""))
     glon, glat = float(ll[0]), float(ll[1])
@@ -1712,6 +2186,22 @@ def _draw_ship(self, ctx, asset_id: str, rt: dict, n: int, route_name: str = "")
     if vrec["mode"] in ("geo", "readable") and not hero_elsewhere:
         self._heading_arrow(ctx, fr.xy[0], fr.xy[1], fr.angle, vrec["px"], asset_id,
                             speed_px_s=fr.cap, route_name=route_name, s_idx=fr.s)
+    if tone == "docu":
+        # Broadcast tone: the hull is a plot symbol - steel plan silhouette, 1.2 px hairline,
+        # no wake, no photo sprite, no ground shadow. Same recorded position and heading, so
+        # the asset QC reads the same geometry.
+        kind = str(src.get("sprite") or "container")
+        kind = kind if kind in ("container", "tanker", "carrier", "warship") else "container"
+        wpx = int(max(64.0, float(size) * 1.05))
+        rec = DTL.tactical_marker(ctx["asset_ov"], ctx["glow_ov"], fr.xy[0], fr.xy[1], kind,
+                                  w=wpx, angle_deg=math.degrees(fr.angle), alpha=1.0,
+                                  ring=bool(ctx.get("docu_tone_ring", False)))
+        if rec.get("box_px"):
+            b = rec["box_px"]
+            ctx["asset_boxes"].append((int(b[0]), int(b[1]), int(b[2]), int(b[3])))
+        self._prev_seen[asset_id] = bool(fr.visible)
+        self.stage.motion_traces.append(fr.motion_trace(t, asset_id, px_per_idx=_arc_since_last(fr.s)))
+        return ctx
     if vrec["mode"] == "water_marker":
         # Learned alternative: a small water-borne marker where the channel is sub-pixel.
         K.paste_ship_with_wake(ctx["asset_ov"], fr.xy[0], fr.xy[1], fr.angle, vrec["px"],
@@ -1732,7 +2222,8 @@ def _draw_ship(self, ctx, asset_id: str, rt: dict, n: int, route_name: str = "")
             self.stage.sprites[src.get("sprite", "container")],
             self.stage.sprites["wake"], with_wake=wake_on, sid=asset_id, inst_speed_px_s=fr.cap,
             tracker=self.stage.wake_tracker, t_s=t, samples=self.stage.wake_samples,
-            separate=self.asset.separate())
+            separate=self.asset.separate(),
+            bg_luma=self._water_luma(ctx, fr.xy[0], fr.xy[1], vrec["px"]))
         ctx["asset_boxes"].extend(boxes)
     self._prev_seen[asset_id] = bool(fr.visible)
     self.stage.motion_traces.append(fr.motion_trace(t, asset_id, px_per_idx=_arc_since_last(fr.s)))
@@ -1859,6 +2350,28 @@ def op_strikes(self, ctx, op):
             length = self.asset.visible_len(
                 atype, self.asset.scale_px(atype, iz.size_px(t, float(src_asset.get("design_px", 96)), aid)),
                 span_deg=self._span(t), frame_w=K.W)
+            # GGT: MISSILE / DRONE are named once each on this beat, with a brief pop.
+            tlabel = str(src_asset.get("type_label") or _TYPE_TAG.get(atype, ""))
+            tag_key = f"type:{' '.join(tlabel.lower().split())}"
+            if tlabel and self.stage.has(ctx["bid"], "ident_tag"):
+                req = self.stage.callouts.request("type", pose.xy[0], pose.xy[1], tlabel, t0m, t,
+                                                  follow_id=aid, asset_half_h=length * 0.5,
+                                                  label_half_h=LL.text_size(tlabel, self.f_lbl)[1] * 0.5 + 6,
+                                                  text_is_type=True)
+                if req:
+                    kind = self.text.label_kind(req["text"], "event_title")
+                    _queue_label(self, ctx, self.text.case(kind, req["text"]), req["ax"], req["ay"],
+                                 dx=req["pref_dx"], dy=req["pref_dy"], rid=req["id"], kind=kind,
+                                 follow=True, font=self.text.font(kind), tilt=self.text.tilt(kind),
+                                 style_px=(self.text.style(kind).get("px") or {}).get("p50"))
+                    if req.get("type_tag") and not any(t.get("text") == req["text"] for t in self.tag_records):
+                        self.tag_records.append({"t": round(float(t), 3), "beat": ctx["bid"],
+                                                 "asset": aid, "text": req["text"],
+                                                 "hold_s": float((self.tokens["ggt"]["ident_tag"] or {}).get("hold_s") or 1.3),
+                                                 "first_appearance": True})
+            pop = self.stage.callouts.pop_mul(tag_key, t)
+            if pop != 1.0:
+                length = length * pop
             nose = self.asset.nose(atype)
             try:
                 im = self.stage.bank.image(sprite.split(":", 1)[1] if ":" in sprite else sprite)
@@ -1961,6 +2474,242 @@ def op_wash(self, ctx, op):
     return ctx
 
 
+def op_fill(self, ctx, op):
+    """Country fill / rim / hatch. Painted in the plate stage (``_plate_image``), so this op
+    only exists so a spec can declare the fill time: a fill under a label must be ink of the
+    map, below routes and type, never a sticker pasted over them."""
+    return ctx
+
+
+def _level_alpha(ctx, op) -> float:
+    """Appear/exit alpha shared by the point assets (at_frac..until_frac of the beat)."""
+    dur = float(ctx["dur"])
+    t_in = float(op.get("at_frac", 0.0)) * dur
+    t_out = float(op.get("until_frac", 1.0)) * dur
+    return GL.envelope(float(ctx["t_local"]), t_in, t_out,
+                       float(op.get("fade_s", 0.24)), float(op.get("exit_fade_s", 0.2)))
+
+
+def op_hook_text(self, ctx, op):
+    """Hook typography (level-up 1): heavy top-centre block, accent word with a neon bloom,
+    and a thick hand-drawn curved arrow from the block to its point on the map.
+
+    The block is screen-anchored like the reference type; the arrow's tip is re-projected every
+    frame, so the curve tracks the place while the camera settles.
+    """
+    a = _level_alpha(ctx, op)
+    if a <= 0:
+        return ctx
+    lines = tuple(str(v) for v in (op.get("lines") or []))
+    sprite = GL.hook_block(lines, str(op.get("accent") or ""),
+                           int(op.get("size", 104)), int(op.get("small_size", 62)),
+                           str(op.get("accent_hex") or "#FC2822"),
+                           str(op.get("layout") or "block"),
+                           float(op.get("tilt_deg", -6.0)), float(op.get("skew_deg", -7.0)))
+    cx = float(op.get("x", 0.5)) * W
+    cy = float(op.get("y", 0.235)) * H
+    box = GL.draw_hook(ctx["ov"], sprite, cx, cy, a, scale=float(op.get("scale", 1.0)))
+    if op.get("arrow_at"):
+        t0 = float(op.get("arrow_frac", op.get("at_frac", 0.0))) + float(op.get("arrow_delay", 0.12))
+        ta = _level_alpha(ctx, dict(op, at_frac=t0, until_frac=op.get("until_frac", 1.0)))
+        if ta > 0:
+            tx, ty = ctx["scr"](_point(self.spec, op["arrow_at"]))
+            p0 = (cx + float(op.get("arrow_dx", -0.10)) * W, box[3] - 12.0)
+            GL.curved_arrow(ctx["ov"], p0, (tx, ty), bulge=float(op.get("bulge", 0.26)),
+                            width=float(op.get("arrow_width", 11.0)),
+                            col=GL.hex_rgb(op.get("arrow_color") or "#FFFFFF", GL.WHITE),
+                            alpha=ta, head=float(op.get("head", 30.0)),
+                            t_draw=min(1.0, ta * 1.6))
+    if box[2] > box[0]:
+        ctx["box_around"]((box[0] + box[2]) / 2, (box[1] + box[3]) / 2,
+                          (box[2] - box[0]) / 2, (box[3] - box[1]) / 2)
+    return ctx
+
+
+def op_curve_arrow(self, ctx, op):
+    """Free hand-drawn curved arrow between two geo points (or screen fractions)."""
+    a = _level_alpha(ctx, op)
+    if a <= 0:
+        return ctx
+    if op.get("from"):
+        p0 = ctx["scr"](_point(self.spec, op["from"]))
+    else:
+        p0 = (float(op.get("x0", 0.5)) * W, float(op.get("y0", 0.4)) * H)
+    p1 = ctx["scr"](_point(self.spec, op["to"] or op["at"]))
+    GL.curved_arrow(ctx["ov"], p0, p1, bulge=float(op.get("bulge", 0.3)),
+                    width=float(op.get("width", 10.0)),
+                    col=GL.hex_rgb(op.get("color") or "#FFFFFF", GL.WHITE),
+                    alpha=a, head=float(op.get("head", 28.0)),
+                    t_draw=min(1.0, a * 1.5))
+    return ctx
+
+
+def op_flag_pair(self, ctx, op):
+    """3D flag pair card (level-up 3) at a border / chokepoint point.
+
+    Two waving-flag cards pinned to the place, joined by a white bracket: it says who is on
+    each side without a sentence, which is what the reference does where a thin arrow used to
+    be. Flags come from the shared 3D flag bank (``ggt_template/assets/flags3d``).
+    """
+    a = _level_alpha(ctx, op)
+    if a <= 0:
+        return ctx
+    p = _point(self.spec, op["at"])
+    ax, ay = ctx["scr"](p)
+    x, y = ax + float(op.get("dx", 0.0)), ay + float(op.get("dy", 0.0))
+    if not MOD.on_screen(x, y, margin=40):
+        return ctx
+    codes = tuple(op.get("flags") or ["YE", "SA"])
+    # Flags go on the asset layer: the route strokes are repainted above map ink, and a gold
+    # course line running over a flag card reads as a printing error.
+    boxes = GL.flag_pair(ctx["asset_ov"], ctx["glow_ov"], x, y, codes,
+                         w=int(op.get("w", 116)), gap_px=float(op.get("gap_px", 96.0)),
+                         rot=tuple(op.get("rot") or (-8.0, 7.0)),
+                         scale=float(op.get("scale", 1.0)), alpha=a,
+                         stem_to=(ax, ay + float(op.get("stem_px", 26.0))))
+    for b in boxes:
+        ctx["box_around"]((b[0] + b[2]) / 2, (b[1] + b[3]) / 2,
+                          (b[2] - b[0]) / 2, (b[3] - b[1]) / 2)
+    return ctx
+
+
+def op_glow_pin(self, ctx, op):
+    """Glowing map pin (level-up 3): halo + hot core + pulse ring, replacing a plain dot."""
+    a = _level_alpha(ctx, op)
+    if a <= 0:
+        return ctx
+    x, y = ctx["scr"](_point(self.spec, op["at"]))
+    col = {"accent": accent_rgba(self.tokens), "red": (228, 68, 52, 235),
+           "gold": (255, 190, 60, 240), "white": (245, 245, 240, 240)}.get(op.get("color"), (255, 150, 40, 240))
+    r = float(op.get("r", 11.0))
+    pulse = 0.5 + 0.5 * math.sin(float(ctx["t"]) * 6.0) if op.get("pulse", True) else 0.0
+    GL.glow_pin(ctx["asset_ov"], ctx["glow_ov"], x, y, r=r, col=(col[0], col[1], col[2]),
+                alpha=a, pulse=pulse)
+    ctx["box_around"](x, y, r * 2.2, r * 2.2)
+    return ctx
+
+
+def op_micro_flag(self, ctx, op):
+    """Flag card for a subject that is NOT a readable territory (ggt_flag_rules).
+
+    Two cases only: a micro territory / island / strait whose fill would be stripes, and a
+    remote power acting from outside the frame. ``mode: auto`` measures the country polygon on
+    this frame and draws nothing when the rule says the territory is big enough to fill (a
+    `fill` op with `flag:` is then what paints it).
+    """
+    a = _level_alpha(ctx, op)
+    if a <= 0:
+        return ctx
+    country = op.get("country")
+    if country and str(op.get("mode") or "auto") == "auto" and not op.get("remote"):
+        dec = self.flag_modes.get(str(country))
+        if dec is None:
+            polys = self.country_polys(str(country))
+            dec = ({"t": round(float(ctx["t"]), 3),
+                    **FRG.decide(FRG.measure(GL.project(polys, lambda p: ctx["scr"](p))))}
+                   if polys else None)
+        if dec and dec.get("mode") == "territory_flag_fill":
+            return ctx
+    if op.get("at") is not None:
+        x, y = ctx["scr"](_point(self.spec, op["at"]))
+    else:
+        # No point given: the badge sits on the country's own visual centre (the reference puts
+        # the flag + name plate on the territory), not at a guessed screen spot.
+        polys = self.country_polys(str(country)) if country else ()
+        rings = GL.project(polys, lambda p: ctx["scr"](p)) if polys else []
+        pts = [p for ring in rings for p in ring]
+        if not pts:
+            return ctx
+        x = float(sorted(p[0] for p in pts)[len(pts) // 2])
+        y = float(sorted(p[1] for p in pts)[len(pts) // 2])
+    if not MOD.on_screen(x, y, margin=30):
+        return ctx
+    col = {"accent": accent_rgba(self.tokens), "red": (228, 68, 52, 235)}.get(op.get("color"), (255, 150, 40, 240))
+    rec = FRG.micro_flag_pin(ctx["asset_ov"], ctx["glow_ov"], x, y, str(op.get("code") or "YE"),
+                             w=int(op.get("w", 84)), dx=float(op.get("dx", 0.0)),
+                             dy=float(op.get("dy", -62.0)), alpha=a,
+                             ring=bool(op.get("ring", True)), col=(col[0], col[1], col[2]),
+                             label=str(op.get("label") or ""),
+                             label_size=int(op.get("label_size", 26)))
+    if rec.get("box_px"):
+        b = rec["box_px"]
+        ctx["box_around"]((b[0] + b[2]) / 2, (b[1] + b[3]) / 2, (b[2] - b[0]) / 2, (b[3] - b[1]) / 2)
+    return ctx
+
+
+def op_tactical(self, ctx, op):
+    """Documentary tactical marker (ggt_docu_tone): top-down steel hull + optional reticle.
+
+    Not a photo-real hull with a wake: a low-saturation plan silhouette with a 1.2 px hairline,
+    so the map reads as a plot rather than a sticker sheet. A target ring marks the thing the
+    beat is about, not every object on it.
+    """
+    a = _level_alpha(ctx, op)
+    if a <= 0:
+        return ctx
+    x, y = ctx["scr"](_point(self.spec, op["at"]))
+    if not MOD.on_screen(x, y, margin=60):
+        return ctx
+    rec = DTL.tactical_marker(ctx["asset_ov"], ctx["glow_ov"], x, y, str(op.get("kind") or "container"),
+                              w=int(op.get("w", 110)), angle_deg=float(op.get("angle", 0.0)),
+                              alpha=a, ring=bool(op.get("ring", False)),
+                              ring_px=float(op.get("ring_px", 30.0)), label=str(op.get("label") or ""),
+                              label_dy=float(op.get("label_dy", 0.0)),
+                              label_size=int(op.get("label_size", 26)))
+    if rec.get("box_px"):
+        b = rec["box_px"]
+        ctx["box_around"]((b[0] + b[2]) / 2, (b[1] + b[3]) / 2, (b[2] - b[0]) / 2, (b[3] - b[1]) / 2)
+    return ctx
+
+
+def op_target(self, ctx, op):
+    """A documentary reticle (ggt_docu_tone): hairline ring + four ticks + hot centre.
+
+    Marks the thing the beat is about (a chokepoint, a strike aim point) without the neon
+    glow-pin: the ring is thin enough that the coast behind it is still readable.
+    """
+    a = _level_alpha(ctx, op)
+    if a <= 0:
+        return ctx
+    x, y = ctx["scr"](_point(self.spec, op["at"]))
+    if not MOD.on_screen(x, y, margin=20):
+        return ctx
+    r = float(op.get("r", 40.0))
+    col = {"accent": accent_rgba(self.tokens)[:3], "red": (228, 68, 52)}.get(op.get("color"), DTL.CREAM)
+    DTL.target_ring(ctx["ov"], ctx["glow_ov"], x, y, r=r, col=col, alpha=a, ticks=True)
+    ctx["box_around"](x, y, r * 1.2, r * 1.2)
+    return ctx
+
+
+def op_docu_leader(self, ctx, op):
+    """1 px hairline from a place point to tracked caps (docu tone), with an optional elbow."""
+    a = _level_alpha(ctx, op)
+    if a <= 0:
+        return ctx
+    x0, y0 = ctx["scr"](_point(self.spec, op["at"]))
+    if op.get("to_xy") is not None:
+        x1, y1 = float(op["to_xy"][0]), float(op["to_xy"][1])
+    else:
+        x1, y1 = x0 + float(op.get("dx", 60.0)), y0 + float(op.get("dy", -60.0))
+    ink, shadow = DTL.CREAM, None
+    luma = ctx.get("luma_small")
+    if luma is not None:
+        ly = int(np.clip(y1 / H * luma.shape[0], 0, luma.shape[0] - 1))
+        lx = int(np.clip(x1 / W * luma.shape[1], 0, luma.shape[1] - 1))
+        patch = luma[max(0, ly - 2):ly + 3, max(0, lx - 4):lx + 5]
+        local = float(patch.mean()) if patch.size else luma.mean()
+        if local > 100.0:
+            # bright ground: dark ink with a light halo reads, cream does not (measured 1.24:1)
+            ink = (18, 22, 26)
+            shadow = {"offset": (2, 2), "blur": 2.4, "alpha": 120, "light": True}
+    DTL.leader(ctx["ov"], (x0, y0), (x1, y1), str(op.get("text") or ""),
+               size=int(op.get("size", 32)), tracking=float(op.get("tracking", 0.12)),
+               alpha=a, side=str(op.get("side") or "auto"), elbow=bool(op.get("elbow", False)),
+               ink=ink, shadow=shadow)
+    ctx["lines"].append({"pts": [[x0, y0], [x1, y1]], "w": 3.0, "duty": 1.0, "gap": False})
+    return ctx
+
+
 # ------------------------------------------------------- narration -> visual ops (§9)
 #
 # The ops below are not written in an episode's YAML: `narr_visual.plan()` derives them from the
@@ -2045,7 +2794,7 @@ def narr_compare(self, ctx, op):
     hb = max_h * (base_v / top) * u
     hn = max_h * (new_v / top) * u
     y0 = y + dy
-    gold = (255, 201, 60, 232)
+    gold = accent_rgba(self.tokens, 232)
     red = (228, 68, 52, 232)
     outline = (10, 14, 18, 235)
     for cx, h, col in ((x - gap / 2.0, hb, gold), (x + gap / 2.0, hn, red if new_v < base_v else gold)):
@@ -2092,7 +2841,7 @@ def narr_duration(self, ctx, op):
     filled = int(round(days * u))
     for i in range(days):
         bx = x0 + i * (cell + 4)
-        fill = (255, 201, 60, 235) if i < filled else (255, 255, 255, 40)
+        fill = accent_rgba(self.tokens) if i < filled else (255, 255, 255, 40)
         ctx["d"].rounded_rectangle((bx, y0, bx + cell, y0 + cell), radius=3, fill=fill,
                                    outline=(10, 14, 18, 220), width=2)
     # A bar / day strip is a background graphic: labels stay where they were (typography is
@@ -2148,7 +2897,7 @@ def narr_marker(self, ctx, op):
     offs = (lay.get("marker_offsets") or {}).get(kind) or [0, 0]
     x += float(offs[0])
     y += float(offs[1])
-    gold = (255, 201, 60, 235)
+    gold = accent_rgba(self.tokens)
     red = (228, 68, 52, 235)
     d = ctx["d"]
     if kind == "rise":
@@ -2197,7 +2946,20 @@ def _narr_draw(self, ctx) -> None:
 
 OPS = {"dot": op_dot, "ring": op_ring, "label": op_label, "number": op_number, "measure": op_measure,
        "route": op_route, "ship": op_ship, "strikes": op_strikes, "unit": op_unit, "fx": op_fx,
-       "wash": op_wash}
+       "wash": op_wash,
+       # GGT level pack (ggt_level.py): the shared look upgrades, available to any spec
+       "fill": op_fill, "hook_text": op_hook_text, "curve_arrow": op_curve_arrow,
+       "flag_pair": op_flag_pair, "glow_pin": op_glow_pin,
+       # GeoGlobeTales parts (ggt_flag_callout_visual.json / learned_grammar.json):
+       # chokepoint range rings and the red teardrop route pin.
+       "chokepoint_ring": op_chokepoint_ring, "pin": op_pin,
+       # flag branch rule (ggt_flag_rules) + documentary tone (ggt_docu_tone)
+       "micro_flag": op_micro_flag, "tactical": op_tactical, "leader": op_docu_leader,
+       "target": op_target,
+       # a state/range hatch: painted on the plate by _plate_image, so its handler is a no-op
+       "hatch_zone": lambda self, ctx, op: ctx,
+       # focus dim is a plate pass (see _plate_image); the op only marks the beat's window
+       "focus_dim": lambda self, ctx, op: ctx}
 
 
 # --------------------------------------------------------------------------- audio
@@ -2339,9 +3101,136 @@ def qc_report(renderer: EpisodeRenderer, out_stem: Path, audio: Path, total: flo
         "generic_tags": tags, "occlusion_worst": round(float(occ_worst), 4),
         "audio": audio_qc,
     }
-    doc["passed"] = bool(cam_qc["passed"] and gates["pass"] and tags["pass"])
+    # G-GRAMMAR: the three machine checks (safe zone / palette similarity / native crop) plus
+    # the rest of the learned table, judged on this render's own evidence.
+    gq = grammar_qc(renderer, out_stem)
+    doc["grammar"] = {"status": gq["status"], "counts": gq["counts"],
+                      "fail": [r["check"] for r in gq["rows"] if r["status"] == "FAIL"],
+                      "warn": [r["check"] for r in gq["rows"] if r["status"] == "WARN"],
+                      "machine_checks": {r["check"]: r["status"] for r in gq["rows"]
+                                         if r["check"] in ("safe_zone", "visual_similarity",
+                                                           "native_crop")}}
+    doc["passed"] = bool(cam_qc["passed"] and gates["pass"] and tags["pass"]
+                         and gq["status"] != "FAIL")
     (out_stem.parent / f"{out_stem.name}.episode_qc.json").write_text(json.dumps(doc, indent=1))
     return doc
+
+
+def grammar_subject(renderer: EpisodeRenderer, out_stem: Path) -> dict:
+    """The evidence ``qc_grammar`` measures, taken from the episode that was just rendered.
+
+    Three of its checks are machine verdicts on real pixels, not on a table: the mobile safe
+    zone (where every label actually sat), the palette similarity (HSV mean of the composited
+    frames) and the 1:1 native crops of key elements. This builder hands those checks the
+    render's own records so G-GRAMMAR cannot pass on an episode nobody drew.
+    """
+    boxes = []
+    seen: dict[str, dict] = {}
+    for rec in renderer.stage.labels.traces:
+        if float(rec.get("alpha") or 0.0) < 0.5:
+            continue
+        b = rec.get("ink") or rec.get("bbox")
+        if not b or len(b) != 4:
+            continue
+        rid = str(rec.get("id") or rec.get("text"))
+        if rid in seen:
+            continue
+        frac = [float(b[0]) / W, float(b[1]) / H,
+                (float(b[2]) - float(b[0])) / W, (float(b[3]) - float(b[1])) / H]
+        row = {"id": rid, "text": rec.get("text"), "box": [round(v, 4) for v in frac],
+               "t": float(rec.get("t") or 0.0)}
+        seen[rid] = row
+        boxes.append(row)
+
+    # 1:1 native crops of the key elements: the hook card, the caption band, then the largest
+    # map label. A crop is never rescaled (its width stays below the canvas width).
+    crops = []
+    crop_dir = out_stem.parent / f"{out_stem.name}_crops"
+    crop_dir.mkdir(parents=True, exist_ok=True)
+    picks: list[tuple[str, float, tuple[int, int, int, int]]] = []
+    for i, b in enumerate(renderer.spec.get("beats") or []):
+        hook = next((op for op in (b.get("ops") or []) if op.get("op") == "hook_text"), None)
+        if hook is not None:
+            t0 = float(renderer.timing["beat_starts"][i])
+            dur = float(renderer.timing["beat_ends"][i]) - t0
+            t_hook = t0 + (float(hook.get("at_frac", 0.3)) + 0.12) * dur
+            y = float(hook.get("y", 0.235)) * H
+            picks.append(("hook_type", t_hook,
+                          (int(W * 0.08), int(max(0, y - 0.11 * H)),
+                           int(W * 0.92), int(min(H, y + 0.11 * H)))))
+            break
+    mid = float(renderer.timing["beat_starts"][len(renderer.spec["beats"]) // 2])
+    picks.append(("caption_band", mid + 1.0,
+                  (int(W * 0.04), int(H * 0.665), int(W * 0.96), int(H * 0.755))))
+    # the GGT point call-out: the flat flag badge on its dark name plate, 1:1
+    for i, b in enumerate(renderer.spec.get("beats") or []):
+        fp = next((op for op in (b.get("ops") or []) if op.get("op") == "micro_flag"), None)
+        if fp is None or fp.get("at") is None:
+            continue
+        t0 = float(renderer.timing["beat_starts"][i])
+        dur = float(renderer.timing["beat_ends"][i]) - t0
+        t_fp = t0 + (float(fp.get("at_frac", 0.3)) + 0.35) * dur
+        x, y = renderer.tilt.map(K.MP_screen(_point(renderer.spec, fp["at"]),
+                                             *renderer.plan.evaluate(t_fp)[:3]))
+        picks.append(("flag_badge", t_fp,
+                      (int(max(0, x - 0.20 * W)), int(max(0, y - 0.16 * H)),
+                       int(min(W, x + 0.20 * W)), int(min(H, y + 0.12 * H)))))
+        break
+    for i, (cid, ct, box) in enumerate(picks):
+        x0, y0, x1, y1 = (max(0, box[0]), max(0, box[1]), min(W, box[2]), min(H, box[3]))
+        if x1 - x0 < 40 or y1 - y0 < 30:
+            continue
+        fr = np.asarray(renderer.frame(float(ct)).convert("RGB"))
+        p = crop_dir / f"crop_{i}_{str(cid).replace(':', '_').replace('/', '_')[:40]}.png"
+        Image.fromarray(fr[y0:y1, x0:x1]).save(p)
+        crops.append({"id": cid, "path": str(p)})
+
+    return {"canvas": [W, H], "boxes": boxes, "frames": list(renderer.hsv_samples),
+            "native_crops": crops, "ui_mask_boxes": [],
+            "ggt": _ggt_records(renderer),
+            "ocean_frac": float(((renderer.spec.get("region") or {}).get("ocean_frac")) or 0.35)}
+
+
+def _ggt_records(renderer: EpisodeRenderer) -> dict:
+    """The call-out parts the render drew, for qc_grammar.check_ggt_callout.
+
+    Every field is a render record (what reached the frame), not a spec declaration: a pin the
+    camera framed out is not in ``pin_records``, and a zone only appears where its hatch was
+    actually painted.
+    """
+    callout = renderer.tokens.get("ggt") or {}
+    pins_cfg = callout.get("pins") or {}
+    size = pins_cfg.get("size_px_1080x1920") or [53, 72]
+    tags_cfg = callout.get("ident_tag") or {}
+    modes = []
+    for country, dec in (renderer.flag_modes or {}).items():
+        badge = str(dec.get("mode")) == "floating_flag_card"
+        # A badge record carries the GGT grammar label; a fill is the country's own flag, which
+        # the corpus only allows as a flat overlay (no extrusion, no tack).
+        modes.append({"country": country, "mode": dec.get("mode"),
+                      "grammar_ok": bool(dec.get("mode") in ("territory_flag_fill", "floating_flag_card")
+                                         and not dec.get("extruded") and not dec.get("tilt_deg")),
+                      "badge": badge})
+    return {"pins": list(renderer.pin_records), "rings": list(renderer.ring_records),
+            "zones": list(renderer.zone_frames), "focus": list(renderer.focus_records),
+            "tags": list(renderer.tag_records), "flag_modes": modes,
+            "pin_band": {"w": size[0], "h": size[1]},
+            "tag_band_s": tags_cfg.get("hold_bounds_s") or [1.0, 1.5]}
+
+
+def grammar_qc(renderer: EpisodeRenderer, out_stem: Path) -> dict:
+    """G-GRAMMAR: the learned table's machine checks over this episode's own evidence."""
+    import qc_grammar as QG
+    subject = grammar_subject(renderer, out_stem)
+    (out_stem.parent / f"{out_stem.name}.grammar_subject.json").write_text(
+        json.dumps({k: v for k, v in subject.items() if k != "frames"}, indent=1))
+    table = renderer.tokens.get("grammar")
+    if table is None:
+        import grammar_ssot as GS
+        table = GS.load()
+    res = QG.run(table=table, subject=subject)
+    (out_stem.parent / f"{out_stem.name}.grammar_qc.json").write_text(json.dumps(res, indent=1))
+    return res
 
 
 def _labels_by_beat(renderer: EpisodeRenderer) -> dict[str, list[dict]]:
@@ -2567,7 +3456,7 @@ def render(spec_path: Path, out_mp4: Path, plates_dir: Path, work_dir: Path,
         # A chunk that starts mid-episode replays a short run-in first, so label, wake and
         # zoom state at from_s are the ones a single continuous pass would have (chunked
         # renders concatenate without a label pop). Those frames are not encoded nor traced.
-        warm = min(2.0, float(from_s))
+        warm = min(float((spec.get("render") or {}).get("warm_s", 2.0)), float(from_s))
         n_tr = len(renderer.stage.labels.traces)
         n_rg = len(renderer.region_frames)
         tw = float(from_s) - warm
@@ -2586,7 +3475,7 @@ def render(spec_path: Path, out_mp4: Path, plates_dir: Path, work_dir: Path,
         end = float(to_s) if to_s else total
         # A chunk that starts mid-episode first replays a short warm-up so label / wake / zoom
         # state is the same as in a single continuous pass; those frames are not recorded.
-        warm = min(2.0, max(0.0, from_s))
+        warm = min(float((spec.get("render") or {}).get("warm_s", 2.0)), max(0.0, from_s))
         t = max(0.0, from_s - warm)
         while t < from_s - 1e-9:
             renderer.frame(t)

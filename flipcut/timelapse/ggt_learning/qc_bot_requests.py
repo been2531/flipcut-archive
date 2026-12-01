@@ -882,8 +882,27 @@ class BotRequestQC:
             t = float(r["t"])
             if not (0 <= t < self.r.duration):
                 continue
+            # Records this one draw appends are the only ones that describe its pixels: the
+            # sampler reaches t out of the render's own order and the path traveller steps the
+            # hull from the previous frame time, so a record from an earlier pass can point a
+            # few hundred px away from where this draw put the hull (open water then measured
+            # as a hull that separates fine - cape_container t=54).
+            try:
+                n_rec = len(self.r.asset.records or [])
+            except Exception:  # noqa: BLE001 - old renderers without records still measure
+                n_rec = -1
             rgb = np.asarray(self.frame_fn(t).convert("RGB")).astype(np.float32)
-            m = _unit_contrast(rgb, float(r["x"]), float(r["y"]), float(r["px"]), r.get("deg"))
+            here = r
+            if n_rec >= 0:
+                fresh = [q for q in (self.r.asset.records or [])[n_rec:]
+                         if q.get("id") == r.get("id")]
+                if fresh:
+                    here = fresh[-1]
+                else:
+                    # This draw did not put the hull on the frame; there is no drawn unit to
+                    # measure here, and sampling the old position would judge open water.
+                    continue
+            m = _unit_contrast(rgb, float(here["x"]), float(here["y"]), float(here["px"]), here.get("deg"))
             if m is None:
                 continue
             rows.append({"t": round(t, 2), "id": r["id"], "mode": r.get("mode"), **m})
@@ -1146,7 +1165,7 @@ class BotRequestQC:
             len(strokes))
 
     def _learned(self) -> None:
-        """G-LEARN-USED: every key of the two connected tables is read or declared.
+        """G-LEARN-USED: every key of the connected learned tables is read or declared.
 
         The tables are handed out by ``style_system`` as tracked mappings, so a key counts as
         used only when render/QC code took its value; a key nobody reads is allowed only when
@@ -1160,6 +1179,8 @@ class BotRequestQC:
             tables["learned_text_styles"] = tok["text_styles"]
         if tok.get("rhythm"):
             tables["learned_rhythm"] = tok["rhythm"]
+        if tok.get("grammar"):
+            tables["learned_grammar"] = tok["grammar"]
         if not tables:
             self.res["G-LEARN-USED"] = _gate("FAIL", {"tables": 0}, "no learned table on the renderer", 0)
             return

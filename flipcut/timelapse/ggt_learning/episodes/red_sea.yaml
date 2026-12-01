@@ -7,6 +7,15 @@
 # Timing: `timing` points at the committed word-timed narration, so the render never calls TTS
 # and the same spec always produces the same frames (audio is mixed from the same wav cache).
 schema: flipcut.episode/1.0
+labels:
+  case: upper       # reference map labels are all-caps (SPAIN / GIBRALTAR)
+  # A 3 px dark contour on every map name: the learned 1.4 px ring measures WCAG 1.9 on the 2.5D
+  # sunlit desert (G-TXT-CONTRAST country p10 1.88), which is unreadable at phone size.
+  halo_px: 3
+render:
+  tilt: 0.10          # subtle 3D horizon perspective (shared homography for plate + overlays)
+  look: 0.6           # visual.plates.satellite grade amount (0.6: keeps the navy plate look at the reference's luminance)
+  warm_s: 0.6         # chunked renders: state replay before from_s
 id: red_sea
 title: "Bab el-Mandeb: the strait that pushed world trade around Africa"
 playlist: modern_geo
@@ -19,6 +28,14 @@ region:
   palette: modern_geo
   countries: [Yemen, Egypt]
   borders_from: finest_covering      # plate whose bbox holds the whole camera path
+  # level-up 4: the wide foreground the episode opens on. The common camera planner zooms
+  # from this continent/sea view into beat 1's first box with the learned exp_out curve, so
+  # frame 0 is never already cropped to the subject.
+  wide_bbox: [23.0, -5.0, 59.0, 45.0]
+  wide_open_s: 1.6
+  wide_min_span: 34
+  # 2.5D terrain: hillshade + cast shadow + warm/cool light baked into the plates (clouds off).
+  terrain_25d: {relief: 1.0, shadow: 1.0}
 
 geo:
   points:
@@ -98,33 +115,48 @@ beats:
   - id: b01_hook
     type: hook_3step_pullout
     tags: [hook]
+    narr_numbers: false                # the hook card already carries the 12 % figure
     narration: "Twelve percent of all world trade squeezes through one narrow gap at the bottom of the Red Sea."
     focus: [40.2, 9.4, 46.6, 15.8]
     start_pad: 0.30
-    settle: [21.5, 1.5, 54.5, 36.5]
-    settle_pad: 0.15
+    settle: [32.6, 6.6, 50.4, 22.6]      # stays on the strait: the beat ends where it arrived
+    settle_pad: 0.10
     camera:
-      # v8c hook: three steps of 0.95 / 0.8 / 1.0 s. Written with at_s because these are
-      # seconds from the beat start, not fractions - the mixed unit was regression R1.
-      - {at_s: [0.0, 0.95], bbox: [36.0, 8.0, 47.0, 21.0], pad: 0.25, min_span: 13}
-      - {at_s: [0.95, 1.75], bbox: [29.0, 5.0, 51.0, 29.0], pad: 0.20, min_span: 24}
-      - {at_s: [1.75, 2.75], bbox: [19.0, -1.0, 57.0, 39.0], pad: 0.15, min_span: 40}
+      # level-up 4: the plan starts on region.wide_bbox and enters this first box over 1.5 s
+      # (exp_out); the second box then settles on the strait approach. Written with at_s
+      # because these are seconds from the beat start, not fractions - the mixed unit was
+      # regression R1.
+      - {at_s: [0.0, 1.55], bbox: [33.0, 6.0, 51.0, 25.0], pad: 0.15, min_span: 17}
+      - {at_s: [1.55, 2.95], bbox: [37.0, 8.5, 46.8, 20.5], pad: 0.18, min_span: 12}
     ops:
-      - {op: ring, at: BAB, pulse: true, label: {text: "BAB EL-MANDEB", until: 1.2, dy: 70}}
-      - {op: number, at: BAB, text: "12%", sub: "of world trade", type: percent, dy: -150, at_frac: 0.55}
+      - {op: chokepoint_ring, at: BAB, pulse: true, label: {text: "BAB EL-MANDEB", until: 1.2, dy: 70}}
+      # the subject shape reads as ink in the hook: the country itself gets its flag fill
+      # (territory_flag_fill, 3-tier rule), the micro neighbour Djibouti gets a flat flag badge
+      # over a dark name plate (never a 3D tack - GGT grammar), and the zone hatch is reserved
+      # for a state/range beat (b04).
+      - {op: fill, country: Yemen, flag: YE, subject: true, alpha: 0.62, at_frac: 0.12,
+         rim_w: 4, glow: 0.6}
+      - {op: micro_flag, country: Djibouti, code: DJ, label: "DJIBOUTI", w: 84,
+         dx: 70, dy: -54, at_frac: 0.18}
+      # level-up 1: the hook card (heavy type, accent word with a neon bloom) plus a thick
+      # hand-drawn curve down to the strait. Screen-anchored type, geo-tracking arrow tip.
+      - {op: hook_text, accent: "12%", lines: ["of world trade", "one 30-km gap"],
+         at_frac: 0.30, until_frac: 0.97, x: 0.50, y: 0.215, size: 112, small_size: 60,
+         arrow_at: BAB, arrow_frac: 0.34, arrow_delay: 0.12, bulge: 0.30, arrow_width: 11,
+         arrow_dx: -0.06, arrow_color: "#FFFFFF"}
   - id: b02_route
     type: route_or_corridor
     tags: [modern_geo_route, moving_asset, ident_asset]
     narration: "Ships coming from Asia sail north through the Red Sea, then the Suez Canal, and on into the Mediterranean toward Europe."
     camera:
       - {kind: route_follow, route: asia, at_frac: [0.15, null], to_frac: 0.56, span: [24, 26], from_idx: 3, to_idx: 11}
-      - {at_frac: [0.58, 0.97], bbox: [8.0, 26.0, 36.0, 42.0], pad: 0.20, min_span: 30, after_hold: {text: "suez", frac: 0.58, hold: 0.6}}
+      - {at_frac: [0.58, 0.97], bbox: [8.0, 26.0, 36.0, 42.0], pad: 0.20, min_span: 30}
     ops:
       - {op: route, route: asia, draw: [0.15, 0.56], ship: asia_container, arrow: true}
       - {op: label, at: REDSEA_LBL, text: "RED SEA"}
       - {op: label, at: SUEZ_LBL, text: "SUEZ CANAL"}
       - {op: label, at: EUROPE_LBL, text: "EUROPE"}
-      - {op: dot, at: BAB}
+      - {op: pin, at: BAB}
   - id: b03_record
     type: comparison_or_reveal
     tags: [modern_geo_route]
@@ -134,8 +166,8 @@ beats:
       - {kind: chokepoint_focus, at_frac: [0.0, 0.42], bbox: [29.55, 27.0, 35.55, 33.0], pad: 0.30, min_span: 9}
     ops:
       - {op: route, route: asia, ship: asia_container}
-      - {op: dot, at: SUEZ, color: accent, label: {text: "SUEZ CANAL", dx: 10, dy: 60}}
-      - {op: number, at: SUEZ, text: "26,434", sub: "ships in 2023", type: count, dy: -150, at_frac: 0.45}
+      - {op: pin, at: SUEZ, label: {text: "SUEZ CANAL", dx: 0, dy: 86}}
+      - {op: number, at: SUEZ, text: "26,434", sub: "ships in 2023", type: count, dy: -170, at_frac: 0.45}
   - id: b03b_share
     type: comparison_or_reveal
     tags: [modern_geo_route]
@@ -157,22 +189,30 @@ beats:
       - {at_frac: [0.0, 0.40], bbox: [41.0, 11.5, 49.0, 18.5], pad: 0.25, min_span: 12}
     ops:
       - {op: route, route: asia, ship: asia_container}
+      # 3-tier rule, one meaning per beat: this beat is about a STATE OF THE GROUND (the Houthi
+      # northwest), so the zone takes the 45-degree occupation hatch and the country keeps its
+      # flag for the beats that name it (b01/b06). Never both on one polygon.
       - {op: label, at: YEMEN_LBL, text: "YEMEN"}
-      - {op: label, at: BAB, text: "BAB EL-MANDEB"}
-      - {op: dot, at: BAB}
+      - {op: hatch_zone, zone: houthi, at_frac: 0.05, rim_w: 5}
+      - {op: focus_dim, at: BAB, r_km: 260, at_frac: 0.05}
+      - {op: pin, at: BAB, label: {text: "BAB EL-MANDEB", dy: -122}}
       - {op: wash, country: Yemen}          # houthi zone is drawn by the zone tint
       - {op: number, at: [44.0, 15.6], text: "HOUTHIS", white: false, type: country, at_frac: 0.62}
   - id: b05_attacks
     type: battle_or_chokepoint_flash
     tags: [explosion, moving_asset, ident_asset, missile, drone]
+    plate: night                        # level-up 2: clean night/tactical plate, solid fills
+
     narration: "In November 2023, the Houthis began firing missiles and drones at merchant ships passing through the strait."
     settle: [40.4, 11.4, 45.6, 16.6]
     camera:
       - {kind: chokepoint_focus, at_frac: [0.0, 0.30], bbox: [40.0, 11.0, 46.0, 17.0], pad: 0.30, min_span: 11}
     ops:
       - {op: route, route: asia, ship: asia_container}
-      - {op: dot, at: BAB}
-      - {op: strikes, from: 1.0, step: 0.45, assets: [missile, drone], unit: {asset: unit_carrier_docu, at: CARRIER, px: 236}}
+      - {op: fill, country: Yemen, color: "#7A4A1E", hatch: false, solid: true, alpha: 0.55,
+         rim_w: 4, glow: 0.55, rim: "#F1D9A8"}
+      - {op: pin, at: BAB}
+      - {op: strikes, from: 1.0, step: 0.45, assets: [missile, drone]}
       - {op: number, at: [41.0, 16.4], text: "NOV 2023", white: false, type: date, at_frac: 0.33}
   - id: b05b_galaxy
     type: battle_or_chokepoint_flash
@@ -185,7 +225,7 @@ beats:
       - {op: route, route: asia, ship: asia_container}
       - {op: ring, at: GALAXY, pulse: true}
       - {op: ship, asset: galaxy_tanker, at: GALAXY, turn: [3.0, -60, 10]}
-      - {op: unit, asset: unit_carrier_docu, at: CARRIER, px: 220}
+      - {op: unit, asset: unit_helicopter_docu, at: CARRIER, px: 150}
       - {op: fx, asset: fx_smoke_dust_docu, at: GALAXY, after: 0.4, px: 180, alpha: 0.75}
       - {op: number, at: GALAXY, text: "GALAXY LEADER", sub: "hijacked", type: place, follow: true, dy: -140, at_frac: 0.40, white: true}
   - id: b06_30km
@@ -197,8 +237,12 @@ beats:
       - {kind: chokepoint_focus, at_frac: [0.0, 0.38], bbox: [41.5, 10.7, 45.5, 14.7], pad: 0.30, min_span: 8.5}
     ops:
       - {op: route, route: asia, ship: asia_container}
-      - {op: measure, line: strait, draw: [0.0, 1.2], label: "30 KM", at_frac: 0.42}
-      - {op: label, at: DJIBOUTI_LBL, text: "DJIBOUTI"}
+      - {op: measure, line: strait, draw: [0.0, 1.2], at_frac: 0.42}   # the 30 km figure is the number op; no duplicate label
+      # Yemen = the named country (flag fill); Djibouti = micro territory (flat badge + name
+      # plate). Replaces the pair of 3D flag cards that buried the measure line.
+      - {op: fill, country: Yemen, flag: YE, subject: true, alpha: 0.60, at_frac: 0.30, rim_w: 4, glow: 0.55}
+      - {op: micro_flag, country: Djibouti, code: DJ, label: "DJIBOUTI", w: 84,
+         dx: 96, dy: 26, at_frac: 0.30}
       - {op: label, at: YEMEN_COAST_LBL, text: "YEMEN"}
       - {op: number, at_mid_of: strait, text: "30 km", sub: "19 mi", type: quantity, dx: -150, dy: -190, at_frac: 0.42}
   - id: b07_pullout_lines
@@ -218,7 +262,7 @@ beats:
     camera:
       - {kind: route_follow, route: cape, at_frac: [0.12, null], to_frac: 0.44, span: [44, 48], from_idx: 0, to_idx: 5}
       - {kind: route_follow, route: cape, at_frac: [0.44, null], to_frac: 0.85, span: [48, 50], from_idx: 4, to_idx: 9, after_hold: {text: "africa_mid", frac: 0.40, hold: 0.65}}
-      - {hold: {text: "cape", frac: 0.85, hold: 0.55}}
+      - {hold: {text: "cape", frac: 0.78, hold: 0.75}}
     ops:
       - {op: route, route: cape, draw: [0.12, 0.85], ship: cape_container, arrow: true, dashed: true}
       - {op: label, at: AFRICA_LBL, text: "AFRICA"}
@@ -253,8 +297,9 @@ beats:
     camera:
       - {kind: chokepoint_focus, at_frac: [0.0, 0.45], bbox: [29.35, 26.8, 35.75, 33.2], pad: 0.30, min_span: 9.5}
     ops:
-      - {op: dot, at: SUEZ, color: red, label: {text: "SUEZ CANAL", dx: 10, dy: 60}}
-      - {op: number, at: SUEZ, text: "-50%", sub: "13,213 ships", type: percent, dy: -150, at_frac: 0.50}
+      - {op: focus_dim, at: SUEZ, r_km: 220, at_frac: 0.15}
+      - {op: pin, at: SUEZ, color: red, label: {text: "SUEZ CANAL", dx: 0, dy: 104}}
+      - {op: number, at: SUEZ, text: "-50%", sub: "13,213 ships", type: percent, dy: -200, at_frac: 0.50}
   - id: b11_egypt
     type: territory_shift
     tags: [territory_focus]
@@ -264,6 +309,7 @@ beats:
       - {at_frac: [0.0, 0.35], bbox: [24.5, 21.5, 36.5, 32.0], pad: 0.25, min_span: 15}
     ops:
       - {op: wash, country: Egypt}
+      - {op: fill, country: Egypt, flag: EG, subject: true, alpha: 0.60, at_frac: 0.10, rim_w: 4, glow: 0.55}
       - {op: label, at: EGYPT_LBL, text: "EGYPT", dy: 80}
       - {op: number, at: EGYPT_LBL, text: "$4.0B", sub: "from $10.2B", type: count, dy: -60, at_frac: 0.55}
   - id: b12_ending
@@ -274,4 +320,4 @@ beats:
       - {at_frac: [0.0, 0.28], bbox: [36.0, 9.0, 48.0, 22.0], pad: 0.25, min_span: 16}
       - {at_frac: [0.43, 0.97], bbox: [-20.0, -38.0, 64.0, 44.0], pad: 0.05, min_span: 84, after_hold: {text: "bab", frac: 0.28, hold: 0.6}}
     ops:
-      - {op: ring, at: BAB, pulse: true, until: 2.2, label: {text: "BAB EL-MANDEB", until: 2.2, dy: 64}}
+      - {op: chokepoint_ring, at: BAB, pulse: true, until: 2.2, label: {text: "BAB EL-MANDEB", until: 2.2, dy: 64}}

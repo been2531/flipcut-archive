@@ -251,10 +251,51 @@ def hull_layers(spr: Image.Image, sep: dict | None
     return layers, m
 
 
+def _separation_lift(spr: Image.Image, bg_luma: float, sep: dict | None = None) -> Image.Image:
+    """Lift a hull off a dark plate until it separates from the water it sits on.
+
+    G-ASSET-CONTRAST measures the hull's own pixels against the water ring around it, and a
+    grey container on a dark-navy 2.5D sea measured dL 9.2 (threshold 30.8): the rim and halo
+    sit *outside* the silhouette, so they cannot help a hull that is the same value as the
+    water. This raises the hull toward the reference's light grey "ship on a dark chart" and
+    adds a cream top edge inside the silhouette, which is what moves the 90th-percentile
+    deviation the gate reads.
+
+    A hull already separated from its plate (or one on a bright plate) is returned untouched.
+    """
+    if bg_luma is None:
+        return spr
+    sep = sep or {}
+    a = spr.getchannel("A")
+    px = np.asarray(spr.convert("RGB"), dtype=np.float32)
+    m = np.asarray(a) > 96
+    if not m.any():
+        return spr
+    lum = 0.299 * px[..., 0] + 0.587 * px[..., 1] + 0.114 * px[..., 2]
+    hull_l = float(np.median(lum[m]))
+    if float(bg_luma) > 150.0 or abs(hull_l - float(bg_luma)) >= 30.0:
+        return spr
+    add = float(np.clip((float(bg_luma) + 40.0) - hull_l, 0.0, 46.0))
+    if add < 2.0:
+        return spr
+    out = spr.copy()
+    rgb = np.clip(px + add, 0, 255).astype(np.uint8)
+    out.paste(Image.fromarray(rgb), (0, 0), spr)
+    # inner top edge: a cream hairline on the silhouette's own edge, inside the hull
+    edge = np.asarray(a) - np.asarray(a.filter(ImageFilter.MinFilter(3)))
+    if edge.any():
+        e = np.clip(edge.astype(np.float32) / 255.0 * 0.55, 0, 1)[..., None]
+        base = np.asarray(out.convert("RGB"), dtype=np.float32)
+        base = base * (1 - e) + np.array([236, 242, 246], np.float32)[None, None, :] * e
+        out.paste(Image.fromarray(np.clip(base, 0, 255).astype(np.uint8)), (0, 0), spr)
+    return out
+
+
 def paste_hull(ov: Image.Image, spr: Image.Image, x: float, y: float, sep: dict | None,
-               shadow: bool = True) -> tuple[int, int, int, int]:
+               shadow: bool = True, bg_luma: float | None = None) -> tuple[int, int, int, int]:
     """Drop shadow + halo + rim + sprite, centred on (x, y)."""
     sep = sep or {}
+    spr = _separation_lift(spr, bg_luma, sep) if bg_luma is not None else spr
     L = float(max(1, spr.width))
     if shadow:
         sh_alpha = float(sep.get("shadow_alpha") or 0.42)
@@ -293,6 +334,7 @@ def paste_ship_with_wake(
     samples: list | None = None,
     scale_mul: float = 1.0,
     separate: dict | None = None,
+    bg_luma: float | None = None,
 ) -> list[tuple[int, int, int, int]]:
     """Photoreal ship + Kelvin V-wake. Length/alpha follow speed; fade when stopped.
 
@@ -333,7 +375,8 @@ def paste_ship_with_wake(
     sh = ship_im.resize((s_len, s_h), Image.Resampling.LANCZOS)
     sh_rot = sh.rotate(deg, expand=True, resample=Image.Resampling.BICUBIC)
     boxes.append(paste_hull(ov, sh_rot, x, y, separate, shadow=not separate or
-                            float((separate or {}).get("shadow_alpha") or 0) > 0))
+                            float((separate or {}).get("shadow_alpha") or 0) > 0,
+                            bg_luma=bg_luma))
 
     if samples is not None:
         samples.append({
