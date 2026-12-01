@@ -501,11 +501,90 @@ def check_native_crop(table: dict, subject: dict) -> dict:
                    {"crops": len(crops)}, nc, "visual.typography.native_crop")
 
 
+def check_ggt_callout(table: dict, subject: dict) -> dict:
+    """The GeoGlobeTales call-out parts, judged on what this render actually drew.
+
+    Bands come from the two committed sources the renderer reads: learned_grammar.json for the
+    zone hatch / ring / focus dim, and ``ggt_flag_callout_visual.json`` for the pin size and the
+    first-appearance tag window. A part that the episode never used is SKIP, not a pass
+    ("no ring drawn" is not evidence that the ring follows the grammar).
+    """
+    g = subject.get("ggt") or {}
+    rows, bad, seen = [], [], {}
+
+    def _add(part: str, ok: bool, got, band, detail: str = "") -> None:
+        """One row per part (first example + how many records agreed), not per frame."""
+        row = seen.get(part)
+        if row is None:
+            seen[part] = {"part": part, "ok": bool(ok), "got": got, "band": band,
+                          "n": 1, "detail": detail}
+            rows.append(seen[part])
+        else:
+            row["n"] += 1
+            if not ok:
+                row["ok"] = False
+        if not ok:
+            bad.append(part)
+
+    hatch = _v(table, "visual.region.hatch", {}) or {}
+    for z in g.get("zones") or []:
+        ok = (float(z.get("spacing_px") or 0) == float(hatch.get("spacing_px") or 0)
+              and float(z.get("angle_deg") or 0) == float(hatch.get("angle_deg") or 0))
+        _add("hatch", ok, [z.get("spacing_px"), z.get("angle_deg")],
+             [hatch.get("spacing_px"), hatch.get("angle_deg")])
+    ring = _v(table, "visual.region.chokepoint_ring", {}) or {}
+    for r in g.get("rings") or []:
+        radii = [float(x.get("r_km") or 0) for x in (r.get("rings") or [])]
+        ok = bool(radii) and all(float(v) in [float(k) for k in (ring.get("radii_km") or [])] for v in radii)
+        _add("chokepoint_ring", ok, radii, ring.get("radii_km"))
+    fd = _v(table, "visual.palette.focus_dim", {}) or {}
+    for f in g.get("focus") or []:
+        ok = abs(abs(float(f.get("d_v") or 0)) - abs(float(fd.get("d_v") or 0))) < 1e-6
+        _add("focus_dim", ok, f.get("d_v"), fd.get("d_v"))
+    pin = g.get("pin_band") or {}
+    for p in g.get("pins") or []:
+        w = float(p.get("w_px") or 0)
+        h = float(p.get("h_px") or 0)
+        ratio = (w / pin.get("w")) / (h / pin.get("h")) if (w and h and pin.get("w") and pin.get("h")) else 0
+        ok = bool(p.get("mode") == "red_teardrop_pin" and abs(ratio - 1.0) <= 0.06)
+        _add("pin", ok, [w, h], [pin.get("w"), pin.get("h")])
+    lo, hi = (g.get("tag_band_s") or [1.0, 1.5])[:2]
+    texts = [str(t.get("text") or "").upper() for t in g.get("tags") or []]
+    for t in g.get("tags") or []:
+        ok = (float(t.get("hold_s") or 0) <= float(hi) + 0.21
+              and texts.count(str(t.get("text") or "").upper()) == 1)
+        _add("ident_tag", ok, [t.get("text"), t.get("hold_s")], [lo, hi])
+
+    for m in g.get("flag_modes") or []:
+        ok = bool(m.get("grammar_ok"))
+        _add("flag_callout", ok, [m.get("country"), m.get("mode")],
+             "flat badge + dark name plate (no 3D tack)")
+    # The playlist's own measured flag usage: a genre the corpus measured without flags
+    # (modern_geo -> "omit entirely") must show no flag form at all; a flag that reached the
+    # frame there is a grammar failure even if the size rule would have allowed it.
+    fg = g.get("flag_genre") or {}
+    if str(fg.get("flags") or "") != "allow" and fg:
+        drawn = [m for m in (g.get("flag_modes") or [])
+                 if str(m.get("mode")) in ("territory_flag_fill", "floating_flag_card")]
+        _add("flag_genre", not drawn,
+             [m.get("country") for m in drawn] or [fg.get("playlist"), "no flag"],
+             [fg.get("playlist"), "flags=omit"],
+             detail=str(fg.get("reason") or ""))
+    if not rows:
+        return _result("ggt_callout", "SKIP", "episode drew none of the call-out parts",
+                       None, None, "ggt_flag_callout_visual.json")
+    return _result("ggt_callout", "FAIL" if bad else "PASS",
+                   ("parts off grammar: " + ", ".join(sorted(set(bad)))) if bad else
+                   f"{len(rows)} call-out records on grammar",
+                   rows, None, "ggt_flag_callout_visual.json + learned_grammar.json")
+
+
 CHECKS = (check_palette, check_plate, check_assets, check_audio, check_duration, check_transitions,
           check_region_usage, check_caption_band, check_typography,
           check_camera_breath, check_overlay_stride, check_hook, check_shot_len,
           check_density, check_title, check_ending,
-          check_continuity, check_safe_zone, check_visual_similarity, check_native_crop)
+          check_continuity, check_safe_zone, check_visual_similarity, check_native_crop,
+          check_ggt_callout)
 
 
 def run(table: dict | None = None, subject: dict | None = None) -> dict:

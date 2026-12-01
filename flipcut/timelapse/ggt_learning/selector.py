@@ -91,7 +91,8 @@ def _apply_hard_constraints(mods: list[str], flags: dict) -> list[str]:
     flags = flags or {}
     out = []
     for m in mods:
-        if m == "ident_tag" and not flags.get("has_proper_name"):
+        if (m == "ident_tag" and not flags.get("has_proper_name")
+                and not flags.get("ident_tag_type_names")):
             continue
         if m == "landmark_3d" and not flags.get("has_mesh"):
             continue

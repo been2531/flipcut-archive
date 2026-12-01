@@ -107,6 +107,17 @@ jobs:
               --out-json "$OUT/${EP}_qc_motion_strip.json" || true
             python3 qc_audio_pace.py --video "$OUT/$EP.mp4" --narration-meta "$OUT/$EP.narration_meta.json" \
               --out-json "$OUT/${EP}_qc_audio_pace.json" || true
+            # P1: narration->visual pixel coverage / density, and the reference-distance regression.
+            # Both measure the final mp4; without a reference mp4 or a baseline they record their
+            # measurement and WARN/SKIP instead of inventing a threshold.
+            python3 qc_narr_visual.py --video "$OUT/$EP.mp4" --narration-meta "$OUT/$EP.narration_meta.json" \
+              --out-json "$OUT/${EP}.qc_narr_visual.json" || true
+            python3 qc_ref_sim.py --video "$OUT/$EP.mp4" --spec "episodes/$EP.yaml" \
+              --narration "$OUT/$EP.narration_meta.json" --out-json "$OUT/${EP}.ref_sim.json" || true
+            # One verdict with an exit code: a FAIL in any sidecar now fails the job (the two
+            # lines above used to end in `|| true`, so their results never reached the exit code).
+            python3 qc_aggregate.py --dir "$OUT" --episode "$EP" \
+              --out-json "$OUT/${EP}.qc_aggregate.json" || rc=1
           fi
           exit $rc
       - name: Upload artifacts

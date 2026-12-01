@@ -20,7 +20,7 @@ from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 import ggt_env as GE
 
@@ -292,7 +292,10 @@ class TextStyles:
         return alt if TM.wcag(la, bg_luma) > TM.wcag(lf, bg_luma) else fill
 
     def case(self, kind: str, text: str) -> str:
-        c = (self.style(kind) or {}).get("case") or "title"
+        # A spec can pin the letter case (`labels: {case: upper}`) where the reference look is
+        # all-caps on the map (GGT writes SPAIN / GIBRALTAR). The table stays the default.
+        forced = str(((self.tokens or {}).get("label_case") or "")).strip().lower()
+        c = forced or (self.style(kind) or {}).get("case") or "title"
         if c in ("title", "title_case"):
             return _title(text)
         if c in ("upper", "allcaps"):
@@ -356,26 +359,48 @@ class TextStyles:
     # ---- drawing
     def draw(self, ov: Image.Image, xy: tuple[float, float], text: str, kind: str,
              sub: str | None = None, tilt_deg: float = 0.0, alpha: float = 1.0,
-             font=None, px: float | None = None, bg_luma: float | None = None) -> tuple[int, int, int, int]:
+             font=None, px: float | None = None, bg_luma: float | None = None,
+             fill_lock: tuple | None = None,
+             scrim_luma: float | None = None,
+             scrim_state: bool | None = None) -> tuple[int, int, int, int]:
         st = self.style(kind) or {}
         fill = _hex(st.get("fill_hex") or "#FFFFFF")
         if kind == "water_body":
             fill = _hex((self.t.get("contrast_safe") or {}).get("water_body_hex") or st.get("fill_hex"))
         if bg_luma is not None:
             fill = self._fill_for_background(kind, fill, float(bg_luma))
+        # A label keeps the fill it appeared with for its whole visible run: the contrast rule
+        # picks a different colour as the camera carries the word over brighter ground, and a
+        # word that turns from teal to white mid-hold is a style jump the motion strip reads as
+        # a 56 % scale pop (red_sea SUEZ CANAL t=15.2 -> 15.6). The run's own start frame
+        # decides once; `episode_render` locks the background luma it decided on.
+        if fill_lock is not None and len(fill_lock) >= 3:
+            fill = (int(fill_lock[0]), int(fill_lock[1]), int(fill_lock[2]), fill[3])
         unit_fill = _hex(st.get("unit_fill_hex") or "#FFFFFF") if sub else fill
         if sub and bg_luma is not None and unit_fill == fill:
             unit_fill = fill
         outline = st.get("outline") or {}
         stroke_px = int(round(float(outline.get("width_px") or 0.0)))
         stroke_col = _hex(outline.get("hex") or "#00000000")
+        # Spec-pinned halo (`labels: {halo_px: 3}`): the reference separates a map name from a
+        # bright plate with a dark contour, and a 1 px learned outline drops to WCAG 1.9 on a
+        # sunlit desert. The learned table stays the default; a spec that renders over 2.5D
+        # relief asks for the heavier halo.
+        halo = int(float((self.tokens or {}).get("label_halo_px") or 0))
+        if halo and kind != "number":
+            stroke_px = max(stroke_px, halo)
+            stroke_col = (10, 12, 14, 235)
         shadow = st.get("shadow") or {}
         shadow_off = (int(shadow.get("dx", 2)), int(shadow.get("dy", 3)))
         shadow_r = float(shadow.get("blur", 4))
         shadow_a = int(255 * float(shadow.get("alpha", 0.35)))
         f_main = font or self.font(kind, px)
         text_main = self.case(kind, text)
-        text_sub = self.case(kind, sub) if sub else None
+        # The unit / explainer line is NOT an all-caps line: the learned case is the *main*
+        # number's case, and applying it to the sub line produced ALL-CAPS explainers
+        # ('SHIPS IN 2023'), which the reference never writes and G-NUM-NEED forbids. The spec's
+        # own wording is kept; only the table's value_unit case lowercases it.
+        text_sub = (str(sub) if sub else None)
         if text_sub and (st.get("case") or "").startswith("value_unit"):
             text_sub = str(sub).lower()
 
@@ -432,6 +457,24 @@ class TextStyles:
         else:
             px0 = int(round(xy[0] - layer.width / 2.0))
             py0 = int(round(xy[1] - layer.height / 2.0))
+        # Contrast plate. The fill cannot be brighter than white, so when the ground under the
+        # words is too bright for the learned minimum (measured 2.2:1 for white on the sunlit
+        # hatch) the ground is darkened instead of the letters: a soft dark plate that reaches
+        # past the glyph box, because the contrast gate reads the ring 14 px outside it.
+        ground = scrim_luma if scrim_luma is not None else bg_luma
+        scrim_on = False
+        if painted and ground is not None:
+            import text_metrics as _TM
+            lf = float(_TM._lum(np.array([[fill[0], fill[1], fill[2]]], dtype=np.float32))[0])
+            safe_min = float((self.t.get("contrast_safe") or {}).get("min_ratio") or 3.0)
+            ratio = _TM.wcag(lf, float(ground))
+            # Hysteresis: the plate switches on the moment the ground is too bright, and off
+            # only once the ground is clearly darker again - a plate appearing and vanishing
+            # around the threshold would be its own mid-run flash.
+            scrim_on = (ratio < safe_min * 1.40) if scrim_state is True else (ratio < safe_min)
+            if scrim_on:
+                self._draw_contrast_plate(ov, (px0 + painted[0], py0 + painted[1],
+                                              px0 + painted[2], py0 + painted[3]))
         ov.alpha_composite(layer, (px0, py0))
         # Layout/collision uses the ink box (what the reader sees), not the padded layer
         # that carries the shadow and stroke margin.
@@ -444,12 +487,35 @@ class TextStyles:
         paint = ((painted[0] + px0, painted[1] + py0, painted[2] + px0, painted[3] + py0)
                  if painted else box)
         self.records.append({"kind": kind, "text": text_main, "sub": text_sub,
+                             "scrim": bool(scrim_on),
                              "bbox": box, "paint": list(paint), "fill": list(fill[:3]),
                              "stroke_px": stroke_px,
                              "weight": self.__dict__.get("_weight_cache", {}).get(kind),
                              "family": FAMILY_FILE.get(st.get("font_choice") or "inter", "inter"),
                              "tilt": round(float(tilt_deg), 2), "px": px or (st.get("px") or {}).get("p50")})
         return box
+
+    @staticmethod
+    def _draw_contrast_plate(ov: Image.Image, box: tuple[int, int, int, int],
+                             pad: int = 24, alpha: float = 0.34, blur: float = 9.0) -> None:
+        """A soft dark plate behind a label block (contrast plate, not a UI box).
+
+        ``pad`` reaches past the 14 px ring the measured contrast gate reads around the glyph
+        box, and the blur keeps the edge from reading as a rectangle on the map.
+        """
+        x0, y0 = max(0, int(box[0]) - pad), max(0, int(box[1]) - pad)
+        x1, y1 = min(W, int(box[2]) + pad), min(H, int(box[3]) + pad)
+        if x1 - x0 < 4 or y1 - y0 < 4:
+            return
+        mask = Image.new("L", ov.size, 0)
+        r = int(max(6, min(26, (y1 - y0) / 2.0)))
+        ImageDraw.Draw(mask).rounded_rectangle((x0, y0, x1, y1), radius=r, fill=255)
+        if blur > 0:
+            mask = mask.filter(ImageFilter.GaussianBlur(float(blur)))
+        mask = mask.point(lambda v: int(v * float(alpha)))
+        plate = Image.new("RGBA", ov.size, (8, 11, 15, 255))
+        plate.putalpha(mask)
+        ov.alpha_composite(plate)
 
     # ---- need / placement helpers used by the renderer and QC
     def need_reason(self, kind: str, text: str, sub: str | None, narration: str) -> str:

@@ -357,11 +357,34 @@ class IdentCallouts:
         # GGT: no sprite scale-pop; the camera zoom does the work.
         return 1.0 if self.tokens["motion"].get("no_sprite_scale_pop", True) else 1.0
 
+    def _ggt(self) -> dict:
+        return (self.tokens.get("ggt") or {}).get("ident_tag") or {}
+
+    def pop_mul(self, key: str, t: float) -> float:
+        """Brief scale pop on an icon's first appearance (ggt_flag_callout_visual.json).
+
+        The projector's ``fast_object_identification`` reads: "first appearance of a type:
+        1.0-1.5s short name tag + brief sprite scale pop; omit on repeats of the same type".
+        The pop is one half-sine over ``sprite_pop_s`` starting at the tag's own first frame,
+        so it dies out long before the icon is measured for heading or contrast.
+        """
+        ggt = self._ggt()
+        peak = float(ggt.get("sprite_pop_peak") or 1.0)
+        dur = float(ggt.get("sprite_pop_s") or 0.0)
+        first = self.done.get(key)
+        if peak <= 1.0 or dur <= 0 or first is None:
+            return 1.0
+        age = float(t) - float(first)
+        if age < 0 or age > dur:
+            return 1.0
+        import math as _m
+        return 1.0 + (peak - 1.0) * _m.sin(_m.pi * age / dur)
+
     def request(self, kind: str, x: float, y: float, tag: str,
                 first_t: float, t: float, follow_id: str | None = None,
                 proper_name: str | None = None,
                 asset_half_h: float | None = None,
-                label_half_h: float = 22.0) -> dict | None:
+                label_half_h: float = 22.0, text_is_type: bool = False) -> dict | None:
         typ = self.tokens["typography"]
         margin = float(typ.get("callout_on_screen_margin", 24.0))
         dy = float(typ.get("callout_dy", -60.0))
@@ -372,35 +395,41 @@ class IdentCallouts:
             # tag chase a moving preferred offset.
             gap = float(typ.get("callout_gap_px", 14.0))
             dy = -(float(asset_half_h) + gap + float(label_half_h))
-        # Tags only for a proper name (episode-spec field). Generic type
-        # labels such as MISSILE / DRONE / TANKER never appear.
+        # Tags only for a proper name (episode-spec field) by default. With the GGT call-out
+        # grammar on (ggt.ident_tag.allow_type_name) a *type* name is also allowed, exactly once
+        # per type per episode for the grammar's short hold, which is the reference's
+        # "first appearance of a type" rule.
         require = bool(typ.get("ident_tag_requires_proper_name", True))
+        ggt = self._ggt()
+        allow_type = bool(ggt.get("allow_type_name")) and bool(text_is_type)
         generics = {g.strip().lower() for g in (typ.get("generic_type_names") or [])}
         name = (proper_name or "").strip()
         text = name or (tag or "").strip()
         key_l = " ".join(text.lower().split())
-        if require and not name:
+        if require and not name and not allow_type:
             return None
-        if key_l in generics or (not name and key_l in generics):
+        if not allow_type and (key_l in generics or (not name and key_l in generics)):
             return None
         if not text:
             return None
         # Do not arm the hold clock while the asset is still off the short.
         if not in_frame(x, y, margin=margin):
             return None
-        key = follow_id or kind
+        key = ("type:" + key_l) if allow_type else (follow_id or kind)
         self.done.setdefault(key, first_t)
         dy = self.dy.setdefault(key, dy)
         first_t = self.done[key]
         age = t - first_t
-        hold = float(self.tokens["motion"]["ident_hold_s"]) + 0.2
+        hold = (float(ggt.get("hold_s") or 1.3) if allow_type
+                else float(self.tokens["motion"]["ident_hold_s"]) + 0.2)
         fade = float(typ["exit_fade_s"])
         if 0 <= age <= hold + fade:
             return {
-                "id": follow_id or f"callout:{kind}",
+                "id": key if allow_type else (follow_id or f"callout:{kind}"),
                 "text": text, "ax": float(x), "ay": float(y),
                 "pref_dx": 0.0, "pref_dy": dy,
                 "kind": "callout", "follow": True,
+                "type_tag": bool(allow_type),
             }
         return None
 
@@ -430,6 +459,7 @@ class _Track:
     last_clamp: tuple[float, float] = (0.0, 0.0)
     last_alpha: float = 0.0
     block_until: float = 0.0
+    suppressed: bool = False       # the last visible run ended on an asset overlap (not an op end)
     last_req: dict | None = None   # the last real request, so a held record keeps its style
     last_leader: dict | None = None  # leader hairline geometry at the last drawn frame
 
@@ -480,6 +510,11 @@ class LabelSmoother:
         self.exit_s = float(typ["exit_fade_s"])
         self.min_dwell = float(typ["min_dwell_s"]) + self.appear_s
         self.flicker_gap = float(typ["flicker_gap_s"])
+        # Occlusion suppressions of this pass, for the QC sidecar (frame, hidden ids, kept ids).
+        self.suppress_log: list[dict] = []
+        # End of the beat the frame being placed belongs to: a latched label may not be held
+        # past it (see the latch at the end of ``place``).
+        self.beat_end: float | None = None
         self.drift_max = float(typ["anchor_drift_max_px"])
         self.number_drift = float(typ.get("number_drift_max_px") or self.drift_max)
         self.step_px = float(typ["drift_px_per_frame"])
@@ -689,7 +724,8 @@ class LabelSmoother:
               asset_boxes: list[tuple[int, int, int, int]],
               lines: list[list[tuple[float, float]]] | None = None,
               cam_busy: bool = False,
-              boundary=None) -> list[dict]:
+              boundary=None,
+              beat_end: float | None = None) -> list[dict]:
         """requests: {id, text, ax, ay, kind, pref_dx, pref_dy, follow, font, extra}
 
         ax, ay must already be the *current frame* screen position of the asset or geo
@@ -702,6 +738,7 @@ class LabelSmoother:
         live: set[str] = set()
         out: list[dict] = []
         self._t_now = tt
+        self.beat_end = float(beat_end) if beat_end is not None else None
         moving = any(self._anchor_step(self.tracks.get(r["id"]), r["ax"], r["ay"]) > self.freeze_px
                      for r in requests)
         # Layout (a value steps off the place name it shares ground with) is always decided;
@@ -738,6 +775,12 @@ class LabelSmoother:
                 offsets = _drift_offsets(self.drift_max)
             ax, ay = float(req["ax"]), float(req["ay"])
             if tt < float(getattr(tr, "block_until", 0.0)):
+                continue
+            if (getattr(tr, "suppressed", False) and beat_end is not None
+                    and float(beat_end) - tt < self.min_dwell - 1e-9):
+                # A run cut by an asset overlap may only come back if its own minimum read time
+                # still fits before the beat ends; otherwise the return is the 0.2 s tail the
+                # dwell gate counts as a flash. Stay hidden and let the label end with its beat.
                 continue
             # The caller may refine the preferred offset frame to frame (an ident tag sits above
             # the sprite's top edge, which grows with the ident zoom). Keep the track in step so
@@ -953,6 +996,9 @@ class LabelSmoother:
             tr.last_alpha = alpha
             tr.last_req = req
             tr.last_leader = leader
+            tr.suppressed = False
+            if beat_end is not None:
+                tr.beat_end = float(beat_end)
             out.append(self._record(tr, rid, req, spec, ax, ay, x, y, alpha, occ, held=False,
                                     snapped=snapped, box_occ=box_occ, edge=edge, leader=leader))
             reserved.append(cbox)
@@ -1005,7 +1051,7 @@ class LabelSmoother:
             tr["line_occ"] = round(LL.line_cover_frac(tuple(int(v) for v in ink), lines,
                                                       self.line_px), 4)
 
-    def suppress_occluded(self, recs: list[dict], limit: float) -> list[dict]:
+    def suppress_occluded(self, recs: list[dict], limit: float, hard_occ: float = 0.5) -> list[dict]:
         """Do not paint typography whose *asset* occupancy still exceeds G-LBL-OCC.
 
         A hull that sits in the ink cannot be cleared inside the drift budget, so the label is
@@ -1013,18 +1059,44 @@ class LabelSmoother:
         reason to hide a label any more (R-ROUTE-1); ``place`` already prefers offsets that
         cross fewer strokes, and the letters paint above the line. Suppression is one decision:
         the trace alpha and the draw record alpha are set together here.
+
+        Two rules keep a momentary overlap from reading as a blink (the label gates measure
+        *runs*: a one-sample hole splits a 1.4 s tag into 0.8 s + 0.4 s, and the second piece
+        is a sub-second flash):
+
+        * while the minimum read time is still owed, a hull passing over the words does not
+          hide them - the tag keeps the read it was promised instead of becoming a flash;
+        * once a label *is* suppressed the run ends there (``drawn=False`` + a flicker-gap
+          block), so it cannot come back for a 0.2 s tail.
         """
         t = round(float(self._t_now), 4)
         hide = set()
+        held: list[str] = []
         for tr in self.traces:
             if tr.get("t") != t:
                 continue
-            if float(tr.get("alpha") or 0.0) >= 0.5 and float(tr.get("occ") or 0.0) >= float(limit):
-                tr["alpha"] = 0.0
-                hide.add(tr.get("id"))
+            if float(tr.get("alpha") or 0.0) < 0.5 or float(tr.get("occ") or 0.0) < float(limit):
+                continue
+            track = self.tracks.get(str(tr.get("id")))
+            occ = float(tr.get("occ") or 0.0)
+            if (track is not None and track.drawn and occ < float(hard_occ)
+                    and (t - float(track.vis_t0)) < self.min_dwell - 1e-9):
+                held.append(str(tr.get("id")))
+                continue
+            tr["alpha"] = 0.0
+            hide.add(tr.get("id"))
+            if track is not None:
+                track.drawn = False
+                track.rel_t0 = None
+                track.vis_last = t
+                track.suppressed = True
+                track.block_until = max(float(getattr(track, "block_until", 0.0)),
+                                        t + self.flicker_gap)
         for rec in recs:
             if rec.get("id") in hide:
                 rec["alpha"] = 0.0
+        if hide or held:
+            self.suppress_log.append({"t": t, "hidden": sorted(hide), "held": held})
         return recs
 
     def _record(self, tr: _Track, rid: str, req: dict | None, spec: LL.LabelSpec,

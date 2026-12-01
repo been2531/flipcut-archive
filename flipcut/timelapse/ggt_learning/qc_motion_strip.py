@@ -43,6 +43,16 @@ EDGE_CONTENT_MIN_LUMA = 20.0
 # dx 2.0-3.9 px).
 SHADOW_HALO_R = 4
 SHADOW_STROKE_R = 2
+# A measured offset outside this envelope cannot be a drop shadow of the drawn style (dx 2,
+# dy 3, blur 5 in the learned table): it is dark structure under the glyph, rejected rather
+# than averaged into the spread.
+SHADOW_DX_BOUND = (-12.0, 12.0)
+SHADOW_DY_BOUND = (-10.0, 16.0)
+# A drop shadow is only measurable where there is light for it to darken: on a near-black plate
+# the ring's "dark pixels" are the plate itself, and the measured offset is noise (teal labels
+# on the night sea read dy -2.5 to -6 with a 3.7 spread while every label carries the same
+# dy 3 shadow). The same rule the edge-streak walk already uses (EDGE_CONTENT_MIN_LUMA).
+SHADOW_BG_MIN_LUMA = 70.0
 
 
 def load_font(size: int) -> ImageFont.ImageFont:
@@ -96,14 +106,24 @@ def sample_frames_interval(mp4: Path, interval_s: float = 0.4) -> list[tuple[flo
     return frames
 
 
-def _stroked_glyph_mask(bgr_roi: np.ndarray, min_h: int = 8, max_h: int = 44, max_w: int = 46) -> np.ndarray:
+def _stroked_glyph_mask(bgr_roi: np.ndarray, min_h: int = 8, max_h: int = 44, max_w: int = 46,
+                        colored: bool = False) -> np.ndarray:
     """Isolate crisp dark-stroked character glyphs; rejects terrain sand & long route curves."""
     hsv = cv2.cvtColor(bgr_roi, cv2.COLOR_BGR2HSV)
     gray = cv2.cvtColor(bgr_roi, cv2.COLOR_BGR2GRAY)
     s_ch, v_ch = hsv[:, :, 1], hsv[:, :, 2]
     white = (v_ch >= 198) & (s_ch <= 75)
     yellow = (v_ch >= 175) & (s_ch >= 95)
-    raw = ((white | yellow).astype(np.uint8)) * 255
+    # A label's fill is not always white. The learned water_body teal (#59C2A6 -> v 194 / s 138)
+    # and the accent golds are drawn with the same dark contour as the white names, and reading
+    # only the white and yellow pixels made a teal word arrive in pieces as it moved over the
+    # plate: "SUEZ" of SUEZ CANAL was measured 13 px tall on one sample and 24 px on the next
+    # (a 46 % "pop" on a word that never changed size). The label-line detector therefore reads
+    # bright ink of any hue; the dark-stroke ring test below is what keeps terrain out. (The
+    # shadow measurement keeps the strict white/yellow mask: it is calibrated on the white names
+    # whose shadow sits on a light ground.)
+    sel = (white | yellow | ((v_ch >= 165) & (s_ch <= 168))) if colored else (white | yellow)
+    raw = (sel.astype(np.uint8)) * 255
 
     n, lab, st, _ = cv2.connectedComponentsWithStats(raw)
     clean = np.zeros_like(raw)
@@ -145,11 +165,61 @@ def glyph_scale_h(comp_heights: list[int]) -> float:
     return float(np.median(core))
 
 
+def _split_rows(clean: np.ndarray, x: int, y: int, w: int, h: int,
+                tall_ratio: float = 1.45) -> list[tuple[int, int, int, int]]:
+    """Split one dilated line cluster into its ink rows (a stacked block is two lines).
+
+    Only a block that is clearly taller than its own glyphs is split: a value and its unit line
+    are two text rows of ~25 px in a 75 px cluster, while a single line with a descender is
+    ~1.1x its glyph height. Splitting on a blank row alone was not enough - the sub line's
+    descenders reach within one row of the value line - and splitting every line is not wanted
+    either (a line would fragment around the dot of an ``i``).
+    """
+    sub = (clean[y:y + h, x:x + w] > 0)
+    if sub.size == 0:
+        return [(x, y, w, h)]
+    n_c, _lab, st_c, _ = cv2.connectedComponentsWithStats(sub.astype(np.uint8))
+    glyph_h = [int(g[3]) for g in st_c[1:] if int(g[2]) >= 3 and int(g[4]) >= 8]
+    if not glyph_h or h <= tall_ratio * max(glyph_h):
+        return [(x, y, w, h)]
+    rowh = sub.sum(axis=1).astype(float)
+    peak = float(rowh.max())
+    if peak <= 0:
+        return [(x, y, w, h)]
+    # The split point is the deepest valley in the middle of the block, not a blank row: a
+    # value's descenders reach into the unit line's row, so the two rows usually touch.
+    lo, hi = int(0.25 * h), int(0.75 * h)
+    if hi <= lo:
+        return [(x, y, w, h)]
+    seg = rowh[lo:hi + 1]
+    cut = lo + int(np.argmin(seg))
+    if float(rowh[cut]) > 0.35 * peak:
+        return [(x, y, w, h)]
+    bands: list[tuple[int, int]] = []
+    for a0, b0 in ((0, cut - 1), (cut, h - 1)):
+        rows = rowh[a0:b0 + 1]
+        idx = np.where(rows > 0)[0]
+        if idx.size == 0:
+            continue
+        bands.append((a0 + int(idx[0]), a0 + int(idx[-1])))
+    if len(bands) <= 1:
+        return [(x, y, w, h)]
+    out = []
+    for a, b in bands:
+        rows = sub[a:b + 1]
+        cols = np.where(rows.any(axis=0))[0]
+        if cols.size == 0:
+            continue
+        bx0, bx1 = int(cols[0]), int(cols[-1])
+        out.append((x + bx0, y + a, bx1 - bx0 + 1, b - a + 1))
+    return out or [(x, y, w, h)]
+
+
 def extract_map_label_lines(bgr: np.ndarray) -> list[dict]:
     """Segment horizontal text lines in map region (14%..64% H)."""
     y0, y1 = int(ANALYZE_H * 0.14), int(ANALYZE_H * 0.64)
     roi = bgr[y0:y1, :]
-    clean = _stroked_glyph_mask(roi, min_h=8, max_h=46, max_w=46)
+    clean = _stroked_glyph_mask(roi, min_h=8, max_h=46, max_w=46, colored=True)
     # Reject saturated yellow/amber route dashes before grouping (same guard as analyze_captions)
     n_c, lab_c, st_c, _ = cv2.connectedComponentsWithStats(clean)
     hsv_roi = cv2.cvtColor(roi, cv2.COLOR_BGR2HSV)
@@ -165,8 +235,18 @@ def extract_map_label_lines(bgr: np.ndarray) -> list[dict]:
     line_mask = cv2.dilate(clean, np.ones((2, 13), np.uint8))
     n, lab, st, _ = cv2.connectedComponentsWithStats(line_mask)
     out = []
+    boxes: list[tuple[int, int, int, int, int]] = []
     for i in range(1, n):
         x, y, w, h, area = st[i]
+        if w < 18 or h < 8 or area < 85:
+            continue
+        # A two-line block (a value + its unit) can chain into one component when the rows
+        # touch after the glyph mask: the block is then measured as ONE line whose height and
+        # glyph median jump as the second row enters or leaves the cluster (+56 % on red_sea
+        # t=15.2 -> 15.6). Rows separated by a blank row are two lines, so split them here and
+        # judge each row against its own row in the previous sample.
+        boxes.extend((bx, by, bw, bh, area) for bx, by, bw, bh in _split_rows(clean, x, y, w, h))
+    for x, y, w, h, area in boxes:
         if w < 18 or h < 8 or area < 85:
             continue
         if x <= 4 or (x + w) >= (ANALYZE_W - 4):
@@ -343,7 +423,8 @@ def analyze_captions(bgr: np.ndarray) -> dict:
     }
 
 
-def measure_shadow_offsets(bgr: np.ndarray, stats: dict | None = None) -> list[dict]:
+def measure_shadow_offsets(bgr: np.ndarray, stats: dict | None = None,
+                           line_boxes: list[list[int]] | None = None) -> list[dict]:
     """Measure soft shadow offset (dx, dy) per isolated tall glyph over uniform map bg.
 
     Two structural exclusions keep the sample a *shadow* measurement (PR #26, hormuz
@@ -357,6 +438,12 @@ def measure_shadow_offsets(bgr: np.ndarray, stats: dict | None = None) -> list[d
       cluster is skipped instead of measured.
 
     ``stats`` (optional) collects how many clusters each rule skipped, for the QC report.
+
+    ``line_boxes`` (optional) restricts the sample to glyphs that sit inside a text line the
+    label detector found: this check is about *label* shadows, and without it a caption glyph
+    (same 3 px stroke, different shadow), a sprite's white hull stroke or a hatched fill's
+    bright dash is measured as if it were a label — the population that gave 24 "clusters" and
+    an 11.24 px spread on a render whose labels all share one shadow.
     """
     gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY).astype(np.float32)
     hsv = cv2.cvtColor(bgr, cv2.COLOR_BGR2HSV)
@@ -421,8 +508,8 @@ def measure_shadow_offsets(bgr: np.ndarray, stats: dict | None = None) -> list[d
                 stats["clusters"] += 1
                 stats["skipped_boundary"] += 1
             continue
-        # Only sample where background is uniform enough not to confuse coastline with shadow
-        if bg_med < 44.0 or bg_std > 13.5:
+        # Only sample where background is uniform and light enough for a shadow to be visible
+        if bg_med < SHADOW_BG_MIN_LUMA or bg_std > 13.5:
             continue
         if stats is not None and int(foreign.sum()) > 0:
             stats["neighbour_trim"] += 1
@@ -433,6 +520,16 @@ def measure_shadow_offsets(bgr: np.ndarray, stats: dict | None = None) -> list[d
         sy, sx = np.where(dark_halo)
         dx = (float(np.mean(sx)) - float(np.mean(gx))) * SCALE_TO_1080
         dy = (float(np.mean(sy)) - float(np.mean(gy))) * SCALE_TO_1080
+        if not (SHADOW_DX_BOUND[0] <= dx <= SHADOW_DX_BOUND[1]
+                and SHADOW_DY_BOUND[0] <= dy <= SHADOW_DY_BOUND[1]):
+            # Not a drop shadow: the learned shadow is dx 2 / dy 3 px with a 5 px blur, so a
+            # dark mass 20-50 px under a glyph is something else (a route stroke, a border
+            # line, a hull's wake) and measuring it as this glyph's shadow is what turned the
+            # spread into a fail. The cluster is reported as rejected, not averaged in.
+            if stats is not None:
+                stats["clusters"] += 1
+                stats["rejected_offset"] = int(stats.get("rejected_offset") or 0) + 1
+            continue
         if stats is not None:
             stats["clusters"] += 1
         samples.append({"dx": round(dx, 2), "dy": round(dy, 2)})
@@ -839,7 +936,8 @@ def evaluate_motion_strip(
                 flag(t_s, "XFD")
 
         # 4. Shadow offset samples
-        sh = measure_shadow_offsets(bgr, stats=shadow_stats)
+        sh = measure_shadow_offsets(bgr, stats=shadow_stats,
+                                    line_boxes=[c["bbox"] for c in cur_labels])
         for s in sh:
             s["t_s"] = t_s
             shadow_samples.append(s)
@@ -1005,6 +1103,8 @@ def evaluate_motion_strip(
             "shadow_clusters_measured": len(shadow_samples),
             "shadow_clusters_skipped_boundary": int(shadow_stats.get("skipped_boundary") or 0),
             "shadow_clusters_neighbour_trim": int(shadow_stats.get("neighbour_trim") or 0),
+            "shadow_clusters_rejected_offset": int(shadow_stats.get("rejected_offset") or 0),
+            "shadow_clusters_off_line": int(shadow_stats.get("off_line") or 0),
             "shadow_offset_median_px": [dx_med, dy_med],
             "shadow_offset_std_px": [dx_std, dy_std],
             "bottom_edge_luma_drop_max": max_bottom_drop,
