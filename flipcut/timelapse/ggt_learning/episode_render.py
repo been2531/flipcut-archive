@@ -3576,7 +3576,7 @@ def _plan_and_stage(spec_path: Path, plates_dir: Path, work_dir: Path):
     iz = MOD.IdentZoom(tokens)
     iz.opportunities(scene)
     plan = iz.overlay(plan, scene)
-    plan = SP.cadence(plan, scene=scene, presets=presets)
+    plan = SP.cadence(plan, scene=scene, presets=presets, spec=spec)
     plan = SP.pace(plan, presets)
     return spec, timing, presets, scene, tokens, plan, iz, movers, narr
 
@@ -3681,7 +3681,7 @@ def render(spec_path: Path, out_mp4: Path, plates_dir: Path, work_dir: Path,
     iz = MOD.IdentZoom(tokens)
     iz.opportunities(scene)
     plan = iz.overlay(plan, scene)
-    plan = SP.cadence(plan, scene=scene, presets=preouts)
+    plan = SP.cadence(plan, scene=scene, presets=preouts, spec=spec)
     plan = SP.pace(plan, preouts)
     presets = preouts
     cam_qc = CP.validate_plan(plan, scene, presets)

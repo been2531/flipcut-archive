@@ -311,8 +311,59 @@ def beat_windows(plan: CP.EventCameraPlan, scene: dict | None) -> list[tuple[str
     return sorted(((b, v[0], v[1]) for b, v in seen.items()), key=lambda r: r[1])
 
 
+def named_points(spec: dict | None) -> dict[str, list[tuple[float, float]]]:
+    """The map points each beat names: its labels, pins, numbers, rings and units.
+
+    A cut may tighten the frame, but it may not take off screen a point the sentence is
+    talking about - that is how a beat's own cue (a name, a pin, a figure) stops being a
+    birth in the coverage measure. Read from the spec's ops, so nothing is per episode.
+    """
+    out: dict[str, list[tuple[float, float]]] = {}
+    if not spec:
+        return out
+    points = ((spec.get("geo") or {}).get("points") or {})
+
+    def resolve(key):
+        if isinstance(key, (list, tuple)) and len(key) >= 2 and all(isinstance(v, (int, float)) for v in key[:2]):
+            return (float(key[0]), float(key[1]))
+        if isinstance(key, str) and key in points:
+            pt = points[key]
+            return (float(pt[0]), float(pt[1]))
+        return None
+
+    for beat in spec.get("beats") or []:
+        bid = str(beat.get("id"))
+        got: list[tuple[float, float]] = []
+        for op in beat.get("ops") or []:
+            for key in ("at", "at_mid_of", "arrow_at"):
+                if op.get(key) is None:
+                    continue
+                val = resolve(op[key])
+                if isinstance(val, list):
+                    got.extend(val)
+                elif val is not None:
+                    got.append(val)
+        if got:
+            out[bid] = got
+    return out
+
+
+def _keeps_points(plan: CP.EventCameraPlan, t: float, ratio: float,
+                  pts: list[tuple[float, float]]) -> bool:
+    """True when every named point still sits inside the tightened frame at ``t``."""
+    import episode_kit as K
+    lon, lat, span, _kind = plan.evaluate(float(t))
+    tight = float(span) / float(ratio)
+    for p in pts:
+        x, y = K.MP_screen(p, lon, lat, tight)
+        if not (0.05 * K.W <= x <= 0.95 * K.W and 0.08 * K.H <= y <= 0.94 * K.H):
+            return False
+    return True
+
+
 def cut_times(plan: CP.EventCameraPlan, t0: float, t1: float, st: dict[str, float],
-              bridge_s: float, hold_min: float = 0.5) -> list[float]:
+              bridge_s: float, hold_min: float = 0.5, ratio: float = 1.5,
+              focus: list[tuple[float, float]] | None = None) -> list[float]:
     """Shot boundaries inside one beat, on the reference's median shot length.
 
     A boundary is dropped when it lands on a shot change the plan already has (its own
@@ -332,6 +383,9 @@ def cut_times(plan: CP.EventCameraPlan, t0: float, t1: float, st: dict[str, floa
     keep = float(hold_min) + _HOLD_PAD_S
 
     def fits(c: float) -> bool:
+        if focus and not _keeps_points(plan, min(float(t1), c + bridge_s + 0.2), ratio, focus):
+            # The tight shot would push a point this beat names off the frame.
+            return False
         b = c + bridge_s
         for h0, h1 in holds:
             if h0 - 1e-6 <= c <= h1 + 1e-6:
@@ -514,7 +568,8 @@ def _zoom_p90(plan: CP.EventCameraPlan) -> float:
 
 
 def cadence(plan: CP.EventCameraPlan, scene: dict | None = None,
-            presets: dict[str, Any] | None = None) -> CP.EventCameraPlan:
+            presets: dict[str, Any] | None = None,
+            spec: dict | None = None) -> CP.EventCameraPlan:
     """Cut every beat into reference-length shots with a fast zoom-through at each boundary.
 
     The plan is judged by the camera gate's zoom p90 too, and each zoom-through spends a few
@@ -532,10 +587,11 @@ def cadence(plan: CP.EventCameraPlan, scene: dict | None = None,
     hold_min = _bounds(presets or {}).get("hold_min", 0.5)
     zoom_cap = ((presets or {}).get("camera_policy", {}).get("qc_bounds", {})
                 .get("zoom_pct_s_p90_upper_bound"))
+    named = named_points(spec)
     cands: list[tuple[float, float, float, float]] = []
     for _bid, t0, t1 in beat_windows(plan, scene):
         prev = float(t0)
-        for c in cut_times(plan, t0, t1, st, bridge_s, hold_min):
+        for c in cut_times(plan, t0, t1, st, bridge_s, hold_min, ratio, named.get(_bid)):
             cands.append((c - prev, float(t0), float(t1), float(c)))
             prev = c + bridge_s
     if not cands:

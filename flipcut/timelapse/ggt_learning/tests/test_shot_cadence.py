@@ -157,3 +157,14 @@ def test_shipped_episodes_reach_the_reference_cadence(name):
     assert 3.0 <= per_min <= 30.0, per_min
     qc = CP.validate_plan(plan, scene, PRESETS)
     assert qc["passed"], qc["violations"]
+
+def test_a_cut_never_takes_a_named_point_off_the_frame():
+    """A beat's own names/pins stay inside the tightened shot, or that beat keeps its shot."""
+    beats = [("b01", 0.0, 6.0)]
+    plan = _hold_plan(beats)
+    spec = {"geo": {"points": {"FAR": [80.0, 60.0], "NEAR": [0.1, 0.1]}},
+            "beats": [{"id": "b01", "ops": [{"op": "label", "at": "FAR"},
+                                            {"op": "pin", "at": "NEAR"}]}]}
+    SP.cadence(plan, scene=_scene(beats), presets=PRESETS, spec=spec)
+    # FAR is far outside any 1.5x frame around the hold, so no cut may appear.
+    assert not [s for s in plan.segments if s.reason.startswith("shot_cadence")]
