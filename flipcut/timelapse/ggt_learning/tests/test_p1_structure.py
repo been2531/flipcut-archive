@@ -302,23 +302,41 @@ def test_state_change_counts_when_an_element_grows():
     assert cov["segments"][0]["covered"] is True
 
 
-def test_coverage_gate_is_warn_while_the_reference_is_unmeasured():
+def test_coverage_gate_is_warn_while_the_reference_is_missing():
     doc = {"coverage_gate": {"coverage": 0.8, "covered": 8, "n": 10},
            "density": {"per_min": 12.0, "dwell_median_s": 1.0, "entry_ratio": 0.5}}
     g = QN.gates(doc, {})
     assert g["G-NARR-VISUAL-COVERAGE"]["status"] == "WARN"
-    assert "unmeasured" in g["G-NARR-VISUAL-COVERAGE"]["detail"]
+    assert "missing" in g["G-NARR-VISUAL-COVERAGE"]["detail"]
     assert g["G-NARR-VISUAL-COVERAGE"]["measured"] == 0.8
+
+
+def test_measured_reference_is_read_from_the_shipped_10_episode_set():
+    # The coverage band is no longer invented: it comes from the 10 Coggnize episodes measured
+    # with this same V1 detector (inputs/ref_measure_3items_2026-12-02, SUMMARY.md §A).
+    ref = QN.measured_reference()
+    assert ref and ref.get("measured") is True
+    band = ref["coverage"]
+    assert band["p25"] == 0.885 and band["p50"] == 0.928
+    assert band["min"] <= band["p25"] < band["p50"] <= band["p90"]
+    assert ref["n"] == 10
+    # density has no reference target (the V1 mask is contaminated on the reference set)
+    assert "per_min" not in ref
 
 
 def test_reference_bands_turn_coverage_into_a_verdict():
     doc = {"coverage_gate": {"coverage": 0.95, "covered": 19, "n": 20},
            "density": {"per_min": 12.0, "dwell_median_s": 1.0, "entry_ratio": 0.5}}
-    ref = {"coverage": {"p75": 0.7, "p90": 0.9}, "per_min": {"p75": 8.0}}
+    ref = {"coverage": {"min": 0.750, "p25": 0.885, "p50": 0.928, "p90": 1.0}, "n": 10}
     g = QN.gates(doc, ref)
-    assert g["G-NARR-VISUAL-COVERAGE"]["status"] == "PASS"
-    doc["coverage_gate"]["coverage"] = 0.6
-    assert QN.gates(doc, ref)["G-NARR-VISUAL-COVERAGE"]["status"] == "WARN"
+    assert g["G-NARR-VISUAL-COVERAGE"]["status"] == "PASS"      # at or above the reference p50
+    doc["coverage_gate"]["coverage"] = 0.90
+    assert QN.gates(doc, ref)["G-NARR-VISUAL-COVERAGE"]["status"] == "WARN"   # p25..p50
+    doc["coverage_gate"]["coverage"] = 0.80
+    assert QN.gates(doc, ref)["G-NARR-VISUAL-COVERAGE"]["status"] == "FAIL"   # below p25
+    # density is reported, never scored against the reference (contaminated measurement)
+    assert g["G-VISUAL-DENSITY"]["status"] == "WARN"
+    assert "not used as a target" in g["G-VISUAL-DENSITY"]["detail"]
 
 
 # ------------------------------------------------------------------ 4. reference-distance gate

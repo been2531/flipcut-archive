@@ -139,19 +139,31 @@ def test_fill_lock_keeps_the_run_colour():
     assert tuple(locked[:3]) == tuple(dark[:3])
 
 
-def test_contrast_plate_darkens_the_ground_under_the_glyphs():
+def test_contrast_plate_clears_the_gate_minimum_on_a_bright_ground():
+    """The plate is judged by the contrast gate it exists for, not by one alpha value.
+
+    PR #26 shipped 0.34 alpha, which read as a grey lozenge on the Egypt hatch while the
+    measured p10 of the values was 4.31:1 against a 3.0 minimum. The invariant is the gate's:
+    on a bright, hatch-like ground the plate must bring the 14 px reading ring to >= 3.0 and
+    still darken it. Any alpha that keeps both is allowed.
+    """
+    import text_metrics as TM
     st = _styles()
     ink = np.zeros((700, 1200, 3), np.uint8)
     ink[:, :] = (150, 170, 205)                      # bright hatch-ish ground (BGR)
     base = Image.fromarray(ink).convert("RGBA")
     bright = base.copy()
     st.draw(bright, (600.0, 350.0), "EGYPT", "country", bg_luma=0.42)
+    rec = st.records[-1]
+    assert rec["scrim"] is True, "a bright ground must switch the plate on"
+    rgb = np.asarray(bright.convert("RGB"))
+    got = TM.pixel_text_contrast(rgb, rec["paint"])
+    assert got is not None and got[0] >= 3.0, f"contrast {got} must clear the 3.0 minimum"
     gray = np.asarray(bright.convert("L"), dtype=np.float32)
-    # the ring 14 px outside the painted box is the ground the contrast gate reads
-    box = st.records[-1]["paint"]
+    box = rec["paint"]
     ring = gray[box[1] - 22:box[3] + 22, box[0] - 22:box[0] - 10]
     assert ring.size > 100
-    assert float(np.median(ring)) < 0.8 * float(np.median(np.asarray(base.convert("L"), dtype=np.float32)))
+    assert float(np.median(ring)) < 0.95 * float(np.median(np.asarray(base.convert("L"), dtype=np.float32)))
 
 
 # ------------------------------------------------------------------ 25d bake cache
