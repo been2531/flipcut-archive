@@ -87,12 +87,18 @@ route_policy:                             # how a route line lives across beats 
 
 narration_visual:                         # narration -> visual selector output placement (request §9). Layout only: no quality threshold lives here
   layout:
-    compare_gap_px: 150                   # centre-to-centre gap of the two comparison bars
-    compare_bar_w_px: 74                  # bar width
-    compare_bar_max_h_px: 300             # the taller bar's height; the shorter one is proportional
-    compare_dy_px: 120                     # bars sit this far below the beat's subject point
-    duration_cell_px: 22                  # one day cell of a duration strip
-    duration_dy_px: 150                   # the day strip sits this far below the subject point
+    compare_dy_px: 120                    # the pair sits this far below the beat's subject point
+    compare_air_px: 18                    # gap between a value's ink and the chevron
+    compare_chevron_px: 22                # chevron size
+    compare_rule_px: 3                    # hairline progress weight
+    compare_rule_gap_px: 16               # air between the type and the hairline
+    compare_max_w_px: 860                 # wider than this, the pair stacks so it stays on the frame
+    duration_dy_px: 150                   # the timeline sits this far below the subject point
+    duration_rule_w_px: 280               # timeline length
+    duration_rule_px: 3                   # hairline weight
+    duration_tick_px: 10                  # endpoint tick length
+    duration_text_gap_px: 18              # air between the duration type and the timeline
+    number_row_px: 44                     # vertical step between stacked spoken figures that are not a comparison
     sticker_px: 190                       # canvas size of a bank icon picked for a spoken noun
     sticker_dy_px: -170                   # the icon sits above the subject point, clear of its label
     marker_px: 70                         # base size of an action annotation (rise / exit / seize / focus)

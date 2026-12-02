@@ -1,18 +1,19 @@
 #!/usr/bin/env python3
 """Narration -> visual selector (request §9, R-NARR-VIS-1..4).
 
-The user's rule: *what the narration says must be visible*, and a comparison must be two
-objects of different size, not two labels. The script of an episode is written by hand today,
-so every beat relied on the author remembering to add the icon, the counter or the bar — the
-red_sea review found five segments whose concept had no visual at all (helicopter, insurance
-prices, lines pulling out, "two weeks", "tripled", 26,434 vs 13,213).
+The user's rule: *what the narration says must be visible*. A comparison is the two spoken
+values, set as editorial type (a chevron and a hairline between them), not a chart. The script
+of an episode is written by hand today, so every beat relied on the author remembering to add
+the icon, the counter or the figure — the red_sea review found five segments whose concept had
+no visual at all (helicopter, insurance prices, lines pulling out, "two weeks", "tripled",
+26,434 vs 13,213).
 
 This module reads the narration's own word timeline and classifies each segment's concepts into
 general types, then maps each type to something drawable:
 
     number / unit          -> a number placed at the word that says it (R-NARR-VIS-2)
-    comparison / ratio     -> two bars of different height + the spoken values (R-NARR-VIS-3)
-    duration ("two weeks") -> a day-cell strip that fills in
+    comparison / ratio     -> the two spoken values, chevron, hairline (R-NARR-VIS-3)
+    duration ("two weeks") -> a hairline timeline plus the period in type
     actor / tool (noun)    -> the asset bank's own icon for that noun (no hand mapping)
     action (rise / exit / strike) -> a map annotation primitive
     and, for a segment where nothing new would appear, a pulse at the beat's subject
@@ -378,8 +379,10 @@ def segment_words(timing: dict, i: int) -> list[dict]:
 
 LAYOUT_DEFAULT = {
     # Layout only (where a selected element sits), not a quality threshold.
-    "compare_gap_px": 150, "compare_bar_w_px": 74, "compare_bar_max_h_px": 300,
-    "compare_dy_px": 120, "duration_cell_px": 22, "duration_dy_px": 150,
+    "compare_dy_px": 120, "compare_air_px": 18, "compare_chevron_px": 22,
+    "compare_rule_px": 3, "compare_rule_gap_px": 16, "compare_max_w_px": 860,
+    "duration_dy_px": 150, "duration_rule_w_px": 280, "duration_rule_px": 3,
+    "duration_tick_px": 10, "duration_text_gap_px": 18, "number_row_px": 44,
     "sticker_px": 190, "sticker_dy_px": 0, "marker_px": 70,
 }
 
@@ -483,7 +486,7 @@ def plan(spec: dict, scene: dict, timing: dict, tokens: dict | None = None) -> d
         seg.durations = _find_durations(words)
         dur_words = {n.word_index for d in seg.durations
                      for n in seg.numbers if abs(n.t0 - d["t0"]) < 1e-6}
-        # a number that is a period ("two weeks") is drawn by the day strip, not as a figure
+        # a number that is a period ("two weeks") is drawn by the timeline, not as a figure
         seg.numbers = [n for n in seg.numbers if n.word_index not in dur_words]
         seg.compares = _find_compare(words, seg.numbers, prior=spoken)
         seg.icons = find_icons(words, bank, era=era, skip_nouns=STAGED_NOUNS)
@@ -508,7 +511,7 @@ def plan(spec: dict, scene: dict, timing: dict, tokens: dict | None = None) -> d
         consumed: set[int] = set()
         for cmp_ in seg.compares:
             consumed |= set(cmp_.get("consumes") or [])
-        # 1) comparisons first: their bar labels carry the values, so those values are not
+        # 1) comparisons first: the pair carries both values, so those values are not
         #    also drawn as free-standing figures (the screen would show each number twice).
         for cmp_ in seg.compares:
             out_ops.append({"op": "compare", "t0": round(cmp_["t0"], 3),
@@ -516,7 +519,7 @@ def plan(spec: dict, scene: dict, timing: dict, tokens: dict | None = None) -> d
                             "base_text": cmp_["base_text"], "new_text": cmp_["new_text"],
                             "unit": cmp_.get("unit") or "", "family": cmp_["family"],
                             "ramp_s": round(max(0.4, 0.55 * max(0.1, t1 - cmp_["t0"])), 3),
-                            "at": subject, "why": "comparison spoken; two bars (R-NARR-VIS-3)"})
+                            "at": subject, "why": "comparison spoken; editorial pair (R-NARR-VIS-3)"})
             for op in ops:            # absorb a spec number op showing the same value
                 if op.get("op") != "number":
                     continue
@@ -537,14 +540,14 @@ def plan(spec: dict, scene: dict, timing: dict, tokens: dict | None = None) -> d
                 continue
             out_ops.append({"op": "number", "t0": round(num.t0, 3), "text": num.text,
                             "type": num.kind, "at": subject, "dx": 0,
-                            "dy": int(lay["compare_dy_px"]) + row * int(lay["duration_cell_px"] * 2),
+                            "dy": int(lay["compare_dy_px"]) + row * int(lay["number_row_px"]),
                             "why": f"spoken {num.raw}"})
             row += 1
         for dur in seg.durations:
             out_ops.append({"op": "duration", "t0": round(dur["t0"], 3), "days": dur["days"],
                             "text": dur["text"], "at": subject,
                             "ramp_s": round(max(0.5, 0.6 * max(0.1, t1 - dur["t0"])), 3),
-                            "why": "a period spoken as a number of days (R-NARR-VIS-3)"})
+                            "why": "a period spoken, set as a timeline (R-NARR-VIS-3)"})
         for ic in seg.icons:
             if ic["asset"] in drawn_assets:
                 continue

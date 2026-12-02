@@ -470,20 +470,116 @@ def _golden(kind: str, op: dict, t: float, name: str):
     return m, queued
 
 
-def test_golden_compare_bars_layer_mask():
+def _span(m: np.ndarray) -> tuple[int, int]:
+    ys, xs = np.nonzero(m)
+    if len(ys) == 0:
+        return 0, 0
+    return int(xs.max() - xs.min()), int(ys.max() - ys.min())
+
+
+def test_golden_compare_type_layer_mask():
     m, queued = _golden("compare",
                         {"t0": 0.0, "ramp_s": 0.5, "base": 100.0, "new": 40.0,
                          "base_text": "100", "new_text": "40", "family": "count"},
-                        5.0, "p1_compare_bars")
-    assert m.sum() > 10_000                      # the bars really painted
-    assert set(queued) == {"100", "40"}   # the values are the labels
+                        5.0, "p1_compare_type")
+    w, h = _span(m)
+    assert m.sum() > 400                         # chevron + hairline really painted
+    assert h < 140 and w > h                     # a rule under type, not a 300 px bar
+    assert set(queued) == {"100", "40"}          # both values, together
 
 
-def test_golden_duration_strip_layer_mask():
+def test_compare_rule_grows_and_both_values_hold():
+    """The hairline lengthens through the ramp; the two values are up the whole read."""
+    op = {"t0": 0.0, "ramp_s": 1.2, "base": 1.0, "new": 3.0,
+          "base_text": "1×", "new_text": "3×", "family": "count"}
+    early, q0 = _draw("compare", op, 0.35)
+    late, q1 = _draw("compare", op, 1.2)
+    # Accent ink (gold on an increase) is the part that moves. The resting track is white.
+    def accent_px(im):
+        a = np.asarray(im)
+        rgb, al = a[..., :3].astype(int), a[..., 3]
+        gold = (al > 40) & (rgb[..., 0] > 180) & (rgb[..., 1] > 120) & (rgb[..., 2] < 120)
+        return int(gold.sum())
+    assert accent_px(late) > accent_px(early) + 20
+    assert set(q0) == {"1×", "3×"} and set(q1) == {"1×", "3×"}
+
+
+def test_compare_stacks_when_the_pair_would_leave_the_frame():
+    import episode_render as ER
+    stub = _Stub()
+    lay = dict(((stub.tokens.get("narration_visual") or {}).get("layout") or {}))
+    lay["compare_max_w_px"] = 120
+    stub.tokens = dict(stub.tokens)
+    stub.tokens["narration_visual"] = {"layout": lay}
+    ctx = _ctx(t=1.0)
+    ER.narr_compare(stub, ctx, {"t0": 0.0, "ramp_s": 0.5, "base": 26434.0, "new": 13213.0,
+                                "base_text": "26,434", "new_text": "13,213", "family": "count",
+                                "at": [18.0, 14.0]})
+    by_role = {}
+    for p in ctx["pending"]:
+        by_role[p["id"].rsplit(":", 1)[-1]] = (p["ax"] + p["pref_dx"], p["ay"] + p["pref_dy"])
+    assert set(by_role) == {"base", "new"}
+    assert abs(by_role["base"][0] - by_role["new"][0]) < 2.0          # one column
+    assert by_role["new"][1] > by_role["base"][1] + 20.0               # new value below the base
+
+
+def test_compare_typography_registers_with_the_coverage_detector():
+    """The accented figure, not the hairline, is what frame_events keeps.
+
+    Same detector the episode gate runs (palette, area floor, hairline reject), on a
+    1080 frame scaled to the gate's 540x960. Thresholds are the module's own.
+    """
+    import episode_render as ER
+    import qc_narr_visual as QN
+
+    def plate_for(op, kind_draw):
+        stub = _Stub()
+        w, h = 1080, 1920
+        ov = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        ctx = {"ov": ov, "d": ImageDraw.Draw(ov),
+               "scr": lambda p: (w / 2.0, h / 2.0), "box_around": lambda *a, **k: None,
+               "lines": [], "pending": [], "t": 2.0, "bid": "bt", "t_local": 2.0, "dur": 6.0}
+        if kind_draw == "compare":
+            ER.narr_compare(stub, ctx, dict(op, at=[18.0, 14.0]))
+        else:
+            ER.narr_duration(stub, ctx, dict(op, at=[18.0, 14.0]))
+        plate = Image.new("RGBA", (w, h), (12, 28, 48, 255))
+        plate.alpha_composite(ov)
+        typ = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        for rec in ctx["pending"]:
+            extra = rec.get("extra") or {}
+            kind = extra.get("num_kind") or "count"
+            stub.text.draw(typ, (rec["ax"] + rec["pref_dx"], rec["ay"] + rec["pref_dy"]),
+                           rec["text"], kind, alpha=1.0, font=rec.get("font"),
+                           px=rec.get("style_px"), tilt_deg=float(rec.get("tilt") or 0.0),
+                           fill_lock=extra.get("fill_lock"))
+        return plate, typ
+
+    def kept(im):
+        bgr = np.asarray(im.convert("RGB"))[:, :, ::-1]
+        small = cv2.resize(bgr, (QN.W, QN.H), interpolation=cv2.INTER_AREA)
+        return QN.frame_events(small[None, ...])[0]
+
+    op = {"t0": 0.0, "ramp_s": 0.6, "base": 1.0, "new": 3.0,
+          "base_text": "1×", "new_text": "3×", "family": "count"}
+    plate, typ = plate_for(op, "compare")
+    assert kept(plate) == []                         # rule + chevron are hairlines, not elements
+    assert kept(Image.alpha_composite(plate, typ))   # the gold "3×" is
+    drop = dict(op, base=100.0, new=40.0, base_text="100", new_text="40")
+    plate, typ = plate_for(drop, "compare")
+    assert kept(Image.alpha_composite(plate, typ))   # a drop is crimson, which the mask also keeps
+    plate, typ = plate_for({"t0": 0.0, "ramp_s": 1.0, "days": 14, "text": "2 weeks"}, "duration")
+    assert kept(plate) == []
+    assert kept(Image.alpha_composite(plate, typ))
+
+
+def test_golden_duration_rule_layer_mask():
     m, queued = _golden("duration",
                         {"t0": 0.0, "ramp_s": 2.4, "days": 14, "text": "2 weeks"},
-                        5.0, "p1_duration_strip")
-    assert m.sum() > 2_000
+                        5.0, "p1_duration_rule")
+    w, h = _span(m)
+    assert m.sum() > 400
+    assert h < 40 and w > 150                   # a timeline, not a row of 22 px squares
     assert queued and queued[0] == "2 weeks"
 
 

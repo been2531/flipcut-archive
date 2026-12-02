@@ -111,6 +111,9 @@ def load(root: Path | None = None) -> dict:
             "shadow_offset": (2, 3),
             "stroke_px_label": 2,
             "stroke_px_number": 3,
+            # Measured map-number cap (rules.yaml typography.map_number_cap_h_px_1080).
+            # Narration hero figures (a comparison, a period) are set at this size.
+            "map_number_cap_h_px": float(typ_rules.get("map_number_cap_h_px_1080") or 80.0),
             "appear_fade_s": 0.20,          # GGT: cut-sync or fade <=0.25s, no slide-on
             "exit_fade_s": 0.20,
             "collision_hop_s": 0.35,        # eased reposition; min_jerk

@@ -1824,7 +1824,8 @@ class EpisodeRenderer:
         box = self.text.draw(ov, (rec["x"], rec["y"]), rec["text"], kind, sub=sub,
                              tilt_deg=float(rec.get("tilt") or 0.0), alpha=float(rec["alpha"]),
                              font=rec.get("font") or None, px=rec.get("style_px"),
-                             bg_luma=bg_luma, scrim_luma=scrim_luma, scrim_state=scrim_state)
+                             bg_luma=bg_luma, scrim_luma=scrim_luma, scrim_state=scrim_state,
+                             fill_lock=extra.get("fill_lock"))
         paint = (self.text.records[-1].get("paint") if self.text.records else None)
         return box, paint
 
@@ -1869,7 +1870,10 @@ def _queue_label(self, ctx, text, x, y, dx=0.0, dy=0.0, rid=None, kind="place", 
 
 def _queue_number(self, ctx, text, x, y, sub=None, dx=0.0, dy=0.0, follow=False, rid=None,
                   ax=None, ay=None, white=False, num_kind="count", font=None, tilt=0.0, style_px=None,
-                  block_h=None, block_w=None):
+                  block_h=None, block_w=None, fill=None):
+    lock = None
+    if fill is not None and len(fill) >= 3:
+        lock = (int(fill[0]), int(fill[1]), int(fill[2]))
     ctx["pending"].append({"id": rid or f"number:{text}", "text": text,
                            "ax": float(ax if ax is not None else x), "ay": float(ay if ay is not None else y),
                            "pref_dx": float(x - (ax if ax is not None else x)),
@@ -1878,7 +1882,7 @@ def _queue_number(self, ctx, text, x, y, sub=None, dx=0.0, dy=0.0, follow=False,
                            "follow": follow, "tilt": float(tilt), "style_px": style_px,
                            "block_h": block_h, "block_w": block_w,
                            "extra": {"secondary": sub, "num_kind": num_kind,
-                                     "fill_p": None, "fill_s": None}})
+                                     "fill_p": None, "fill_s": None, "fill_lock": lock}})
 
 
 
@@ -2815,7 +2819,7 @@ FAMILY_KIND = {"share": "percent", "distance": "quantity", "money": "count",
 def _narr_alive(ctx, tokens: dict, fade_s: float | None = None) -> bool:
     """A selected element's stay ends with its sentence.
 
-    A bar or a value belongs to the clause that said it; carrying it into the next beat put
+    A value belongs to the clause that said it; carrying it into the next beat put
     "3x" on top of the next beat's "SUEZ Canal" label (G-NUM-NOOVERLAP). Stopping one exit
     fade before the beat end lets it fade out where its sentence does.
     """
@@ -2855,101 +2859,194 @@ def narr_number(self, ctx, op):
     return ctx
 
 
+_HALO = (8, 10, 14, 180)
+_TRACK = (248, 250, 252, 78)
+
+
+def _narr_layout(self) -> dict:
+    return NV._layout(self.tokens)
+
+
+def _narr_hero_px(self, kind: str) -> float:
+    """Map-number cap for a narration hero figure, clamped to the style band.
+
+    ``typography.map_number_cap_h_px`` is the measured reference cap (80 px). The style
+    gate accepts 0.55–1.9 times the kind's own p50, so the cap is clamped into that band
+    and never becomes a second size system. A count's p50 (44 px) does not survive
+    ``qc_narr_visual`` at review resolution: the 3x3 open removes a stem that thin, and
+    no component reaches the gate's existing area floor. The cap-height figure does,
+    which is why the comparison is type and not a bar.
+    """
+    st = self.text.style(kind) or {}
+    p50 = float((st.get("px") or {}).get("p50") or 44.0)
+    cap = float((self.tokens.get("typography") or {}).get("map_number_cap_h_px") or p50)
+    return float(min(max(p50, cap), p50 * 1.9))
+
+
+def _narr_read_window(self, ctx, op) -> tuple[float, float, float]:
+    """(ramp seconds, eased progress, seconds of the clause left from the word)."""
+    remain = float(ctx["dur"]) - float(ctx["t_local"])
+    t_end = float(ctx["t"]) + remain
+    t0 = float(op.get("t0", 0.0))
+    ramp = min(max(0.15, float(op.get("ramp_s") or 0.6)), max(0.15, t_end - t0))
+    u = max(0.0, min(1.0, (float(ctx["t"]) - t0) / ramp))
+    return ramp, EASE(u), t_end - t0
+
+
+def _hairline(d, p0, p1, fill, width: float, halo: tuple | None = _HALO, halo_pad: int = 4) -> None:
+    """A 2–4 px rule with a dark halo. No box, no outline rectangle."""
+    if halo is not None and halo_pad > 0:
+        d.line([p0, p1], fill=halo, width=int(max(1, round(width) + halo_pad)))
+    d.line([p0, p1], fill=fill, width=int(max(1, round(width))))
+
+
+def _chevron(d, x: float, y: float, size: float, fill, pointing: str = "right") -> None:
+    s = max(8.0, float(size))
+    if pointing == "down":
+        a, b, c = (x - s * 0.42, y - s * 0.20), (x, y + s * 0.32), (x + s * 0.42, y - s * 0.20)
+    else:
+        a, b, c = (x - s * 0.20, y - s * 0.40), (x + s * 0.36, y), (x - s * 0.20, y + s * 0.40)
+    _hairline(d, a, b, fill, 3, halo_pad=3)
+    _hairline(d, c, b, fill, 3, halo_pad=3)
+
+
+def _progress_rule(d, x0: float, x1: float, y: float, width: float, u: float, ink) -> None:
+    """Full resting track, then the portion the ramp has reached."""
+    _hairline(d, (x0, y), (x1, y), _TRACK, width, halo=(8, 10, 14, 130), halo_pad=3)
+    xu = x0 + (x1 - x0) * max(0.0, min(1.0, float(u)))
+    if xu - x0 >= 1.5:
+        _hairline(d, (x0, y), (xu, y), ink, width, halo=(8, 10, 14, 160), halo_pad=2)
+
+
+def _compare_seats(x: float, y: float, bw: float, bh: float, nw: float, nh: float,
+                   lay: dict) -> dict:
+    """Centres of the two values, the chevron, and the hairline under them.
+
+    A pair wider than the layout's max stacks, so a long figure stays on the frame
+    instead of running off the side. Nothing here is a per-episode position.
+    """
+    air = float(lay.get("compare_air_px") or 18)
+    chev = float(lay.get("compare_chevron_px") or 22)
+    gap = float(lay.get("compare_rule_gap_px") or 16)
+    max_w = float(lay.get("compare_max_w_px") or 860)
+    rule_px = float(lay.get("compare_rule_px") or 3)
+    y0 = y + float(lay.get("compare_dy_px") or 120)
+    if bw + nw + chev + air * 2 <= max_w:
+        total = bw + air + chev + air + nw
+        left = x - total / 2.0
+        base = (left + bw / 2.0, y0)
+        chev_xy = (left + bw + air + chev / 2.0, y0)
+        new = (left + total - nw / 2.0, y0)
+        rule_y = y0 + max(bh, nh) / 2.0 + gap
+        rule = (left, left + total, rule_y)
+        point = "right"
+    else:
+        total_h = bh + air + chev + air + nh
+        top = y0 - total_h / 2.0
+        base = (x, top + bh / 2.0)
+        chev_xy = (x, top + bh + air + chev / 2.0)
+        new = (x, top + total_h - nh / 2.0)
+        rw = max(bw, nw)
+        rule = (x - rw / 2.0, x + rw / 2.0, new[1] + nh / 2.0 + gap)
+        point = "down"
+    return {"base": base, "new": new, "chev": chev_xy, "rule": rule,
+            "chev_px": chev, "rule_px": rule_px, "point": point}
+
+
 def narr_compare(self, ctx, op):
-    """A comparison as two bars of different height, plus the values spoken (R-NARR-VIS-3)."""
+    """A spoken comparison as editorial type: base, chevron, highlighted value (R-NARR-VIS-3).
+
+    The new value is the accent (gold when it rises, crimson when it drops). Both values
+    are on screen together for the clause's read, not revealed after a bar finishes
+    growing. The hairline under them is a 3 px progress rule. It is not a label obstacle
+    (nothing is appended to ``ctx['lines']``), so place names are not asked to dodge it
+    (G-LBL-REST / G-LBL-DWELL).
+
+    ``qc_narr_visual.frame_events`` keeps gold and crimson components and rejects a
+    hairline (aspect above 6, and a 3 px stroke does not survive the mask's open). The
+    registering element is the accented figure at the map-number cap, not the rule.
+    """
     if not _narr_alive(ctx, self.tokens):
         return ctx
     if not op.get("at"):
         return ctx
-    # The bars must finish growing early enough that their values can hold the minimum read
-    # time inside the sentence: the label is latched for label min_dwell once shown, and a
-    # value that outlives its clause lands on the next clause's labels (G-NUM-NOOVERLAP).
-    # The read time AND the exit fade have to fit before the beat ends, or the value's last
-    # frames land on the next beat's label (red_sea: the "1x" of the rates comparison still on
-    # screen at t=66.8 when b10's "SUEZ CANAL" pin arrives).
-    labels = self.stage.labels
-    dwell = float(getattr(labels, "min_dwell", 1.2) or 1.2) + float(getattr(labels, "exit_s", 0.2) or 0.2)
-    remain = float(ctx["dur"]) - float(ctx["t_local"])
-    t_end = float(ctx["t"]) + remain
-    ramp = min(float(op.get("ramp_s") or 0.6),
-               max(0.15, (t_end - float(op.get("t0", 0.0))) - dwell))
-    u = max(0.0, min(1.0, (float(ctx["t"]) - float(op.get("t0", 0.0))) / max(1e-6, ramp)))
+    _ramp, u, room = _narr_read_window(self, ctx, op)
     if u <= 0.0:
         return ctx
     x, y = ctx["scr"](op["at"])
-    lay = (self.tokens.get("narration_visual") or {}).get("layout") or {}
-    gap = float(lay.get("compare_gap_px") or 150)
-    bw = float(lay.get("compare_bar_w_px") or 74)
-    max_h = float(lay.get("compare_bar_max_h_px") or 300)
-    dy = float(lay.get("compare_dy_px") or 120)
+    lay = _narr_layout(self)
+    kind = FAMILY_KIND.get(str(op.get("family") or "count"), "count")
+    hero = _narr_hero_px(self, kind)
     base_v = max(0.0, float(op.get("base") or 0.0))
     new_v = max(0.0, float(op.get("new") or 0.0))
-    top = max(base_v, new_v) or 1.0
-    # A 1x / 3x pair is read from the bars alone; a value pair keeps its two labels.
-    hb = max_h * (base_v / top) * u
-    hn = max_h * (new_v / top) * u
-    y0 = y + dy
-    gold = accent_rgba(self.tokens, 232)
-    red = (228, 68, 52, 232)
-    outline = (10, 14, 18, 235)
-    for cx, h, col in ((x - gap / 2.0, hb, gold), (x + gap / 2.0, hn, red if new_v < base_v else gold)):
-        if h < 1.0:
+    drop = new_v < base_v
+    base_txt = str(op.get("base_text") or "")
+    new_txt = str(op.get("new_text") or "")
+    font = self.text.font(kind, hero)
+    bw = bh = nw = nh = 0.0
+    if base_txt:
+        bw, bh = self.text.ink_size(kind, base_txt, None, px=hero, tilt_deg=0.0)
+    if new_txt:
+        nw, nh = self.text.ink_size(kind, new_txt, None, px=hero, tilt_deg=0.0)
+    if bw <= 0.0 and nw <= 0.0:
+        return ctx
+    seat = _compare_seats(x, y, bw or nw, bh or nh, nw or bw, nh or bh, lay)
+    accent = RED if drop else YELLOW
+    _chevron(ctx["d"], seat["chev"][0], seat["chev"][1], seat["chev_px"], accent, seat["point"])
+    x0, x1, ry = seat["rule"]
+    _progress_rule(ctx["d"], x0, x1, ry, seat["rule_px"], u, accent)
+    # Both values for the whole remaining read. A clause shorter than the read cannot
+    # release them before the next beat, so it keeps the rule and omits the words.
+    labels = self.stage.labels
+    dwell = (float(getattr(labels, "min_dwell", 1.2) or 1.2)
+             + float(getattr(labels, "exit_s", 0.2) or 0.2))
+    if room + 1e-6 < dwell:
+        return ctx
+    for role, txt, xy, fill in (
+            ("base", base_txt, seat["base"], WHITE),
+            ("new", new_txt, seat["new"], accent)):
+        if not txt:
             continue
-        box = (cx - bw / 2.0, y0 - h, cx + bw / 2.0, y0)
-        ctx["d"].rounded_rectangle(box, radius=6, fill=col, outline=outline, width=3)
-    ctx["lines"].append({"pts": [(x - gap / 2.0 - bw, y0 + 2), (x + gap / 2.0 + bw, y0 + 2)],
-                         "w": 3.0, "duty": 1.0})
-    if u >= 0.999:
-        kind = FAMILY_KIND.get(str(op.get("family") or "count"), "count")
-        for cx, val, txt in ((x - gap / 2.0, base_v, op.get("base_text")),
-                             (x + gap / 2.0, new_v, op.get("new_text"))):
-            if not txt:
-                continue
-            h = max_h * (val / top)
-            st = self.text.style(kind)
-            ink_w, ink_h = self.text.ink_size(kind, str(txt), None, tilt_deg=self.text.tilt(kind))
-            _queue_number(self, ctx, str(txt), cx, y0 - h - 18.0, block_h=ink_h, block_w=ink_w,
-                          rid=f"number:{ctx['bid']}:cmp:{txt}", ax=cx, ay=y0 - h,
-                          num_kind=kind, font=self.text.font(kind), tilt=self.text.tilt(kind),
-                          style_px=(st.get("px") or {}).get("p50"))
+        iw, ih = self.text.ink_size(kind, txt, None, px=hero, tilt_deg=0.0)
+        _queue_number(self, ctx, txt, xy[0], xy[1], block_h=ih, block_w=iw,
+                      rid=f"number:{ctx['bid']}:cmp:{role}", ax=xy[0], ay=xy[1],
+                      num_kind=kind, font=font, tilt=0.0, style_px=hero, fill=fill)
     return ctx
 
 
 def narr_duration(self, ctx, op):
-    """A spoken period as a strip of days that fills in (R-NARR-VIS-3)."""
+    """A spoken period as a hairline timeline and the duration in type (R-NARR-VIS-3).
+
+    Endpoint ticks and a 3 px rule that fills with the ramp. Not a row of day squares,
+    and not a label obstacle: place names stay where they were (G-LBL-DWELL / G-LBL-REST).
+    The words are the element ``qc_narr_visual`` can keep; the rule is a hairline.
+    """
     if not _narr_alive(ctx, self.tokens):
         return ctx
     if not op.get("at"):
         return ctx
-    u = _narr_ramp(op, ctx["t"])
+    _ramp, u, _room = _narr_read_window(self, ctx, op)
     if u <= 0.0:
         return ctx
     x, y = ctx["scr"](op["at"])
-    lay = (self.tokens.get("narration_visual") or {}).get("layout") or {}
-    cell = float(lay.get("duration_cell_px") or 22)
-    dy = float(lay.get("duration_dy_px") or 150)
-    days = max(1, int(round(float(op.get("days") or 1))))
-    days = min(days, 21)
-    w = days * (cell + 4) - 4
-    x0 = x - w / 2.0
-    y0 = y + dy
-    filled = int(round(days * u))
-    for i in range(days):
-        bx = x0 + i * (cell + 4)
-        fill = accent_rgba(self.tokens) if i < filled else (255, 255, 255, 40)
-        ctx["d"].rounded_rectangle((bx, y0, bx + cell, y0 + cell), radius=3, fill=fill,
-                                   outline=(10, 14, 18, 220), width=2)
-    # A bar / day strip is a background graphic: labels stay where they were (typography is
-    # painted above it, R-Z-1) instead of being re-placed or suppressed around it - that
-    # flicker is what G-LBL-DWELL measures.
-
+    lay = _narr_layout(self)
+    rule_w = float(lay.get("duration_rule_w_px") or 280)
+    rule_px = float(lay.get("duration_rule_px") or 3)
+    tick = float(lay.get("duration_tick_px") or 10)
+    gap = float(lay.get("duration_text_gap_px") or 18)
+    y0 = y + float(lay.get("duration_dy_px") or 150)
+    x0, x1 = x - rule_w / 2.0, x + rule_w / 2.0
+    accent = accent_rgba(self.tokens, 230)
+    _progress_rule(ctx["d"], x0, x1, y0, rule_px, u, accent)
+    for tx in (x0, x1):
+        _hairline(ctx["d"], (tx, y0 - tick / 2.0), (tx, y0 + tick / 2.0), accent, 2, halo_pad=2)
     kind = self.text.number_kind(str(op["text"]), None, None)
-    st = self.text.style(kind)
-    ink_w, ink_h = self.text.ink_size(kind, str(op["text"]), None, tilt_deg=self.text.tilt(kind))
-    _queue_number(self, ctx, str(op["text"]), x, y0 - 12.0, block_h=ink_h, block_w=ink_w,
-                  rid=f"number:{ctx['bid']}:dur", ax=x, ay=y0,
-                  num_kind=kind, font=self.text.font(kind), tilt=self.text.tilt(kind),
-                  style_px=(st.get("px") or {}).get("p50"))
+    hero = _narr_hero_px(self, kind)
+    ink_w, ink_h = self.text.ink_size(kind, str(op["text"]), None, px=hero, tilt_deg=0.0)
+    _queue_number(self, ctx, str(op["text"]), x, y0 - gap - ink_h / 2.0,
+                  block_h=ink_h, block_w=ink_w, rid=f"number:{ctx['bid']}:dur",
+                  ax=x, ay=y0, num_kind=kind, font=self.text.font(kind, hero),
+                  tilt=0.0, style_px=hero)
     return ctx
 
 
