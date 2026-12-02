@@ -17,8 +17,10 @@ import pytest
 from PIL import Image
 from shapely.geometry import Polygon, box
 
+import ggt_25d as G25
 import prep_terrain_borders as P
 import region_plates as RP
+import text_metrics as TM
 
 
 ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
@@ -186,10 +188,10 @@ def test_grade_bounds_keep_label_headroom_and_cut_saturation():
     assert _sat_hi(landed) < 0.32
     v_graded = float(np.median(cv2.cvtColor(plate, cv2.COLOR_RGB2HSV)[:, :, 2]))
     v_locked = float(np.median(cv2.cvtColor(landed, cv2.COLOR_RGB2HSV)[:, :, 2]))
-    # tone lock pulls a bright desert down, and the result stays under label white
-    assert v_locked < v_graded
-    assert 110.0 <= v_locked <= 175.0
-    assert float(landed.max()) <= 210.0
+    # tone lock pulls a bright desert down, under white/gold label ink and above a crushed black
+    assert v_locked < v_graded - 15.0
+    assert 70.0 <= v_locked <= 150.0
+    assert float(landed.max()) <= 190.0
 
 
 def test_tone_lock_pulls_zoom_means_together_without_recolouring():
@@ -297,7 +299,7 @@ def test_plate_names_and_metadata_reject_stale_dem_plates(tmp_path, monkeypatch)
 
     bbox = [32.0, 12.0, 50.0, 31.0]
     current = RP.plate_cache_id("plate", 8, bbox)
-    monkeypatch.setattr(P, "BASEMAP_VERSION", "sat-editorial-v2")
+    monkeypatch.setattr(P, "BASEMAP_VERSION", "sat-editorial-v9")
     assert RP.plate_cache_id("plate", 8, bbox) != current
 
     jpg = tmp_path / "plate.jpg"
@@ -315,12 +317,42 @@ def test_plate_names_and_metadata_reject_stale_dem_plates(tmp_path, monkeypatch)
     assert RP.plate_meta_current(meta) is False
     write({"basemap_version": "sat-editorial-v1", "ocean_mode": "calm_editorial",
            "basemap_mode": "satellite"})
-    # version was monkeypatched to v2 above, so a v1 file must not hit
+    # version was monkeypatched above, so the previous baked version must not hit
     assert RP.plate_meta_current(meta) is False
-    write({"basemap_version": "sat-editorial-v2", "ocean_mode": "calm_editorial",
+    write({"basemap_version": "sat-editorial-v9", "ocean_mode": "calm_editorial",
            "basemap_mode": "satellite"})
     assert RP.plate_meta_current(meta) is True
     assert jpg.stat().st_size > 500
+
+
+def test_graded_land_keeps_white_labels_above_the_contrast_gate():
+    """A country fill over the graded land must leave white ink at WCAG >= 3.
+
+    The render blends ``#E2762C`` at alpha 0.86 over the plate (episode_render solid_fill).
+    On the first satellite render that fill measured 2.82 for EGYPT and the $4B/$10B chips.
+    """
+    rng = np.random.default_rng(4)
+    desert = np.clip(np.array([210.0, 180.0, 130.0]) + rng.normal(0.0, 10.0, (48, 48, 3)), 0, 255)
+    graded = P.lock_land_tone(P.grade_editorial_rgb(desert), np.ones((48, 48), np.float32))
+    med = np.median(graded.reshape(-1, 3), axis=0)
+    orange = np.array([226.0, 118.0, 44.0], np.float32)
+    gap = 0.86 * orange + 0.14 * med
+    bg = float(TM._lum(gap.reshape(1, 1, 3))[0, 0])
+    ink = float(TM._lum(np.array([[[255, 255, 255]]], np.float32))[0, 0])
+    assert TM.wcag(ink, bg) >= 3.15
+    # a mild 2.5D lift (the satellite scale) must not push crests into caption-glyph white
+    assert float(np.percentile(graded, 98)) * (1.0 + 0.85 * 1.4 * G25.SATELLITE_RELIEF_SCALE) < 198.0
+
+
+def test_satellite_plate_keeps_a_calm_relief():
+    full = G25.terrain_relief_for_plate({"basemap_mode": "dem"}, 1.0, 1.0)
+    calm = G25.terrain_relief_for_plate({"basemap_mode": "satellite"}, 1.0, 1.0)
+    untouched = G25.terrain_relief_for_plate({}, 0.5, 0.8)
+    assert full == (1.0, 1.0)
+    assert untouched == (0.5, 0.8)
+    assert calm[0] == pytest.approx(G25.SATELLITE_RELIEF_SCALE)
+    assert calm[1] == pytest.approx(G25.SATELLITE_SHADOW_SCALE)
+    assert calm[0] < 0.35
 
 
 def test_satellite_source_is_not_episode_specific():

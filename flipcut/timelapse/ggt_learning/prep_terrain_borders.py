@@ -49,7 +49,7 @@ ESRI_WORLD_IMAGERY_URL = (
 )
 # Folded into the plate-name hash by region_plates. Bump when the baked look changes so a
 # directory of old DEM hillshade plates is not reused under the same filename.
-BASEMAP_VERSION = "sat-editorial-v1"
+BASEMAP_VERSION = "sat-editorial-v2"
 CACHE_SAT = DATA_DIR / "cache_sat"
 # Below this fraction of fetched imagery tiles the plate is a fallback, not a cache hit.
 SAT_COVERAGE_MIN = 0.90
@@ -67,9 +67,11 @@ GRADE_PIVOT = 0.45
 GRADE_HIGHLIGHT_KNEE = 0.72
 GRADE_HIGHLIGHT_CAP = 0.80
 # Luminance pull so a bright z8 composite and a darker z3 composite land on the same tone.
-# Hue is left alone: desert stays tan, forest stays green.
-LAND_TONE_LUMA = 122.0
-LAND_TONE_MIX = 0.55
+# Hue is left alone: desert stays tan, forest stays green. The target sits low enough that a
+# country fill blended over the land (alpha ~0.86, ink #E2762C) keeps white labels above the
+# WCAG 3:1 contrast gate. A brighter target put EGYPT / $10B at 2.8:1 on the sunlit fill.
+LAND_TONE_LUMA = 96.0
+LAND_TONE_MIX = 0.78
 # Rings smaller than this (px^2 at plate resolution) are drawn with the simplified outline
 # instead of a spline: their perimeter dominates their area, so smoothing them loses 2-3% of
 # the area - and at <=1500 px^2 the shape does not change on screen.
@@ -439,18 +441,23 @@ def grade_editorial_rgb(rgb: np.ndarray) -> np.ndarray:
 
 def lock_land_tone(rgb: np.ndarray, land: np.ndarray, target_luma: float = LAND_TONE_LUMA,
                    mix: float = LAND_TONE_MIX) -> np.ndarray:
-    """Shift land luminance toward ``target_luma``, keeping local contrast and hue.
+    """Scale land luminance toward ``target_luma``, keeping hue.
 
-    Esri's low zooms and high zooms are different composites. An additive pull of the land
-    mean (not a per-channel recolor) brings z3 and z8 together without painting the land olive.
+    Esri's low zooms and high zooms are different composites. A scale (not a per-channel
+    recolor, and not a constant subtract) brings z3 and z8 together without painting the
+    land olive or driving saturation up as the desert gets darker.
     """
     out = np.array(rgb, dtype=np.float32, copy=True)
     sel = np.asarray(land) > 0.5
     if int(sel.sum()) < 16:
         return out
     luma = 0.299 * out[..., 0] + 0.587 * out[..., 1] + 0.114 * out[..., 2]
-    delta = (float(target_luma) - float(luma[sel].mean())) * float(mix)
-    out[sel] = np.clip(out[sel] + delta, 0.0, 255.0)
+    cur = float(luma[sel].mean())
+    if cur < 1.0:
+        return out
+    scale = 1.0 + (float(target_luma) / cur - 1.0) * float(mix)
+    scale = float(np.clip(scale, 0.55, 1.45))
+    out[sel] = np.clip(out[sel] * scale, 0.0, 255.0)
     return out
 
 
