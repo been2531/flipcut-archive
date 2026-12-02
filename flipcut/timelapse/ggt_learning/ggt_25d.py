@@ -36,6 +36,18 @@ DEM_CACHE = HERE.parent / "data" / "cache_dem"
 SUN_AZ = 318.0      # NW, the reference's light direction
 SUN_ALT = 34.0
 WP = 65536
+# A satellite plate already has photographic shading. Full-strength 2.5D on top of it turns
+# ridges into near-white crests with hard shadows: white labels on a country fill drop under
+# the 3:1 contrast gate, and those crests pass the caption glyph mask as a second line.
+SATELLITE_RELIEF_SCALE = 0.18
+SATELLITE_SHADOW_SCALE = 0.35
+
+
+def terrain_relief_for_plate(meta: dict | None, relief: float, shadow: float) -> tuple[float, float]:
+    """Relief/shadow actually baked. Satellite plates keep a hint of form, not a second hillshade."""
+    if str((meta or {}).get("basemap_mode") or "") == "satellite":
+        return (float(relief) * SATELLITE_RELIEF_SCALE, float(shadow) * SATELLITE_SHADOW_SCALE)
+    return (float(relief), float(shadow))
 
 
 def _merc_y(lat: float) -> float:
@@ -195,6 +207,7 @@ def baked_plate(meta_path: Path, relief: float = 1.0, shadow: float = 1.0) -> Pa
     img = cv2.imread(str(src))
     if dem is None or img is None:
         return Path(meta_path)
+    relief, shadow = terrain_relief_for_plate(meta, relief, shadow)
     mid_lat = 0.5 * (float(meta["bbox"][1]) + float(meta["bbox"][3]))
     ppm = (float(meta["w"]) / max(1e-6, float(meta["bbox"][2]) - float(meta["bbox"][0]))) \
         / (111320.0 * math.cos(math.radians(mid_lat)))

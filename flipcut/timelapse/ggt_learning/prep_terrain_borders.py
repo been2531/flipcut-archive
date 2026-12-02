@@ -1,11 +1,19 @@
 #!/usr/bin/env python3
-"""Preprocess DEM hillshade base-map tiles + smoothed polygon borders (no GDAL/rasterio).
+"""Preprocess regional base-map plates + smoothed polygon borders (no GDAL/rasterio).
 
-Fixes two chronic defects in map shorts:
-  1) Flat 2D basemap look -> multi-directional Horn hillshade + hypsometric relief + bathymetry
-     from public AWS Mapzen Terrarium elevation tiles (SRTM + ETOPO1 + ArcticDEM).
-  2) Stair-step right-angle polygon borders -> topology-preserving simplification + iterative
-     Chaikin corner-cutting smoothing + 2x supersampled anti-aliased border rendering.
+Default look (``--basemap satellite``), one recipe at every zoom so z3/z6/z7/z8 do not jump:
+
+  1) Land is Esri World Imagery (public, keyless XYZ tiles), cached on disk, then a single
+     editorial grade: slight desaturation, a shadow lift, a highlight shoulder, and a
+     luminance pull toward one mid tone. The grade does not depend on zoom.
+  2) Ocean is a calm editorial slate. Terrarium elevation plus the coastline polygons
+     separate land from sea. Depth is a wide geographic blur — a shelf-to-basin gradient
+     at most — and is never multiplied by seabed hillshade.
+  3) If imagery cannot be fetched, land falls back to a gentle hypsometric tint (low
+     relief, not the old clay hillshade). The ocean stays the calm slate either way.
+     ``--basemap dem`` keeps the legacy hillshade + zoom-dependent seabed relief.
+
+Borders stay topology-preserving simplification + spline smoothing + 2x supersampled strokes.
 
 Uses only stdlib + numpy + PIL + cv2 + shapely + pyshp (shapefile), modest CPU & cached tiles.
 """
@@ -17,6 +25,7 @@ import json
 import math
 import time
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import cv2
@@ -34,6 +43,35 @@ CACHE_DEM = DATA_DIR / "cache_dem"
 DEFAULT_SHP = DATA_DIR / "ne_admin0" / "ne_10m_admin_0_countries.shp"
 
 TERRARIUM_URL = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"
+# Public, keyless World Imagery. Path order is {z}/{y}/{x} (row, then column), not {z}/{x}/{y}.
+ESRI_WORLD_IMAGERY_URL = (
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+)
+# Folded into the plate-name hash by region_plates. Bump when the baked look changes so a
+# directory of old DEM hillshade plates is not reused under the same filename.
+BASEMAP_VERSION = "sat-editorial-v2"
+CACHE_SAT = DATA_DIR / "cache_sat"
+# Below this fraction of fetched imagery tiles the plate is a fallback, not a cache hit.
+SAT_COVERAGE_MIN = 0.90
+# Geographic gaussian on bathymetry. Wide enough that ETOPO1 block edges and seabed ridges
+# disappear at z3..z8; only the broad shelf-to-basin gradient remains.
+OCEAN_DEPTH_SMOOTH_M = 80_000.0
+OCEAN_DEPTH_SIGMA_PX_CAP = 192.0
+# How far a fully shallow pixel may travel from sea_deep toward sea_shallow.
+OCEAN_SHELF_MIX = 0.22
+# One editorial curve at every zoom. Highlight cap stays under white/gold label ink.
+GRADE_SATURATION = 0.84
+GRADE_SHADOW_LIFT = 0.07
+GRADE_CONTRAST = 1.06
+GRADE_PIVOT = 0.45
+GRADE_HIGHLIGHT_KNEE = 0.72
+GRADE_HIGHLIGHT_CAP = 0.80
+# Luminance pull so a bright z8 composite and a darker z3 composite land on the same tone.
+# Hue is left alone: desert stays tan, forest stays green. The target sits low enough that a
+# country fill blended over the land (alpha ~0.86, ink #E2762C) keeps white labels above the
+# WCAG 3:1 contrast gate. A brighter target put EGYPT / $10B at 2.8:1 on the sunlit fill.
+LAND_TONE_LUMA = 96.0
+LAND_TONE_MIX = 0.78
 # Rings smaller than this (px^2 at plate resolution) are drawn with the simplified outline
 # instead of a spline: their perimeter dominates their area, so smoothing them loses 2-3% of
 # the area - and at <=1500 px^2 the shape does not change on screen.
@@ -243,6 +281,307 @@ def sea_relief_for_zoom(z: int) -> float:
     return 0.25
 
 
+def basemap_sea_relief(z: int = 0) -> float:
+    """Seabed hillshade of the satellite basemap. Always zero, at every zoom.
+
+    ``sea_relief_for_zoom`` is the legacy DEM-only curve. It grows from z6 to z8, which is
+    the LOD jump (flat wide ocean, bumpy tight ocean). The editorial ocean does not use it.
+    ``z`` is accepted so a caller can pass the plate zoom and still get no relief.
+    """
+    del z
+    return 0.0
+
+
+def satellite_tile_url(z: int, x: int, y: int) -> str:
+    """Esri World Imagery tile URL. Path order is ``{z}/{y}/{x}``."""
+    return ESRI_WORLD_IMAGERY_URL.format(z=int(z), y=int(y), x=int(x))
+
+
+def _read_cached_rgb(path: Path) -> np.ndarray:
+    im = Image.open(path).convert("RGB")
+    arr = np.asarray(im, dtype=np.float32)
+    if arr.ndim != 3 or arr.shape[2] != 3 or min(arr.shape[:2]) < 2:
+        raise ValueError(f"short imagery tile {path.name}")
+    return arr
+
+
+def fetch_satellite_tile(z: int, x: int, y: int, cache_dir: Path,
+                         tries: int = 3, timeout: float = 20.0) -> np.ndarray | None:
+    """RGB imagery tile, or None when the cache is empty and the download fails.
+
+    A failed download must not raise: offline tests and a blip in CI fall back to the
+    gentle hypsometric land instead of aborting the plate.
+    """
+    cache_dir = Path(cache_dir)
+    p = cache_dir / f"esri_wi_{int(z)}_{int(x)}_{int(y)}.jpg"
+    if p.is_file() and p.stat().st_size > 200:
+        try:
+            return _read_cached_rgb(p)
+        except (OSError, ValueError):
+            try:
+                p.unlink()
+            except OSError:
+                pass
+    url = satellite_tile_url(z, x, y)
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "FlipCut-Sat-Prep/1.0"})
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                blob = resp.read()
+            if len(blob) < 200:
+                raise IOError(f"short imagery response {len(blob)}B")
+            cache_dir.mkdir(parents=True, exist_ok=True)
+            p.write_bytes(blob)
+            return _read_cached_rgb(p)
+        except Exception:  # noqa: BLE001 - one tile must not abort the plate
+            time.sleep(0.4 * (i + 1))
+    return None
+
+
+def assemble_satellite_block(z: int, c0: int, r0: int, c1: int, r1: int,
+                             cache_dir: Path, workers: int = 8
+                             ) -> tuple[np.ndarray, np.ndarray, dict]:
+    """Stitch imagery tiles covering Terrarium columns ``c0..c1`` and rows ``r0..r1``.
+
+    Returns ``(rgb float32, valid bool, stats)``. A missing tile stays invalid so the
+    compositor can inpaint a small hole or fall back when too many tiles are missing.
+    """
+    cols = int(c1) - int(c0) + 1
+    rows = int(r1) - int(r0) + 1
+    rgb = np.zeros((rows * 256, cols * 256, 3), np.float32)
+    valid = np.zeros((rows * 256, cols * 256), dtype=bool)
+    coords = [(row, col) for row in range(int(r0), int(r1) + 1) for col in range(int(c0), int(c1) + 1)]
+    stats = {"ok": 0, "failed": 0, "tiles": len(coords)}
+    if not coords:
+        return rgb, valid, stats
+
+    def one(rc: tuple[int, int]):
+        row, col = rc
+        return row, col, fetch_satellite_tile(z, col, row, cache_dir)
+
+    pool = max(1, min(int(workers), len(coords)))
+    with ThreadPoolExecutor(max_workers=pool) as ex:
+        for row, col, tile in ex.map(one, coords):
+            if tile is None:
+                stats["failed"] += 1
+                continue
+            py = (row - int(r0)) * 256
+            px = (col - int(c0)) * 256
+            th = min(256, int(tile.shape[0]))
+            tw = min(256, int(tile.shape[1]))
+            rgb[py:py + th, px:px + tw] = tile[:th, :tw]
+            valid[py:py + th, px:px + tw] = True
+            stats["ok"] += 1
+    return rgb, valid, stats
+
+
+def feather_rgb_seams(rgb: np.ndarray, valid: np.ndarray, cols: int, rows: int,
+                      feather_px: int = 5) -> tuple[np.ndarray, np.ndarray]:
+    """Spread a step at each internal 256px imagery boundary over ``feather_px`` pixels.
+
+    Esri tiles usually abut, but a hard 1px step every 256px is exactly what the banding
+    gate calls a stitch. A linear blend of the columns just outside the band removes that
+    spike without blurring the plate. Seams where either side is missing are left alone.
+    """
+    out = np.array(rgb, dtype=np.float32, copy=True)
+    ok = np.array(valid, dtype=bool, copy=True)
+    band = int(feather_px)
+    if band <= 0:
+        return out, ok
+    height, width = out.shape[:2]
+
+    def blend_along(pos: int, axis: int) -> None:
+        limit = height if axis == 0 else width
+        if pos - band - 1 < 0 or pos + band >= limit:
+            return
+        if axis == 0:
+            if float(ok[pos - band - 1].mean()) < 0.8 or float(ok[pos + band].mean()) < 0.8:
+                return
+            left = out[pos - band - 1].copy()
+            right = out[pos + band].copy()
+            for i in range(-band, band + 1):
+                t = (i + band) / float(2 * band)
+                out[pos + i] = left * (1.0 - t) + right * t
+            ok[pos - band:pos + band + 1] = True
+        else:
+            if float(ok[:, pos - band - 1].mean()) < 0.8 or float(ok[:, pos + band].mean()) < 0.8:
+                return
+            left = out[:, pos - band - 1].copy()
+            right = out[:, pos + band].copy()
+            for i in range(-band, band + 1):
+                t = (i + band) / float(2 * band)
+                out[:, pos + i] = left * (1.0 - t) + right * t
+            ok[:, pos - band:pos + band + 1] = True
+
+    for k in range(1, int(rows)):
+        blend_along(k * 256, 0)
+    for k in range(1, int(cols)):
+        blend_along(k * 256, 1)
+    return out, ok
+
+
+def grade_editorial_rgb(rgb: np.ndarray) -> np.ndarray:
+    """Muted editorial grade. Zoom is not an input: the same RGB maps to the same RGB.
+
+    Desaturate slightly, lift crushed shadows, and shoulder the highlights so a bright
+    desert cannot climb into the white and gold used by labels and routes.
+    """
+    f = np.clip(np.asarray(rgb, dtype=np.float32), 0.0, 255.0)
+    luma = 0.299 * f[..., 0] + 0.587 * f[..., 1] + 0.114 * f[..., 2]
+    f = luma[..., None] + (f - luma[..., None]) * GRADE_SATURATION
+    x = f / 255.0
+    x = x + GRADE_SHADOW_LIFT * (1.0 - x) ** 2
+    x = (x - GRADE_PIVOT) * GRADE_CONTRAST + GRADE_PIVOT
+    over = np.maximum(x - GRADE_HIGHLIGHT_KNEE, 0.0)
+    span = max(1e-4, GRADE_HIGHLIGHT_CAP - GRADE_HIGHLIGHT_KNEE)
+    shoulder = GRADE_HIGHLIGHT_KNEE + span * (1.0 - np.exp(-over / span))
+    x = np.where(x > GRADE_HIGHLIGHT_KNEE, shoulder, x)
+    return np.clip(x * 255.0, 0.0, 255.0).astype(np.float32)
+
+
+def lock_land_tone(rgb: np.ndarray, land: np.ndarray, target_luma: float = LAND_TONE_LUMA,
+                   mix: float = LAND_TONE_MIX) -> np.ndarray:
+    """Scale land luminance toward ``target_luma``, keeping hue.
+
+    Esri's low zooms and high zooms are different composites. A scale (not a per-channel
+    recolor, and not a constant subtract) brings z3 and z8 together without painting the
+    land olive or driving saturation up as the desert gets darker.
+    """
+    out = np.array(rgb, dtype=np.float32, copy=True)
+    sel = np.asarray(land) > 0.5
+    if int(sel.sum()) < 16:
+        return out
+    luma = 0.299 * out[..., 0] + 0.587 * out[..., 1] + 0.114 * out[..., 2]
+    cur = float(luma[sel].mean())
+    if cur < 1.0:
+        return out
+    scale = 1.0 + (float(target_luma) / cur - 1.0) * float(mix)
+    scale = float(np.clip(scale, 0.55, 1.45))
+    out[sel] = np.clip(out[sel] * scale, 0.0, 255.0)
+    return out
+
+
+def calm_ocean_rgb(elev_m: np.ndarray, pal_name: str, pixel_res_m: float) -> np.ndarray:
+    """Editorial sea from a smooth depth gradient. No hillshade, at any zoom.
+
+    The blur is a ground distance (``OCEAN_DEPTH_SMOOTH_M``), so a z8 plate does not reveal
+    seabed texture that a z6 plate hid. A flat depth field is the same colour at every zoom.
+    """
+    pal = PALETTES[pal_name]
+    depth = np.clip(-np.minimum(np.asarray(elev_m, dtype=np.float32), 0.0) / 4000.0, 0.0, 1.0)
+    sigma = min(OCEAN_DEPTH_SIGMA_PX_CAP, OCEAN_DEPTH_SMOOTH_M / max(float(pixel_res_m), 1.0))
+    if sigma > 0.4:
+        depth = cv2.GaussianBlur(depth, (0, 0), float(sigma))
+    t = (1.0 - depth) * OCEAN_SHELF_MIX
+    deep = pal["sea_deep"]
+    shallow = pal["sea_shallow"]
+    return deep * (1.0 - t[..., None]) + shallow * t[..., None]
+
+
+def gentle_land_rgb(elev_m: np.ndarray, hs: np.ndarray | None, pal_name: str) -> np.ndarray:
+    """Hypsometric land used only when imagery is missing. Relief is a narrow shade, not clay.
+
+    The legacy hillshade spans 0.35..1.25 (``0.56 + 0.84 * hs``). This span is 0.80..1.06,
+    enough to read a ridge in an offline plate and not enough to turn mountains into plastic.
+    """
+    pal = PALETTES[pal_name]
+    e = np.clip(np.asarray(elev_m, dtype=np.float32), 0.0, 4500.0)
+    t1 = np.clip(e / 450.0, 0.0, 1.0)[..., None]
+    t2 = np.clip((e - 450.0) / 1100.0, 0.0, 1.0)[..., None]
+    t3 = np.clip((e - 1550.0) / 2200.0, 0.0, 1.0)[..., None]
+    land = pal["land_low"] * (1.0 - t1) + pal["land_mid"] * t1
+    land = land * (1.0 - t2) + pal["land_high"] * t2
+    land = land * (1.0 - t3) + pal["land_peak"] * t3
+    if hs is not None:
+        shade = np.clip(0.90 + 0.14 * np.asarray(hs, dtype=np.float32), 0.80, 1.06)[..., None]
+        land = land * shade
+    return land
+
+
+def coast_land_mask(elev_m: np.ndarray, poly_mask: np.ndarray | None = None,
+                    coast_sigma: float = 0.75) -> np.ndarray:
+    """Land coverage 0..1. DEM says what is above sea level; polygons close inland holes.
+
+    A country polygon is land even where the DEM has a 1 m void, so the editorial ocean cannot
+    punch a pond through a desert. DEM land outside the polygons stays land (islets the
+    coastline clip does not cover). The edge is a sub-pixel blur, not a stair.
+    """
+    land = (np.asarray(elev_m) >= 0.0).astype(np.float32)
+    if poly_mask is not None:
+        poly = np.asarray(poly_mask, dtype=np.float32)
+        if poly.shape == land.shape:
+            land = np.maximum(land, np.clip(poly, 0.0, 1.0))
+    if coast_sigma and coast_sigma > 0:
+        land = cv2.GaussianBlur(land, (0, 0), float(coast_sigma))
+    return np.clip(land, 0.0, 1.0)
+
+
+def rasterize_land_polygons(geoms_px, height: int, width: int) -> np.ndarray:
+    """Plate-pixel land mask from projected admin polygons (exteriors filled, holes cut)."""
+    mask = np.zeros((int(height), int(width)), np.uint8)
+    for _name, geom in geoms_px:
+        polys = geom.geoms if isinstance(geom, MultiPolygon) else ([geom] if isinstance(geom, Polygon) else [])
+        for pg in polys:
+            if pg.is_empty or pg.exterior is None:
+                continue
+            ext = np.asarray(pg.exterior.coords, dtype=np.float32)
+            if len(ext) >= 3:
+                cv2.fillPoly(mask, [np.round(ext).astype(np.int32)], 255)
+            for ir in pg.interiors:
+                hole = np.asarray(ir.coords, dtype=np.float32)
+                if len(hole) >= 3:
+                    cv2.fillPoly(mask, [np.round(hole).astype(np.int32)], 0)
+    return mask.astype(np.float32) / 255.0
+
+
+def fill_imagery_holes(rgb: np.ndarray, valid: np.ndarray, radius: int = 3) -> np.ndarray:
+    """Inpaint imagery pixels that failed to download. A full miss is the caller's fallback."""
+    img = np.clip(np.asarray(rgb, dtype=np.float32), 0.0, 255.0).astype(np.uint8)
+    ok = np.asarray(valid, dtype=bool)
+    if ok.shape[:2] != img.shape[:2] or bool(ok.all()):
+        return img
+    holes = np.where(ok, np.uint8(0), np.uint8(255))
+    if int(holes.max()) == 0:
+        return img
+    return cv2.inpaint(img, holes, int(radius), cv2.INPAINT_TELEA)
+
+
+def composite_satellite_basemap(elev_m: np.ndarray, sat_rgb: np.ndarray | None,
+                                sat_valid: np.ndarray | None, pal_name: str,
+                                pixel_res_m: float, hs: np.ndarray | None = None,
+                                poly_mask: np.ndarray | None = None) -> tuple[np.ndarray, dict]:
+    """Satellite land (or the gentle fallback) over a calm editorial ocean.
+
+    Returns ``(uint8 RGB, stats)``. ``sea_relief`` in the stats is always 0: the ocean is
+    the smooth depth colour, never a hillshade of the seabed.
+    """
+    elev = np.asarray(elev_m, dtype=np.float32)
+    ocean = calm_ocean_rgb(elev, pal_name, pixel_res_m)
+    valid = None if sat_valid is None else np.asarray(sat_valid, dtype=bool)
+    coverage = 0.0 if sat_rgb is None or valid is None else float(valid.mean())
+    stats = {
+        "basemap_mode": "dem_fallback",
+        "ocean_mode": "calm_editorial",
+        "sea_relief": basemap_sea_relief(),
+        "sat_coverage": round(coverage, 4),
+    }
+    use_sat = sat_rgb is not None and valid is not None and coverage >= SAT_COVERAGE_MIN
+    if use_sat:
+        filled = fill_imagery_holes(np.asarray(sat_rgb, dtype=np.float32), valid)
+        graded = grade_editorial_rgb(filled.astype(np.float32))
+        land_rgb = lock_land_tone(graded, (elev >= 0.0).astype(np.float32))
+        stats["basemap_mode"] = "satellite"
+    else:
+        if hs is None:
+            hs = multi_hillshade(
+                smooth_dem_for_shade(elev, land_sigma=0.6, sea_sigma=0.0),
+                pixel_res_m=max(float(pixel_res_m), 1.0), z_exag=0.7)
+        land_rgb = gentle_land_rgb(elev, hs, pal_name)
+    mask = coast_land_mask(elev, poly_mask)
+    out = land_rgb * mask[..., None] + ocean * (1.0 - mask[..., None])
+    return np.clip(out, 0, 255).astype(np.uint8), stats
+
+
 def render_hypsometric_hillshade(elev_m: np.ndarray, hs: np.ndarray, pal_name: str,
                                  sea_relief: float = 0.25) -> Image.Image:
     pal = PALETTES[pal_name]
@@ -434,6 +773,10 @@ def main():
     ap.add_argument("--bbox", nargs=4, type=float, default=[28.0, 27.0, 40.0, 38.0], help="lon0 lat0 lon1 lat1")
     ap.add_argument("--z", type=int, default=6)
     ap.add_argument("--palette", choices=sorted(PALETTES), default="modern_geo")
+    ap.add_argument("--basemap", choices=("satellite", "dem"), default="satellite",
+                    help="satellite: Esri World Imagery land + calm editorial ocean "
+                         "(DEM and coastline polygons are the mask). "
+                         "dem: legacy hypsometric hillshade with zoom-dependent seabed relief")
     ap.add_argument("--polygons", type=Path, default=DEFAULT_SHP)
     ap.add_argument("--simplify-px", type=float, default=0.6)
     ap.add_argument("--chaikin-iters", type=int, default=1)
@@ -482,12 +825,27 @@ def main():
     elev_crop, speck = clean_speckles(elev_crop)
     elev_crop, seam = stitch_tiles(elev_crop, cols=c1 - c0 + 1, rows=r1 - r0 + 1,
                                    feather_px=args.seam_feather)
-    elev_shade = smooth_dem_for_shade(elev_crop, land_sigma=args.dem_smooth, sea_sigma=args.sea_smooth)
     mid_lat = 0.5 * (lat0 + lat1)
     pixel_res_m = 156543.03392 * math.cos(math.radians(mid_lat)) / (2 ** args.z)
-    hs = multi_hillshade(elev_shade, pixel_res_m=pixel_res_m, z_exag=2.6)
-    sea_relief = sea_relief_for_zoom(args.z) if args.sea_relief is None else float(args.sea_relief)
-    hillshade_base = render_hypsometric_hillshade(elev_shade, hs, args.palette, sea_relief=sea_relief)
+    sat_stats = {"ok": 0, "failed": 0, "tiles": 0}
+    sat_crop = None
+    valid_crop = None
+    sea_relief = 0.0
+    hillshade_base = None
+    if args.basemap == "satellite":
+        # Imagery is fetched before the polygon pass so a download failure still leaves the
+        # DEM mask, and the coastline raster (built with the borders) can cut the coast.
+        sat_canvas, sat_valid, sat_stats = assemble_satellite_block(
+            args.z, c0, r0, c1, r1, CACHE_SAT)
+        sat_canvas, sat_valid = feather_rgb_seams(
+            sat_canvas, sat_valid, cols=c1 - c0 + 1, rows=r1 - r0 + 1)
+        sat_crop = sat_canvas[by0:by1, bx0:bx1]
+        valid_crop = sat_valid[by0:by1, bx0:bx1]
+    else:
+        elev_shade = smooth_dem_for_shade(elev_crop, land_sigma=args.dem_smooth, sea_sigma=args.sea_smooth)
+        hs = multi_hillshade(elev_shade, pixel_res_m=pixel_res_m, z_exag=2.6)
+        sea_relief = sea_relief_for_zoom(args.z) if args.sea_relief is None else float(args.sea_relief)
+        hillshade_base = render_hypsometric_hillshade(elev_shade, hs, args.palette, sea_relief=sea_relief)
 
     # Load and project polygons into plate pixel coordinates
     raw_geoms = load_geoms_in_bbox(args.polygons, tuple(args.bbox))
@@ -538,6 +896,21 @@ def main():
                 "geometry": {"type": "MultiLineString", "coordinates": feats},
             })
 
+    if args.basemap == "satellite":
+        poly_mask = (rasterize_land_polygons(smooth_px, elev_crop.shape[0], elev_crop.shape[1])
+                     if smooth_px else None)
+        baked_arr, basemap_stats = composite_satellite_basemap(
+            elev_crop, sat_crop, valid_crop, args.palette, pixel_res_m, poly_mask=poly_mask)
+        hillshade_base = Image.fromarray(baked_arr, mode="RGB")
+        sea_relief = 0.0
+    else:
+        basemap_stats = {
+            "basemap_mode": "dem",
+            "ocean_mode": "bathymetry_relief",
+            "sea_relief": round(float(sea_relief), 3),
+            "sat_coverage": 0.0,
+        }
+
     pal = PALETTES[args.palette]
     if args.no_borders:
         baked = hillshade_base
@@ -571,11 +944,22 @@ def main():
         "borders_baked": not args.no_borders,
         "border_scale": 0.0 if args.no_borders else args.border_scale,
         "outer_border_px_at_plate": 0.0 if args.no_borders else round(3.6 * args.border_scale, 3),
+        "basemap_version": BASEMAP_VERSION,
+        "basemap_mode": basemap_stats["basemap_mode"],
+        "ocean_mode": basemap_stats["ocean_mode"],
+        "imagery_source": "Esri World Imagery" if basemap_stats["basemap_mode"] == "satellite" else None,
+        "imagery_url": ESRI_WORLD_IMAGERY_URL if args.basemap == "satellite" else None,
+        "sat_tiles": sat_stats,
+        "sat_coverage": basemap_stats.get("sat_coverage", 0.0),
         "dem_source": "AWS Mapzen Terrarium (SRTM + ETOPO1 + ArcticDEM)",
         "speckles": speck,
         "seam_stitch": seam,
-        "dem_smooth_sigma": {"land": args.dem_smooth, "sea": args.sea_smooth},
-        "sea_relief_at_plate": round(sea_relief, 3),
+        "dem_smooth_sigma": {
+            "land": 0.0 if args.basemap == "satellite" else args.dem_smooth,
+            "sea": 0.0 if args.basemap == "satellite" else args.sea_smooth,
+            "ocean_depth_m": OCEAN_DEPTH_SMOOTH_M if args.basemap == "satellite" else 0.0,
+        },
+        "sea_relief_at_plate": round(float(sea_relief), 3),
         "jpeg_quality": args.jpeg_quality,
         # graded against the simplified ring: the spline's own area/deviation, not simplify's
         "spline_qc": SP.spline_qc(SP.compute_metrics(simp_px, smooth_px)),
@@ -586,7 +970,7 @@ def main():
     meta_path.write_text(json.dumps(meta_doc, indent=2), encoding="utf-8")
 
     if args.save_comparison:
-        # Left: flat 2D land/sea + unsmoothed 1x jagged borders; Right: DEM hillshade + Chaikin 2x AA borders
+        # Left: flat 2D land/sea + unsmoothed 1x jagged borders; right: the baked plate.
         flat = np.zeros((*elev_crop.shape, 3), dtype=np.uint8)
         flat[elev_crop < 0] = pal["sea_deep"].astype(np.uint8)
         flat[elev_crop >= 0] = pal["land_low"].astype(np.uint8)
@@ -604,12 +988,16 @@ def main():
         sheet.paste(baked, (W + 12, 44))
         sd = ImageDraw.Draw(sheet)
         sd.text((12, 12), "BEFORE: Flat 2D + Unsmoothed 1x Borders", fill=(235, 220, 195))
-        sd.text((W + 24, 12), "AFTER: Terrarium DEM Hillshade + Chaikin 2x AA Borders", fill=(160, 240, 190))
+        after = ("AFTER: Satellite land + calm ocean" if basemap_stats["basemap_mode"] == "satellite"
+                 else "AFTER: Terrarium DEM Hillshade + Chaikin 2x AA Borders")
+        sd.text((W + 24, 12), after, fill=(160, 240, 190))
         cmp_path = args.out_dir / f"{args.name}_before_after.png"
         sheet.save(cmp_path)
         print(f"Saved comparison sheet: {cmp_path}")
 
-    print(f"Prepared {args.name}: {baked.size} ({n_tiles} Terrarium tiles, {len(smooth_px)} polygons) -> {plate_path}")
+    print(f"Prepared {args.name}: {baked.size} ({n_tiles} Terrarium tiles, "
+          f"sat {sat_stats.get('ok', 0)}/{sat_stats.get('tiles', 0)} {basemap_stats['basemap_mode']}, "
+          f"{len(smooth_px)} polygons) -> {plate_path}")
 
 
 if __name__ == "__main__":

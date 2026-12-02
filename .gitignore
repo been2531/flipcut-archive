@@ -61,6 +61,7 @@ ggt_template/v2core/cache/
 
 # --- GGT learning: DEM tile cache and batch/render outputs (regenerable) ---
 flipcut/timelapse/data/cache_dem/
+flipcut/timelapse/data/cache_sat/
 flipcut/timelapse/data/preprocessed_dem/
 flipcut/timelapse/ggt_learning/batch_out/
 flipcut/timelapse/ggt_learning/ggt_learning_test_output/

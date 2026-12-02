@@ -28,6 +28,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import multi_plate as MP  # noqa: E402
+import prep_terrain_borders as PTB  # noqa: E402
 
 # Largest plate this host shades without being OOM-killed (12.8 Mpx peaks near the 3 GB limit
 # and can fail; 9.5 Mpx stays around 1.4 GB).
@@ -53,6 +54,46 @@ TILE_STRIDE = 0.55
 
 def _wp(z: int) -> float:
     return 256.0 * (2 ** z)
+
+
+def plate_cache_id(kind: str, z: int, bbox: list[float]) -> str:
+    """Short id of a plate's geometry *and* the baked basemap version.
+
+    The version is part of the hash so a directory full of DEM-hillshade plates is not
+    picked up after the look changes to satellite + calm ocean. ``kind`` keeps a world
+    plate from colliding with a regional plate that happens to share z and bbox.
+    """
+    payload = [PTB.BASEMAP_VERSION, str(kind), int(z), [round(float(v), 4) for v in bbox]]
+    return hashlib.sha1(json.dumps(payload).encode()).hexdigest()[:6]
+
+
+def plate_meta_current(path: Path) -> bool:
+    """True only for a finished satellite plate of this basemap version.
+
+    A DEM fallback written when imagery could not be fetched is usable for that render,
+    but it is not a cache hit: the next run retries the tiles. Stale hillshade JSON
+    (no ``basemap_version``, or a different ocean mode) is not a hit either.
+    """
+    path = Path(path)
+    if not path.is_file():
+        return False
+    try:
+        doc = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError, UnicodeDecodeError):
+        return False
+    if not isinstance(doc, dict):
+        return False
+    if doc.get("basemap_version") != PTB.BASEMAP_VERSION:
+        return False
+    if doc.get("ocean_mode") != "calm_editorial":
+        return False
+    if doc.get("basemap_mode") != "satellite":
+        return False
+    jpg = Path(str(doc.get("file") or ""))
+    try:
+        return jpg.is_file() and jpg.stat().st_size > 500
+    except OSError:
+        return False
 
 
 def _merc_span(lat0: float, lat1: float) -> float:
@@ -122,7 +163,7 @@ def plan_ladder(region: dict, budget: float = PLATE_PX_BUDGET,
         # The name carries a hash of the box: a plate cached from an older geometry (budget or
         # margin change) must never be picked up for a new box just because the name matches.
         bbox = [round(box[0], 4), round(box[1], 4), round(box[2], 4), round(box[3], 4)]
-        h = hashlib.sha1(json.dumps([z, bbox]).encode()).hexdigest()[:6]
+        h = plate_cache_id("plate", z, bbox)
         plans.append({"name": f"{name}_{h}", "z": z, "bbox": bbox})
 
     # z6: the whole region plus a full wide view. Cheap on the shared ladder, used as the
@@ -188,14 +229,15 @@ def ensure_world(out_dir: Path, palette: str = "modern_geo", z: int = 3,
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     bbox = [-180.0, -82.0, 180.0, 82.0]
-    h = hashlib.sha1(json.dumps(["world", z, bbox]).encode()).hexdigest()[:6]
+    h = plate_cache_id("world", z, bbox)
     name = f"world_z{z}_{h}"
     dest = out_dir / f"{name}.json"
-    if not dest.is_file():
+    if not plate_meta_current(dest):
         if log:
             log(f"  [plate] {name} z{z}")
         cmd = [sys.executable, str(HERE / "prep_terrain_borders.py"), "--name", name,
                "--bbox", *[str(v) for v in bbox], "--z", str(z), "--palette", palette,
+               "--basemap", "satellite",
                "--out-dir", str(out_dir), "--no-borders", "--simplify-px", "0.6",
                "--chaikin-iters", "3"]
         r = subprocess.run(cmd, capture_output=True, text=True, timeout=1800)
@@ -217,12 +259,13 @@ def ensure_ladder(region: dict, out_dir: Path, palette: str = "modern_geo",
     js: list[Path] = []
     for p in plan_ladder(region, budget, fine_box, mid_box):
         dest = out_dir / f"{p['name']}.json"
-        if not dest.is_file():
+        if not plate_meta_current(dest):
             if log:
                 log(f"  [plate] {p['name']} z{p['z']} {p['bbox']}")
             cmd = [sys.executable, str(HERE / "prep_terrain_borders.py"), "--name", p["name"],
                    "--bbox", *[str(v) for v in p["bbox"]], "--z", str(p["z"]),
-                   "--palette", palette, "--out-dir", str(out_dir), "--no-borders",
+                   "--palette", palette, "--basemap", "satellite",
+                   "--out-dir", str(out_dir), "--no-borders",
                    "--simplify-px", "0.6", "--chaikin-iters", "3"]
             r = subprocess.run(cmd, capture_output=True, text=True, timeout=1800)
             if r.returncode != 0 or not dest.is_file():
