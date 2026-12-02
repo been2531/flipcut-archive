@@ -573,6 +573,23 @@ def test_compare_typography_registers_with_the_coverage_detector():
     assert kept(Image.alpha_composite(plate, typ))
 
 
+def test_drop_coral_clears_contrast_on_a_dark_sea():
+    """The route red is ~2.5:1 on a dark sea (red_sea b10). The drop coral has to clear 3.0."""
+    import episode_render as ER
+    import qc_narr_visual as QN
+    import text_metrics as TM
+    plate = Image.new("RGBA", (520, 280), (18, 32, 48, 255))
+    ov = Image.new("RGBA", plate.size, (0, 0, 0, 0))
+    stub = _Stub()
+    stub.text.draw(ov, (260, 140), "13,213", "count", alpha=1.0, px=80, tilt_deg=0.0,
+                   fill_lock=ER._DROP)
+    frame = np.asarray(Image.alpha_composite(plate, ov).convert("RGB"))
+    box = stub.text.records[-1]["paint"]
+    ratio, _ink, _bg = TM.pixel_text_contrast(frame, box)
+    assert ratio >= 3.0
+    assert int(QN._palette_mask(frame[:, :, ::-1]).sum()) > 200
+
+
 def test_golden_duration_rule_layer_mask():
     m, queued = _golden("duration",
                         {"t0": 0.0, "ramp_s": 2.4, "days": 14, "text": "2 weeks"},

@@ -2861,6 +2861,10 @@ def narr_number(self, ctx, op):
 
 _HALO = (8, 10, 14, 180)
 _TRACK = (248, 250, 252, 78)
+# A drop is coral, not the route red. (228, 68, 52) measures about 2.5:1 on a dark
+# sea, under G-TXT-CONTRAST's 3.0 (red_sea b10 "13,213"). This is the same red
+# family at a higher value: it still passes qc_narr_visual's red mask.
+_DROP = (255, 122, 89, 235)
 
 
 def _narr_layout(self) -> dict:
@@ -2956,7 +2960,7 @@ def _compare_seats(x: float, y: float, bw: float, bh: float, nw: float, nh: floa
 def narr_compare(self, ctx, op):
     """A spoken comparison as editorial type: base, chevron, highlighted value (R-NARR-VIS-3).
 
-    The new value is the accent (gold when it rises, crimson when it drops). Both values
+    The new value is the accent (gold when it rises, coral when it drops). Both values
     are on screen together for the clause's read, not revealed after a bar finishes
     growing. The hairline under them is a 3 px progress rule. It is not a label obstacle
     (nothing is appended to ``ctx['lines']``), so place names are not asked to dodge it
@@ -2991,7 +2995,7 @@ def narr_compare(self, ctx, op):
     if bw <= 0.0 and nw <= 0.0:
         return ctx
     seat = _compare_seats(x, y, bw or nw, bh or nh, nw or bw, nh or bh, lay)
-    accent = RED if drop else YELLOW
+    accent = _DROP if drop else YELLOW
     _chevron(ctx["d"], seat["chev"][0], seat["chev"][1], seat["chev_px"], accent, seat["point"])
     x0, x1, ry = seat["rule"]
     _progress_rule(ctx["d"], x0, x1, ry, seat["rule_px"], u, accent)
