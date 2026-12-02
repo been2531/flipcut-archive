@@ -1,0 +1,493 @@
+{
+ "labels": 22,
+ "reseats": [
+  {
+   "id": "geo:COLOMBIA",
+   "t": 34.2,
+   "prev_t": 34.0,
+   "seat_prev": [
+    -36.0,
+    0.0
+   ],
+   "seat_cur": [
+    -60.0,
+    0.0
+   ],
+   "pref": [
+    0.0,
+    0.0
+   ],
+   "trigger": "band",
+   "detail": "hold lost: band · band needed (-81,+0)px > budget 60px · dodge 60.0px",
+   "clamp": [
+    -57.0,
+    0.0
+   ],
+   "occ": 0.0,
+   "edge": 0.0,
+   "moved_px": 24.0
+  },
+  {
+   "id": "geo:GATUN",
+   "t": 34.4,
+   "prev_t": 34.2,
+   "seat_prev": [
+    10.0,
+    50.0
+   ],
+   "seat_cur": [
+    10.0,
+    86.0
+   ],
+   "pref": [
+    10.0,
+    50.0
+   ],
+   "trigger": "cover",
+   "detail": "hold lost: cover · held-seat occ 37.4% · dodge 36.0px · hit asset 1.0%",
+   "clamp": [
+    0.0,
+    0.0
+   ],
+   "occ": 0.0101,
+   "edge": 0.0,
+   "moved_px": 36.0
+  },
+  {
+   "id": "geo:GATUN",
+   "t": 34.6,
+   "prev_t": 34.4,
+   "seat_prev": [
+    10.0,
+    86.0
+   ],
+   "seat_cur": [
+    -26.0,
+    86.0
+   ],
+   "pref": [
+    10.0,
+    50.0
+   ],
+   "trigger": "cover",
+   "detail": "hold lost: cover · held-seat occ 34.3% · dodge 50.9px · hit asset 1.4%",
+   "clamp": [
+    0.0,
+    0.0
+   ],
+   "occ": 0.0144,
+   "edge": 0.0,
+   "moved_px": 36.0
+  },
+  {
+   "id": "geo:GATUN",
+   "t": 34.8,
+   "prev_t": 34.6,
+   "seat_prev": [
+    -26.0,
+    86.0
+   ],
+   "seat_cur": [
+    10.0,
+    92.0
+   ],
+   "pref": [
+    10.0,
+    50.0
+   ],
+   "trigger": "cover",
+   "detail": "hold lost: cover · held-seat occ 33.3% · dodge 42.0px",
+   "clamp": [
+    0.0,
+    0.0
+   ],
+   "occ": 0.0,
+   "edge": 0.0,
+   "moved_px": 36.5
+  },
+  {
+   "id": "geo:GATUN",
+   "t": 37.0,
+   "prev_t": 36.8,
+   "seat_prev": [
+    10.0,
+    92.0
+   ],
+   "seat_cur": [
+    10.0,
+    98.0
+   ],
+   "pref": [
+    10.0,
+    50.0
+   ],
+   "trigger": "cover",
+   "detail": "hold lost: cover · held-seat occ 4.0% · dodge 48.0px",
+   "clamp": [
+    0.0,
+    0.0
+   ],
+   "occ": 0.0,
+   "edge": 0.0,
+   "moved_px": 6.0
+  },
+  {
+   "id": "geo:GATUN",
+   "t": 37.4,
+   "prev_t": 37.2,
+   "seat_prev": [
+    10.0,
+    98.0
+   ],
+   "seat_cur": [
+    10.0,
+    104.0
+   ],
+   "pref": [
+    10.0,
+    50.0
+   ],
+   "trigger": "cover",
+   "detail": "hold lost: cover · held-seat occ 3.0% · dodge 54.0px",
+   "clamp": [
+    0.0,
+    0.0
+   ],
+   "occ": 0.0,
+   "edge": 0.0,
+   "moved_px": 6.0
+  },
+  {
+   "id": "geo:GATUN",
+   "t": 37.8,
+   "prev_t": 37.6,
+   "seat_prev": [
+    10.0,
+    104.0
+   ],
+   "seat_cur": [
+    10.0,
+    110.0
+   ],
+   "pref": [
+    10.0,
+    50.0
+   ],
+   "trigger": "cover",
+   "detail": "hold lost: cover · held-seat occ 4.0% · dodge 60.0px",
+   "clamp": [
+    0.0,
+    0.0
+   ],
+   "occ": 0.0,
+   "edge": 0.0,
+   "moved_px": 6.0
+  },
+  {
+   "id": "geo:GATUN",
+   "t": 38.2,
+   "prev_t": 38.0,
+   "seat_prev": [
+    10.0,
+    110.0
+   ],
+   "seat_cur": [
+    10.0,
+    -10.0
+   ],
+   "pref": [
+    10.0,
+    50.0
+   ],
+   "trigger": "cover",
+   "detail": "hold lost: cover · held-seat occ 7.1% · dodge 60.0px · line 5.9%",
+   "clamp": [
+    0.0,
+    0.0
+   ],
+   "occ": 0.0,
+   "edge": 0.0,
+   "moved_px": 120.0
+  },
+  {
+   "id": "geo:GATUN",
+   "t": 38.6,
+   "prev_t": 38.4,
+   "seat_prev": [
+    10.0,
+    -10.0
+   ],
+   "seat_cur": [
+    -50.0,
+    50.0
+   ],
+   "pref": [
+    10.0,
+    50.0
+   ],
+   "trigger": "cover",
+   "detail": "hold lost: cover · held-seat occ 13.9% · dodge 60.0px",
+   "clamp": [
+    0.0,
+    0.0
+   ],
+   "occ": 0.0,
+   "edge": 0.0,
+   "moved_px": 84.85
+  },
+  {
+   "id": "geo:GATUN",
+   "t": 38.8,
+   "prev_t": 38.6,
+   "seat_prev": [
+    -50.0,
+    50.0
+   ],
+   "seat_cur": [
+    -13.5,
+    57.3
+   ],
+   "pref": [
+    10.0,
+    50.0
+   ],
+   "trigger": "pin",
+   "detail": "dodge 24.6px",
+   "clamp": [
+    0.0,
+    0.0
+   ],
+   "occ": 0.0,
+   "edge": 0.0,
+   "moved_px": 37.19
+  },
+  {
+   "id": "number:p05_queue:3 weeks",
+   "t": 62.2,
+   "prev_t": 62.0,
+   "seat_prev": [
+    0.0,
+    27.4
+   ],
+   "seat_cur": [
+    0.0,
+    48.4
+   ],
+   "pref": [
+    0.0,
+    27.37
+   ],
+   "trigger": "pin",
+   "detail": "dodge 21.0px",
+   "clamp": [
+    0.0,
+    0.0
+   ],
+   "occ": 0.0,
+   "edge": 0.0,
+   "moved_px": 21.0
+  },
+  {
+   "id": "number:p05_queue:3 weeks",
+   "t": 63.0,
+   "prev_t": 62.8,
+   "seat_prev": [
+    0.0,
+    48.4
+   ],
+   "seat_cur": [
+    0.0,
+    50.5
+   ],
+   "pref": [
+    0.0,
+    29.502
+   ],
+   "trigger": "pin",
+   "detail": "dodge 21.0px",
+   "clamp": [
+    0.0,
+    0.0
+   ],
+   "occ": 0.0,
+   "edge": 0.0,
+   "moved_px": 2.13
+  },
+  {
+   "id": "number:p05_queue:3 weeks",
+   "t": 63.2,
+   "prev_t": 63.0,
+   "seat_prev": [
+    0.0,
+    50.5
+   ],
+   "seat_cur": [
+    0.0,
+    55.4
+   ],
+   "pref": [
+    0.0,
+    34.425
+   ],
+   "trigger": "pin",
+   "detail": "dodge 21.0px",
+   "clamp": [
+    0.0,
+    0.0
+   ],
+   "occ": 0.0,
+   "edge": 0.0,
+   "moved_px": 4.92
+  },
+  {
+   "id": "number:p05_queue:3 weeks",
+   "t": 63.4,
+   "prev_t": 63.2,
+   "seat_prev": [
+    0.0,
+    55.4
+   ],
+   "seat_cur": [
+    0.0,
+    60.1
+   ],
+   "pref": [
+    0.0,
+    39.149
+   ],
+   "trigger": "pin",
+   "detail": "dodge 21.0px",
+   "clamp": [
+    0.0,
+    0.0
+   ],
+   "occ": 0.0,
+   "edge": 0.0,
+   "moved_px": 4.72
+  },
+  {
+   "id": "number:p05_queue:3 weeks",
+   "t": 63.6,
+   "prev_t": 63.4,
+   "seat_prev": [
+    0.0,
+    60.1
+   ],
+   "seat_cur": [
+    0.0,
+    64.7
+   ],
+   "pref": [
+    0.0,
+    43.683
+   ],
+   "trigger": "pin",
+   "detail": "dodge 21.0px",
+   "clamp": [
+    0.0,
+    0.0
+   ],
+   "occ": 0.0,
+   "edge": 0.0,
+   "moved_px": 4.53
+  }
+ ],
+ "rest_hops": [
+  {
+   "id": "geo:GATUN",
+   "t": 35.0,
+   "prev_t": 34.8,
+   "moved_px": 4.0,
+   "offset": [
+    7.685,
+    64.629
+   ],
+   "seat": [
+    10.0,
+    92.0
+   ],
+   "still_converging": true,
+   "trigger": "cover",
+   "detail": "hold lost: cover · held-seat occ 29.3% · dodge 42.0px"
+  },
+  {
+   "id": "geo:GATUN",
+   "t": 35.2,
+   "prev_t": 35.0,
+   "moved_px": 4.0,
+   "offset": [
+    8.022,
+    68.615
+   ],
+   "seat": [
+    10.0,
+    92.0
+   ],
+   "still_converging": true,
+   "trigger": "cover",
+   "detail": "hold lost: cover · held-seat occ 26.3% · dodge 42.0px"
+  },
+  {
+   "id": "geo:GATUN",
+   "t": 35.4,
+   "prev_t": 35.2,
+   "moved_px": 4.0,
+   "offset": [
+    8.359,
+    72.601
+   ],
+   "seat": [
+    10.0,
+    92.0
+   ],
+   "still_converging": true,
+   "trigger": "cover",
+   "detail": "hold lost: cover · held-seat occ 22.2% · dodge 42.0px"
+  },
+  {
+   "id": "geo:GATUN",
+   "t": 35.6,
+   "prev_t": 35.4,
+   "moved_px": 19.47,
+   "offset": [
+    10.0,
+    92.0
+   ],
+   "seat": [
+    10.0,
+    92.0
+   ],
+   "still_converging": false,
+   "trigger": "cover",
+   "detail": "hold lost: cover · held-seat occ 17.9% · dodge 42.0px"
+  },
+  {
+   "id": "geo:GATUN",
+   "t": 38.4,
+   "prev_t": 38.2,
+   "moved_px": 24.0,
+   "offset": [
+    10.0,
+    62.0
+   ],
+   "seat": [
+    10.0,
+    -10.0
+   ],
+   "still_converging": true,
+   "trigger": "cover",
+   "detail": "hold lost: cover · held-seat occ 38.4% · dodge 60.0px · line 5.9%"
+  }
+ ],
+ "counts": {
+  "reseats": 15,
+  "rest_hops": 5
+ },
+ "gate_G_LBL_REST": [
+  {
+   "id": "geo:GATUN",
+   "t": 35.6,
+   "moved_px": 19.47
+  }
+ ]
+}
