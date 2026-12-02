@@ -439,11 +439,15 @@ class BotRequestQC:
              "box": "ink"}, "", len(nums))
 
         # G-NUM-ANCHOR — numerics move with the camera (not screen-fixed)
+        #
+        # Grouped by trace id (op), not by the text: the same string can be staged twice
+        # ("26,434" in b03 and again in the b10 comparison), and one merged track measured
+        # its displacement across the whole episode instead of its own appearance.
         moved, still = 0, 0
         by_id = {}
         for t in sorted(traces, key=lambda z: z["t"]):
             if t["text"] in num_texts:
-                by_id.setdefault(t["text"], []).append(t)
+                by_id.setdefault(t.get("id") or t["text"], []).append(t)
         for txt, rows in by_id.items():
             if len(rows) < 2:
                 continue
@@ -462,11 +466,15 @@ class BotRequestQC:
                                          moved + still)
 
         # G-TXT-DWELL — numeric dwell inside the learned band and on-screen time share
+        #
+        # Per staged value (trace id), not per string: two appearances of "26,434" in different
+        # beats were summed into a 58 s "dwell" that pushed the on-screen share over 0.40 and
+        # WARNed a render whose values each sat inside the learned window.
         durs = {}
-        for txt, rows in by_id.items():
+        for rid, rows in by_id.items():
             ts_ = sorted({round(r["t"], 3) for r in rows})
             if len(ts_) >= 2:
-                durs[txt] = ts_[-1] - ts_[0]
+                durs[rid] = ts_[-1] - ts_[0]
         band = ((tbl.get("looks", {}).get(ts.look, {}).get("kinds", {}) or {}).get("quantity") or {}).get("dwell_s") or {}
         lo, hi = float(band.get("p10") or 0.5), float(band.get("p90") or 3.55)
         p50 = _p(list(durs.values()), 50)

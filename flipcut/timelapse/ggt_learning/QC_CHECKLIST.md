@@ -92,3 +92,15 @@
 | J1 | 샷 체류 시간 분포 | 비트 길이 중앙값 5~12s, p10 ≥3s, p90 ≤18s | GGT 67~101s / 15비트 실측 |
 | J2 | 지루한 무변화 구간 | 최장 무변화(정지+무자막변화) ≤3.0s | max_hold 2.5s + 여운 0.5s |
 | J3 | 비트 전환 SFX 커버리지 | 모든 비트 시작에 SFX 큐 1개 이상 | render_full_episode sfx_plan |
+
+## K_reference_measured_3items (2026-12-02)
+
+레퍼런스 10편(Coggnize 카탈로그)을 직접 재서 채운 3항목. 원본: `inputs/ref_measure_3items_2026-12-02/`
+(`SUMMARY.md`, `ref_measure_summary.json`). 측정 코드는 `scripts/`에 그대로 보관.
+
+| ID | 항목 | 합격 기준 | 기준 출처 |
+|---|---|---|---|
+| K1 | 내레이션–시각 커버리지 | `qc_narr_visual` V1 커버리지 ≥ 0.928(PASS) / ≥ 0.885(WARN) / 미만 FAIL (구간 = 문장) | ref_measure_summary.json `A.sentence.v1_coverage` n=10 min 0.750 / p25 0.885 / p50 0.928 / p90 1.0 — 같은 `qc_narr_visual.py` 검출기를 레퍼런스에 그대로 import 해 측정 |
+| K2 | 밀도(elements/min) | **레퍼런스 목표로 쓰지 않음** — 우리 값만 측정치로 보고(WARN) | SUMMARY.md §A: 금·빨강 마스크가 레퍼런스의 황록 지형·빨간 면 채움·노란 네온을 잡아 편별 마스크 면적 p50 6%(최대 16%), 87–524개/분. 우리 32개/분과 비교 불가 |
+| K3 | 네온/글로우 라벨 | 글로우는 형식 문법이 아니라 **선택 장치**: 레퍼런스 전체 스타일 라벨 504트랙 중 글로우 26.6%(네온 후보 49.4%), 흰 글자+검정 외곽선이 다수(외곽선 있는 트랙 57%, 그림자 12%) | ref_measure_summary.json `B` — 우리 폰트 장치(흰 채움 + 3px 다크 컨투어, 글로우 없음)는 레퍼런스 다수파와 같은 쪽. 네온 후보 대비 p50 4.68 ≥ 우리 `contrast_safe.min_ratio` 3.0 |
+| K4 | 경로선–라벨 노크아웃 | 라벨 아래 경로선을 **지우지 않는다**(글자를 선 위에 얹는다) — R-ROUTE-1 유지, 노크아웃 0건 | ref_measure_summary.json `C`: 자동 6건 + 육안 검토 전부 노크아웃 없음(점 중심 edge p50 17.6px, 노크아웃 반경 19px 안쪽 5/6). n=6이라 px 임계는 만들지 않고 R-ROUTE-1 근거로만 사용 |

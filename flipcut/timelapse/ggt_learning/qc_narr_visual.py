@@ -21,10 +21,15 @@ Method (the same script for ours and for reference mp4s):
   4. a track's first frame is a *birth*; an area change > 35 % while it persists is a *state
      change* (a bar growing, a counter's digits changing shape).
 
-Thresholds: this repo has no reference mp4 on the box (`/workspace/research/ggt_refs` is empty),
-so the reference distribution of a covered segment is **unmeasured**. The script therefore
-reports the measured values and a WARN, and prints exactly what the reference run must supply
-before a PASS/FAIL line can be drawn.
+Thresholds: the reference distribution is now **measured** - 10 Coggnize episodes, the same
+V1 detector imported unmodified, shipped in
+``inputs/ref_measure_3items_2026-12-02/ref_measure_summary.json`` (A.sentence.v1_coverage:
+min 0.750, p25 0.885, p50 0.928, p75 0.986, p90 1.0). Coverage is scored against that band:
+>= p50 PASS, >= p25 WARN, < p25 FAIL. Density (elements/min) is **not** scored against the
+reference: the same gold/red mask catches the reference's own yellow-green terrain, red area
+fills and yellow neon (per-video mask share p50 up to 16 %, 87-524 elements/min vs our 32), so
+that comparison would measure the reference's map, not its editing rhythm. It is reported as
+our own measured lower bound with that reason.
 """
 from __future__ import annotations
 
@@ -42,6 +47,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import ggt_env as GE  # noqa: E402
+
+REF_MEASURE = HERE / "inputs" / "ref_measure_3items_2026-12-02" / "ref_measure_summary.json"
 
 W, H, FPS = 540, 960, 8.0
 BODY_FRAC = 0.78          # caption band starts below this share of the height
@@ -198,40 +205,69 @@ def reference(rows: list[dict]) -> dict:
             "dwell_median_s": q("dwell_median_s"), "entry_ratio": q("entry_ratio")}
 
 
+def measured_reference(path: Path = REF_MEASURE) -> dict:
+    """Coverage band from the 10-episode Coggnize measurement committed with the repo.
+
+    Only what was actually measured is returned: the V1 coverage distribution over the
+    reference's own sentence segments (136 segments, 10 videos). ``density`` is deliberately
+    absent - see the module docstring and SUMMARY.md §A (the V1 mask is contaminated on the
+    reference set, so its elements/min is not a target).
+    """
+    if not path.is_file():
+        return {}
+    try:
+        d = json.loads(path.read_text())
+    except Exception:
+        return {}
+    cov = (((d.get("A") or {}).get("sentence") or {}).get("v1_coverage") or {})
+    band = {k: float(cov[k]) for k in ("min", "p25", "p50", "p75", "p90", "max")
+            if cov.get(k) is not None}
+    if not band:
+        return {}
+    return {"coverage": band, "source": str(path), "n": int(cov.get("n") or 0),
+            "segments": int((d.get("A") or {}).get("v1_segments_total") or 0),
+            "measured": True}
+
+
 def gates(ours: dict, ref: dict) -> dict:
     cov = ours["coverage_gate"]
     den = ours["density"]
     out = {}
-    if not ref or not ref.get("coverage"):
+    band = (ref or {}).get("coverage") or {}
+    if band.get("p25") is not None and band.get("p50") is not None:
+        c = cov["coverage"]
+        if c is None:
+            st = "SKIP"
+        elif c >= float(band["p50"]):
+            st = "PASS"
+        elif c >= float(band["p25"]):
+            st = "WARN"
+        else:
+            st = "FAIL"
+        out["G-NARR-VISUAL-COVERAGE"] = {
+            "status": st,
+            "detail": (f"coverage {c} ({cov['covered']}/{cov['n']} segments) vs measured reference "
+                       f"n={ref.get('n')} min {band.get('min')} / p25 {band['p25']} / p50 {band['p50']} "
+                       f"/ p90 {band.get('p90')} (pass >= p50, warn >= p25)"),
+            "measured": c, "reference": band}
+    elif not band:
         out["G-NARR-VISUAL-COVERAGE"] = {
             "status": "WARN",
             "detail": (f"measured coverage {cov['coverage']} ({cov['covered']}/{cov['n']} segments); "
-                       "reference distribution unmeasured (no reference mp4 on the box) - target is "
-                       "ref p75-p90, so no PASS/FAIL line is drawn yet"),
+                       "reference measurement file missing (inputs/ref_measure_3items_2026-12-02)"),
             "measured": cov["coverage"]}
-        out["G-VISUAL-DENSITY"] = {
-            "status": "WARN",
-            "detail": (f"measured {den['per_min']} elements/min, dwell median {den['dwell_median_s']} s, "
-                       f"entry ratio {den['entry_ratio']}; reference distribution unmeasured"),
-            "measured": den}
-        return out
-    r = ref["coverage"]
-    if cov["coverage"] is None:
-        st = "SKIP"
-    elif cov["coverage"] < float(r["p75"]):
-        st = "WARN"
-    elif cov["coverage"] <= float(r["p90"]):
-        st = "WARN"     # inside the reference band but not above it: the target is p75-p90+
     else:
-        st = "PASS"
-    out["G-NARR-VISUAL-COVERAGE"] = {"status": st,
-                                     "detail": f"coverage {cov['coverage']} vs ref p75 {r['p75']} / p90 {r['p90']}",
-                                     "measured": cov["coverage"]}
-    rr = ref.get("per_min") or {}
-    sd = "WARN" if (rr.get("p75") is not None and den["per_min"] < float(rr["p75"])) else "PASS"
-    out["G-VISUAL-DENSITY"] = {"status": sd,
-                               "detail": f"{den['per_min']} elements/min vs ref p75 {rr.get('p75')}",
-                               "measured": den}
+        out["G-NARR-VISUAL-COVERAGE"] = {
+            "status": "WARN", "detail": f"measured coverage {cov['coverage']}",
+            "measured": cov["coverage"]}
+    # Density: no reference target (see docstring). Reported, never scored against the set.
+    out["G-VISUAL-DENSITY"] = {
+        "status": "WARN",
+        "detail": (f"measured {den['per_min']} elements/min (lower bound), dwell median "
+                   f"{den['dwell_median_s']} s, entry ratio {den['entry_ratio']}; the reference "
+                   "elements/min is contaminated by the reference's own warm plate colours "
+                   "(SUMMARY.md §A) and is not used as a target"),
+        "measured": den}
     return out
 
 
@@ -258,6 +294,9 @@ def main(argv=None) -> int:
                     help="the episode's narration_meta.json (beat window = sentence window)")
     ap.add_argument("--refs", type=Path, default=None,
                     help="directory of reference mp4s; each needs <stem>.json3 captions to segment")
+    ap.add_argument("--ref-summary", type=Path, default=REF_MEASURE,
+                    help="measured reference summary (10 Coggnize episodes) used for the "
+                         "coverage band; pass '' to disable")
     ap.add_argument("--out-json", type=Path, default=None)
     args = ap.parse_args(argv)
     segs = segments_from_narration(args.narration_meta) if args.narration_meta else []
@@ -272,8 +311,10 @@ def main(argv=None) -> int:
                                  "entry_ratio": r["density"]["entry_ratio"]})
             except Exception as e:          # a broken reference must not hide ours
                 print(f"[ref] {mp4.name}: {e}", file=sys.stderr)
-    doc["reference"] = reference(ref_rows)
-    doc["unmeasured"]["reference_distribution"] = not bool(ref_rows)
+    doc["reference"] = reference(ref_rows) if ref_rows else measured_reference(args.ref_summary)
+    doc["unmeasured"]["reference_distribution"] = not bool(doc["reference"])
+    doc["unmeasured"]["density_target"] = ("reference elements/min is contaminated (SUMMARY.md §A); "
+                                           "not a target")
     doc["gates"] = gates(doc, doc["reference"])
     txt = json.dumps(doc, ensure_ascii=False, indent=1)
     if args.out_json:

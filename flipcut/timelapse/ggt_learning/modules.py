@@ -620,22 +620,61 @@ class LabelSmoother:
         return in_frac, float(cap_frac), 0.0
 
     # ---- placement
-    def _hide_or_hold(self, tr: _Track, tt: float, rid: str) -> dict | None:
+    def _hide_or_hold(self, tr: _Track, tt: float, rid: str,
+                      ax: float | None = None, ay: float | None = None) -> dict | None:
         """This frame's box cannot be placed: hold it briefly, then hide.
 
-        While the minimum read time is still owed, the label stays pinned at its last drawn
-        position (a 0.3 s flash as SUEZ CANAL left the frame is a blink, not a read). After
-        that it hides and waits out flicker_gap before it may come back, so a label cannot
-        pop off and on.
+        While the minimum read time is still owed, the label keeps the read it was promised
+        (a 0.3 s flash as SUEZ CANAL left the frame is a blink, not a read). The held word
+        rides its own anchor with the offset it already had instead of freezing at the last
+        screen pixel: a camera pan under a frozen label left "CAPE OF GOOD HOPE" floating
+        over South Africa, 350 px from the cape it names (red_sea t=56.6-57.0). The hold is
+        still clamped into the typography band, and when it cannot be made legal it ends the
+        run rather than dragging type into the caption band.
+
+        After that it hides and waits out flicker_gap before it may come back, so a label
+        cannot pop off and on.
         """
         age = tt - tr.vis_t0
         if tr.drawn and age < self.min_dwell and (tt - tr.vis_last) <= 2 * self.flicker_gap:
+            hx, hy = float(tr.last_xy[0]), float(tr.last_xy[1])
+            if ax is not None and ay is not None:
+                hx = float(ax) + tr.offset[0] + tr.last_clamp[0]
+                hy = float(ay) + tr.offset[1] + tr.last_clamp[1]
+            if tr.last_bbox and len(tr.last_bbox) == 4:
+                bw = max(1, int(tr.last_bbox[2]) - int(tr.last_bbox[0]))
+                bh = max(1, int(tr.last_bbox[3]) - int(tr.last_bbox[1]))
+                spec = LL.LabelSpec(tr.text, 0, 0, bw, bh, kind=tr.kind)
+                band = self.number_band if tr.kind == "number" else self.band
+                cl = self._band_fit(self._bbox(spec, hx, hy), band)
+                if cl is None:
+                    # The anchor has left the type band (the camera panned the subject to the
+                    # bottom edge): a camera-frozen hold is the lesser evil over a 0.6 s flash,
+                    # because the name then keeps the read it was promised.
+                    hx, hy = float(tr.last_xy[0]), float(tr.last_xy[1])
+                    cl = self._band_fit(self._bbox(spec, hx, hy), band)
+                if cl is None:
+                    tr.drawn = False
+                    tr.rel_t0 = None
+                    tr.suppressed = True
+                    tr.block_until = max(float(getattr(tr, "block_until", 0.0)),
+                                         tt + self.flicker_gap)
+                    return None
+                hx += cl[0]
+                hy += cl[1]
             tr.vis_last = tt
             tr.rel_t0 = None
             return self._record(tr, rid, None, LL.LabelSpec(tr.text, 0, 0, 1, 1, kind=tr.kind),
                                 tr.last_asset[0], tr.last_asset[1],
-                                tr.last_xy[0], tr.last_xy[1], 1.0, 0.0, held=True)
+                                hx, hy, 1.0, 0.0, held=True)
+        was_drawn = bool(tr.drawn)
         tr.drawn = False
+        tr.rel_t0 = None
+        # Only a *finished run* is a suppression: a label that has not appeared yet must still
+        # be allowed to enter when its anchor becomes placeable (the suppressed rule below would
+        # otherwise keep it off screen for the rest of the beat).
+        if was_drawn:
+            tr.suppressed = True
         tr.block_until = max(float(getattr(tr, "block_until", 0.0)), tt + self.flicker_gap)
         return None
 
@@ -859,7 +898,7 @@ class LabelSmoother:
                 if score <= 0.02:
                     break
             if chosen is None:
-                rec = self._hide_or_hold(tr, tt, rid)
+                rec = self._hide_or_hold(tr, tt, rid, ax, ay)
                 if rec:
                     out.append(rec)
                 continue
@@ -904,7 +943,7 @@ class LabelSmoother:
             if occ > 0.5:
                 # An asset or a route line covers most of the box: not drawing the label is
                 # better than drawing it under a ship (G-LBL-OCC).
-                rec = self._hide_or_hold(tr, tt, rid)
+                rec = self._hide_or_hold(tr, tt, rid, ax, ay)
                 if rec:
                     out.append(rec)
                 continue
@@ -959,7 +998,7 @@ class LabelSmoother:
                 box_now = self._bbox(spec, ax + tr.offset[0], ay + tr.offset[1])
                 clamp = self._band_fit(box_now, band_k)
             if clamp is None:
-                rec = self._hide_or_hold(tr, tt, rid)
+                rec = self._hide_or_hold(tr, tt, rid, ax, ay)
                 if rec:
                     out.append(rec)
                 continue

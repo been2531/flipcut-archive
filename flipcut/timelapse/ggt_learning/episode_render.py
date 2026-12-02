@@ -1958,7 +1958,12 @@ def op_pin(self, ctx, op):
 
     The reference marks a point on a route with this, not with a 3D photo tack or a glowing
     ball (ggt_flag_callout_visual.json pins.style). Height comes from the call-out grammar.
+
+    ``until`` (seconds inside the beat) retires the pin like any other mark: a waypoint the
+    camera pans down to the caption band would otherwise sit on the subtitle line.
     """
+    if op.get("until") is not None and ctx["t_local"] >= float(op["until"]):
+        return ctx
     a = _level_alpha(ctx, op)
     if a <= 0:
         return ctx
