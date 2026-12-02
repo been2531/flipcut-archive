@@ -209,6 +209,12 @@ class Segment:
     # Learned transition kind for this bridge ("zoom_through" | "glide" | "cut"); the segment
     # stays kind="transition" so the camera gate keeps measuring it as a move.
     easing: str = ""
+    # Parameter window of this clip inside its parent bridge. Defaults reproduce the
+    # unsplit curve: local time 0..1 maps to the full ease / route progress.
+    ease_u0: float = 0.0
+    ease_u1: float = 1.0
+    path_u0: float = 0.0
+    path_u1: float = 1.0
 
 
 class EventCameraPlan:
@@ -243,7 +249,10 @@ class EventCameraPlan:
                 seg = s
                 break
         dt = max(1e-6, seg.t1 - seg.t0)
-        u = max(0.0, min(1.0, (t - seg.t0) / dt))
+        local = max(0.0, min(1.0, (t - seg.t0) / dt))
+        # A clip stores the parent parameter range so splitting a bridge does not re-ease it.
+        u = float(seg.ease_u0) + (float(seg.ease_u1) - float(seg.ease_u0)) * local
+        u_path = float(seg.path_u0) + (float(seg.path_u1) - float(seg.path_u0)) * local
 
         if seg.kind == "hold_read":
             mx, my, span_mx = seg.state_a
@@ -251,12 +260,13 @@ class EventCameraPlan:
 
         if seg.kind == "route_follow" and seg.waypoints:
             # Smoothly track advancing route tip using gentle front-loaded easing at ends
-            tip_u = 0.85 * u + 0.15 * exp_out(u, k=2.2)
+            u_path = max(0.0, min(1.0, u_path))
+            tip_u = 0.85 * u_path + 0.15 * exp_out(u_path, k=2.2)
             lon_tip, lat_tip = sample_polyline(seg.waypoints, tip_u)
             mx_tip, my_tip = lon_to_merc_x(lon_tip), lat_to_merc_y(lat_tip)
             sa = math.log(max(1e-6, seg.span_mx_start or seg.state_a[2]))
             sb = math.log(max(1e-6, seg.span_mx_end or seg.state_b[2]))
-            span_mx = math.exp(sa + (sb - sa) * exp_out(u, k=self.easing_k))
+            span_mx = math.exp(sa + (sb - sa) * exp_out(u_path, k=self.easing_k))
             span_my = span_mx / self.aspect_wh
             safe_center_y = 0.5 * (self.safe_y_band[0] + self.safe_y_band[1])
             frame_cy = my_tip + (0.5 - safe_center_y) * span_my
@@ -266,9 +276,9 @@ class EventCameraPlan:
             # Constant-speed bridge: the reference's zoom-through is a fast even zoom, and a
             # linear bridge has no near-static head or tail for the hold gate to flag (an
             # ease-in head or S-curve tail reads as a 0.2-0.4 s hold).
-            w = u
+            w = max(0.0, min(1.0, u))
         else:
-            w = exp_out(u, k=self.easing_k)
+            w = exp_out(max(0.0, min(1.0, u)), k=self.easing_k)
         mx, my, span_mx = lerp_cam(seg.state_a, seg.state_b, w)
         return (merc_x_to_lon(mx), merc_y_to_lat(my), span_mx * 360.0, seg.kind)
 
@@ -421,6 +431,12 @@ def build_event_camera_plan(scene_spec: dict[str, Any], presets: dict[str, Any],
 GLIDE_ZOOM_PCT_S = 8.0   # same thresholds as extract_ggt_presets glide runs
 GLIDE_PAN_H_S = 0.05
 CUT_ZOOM_PCT_S = 400.0   # a single-sample jump this large is a cut, which ends a glide
+# A sample is a static hold when it is under BOTH of these. validate_plan and the shot
+# planner share them so a repaired plan is judged by the same definition the gate uses.
+STATIC_ZOOM_PCT_S = 2.5
+STATIC_PAN_H_S = 0.025
+SAMPLE_DT = 0.1
+HOLD_MIN_COUNT_S = 0.15
 
 
 def glide_runs(zoom_rates: list[float], pan_rates: list[float], dt: float) -> list[float]:
@@ -454,29 +470,57 @@ def check_glide_bound(glides: list[float], bounds: dict[str, Any]) -> tuple[str,
     return "PASS", f"longest_glide={longest:.2f}s"
 
 
-def validate_plan(plan: EventCameraPlan, scene_spec: dict[str, Any], presets: dict[str, Any]) -> dict[str, Any]:
-    bounds = presets["camera_policy"]["qc_bounds"]
-    dt = 0.1
+def sample_motion(plan: EventCameraPlan, dt: float = SAMPLE_DT):
+    """Zoom %/s, pan H/s and the static flag between samples, on the gate's own grid.
+
+    ``is_static[j]`` is the step from ``ts[j]`` to ``ts[j + 1]``. A step is static only when
+    it is under both ``STATIC_ZOOM_PCT_S`` and ``STATIC_PAN_H_S`` — the same test
+    ``validate_plan`` has always used.
+    """
     ts = np.arange(0.0, plan.duration_s + 1e-9, dt)
     samples = [plan.evaluate(float(t)) for t in ts]
-
-    zoom_rates = []
-    pan_rates = []
-    is_static = []
+    zoom_rates: list[float] = []
+    pan_rates: list[float] = []
+    is_static: list[bool] = []
     for i in range(1, len(samples)):
         lon0, lat0, sp0, _ = samples[i - 1]
         lon1, lat1, sp1, _ = samples[i]
-        # Scale change per second
         scale_ratio = sp0 / max(1e-6, sp1)
         z_pct_s = abs(scale_ratio - 1.0) / dt * 100.0
-        # Pan normalized by frame height (span_h = sp / (1080/1920))
         dx_deg = lon1 - lon0
         dy_deg = (lat_to_merc_y(lat1) - lat_to_merc_y(lat0)) * 360.0
         span_h_deg = max(1e-6, sp0 / (1080.0 / 1920.0))
         pan_h_s = math.hypot(dx_deg, dy_deg) / span_h_deg / dt
         zoom_rates.append(z_pct_s)
         pan_rates.append(pan_h_s)
-        is_static.append(z_pct_s < 2.5 and pan_h_s < 0.025)
+        is_static.append(z_pct_s < STATIC_ZOOM_PCT_S and pan_h_s < STATIC_PAN_H_S)
+    return ts, samples, zoom_rates, pan_rates, is_static
+
+
+def static_intervals(is_static: list[bool], ts, dt: float = SAMPLE_DT,
+                     min_dur: float = HOLD_MIN_COUNT_S) -> list[tuple[float, float, float]]:
+    """``(t0, t1, dur)`` of static runs the hold gate would count (``dur >= min_dur``)."""
+    runs: list[tuple[float, float, float]] = []
+    j0 = None
+    for j, st in enumerate(is_static):
+        if st and j0 is None:
+            j0 = j
+        elif not st and j0 is not None:
+            dur = (j - j0) * dt
+            if dur >= min_dur - 1e-9:
+                runs.append((float(ts[j0]), float(ts[j]), dur))
+            j0 = None
+    if j0 is not None:
+        dur = (len(is_static) - j0) * dt
+        if dur >= min_dur - 1e-9:
+            runs.append((float(ts[j0]), float(ts[j0]) + dur, dur))
+    return runs
+
+
+def validate_plan(plan: EventCameraPlan, scene_spec: dict[str, Any], presets: dict[str, Any]) -> dict[str, Any]:
+    bounds = presets["camera_policy"]["qc_bounds"]
+    dt = SAMPLE_DT
+    ts, _samples, zoom_rates, pan_rates, is_static = sample_motion(plan, dt)
 
     # Hold segment durations
     holds = []
