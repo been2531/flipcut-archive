@@ -61,6 +61,8 @@ import vessel_water as VW  # noqa: E402
 import multi_plate as MP  # noqa: E402
 import mover_plan as MV  # noqa: E402
 import narr_visual as NV  # noqa: E402
+import shot_planner as SP  # noqa: E402
+import visual_event_log as VEL  # noqa: E402
 import qc_checklist as QC  # noqa: E402
 import qc_generic_tags as QGT  # noqa: E402
 import qc_labels_region as QLR  # noqa: E402
@@ -590,6 +592,8 @@ class EpisodeRenderer:
         # spec's own ops so a topic's script never has to hand-place a counter or a bar.
         self.narr_ops = narr_ops or {}
         self.narr_doc = narr_doc or {}
+        # Births and state changes of narration visuals, one row per event (not per frame).
+        self.visual_log = VEL.VisualEventLog()
         # Ops the selector absorbed (a value that its comparison bar already shows), keyed by the
         # op object's identity, so the spec file itself stays the script's own text.
         self.narr_suppress: dict[str, tuple[int, ...]] = {
@@ -3018,8 +3022,24 @@ def narr_marker(self, ctx, op):
     return ctx
 
 
+def narr_anchor(self, ctx, op):
+    """A compact accent plate born inside a sentence the pixel gate would otherwise miss.
+
+    The plate is the anchor ``visual_event_log.enrich`` adds when a beat has no
+    comparison bars (the one narration primitive that already clears the area floor).
+    It is not an occlusion box: typography stays where the smoother put it.
+    """
+    if not _narr_alive(ctx, self.tokens):
+        return ctx
+    if not op.get("at"):
+        return ctx
+    x, y = ctx["scr"](op["at"])
+    VEL.paint_anchor(ctx["d"], x, y, float(ctx["t"]), op, accent_rgba(self.tokens), W, H)
+    return ctx
+
+
 NARR_OPS = {"number": narr_number, "compare": narr_compare, "duration": narr_duration,
-            "sticker": narr_sticker, "marker": narr_marker}
+            "sticker": narr_sticker, "marker": narr_marker, "anchor": narr_anchor}
 
 
 def _narr_draw(self, ctx) -> None:
@@ -3030,6 +3050,9 @@ def _narr_draw(self, ctx) -> None:
         fn = NARR_OPS.get(str(op.get("op")))
         if fn is not None:
             fn(self, ctx, op)
+        log = getattr(self, "visual_log", None)
+        if log is not None:
+            log.note_op(ctx, op, W, H)
 
 
 OPS = {"dot": op_dot, "ring": op_ring, "label": op_label, "number": op_number, "measure": op_measure,
@@ -3142,6 +3165,11 @@ def qc_report(renderer: EpisodeRenderer, out_stem: Path, audio: Path, total: flo
         {"motion": renderer.stage.motion_traces}, indent=1))
     (out_stem.parent / f"{out_stem.name}.narr_visual.json").write_text(json.dumps(
         renderer.narr_doc or {}, ensure_ascii=False, indent=1))
+    vlog = getattr(renderer, "visual_log", None)
+    if vlog is not None:
+        vdoc = vlog.report(VEL.beat_windows(renderer.timing, renderer.spec.get("beats") or []))
+        (out_stem.parent / f"{out_stem.name}.visual_event_log.json").write_text(
+            json.dumps(vdoc, ensure_ascii=False, indent=1))
     (out_stem.parent / f"{out_stem.name}.text_paint.json").write_text(json.dumps(
         {"paint": renderer.text_paint, "pixels": renderer.text_pixel_checks,
          "route_strokes": renderer.route_strokes[:400]}, indent=0))
@@ -3423,6 +3451,7 @@ def _plan_and_stage(spec_path: Path, plates_dir: Path, work_dir: Path):
     scene = staging_spec(spec, timing)
     tokens = SS.load()
     narr = NV.plan(spec, scene, timing, tokens)
+    VEL.enrich(narr, spec, scene)
     NV.apply_retime(spec, narr)
     if narr.get("retime"):
         scene = staging_spec(spec, timing)
@@ -3432,6 +3461,7 @@ def _plan_and_stage(spec_path: Path, plates_dir: Path, work_dir: Path):
     iz = MOD.IdentZoom(tokens)
     iz.opportunities(scene)
     plan = iz.overlay(plan, scene)
+    plan = SP.pace(plan, presets)
     return spec, timing, presets, scene, tokens, plan, iz, movers, narr
 
 
@@ -3525,6 +3555,7 @@ def render(spec_path: Path, out_mp4: Path, plates_dir: Path, work_dir: Path,
     scene = staging_spec(spec, timing)
     tokens = SS.load()
     narr = NV.plan(spec, scene, timing, tokens)
+    VEL.enrich(narr, spec, scene)
     NV.apply_retime(spec, narr)
     if narr.get("retime"):
         scene = staging_spec(spec, timing)
@@ -3534,6 +3565,7 @@ def render(spec_path: Path, out_mp4: Path, plates_dir: Path, work_dir: Path,
     iz = MOD.IdentZoom(tokens)
     iz.opportunities(scene)
     plan = iz.overlay(plan, scene)
+    plan = SP.pace(plan, preouts)
     presets = preouts
     cam_qc = CP.validate_plan(plan, scene, presets)
     m = cam_qc["metrics"]
