@@ -36,16 +36,16 @@
     "text": "UAE",
     "t": 11.2,
     "cover": 0.98,
-    "ink_w": 288.0,
-    "ink_h": 49.0
+    "ink_w": 109.0,
+    "ink_h": 44.0
    },
    "prev_renderer_label": {
     "id": "geo:UAE",
     "text": "UAE",
     "t": 10.8,
     "cover": 1.0,
-    "ink_w": 288.0,
-    "ink_h": 49.0
+    "ink_w": 109.0,
+    "ink_h": 44.0
    },
    "matched": true,
    "cause": "detector_artifact",

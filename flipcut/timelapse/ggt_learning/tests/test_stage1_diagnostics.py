@@ -152,6 +152,19 @@ def test_renderer_label_join_matches_the_ink_box():
     assert QMS.match_renderer_label([440, 770, 100, 40], 10.0, faded) is None
 
 
+def test_renderer_label_join_returns_the_best_match_ink_not_the_last_row():
+    """The pop attribution compares the *matched* label's ink height, not any neighbouring row."""
+    traces = [{"t": 10.0, "id": "geo:FAR", "text": "Far", "alpha": 1.0,
+               "ink": [432, 762, 578, 804]},                       # overlapping, smaller
+              {"t": 10.0, "id": "geo:BEST", "text": "Best", "alpha": 1.0,
+               "ink": [430, 760, 580, 820]},
+              {"t": 10.0, "id": "geo:OTHER", "text": "Other", "alpha": 1.0,
+               "ink": [10, 10, 60, 40]}]                            # iterated last, unrelated
+    hit = QMS.match_renderer_label([440, 770, 100, 40], 10.0, traces)
+    assert hit["id"] == "geo:BEST"
+    assert hit["ink_h"] == pytest.approx(60.0, abs=0.01)
+
+
 # ------------------------------------------------------------------- generic tag detail log
 def test_generic_tag_detail_names_type_time_and_length():
     rows = [{"text": "Container SHIP", "t": round(34.0 + 0.2 * i, 2), "id": "type:container ship",

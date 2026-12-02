@@ -302,7 +302,7 @@ def match_renderer_label(box_1080: list[float], t_s: float, traces: list[dict] |
         return None
     x0, y0, bw, bh = (float(v) for v in box_1080[:4])
     area = max(1.0, bw * bh)
-    best, best_frac = None, 0.0
+    best, best_frac, best_ink = None, 0.0, (0.0, 0.0)
     for r in traces:
         if abs(float(r.get("t") or 0.0) - float(t_s)) > dt:
             continue
@@ -319,13 +319,14 @@ def match_renderer_label(box_1080: list[float], t_s: float, traces: list[dict] |
         frac = (w * h) / area
         if frac > best_frac:
             best, best_frac = r, frac
+            best_ink = (float(ix1) - float(ix0), float(iy1) - float(iy0))
     if best is None or best_frac < tol:
         return None
     return {"id": best.get("id"), "text": best.get("text"),
             "t": round(float(best.get("t") or 0.0), 2),
             "cover": round(float(best_frac), 2),
-            "ink_w": round(float(ix1) - float(ix0), 1),
-            "ink_h": round(float(iy1) - float(iy0), 1)}
+            "ink_w": round(best_ink[0], 1),
+            "ink_h": round(best_ink[1], 1)}
 
 
 def classify_scale_pop(prev: dict, cur: dict, match: dict | None = None,
