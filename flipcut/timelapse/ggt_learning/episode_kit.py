@@ -28,21 +28,143 @@ RULES = yaml.safe_load((HERE / "rules.yaml").read_text())
 SUB_MAX_W = float(RULES["motion_strip_qc"]["subtitle_max_width_px"])
 
 
+# Caption outline is 4 px. The width budget includes both sides plus a little
+# of the drop shadow, so a line that fits here still fits the 848 px gate.
+CAPTION_STROKE_PX = 4
+CAPTION_STROKE_PAD = 10.0
+
+# Particles that glue a geographic name together ("Strait of Hormuz", "el-Mandeb").
+# A general tokenization rule: nothing here is an episode's place list.
+_NAME_PARTICLES = frozenset({
+    "of", "de", "da", "di", "du", "del", "della", "van", "von", "bin", "ibn",
+    "el", "al", "la", "le", "st", "saint", "das", "dos", "der", "den", "ten", "ter",
+})
+_HYPHEN_PARTICLES = ("el-", "al-", "de-", "da-", "di-", "du-", "van-", "von-",
+                     "bin-", "ibn-", "st-")
+# Capitalized only because they open a sentence. They are not a name token.
+_FUNCTION_WORDS = frozenset({
+    "a", "an", "the", "at", "in", "on", "to", "for", "from", "by", "but", "and",
+    "or", "so", "then", "with", "as", "if", "when", "after", "before", "into",
+    "over", "under", "through", "around", "about", "just", "its", "their", "his",
+    "her", "was", "were", "is", "are", "been", "one", "that", "this", "it", "of",
+})
+
+
+def _caption_core(text: str) -> str:
+    return str(text or "").strip(".,;:!?\"'“”()[]")
+
+
+def _caption_title(text: str) -> bool:
+    """Title Case, an internal capital, or a short all-caps token. Not a function word."""
+    c = _caption_core(text)
+    if len(c) < 2 or not c[0].isupper():
+        return False
+    if c.lower() in _FUNCTION_WORDS:
+        return False
+    rest = c[1:]
+    if any(ch.islower() for ch in rest):
+        return True
+    return c.isalpha() and c.isupper()
+
+
+def _caption_hyphen_name(text: str) -> bool:
+    """``el-Mandeb``, ``al-Basra``, ``Jean-Paul``: a hyphenated name piece."""
+    c = _caption_core(text)
+    if "-" not in c:
+        return False
+    low = c.lower()
+    if any(low.startswith(p) for p in _HYPHEN_PARTICLES):
+        return True
+    parts = [p for p in c.split("-") if p]
+    return any(p[:1].isupper() for p in parts)
+
+
+def _caption_particle(text: str) -> bool:
+    c = _caption_core(text).lower()
+    if c in _NAME_PARTICLES:
+        return True
+    return any(c.startswith(p) for p in _HYPHEN_PARTICLES)
+
+
+def _caption_name_token(text: str) -> bool:
+    return _caption_title(text) or _caption_hyphen_name(text)
+
+
+def caption_atoms(words: list[dict]) -> list[list[dict]]:
+    """Group a proper name into one atom so the chunker cannot split it.
+
+    A name is a run of Title-Case / hyphenated tokens, with a particle
+    (``of``, ``de``, ``el-``) allowed between them. ``Bab el-Mandeb``,
+    ``Suez Canal``, ``Red Sea``, ``Strait of Hormuz`` and ``Panama Canal``
+    stay together. A capitalized function word that only opens the sentence
+    does not start a name.
+    """
+    atoms: list[list[dict]] = []
+    i, n = 0, len(words)
+    while i < n:
+        if not _caption_name_token(words[i]["text"]):
+            atoms.append([words[i]])
+            i += 1
+            continue
+        j = i + 1
+        while j < n:
+            if _caption_name_token(words[j]["text"]):
+                j += 1
+                continue
+            if (j + 1 < n and _caption_particle(words[j]["text"])
+                    and _caption_name_token(words[j + 1]["text"])):
+                j += 2
+                continue
+            break
+        atoms.append(words[i:j])
+        i = j
+    return atoms
+
+
 def caption_chunks(words: list[dict], f_cap, max_w: float, max_words: int = 4, space: float = 14.0) -> list[list[dict]]:
-    """Greedy 1-line chunks: <= max_words and ink width (incl. 3px stroke) <= max_w."""
+    """Greedy 1-line chunks: <= max_words and ink width (incl. the stroke) <= max_w.
+
+    A multi-word proper name is one atom. It moves to the next line rather than
+    breaking, and it may pass the word cap when the whole name still fits the
+    width. A name wider than the line on its own falls back to word splits.
+    """
     d = ImageDraw.Draw(Image.new("L", (8, 8)))
+
+    def width_of(token: dict) -> float:
+        return float(d.textlength(token["text"], font=f_cap))
+
     chunks, cur, cur_w = [], [], 0.0
-    for w in words:
-        ww = d.textlength(w["text"], font=f_cap)
-        add = ww + (space if cur else 0.0)
-        if cur and (len(cur) >= max_words or cur_w + add + 6 > max_w):
+
+    def flush():
+        nonlocal cur, cur_w
+        if cur:
             chunks.append(cur)
-            cur, cur_w = [], 0.0
-            add = ww
-        cur.append(w)
+        cur, cur_w = [], 0.0
+
+    def append_token(token: dict, ww: float):
+        nonlocal cur_w
+        add = ww + (space if cur else 0.0)
+        cur.append(token)
         cur_w += add
-    if cur:
-        chunks.append(cur)
+
+    for atom in caption_atoms(words):
+        widths = [width_of(w) for w in atom]
+        atom_w = sum(widths) + space * (len(atom) - 1)
+        multi = len(atom) > 1
+        fits_line = atom_w + CAPTION_STROKE_PAD <= max_w
+        if multi and fits_line:
+            need = atom_w + (space if cur else 0.0)
+            if cur and (len(cur) + len(atom) > max_words or cur_w + need + CAPTION_STROKE_PAD > max_w):
+                flush()
+            for token, ww in zip(atom, widths):
+                append_token(token, ww)
+            continue
+        for token, ww in zip(atom, widths):
+            add = ww + (space if cur else 0.0)
+            if cur and (len(cur) >= max_words or cur_w + add + CAPTION_STROKE_PAD > max_w):
+                flush()
+            append_token(token, ww)
+    flush()
     return chunks
 
 
@@ -62,8 +184,12 @@ def draw_captions(ov, chunks, t_local, f_cap, space=14.0):
     x = (W - total) * 0.5
     for w, ww in zip(active, widths):
         on = w["t0"] <= t_local <= w["t0"] + w["dur"] + 0.14
-        R.draw_stroked_text(ov, (x, y_base), w["text"], f_cap, fill=YELLOW if on else WHITE, stroke_px=3, shadow_r=5,
-                            shadow_off=(2, 3), anchor="ls")
+        # Heavier outline and a denser drop shadow, so the line stays readable
+        # on photographic land. The shadow sits on the glyph; it does not open
+        # a second caption band.
+        R.draw_stroked_text(ov, (x, y_base), w["text"], f_cap, fill=YELLOW if on else WHITE,
+                            stroke_px=CAPTION_STROKE_PX, shadow_r=6, shadow_off=(2, 3),
+                            anchor="ls", shadow_alpha=220)
         x += ww + space
 
 
@@ -94,6 +220,225 @@ def dashed(d, pts, on=24.0, off=16.0, fill=(255, 201, 60, 235), width=7):
             carry += step
             if carry >= (on if drawing else off) - 1e-6:
                 carry, drawing = 0.0, not drawing
+
+
+def _clip_box(pts, pad: float, w: int, h: int) -> tuple[int, int, int, int] | None:
+    if not pts:
+        return None
+    xs = [float(p[0]) for p in pts]
+    ys = [float(p[1]) for p in pts]
+    x0 = max(0, int(math.floor(min(xs) - pad)))
+    y0 = max(0, int(math.floor(min(ys) - pad)))
+    x1 = min(int(w), int(math.ceil(max(xs) + pad)))
+    y1 = min(int(h), int(math.ceil(max(ys) + pad)))
+    if x1 - x0 < 2 or y1 - y0 < 2:
+        return None
+    return x0, y0, x1, y1
+
+
+def _decimate_screen(pts: list[tuple[float, float]], min_px: float = 0.75) -> list[tuple[float, float]]:
+    """Drop sub-pixel stairs. The kept line stays within ``min_px`` of the original."""
+    if len(pts) < 3:
+        return list(pts)
+    out = [pts[0]]
+    for p in pts[1:-1]:
+        if math.hypot(p[0] - out[-1][0], p[1] - out[-1][1]) >= min_px:
+            out.append(p)
+    if out[-1] != pts[-1]:
+        out.append(pts[-1])
+    return out
+
+
+def _dash_runs(pts: list[tuple[float, float]], on: float, off: float) -> list[list[tuple[float, float]]]:
+    runs: list[list[tuple[float, float]]] = []
+    carry, drawing = 0.0, True
+    cur: list[tuple[float, float]] = []
+    for (x0, y0), (x1, y1) in zip(pts[:-1], pts[1:]):
+        seg = math.hypot(x1 - x0, y1 - y0)
+        if seg < 1e-4:
+            continue
+        pos = 0.0
+        while pos < seg:
+            lim = (on if drawing else off) - carry
+            step = min(lim, seg - pos)
+            a, b = pos / seg, (pos + step) / seg
+            p0 = (x0 + (x1 - x0) * a, y0 + (y1 - y0) * a)
+            p1 = (x0 + (x1 - x0) * b, y0 + (y1 - y0) * b)
+            if drawing and step > 0.4:
+                if not cur:
+                    cur = [p0]
+                cur.append(p1)
+            pos += step
+            carry += step
+            if carry >= (on if drawing else off) - 1e-6:
+                if drawing and cur:
+                    runs.append(cur)
+                    cur = []
+                carry, drawing = 0.0, not drawing
+    if cur:
+        runs.append(cur)
+    return runs
+
+
+def _over_rgba(dst: np.ndarray, rgb: tuple, alpha: np.ndarray) -> None:
+    a = np.clip(alpha, 0.0, 1.0)[..., None]
+    src = np.array(rgb[:3], np.float32)
+    dst[..., :3] = src * a + dst[..., :3] * (1.0 - a)
+    dst[..., 3] = dst[..., 3] * (1.0 - a[..., 0]) + 255.0 * a[..., 0]
+
+
+def paint_aa_route(ov: Image.Image, pts: list, *, core: tuple, halo: tuple,
+                   core_w: float, halo_w: float, dashed: bool = False,
+                   dash: tuple = (24.0, 15.0), arrow: bool = False,
+                   arrow_size: float = 14.0, scale: int = 3) -> None:
+    """Anti-aliased route stroke: dark halo, then the measured core width.
+
+    Drawn into a 3x mask with ``LINE_AA`` and downsampled. The halo is a soft
+    blur of the outline (``path_line.outline_px``) under a crisp core
+    (``path_line.width_px``). Endpoints are the caller's; this only paints.
+    """
+    pts = _decimate_screen([(float(p[0]), float(p[1])) for p in pts])
+    if len(pts) < 2 or core_w <= 0:
+        return
+    pad = float(halo_w) + float(arrow_size) + 8.0
+    box = _clip_box(pts, pad, ov.width, ov.height)
+    if box is None:
+        return
+    x0, y0, x1, y1 = box
+    s = max(2, int(scale))
+    # A route that fills the frame does not need a 3x buffer the size of the plate.
+    if (y1 - y0) * (x1 - x0) * s * s > 6_000_000:
+        s = 2
+    th, tw = (y1 - y0) * s, (x1 - x0) * s
+
+    def cv_pts(run):
+        arr = np.array([[(p[0] - x0) * s, (p[1] - y0) * s] for p in run], np.int32)
+        return arr.reshape(-1, 1, 2)
+
+    runs = _dash_runs(pts, float(dash[0]), float(dash[1])) if dashed else [pts]
+    halo_m = np.zeros((th, tw), np.uint8)
+    core_m = np.zeros((th, tw), np.uint8)
+    hw = max(1, int(round(float(halo_w) * s)))
+    cw = max(1, int(round(float(core_w) * s)))
+    for run in runs:
+        if len(run) < 2:
+            continue
+        poly = cv_pts(run)
+        cv2.polylines(halo_m, [poly], False, 255, thickness=hw, lineType=cv2.LINE_AA)
+        cv2.polylines(core_m, [poly], False, 255, thickness=cw, lineType=cv2.LINE_AA)
+    if arrow and len(pts) >= 2:
+        p0, p1 = pts[-2], pts[-1]
+        ang = math.atan2(p1[1] - p0[1], p1[0] - p0[0])
+        ca, sa = math.cos(ang), math.sin(ang)
+        size = float(arrow_size)
+        tip = (p1[0] + ca * size * 0.55, p1[1] + sa * size * 0.55)
+        b1 = (p1[0] - ca * size * 0.70 - sa * size * 0.55, p1[1] - sa * size * 0.70 + ca * size * 0.55)
+        b2 = (p1[0] - ca * size * 0.70 + sa * size * 0.55, p1[1] - sa * size * 0.70 - ca * size * 0.55)
+        head = cv_pts([tip, b1, b2])
+        cv2.fillConvexPoly(halo_m, head.reshape(-1, 2), 255, lineType=cv2.LINE_AA)
+        cv2.fillConvexPoly(core_m, head.reshape(-1, 2), 255, lineType=cv2.LINE_AA)
+    glow = cv2.GaussianBlur(halo_m, (0, 0), sigmaX=max(0.8, 1.4 * s))
+    halo_s = cv2.resize(halo_m, (x1 - x0, y1 - y0), interpolation=cv2.INTER_AREA).astype(np.float32) / 255.0
+    glow_s = cv2.resize(glow, (x1 - x0, y1 - y0), interpolation=cv2.INTER_AREA).astype(np.float32) / 255.0
+    core_s = cv2.resize(core_m, (x1 - x0, y1 - y0), interpolation=cv2.INTER_AREA).astype(np.float32) / 255.0
+    tile = np.zeros((y1 - y0, x1 - x0, 4), np.float32)
+    h_a = (halo[3] if len(halo) > 3 else 200) / 255.0
+    c_a = (core[3] if len(core) > 3 else 235) / 255.0
+    _over_rgba(tile, halo, np.maximum(halo_s, glow_s * 0.55) * h_a)
+    _over_rgba(tile, core, core_s * c_a)
+    ov.alpha_composite(Image.fromarray(np.clip(tile, 0, 255).astype(np.uint8), "RGBA"), (x0, y0))
+
+
+def _composite_tile(ov: Image.Image, tile: Image.Image, origin: tuple[int, int], scale: int) -> None:
+    if tile.width < 2 or tile.height < 2:
+        return
+    out = tile.resize((max(1, tile.width // scale), max(1, tile.height // scale)), Image.Resampling.LANCZOS)
+    ov.alpha_composite(out, origin)
+
+
+def draw_map_target(ov: Image.Image, x: float, y: float, *, t: float = 0.0, radius: float = 18.0,
+                    alpha: float = 1.0, color: tuple = (255, 236, 168), scale: int = 3) -> None:
+    """Editorial place mark: a soft halo, a pulsing ring, and a high-contrast dot.
+
+    Supersampled. Not a teardrop pin.
+    """
+    a = max(0.0, min(1.0, float(alpha)))
+    if a <= 0:
+        return
+    pulse = 0.5 + 0.5 * math.sin(float(t) * 4.2)
+    r = float(radius) * (0.92 + 0.14 * pulse)
+    pad = r * 1.8 + 8.0
+    box = _clip_box([(x, y)], pad, ov.width, ov.height)
+    if box is None:
+        return
+    x0, y0, x1, y1 = box
+    s = max(2, int(scale))
+    tile = Image.new("RGBA", ((x1 - x0) * s, (y1 - y0) * s), (0, 0, 0, 0))
+    d = ImageDraw.Draw(tile)
+
+    def P(px, py, rad):
+        return ((px - x0) * s - rad, (py - y0) * s - rad, (px - x0) * s + rad, (py - y0) * s + rad)
+
+    halo_r = r * 1.15 * s
+    d.ellipse(P(x, y, halo_r), outline=(8, 10, 14, int(170 * a)), width=max(2, int(round(7.0 * s))))
+    tile = tile.filter(ImageFilter.GaussianBlur(radius=1.5 * s))
+    d = ImageDraw.Draw(tile)
+    ring = r * s
+    d.ellipse(P(x, y, ring), outline=(8, 10, 14, int(210 * a)), width=max(2, int(round(4.5 * s))))
+    d.ellipse(P(x, y, ring), outline=tuple(color[:3]) + (int(235 * a),), width=max(2, int(round(2.4 * s))))
+    inner = r * 0.62 * s
+    d.ellipse(P(x, y, inner), outline=(8, 10, 14, int(160 * a * (0.45 + 0.55 * pulse))),
+              width=max(1, int(round(1.6 * s))))
+    dot = max(2.0, 3.4 * s)
+    d.ellipse(P(x, y, dot + 1.6 * s), fill=(8, 10, 14, int(230 * a)))
+    d.ellipse(P(x, y, dot), fill=(255, 250, 242, int(245 * a)))
+    _composite_tile(ov, tile, (x0, y0), s)
+
+
+def draw_vector_arrow(ov: Image.Image, p0: tuple[float, float], p1: tuple[float, float], *,
+                      fill: tuple, width: float = 5.0, head: float = 16.0, scale: int = 3) -> None:
+    """Supersampled arrow: dark halo under a crisp shaft and head."""
+    paint_aa_route(ov, [p0, p1], core=fill, halo=(8, 10, 14, 200),
+                   core_w=width, halo_w=width + 5.0, arrow=True, arrow_size=head, scale=scale)
+
+
+def draw_reticle(ov: Image.Image, x: float, y: float, r: float, *, fill: tuple,
+                 width: float = 3.0, ticks: bool = True, scale: int = 3) -> None:
+    """Supersampled ring with a dark halo and optional cardinal ticks."""
+    if r < 1.5:
+        return
+    pad = r * 1.5 + 10.0
+    box = _clip_box([(x, y)], pad, ov.width, ov.height)
+    if box is None:
+        return
+    x0, y0, x1, y1 = box
+    s = max(2, int(scale))
+    th, tw = (y1 - y0) * s, (x1 - x0) * s
+    halo_m = np.zeros((th, tw), np.uint8)
+    core_m = np.zeros((th, tw), np.uint8)
+    cx, cy = int(round((x - x0) * s)), int(round((y - y0) * s))
+    rad = int(round(r * s))
+    hw = max(2, int(round((width + 4.0) * s)))
+    cw = max(2, int(round(width * s)))
+    cv2.circle(halo_m, (cx, cy), rad, 255, hw, lineType=cv2.LINE_AA)
+    cv2.circle(core_m, (cx, cy), rad, 255, cw, lineType=cv2.LINE_AA)
+    if ticks:
+        gap, tip = int(round(r * 0.72 * s)), int(round(r * 1.22 * s))
+        for ang in (0, 90, 180, 270):
+            c, sn = math.cos(math.radians(ang)), math.sin(math.radians(ang))
+            p_a = (int(round(cx + c * gap)), int(round(cy + sn * gap)))
+            p_b = (int(round(cx + c * tip)), int(round(cy + sn * tip)))
+            cv2.line(halo_m, p_a, p_b, 255, hw, lineType=cv2.LINE_AA)
+            cv2.line(core_m, p_a, p_b, 255, cw, lineType=cv2.LINE_AA)
+    glow = cv2.GaussianBlur(halo_m, (0, 0), sigmaX=1.3 * s)
+    halo_s = cv2.resize(halo_m, (x1 - x0, y1 - y0), interpolation=cv2.INTER_AREA).astype(np.float32) / 255.0
+    glow_s = cv2.resize(glow, (x1 - x0, y1 - y0), interpolation=cv2.INTER_AREA).astype(np.float32) / 255.0
+    core_s = cv2.resize(core_m, (x1 - x0, y1 - y0), interpolation=cv2.INTER_AREA).astype(np.float32) / 255.0
+    tile = np.zeros((y1 - y0, x1 - x0, 4), np.float32)
+    fa = (fill[3] if len(fill) > 3 else 235) / 255.0
+    _over_rgba(tile, (8, 10, 14, 210), np.maximum(halo_s, glow_s * 0.6) * 0.85)
+    _over_rgba(tile, fill, core_s * fa)
+    ov.alpha_composite(Image.fromarray(np.clip(tile, 0, 255).astype(np.uint8), "RGBA"), (x0, y0))
 
 
 def draw_arrowhead(d: ImageDraw.ImageDraw, pts: list[tuple[float, float]], fill: tuple, outline: tuple, size: float = 16.0):
@@ -302,6 +647,12 @@ def paste_hull(ov: Image.Image, spr: Image.Image, x: float, y: float, sep: dict 
         blur = max(2.0, float(sep.get("shadow_blur_frac") or 0.05) * L)
         off = sep.get("shadow_offset_frac") or [0.05, 0.08]
         dx, dy = float(off[0]) * L, float(off[1]) * L
+        # A short hull on a photograph needs a slightly deeper contact shadow
+        # or it reads as a flat decal. Hero-scale hulls keep the learned values.
+        if L < 140.0:
+            sh_alpha = min(0.62, sh_alpha * 1.35)
+            blur = max(blur, 3.6)
+            dy = max(dy, 0.07 * L)
         sh = Image.new("RGBA", spr.size, (8, 12, 16, 0))
         sh.putalpha(spr.getchannel("A").point(lambda v, k=sh_alpha: int(v * k)))
         sh = sh.filter(ImageFilter.GaussianBlur(radius=blur))
@@ -315,6 +666,44 @@ def paste_hull(ov: Image.Image, spr: Image.Image, x: float, y: float, sep: dict 
     ov.alpha_composite(spr, (px, py))
     pad = int(round(max(4.0, 0.08 * L)))
     return (px - pad, py - pad, px + spr.width + pad, py + spr.height + pad)
+
+
+def _paint_soft_wake(ov: Image.Image, x: float, y: float, angle_rad: float,
+                      length_px: float, energy: float) -> None:
+    """A short translucent trail behind the stern. Not the hero Kelvin texture.
+
+    The trail is one soft polygon, so it has no repeating foam for the wake
+    tile gate to measure. It is not returned as an obstacle box.
+    """
+    e = max(0.0, min(1.0, float(energy)))
+    if e <= 0.0:
+        return
+    L = float(length_px)
+    trail = L * (0.55 + 0.85 * e)
+    half = max(2.5, L * 0.16)
+    ca, sa = math.cos(angle_rad), math.sin(angle_rad)
+    # Bow is +angle; the trail runs astern.
+    stern = (x - ca * L * 0.42, y - sa * L * 0.42)
+    tail = (stern[0] - ca * trail, stern[1] - sa * trail)
+    px, py = -sa, ca
+    poly = [
+        (stern[0] + px * half * 0.35, stern[1] + py * half * 0.35),
+        (stern[0] - px * half * 0.35, stern[1] - py * half * 0.35),
+        (tail[0] - px * half * 1.15, tail[1] - py * half * 1.15),
+        (tail[0] + px * half * 1.15, tail[1] + py * half * 1.15),
+    ]
+    pad = 6.0
+    box = _clip_box(poly, pad, ov.width, ov.height)
+    if box is None:
+        return
+    x0, y0, x1, y1 = box
+    s = 3
+    tile = Image.new("RGBA", ((x1 - x0) * s, (y1 - y0) * s), (0, 0, 0, 0))
+    d = ImageDraw.Draw(tile)
+    pts = [((p[0] - x0) * s, (p[1] - y0) * s) for p in poly]
+    d.polygon(pts, fill=(214, 228, 232, int(78 * e)))
+    tile = tile.filter(ImageFilter.GaussianBlur(radius=1.8 * s))
+    _composite_tile(ov, tile, (x0, y0), s)
 
 
 def paste_ship_with_wake(
@@ -349,6 +738,9 @@ def paste_ship_with_wake(
     w_len = 0
     tile = 0.0
 
+    if not with_wake and energy > 0.08 and length_px >= 28.0:
+        # Below the hero Kelvin wake: a short translucent trail, not a second texture.
+        _paint_soft_wake(ov, x, y, angle_rad, length_px, energy)
     if with_wake and wake_im is not None and energy > 0.04:
         w_len = max(20, int(round(length_px * (0.50 + 1.90 * energy))))
         w_h = max(10, int(round(w_len * (wake_im.height / wake_im.width) * 0.92)))

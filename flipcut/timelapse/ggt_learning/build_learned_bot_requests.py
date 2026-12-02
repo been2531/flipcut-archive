@@ -290,10 +290,13 @@ VESSEL = {
                          "canal/lake corridor inside land keeps the learned marker",
         "min_visible_ship_frames": 1,
         "icon_mode": "water_marker",
-        "water_marker_px": [40.0, 56.0],
-        "water_marker_note": "was 22-34 px: a hull this small read as a dot in a canal close-up, so the "
-                            "marker takes the visibility floor's lower half while still fitting between the "
-                            "banks (40-56 px at a 1080 frame; a 0.3 km canal is under 1 px at these spans)",
+        "water_marker_px": [72.0, 104.0],
+        "water_marker_note": "Editorial symbol band on a photographic plate. 40-56 px read as a speck "
+                            "beside the route; 72-104 px stays at the ocean-liner readable floor (96 px) "
+                            "and under the 15 %FH ceiling, so a canal centreline is a ship rather than a "
+                            "geo hull. Wide shots take the low end, tight shots the high end. A 0.3 km "
+                            "canal is still under 1 px at these spans, so the marker stays a symbol "
+                            "(footprint exempt).",
         "channel_resolved_px": 40.0,
         "max_geo_len_over_channel": 3.0,
         "wake_only_in_icon_mode_off": True,

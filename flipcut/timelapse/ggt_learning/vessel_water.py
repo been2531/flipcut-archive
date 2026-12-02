@@ -55,6 +55,179 @@ def km_per_deg_lon(lat: float) -> float:
     return 111.320 * max(0.05, math.cos(math.radians(lat)))
 
 
+# A vertex this close to land is a strait or canal waypoint. Corner-cutting there
+# would leave the channel, so those vertices stay put. Open water (the middle of
+# a sea) is far wider than this and is free to become a curve.
+_NARROW_WATER_KM = 14.0
+
+
+def _dedupe_pts(pts: list[tuple[float, float]], tol: float = 1e-6) -> list[tuple[float, float]]:
+    if not pts:
+        return []
+    out = [pts[0]]
+    for p in pts[1:]:
+        if math.hypot(p[0] - out[-1][0], p[1] - out[-1][1]) > tol:
+            out.append(p)
+    return out
+
+
+def _narrow_pins(pts: list[tuple[float, float]], dist_km) -> list[bool]:
+    """Endpoints, plus any vertex sitting in a narrow channel."""
+    n = len(pts)
+    pin = [False] * n
+    if n:
+        pin[0] = pin[-1] = True
+    for i in range(1, n - 1):
+        if float(dist_km(pts[i][0], pts[i][1])) < _NARROW_WATER_KM:
+            pin[i] = True
+    return pin
+
+
+def _chaikin_once(pts: list[tuple[float, float]], pin: list[bool]
+                  ) -> tuple[list[tuple[float, float]], list[bool]]:
+    """One Chaikin cut. Pinned vertices (endpoints, strait waypoints) are not moved."""
+    if len(pts) < 3:
+        return list(pts), list(pin)
+    out: list[tuple[float, float]] = [pts[0]]
+    out_pin: list[bool] = [True]
+    for i in range(len(pts) - 1):
+        a, b = pts[i], pts[i + 1]
+        pa, pb = pin[i], pin[i + 1]
+        if pa and pb:
+            out.append(b)
+            out_pin.append(True)
+            continue
+        q = (0.75 * a[0] + 0.25 * b[0], 0.75 * a[1] + 0.25 * b[1])
+        r = (0.25 * a[0] + 0.75 * b[0], 0.25 * a[1] + 0.75 * b[1])
+        if pa:
+            out.append(r)
+            out_pin.append(False)
+        elif pb:
+            out.append(q)
+            out_pin.append(False)
+            out.append(b)
+            out_pin.append(True)
+        else:
+            out.append(q)
+            out_pin.append(False)
+            out.append(r)
+            out_pin.append(False)
+    if out[-1] != pts[-1]:
+        out.append(pts[-1])
+        out_pin.append(True)
+    kept_p, kept_f = [out[0]], [out_pin[0]]
+    for p, f in zip(out[1:], out_pin[1:]):
+        if math.hypot(p[0] - kept_p[-1][0], p[1] - kept_p[-1][1]) <= 1e-7:
+            kept_f[-1] = kept_f[-1] or f
+            continue
+        kept_p.append(p)
+        kept_f.append(f)
+    kept_f[0] = kept_f[-1] = True
+    return kept_p, kept_f
+
+
+def _retract_to_water(p: tuple[float, float], fallback: tuple[float, float], is_allowed
+                      ) -> tuple[float, float]:
+    """Slide ``p`` back toward a known-water point until it is on allowed water."""
+    if is_allowed(p[0], p[1]):
+        return p
+    if not is_allowed(fallback[0], fallback[1]):
+        return fallback
+    lo, hi = fallback, p
+    for _ in range(14):
+        mid = ((lo[0] + hi[0]) * 0.5, (lo[1] + hi[1]) * 0.5)
+        if is_allowed(mid[0], mid[1]):
+            lo = mid
+        else:
+            hi = mid
+    return lo
+
+
+def smooth_route_geometry(pts, is_allowed, dist_km, steps: int = 4, max_pts: int = 2400,
+                          chaikin_iters: int = 3) -> list[tuple[float, float]]:
+    """Turn an 8-connected water polyline into a curve that stays on water.
+
+    Chaikin subdivision cuts the grid staircase in open water. Vertices in a
+    narrow channel, and both endpoints, are pinned so the curve cannot chord
+    across a strait. Any sample that still leaves allowed water is slid back
+    toward the previous on-water point. The result is what the renderer draws,
+    so G-ROUTE-WATER measures this list and not the raw staircase.
+    """
+    import render_event_test as R
+    base = _dedupe_pts([(float(a), float(b)) for a, b in pts])
+    if len(base) < 3:
+        return base
+    pin = _narrow_pins(base, dist_km)
+    cur, flags = base, pin
+    for _ in range(max(0, int(chaikin_iters))):
+        cur, flags = _chaikin_once(cur, flags)
+        fixed = [cur[0]]
+        for p in cur[1:]:
+            fixed.append(_retract_to_water(p, fixed[-1], is_allowed))
+        fixed[0], fixed[-1] = base[0], base[-1]
+        cur = _dedupe_pts(fixed)
+        flags = _narrow_pins(cur, dist_km)
+    dense = R.smooth_catmull_rom(cur, max(2, int(steps)))
+    out = [base[0]]
+    for p in dense[1:]:
+        out.append(_retract_to_water(p, out[-1], is_allowed))
+    out[0], out[-1] = base[0], base[-1]
+    out = _densify_wet(_dedupe_pts(out), is_allowed, step_deg=0.012)
+    return _thin_wet(out, is_allowed, max_pts)
+
+
+def _segment_wet(a, b, is_allowed, step_deg: float) -> bool:
+    dist = math.hypot(b[0] - a[0], b[1] - a[1])
+    n = max(1, int(math.ceil(dist / step_deg)))
+    for i in range(1, n):
+        u = i / n
+        if not is_allowed(a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u):
+            return False
+    return True
+
+
+def _densify_wet(pts, is_allowed, step_deg: float = 0.012) -> list[tuple[float, float]]:
+    """Subdivide until every short segment is on allowed water.
+
+    A curve vertex can sit on water while the chord between two of them crosses
+    a headland. Samples that leave the water slide back toward the last wet
+    point, so the drawn line follows the channel instead of cutting the corner.
+    """
+    if len(pts) < 2:
+        return list(pts)
+    out = [pts[0]]
+    for b in pts[1:]:
+        a = out[-1]
+        dist = math.hypot(b[0] - a[0], b[1] - a[1])
+        n = max(1, int(math.ceil(dist / max(1e-6, step_deg))))
+        prev = a
+        for i in range(1, n + 1):
+            u = i / n
+            p = (a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u)
+            q = _retract_to_water(p, prev, is_allowed)
+            out.append(q)
+            prev = q
+    out[0], out[-1] = pts[0], pts[-1]
+    return _dedupe_pts(out)
+
+
+def _thin_wet(pts, is_allowed, max_pts: int) -> list[tuple[float, float]]:
+    if max_pts < 3 or len(pts) <= max_pts:
+        return pts
+    k = max(1, len(pts) // max_pts)
+    out = [pts[0]]
+    i = 0
+    while i < len(pts) - 1:
+        j = min(len(pts) - 1, i + k)
+        while j > i + 1 and not _segment_wet(out[-1], pts[j], is_allowed, 0.012):
+            j = i + max(1, (j - i) // 2)
+        out.append(pts[j])
+        i = j
+    if out[-1] != pts[-1]:
+        out.append(pts[-1])
+    return out
+
+
 class WaterGrid:
     """Land raster + waterway-class raster over one bbox."""
 
@@ -370,32 +543,29 @@ class WaterGrid:
         return out
 
     def route_dense(self, poly, klass: str = "ocean_liner", steps: int = 4, max_pts: int = 2400):
-        """Smooth the snapped polyline, re-snap every sample, and cap the vertex count.
+        """Smooth the snapped polyline and cap the vertex count.
 
-        The renderer draws from this list, so the line is smooth *and* every drawn
-        vertex is on allowed water (G-ROUTE-WATER measures this exact list).
+        The renderer draws from this list. Open-water stairs become a Chaikin /
+        Catmull-Rom curve; strait waypoints stay pinned; every returned vertex is
+        on allowed water (G-ROUTE-WATER measures this exact list). Snapping each
+        sample to a raster cell centre is what put the staircase back, so a sample
+        that leaves the water is slid back along the curve instead.
         """
-        import render_event_test as R
         if len(poly) < 3:
             return [(float(a), float(b)) for a, b in poly]
-        dense = R.smooth_catmull_rom([(float(a), float(b)) for a, b in poly], steps)
-        # Two extra smoothing passes remove the 8-connected grid staircase; every pass is
-        # re-snapped so the line never leaves the water.
-        for _ in range(2):
-            sm = [dense[0]]
-            for i in range(1, len(dense) - 1):
-                a, b, c = dense[i - 1], dense[i], dense[i + 1]
-                sm.append(((a[0] + 2 * b[0] + c[0]) / 4.0, (a[1] + 2 * b[1] + c[1]) / 4.0))
-            sm.append(dense[-1])
-            dense = sm
-        out = []
-        for x, y in dense:
-            nx, ny, _ = self.snap_point(x, y, klass)
-            out.append((float(nx), float(ny)))
-        if len(out) > max_pts:
-            k = max(1, len(out) // max_pts)
-            out = out[::k] + [out[-1]]
-        return out
+
+        def allowed(lon: float, lat: float) -> bool:
+            return self.is_allowed(lon, lat, klass)
+
+        def dist(lon: float, lat: float) -> float:
+            iy, ix = self.cell(lon, lat)
+            if iy is None:
+                return 999.0
+            if self.land[iy, ix]:
+                return 0.0
+            return float(self.dist_to_land_km[iy, ix])
+
+        return smooth_route_geometry(poly, allowed, dist, steps=steps, max_pts=max_pts)
 
     def land_km_path(self, pts, klass: str = "ocean_liner", sample_km: float | None = None) -> dict:
         step = float(sample_km or self.table["route_snap"]["sample_km"])
@@ -630,7 +800,13 @@ class VesselPlacement:
         marker_lo, marker_hi = float(icon["water_marker_px"][0]), float(icon["water_marker_px"][1])
 
         def marker() -> tuple[str, float]:
-            return "water_marker", min(marker_hi, max(marker_lo, design_px, channel_px))
+            # Editorial clamp inside the learned band. A tight shot takes the
+            # high end (the symbol has to read on the canal); a wide shot takes
+            # the low end so the same hull does not grow with the map. Both
+            # ends are water_marker_px, which G-ASSET-CHANNEL reads back.
+            span_t = max(0.0, min(1.0, (float(span) - 8.0) / 32.0))
+            editorial = marker_hi - (marker_hi - marker_lo) * span_t
+            return "water_marker", float(min(marker_hi, max(marker_lo, editorial)))
 
         if corridor and geo > float(icon["channel_resolved_px"]):
             # The waterway here is narrower than the hull: any drawn hull covers the banks.
