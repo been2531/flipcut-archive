@@ -460,7 +460,6 @@ class _Track:
     last_alpha: float = 0.0
     block_until: float = 0.0
     suppressed: bool = False       # the last visible run ended on an asset overlap (not an op end)
-    suppressed_read: bool = False  # ... and it had already been on screen for its full read time
     last_req: dict | None = None   # the last real request, so a held record keeps its style
     last_leader: dict | None = None  # leader hairline geometry at the last drawn frame
 
@@ -658,7 +657,6 @@ class LabelSmoother:
                     tr.drawn = False
                     tr.rel_t0 = None
                     tr.suppressed = True
-                    tr.suppressed_read = False
                     tr.block_until = max(float(getattr(tr, "block_until", 0.0)),
                                          tt + self.flicker_gap)
                     return None
@@ -677,7 +675,6 @@ class LabelSmoother:
         # otherwise keep it off screen for the rest of the beat).
         if was_drawn:
             tr.suppressed = True
-            tr.suppressed_read = age >= self.min_dwell - 1e-9
         tr.block_until = max(float(getattr(tr, "block_until", 0.0)), tt + self.flicker_gap)
         return None
 
@@ -823,13 +820,6 @@ class LabelSmoother:
                 # A run cut by an asset overlap may only come back if its own minimum read time
                 # still fits before the beat ends; otherwise the return is the 0.2 s tail the
                 # dwell gate counts as a flash. Stay hidden and let the label end with its beat.
-                continue
-            if (getattr(tr, "suppressed_read", False) and beat_end is not None
-                    and abs(float(getattr(tr, "beat_end", -1.0)) - float(beat_end)) < 1e-6):
-                # This beat already gave the word its full read and then something crossed it:
-                # coming back now is a second entrance in one beat (NOV 2023 vanished for
-                # 0.8 s behind a missile trail and reappeared as if newly staged). The run
-                # ended on a clean exit; the next beat may stage the label again.
                 continue
             # The caller may refine the preferred offset frame to frame (an ident tag sits above
             # the sprite's top edge, which grows with the ident zoom). Keep the track in step so
@@ -1046,7 +1036,6 @@ class LabelSmoother:
             tr.last_req = req
             tr.last_leader = leader
             tr.suppressed = False
-            tr.suppressed_read = False
             if beat_end is not None:
                 tr.beat_end = float(beat_end)
             out.append(self._record(tr, rid, req, spec, ax, ay, x, y, alpha, occ, held=False,
@@ -1140,9 +1129,6 @@ class LabelSmoother:
                 track.rel_t0 = None
                 track.vis_last = t
                 track.suppressed = True
-                # Remember whether this run had already been readable: a word that was read and
-                # then crossed by a sprite ends on a clean exit, not on a second entrance.
-                track.suppressed_read = (t - float(track.vis_t0)) >= self.min_dwell - 1e-9
                 track.block_until = max(float(getattr(track, "block_until", 0.0)),
                                         t + self.flicker_gap)
         for rec in recs:
