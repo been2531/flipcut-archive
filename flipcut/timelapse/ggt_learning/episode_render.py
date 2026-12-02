@@ -1162,6 +1162,9 @@ class EpisodeRenderer:
             if handler is None:
                 raise SpecError(f"beat {bid}: unknown op '{op['op']}'")
             ctx = handler(self, ctx, op) or ctx
+            log = getattr(self, "visual_log", None)
+            if log is not None:
+                log.note_op(ctx, op, source="spec")
         _narr_draw(self, ctx)
         measure_layer = ctx.get("measure")
 
@@ -3022,24 +3025,22 @@ def narr_marker(self, ctx, op):
     return ctx
 
 
-def narr_anchor(self, ctx, op):
-    """A compact accent plate born inside a sentence the pixel gate would otherwise miss.
+def narr_pin(self, ctx, op):
+    """A named place pin for a sentence that otherwise draws nothing.
 
-    The plate is the anchor ``visual_event_log.enrich`` adds when a beat has no
-    comparison bars (the one narration primitive that already clears the area floor).
-    It is not an occlusion box: typography stays where the smoother put it.
+    The mark is the spec's own red teardrop plus the place name (``op_pin``). A pin
+    with no name is not drawn.
     """
+    label = op.get("label") if isinstance(op.get("label"), dict) else None
+    if not str((label or {}).get("text") or "").strip():
+        return ctx
     if not _narr_alive(ctx, self.tokens):
         return ctx
-    if not op.get("at"):
-        return ctx
-    x, y = ctx["scr"](op["at"])
-    VEL.paint_anchor(ctx["d"], x, y, float(ctx["t"]), op, accent_rgba(self.tokens), W, H)
-    return ctx
+    return op_pin(self, ctx, op)
 
 
 NARR_OPS = {"number": narr_number, "compare": narr_compare, "duration": narr_duration,
-            "sticker": narr_sticker, "marker": narr_marker, "anchor": narr_anchor}
+            "sticker": narr_sticker, "marker": narr_marker, "pin": narr_pin}
 
 
 def _narr_draw(self, ctx) -> None:
@@ -3052,7 +3053,7 @@ def _narr_draw(self, ctx) -> None:
             fn(self, ctx, op)
         log = getattr(self, "visual_log", None)
         if log is not None:
-            log.note_op(ctx, op, W, H)
+            log.note_op(ctx, op, source="narration")
 
 
 OPS = {"dot": op_dot, "ring": op_ring, "label": op_label, "number": op_number, "measure": op_measure,

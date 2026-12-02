@@ -2,8 +2,8 @@
 
 The camera hold cap and the narration-coverage band are the gates as they stand.
 These tests show a plan that violates the hold cap is repaired by a framing breath,
-and a sentence with no detector-visible mark gets an anchor the pixel gate can see.
-No episode name is special-cased.
+and a sentence with no cue gets a named place pin or stays uncovered. No blank plate
+is drawn to satisfy the pixel detector. No episode name is special-cased.
 """
 from __future__ import annotations
 
@@ -11,10 +11,8 @@ import json
 import sys
 from pathlib import Path
 
-import cv2
 import numpy as np
 import pytest
-from PIL import Image, ImageDraw
 
 HERE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HERE))
@@ -266,126 +264,104 @@ def test_episodes_the_gate_already_accepted_are_not_repaced():
 
 # ---------------------------------------------------------------- P0-B visual event log
 
-def _narr_doc():
+def _spec_with(*beats, points=None):
     return {
-        "segments": [
-            {"beat": "a", "t0": 0.0, "t1": 4.0, "ops": [
-                {"op": "compare", "t0": 1.0, "base": 1, "new": 3}]},
-            {"beat": "b", "t0": 4.0, "t1": 8.0, "ops": [
-                {"op": "number", "t0": 4.5, "text": "12%"}]},
-        ],
-        "by_beat": {},
-        "counts": {},
+        "region": {"bbox": [0.0, 0.0, 10.0, 10.0]},
+        "geo": {"points": points or {}},
+        "beats": list(beats),
     }
 
 
-def test_only_a_compact_growing_primitive_registers():
-    assert VEL.op_registers({"op": "compare"}) is True
-    assert VEL.op_registers({"op": "anchor"}) is True
-    for kind in ("number", "label", "route", "ring", "dot", "measure", "sticker", "marker", "wash"):
-        assert VEL.op_registers({"op": kind}) is False
+def _seg(beat, text, ops=None, t0=0.0, t1=4.0):
+    return {"beat": beat, "t0": t0, "t1": t1, "text": text, "ops": list(ops or [])}
 
 
-def test_enrich_adds_one_anchor_only_where_nothing_registers():
-    spec = {"region": {"bbox": [0.0, 0.0, 10.0, 10.0]}, "beats": []}
-    scene = {"beats": [
-        {"beat_id": "a", "focus_bbox": [1, 1, 3, 3]},
-        {"beat_id": "b", "focus_bbox": [4, 4, 6, 6]},
-    ]}
-    doc = _narr_doc()
-    # by_beat shares the segment op lists, the way narr_visual.plan builds them
+def test_no_blank_plate_is_drawn_for_the_pixel_gate():
+    src = (HERE / "visual_event_log.py").read_text()
+    render = (HERE / "episode_render.py").read_text()
+    for banned in ("paint_anchor", "narr_anchor", "rounded_rectangle", "plate_side", "MIN_AREA"):
+        assert banned not in src
+    assert "def narr_anchor" not in render
+    assert "paint_anchor" not in render
+    assert VEL.is_editorial({"op": "anchor"}) is False
+    assert VEL.is_editorial({"op": "pin", "added_by": "editorial"}) is False
+
+
+def test_enrich_does_not_add_a_mark_when_the_beat_already_has_one():
+    spec = _spec_with(
+        {"id": "a", "narration": "Ships wait off Aden.", "ops": [{"op": "number", "text": "12%"}]},
+        {"id": "b", "narration": "The gap at Aden.", "ops": [{"op": "ring", "at": "ADEN"}]},
+        points={"ADEN": [45.0, 12.8]},
+    )
+    doc = {"segments": [
+        _seg("a", spec["beats"][0]["narration"], [{"op": "number", "text": "12%"}]),
+        _seg("b", spec["beats"][1]["narration"]),
+    ], "by_beat": {}, "counts": {}}
     doc["by_beat"] = {s["beat"]: s["ops"] for s in doc["segments"]}
-    VEL.enrich(doc, spec, scene)
-    VEL.enrich(doc, spec, scene)
-    by = {s["beat"]: s for s in doc["segments"]}
-    assert by["a"]["detector_bound"] == "selector"
-    assert all(o["op"] != "anchor" for o in by["a"]["ops"])
-    assert by["b"]["detector_bound"] == "anchor"
-    anchors = [o for o in by["b"]["ops"] if o["op"] == "anchor"]
-    assert len(anchors) == 1
-    assert anchors[0]["t0"] > by["b"]["t0"]
-    assert doc["counts"]["anchors"] == 1
-    assert doc["counts"]["detector_bound"] == 2
+    VEL.enrich(doc, spec, {})
+    assert all(o.get("added_by") != "editorial" for s in doc["segments"] for o in s["ops"])
+    assert {s["editorial"] for s in doc["segments"]} == {"existing"}
 
 
-def test_log_records_one_birth_and_binds_only_the_window_that_contains_it():
+def test_enrich_leaves_an_unnamed_sentence_uncovered():
+    spec = _spec_with(
+        {"id": "a", "narration": "The water stays calm for days.", "ops": []},
+        points={"ADEN": [45.0, 12.8]},
+    )
+    doc = {"segments": [_seg("a", spec["beats"][0]["narration"])], "by_beat": {}, "counts": {}}
+    VEL.enrich(doc, spec, {})
+    assert doc["segments"][0]["ops"] == []
+    assert doc["segments"][0]["editorial"] == "uncovered"
+    assert doc["counts"]["uncovered"] == 1
+    assert doc["counts"]["editorial_pins"] == 0
+
+
+def test_enrich_pins_the_place_the_sentence_names_and_does_not_stack():
+    spec = _spec_with(
+        {"id": "a", "narration": "Ships wait off Aden before turning east.", "ops": []},
+        points={"ADEN": [45.0, 12.8], "EAST": [50.0, 14.0]},
+    )
+    doc = {"segments": [_seg("a", spec["beats"][0]["narration"])], "by_beat": {}, "counts": {}}
+    VEL.enrich(doc, spec, {})
+    VEL.enrich(doc, spec, {})
+    pins = [o for o in doc["segments"][0]["ops"] if o["op"] == "pin"]
+    assert len(pins) == 1
+    assert pins[0]["label"]["text"] == "ADEN"
+    assert pins[0]["at"] == [45.0, 12.8]
+    assert pins[0]["t0"] > doc["segments"][0]["t0"]
+    assert doc["segments"][0]["editorial"] == "pin"
+    assert doc["counts"]["editorial_pins"] == 1
+
+
+def test_log_records_a_named_pin_and_leaves_the_other_window_uncovered():
     log = VEL.VisualEventLog()
-    ctx = {"bid": "b", "t": 4.4, "scr": lambda p: (540.0, 700.0)}
-    op = {"op": "anchor", "t0": 4.2, "ramp_s": 0.45, "index": 1, "at": [1.0, 2.0]}
-    for t in (4.4, 4.6, 4.8, 5.2):
+    ctx = {"bid": "b", "t": 4.4}
+    pin = {"op": "pin", "t0": 4.2, "at": [45.0, 12.8], "label": {"text": "ADEN"},
+           "added_by": "editorial"}
+    blank = {"op": "pin", "t0": 0.2, "added_by": "editorial"}
+    for t in (4.4, 4.6, 5.0):
         ctx["t"] = t
-        log.note_op(ctx, op, 1080, 1920)
-    births = [e for e in log.events if e["phase"] == "birth"]
-    assert len(births) == 1 and births[0]["qualifies"] is True
+        log.note_op(ctx, pin)
+    log.note_op({"bid": "a", "t": 1.0}, blank)
+    assert [e["text"] for e in log.events if e["editorial"]] == ["ADEN"]
     doc = log.report([
         {"beat": "a", "t0": 0.0, "t1": 4.0},
         {"beat": "b", "t0": 4.0, "t1": 8.0},
     ])
     assert doc["binding"][0]["covered"] is False
     assert doc["binding"][1]["covered"] is True
-    assert doc["coverage"] == 0.5
+    assert doc["binding"][1]["events"][0]["text"] == "ADEN"
+    assert doc["pixel_gate"].startswith("not assumed")
 
 
-def test_consecutive_anchors_are_farther_apart_than_the_tracker_match():
-    gap = VEL.stagger_px(1080, QN.W)
-    assert gap / (1080 / QN.W) > QN.MATCH_PX
-    a = VEL.anchor_rect(540, 800, 1.0, 0.2, 0.45, 0, 1080, 1920)
-    b = VEL.anchor_rect(540, 800, 1.0, 0.2, 0.45, 1, 1080, 1920)
-    assert a is not None and b is not None
-    ac = ((a[0] + a[2]) / 2, (a[1] + a[3]) / 2)
-    bc = ((b[0] + b[2]) / 2, (b[1] + b[3]) / 2)
-    dist_at_detector = (np.hypot(ac[0] - bc[0], ac[1] - bc[1])) * (QN.W / 1080)
-    assert dist_at_detector > QN.MATCH_PX
-
-
-def test_anchor_plate_clears_the_area_floor_at_the_detector_scale():
-    side = VEL.plate_side(1080, QN.W) * (QN.W / 1080)
-    # A 3x3 open eats about two pixels. What remains is still a component.
-    assert (side - 2) ** 2 > QN.MIN_AREA
-    rect = VEL.anchor_rect(540, 800, 1.0, 0.0, 0.45, 0, 1080, 1920)
-    w, h = rect[2] - rect[0], rect[3] - rect[1]
-    assert max(w, h) / max(1.0, min(w, h)) <= 6.0
-    assert rect[1] > 0.14 * 1920
-    assert rect[3] < QN.BODY_FRAC * 1920
-
-
-def _paint_episode(n_beats=4, beat_s=1.25, draw=True):
-    fw, fh = 1080, 1920
-    n = int(round(n_beats * beat_s * QN.FPS))
-    frames = []
-    for i in range(n):
-        t = i / QN.FPS
-        img = Image.new("RGB", (fw, fh), (32, 48, 64))
-        if draw:
-            bi = min(n_beats - 1, int(t / beat_s))
-            t0, t1 = bi * beat_s, (bi + 1) * beat_s
-            if t0 + 0.12 <= t <= t1 - 0.22:
-                VEL.paint_anchor(ImageDraw.Draw(img), fw / 2, fh * 0.42, t,
-                                 {"t0": t0 + 0.12, "ramp_s": 0.45, "index": bi},
-                                 (255, 201, 60, 255), fw, fh)
-        bgr = cv2.cvtColor(np.asarray(img), cv2.COLOR_RGB2BGR)
-        frames.append(cv2.resize(bgr, (QN.W, QN.H), interpolation=cv2.INTER_AREA))
-    segs = [{"beat": f"s{k}", "t0": k * beat_s, "t1": (k + 1) * beat_s} for k in range(n_beats)]
-    tracks = QN.track(QN.frame_events(np.stack(frames)))
-    return QN.coverage(segs, tracks)
-
-
-def test_pixel_gate_covers_every_sentence_that_got_an_anchor():
-    blank = _paint_episode(draw=False)
-    assert blank["covered"] == 0
-    cov = _paint_episode(draw=True)
-    assert cov["n"] == 4
-    assert cov["coverage"] == 1.0
-    assert all(row["covered"] for row in cov["segments"])
-
-
-def test_shipped_episodes_bind_every_narration_window():
+def test_shipped_episodes_get_no_blank_plates():
     for name in EPISODES:
         spec, _scene, narr, _plan = _full_plan(name)
-        assert narr["counts"]["detector_bound"] == len(spec["beats"])
-        assert all(seg.get("detector_bound") for seg in narr["segments"])
         for seg in narr["segments"]:
-            if seg["detector_bound"] == "anchor":
-                assert any(o["op"] == "anchor" for o in seg["ops"])
-            else:
-                assert any(VEL.op_registers(o) and o["op"] != "anchor" for o in seg["ops"])
+            for op in seg["ops"]:
+                assert op.get("op") != "anchor"
+                if op.get("added_by") == "editorial":
+                    assert op["op"] == "pin"
+                    assert str(op["label"]["text"]).strip()
+            if seg.get("editorial") == "uncovered":
+                assert not any(op.get("added_by") == "editorial" for op in seg["ops"])
