@@ -172,23 +172,9 @@ def build_beats(sc: dict, infos: list[dict], gap: float = 0.32) -> tuple[list[di
 
 
 def caption_chunks(words: list[dict], font, max_w: float = 848.0, max_words: int = 4) -> list[list[dict]]:
-    """Width-aware caption chunks: <=4 words AND <=848px (rules.yaml subtitle_max_width_px).
-
-    draw_ggt_captions groups by 4 words only, so a beat whose words are long prints a single
-    930px line - over the measured GGT caption width (motion_strip_qc FAIL >=848px).
-    """
-    d = ImageDraw.Draw(Image.new("L", (8, 8)))
-    chunks, cur, cur_w = [], [], 0.0
-    for w in words:
-        ww = float(d.textlength(w["text"], font=font))
-        if cur and (len(cur) >= max_words or cur_w + 14.0 + ww > max_w):
-            chunks.append(cur)
-            cur, cur_w = [], 0.0
-        cur.append(w)
-        cur_w += ww + (14.0 if len(cur) > 1 else 0.0)
-    if cur:
-        chunks.append(cur)
-    return chunks
+    """Width-aware caption chunks. Proper names stay on one line (episode_kit)."""
+    import episode_kit as K
+    return K.caption_chunks(words, font, max_w, max_words, space=14.0)
 
 
 def active_words(spec: dict, t: float, font=None) -> list[dict]:

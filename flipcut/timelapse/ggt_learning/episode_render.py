@@ -1643,7 +1643,6 @@ class EpisodeRenderer:
         G-ROUTE-CONTINUITY can tell an intended break (progressive draw, frame clip) from an
         unexplained one without guessing from pixels.
         """
-        d = ctx["d"]
         for st in ctx.get("route_strokes") or []:
             pts = [tuple(float(v) for v in p) for p in (st["pts"] or [])]
             if len(pts) < 2:
@@ -1654,16 +1653,15 @@ class EpisodeRenderer:
                               col=tuple(st["col"][:3]), alpha=float(st["col"][3]) / 255.0 * float(st["fade"]),
                               dashed=st["dashed"], arrow=st["arrow"],
                               head_px=float(st.get("arrow_size") or 9.0))
-            elif st["dashed"]:
-                on, off = st["dash"]
-                K.dashed(d, pts, on=on, off=off, fill=st["outline_col"], width=st["outline"])
-                K.dashed(d, pts, on=on, off=off, fill=st["col"], width=st["width"])
             else:
-                d.line(pts, fill=st["outline_col"], width=st["outline"], joint="curve")
-                d.line(pts, fill=st["col"], width=st["width"], joint="curve")
-            if st["arrow"]:
-                K.draw_arrowhead(d, pts, st["col"], st["arrow_outline"] or (10, 14, 18, 225),
-                                 size=st["arrow_size"])
+                # Supersampled stroke. The halo width and the core width are the
+                # measured path_line outline and width; the geometry is the
+                # water-constrained curve from route_dense.
+                K.paint_aa_route(ctx["ov"], pts, core=tuple(st["col"]), halo=tuple(st["outline_col"]),
+                                 core_w=float(st["width"]), halo_w=float(st["outline"]),
+                                 dashed=bool(st["dashed"]), dash=tuple(st["dash"]),
+                                 arrow=bool(st["arrow"] and not st.get("thin")),
+                                 arrow_size=float(st.get("arrow_size") or 14.0))
             self.route_strokes.append({"t": round(float(ctx["t"]), 4), "bi": ctx["bi"],
                                        "pts": [[round(p[0], 2), round(p[1], 2)] for p in pts],
                                        "painted": [[[round(p[0], 2), round(p[1], 2)] for p in pts]],
@@ -2292,15 +2290,14 @@ def _draw_ship(self, ctx, asset_id: str, rt: dict, n: int, route_name: str = "",
         self.stage.motion_traces.append(fr.motion_trace(t, asset_id, px_per_idx=_arc_since_last(fr.s)))
         return ctx
     if vrec["mode"] == "water_marker":
-        # Learned alternative: a small water-borne marker where the channel is sub-pixel.
+        # Canal symbol: the learned px band, a contact shadow (paste_hull) and a
+        # short translucent wake. Not a flat ellipse on the sprite.
         K.paste_ship_with_wake(ctx["asset_ov"], fr.xy[0], fr.xy[1], fr.angle, vrec["px"],
                                self.stage.sprites[src.get("sprite", "container")], None, with_wake=False,
-                               sid=asset_id, inst_speed_px_s=0.0, tracker=self.stage.wake_tracker,
+                               sid=asset_id, inst_speed_px_s=fr.cap, tracker=self.stage.wake_tracker,
                                t_s=t, samples=self.stage.wake_samples, separate=self.asset.separate())
-        r = vrec["px"] * 0.55
-        ctx["asset_d"].ellipse((fr.xy[0] - r, fr.xy[1] - r, fr.xy[0] + r, fr.xy[1] + r),
-                         outline=(210, 226, 232, 120), width=1)
-        ctx["box_around"](fr.xy[0], fr.xy[1], r + 4, r + 4)
+        half = float(vrec["px"]) * 0.5
+        ctx["box_around"](fr.xy[0], fr.xy[1], half, half * 0.42)
     else:
         # The Kelvin wake is a hero-scale device: at ident zoom it grows into a pale disc
         # that reads as a second landmass, so it stays off outside a realistic hull size.
@@ -3095,49 +3092,59 @@ def narr_marker(self, ctx, op):
     y += float(offs[1])
     gold = accent_rgba(self.tokens)
     red = (228, 68, 52, 235)
-    d = ctx["d"]
+    ov = ctx["ov"]
     if kind == "rise":
-        # a short rising vector with a head, drawn upward from the subject
         ex, ey = x, y - (s + 30) * u
-        d.line((x, y, ex, ey), fill=red, width=9)
-        d.polygon([(ex, ey - 16), (ex - 14, ey + 6), (ex + 14, ey + 6)], fill=red)
+        K.draw_vector_arrow(ov, (x, y), (ex, ey), fill=red, width=5.0, head=max(12.0, s * 0.28))
     elif kind == "exit":
-        # a vessel icon heading out of the region, with the vector it takes
         ship = next((aid for aid in self.stage.bank.assets
                      if aid.startswith("unit_") and "ship" in aid and "container" in aid), None)
         ex, ey = x + (s + 40) * u, y
-        d.line((x, y, ex, ey), fill=gold, width=8)
-        d.polygon([(ex + 14, ey), (ex - 8, ey - 12), (ex - 8, ey + 12)], fill=gold)
+        K.draw_vector_arrow(ov, (x, y), (ex, ey), fill=gold, width=4.5, head=max(12.0, s * 0.26))
         if ship:
             # Painted on the asset layer only: typography stays above it (R-Z-1), and an
             # occlusion box here dropped the place name it sits next to (G-LBL-DWELL).
             self.stage.bank.paste(ctx["asset_ov"], ship, x, y - 10.0, canvas_px=s * 2.6,
                                   alpha=min(1.0, u))
     elif kind in ("seize", "strike"):
-        r = (s * 0.55) * u
-        d.ellipse((x - r, y - r, x + r, y + r), outline=red, width=5)
-        d.line((x - r * 1.35, y, x - r * 0.7, y), fill=red, width=4)
-        d.line((x + r * 0.7, y, x + r * 1.35, y), fill=red, width=4)
-        d.line((x, y - r * 1.35, x, y - r * 0.7), fill=red, width=4)
-        d.line((x, y + r * 0.7, x, y + r * 1.35), fill=red, width=4)
+        K.draw_reticle(ov, x, y, (s * 0.55) * u, fill=red, width=3.0, ticks=True)
     else:  # focus
-        r = 12 + 7 * math.sin(float(ctx["t"]) * 7.0)
-        d.ellipse((x - r, y - r, x + r, y + r), outline=gold, width=4)
+        K.draw_map_target(ov, x, y, t=float(ctx["t"]), radius=14.0 + 4.0 * u, alpha=min(1.0, 0.55 + 0.45 * u),
+                          color=gold[:3])
     return ctx
 
 
 def narr_pin(self, ctx, op):
-    """A named place pin for a sentence that otherwise draws nothing.
+    """A named place as an editorial target, plus the place name.
 
-    The mark is the spec's own red teardrop plus the place name (``op_pin``). A pin
-    with no name is not drawn.
+    Concentric pulse ring and a high-contrast centre dot, supersampled, with a
+    soft dark halo. A pin with no name is not drawn. Spec route pins still use
+    ``op_pin``; this is only the narration mark.
     """
     label = op.get("label") if isinstance(op.get("label"), dict) else None
     if not str((label or {}).get("text") or "").strip():
         return ctx
     if not _narr_alive(ctx, self.tokens):
         return ctx
-    return op_pin(self, ctx, op)
+    if op.get("until") is not None and ctx["t_local"] >= float(op["until"]):
+        return ctx
+    a = _level_alpha(ctx, op)
+    if a <= 0:
+        return ctx
+    x, y = ctx["scr"](_point(self.spec, op["at"]))
+    if not MOD.on_screen(x, y, margin=30):
+        return ctx
+    K.draw_map_target(ctx["ov"], x, y, t=float(ctx["t"]), radius=20.0, alpha=a,
+                      color=accent_rgba(self.tokens)[:3])
+    ctx["box_around"](x, y, 22, 22)
+    lb = label
+    if lb.get("until") is None or ctx["t_local"] < float(lb["until"]):
+        kind = self.text.label_kind(lb["text"], lb.get("type"))
+        _queue_label(self, ctx, self.text.case(kind, lb["text"]), x, y,
+                     dx=lb.get("dx", 0), dy=lb.get("dy", -46), rid=f"geo:{lb['text']}",
+                     kind=kind, font=self.text.font(kind), tilt=self.text.tilt(kind),
+                     style_px=(self.text.style(kind).get("px") or {}).get("p50"))
+    return ctx
 
 
 NARR_OPS = {"number": narr_number, "compare": narr_compare, "duration": narr_duration,
