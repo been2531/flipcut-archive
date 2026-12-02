@@ -6,7 +6,7 @@
    "t": 34.2,
    "prev_t": 34.0,
    "seat_prev": [
-    -24.0,
+    -36.0,
     0.0
    ],
    "seat_cur": [
@@ -18,14 +18,14 @@
     0.0
    ],
    "trigger": "band",
-   "detail": "hold lost: band · band needed (-91,+0)px > budget 60px · dodge 60.0px",
+   "detail": "hold lost: band · band needed (-81,+0)px > budget 60px · dodge 60.0px",
    "clamp": [
-    -55.0,
+    -57.0,
     0.0
    ],
    "occ": 0.0,
    "edge": 0.0,
-   "moved_px": 36.0
+   "moved_px": 24.0
   },
   {
    "id": "geo:GATUN",
@@ -44,12 +44,12 @@
     50.0
    ],
    "trigger": "cover",
-   "detail": "hold lost: cover · held-seat occ 37.1% · dodge 36.0px · hit asset 1.0%",
+   "detail": "hold lost: cover · held-seat occ 37.4% · dodge 36.0px · hit asset 1.0%",
    "clamp": [
     0.0,
     0.0
    ],
-   "occ": 0.01,
+   "occ": 0.0101,
    "edge": 0.0,
    "moved_px": 36.0
   },
@@ -70,12 +70,12 @@
     50.0
    ],
    "trigger": "cover",
-   "detail": "hold lost: cover · held-seat occ 34.1% · dodge 50.9px · hit asset 1.5%",
+   "detail": "hold lost: cover · held-seat occ 34.3% · dodge 50.9px · hit asset 1.4%",
    "clamp": [
     0.0,
     0.0
    ],
-   "occ": 0.0146,
+   "occ": 0.0144,
    "edge": 0.0,
    "moved_px": 36.0
   },
@@ -96,7 +96,7 @@
     50.0
    ],
    "trigger": "cover",
-   "detail": "hold lost: cover · held-seat occ 33.1% · dodge 42.0px",
+   "detail": "hold lost: cover · held-seat occ 33.3% · dodge 42.0px",
    "clamp": [
     0.0,
     0.0
@@ -200,7 +200,7 @@
     50.0
    ],
    "trigger": "cover",
-   "detail": "hold lost: cover · held-seat occ 7.0% · dodge 60.0px · line 5.8%",
+   "detail": "hold lost: cover · held-seat occ 7.1% · dodge 60.0px · line 5.9%",
    "clamp": [
     0.0,
     0.0
@@ -226,7 +226,7 @@
     50.0
    ],
    "trigger": "cover",
-   "detail": "hold lost: cover · held-seat occ 13.8% · dodge 60.0px",
+   "detail": "hold lost: cover · held-seat occ 13.9% · dodge 60.0px",
    "clamp": [
     0.0,
     0.0
@@ -408,7 +408,7 @@
    ],
    "still_converging": true,
    "trigger": "cover",
-   "detail": "hold lost: cover · held-seat occ 29.1% · dodge 42.0px"
+   "detail": "hold lost: cover · held-seat occ 29.3% · dodge 42.0px"
   },
   {
    "id": "geo:GATUN",
@@ -425,7 +425,7 @@
    ],
    "still_converging": true,
    "trigger": "cover",
-   "detail": "hold lost: cover · held-seat occ 26.1% · dodge 42.0px"
+   "detail": "hold lost: cover · held-seat occ 26.3% · dodge 42.0px"
   },
   {
    "id": "geo:GATUN",
@@ -442,7 +442,7 @@
    ],
    "still_converging": true,
    "trigger": "cover",
-   "detail": "hold lost: cover · held-seat occ 22.1% · dodge 42.0px"
+   "detail": "hold lost: cover · held-seat occ 22.2% · dodge 42.0px"
   },
   {
    "id": "geo:GATUN",
@@ -459,7 +459,7 @@
    ],
    "still_converging": false,
    "trigger": "cover",
-   "detail": "hold lost: cover · held-seat occ 17.8% · dodge 42.0px"
+   "detail": "hold lost: cover · held-seat occ 17.9% · dodge 42.0px"
   },
   {
    "id": "geo:GATUN",
@@ -476,7 +476,7 @@
    ],
    "still_converging": true,
    "trigger": "cover",
-   "detail": "hold lost: cover · held-seat occ 38.1% · dodge 60.0px · line 5.9%"
+   "detail": "hold lost: cover · held-seat occ 38.4% · dodge 60.0px · line 5.9%"
   }
  ],
  "counts": {

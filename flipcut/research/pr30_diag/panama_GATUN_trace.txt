@@ -4,34 +4,34 @@
      t  why                 off           seat       pref      clamp    occ   edge    a  detail
  34.00  pref   ( +10.00, +50.00)  (+10.0,+50.0)  (+10,+50) (  +0,  +0)   0.00   0.00  0.0   dodge 0.0px
  34.20  pin    ( +10.00, +50.00)  (+10.0,+50.0)  (+10,+50) (  +0,  +0)   0.00   0.00  1.0   dodge 0.0px
- 34.40  cover  ( +10.00, +54.00)  (+10.0,+86.0)  (+10,+50) (  +0,  +0)   0.01   0.00  1.0   hold lost: cover · held-seat occ 37.1% · dodge 36.0px · hit asset 1.0%
- 34.60  cover  (  +7.01, +56.66)  (-26.0,+86.0)  (+10,+50) (  +0,  +0)   0.01   0.00  1.0   hold lost: cover · held-seat occ 34.1% · dodge 50.9px · hit asset 1.5%
- 34.80  cover  (  +7.35, +60.64)  (+10.0,+92.0)  (+10,+50) (  +0,  +0)   0.00   0.00  1.0   hold lost: cover · held-seat occ 33.1% · dodge 42.0px
- 35.00  cover  (  +7.68, +64.63)  (+10.0,+92.0)  (+10,+50) (  +0,  +0)   0.00   0.00  1.0   hold lost: cover · held-seat occ 29.1% · dodge 42.0px
- 35.20  cover  (  +8.02, +68.61)  (+10.0,+92.0)  (+10,+50) (  +0,  +0)   0.00   0.00  1.0   hold lost: cover · held-seat occ 26.1% · dodge 42.0px
- 35.40  cover  (  +8.36, +72.60)  (+10.0,+92.0)  (+10,+50) (  +0,  +0)   0.00   0.00  1.0   hold lost: cover · held-seat occ 22.1% · dodge 42.0px
- 35.60  cover  ( +10.00, +92.00)  (+10.0,+92.0)  (+10,+50) (  +0,  +0)   0.00   0.00  1.0   hold lost: cover · held-seat occ 17.8% · dodge 42.0px
+ 34.40  cover  ( +10.00, +54.00)  (+10.0,+86.0)  (+10,+50) (  +0,  +0)   0.01   0.00  1.0   hold lost: cover · held-seat occ 37.4% · dodge 36.0px · hit asset 1.0%
+ 34.60  cover  (  +7.01, +56.66)  (-26.0,+86.0)  (+10,+50) (  +0,  +0)   0.01   0.00  1.0   hold lost: cover · held-seat occ 34.3% · dodge 50.9px · hit asset 1.4%
+ 34.80  cover  (  +7.35, +60.64)  (+10.0,+92.0)  (+10,+50) (  +0,  +0)   0.00   0.00  1.0   hold lost: cover · held-seat occ 33.3% · dodge 42.0px
+ 35.00  cover  (  +7.68, +64.63)  (+10.0,+92.0)  (+10,+50) (  +0,  +0)   0.00   0.00  1.0   hold lost: cover · held-seat occ 29.3% · dodge 42.0px
+ 35.20  cover  (  +8.02, +68.61)  (+10.0,+92.0)  (+10,+50) (  +0,  +0)   0.00   0.00  1.0   hold lost: cover · held-seat occ 26.3% · dodge 42.0px
+ 35.40  cover  (  +8.36, +72.60)  (+10.0,+92.0)  (+10,+50) (  +0,  +0)   0.00   0.00  1.0   hold lost: cover · held-seat occ 22.2% · dodge 42.0px
+ 35.60  cover  ( +10.00, +92.00)  (+10.0,+92.0)  (+10,+50) (  +0,  +0)   0.00   0.00  1.0   hold lost: cover · held-seat occ 17.9% · dodge 42.0px
  35.80  pin    ( +10.00, +92.00)  (+10.0,+92.0)  (+10,+50) (  +0,  +0)   0.00   0.00  1.0   dodge 42.0px
  36.00  pin    ( +10.00, +92.00)  (+10.0,+92.0)  (+10,+50) (  +0,  +0)   0.00   0.00  1.0   dodge 42.0px
  36.20  pin    ( +10.00, +92.00)  (+10.0,+92.0)  (+10,+50) (  +0,  +0)   0.00   0.00  1.0   dodge 42.0px
 
 ## re-seats
-  t=34.40s  seat [10.0, 50.0] -> [10.0, 86.0] (36.0px)  trigger=cover  hold lost: cover · held-seat occ 37.1% · dodge 36.0px · hit asset 1.0%
-  t=34.60s  seat [10.0, 86.0] -> [-26.0, 86.0] (36.0px)  trigger=cover  hold lost: cover · held-seat occ 34.1% · dodge 50.9px · hit asset 1.5%
-  t=34.80s  seat [-26.0, 86.0] -> [10.0, 92.0] (36.5px)  trigger=cover  hold lost: cover · held-seat occ 33.1% · dodge 42.0px
+  t=34.40s  seat [10.0, 50.0] -> [10.0, 86.0] (36.0px)  trigger=cover  hold lost: cover · held-seat occ 37.4% · dodge 36.0px · hit asset 1.0%
+  t=34.60s  seat [10.0, 86.0] -> [-26.0, 86.0] (36.0px)  trigger=cover  hold lost: cover · held-seat occ 34.3% · dodge 50.9px · hit asset 1.4%
+  t=34.80s  seat [-26.0, 86.0] -> [10.0, 92.0] (36.5px)  trigger=cover  hold lost: cover · held-seat occ 33.3% · dodge 42.0px
   t=37.00s  seat [10.0, 92.0] -> [10.0, 98.0] (6.0px)  trigger=cover  hold lost: cover · held-seat occ 4.0% · dodge 48.0px
   t=37.40s  seat [10.0, 98.0] -> [10.0, 104.0] (6.0px)  trigger=cover  hold lost: cover · held-seat occ 3.0% · dodge 54.0px
   t=37.80s  seat [10.0, 104.0] -> [10.0, 110.0] (6.0px)  trigger=cover  hold lost: cover · held-seat occ 4.0% · dodge 60.0px
-  t=38.20s  seat [10.0, 110.0] -> [10.0, -10.0] (120.0px)  trigger=cover  hold lost: cover · held-seat occ 7.0% · dodge 60.0px · line 5.8%
-  t=38.60s  seat [10.0, -10.0] -> [-50.0, 50.0] (84.8px)  trigger=cover  hold lost: cover · held-seat occ 13.8% · dodge 60.0px
+  t=38.20s  seat [10.0, 110.0] -> [10.0, -10.0] (120.0px)  trigger=cover  hold lost: cover · held-seat occ 7.1% · dodge 60.0px · line 5.9%
+  t=38.60s  seat [10.0, -10.0] -> [-50.0, 50.0] (84.8px)  trigger=cover  hold lost: cover · held-seat occ 13.9% · dodge 60.0px
   t=38.80s  seat [-50.0, 50.0] -> [-13.5, 57.3] (37.2px)  trigger=pin  dodge 24.6px
 
 ## rest hops
-  t=35.00s  moved 4.00px  offset=[7.685, 64.629] seat=[10.0, 92.0]  converging=True  hold lost: cover · held-seat occ 29.1% · dodge 42.0px
-  t=35.20s  moved 4.00px  offset=[8.022, 68.615] seat=[10.0, 92.0]  converging=True  hold lost: cover · held-seat occ 26.1% · dodge 42.0px
-  t=35.40s  moved 4.00px  offset=[8.359, 72.601] seat=[10.0, 92.0]  converging=True  hold lost: cover · held-seat occ 22.1% · dodge 42.0px
-  t=35.60s  moved 19.47px  offset=[10.0, 92.0] seat=[10.0, 92.0]  converging=False  hold lost: cover · held-seat occ 17.8% · dodge 42.0px
-  t=38.40s  moved 24.00px  offset=[10.0, 62.0] seat=[10.0, -10.0]  converging=True  hold lost: cover · held-seat occ 38.1% · dodge 60.0px · line 5.9%
+  t=35.00s  moved 4.00px  offset=[7.685, 64.629] seat=[10.0, 92.0]  converging=True  hold lost: cover · held-seat occ 29.3% · dodge 42.0px
+  t=35.20s  moved 4.00px  offset=[8.022, 68.615] seat=[10.0, 92.0]  converging=True  hold lost: cover · held-seat occ 26.3% · dodge 42.0px
+  t=35.40s  moved 4.00px  offset=[8.359, 72.601] seat=[10.0, 92.0]  converging=True  hold lost: cover · held-seat occ 22.2% · dodge 42.0px
+  t=35.60s  moved 19.47px  offset=[10.0, 92.0] seat=[10.0, 92.0]  converging=False  hold lost: cover · held-seat occ 17.9% · dodge 42.0px
+  t=38.40s  moved 24.00px  offset=[10.0, 62.0] seat=[10.0, -10.0]  converging=True  hold lost: cover · held-seat occ 38.4% · dodge 60.0px · line 5.9%
 
 ## G-LBL-REST (gate)
   geo:GATUN  t=35.6  moved_px=19.47

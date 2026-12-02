@@ -201,7 +201,7 @@ def test_pop_caption_states_the_cause_not_only_the_percentage():
     ev = {"t_s": 51.6, "pop_pct": 57.1, "cause": "detector_artifact", "artifact": "glyph_set",
           "renderer_label": {"text": "1984-88"}}
     cap = CS.pop_caption(ev)
-    assert "57" in cap and "1984-88" in cap and "read(glyph_set)" in cap
+    assert "57" in cap and "1984-88" in cap and "read:g_set" in cap
     ev2 = {"t_s": 1.0, "pop_pct": 20.0, "cause": "label_scale", "artifact": None,
            "renderer_label": {"text": "SUEZ"}}
-    assert "label scale" in CS.pop_caption(ev2)
+    assert "scale" in CS.pop_caption(ev2)

@@ -1,5 +1,5 @@
 {
- "video": "/workspace/tmp/diag_ci/panama_canal.mp4",
+ "video": "/home/runner/work/flipcut-archive/flipcut-archive/ci_out/panama_canal.mp4",
  "interval_s": 0.4,
  "frame_count": 164,
  "status": "WARN",

@@ -28,7 +28,7 @@ FRACS = (0.15, 0.50, 0.85)
 # episode, each shown prev/cur side by side so the cause can be read off the pixels.
 POP_MAX = 4
 POP_W = 131                 # tile width for a scale-pop crop (two per row would be 131)
-POP_CAP = 16
+POP_CAP = 18
 
 
 def font(size):
@@ -108,11 +108,11 @@ def pop_events(out: str, ep: str) -> list[dict]:
 
 
 def pop_caption(e: dict) -> str:
-    """One line: when, how much, and the attributed cause (never a bare percentage)."""
+    """One line that fits a column: when, how much, which label, and the attributed cause."""
     who = ((e.get("renderer_label") or {}).get("text")) or ""
     cause = str(e.get("cause") or "")
-    art = str(e.get("artifact") or "")
-    tag = "label scale" if cause == "label_scale" else (f"read({art})" if art else "read")
+    art = str(e.get("artifact") or "").replace("glyph_", "g_").replace("plate_ink", "plate")
+    tag = "scale" if cause == "label_scale" else (f"read:{art}" if art else "read")
     return f"t={float(e.get('t_s') or 0):.1f}s {float(e.get('pop_pct') or 0):+.0f}% {who} {tag}".strip()
 
 
@@ -215,7 +215,7 @@ def main() -> int:
                     t_prev = float(ev.get("prev_t_s") or max(0.0, t_cur - 0.4))
                     box_c = ev.get("bbox_cur_1080") or [0, 0, 80, 40]
                     box_p = ev.get("bbox_prev_1080") or box_c
-                    d.text((x + 2, y), pop_caption(ev)[:46], font=sf, fill=(235, 235, 240))
+                    d.text((x + 2, y), pop_caption(ev)[:40], font=sf, fill=(235, 235, 240))
                     y += POP_CAP
                     for k, (tt, bx) in enumerate(((t_prev, box_p), (t_cur, box_c))):
                         im = frame_crop(mp4, min(tt, max(0.0, (dur or tt) - 0.05)), bx)
