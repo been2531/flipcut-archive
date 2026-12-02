@@ -1214,13 +1214,28 @@ class BotRequestQC:
         hk = ex.hook(move_t, word_t) if ex else {"pass": False}
         self.res["G-REF-HOOK"] = _gate("PASS" if hk.get("pass") else "FAIL", hk, "", 1)
 
-        shot = [float(self.r.timing["beat_ends"][i]) - float(self.r.timing["beat_starts"][i])
-                for i in range(len(self.r.timing["beat_ends"]))]
+        # Camera shots, not narration sentences. The cut table was measured on the reference's
+        # frames, where a shot ends at a visible transition; a narration beat lasts as long as
+        # its sentence (6 s here), so measuring beats against a 4.6 s p90 reported a slow edit
+        # for every documentary sentence however often the camera changed. The plan's own
+        # shot changes are what the reference measurement counted; ``beat_median_s`` is kept
+        # beside it, so the sentence rhythm is still reported.
+        import shot_planner as _SP
+        beat_shot = [float(self.r.timing["beat_ends"][i]) - float(self.r.timing["beat_starts"][i])
+                     for i in range(len(self.r.timing["beat_ends"]))]
+        shot = _SP.shots(self.r.plan)
+        measure = "camera shots (plan)"
+        if not shot:
+            # A renderer without a camera plan (a QC fixture): no shot list to read.
+            shot, measure = beat_shot, "narration beats"
         cr = ex.cut_rhythm(shot) if ex else {"pass": False}
         p90 = float(((tbl.get("cuts") or {}).get("shot_len_s") or {}).get("p90") or 4.6)
         slow = cr.get("median_s") is not None and float(cr["median_s"]) > p90
-        self.res["G-REF-CUT"] = _gate("PASS" if cr.get("pass") and not slow else "WARN",
-                                      {**cr, "reference_p90_s": p90}, "", len(shot))
+        beat_med = sorted(beat_shot)[len(beat_shot) // 2] if beat_shot else None
+        self.res["G-REF-CUT"] = _gate(
+            "PASS" if cr.get("pass") and not slow else "WARN",
+            {**cr, "measure": measure, "beat_median_s": round(float(beat_med), 2) if beat_med else None,
+             "beats": len(beat_shot), "reference_p90_s": p90}, "", len(shot))
 
         # colour distance on a middle frame
         cd = {}

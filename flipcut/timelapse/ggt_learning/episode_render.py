@@ -1823,7 +1823,7 @@ class EpisodeRenderer:
                              tilt_deg=float(rec.get("tilt") or 0.0), alpha=float(rec["alpha"]),
                              font=rec.get("font") or None, px=rec.get("style_px"),
                              bg_luma=bg_luma, scrim_luma=scrim_luma, scrim_state=scrim_state,
-                             fill_lock=extra.get("fill_lock"))
+                             fill_lock=extra.get("fill_lock"), plate=bool(extra.get("plate")))
         paint = (self.text.records[-1].get("paint") if self.text.records else None)
         return box, paint
 
@@ -1868,7 +1868,7 @@ def _queue_label(self, ctx, text, x, y, dx=0.0, dy=0.0, rid=None, kind="place", 
 
 def _queue_number(self, ctx, text, x, y, sub=None, dx=0.0, dy=0.0, follow=False, rid=None,
                   ax=None, ay=None, white=False, num_kind="count", font=None, tilt=0.0, style_px=None,
-                  block_h=None, block_w=None, fill=None):
+                  block_h=None, block_w=None, fill=None, plate=False):
     lock = None
     if fill is not None and len(fill) >= 3:
         lock = (int(fill[0]), int(fill[1]), int(fill[2]))
@@ -1879,7 +1879,7 @@ def _queue_number(self, ctx, text, x, y, sub=None, dx=0.0, dy=0.0, follow=False,
                            "kind": "number", "font": font or (self.f_unit if white else self.f_num),
                            "follow": follow, "tilt": float(tilt), "style_px": style_px,
                            "block_h": block_h, "block_w": block_w,
-                           "extra": {"secondary": sub, "num_kind": num_kind,
+                           "extra": {"secondary": sub, "num_kind": num_kind, "plate": bool(plate),
                                      "fill_p": None, "fill_s": None, "fill_lock": lock}})
 
 
@@ -2983,12 +2983,17 @@ def narr_compare(self, ctx, op):
     drop = new_v < base_v
     base_txt = str(op.get("base_text") or "")
     new_txt = str(op.get("new_text") or "")
+    # The comparison's own context: the year the narration gives each figure ("26,434 (2023)
+    # -> 13,213 (2024)"). Only what the sentence says - nothing is invented for a value that
+    # has no such word.
+    base_sub = str(op.get("base_sub") or "")
+    new_sub = str(op.get("new_sub") or "")
     font = self.text.font(kind, hero)
     bw = bh = nw = nh = 0.0
     if base_txt:
-        bw, bh = self.text.ink_size(kind, base_txt, None, px=hero, tilt_deg=0.0)
+        bw, bh = self.text.ink_size(kind, base_txt, base_sub or None, px=hero, tilt_deg=0.0)
     if new_txt:
-        nw, nh = self.text.ink_size(kind, new_txt, None, px=hero, tilt_deg=0.0)
+        nw, nh = self.text.ink_size(kind, new_txt, new_sub or None, px=hero, tilt_deg=0.0)
     if bw <= 0.0 and nw <= 0.0:
         return ctx
     seat = _compare_seats(x, y, bw or nw, bh or nh, nw or bw, nh or bh, lay)
@@ -3003,15 +3008,16 @@ def narr_compare(self, ctx, op):
              + float(getattr(labels, "exit_s", 0.2) or 0.2))
     if room + 1e-6 < dwell:
         return ctx
-    for role, txt, xy, fill in (
-            ("base", base_txt, seat["base"], WHITE),
-            ("new", new_txt, seat["new"], accent)):
+    for role, txt, sub, xy, fill in (
+            ("base", base_txt, base_sub, seat["base"], WHITE),
+            ("new", new_txt, new_sub, seat["new"], accent)):
         if not txt:
             continue
-        iw, ih = self.text.ink_size(kind, txt, None, px=hero, tilt_deg=0.0)
-        _queue_number(self, ctx, txt, xy[0], xy[1], block_h=ih, block_w=iw,
+        iw, ih = self.text.ink_size(kind, txt, sub or None, px=hero, tilt_deg=0.0)
+        _queue_number(self, ctx, txt, xy[0], xy[1], sub=sub or None, block_h=ih, block_w=iw,
                       rid=f"number:{ctx['bid']}:cmp:{role}", ax=xy[0], ay=xy[1],
-                      num_kind=kind, font=font, tilt=0.0, style_px=hero, fill=fill)
+                      num_kind=kind, font=font, tilt=0.0, style_px=hero, fill=fill,
+                      plate=True)
     return ctx
 
 
@@ -3570,6 +3576,7 @@ def _plan_and_stage(spec_path: Path, plates_dir: Path, work_dir: Path):
     iz = MOD.IdentZoom(tokens)
     iz.opportunities(scene)
     plan = iz.overlay(plan, scene)
+    plan = SP.cadence(plan, scene=scene, presets=presets)
     plan = SP.pace(plan, presets)
     return spec, timing, presets, scene, tokens, plan, iz, movers, narr
 
@@ -3674,6 +3681,7 @@ def render(spec_path: Path, out_mp4: Path, plates_dir: Path, work_dir: Path,
     iz = MOD.IdentZoom(tokens)
     iz.opportunities(scene)
     plan = iz.overlay(plan, scene)
+    plan = SP.cadence(plan, scene=scene, presets=preouts)
     plan = SP.pace(plan, preouts)
     presets = preouts
     cam_qc = CP.validate_plan(plan, scene, presets)
