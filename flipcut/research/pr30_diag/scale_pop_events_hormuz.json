@@ -1,0 +1,363 @@
+{
+ "video": "/workspace/tmp/diag_ci/hormuz_strait.mp4",
+ "interval_s": 0.4,
+ "frame_count": 153,
+ "status": "FAIL",
+ "max_label_scale_pop_pct": 57.1,
+ "label_scale_pop_events": [
+  {
+   "t_s": 11.2,
+   "id": "L10",
+   "prev_t_s": 10.8,
+   "match_px": 12.7,
+   "h_prev_1080": 36.0,
+   "h_cur_1080": 42.0,
+   "w_prev_1080": 104.0,
+   "w_cur_1080": 104.0,
+   "glyph_prev_1080": 36.0,
+   "glyph_cur_1080": 42.0,
+   "pop_pct": 16.7,
+   "bbox_prev_1080": [
+    44,
+    1192,
+    104,
+    36
+   ],
+   "bbox_cur_1080": [
+    62,
+    1170,
+    104,
+    44
+   ],
+   "cx_1080": 114,
+   "cy_1080": 1192,
+   "renderer_label": {
+    "id": "geo:UAE",
+    "text": "UAE",
+    "t": 11.2,
+    "cover": 0.98,
+    "ink_w": 288.0,
+    "ink_h": 49.0
+   },
+   "prev_renderer_label": {
+    "id": "geo:UAE",
+    "text": "UAE",
+    "t": 10.8,
+    "cover": 1.0,
+    "ink_w": 288.0,
+    "ink_h": 49.0
+   },
+   "matched": true,
+   "cause": "detector_artifact",
+   "artifact": "glyph_set",
+   "evidence": {
+    "glyph_ratio": 1.167,
+    "h_ratio": 1.222,
+    "w_ratio": 1.0,
+    "area_ratio": 1.195,
+    "sqrt_area_ratio": 1.093,
+    "ink_density_prev": 0.39,
+    "ink_density_cur": 0.381,
+    "n_glyph_prev": 4,
+    "n_glyph_cur": 3,
+    "drawn_ink_h_ratio": 1.0,
+    "drawn_label": "UAE"
+   }
+  },
+  {
+   "t_s": 12.8,
+   "id": "L11",
+   "prev_t_s": 12.4,
+   "match_px": 3.2,
+   "h_prev_1080": 32.0,
+   "h_cur_1080": 40.0,
+   "w_prev_1080": 390.0,
+   "w_cur_1080": 390.0,
+   "glyph_prev_1080": 32.0,
+   "glyph_cur_1080": 40.0,
+   "pop_pct": 25.0,
+   "bbox_prev_1080": [
+    330,
+    792,
+    390,
+    58
+   ],
+   "bbox_cur_1080": [
+    334,
+    788,
+    390,
+    56
+   ],
+   "cx_1080": 529,
+   "cy_1080": 816,
+   "renderer_label": {
+    "id": "geo:SHIPPING LANES",
+    "text": "Shipping Lanes",
+    "t": 12.8,
+    "cover": 1.0,
+    "ink_w": 397.0,
+    "ink_h": 58.0
+   },
+   "prev_renderer_label": {
+    "id": "geo:SHIPPING LANES",
+    "text": "Shipping Lanes",
+    "t": 12.4,
+    "cover": 0.98,
+    "ink_w": 397.0,
+    "ink_h": 58.0
+   },
+   "matched": true,
+   "cause": "detector_artifact",
+   "artifact": "glyph_set",
+   "evidence": {
+    "glyph_ratio": 1.25,
+    "h_ratio": 0.966,
+    "w_ratio": 1.0,
+    "area_ratio": 0.901,
+    "sqrt_area_ratio": 0.949,
+    "ink_density_prev": 0.272,
+    "ink_density_cur": 0.254,
+    "n_glyph_prev": 13,
+    "n_glyph_cur": 11,
+    "drawn_ink_h_ratio": 1.0,
+    "drawn_label": "Shipping Lanes"
+   }
+  },
+  {
+   "t_s": 13.2,
+   "id": "L11",
+   "prev_t_s": 12.8,
+   "match_px": 2.2,
+   "h_prev_1080": 40.0,
+   "h_cur_1080": 32.0,
+   "w_prev_1080": 390.0,
+   "w_cur_1080": 390.0,
+   "glyph_prev_1080": 40.0,
+   "glyph_cur_1080": 32.0,
+   "pop_pct": 25.0,
+   "bbox_prev_1080": [
+    334,
+    788,
+    390,
+    56
+   ],
+   "bbox_cur_1080": [
+    336,
+    784,
+    390,
+    56
+   ],
+   "cx_1080": 531,
+   "cy_1080": 812,
+   "renderer_label": {
+    "id": "geo:SHIPPING LANES",
+    "text": "Shipping Lanes",
+    "t": 13.0,
+    "cover": 1.0,
+    "ink_w": 397.0,
+    "ink_h": 58.0
+   },
+   "prev_renderer_label": {
+    "id": "geo:SHIPPING LANES",
+    "text": "Shipping Lanes",
+    "t": 12.8,
+    "cover": 1.0,
+    "ink_w": 397.0,
+    "ink_h": 58.0
+   },
+   "matched": true,
+   "cause": "detector_artifact",
+   "artifact": "glyph_set",
+   "evidence": {
+    "glyph_ratio": 0.8,
+    "h_ratio": 1.0,
+    "w_ratio": 1.0,
+    "area_ratio": 1.084,
+    "sqrt_area_ratio": 1.041,
+    "ink_density_prev": 0.254,
+    "ink_density_cur": 0.275,
+    "n_glyph_prev": 11,
+    "n_glyph_cur": 13,
+    "drawn_ink_h_ratio": 1.0,
+    "drawn_label": "Shipping Lanes"
+   }
+  },
+  {
+   "t_s": 13.6,
+   "id": "L11",
+   "prev_t_s": 13.2,
+   "match_px": 2.8,
+   "h_prev_1080": 32.0,
+   "h_cur_1080": 40.0,
+   "w_prev_1080": 390.0,
+   "w_cur_1080": 390.0,
+   "glyph_prev_1080": 32.0,
+   "glyph_cur_1080": 40.0,
+   "pop_pct": 25.0,
+   "bbox_prev_1080": [
+    336,
+    784,
+    390,
+    56
+   ],
+   "bbox_cur_1080": [
+    340,
+    780,
+    390,
+    56
+   ],
+   "cx_1080": 535,
+   "cy_1080": 808,
+   "renderer_label": {
+    "id": "geo:SHIPPING LANES",
+    "text": "Shipping Lanes",
+    "t": 13.4,
+    "cover": 1.0,
+    "ink_w": 397.0,
+    "ink_h": 58.0
+   },
+   "prev_renderer_label": {
+    "id": "geo:SHIPPING LANES",
+    "text": "Shipping Lanes",
+    "t": 13.0,
+    "cover": 1.0,
+    "ink_w": 397.0,
+    "ink_h": 58.0
+   },
+   "matched": true,
+   "cause": "detector_artifact",
+   "artifact": "glyph_set",
+   "evidence": {
+    "glyph_ratio": 1.25,
+    "h_ratio": 1.0,
+    "w_ratio": 1.0,
+    "area_ratio": 0.922,
+    "sqrt_area_ratio": 0.96,
+    "ink_density_prev": 0.275,
+    "ink_density_cur": 0.254,
+    "n_glyph_prev": 13,
+    "n_glyph_cur": 11,
+    "drawn_ink_h_ratio": 1.0,
+    "drawn_label": "Shipping Lanes"
+   }
+  },
+  {
+   "t_s": 51.6,
+   "id": "L53",
+   "prev_t_s": 51.2,
+   "match_px": 25.0,
+   "h_prev_1080": 44.0,
+   "h_cur_1080": 28.0,
+   "w_prev_1080": 122.0,
+   "w_cur_1080": 102.0,
+   "glyph_prev_1080": 44.0,
+   "glyph_cur_1080": 28.0,
+   "pop_pct": 57.1,
+   "bbox_prev_1080": [
+    462,
+    548,
+    122,
+    50
+   ],
+   "bbox_cur_1080": [
+    458,
+    602,
+    102,
+    38
+   ],
+   "cx_1080": 509,
+   "cy_1080": 621,
+   "renderer_label": {
+    "id": "number:h03c_threat:1984-88",
+    "text": "1984-88",
+    "t": 51.4,
+    "cover": 1.0,
+    "ink_w": 257.0,
+    "ink_h": 98.0
+   },
+   "prev_renderer_label": {
+    "id": "number:h03c_threat:1984-88",
+    "text": "1984-88",
+    "t": 51.2,
+    "cover": 1.0,
+    "ink_w": 257.0,
+    "ink_h": 98.0
+   },
+   "matched": true,
+   "cause": "detector_artifact",
+   "artifact": "glyph_set",
+   "evidence": {
+    "glyph_ratio": 0.636,
+    "h_ratio": 0.76,
+    "w_ratio": 0.836,
+    "area_ratio": 0.703,
+    "sqrt_area_ratio": 0.838,
+    "ink_density_prev": 0.333,
+    "ink_density_cur": 0.368,
+    "n_glyph_prev": 4,
+    "n_glyph_cur": 3,
+    "drawn_ink_h_ratio": 1.0,
+    "drawn_label": "1984-88"
+   }
+  },
+  {
+   "t_s": 55.2,
+   "id": "L57",
+   "prev_t_s": 54.8,
+   "match_px": 6.0,
+   "h_prev_1080": 14.0,
+   "h_cur_1080": 16.0,
+   "w_prev_1080": 126.0,
+   "w_cur_1080": 128.0,
+   "glyph_prev_1080": 14.0,
+   "glyph_cur_1080": 16.0,
+   "pop_pct": 14.3,
+   "bbox_prev_1080": [
+    414,
+    776,
+    126,
+    20
+   ],
+   "bbox_cur_1080": [
+    424,
+    770,
+    128,
+    22
+   ],
+   "cx_1080": 488,
+   "cy_1080": 781,
+   "renderer_label": {
+    "id": "geo:STRAIT OF HORMUZ",
+    "text": "Strait of Hormuz",
+    "t": 55.0,
+    "cover": 1.0,
+    "ink_w": 527.0,
+    "ink_h": 100.0
+   },
+   "prev_renderer_label": {
+    "id": "geo:STRAIT OF HORMUZ",
+    "text": "Strait of Hormuz",
+    "t": 54.6,
+    "cover": 1.0,
+    "ink_w": 527.0,
+    "ink_h": 100.0
+   },
+   "matched": true,
+   "cause": "detector_artifact",
+   "artifact": "glyph_partial",
+   "evidence": {
+    "glyph_ratio": 1.143,
+    "h_ratio": 1.1,
+    "w_ratio": 1.016,
+    "area_ratio": 1.143,
+    "sqrt_area_ratio": 1.069,
+    "ink_density_prev": 0.233,
+    "ink_density_cur": 0.239,
+    "n_glyph_prev": 4,
+    "n_glyph_cur": 4,
+    "drawn_ink_h_ratio": 1.0,
+    "drawn_label": "Strait of Hormuz"
+   }
+  }
+ ]
+}

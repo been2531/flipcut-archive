@@ -67,6 +67,62 @@ def _span(run: list[dict], dt: float) -> float:
     return float(run[-1]["t"]) - float(run[0]["t"]) + dt
 
 
+def painted_span(rows: list[dict], text: str | None = None, dt: float = DEFAULT_DT) -> dict | None:
+    """First/last *painted* sample of one tag (alpha >= 0.5), and its span.
+
+    Diagnostic only. The gate evaluates rows that carry no ``alpha`` (every sample counts as
+    visible), which is why a tag that is faded in/out can measure one sample longer at each
+    end than what the frame actually shows; this function reports the painted run next to it so
+    the difference is visible in the log instead of being guessed from a percentage.
+    """
+    want = _norm(text) if text else None
+    sel = [r for r in rows or []
+           if r.get("t") is not None and (want is None or _norm(r.get("text")) == want)]
+    on = [r for r in sel if float(r.get("alpha") if r.get("alpha") is not None else 1.0) >= 0.5]
+    if not sel:
+        return None
+    out = {"samples": len(sel),
+           "with_alpha": sum(1 for r in sel if r.get("alpha") is not None),
+           "invisible_samples": len(sel) - len(on)}
+    if on:
+        t0, t1 = float(on[0]["t"]), float(on[-1]["t"])
+        out.update({"t0": round(t0, 2), "t1": round(t1, 2), "painted_s": round(t1 - t0 + dt, 2)})
+    return out
+
+
+def describe(result: dict, rows: list[dict] | None = None, dt: float = DEFAULT_DT) -> list[str]:
+    """Human-readable detail lines for a failed (or reported) run of the type-tag gate.
+
+    Used by the renderer's QC step (P1-C): a failing run has to say *which* type, *when* and
+    *how long*, so the fix does not have to re-open a JSON sidecar to find out. When the
+    render's label traces are passed, each line also carries the painted run beside the
+    measured one.
+    """
+    lines: list[str] = []
+    lo, hi = (result.get("window_s") or [MIN_TAG_S, MAX_TAG_S])[:2]
+    tol = float(result.get("window_tol_s") or dt)
+    for bad in result.get("violations") or []:
+        text = bad.get("text")
+        t0 = bad.get("t0")
+        t0s = ", ".join(f"{float(v):.2f}" for v in t0) if isinstance(t0, list) else (
+            f"{float(t0):.2f}" if t0 is not None else "?")
+        hold = bad.get("hold_s")
+        hold_s = ", ".join(f"{float(v):.2f}" for v in hold) if isinstance(hold, list) else (
+            f"{float(hold):.2f}" if hold is not None else "?")
+        line = (f"generic tag {text!r} t0={t0s}s hold={hold_s}s "
+                f"(window {float(lo):g}-{float(hi):g}s ±{tol:g}) reason={bad.get('reason')}")
+        ps = painted_span(rows, text, dt=dt) if rows else None
+        if ps and ps.get("painted_s") is not None:
+            line += (f"; painted alpha>=0.5 {ps['t0']:.2f}-{ps['t1']:.2f}s = {ps['painted_s']:.2f}s"
+                     f" ({ps['invisible_samples']}/{ps['samples']} samples without ink)")
+        lines.append(line)
+    if not lines:
+        for tag in result.get("tags") or []:
+            lines.append(f"generic tag {tag.get('text')!r} runs={tag.get('runs')} "
+                         f"t0={tag.get('t0')} hold={tag.get('hold_s')}s (in window)")
+    return lines
+
+
 def evaluate(traces: list[dict], min_s: float = MIN_TAG_S, max_s: float = MAX_TAG_S,
              dt: float = DEFAULT_DT) -> dict:
     by_text: dict[str, list[dict]] = {}
@@ -114,8 +170,9 @@ def main() -> int:
     ev = evaluate(traces)
     dest = args.out or args.traces.with_name("v8b_qc_generic_tags.json")
     dest.write_text(json.dumps(ev, indent=2))
-    print(("PASS" if ev["pass"] else "FAIL"), ev["gate"], "types=", ev["types"],
-          "violations=", ev["violations"][:4])
+    print(("PASS" if ev["pass"] else "FAIL"), ev["gate"], "types=", ev["types"])
+    for line in describe(ev, traces):
+        print("  " + line)
     return 0 if ev["pass"] else 1
 
 

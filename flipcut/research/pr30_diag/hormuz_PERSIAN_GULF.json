@@ -1,0 +1,395 @@
+{
+ "labels": 17,
+ "reseats": [
+  {
+   "id": "geo:UAE",
+   "t": 9.6,
+   "prev_t": 9.4,
+   "seat_prev": [
+    36.0,
+    36.0
+   ],
+   "seat_cur": [
+    -36.0,
+    0.0
+   ],
+   "pref": [
+    0.0,
+    0.0
+   ],
+   "trigger": "band",
+   "detail": "hold lost: band · band needed (+0,-71)px > budget 60px · dodge 36.0px",
+   "clamp": [
+    2.0,
+    -35.0
+   ],
+   "occ": 0.0,
+   "edge": 0.0,
+   "moved_px": 80.5
+  },
+  {
+   "id": "geo:UAE",
+   "t": 9.8,
+   "prev_t": 9.6,
+   "seat_prev": [
+    -36.0,
+    0.0
+   ],
+   "seat_cur": [
+    0.0,
+    -12.0
+   ],
+   "pref": [
+    0.0,
+    0.0
+   ],
+   "trigger": "band",
+   "detail": "hold lost: band · band needed (+31,-70)px > budget 60px · dodge 12.0px",
+   "clamp": [
+    0.0,
+    -58.0
+   ],
+   "occ": 0.0,
+   "edge": 0.0,
+   "moved_px": 37.95
+  },
+  {
+   "id": "geo:UAE",
+   "t": 10.0,
+   "prev_t": 9.8,
+   "seat_prev": [
+    0.0,
+    -12.0
+   ],
+   "seat_cur": [
+    0.0,
+    -54.0
+   ],
+   "pref": [
+    0.0,
+    0.0
+   ],
+   "trigger": "band",
+   "detail": "hold lost: band · band needed (+27,-97)px > budget 60px · dodge 54.0px",
+   "clamp": [
+    27.0,
+    -55.0
+   ],
+   "occ": 0.0,
+   "edge": 0.0,
+   "moved_px": 42.0
+  },
+  {
+   "id": "geo:GULF OF OMAN",
+   "t": 37.8,
+   "prev_t": 37.6,
+   "seat_prev": [
+    0.0,
+    12.0
+   ],
+   "seat_cur": [
+    0.0,
+    18.0
+   ],
+   "pref": [
+    0.0,
+    0.0
+   ],
+   "trigger": "cover",
+   "detail": "hold lost: cover · held-seat occ 2.6% · dodge 18.0px · hit asset 1.7%",
+   "clamp": [
+    0.0,
+    0.0
+   ],
+   "occ": 0.0171,
+   "edge": 0.0,
+   "moved_px": 6.0
+  },
+  {
+   "id": "geo:GULF OF OMAN",
+   "t": 38.2,
+   "prev_t": 38.0,
+   "seat_prev": [
+    0.0,
+    18.0
+   ],
+   "seat_cur": [
+    0.0,
+    24.0
+   ],
+   "pref": [
+    0.0,
+    0.0
+   ],
+   "trigger": "cover",
+   "detail": "hold lost: cover · held-seat occ 2.3% · dodge 24.0px · hit asset 1.4%",
+   "clamp": [
+    0.0,
+    0.0
+   ],
+   "occ": 0.0144,
+   "edge": 0.0,
+   "moved_px": 6.0
+  },
+  {
+   "id": "geo:GULF OF OMAN",
+   "t": 38.4,
+   "prev_t": 38.2,
+   "seat_prev": [
+    0.0,
+    24.0
+   ],
+   "seat_cur": [
+    0.0,
+    42.0
+   ],
+   "pref": [
+    0.0,
+    0.0
+   ],
+   "trigger": "cover",
+   "detail": "hold lost: cover · held-seat occ 5.7% · dodge 42.0px · hit asset 0.8%",
+   "clamp": [
+    0.0,
+    0.0
+   ],
+   "occ": 0.0082,
+   "edge": 0.0,
+   "moved_px": 18.0
+  },
+  {
+   "id": "geo:PERSIAN GULF",
+   "t": 34.0,
+   "prev_t": 33.8,
+   "seat_prev": [
+    0.0,
+    0.0
+   ],
+   "seat_cur": [
+    48.0,
+    0.0
+   ],
+   "pref": [
+    0.0,
+    0.0
+   ],
+   "trigger": "band",
+   "detail": "hold lost: band · band needed (+102,+0)px > budget 60px · dodge 48.0px · line 2.3%",
+   "clamp": [
+    54.0,
+    0.0
+   ],
+   "occ": 0.0,
+   "edge": 0.0,
+   "moved_px": 48.0
+  },
+  {
+   "id": "geo:PERSIAN GULF",
+   "t": 37.6,
+   "prev_t": 37.4,
+   "seat_prev": [
+    0.0,
+    -54.0
+   ],
+   "seat_cur": [
+    36.0,
+    -36.0
+   ],
+   "pref": [
+    0.0,
+    0.0
+   ],
+   "trigger": "band",
+   "detail": "hold lost: band · band needed (+68,+0)px > budget 60px · dodge 50.9px · hit asset 1.0% · line 5.7%",
+   "clamp": [
+    47.0,
+    0.0
+   ],
+   "occ": 0.01,
+   "edge": 0.0,
+   "moved_px": 40.25
+  },
+  {
+   "id": "geo:PERSIAN GULF",
+   "t": 38.0,
+   "prev_t": 37.8,
+   "seat_prev": [
+    36.0,
+    -36.0
+   ],
+   "seat_cur": [
+    60.0,
+    0.0
+   ],
+   "pref": [
+    0.0,
+    0.0
+   ],
+   "trigger": "cover",
+   "detail": "hold lost: band · band needed (+81,+0)px · dodge 60.0px · hit asset 2.6% · line 9.3% · coast 3.3%",
+   "clamp": [
+    57.0,
+    0.0
+   ],
+   "occ": 0.0256,
+   "edge": 0.0332,
+   "moved_px": 43.27
+  },
+  {
+   "id": "number:h02e_lng:20%",
+   "t": 30.6,
+   "prev_t": 30.4,
+   "seat_prev": [
+    0.0,
+    130.0
+   ],
+   "seat_cur": [
+    12.0,
+    130.0
+   ],
+   "pref": [
+    0.0,
+    130.0
+   ],
+   "trigger": "band",
+   "detail": "hold lost: band · band needed (+71,+0)px > budget 60px · dodge 12.0px",
+   "clamp": [
+    59.0,
+    0.0
+   ],
+   "occ": 0.0,
+   "edge": 0.0,
+   "moved_px": 12.0
+  },
+  {
+   "id": "number:h02e_lng:20%",
+   "t": 30.8,
+   "prev_t": 30.6,
+   "seat_prev": [
+    12.0,
+    130.0
+   ],
+   "seat_cur": [
+    36.0,
+    130.0
+   ],
+   "pref": [
+    0.0,
+    130.0
+   ],
+   "trigger": "band",
+   "detail": "hold lost: band · band needed (+78,+0)px > budget 60px · dodge 36.0px",
+   "clamp": [
+    54.0,
+    0.0
+   ],
+   "occ": 0.0,
+   "edge": 0.0,
+   "moved_px": 24.0
+  },
+  {
+   "id": "number:h02e_lng:20%",
+   "t": 31.0,
+   "prev_t": 30.8,
+   "seat_prev": [
+    36.0,
+    130.0
+   ],
+   "seat_cur": [
+    48.0,
+    130.0
+   ],
+   "pref": [
+    0.0,
+    130.0
+   ],
+   "trigger": "band",
+   "detail": "hold lost: band · band needed (+71,+0)px > budget 60px · dodge 48.0px",
+   "clamp": [
+    59.0,
+    0.0
+   ],
+   "occ": 0.0,
+   "edge": 0.0,
+   "moved_px": 12.0
+  },
+  {
+   "id": "number:h03c_threat:1984-88",
+   "t": 51.2,
+   "prev_t": 51.0,
+   "seat_prev": [
+    96.0,
+    -139.9
+   ],
+   "seat_cur": [
+    96.0,
+    -150.0
+   ],
+   "pref": [
+    0.0,
+    -150.0
+   ],
+   "trigger": "pin",
+   "detail": "dodge 96.0px",
+   "clamp": [
+    0.0,
+    0.0
+   ],
+   "occ": 0.0,
+   "edge": 0.0544,
+   "moved_px": 10.1
+  }
+ ],
+ "rest_hops": [
+  {
+   "id": "geo:GULF OF OMAN",
+   "t": 38.0,
+   "prev_t": 37.8,
+   "moved_px": 2.0,
+   "offset": [
+    0.0,
+    18.0
+   ],
+   "seat": [
+    0.0,
+    18.0
+   ],
+   "still_converging": false,
+   "trigger": "cover",
+   "detail": "hold lost: cover · held-seat occ 2.2% · dodge 18.0px · hit asset 1.9%"
+  },
+  {
+   "id": "geo:PERSIAN GULF",
+   "t": 37.8,
+   "prev_t": 37.6,
+   "moved_px": 16.25,
+   "offset": [
+    36.0,
+    -36.0
+   ],
+   "seat": [
+    36.0,
+    -36.0
+   ],
+   "still_converging": false,
+   "trigger": "band",
+   "detail": "hold lost: band · band needed (+72,+0)px > budget 60px · dodge 50.9px · hit asset 1.7% · line 6.2%"
+  }
+ ],
+ "counts": {
+  "reseats": 13,
+  "rest_hops": 2
+ },
+ "gate_G_LBL_REST": [
+  {
+   "id": "geo:GULF OF OMAN",
+   "t": 38.0,
+   "moved_px": 2.0
+  },
+  {
+   "id": "geo:PERSIAN GULF",
+   "t": 37.8,
+   "moved_px": 16.25
+  }
+ ]
+}

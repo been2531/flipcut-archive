@@ -272,8 +272,147 @@ def extract_map_label_lines(bgr: np.ndarray) -> list[dict]:
             "h": th,
             "area": int(ys.size),
             "glyph_h": gh,
+            "n_glyph": int(n_glyph),
         })
     return out
+
+
+# ---------------------------------------------------------------------------
+# Scale-pop attribution (P1-A observability; no gate threshold)
+# ---------------------------------------------------------------------------
+# Classification tolerances, not gate limits: the pop itself was already accepted by
+# ``label_scale_pop_pct_warn`` / ``_fail`` in rules.yaml, and nothing below changes whether an
+# event is reported. They only say which of two causes the measured numbers fit.
+SCALE_GLYPH_BOX_TOL = 0.12      # glyph ratio vs box-height ratio, a real resize moves both
+SCALE_AREA_TOL = 0.20           # ink area ~ height^2 for the same word at a new size
+SCALE_GLYPH_STEADY = 0.06       # +-6 %: the glyphs did not change size
+
+
+def match_renderer_label(box_1080: list[float], t_s: float, traces: list[dict] | None,
+                         tol: float = 0.30, dt: float = 0.25) -> dict | None:
+    """The drawn label whose ink sits in this detected box, if any.
+
+    The strip measures an mp4 and cannot read text; the render's own ``label_traces.json`` can.
+    Joining the two answers the question a pop dump has to answer before it can blame the
+    label: *was there a label here at all?* A bright island, a coastline hairline or a route
+    dash that the detector read as a line has no trace, and its "scale change" is the camera
+    zooming the plate.
+    """
+    if not traces:
+        return None
+    x0, y0, bw, bh = (float(v) for v in box_1080[:4])
+    area = max(1.0, bw * bh)
+    best, best_frac = None, 0.0
+    for r in traces:
+        if abs(float(r.get("t") or 0.0) - float(t_s)) > dt:
+            continue
+        if float(r.get("alpha") or 0.0) < 0.5:
+            continue
+        ink = r.get("ink") or r.get("bbox")
+        if not ink or len(ink) != 4:
+            continue
+        ix0, iy0, ix1, iy1 = (float(v) for v in ink)
+        w = min(x0 + bw, ix1) - max(x0, ix0)
+        h = min(y0 + bh, iy1) - max(y0, iy0)
+        if w <= 0 or h <= 0:
+            continue
+        frac = (w * h) / area
+        if frac > best_frac:
+            best, best_frac = r, frac
+    if best is None or best_frac < tol:
+        return None
+    return {"id": best.get("id"), "text": best.get("text"),
+            "t": round(float(best.get("t") or 0.0), 2),
+            "cover": round(float(best_frac), 2),
+            "ink_w": round(float(ix1) - float(ix0), 1),
+            "ink_h": round(float(iy1) - float(iy0), 1)}
+
+
+def classify_scale_pop(prev: dict, cur: dict, match: dict | None = None,
+                       prev_match: dict | None = None, checked: bool = False) -> dict:
+    """Name the cause of a bbox height pop: the label's own scale, or the detector's read.
+
+    A font-size change is a *similarity*: every glyph grows, so the glyph median, the line
+    width and the ink area move together (area ~ height^2). A read artifact breaks that
+    similarity - the dilated line box grows because a neighbouring word, a route dash or the
+    plate's dark contour joined the cluster, while the glyph median stays where it was.
+
+    With the render's label trace (``match`` / ``prev_match``) the cause gets a stronger fact
+    first: a box that no drawn label sits in is **plate ink**, and its "scale change" is the
+    camera zooming the map, not a label at all.
+
+    Returns ``cause`` (``label_scale`` | ``detector_artifact``), an ``artifact`` sub-kind
+    (``plate_ink`` | ``glyph_set`` | ``regroup`` | ``outline`` | ``glyph_partial``) and the
+    ratios it used.
+    """
+    ph = float(prev.get("glyph_h") or prev.get("h") or 0.0)
+    ch = float(cur.get("glyph_h") or cur.get("h") or 0.0)
+    g_ratio = ch / max(1e-6, ph)
+    h_ratio = float(cur.get("h") or 0.0) / max(1.0, float(prev.get("h") or 0.0))
+    w_ratio = float(cur.get("w") or 0.0) / max(1.0, float(prev.get("w") or 0.0))
+    a_ratio = float(cur.get("area") or 0.0) / max(1.0, float(prev.get("area") or 0.0))
+
+    def density(b: dict) -> float:
+        return float(b.get("area") or 0.0) / max(1.0, float(b.get("w") or 0.0) * float(b.get("h") or 0.0))
+
+    evidence = {
+        "glyph_ratio": round(g_ratio, 3), "h_ratio": round(h_ratio, 3),
+        "w_ratio": round(w_ratio, 3), "area_ratio": round(a_ratio, 3),
+        "sqrt_area_ratio": round(a_ratio ** 0.5, 3),
+        "ink_density_prev": round(density(prev), 3), "ink_density_cur": round(density(cur), 3),
+        "n_glyph_prev": prev.get("n_glyph"), "n_glyph_cur": cur.get("n_glyph"),
+    }
+    if match is None and prev_match is None:
+        if checked:
+            # The render's trace was given and neither sample has a label here: this box is
+            # plate ink (a bright island, a coastline hairline, a route dash) read as a line.
+            return {"cause": "detector_artifact", "artifact": "plate_ink", "evidence": evidence,
+                    "matched": False}
+        # No renderer trace given: the ratios are all there is to go on.
+        pass
+    elif match is None or prev_match is None:
+        return {"cause": "detector_artifact", "artifact": "plate_ink", "evidence": evidence,
+                "matched": False}
+    else:
+        # The drawn label's own ink box is the ground truth on whether the *label* changed
+        # size: labels are painted at a fixed style size, so a static ink box with a moving
+        # measurement is the read, not the render.
+        drawn = float(match.get("ink_h") or 0.0) / max(1e-6, float(prev_match.get("ink_h") or 0.0))
+        evidence["drawn_ink_h_ratio"] = round(drawn, 3)
+        evidence["drawn_label"] = match.get("text")
+        if abs(drawn - 1.0) <= 0.03:
+            n_prev = prev.get("n_glyph")
+            n_cur = cur.get("n_glyph")
+            if isinstance(n_prev, int) and isinstance(n_cur, int) and n_prev != n_cur:
+                artifact = "glyph_set"
+            elif abs(g_ratio - 1.0) <= SCALE_GLYPH_STEADY:
+                artifact = "regroup" if (w_ratio >= 1.15 or w_ratio <= 0.87) else "outline"
+            else:
+                artifact = "glyph_partial"
+            return {"cause": "detector_artifact", "artifact": artifact, "evidence": evidence,
+                    "matched": True}
+    proportional = (abs(g_ratio - h_ratio) <= SCALE_GLYPH_BOX_TOL
+                    and abs(w_ratio - h_ratio) <= SCALE_GLYPH_BOX_TOL
+                    and abs(a_ratio ** 0.5 - g_ratio) <= SCALE_AREA_TOL)
+    if proportional:
+        return {"cause": "label_scale", "artifact": None, "evidence": evidence,
+                "matched": None if match is None else True}
+    n_prev = prev.get("n_glyph")
+    n_cur = cur.get("n_glyph")
+    if isinstance(n_prev, int) and isinstance(n_cur, int) and n_prev != n_cur:
+        artifact = "glyph_set"           # the median is over a different set of glyphs
+    elif abs(g_ratio - 1.0) <= SCALE_GLYPH_STEADY:
+        # The glyphs kept their size: the box changed around them.
+        if h_ratio <= 0.85 and w_ratio >= 1.05:
+            artifact = "regroup"         # two rows became one (or one became two)
+        elif w_ratio >= 1.15 or w_ratio <= 0.87:
+            artifact = "regroup"         # a word joined / left the dilated line cluster
+        else:
+            artifact = "outline"         # the box caught a stroke, dash or contour
+    else:
+        artifact = "glyph_partial"       # the glyph median itself moved without the box scale
+    return {"cause": "detector_artifact", "artifact": artifact, "evidence": evidence,
+            "matched": None if match is None else True}
 
 
 def analyze_captions(bgr: np.ndarray) -> dict:
@@ -863,9 +1002,14 @@ def evaluate_motion_strip(
     interval_s: float = 0.4,
     rhythm_table: dict | None = None,
     rhythm: dict | None = None,
+    label_traces: list[dict] | None = None,
 ) -> dict:
     """Motion-strip QC. ``rhythm`` may pass pre-measured ``measure_rhythm`` output (and
-    ``rhythm_table`` the learned bands) to add the WARN-only reference-spread checks (§2)."""
+    ``rhythm_table`` the learned bands) to add the WARN-only reference-spread checks (§2).
+
+    ``label_traces`` is the render's own ``<episode>.label_traces.json`` rows (optional): it
+    lets a scale-pop event say which drawn label it belongs to, or that no label was there at
+    all (plate ink read as a line). It never changes the pop test or its thresholds."""
     rules = yaml.safe_load(rules_path.read_text(encoding="utf-8")).get("motion_strip_qc", {})
     frames = sample_frames_interval(video_path, interval_s=interval_s)
     if not frames:
@@ -873,6 +1017,7 @@ def evaluate_motion_strip(
 
     prev_labels: list[dict] = []
     scale_pops: list[dict] = []
+    trk_next = 1
     caption_records: list[dict] = []
     crossfade_overlaps: list[dict] = []
     shadow_samples: list[dict] = []
@@ -897,6 +1042,24 @@ def evaluate_motion_strip(
 
         # 1. Label/unit scale pops across matched persistent lines
         cur_labels = extract_map_label_lines(bgr)
+        # A stable id per text line, carried across samples by the same 32 px match the pop
+        # test uses: without it an event is only "some box at t=", and neither the sheet crop
+        # nor the cause can point at the label that popped.
+        for cl in cur_labels:
+            near = None
+            near_d = 1e9
+            for pl in prev_labels:
+                d = math.hypot(cl["cx"] - pl["cx"], cl["cy"] - pl["cy"])
+                if d < 32.0 and d < near_d:
+                    near, near_d = pl, d
+            if near is not None:
+                cl["trk"] = near.get("trk")
+                cl["t_prev"] = near.get("t_s")
+            else:
+                cl["trk"] = f"L{trk_next:02d}"
+                trk_next += 1
+                cl["t_prev"] = None
+            cl["t_s"] = t_s
         if prev_labels:
             for cl in cur_labels:
                 best = None
@@ -917,11 +1080,34 @@ def evaluate_motion_strip(
                     ch, bh = cl.get("glyph_h") or cl["h"], best.get("glyph_h") or best["h"]
                     h_pop_pct = abs(ch - bh) / max(1.0, min(ch, bh)) * 100.0
                     if w_diff_frac < 0.30 and a_diff_frac >= 0.08 and h_pop_pct >= warn_pop:
+                        box_cur = [float(v) * SCALE_TO_1080 for v in cl["bbox"]]
+                        box_prev = [float(v) * SCALE_TO_1080 for v in best["bbox"]]
+                        m_cur = match_renderer_label(box_cur, t_s, label_traces)
+                        m_prev = match_renderer_label(box_prev, best.get("t_s") or (t_s - interval_s),
+                                                      label_traces)
+                        cls = classify_scale_pop(best, cl, m_cur, m_prev, checked=label_traces is not None)
                         scale_pops.append({
                             "t_s": t_s,
+                            "id": cl.get("trk"),
+                            "prev_t_s": best.get("t_s"),
+                            "match_px": round(float(best_d), 1),
                             "h_prev_1080": round(bh * SCALE_TO_1080, 1),
                             "h_cur_1080": round(ch * SCALE_TO_1080, 1),
+                            "w_prev_1080": round(float(best["w"]) * SCALE_TO_1080, 1),
+                            "w_cur_1080": round(float(cl["w"]) * SCALE_TO_1080, 1),
+                            "glyph_prev_1080": round(float(best.get("glyph_h") or best["h"]) * SCALE_TO_1080, 1),
+                            "glyph_cur_1080": round(float(cl.get("glyph_h") or cl["h"]) * SCALE_TO_1080, 1),
                             "pop_pct": round(h_pop_pct, 1),
+                            "bbox_prev_1080": [int(round(float(v) * SCALE_TO_1080)) for v in best["bbox"]],
+                            "bbox_cur_1080": [int(round(float(v) * SCALE_TO_1080)) for v in cl["bbox"]],
+                            "cx_1080": int(round(float(cl["cx"]) * SCALE_TO_1080)),
+                            "cy_1080": int(round(float(cl["cy"]) * SCALE_TO_1080)),
+                            "renderer_label": m_cur,
+                            "prev_renderer_label": m_prev,
+                            "matched": cls.get("matched"),
+                            "cause": cls["cause"],
+                            "artifact": cls["artifact"],
+                            "evidence": cls["evidence"],
                         })
                         flag(t_s, "POP")
         prev_labels = cur_labels
@@ -1120,6 +1306,18 @@ def evaluate_motion_strip(
     }
 
 
+def default_trace_path(video: Path) -> Path:
+    """``<episode>.mp4`` -> ``<episode>.label_traces.json`` (the render's own sidecar)."""
+    return Path(video).with_suffix("").with_suffix(".label_traces.json")
+
+
+def load_label_traces(path: Path | None) -> list[dict] | None:
+    if path is None or not Path(path).is_file():
+        return None
+    raw = json.loads(Path(path).read_text(encoding="utf-8"))
+    return raw.get("traces") if isinstance(raw, dict) else raw
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--video", type=Path, required=True)
@@ -1127,10 +1325,22 @@ def main():
     ap.add_argument("--out-json", type=Path, default=GE.out_dir() / "qc_motion_strip_report.json")
     ap.add_argument("--rules", type=Path, default=RULES_DEFAULT)
     ap.add_argument("--interval-s", type=float, default=0.4)
+    ap.add_argument("--label-traces", type=Path, default=None,
+                    help="<episode>.label_traces.json: name each pop's drawn label (or prove "
+                         "no label was there). Optional; the pop test is unchanged without it.")
     ap.add_argument("--strict", action="store_true")
     args = ap.parse_args()
 
-    rep = evaluate_motion_strip(args.video, args.out_png, args.rules, args.interval_s)
+    traces = None
+    trace_path = args.label_traces
+    if trace_path is None:
+        # The render writes <episode>.label_traces.json next to <episode>.mp4 (that is exactly
+        # the CI layout), so the join works without a flag and no workflow line has to change.
+        guess = default_trace_path(args.video)
+        trace_path = guess if guess.is_file() else None
+    traces = load_label_traces(trace_path)
+    rep = evaluate_motion_strip(args.video, args.out_png, args.rules, args.interval_s,
+                                label_traces=traces)
     args.out_json.parent.mkdir(parents=True, exist_ok=True)
     args.out_json.write_text(json.dumps(rep, indent=2), encoding="utf-8")
     print(f"Motion Strip QC: {rep['status']} | counts={rep['summary_counts']} | frames={rep['frame_count']}")

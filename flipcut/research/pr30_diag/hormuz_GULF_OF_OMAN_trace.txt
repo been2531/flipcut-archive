@@ -1,0 +1,21 @@
+# hormuz_strait.label_traces.json: 429 rows, 17 labels, 13 re-seats, 2 rest hops (step>1px)
+
+## geo:GULF OF OMAN
+     t  why                 off           seat       pref      clamp    occ   edge    a  detail
+ 37.40  band   (  +0.00, +12.00)  ( +0.0,+12.0)  ( +0, +0) (  +0,  +0)   0.01   0.00  1.0   dodge 12.0px · hit asset 0.9%
+ 37.60  pin    (  +0.00, +12.00)  ( +0.0,+12.0)  ( +0, +0) (  +0,  +0)   0.02   0.00  1.0   dodge 12.0px
+ 37.80  cover  (  +0.00, +16.00)  ( +0.0,+18.0)  ( +0, +0) (  +0,  +0)   0.02   0.00  1.0   hold lost: cover · held-seat occ 2.6% · dodge 18.0px · hit asset 1.7%
+ 38.00  cover  (  +0.00, +18.00)  ( +0.0,+18.0)  ( +0, +0) (  +0,  +0)   0.02   0.00  1.0   hold lost: cover · held-seat occ 2.2% · dodge 18.0px · hit asset 1.9%
+ 38.20  cover  (  +0.00, +24.00)  ( +0.0,+24.0)  ( +0, +0) (  +0,  +0)   0.01   0.00  1.0   hold lost: cover · held-seat occ 2.3% · dodge 24.0px · hit asset 1.4%
+ 38.40  cover  (  +0.00, +42.00)  ( +0.0,+42.0)  ( +0, +0) (  +0,  +0)   0.01   0.00  1.0   hold lost: cover · held-seat occ 5.7% · dodge 42.0px · hit asset 0.8%
+ 38.60  pin    (  +0.00, +42.00)  ( +0.0,+42.0)  ( +0, +0) (  +0,  +0)   0.00   0.00  1.0   dodge 42.0px
+
+## re-seats
+  t=37.80s  seat [0.0, 12.0] -> [0.0, 18.0] (6.0px)  trigger=cover  hold lost: cover · held-seat occ 2.6% · dodge 18.0px · hit asset 1.7%
+  t=38.20s  seat [0.0, 18.0] -> [0.0, 24.0] (6.0px)  trigger=cover  hold lost: cover · held-seat occ 2.3% · dodge 24.0px · hit asset 1.4%
+  t=38.40s  seat [0.0, 24.0] -> [0.0, 42.0] (18.0px)  trigger=cover  hold lost: cover · held-seat occ 5.7% · dodge 42.0px · hit asset 0.8%
+
+## rest hops
+  t=38.00s  moved 2.00px  offset=[0.0, 18.0] seat=[0.0, 18.0]  converging=False  hold lost: cover · held-seat occ 2.2% · dodge 18.0px · hit asset 1.9%
+
+json: /workspace/tmp/pr30_diag/hormuz_GULF_OF_OMAN.json

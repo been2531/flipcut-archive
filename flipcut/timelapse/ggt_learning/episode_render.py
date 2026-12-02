@@ -1840,6 +1840,16 @@ def _line_coords(geom) -> list[list[tuple[float, float]]]:
 
 def _queue_label(self, ctx, text, x, y, dx=0.0, dy=0.0, rid=None, kind="place", font=None, follow=False,
                  tilt=0.0, style_px=None):
+    # P1-C: one line the first time a type tag reaches the queue, so a CI log says which generic
+    # name was put on screen, when, on which beat - before any gate reports on it.
+    if str(rid or "").startswith("type:"):
+        seen = getattr(self, "tag_queued", None)
+        if seen is None:
+            seen = self.tag_queued = set()
+        if str(rid) not in seen:
+            seen.add(str(rid))
+            print(f"[type-tag] queued {text!r} id={rid} t={float(ctx.get('t') or 0.0):.2f}s "
+                  f"beat={ctx.get('bid')}", flush=True)
     # Reserve the box the painter actually covers (measured, tilt included), so layout, the
     # safe-band clamp and G-LBL-INK-MATCH all talk about the same rectangle.
     tw, th = self.text.ink_size(kind, text, None, px=style_px, tilt_deg=float(tilt or 0.0))
@@ -2221,6 +2231,8 @@ def _draw_ship(self, ctx, asset_id: str, rt: dict, n: int, route_name: str = "",
             if req.get("type_tag") and not any(t.get("text") == req["text"] for t in self.tag_records):
                 self.tag_records.append({"t": round(float(t), 3), "beat": ctx["bid"],
                                          "asset": asset_id, "text": req["text"],
+                                         "label_id": req.get("id"),
+                                         "requested_t": round(float(fr.t_on or t), 3),
                                          "hold_s": float((self.tokens["ggt"]["ident_tag"] or {}).get("hold_s") or 1.3),
                                          "first_appearance": True})
     pop = self.stage.callouts.pop_mul(tag_key, t)
@@ -2433,6 +2445,8 @@ def op_strikes(self, ctx, op):
                     if req.get("type_tag") and not any(t.get("text") == req["text"] for t in self.tag_records):
                         self.tag_records.append({"t": round(float(t), 3), "beat": ctx["bid"],
                                                  "asset": aid, "text": req["text"],
+                                                 "label_id": req.get("id"),
+                                                 "requested_t": round(float(t0m), 3),
                                                  "hold_s": float((self.tokens["ggt"]["ident_tag"] or {}).get("hold_s") or 1.3),
                                                  "first_appearance": True})
             pop = self.stage.callouts.pop_mul(tag_key, t)
@@ -3063,7 +3077,7 @@ def build_audio(spec: dict, timing: dict, work_dir: Path, total: float) -> Path:
 # --------------------------------------------------------------------------- QC
 
 def qc_report(renderer: EpisodeRenderer, out_stem: Path, audio: Path, total: float,
-              presets: dict) -> dict:
+              presets: dict, log=print) -> dict:
     plan, spec = renderer.plan, renderer.spec
     labels_by_beat = _labels_by_beat(renderer)
     cam_qc = CP.validate_plan(plan, spec_for_qc(renderer, labels_by_beat), presets)
@@ -3093,8 +3107,25 @@ def qc_report(renderer: EpisodeRenderer, out_stem: Path, audio: Path, total: flo
         band.append(QC.banding_metrics(bare))
     worst = max(band, key=lambda b: b["bi"]) if band else {"bi": 0.0, "status": "SKIP", "detail": ""}
 
-    tags = QGT.evaluate([{"text": r["text"], "t": r.get("t"), "id": r.get("id")}
-                         for r in renderer.stage.labels.traces])
+    # P1-C: the gate's own input is unchanged (text/t/id, every sample counted as visible -
+    # fixing that is a separate change), but the detail log also gets the alpha-bearing rows so
+    # a failing run can state the painted run beside the measured one.
+    tag_input = [{"text": r["text"], "t": r.get("t"), "id": r.get("id")}
+                 for r in renderer.stage.labels.traces]
+    tag_rows = [{"text": r.get("text"), "t": r.get("t"), "id": r.get("id"), "alpha": r.get("alpha")}
+                for r in renderer.stage.labels.traces]
+    tags = QGT.evaluate(tag_input)
+    tags["requests"] = list(getattr(renderer, "tag_records", []) or [])
+    if not tags.get("pass"):
+        log("[qc] generic tags FAIL - detail:")
+        for line in QGT.describe(tags, tag_rows, dt=QC_GATE_STEP_S):
+            log("   " + line)
+        for req in tags["requests"][:8]:
+            log("   requested {text!r} at t={t}s hold={hold}s beat={beat} asset={asset}".format(
+                text=req.get("text"), t=req.get("t"), hold=req.get("hold_s"),
+                beat=req.get("beat"), asset=req.get("asset")))
+        if not tags.get("violations"):
+            log("   (the gate reported no violation rows; see tags above)")
     occ_worst = max((f["worst"] for f in renderer.occ_frames), default=0.0)
     renderer.occlusion_worst = float(occ_worst)
     (out_stem.parent / f"{out_stem.name}.generic_tags_qc.json").write_text(json.dumps(tags, indent=1))
@@ -3570,7 +3601,7 @@ def render(spec_path: Path, out_mp4: Path, plates_dir: Path, work_dir: Path,
         del renderer.region_frames[:n_region]
         log(f"[5/6] audit {n} frames at {audit_fps:g} fps (no video)")
         _dump(renderer)
-        doc = qc_report(renderer, stem, audio, total, presets)
+        doc = qc_report(renderer, stem, audio, total, presets, log=log)
         doc["render_s"] = round(time.time() - t_start, 1)
         doc["audit_fps"] = float(audit_fps)
         (stem.parent / f"{stem.name}.episode_qc.json").write_text(json.dumps(doc, indent=1))
@@ -3617,7 +3648,7 @@ def render(spec_path: Path, out_mp4: Path, plates_dir: Path, work_dir: Path,
     # ``--qc-only`` builds them: the 30 fps pass above wrote the video, this pass measures it.
     judge = _new_renderer(spec_path, Path(plates_dir), work_dir)
     gate_replay(judge, QC_GATE_STEP_S, log=log)
-    doc = qc_report(judge, stem, audio, total, presets)
+    doc = qc_report(judge, stem, audio, total, presets, log=log)
     doc["render_s"] = round(time.time() - t_start, 1)
     doc["qc_pass"] = {"step_s": QC_GATE_STEP_S, "mode": "canonical_replay"}
     (stem.parent / f"{stem.name}.episode_qc.json").write_text(json.dumps(doc, indent=1))
@@ -3627,6 +3658,12 @@ def render(spec_path: Path, out_mp4: Path, plates_dir: Path, work_dir: Path,
         f"generic tags {'PASS' if doc['generic_tags']['pass'] else 'FAIL'}")
     if doc["label_gates"]["violations"]:
         log("   label gate violations: " + "; ".join(doc["label_gates"]["violations"]))
+    if not doc["generic_tags"].get("pass"):
+        # P1-C: the summary must name the tag, not only say FAIL (the detail block in qc_report
+        # already printed the painted run; this repeats the shortest form next to the verdict).
+        for bad in (doc["generic_tags"].get("violations") or [])[:4]:
+            log(f"   generic tag fail: {bad.get('text')!r} t0={bad.get('t0')}s "
+                f"hold={bad.get('hold_s')}s reason={bad.get('reason')}")
     return doc
 
 
@@ -3644,7 +3681,7 @@ def run_qc_only(spec_path: Path, out_mp4: Path, plates_dir: Path, work_dir: Path
     # gates measure (text dwell, tracer bands, hull position, asset heading). Frames are
     # discarded; the same replay is what a rendered episode uses (see gate_replay).
     gate_replay(renderer, step_s, log=log)
-    return qc_report(renderer, stem, audio, total, presets)
+    return qc_report(renderer, stem, audio, total, presets, log=log)
 
 
 def main(argv=None) -> int:

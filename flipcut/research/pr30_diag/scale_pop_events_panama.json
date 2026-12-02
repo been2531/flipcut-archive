@@ -1,0 +1,197 @@
+{
+ "video": "/workspace/tmp/diag_ci/panama_canal.mp4",
+ "interval_s": 0.4,
+ "frame_count": 164,
+ "status": "WARN",
+ "max_label_scale_pop_pct": 23.1,
+ "label_scale_pop_events": [
+  {
+   "t_s": 12.8,
+   "id": "L08",
+   "prev_t_s": 12.4,
+   "match_px": 27.4,
+   "h_prev_1080": 36.0,
+   "h_cur_1080": 42.0,
+   "w_prev_1080": 50.0,
+   "w_cur_1080": 54.0,
+   "glyph_prev_1080": 36.0,
+   "glyph_cur_1080": 42.0,
+   "pop_pct": 16.7,
+   "bbox_prev_1080": [
+    502,
+    856,
+    50,
+    38
+   ],
+   "bbox_cur_1080": [
+    552,
+    870,
+    54,
+    44
+   ],
+   "cx_1080": 579,
+   "cy_1080": 892,
+   "renderer_label": null,
+   "prev_renderer_label": null,
+   "matched": false,
+   "cause": "detector_artifact",
+   "artifact": "plate_ink",
+   "evidence": {
+    "glyph_ratio": 1.167,
+    "h_ratio": 1.158,
+    "w_ratio": 1.08,
+    "area_ratio": 1.097,
+    "sqrt_area_ratio": 1.047,
+    "ink_density_prev": 0.413,
+    "ink_density_cur": 0.362,
+    "n_glyph_prev": 2,
+    "n_glyph_cur": 2
+   }
+  },
+  {
+   "t_s": 14.0,
+   "id": "L08",
+   "prev_t_s": 13.6,
+   "match_px": 7.4,
+   "h_prev_1080": 48.0,
+   "h_cur_1080": 54.0,
+   "w_prev_1080": 64.0,
+   "w_cur_1080": 70.0,
+   "glyph_prev_1080": 48.0,
+   "glyph_cur_1080": 54.0,
+   "pop_pct": 12.5,
+   "bbox_prev_1080": [
+    604,
+    900,
+    64,
+    50
+   ],
+   "bbox_cur_1080": [
+    608,
+    910,
+    70,
+    56
+   ],
+   "cx_1080": 643,
+   "cy_1080": 938,
+   "renderer_label": null,
+   "prev_renderer_label": null,
+   "matched": false,
+   "cause": "detector_artifact",
+   "artifact": "plate_ink",
+   "evidence": {
+    "glyph_ratio": 1.125,
+    "h_ratio": 1.12,
+    "w_ratio": 1.094,
+    "area_ratio": 1.096,
+    "sqrt_area_ratio": 1.047,
+    "ink_density_prev": 0.366,
+    "ink_density_cur": 0.328,
+    "n_glyph_prev": 2,
+    "n_glyph_cur": 2
+   }
+  },
+  {
+   "t_s": 14.0,
+   "id": "L07",
+   "prev_t_s": 13.6,
+   "match_px": 13.8,
+   "h_prev_1080": 32.0,
+   "h_cur_1080": 26.0,
+   "w_prev_1080": 170.0,
+   "w_cur_1080": 170.0,
+   "glyph_prev_1080": 32.0,
+   "glyph_cur_1080": 26.0,
+   "pop_pct": 23.1,
+   "bbox_prev_1080": [
+    380,
+    1160,
+    170,
+    44
+   ],
+   "bbox_cur_1080": [
+    374,
+    1190,
+    170,
+    38
+   ],
+   "cx_1080": 459,
+   "cy_1080": 1209,
+   "renderer_label": {
+    "id": "geo:PACIFIC",
+    "text": "Pacific",
+    "t": 14.0,
+    "cover": 0.97,
+    "ink_w": 175.0,
+    "ink_h": 46.0
+   },
+   "prev_renderer_label": {
+    "id": "geo:PACIFIC",
+    "text": "Pacific",
+    "t": 13.6,
+    "cover": 0.89,
+    "ink_w": 175.0,
+    "ink_h": 46.0
+   },
+   "matched": true,
+   "cause": "detector_artifact",
+   "artifact": "glyph_partial",
+   "evidence": {
+    "glyph_ratio": 0.812,
+    "h_ratio": 0.864,
+    "w_ratio": 1.0,
+    "area_ratio": 0.842,
+    "sqrt_area_ratio": 0.918,
+    "ink_density_prev": 0.345,
+    "ink_density_cur": 0.337,
+    "n_glyph_prev": 7,
+    "n_glyph_cur": 7,
+    "drawn_ink_h_ratio": 1.0,
+    "drawn_label": "Pacific"
+   }
+  },
+  {
+   "t_s": 18.8,
+   "id": "L08",
+   "prev_t_s": 18.4,
+   "match_px": 17.2,
+   "h_prev_1080": 56.0,
+   "h_cur_1080": 50.0,
+   "w_prev_1080": 76.0,
+   "w_cur_1080": 66.0,
+   "glyph_prev_1080": 56.0,
+   "glyph_cur_1080": 50.0,
+   "pop_pct": 12.0,
+   "bbox_prev_1080": [
+    614,
+    926,
+    76,
+    60
+   ],
+   "bbox_cur_1080": [
+    602,
+    900,
+    66,
+    52
+   ],
+   "cx_1080": 635,
+   "cy_1080": 926,
+   "renderer_label": null,
+   "prev_renderer_label": null,
+   "matched": false,
+   "cause": "detector_artifact",
+   "artifact": "plate_ink",
+   "evidence": {
+    "glyph_ratio": 0.893,
+    "h_ratio": 0.867,
+    "w_ratio": 0.868,
+    "area_ratio": 0.792,
+    "sqrt_area_ratio": 0.89,
+    "ink_density_prev": 0.321,
+    "ink_density_cur": 0.338,
+    "n_glyph_prev": 2,
+    "n_glyph_cur": 2
+   }
+  }
+ ]
+}

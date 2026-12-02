@@ -579,9 +579,14 @@ class LabelSmoother:
         hw, hh = w / 2.0, h / 2.0
         return (int(round(x - hw)), int(round(y - hh)), int(round(x + hw)), int(round(y + hh)))
 
-    def _band_fit(self, box: tuple[int, int, int, int],
-                  band: tuple[float, float] | None = None) -> tuple[float, float] | None:
-        """(cx, cy) needed to fit the box in frame + band, or None if past clamp_max."""
+    def _band_shift(self, box: tuple[int, int, int, int],
+                    band: tuple[float, float] | None = None) -> tuple[float, float]:
+        """The (dx, dy) that would put the box inside frame + band, whatever its size.
+
+        Split out of ``_band_fit`` so a trace can report *how far* a seat was out of the band
+        when the clamp budget refused it (P0-C: a re-seat forced by the band has to name the
+        pixels, not just the word).
+        """
         top, bottom = band if band is not None else self.band
         dx = 0.0
         dy = 0.0
@@ -593,6 +598,12 @@ class LabelSmoother:
             dy = top - box[1]
         elif box[3] > bottom:
             dy = bottom - box[3]
+        return float(dx), float(dy)
+
+    def _band_fit(self, box: tuple[int, int, int, int],
+                  band: tuple[float, float] | None = None) -> tuple[float, float] | None:
+        """(cx, cy) needed to fit the box in frame + band, or None if past clamp_max."""
+        dx, dy = self._band_shift(box, band)
         if abs(dx) > self.clamp_max + 1e-6 or abs(dy) > self.clamp_max + 1e-6:
             return None
         return (float(dx), float(dy))
@@ -666,7 +677,7 @@ class LabelSmoother:
             tr.rel_t0 = None
             return self._record(tr, rid, None, LL.LabelSpec(tr.text, 0, 0, 1, 1, kind=tr.kind),
                                 tr.last_asset[0], tr.last_asset[1],
-                                hx, hy, 1.0, 0.0, held=True)
+                                hx, hy, 1.0, 0.0, held=True, why="hold")
         was_drawn = bool(tr.drawn)
         tr.drawn = False
         tr.rel_t0 = None
@@ -789,6 +800,10 @@ class LabelSmoother:
         # the pre-placement pass: a number that drifts back under a held name is a collision the
         # G-NUM-NOOVERLAP gate sees (panama t=62.8, 1 px).
         label_boxes: list[tuple[int, int, int, int]] = list(self._held_label_ink(requests))
+        # Diagnostic only: the kind of every reserved box (asset sprite / label ink / the gap ring
+        # around a label). It lets a trace say *what* a label dodged instead of just that it
+        # moved, which is what the P0-C dump needs; nothing reads it to choose a seat.
+        reserved_kind: list[str] = ["asset"] * len(reserved)
         offsets = _drift_offsets(self.drift_max)
         for req in requests:
             rid = req["id"]
@@ -835,19 +850,29 @@ class LabelSmoother:
             # Only assets get that exemption - text already on screen always counts, or a value
             # anchored inside a place name never saw the name it was covering (G-NUM-NOOVERLAP).
             own = [b for b in (asset_boxes or []) if b[0] <= ax <= b[2] and b[1] <= ay <= b[3]]
-            obstacles = [b for b in reserved if b not in own]
+            keep = [i for i, b in enumerate(reserved) if b not in own]
+            obstacles = [reserved[i] for i in keep]
+            obstacle_kind = [reserved_kind[i] for i in keep]
             if kind == "number":
                 # A value must not sit on a place name either: text already on screen from an
                 # earlier beat is an obstacle for the hold test as well as for the search
                 # (otherwise the hold pins the value and the step-past block is the only
                 # thing that could move it, which is a re-seat the gate would read as drift).
-                obstacles = obstacles + [b for b in label_boxes if b not in obstacles]
+                extra = [b for b in label_boxes if b not in obstacles]
+                obstacles = obstacles + extra
+                obstacle_kind = obstacle_kind + ["label"] * len(extra)
             budget = self.number_drift if kind == "number" else self.drift_max
             if budget > self.drift_max + 1e-6:
                 offsets = _drift_offsets(budget)
             frozen = self._anchor_step(tr, ax, ay) > self.freeze_px
             chosen = None
             pinned = False
+            # Why the hysteresis hold was not available this frame (diagnostic): "band" when the
+            # held seat can no longer be made legal inside the clamp budget, "cover" when an
+            # asset/label box sits on it.
+            pin_fail = ""
+            # The held seat's own numbers when the hold had to be abandoned (diagnostic).
+            pin_extra: dict = {}
             if tr.drawn:
                 # G-LBL-REST hysteresis: a label holds the offset it already has while that
                 # offset is still clear, instead of re-running the spiral and hopping toward
@@ -875,6 +900,13 @@ class LabelSmoother:
                         chosen = (off_now, clamp_now, cbox_now, occ_now, edge_now,
                                   occ_now + line_now + self.edge_penalty * edge_now)
                         pinned = True
+                    else:
+                        pin_fail = "cover"
+                        pin_extra = {"pin_occ": round(float(occ_now), 4)}
+                else:
+                    pin_fail = "band"
+                    need = self._band_shift(box_now, band_k)
+                    pin_extra = {"pin_clamp_need": [round(need[0], 1), round(need[1], 1)]}
             for dx, dy in offsets:
                 if pinned:
                     break
@@ -904,6 +936,11 @@ class LabelSmoother:
                 continue
             off, clamp, cbox, occ, edge, _score = chosen
             tr.to_off = (off[0], off[1])
+            why, why_detail = self._why_for(pinned, pin_fail, off, tr.pref, clamp, occ,
+                                            self._ink(spec, ax + off[0] + clamp[0], ay + off[1] + clamp[1]),
+                                            edge, lines, obstacles, obstacle_kind)
+            if pin_extra:
+                why_detail.update(pin_extra)
             if kind == "number" and label_boxes and not pinned and LL.occluded_frac(
                     LL.expand_box(cbox, self.ink_gap_px), label_boxes) > 1e-6:
                 # A value never sits on a place name (request §4: "30% OF CONTAINER TRAFFIC"
@@ -943,6 +980,7 @@ class LabelSmoother:
             if occ > 0.5:
                 # An asset or a route line covers most of the box: not drawing the label is
                 # better than drawing it under a ship (G-LBL-OCC).
+                why, why_detail = "cover", {"occ": round(float(occ), 3), "hidden": True}
                 rec = self._hide_or_hold(tr, tt, rid, ax, ay)
                 if rec:
                     out.append(rec)
@@ -1039,13 +1077,17 @@ class LabelSmoother:
             if beat_end is not None:
                 tr.beat_end = float(beat_end)
             out.append(self._record(tr, rid, req, spec, ax, ay, x, y, alpha, occ, held=False,
-                                    snapped=snapped, box_occ=box_occ, edge=edge, leader=leader))
+                                    snapped=snapped, box_occ=box_occ, edge=edge, leader=leader,
+                                    why=("snap" if snapped and why in ("pref", "pin") else why),
+                                    why_detail=why_detail))
             reserved.append(cbox)
+            reserved_kind.append("label")
             if kind != "number":
                 label_boxes.append(cbox)
                 if self.label_gap > 0.0:
                     g = self.label_gap / 2.0
                     reserved.append((cbox[0] - g, cbox[1] - g, cbox[2] + g, cbox[3] + g))
+                    reserved_kind.append("label_gap")
         # latched labels: hold for min dwell, release after it
         for rid, tr in self.tracks.items():
             if rid in live or not tr.drawn:
@@ -1054,7 +1096,8 @@ class LabelSmoother:
             if age < self.min_dwell:
                 out.append(self._record(tr, rid, None, LL.LabelSpec(tr.text, 0, 0, 1, 1, kind=tr.kind),
                                         tr.last_asset[0], tr.last_asset[1],
-                                        tr.last_xy[0], tr.last_xy[1], 1.0, 0.0, held=True))
+                                        tr.last_xy[0], tr.last_xy[1], 1.0, 0.0, held=True,
+                                        why="hold"))
                 tr.vis_last = tt
                 tr.rel_t0 = None
                 continue
@@ -1067,7 +1110,8 @@ class LabelSmoother:
                 continue
             out.append(self._record(tr, rid, None, LL.LabelSpec(tr.text, 0, 0, 1, 1, kind=tr.kind),
                                     tr.last_asset[0], tr.last_asset[1],
-                                    tr.last_xy[0], tr.last_xy[1], 1.0 - u, 0.0, held=True))
+                                    tr.last_xy[0], tr.last_xy[1], 1.0 - u, 0.0, held=True,
+                                    why="fade"))
             tr.vis_last = tt
         self.reset_unused(live)
         return out
@@ -1138,10 +1182,83 @@ class LabelSmoother:
             self.suppress_log.append({"t": t, "hidden": sorted(hide), "held": held})
         return recs
 
+    @staticmethod
+    def _overlap_hits(ink, obstacles, kinds, top: int = 2) -> list[dict]:
+        """Which reserved boxes cover this ink box, as a fraction of the ink (diagnostic).
+
+        The placement search already knows the total ``occ``; the trace should also say what
+        produced it (an asset sprite, another label's ink, or the gap ring around one), which
+        is the difference between "the ship it names is under the word" and "another name was
+        already there" when a dump is read back.
+        """
+        x0, y0, x1, y1 = (float(v) for v in ink)
+        area = max(1.0, (x1 - x0) * (y1 - y0))
+        hits: list[dict] = []
+        for b, k in zip(obstacles or [], kinds or []):
+            bx0, by0, bx1, by1 = (float(v) for v in b)
+            w = min(x1, bx1) - max(x0, bx0)
+            h = min(y1, by1) - max(y0, by0)
+            if w > 0 and h > 0:
+                hits.append({"kind": str(k), "frac": round(w * h / area, 3)})
+        hits.sort(key=lambda d: -d["frac"])
+        return hits[:top]
+
+    def _why_for(self, pinned: bool, pin_fail: str, off, pref, clamp, occ: float, ink,
+                 edge: float, lines, obstacles, kinds) -> tuple[str, dict]:
+        """One-word reason for this frame's seat, with the numbers that produced it.
+
+        The vocabulary is the answer to "what moved the label":
+
+        * ``pin``   - it kept the seat it had (G-LBL-REST hysteresis, nothing asked for it);
+        * ``pref``  - its preferred offset was clear, no clamp needed;
+        * ``band``  - the seat changed so the box stays inside the frame/typography band
+          (the anchor left the band, or the clamp budget was exceeded);
+        * ``cover`` - an asset or another label covered the type, so it dodged;
+        * ``line``  - a route/measurement stroke was preferred away from;
+        * ``coast`` - the plate's coastline/border hairline was preferred away from;
+        * ``snap``  - a mid-hop position was finished early to stay legal.
+
+        ``pin_fail`` says why the hysteresis seat was unavailable (``band`` or ``cover``), which
+        is the trigger a re-seat trace has to name; it is diagnostic data only and no branch
+        below reads it.
+        """
+        dodge = round(math.hypot(off[0] - pref[0], off[1] - pref[1]), 2)
+        clamp_xy = [round(float(clamp[0]), 1), round(float(clamp[1]), 1)] if clamp else None
+        detail = {"dodge": dodge, "clamp": clamp_xy, "occ": round(float(occ), 4)}
+        if pinned:
+            detail["pinned"] = True
+            return "pin", detail
+        line_cov = LL.line_cover_frac(ink, lines, self.line_px)
+        detail["line"] = round(float(line_cov), 4)
+        detail["edge"] = round(float(edge), 4)
+        if pin_fail:
+            detail["pin_fail"] = pin_fail
+        hits = self._overlap_hits(ink, obstacles, kinds)
+        if hits:
+            detail["hits"] = hits
+        if occ > 0.02 or pin_fail == "cover":
+            # The held seat was covered (pin_fail) even when the new seat is clear enough to
+            # keep the label under the 2 % draw limit: the re-seat was still a cover dodge.
+            return "cover", detail
+        if pin_fail == "band" or (clamp_xy and max(abs(clamp_xy[0]), abs(clamp_xy[1])) > 0.5):
+            detail["clamp_budget"] = round(float(self.clamp_max), 1)
+            return "band", detail
+        if line_cov > 1e-6:
+            return "line", detail
+        if edge > 1e-6:
+            return "coast", detail
+        if dodge <= 0.5:
+            return "pref", detail
+        # A dodge with no obstacle, no line, no coast and no clamp left: the preferred seat was
+        # rejected by the band budget (a candidate that needs more than clamp_max), so the seat
+        # that survived the spiral is a band decision as well.
+        return "band", detail
+
     def _record(self, tr: _Track, rid: str, req: dict | None, spec: LL.LabelSpec,
                 ax: float, ay: float, x: float, y: float, alpha: float, occ: float,
                 held: bool, snapped: bool = False, box_occ: float | None = None,
-                edge: float = 0.0, leader: dict | None = None) -> dict:
+                edge: float = 0.0, leader: dict | None = None,
+                why: str = "", why_detail: dict | None = None) -> dict:
         bbox = self._bbox(spec, x, y) if req is not None else tr.last_bbox
         ink = self._ink(spec, x, y) if req is not None else getattr(tr, "last_ink", tr.last_bbox)
         if req is not None:
@@ -1180,6 +1297,8 @@ class LabelSmoother:
             "px": round(float(tr.pref[0]), 3), "py": round(float(tr.pref[1]), 3),
             "tx": round(float(getattr(tr, "to_off", tr.pref)[0]), 3),
             "ty": round(float(getattr(tr, "to_off", tr.pref)[1]), 3),
+            "why": str(why or ""),
+            "why_detail": (why_detail or {}),
         })
         return rec
 
