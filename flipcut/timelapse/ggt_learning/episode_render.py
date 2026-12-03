@@ -1134,6 +1134,10 @@ class EpisodeRenderer:
         # Units are composited after the caption band dim: a hull that scored with the map
         # annotation would dissolve to 30 % exactly where a beat frames it low in shot.
         asset_ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        # Non-map devices (photo card / magnifier / inset) get their own layer between the map
+        # graphics and the typography: above the route and the washes they sit on, below every
+        # word, so a name is never printed on a photograph and a route never crosses a card.
+        dev_ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         asset_d = ImageDraw.Draw(asset_ov)
         # Additive light layer for the level pack (pin halo, flag pair light). Kept apart from
         # `ov` so a glow never dims with the caption-band alpha: light adds, ink fades.
@@ -1187,7 +1191,7 @@ class EpisodeRenderer:
             ctx_luma = None
         ctx = {"ov": ov, "d": d, "scr": scr, "box_around": box_around, "pending": pending,
                "luma_small": ctx_luma, "plate_luma_fn": plate_luma_fn,
-               "asset_ov": asset_ov, "asset_d": asset_d, "glow_ov": glow_ov,
+               "asset_ov": asset_ov, "asset_d": asset_d, "glow_ov": glow_ov, "dev_ov": dev_ov,
                "asset_boxes": asset_boxes, "beat": beat, "bid": bid, "bi": bi, "t": t,
                "t_local": t_local, "dur": dur, "mods": mods, "measure": None,
                "lines": lines, "drawn": drawn}
@@ -1248,9 +1252,21 @@ class EpisodeRenderer:
         self._paint_route_strokes(ctx)
         self.layer_order.append("route_strokes")
         plate_luma = None
+        # A device (photo card / magnifier / inset) is a foreground object: a name printed on
+        # top of the photograph is unreadable, so a label whose ink box lands inside a device
+        # that is on screen this frame is withheld rather than painted over it.
+        dev_boxes = [tuple(int(v) for v in d["box"]) for d in self.device_records
+                     if abs(float(d.get("t", -99)) - float(t)) < 0.5]
         for rec in placed:
             if float(rec.get("alpha") or 0.0) <= 0.0:
                 continue
+            if dev_boxes:
+                bb = rec.get("ink") or rec.get("bbox")
+                if bb and len(bb) == 4:
+                    cx_, cy_ = (float(bb[0]) + float(bb[2])) / 2, (float(bb[1]) + float(bb[3])) / 2
+                    if any(bx0 - 12 <= cx_ <= bx2 + 12 and by0 - 12 <= cy_ <= by2 + 12
+                           for bx0, by0, bx2, by2 in dev_boxes):
+                        continue
             lead = rec.get("leader")
             if lead:
                 self._draw_leader(typ, lead, float(rec["alpha"]))
@@ -1318,6 +1334,8 @@ class EpisodeRenderer:
             ey = mark["y"] + math.sin(math.radians(mark["angle_deg"])) * mark["length"]
             self._flow_boxes.append((int(min(mark["x"], ex)) - 10, int(min(mark["y"], ey)) - 10,
                                      int(max(mark["x"], ex)) + 10, int(max(mark["y"], ey)) + 10))
+        ov.alpha_composite(dev_ov)
+        self.layer_order.append("devices")
         ov.alpha_composite(typ)
         self.layer_order.append("typography")
         self._assert_zorder()
@@ -2678,7 +2696,7 @@ def _device_view(self, lon: float, lat: float, span: float):
     frame = self.border_layer.render(frame, float(lon), float(lat), float(span))
     # A device is read at ~300-600 px, so it gets the same lift a small inset needs: a touch of
     # brightness and contrast, no colour shift (the map's own grade stays the reference's).
-    frame = np.clip(frame.astype(np.float32) * 1.06 + 4.0, 0, 255)
+    frame = np.clip(frame.astype(np.float32) * 1.10 + 6.0, 0, 255)
     img = Image.fromarray(cv2.cvtColor(np.clip(frame, 0, 255).astype(np.uint8), cv2.COLOR_BGR2RGB))
     if len(cache) > 48:                     # bounded: a long episode must not grow a plate bank
         cache.clear()
@@ -2701,7 +2719,7 @@ def op_photo_card(self, ctx, op):
     w_px = float(op.get("size", 0.66)) * W
     cx = float(op.get("x", 0.5)) * W
     cy = float(op.get("y", 0.42)) * H
-    box = NM.photo_card(ctx["ov"], src, (cx, cy), w_px, a,
+    box = NM.photo_card(ctx["dev_ov"], src, (cx, cy), w_px, a,
                         label=op.get("label"), scale=NM.entry_scale(a))
     if box[2] > box[0]:
         ctx["box_around"]((box[0] + box[2]) / 2, (box[1] + box[3]) / 2,
@@ -2732,7 +2750,7 @@ def op_ring_magnifier(self, ctx, op):
     # `dx`/`dy` (frame fractions) moves it clear of type the beat also draws there
     cx += float(op.get("dx", 0.0)) * W
     cy += float(op.get("dy", 0.0)) * H
-    box = NM.ring_magnifier(ctx["ov"], view, (cx, cy), a, label=op.get("label"),
+    box = NM.ring_magnifier(ctx["dev_ov"], view, (cx, cy), a, label=op.get("label"),
                             scale=float(op.get("scale", 0.62)) * NM.entry_scale(a))
     if box[2] > box[0]:
         ctx["box_around"]((box[0] + box[2]) / 2, (box[1] + box[3]) / 2,
@@ -2764,7 +2782,7 @@ def op_inset(self, ctx, op):
     half_w = (span / 2.0) * sc
     half_h = half_w * (H / W)
     box_rect = (max(0, x0 - half_w), max(0, y0 - half_h), min(vw - 1, x0 + half_w), min(vh - 1, y0 + half_h))
-    box = NM.inset_card(ctx["ov"], view, str(op.get("corner", "tr")), a,
+    box = NM.inset_card(ctx["dev_ov"], view, str(op.get("corner", "tr")), a,
                         w_px=float(op.get("size", 0.30)) * W,
                         scale=float(op.get("scale", 1.0)), box_rect=box_rect)
     if box[2] > box[0]:

@@ -200,6 +200,11 @@ def _fmt(v: float, unit: str, family: str) -> str:
         return f"{v:g}%"
     if v == int(v):
         return f"{int(v):,}{unit}" if unit not in ("%",) else f"{int(v)}{unit}"
+    if abs(v) < 10:
+        # A derived comparison figure (12,000 ships / "a third") must not print as 0.333333×:
+        # two decimals is what a viewer can read, and the trailing zeros go.
+        txt = f"{v:.2f}".rstrip("0").rstrip(".")
+        return f"{txt}{unit}"
     return f"{v:,.1f}{unit}"
 
 

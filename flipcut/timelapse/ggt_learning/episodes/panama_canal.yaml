@@ -143,7 +143,7 @@ beats:
       # them parked the frame for 4.4 s (camera QC holds cap 2.5 s)
       - {at_frac: [0.58, 0.70], bbox: [-80.6, 8.2, -78.6, 9.9], pad: 0.22, min_span: 5}
     ops:
-      - {op: ring_magnifier, at: GATUN, span_deg: 0.8, label: "Gatun Lake", dx: 0.14, dy: 0.02, at_frac: 0.12, until_frac: 0.95}
+      - {op: ring_magnifier, at: GATUN, span_deg: 1.5, label: "Gatun Lake", dx: -0.15, dy: -0.02, at_frac: 0.12, until_frac: 0.95}
       - {op: dot, at: MIRAFLORES, color: red, label: {text: "MIRAFLORES", dx: 10, dy: 54}}
       - {op: number, at: MIRAFLORES, text: "36 -> 14", sub: "ships a day", type: count, dy: -150, at_frac: 0.42}
       - {op: number, at: [-80.9, 7.6], text: "-60%", sub: "throughput", type: percent, dy: 0, at_frac: 0.72}
