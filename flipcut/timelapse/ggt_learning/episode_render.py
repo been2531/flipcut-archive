@@ -1263,9 +1263,17 @@ class EpisodeRenderer:
             if dev_boxes:
                 bb = rec.get("ink") or rec.get("bbox")
                 if bb and len(bb) == 4:
-                    cx_, cy_ = (float(bb[0]) + float(bb[2])) / 2, (float(bb[1]) + float(bb[3])) / 2
-                    if any(bx0 - 12 <= cx_ <= bx2 + 12 and by0 - 12 <= cy_ <= by2 + 12
-                           for bx0, by0, bx2, by2 in dev_boxes):
+                    # Overlap, not centre: a name printed on the bright interior of a magnifier
+                    # loses its contrast even when its centre is a few pixels outside the circle
+                    # (measured: 'SHIPPING LANES' 1.48, 'YEMEN' 1.38, compare base 1.01).
+                    a = max(1.0, (float(bb[2]) - float(bb[0])) * (float(bb[3]) - float(bb[1])))
+                    inter = 0.0
+                    for bx0, by0, bx2, by2 in dev_boxes:
+                        w = min(float(bb[2]), bx2) - max(float(bb[0]), bx0)
+                        h = min(float(bb[3]), by2) - max(float(bb[1]), by0)
+                        if w > 0 and h > 0:
+                            inter += w * h
+                    if inter / a > 0.18:
                         continue
             lead = rec.get("leader")
             if lead:
