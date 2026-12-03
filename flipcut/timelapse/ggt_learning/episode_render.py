@@ -704,7 +704,7 @@ class EpisodeRenderer:
         self.stack = MP.PlateStack(plate_jsons)
         self.plate_js = self._border_plate(spec["region"]["bbox"])
         gj = Path(json.loads(Path(self.plate_js).read_text())["smoothed_borders_geojson"])
-        self.border_layer = VB.VectorBorderLayer([gj])
+        self.border_layer = VB.VectorBorderLayer([gj], playlist=self.spec.get("playlist"))
         self.gj = json.loads(gj.read_text())
 
         # region tints (Yemen / Egypt / houthi zone), applied per beat by the wash op

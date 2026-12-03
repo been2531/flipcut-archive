@@ -448,7 +448,7 @@ def run_case(region, variant, plates_dir: Path, policy, presets, rules, index) -
                              "palette": "modern_geo"}, 4, plates_dir)
     stack = MP.PlateStack([p for p in [world_js, *ladder] if p])
     gj = Path(json.loads(Path(plate_js).read_text())["smoothed_borders_geojson"])
-    border_layer = VB.VectorBorderLayer([gj])
+    border_layer = VB.VectorBorderLayer([gj], playlist=spec.get("playlist"))
 
     times = [spec["duration"] * f for f in (0.12, 0.46, 0.84)]
     frames, caps, lines, borders, frames_meta = [], [], [], [], []
