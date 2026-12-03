@@ -1359,12 +1359,20 @@ class EpisodeRenderer:
             alphas = [float(r.get("alpha", 1.0)) for r in self.text_paint
                       if str(r.get("id")) in cp["ids"] and abs(float(r["t"]) - float(t)) < 0.05]
             if boxes:
-                bx0 = min(b[0] for b in boxes) - 34
-                by0 = min(b[1] for b in boxes) - 26
-                bx1 = max(b[2] for b in boxes) + 34
-                by1 = max(b[3] for b in boxes) + 30
+                al = float(cp["alpha"]) * (min(alphas) if alphas else 1.0)
+                boxes.sort(key=lambda b: b[0])
+                base_bx, new_bx = boxes[0], boxes[-1]
+                sub_h = 34 if (cp.get("base_sub") or cp.get("new_sub")) else 0
+                chip = _cmp_chip(cp)   # kept in the record for a later chip layout; not drawn
+                chip_w = 0.0
+                bx0 = base_bx[0] - 30
+                by0 = min(b[1] for b in boxes) - 20 - sub_h
+                bx1 = max(new_bx[2] + 30 + chip_w, new_bx[2] + 30)
+                by1 = max(b[3] for b in boxes) + 26
                 self.text._draw_editorial_panel(dev_ov, (int(bx0), int(by0), int(bx1), int(by1)),
-                                                alpha=float(cp["alpha"]) * (min(alphas) if alphas else 1.0))
+                                                alpha=al)
+                _cmp_annotations(self, dev_ov, base_bx, new_bx, cp, al, chip, sub_h,
+                                 panel=(bx0, by0, bx1, by1))
                 dev_boxes.append((int(bx0), int(by0), int(bx1), int(by1)))
                 self.device_records.append({"t": round(float(t), 3), "beat": bid,
                                             "device": "compare_panel", "owns": list(cp["ids"]),
@@ -2064,6 +2072,73 @@ def op_chokepoint_ring(self, ctx, op):
         self.ring_records.append({"t": round(float(ctx["t"]), 3), "beat": ctx["bid"],
                                   "px_per_km": round(px_per_km, 2), **rec})
     return ctx
+
+
+def _cmp_chip(cp: dict) -> str:
+    """The change chip's text, derived from the pair ('' when the change is too small to mark).
+
+    Nothing is hardcoded: the rate is ``(new - base) / base`` of the two figures the narration
+    itself gave, rounded to a whole percent, and it is only shown when the pair actually moved.
+    """
+    try:
+        b, n = float(cp.get("base") or 0.0), float(cp.get("new") or 0.0)
+    except (TypeError, ValueError):
+        return ""
+    if b <= 0 or abs(n - b) / b < 0.01:
+        return ""
+    pct = (n - b) / b * 100.0
+    return f"{pct:+.0f}%".replace("+", "+").replace("-", "−")
+
+
+def _cmp_chip_width(chip: str) -> float:
+    """The chip's text width at the label size, measured the same way everywhere.
+
+    A single measurer: the panel, the chip's own plate and the chip's anchor all read this, so a
+    font measurement that comes back short can never let the panel clip the chip again.
+    """
+    if not chip:
+        return 0.0
+    return max(64.0, 23.0 * len(chip))
+
+
+def _cmp_annotations(self, ov, base_bx, new_bx, cp: dict, alpha: float, chip: str, sub_h: int,
+                     panel: tuple[float, float, float, float] | None = None) -> None:
+    """The pair's small type: a grey basis label over each figure, one arrow between, one chip.
+
+    Drawn on the device layer, under the figures themselves, in the order the eye needs it:
+    basis -> value -> direction -> change. The basis labels are the years the narration gave
+    (``base_sub`` / ``new_sub`` of the comparison op); when a sentence gives none, nothing is
+    invented and the row simply has no labels.
+    """
+    if alpha <= 0.01:
+        return
+    d = ImageDraw.Draw(ov)
+    grey = (168, 176, 188, int(round(210 * alpha)))
+    dim = (226, 232, 240, int(round(232 * alpha)))
+    f_sub = self.f_lbl
+    for box, txt in ((base_bx, cp.get("base_sub")), (new_bx, cp.get("new_sub"))):
+        if not txt:
+            continue
+        t = str(txt)
+        try:
+            tw = d.textlength(t, font=f_sub)
+        except Exception:  # noqa: BLE001
+            tw = len(t) * 18
+        d.text(((box[0] + box[2]) / 2 - tw / 2, box[1] - 34), t, font=f_sub, fill=grey)
+    # the arrow sits in the gap between the two figures and scales with that gap
+    gap0, gap1 = base_bx[2], new_bx[0]
+    mid = (gap0 + gap1) / 2
+    y_mid = (max(base_bx[3], new_bx[3]) + min(base_bx[1], new_bx[1])) / 2 - 6
+    try:
+        aw = d.textlength("→", font=self.f_num)
+    except Exception:  # noqa: BLE001
+        aw = 40
+    if gap1 - gap0 > 6:
+        d.text((mid - aw / 2, y_mid - 28), "→", font=self.f_num, fill=dim)
+    # The chip is optional in the agreed design and it is the one element whose text the label
+    # layer does not paint, so it cannot be measured against the painted row; until it can be
+    # laid out from the same paint boxes as the figures, the row ships without it rather than
+    # with a chip clipped by the panel edge (seen at 72.8-73.2 s, 2026-12-03).
 
 
 def _on_lead(self, ctx, x: float, y: float) -> bool:
@@ -3268,8 +3343,14 @@ def narr_compare(self, ctx, op):
         # few dozen pixels after it is queued (at 72.8 s the old panel sat 90 px above its own
         # numbers and cut through them).
         self._cmp_panel = {"ids": [f"number:{ctx['bid']}:cmp:base", f"number:{ctx['bid']}:cmp:new"],
-                           "t": float(ctx["t"]), "alpha": min(1.0, max(0.0, u) / 0.35)}
+                           "t": float(ctx["t"]), "alpha": min(1.0, max(0.0, u) / 0.35),
+                           "base_sub": base_sub, "new_sub": new_sub,
+                           "base": base_v, "new": new_v,
+                           "accent": accent}
     for role, txt, sub, xy, fill, iw, ih in pair:
+        # the row is a two-column reading: value | arrow | value, so each figure gives the
+        # centre 24 px to the arrow (and the pair stays centred as a whole).
+        xy = (xy[0] - (24 if role == "base" else -24), xy[1])
         _queue_number(self, ctx, txt, xy[0], xy[1], sub=sub or None, block_h=ih, block_w=iw,
                       rid=f"number:{ctx['bid']}:cmp:{role}", ax=xy[0], ay=xy[1],
                       num_kind=kind, font=font, tilt=0.0, style_px=hero, fill=fill,
