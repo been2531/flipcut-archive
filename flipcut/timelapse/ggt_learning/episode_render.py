@@ -2680,7 +2680,10 @@ def _device_view(self, lon: float, lat: float, span: float):
     the camera differs, so a magnifier can never look like a screenshot pasted on the map. Cached
     per camera because a locator usually holds still while the main camera moves.
     """
-    key = (round(float(lon), 3), round(float(lat), 3), round(float(span), 3))
+    # Quantised on purpose: a device is 300-600 px wide, so a 0.02 deg / 1 % camera change is
+    # invisible inside it, while keying every frame would render a full extra plate per frame
+    # (red_sea's magnifier alone added ~90 full warps to a 6 s beat).
+    key = (round(float(lon) * 50.0), round(float(lat) * 50.0), round(float(span) * 100.0))
     cache = getattr(self, "_device_cache", None)
     if cache is None:
         cache = self._device_cache = {}
@@ -2698,7 +2701,11 @@ def _device_view(self, lon: float, lat: float, span: float):
     # brightness and contrast, no colour shift (the map's own grade stays the reference's).
     frame = np.clip(frame.astype(np.float32) * 1.10 + 6.0, 0, 255)
     img = Image.fromarray(cv2.cvtColor(np.clip(frame, 0, 255).astype(np.uint8), cv2.COLOR_BGR2RGB))
-    if len(cache) > 48:                     # bounded: a long episode must not grow a plate bank
+    # A device view is read at a few hundred pixels; keep it at 720 high so the cache cannot
+    # grow into a plate bank (48 x 1080 x 1920 RGBA is ~380 MB).
+    if img.height > 720:
+        img = img.resize((int(round(img.width * 720.0 / img.height)), 720), Image.LANCZOS)
+    if len(cache) > 24:
         cache.clear()
     cache[key] = img
     return img
