@@ -1258,6 +1258,9 @@ class EpisodeRenderer:
         _live = [d for d in self.device_records if abs(float(d.get("t", -99)) - float(t)) < 0.5]
         dev_boxes = [tuple(int(v) for v in d["box"]) for d in _live]
         _owned = {str(i) for d in _live for i in (d.get("owns") or [])}
+        # Ids held back from this frame on purpose (a duplicate behind the compare panel, a name
+        # that would print on a device). Per frame: the trace dicts are reused across frames.
+        self._frame_withheld = set()
         for rec in placed:
             if float(rec.get("alpha") or 0.0) <= 0.0:
                 continue
@@ -1268,6 +1271,7 @@ class EpisodeRenderer:
             _cp_here = bool(_cpv) and abs(float(_cpv.get("t", -99)) - float(t)) < 1e-6
             if (_cp_here or any(d.get("device") == "compare_panel" for d in _live)) and \
                     str(rec.get("id", "")).startswith(f"number:{bid}:") and ":cmp:" not in str(rec.get("id")):
+                self._frame_withheld.add(str(rec.get("id")))
                 continue
             if dev_boxes:
                 bb = rec.get("ink") or rec.get("bbox")
@@ -1283,6 +1287,10 @@ class EpisodeRenderer:
                         if w > 0 and h > 0:
                             inter += w * h
                     if inter / a > 0.18 and str(rec.get("id")) not in _owned:
+                        # Withheld on purpose: the name would be printed on a foreground object.
+                        # Recorded per frame (the trace dict is reused) so the pixel gates do not
+                        # score the map that shows through its empty reservation box.
+                        self._frame_withheld.add(str(rec.get("id")))
                         continue
             lead = rec.get("leader")
             if lead:
@@ -1903,6 +1911,14 @@ class EpisodeRenderer:
         """
         for rec in placed:
             if float(rec.get("alpha") or 0.0) < 0.5:
+                continue
+            # A name the renderer withheld on purpose (it would sit on a magnifier, a photo
+            # card or the comparison panel) is not on screen: measuring its reservation box
+            # reads the map underneath and scored the *terrain's* contrast as the label's
+            # (YEMEN 1.38-1.50 at t=43.0-44.8 under the 30 km ring, 2026-12-04 - a FAIL on a
+            # label the frame never showed). What this gate is for - a trace that says
+            # "visible" while the plate shows no glyph - survives: only deliberate holds skip.
+            if str(rec.get("id")) in getattr(self, "_frame_withheld", ()):
                 continue
             box = rec.get("paint") or rec.get("ink")
             got = TM.pixel_text_contrast(rgb, box)
