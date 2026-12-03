@@ -35,6 +35,10 @@ SCALE = H / REF_FRAME_H
 RING_OUTER_PX_720 = 388.0
 RING_BAND_PX_720 = 72.0
 INSET_MARGIN_PCT = 6.0
+# Nothing a device draws may reach the caption band: the strip's caption detector reads a second
+# line of type there as a double-line caption (motion_strip FAIL, 2026-12-03), and a card in the
+# band is over the words the viewer is reading.
+DEVICE_MAX_BOTTOM_FRAC = 0.655
 INSET_W_PX_720 = 210.0          # corner locator card width (reference locator card)
 INSET_ASPECT = 0.82             # width / height
 CARD_RIM_PX = 2.0               # cream hairline on a card, matches the vector border ink
@@ -151,7 +155,9 @@ def photo_card(ov: Image.Image, src: Path, centre: tuple[float, float], w_px: fl
                          cw - 1 - int(round(2.5 * SCALE)), ch - 1 - int(round(2.5 * SCALE))),
                         radius=int(radius), outline=INK + (232,),
                         width=max(1, int(round(CARD_RIM_PX * SCALE))))
-    return _paste_card(ov, card, centre, alpha, scale=scale, radius=radius)
+    half_h = (card.height * scale) / 2.0
+    cy = min(centre[1], DEVICE_MAX_BOTTOM_FRAC * H - half_h)
+    return _paste_card(ov, card, (centre[0], cy), alpha, scale=scale, radius=radius)
 
 
 def _circle_mask(d: int) -> Image.Image:
@@ -194,8 +200,8 @@ def ring_magnifier(ov: Image.Image, view: Image.Image, centre: tuple[float, floa
         dc.text((chip_w / 2 - tw / 2, (chip_h - 2) / 2 - f.getbbox("H")[3] / 2 + 3), str(label),
                 font=f, fill=INK + (242,))
         tile.alpha_composite(chip, (int((d - chip_w) / 2), d - int(round(10 * SCALE))))
-    return _paste_card(ov, tile, (max(margin_px + d / 2, min(W - margin_px - d / 2, centre[0])),
-                                  max(margin_px + d / 2, min(H - margin_px - d / 2 - chip_h, centre[1]))),
+    cy = min(max(margin_px + d / 2, centre[1]), DEVICE_MAX_BOTTOM_FRAC * H - d / 2 - chip_h)
+    return _paste_card(ov, tile, (max(margin_px + d / 2, min(W - margin_px - d / 2, centre[0])), cy),
                        alpha, scale=1.0, radius=d / 2)
 
 

@@ -239,7 +239,7 @@ beats:
     camera:
       - {kind: chokepoint_focus, at_frac: [0.0, 0.38], bbox: [41.5, 10.7, 45.5, 14.7], pad: 0.30, min_span: 8.5}
     ops:
-      - {op: ring_magnifier, at: BAB, span_deg: 1.3, label: "30 km", dx: 0.16, dy: 0.08, at_frac: 0.12, until_frac: 0.95}
+      - {op: ring_magnifier, at: BAB, span_deg: 1.3, label: "30 km", dx: 0.15, dy: 0.02, at_frac: 0.12, until_frac: 0.95}
       - {op: route, route: asia, ship: asia_container}
       - {op: measure, line: strait, draw: [0.0, 1.2], at_frac: 0.42}   # the 30 km figure is the number op; no duplicate label
       # Yemen is the named country and Djibouti the micro neighbour, both written as type on

@@ -83,7 +83,7 @@ beats:
     camera:
       - {at_frac: [0.0, 0.40], bbox: [55.4, 25.6, 57.4, 27.4], pad: 0.25, min_span: 5}
     ops:
-      - {op: ring_magnifier, at: HORMUZ, span_deg: 0.9, label: "two lanes", dx: -0.17, dy: 0.09, at_frac: 0.15, until_frac: 0.95}
+      - {op: ring_magnifier, at: HORMUZ, span_deg: 0.9, label: "two lanes", dx: -0.16, dy: 0.02, at_frac: 0.15, until_frac: 0.95}
       - {op: dot, at: HORMUZ, label: {text: "SHIPPING LANES", dx: 10, dy: 54}}
       - {op: number, at: HORMUZ, text: "3 km", sub: "per lane", type: quantity, dy: -150, at_frac: 0.45}
 

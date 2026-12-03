@@ -2676,6 +2676,9 @@ def _device_view(self, lon: float, lat: float, span: float):
                               amount=float((self.spec.get("render") or {}).get("look", 1.0)))
     frame = GL.ocean_tone_lock(frame, *self._ocean_hsv())
     frame = self.border_layer.render(frame, float(lon), float(lat), float(span))
+    # A device is read at ~300-600 px, so it gets the same lift a small inset needs: a touch of
+    # brightness and contrast, no colour shift (the map's own grade stays the reference's).
+    frame = np.clip(frame.astype(np.float32) * 1.06 + 4.0, 0, 255)
     img = Image.fromarray(cv2.cvtColor(np.clip(frame, 0, 255).astype(np.uint8), cv2.COLOR_BGR2RGB))
     if len(cache) > 48:                     # bounded: a long episode must not grow a plate bank
         cache.clear()
@@ -2698,7 +2701,7 @@ def op_photo_card(self, ctx, op):
     w_px = float(op.get("size", 0.66)) * W
     cx = float(op.get("x", 0.5)) * W
     cy = float(op.get("y", 0.42)) * H
-    box = NM.photo_card(ctx["asset_ov"], src, (cx, cy), w_px, a,
+    box = NM.photo_card(ctx["ov"], src, (cx, cy), w_px, a,
                         label=op.get("label"), scale=NM.entry_scale(a))
     if box[2] > box[0]:
         ctx["box_around"]((box[0] + box[2]) / 2, (box[1] + box[3]) / 2,
@@ -2729,7 +2732,7 @@ def op_ring_magnifier(self, ctx, op):
     # `dx`/`dy` (frame fractions) moves it clear of type the beat also draws there
     cx += float(op.get("dx", 0.0)) * W
     cy += float(op.get("dy", 0.0)) * H
-    box = NM.ring_magnifier(ctx["asset_ov"], view, (cx, cy), a, label=op.get("label"),
+    box = NM.ring_magnifier(ctx["ov"], view, (cx, cy), a, label=op.get("label"),
                             scale=float(op.get("scale", 0.62)) * NM.entry_scale(a))
     if box[2] > box[0]:
         ctx["box_around"]((box[0] + box[2]) / 2, (box[1] + box[3]) / 2,
@@ -2761,7 +2764,7 @@ def op_inset(self, ctx, op):
     half_w = (span / 2.0) * sc
     half_h = half_w * (H / W)
     box_rect = (max(0, x0 - half_w), max(0, y0 - half_h), min(vw - 1, x0 + half_w), min(vh - 1, y0 + half_h))
-    box = NM.inset_card(ctx["asset_ov"], view, str(op.get("corner", "tr")), a,
+    box = NM.inset_card(ctx["ov"], view, str(op.get("corner", "tr")), a,
                         w_px=float(op.get("size", 0.30)) * W,
                         scale=float(op.get("scale", 1.0)), box_rect=box_rect)
     if box[2] > box[0]:
