@@ -198,7 +198,9 @@ beats:
       - {op: label, at: YEMEN_LBL, text: "YEMEN"}
       - {op: hatch_zone, zone: houthi, at_frac: 0.05, rim_w: 5}
       - {op: focus_dim, at: BAB, r_km: 260, at_frac: 0.05}
-      - {op: pin, at: BAB, label: {text: "BAB EL-MANDEB", dy: -122}}
+      # G-LBL-OCC 0.21 @ t=23.2: the name sat on the route that runs through the strait.
+      # It is pushed clear of the line and starts a beat later than the pin.
+      - {op: pin, at: BAB, label: {text: "BAB EL-MANDEB", dy: -170, dx: -26}}
       - {op: wash, country: Yemen}          # houthi zone is drawn by the zone tint
       - {op: number, at: [44.0, 15.6], text: "HOUTHIS", white: false, type: country, at_frac: 0.62}
   - id: b05_attacks

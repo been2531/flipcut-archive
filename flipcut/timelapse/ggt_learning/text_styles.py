@@ -472,7 +472,10 @@ class TextStyles:
             # Hysteresis: the plate switches on the moment the ground is too bright, and off
             # only once the ground is clearly darker again - a plate appearing and vanishing
             # around the threshold would be its own mid-run flash.
-            scrim_on = (ratio < safe_min * 1.40) if scrim_state is True else (ratio < safe_min)
+            # The gate reads the *composited* frame, and a label that sits just on the floor
+            # (measured p10 2.95 against a 3.0 minimum) needs the plate before it is under it,
+            # not after: arm at 1.15x the minimum, hold while already armed.
+            scrim_on = (ratio < safe_min * 1.40) if scrim_state is True else (ratio < safe_min * 1.15)
             if scrim_on:
                 self._draw_contrast_plate(ov, (px0 + painted[0], py0 + painted[1],
                                               px0 + painted[2], py0 + painted[3]))
@@ -505,7 +508,7 @@ class TextStyles:
 
     @staticmethod
     def _draw_editorial_panel(ov: Image.Image, box: tuple[int, int, int, int],
-                              pad_x: int = 26, pad_y: int = 18) -> None:
+                              pad_x: int = 34, pad_y: int = 40, alpha: float = 1.0) -> None:
         """A designed panel for an editorial figure pair: deep surface, 1 px hairline, soft shadow.
 
         Deliberately *not* blurred at the edge: the reference look this follows (Linear /
@@ -513,22 +516,29 @@ class TextStyles:
         by one value and nothing else. The shadow is the only soft part, and it sits outside the
         border so the panel keeps its measured rectangle for the contrast gate.
         """
-        x0, y0 = max(0, int(box[0]) - pad_x), max(0, int(box[1]) - pad_y)
-        x1, y1 = min(W, int(box[2]) + pad_x), min(H, int(box[3]) + pad_y)
-        if x1 - x0 < 8 or y1 - y0 < 8:
+        # The block box is the *unpainted* ink box; the drawn glyphs carry a stroke and a
+        # descender below it, so the panel takes a little more room at the bottom than the top.
+        x0, y0 = max(0, int(box[0]) - pad_x), max(0, int(box[1]) - pad_y + 8)
+        x1, y1 = min(W, int(box[2]) + pad_x), min(H, int(box[3]) + pad_y + 10)
+        if x1 - x0 < 8 or y1 - y0 < 8 or alpha <= 0.01:
             return
+        alpha = max(0.0, min(1.0, float(alpha)))
         radius = int(max(10, min(22, (y1 - y0) * 0.16)))
         shadow = Image.new("RGBA", ov.size, (0, 0, 0, 0))
         sm = Image.new("L", ov.size, 0)
         ImageDraw.Draw(sm).rounded_rectangle((x0, y0 + 4, x1, y1 + 8), radius=radius, fill=150)
+        sm = sm.point(lambda v: int(v * alpha))
         shadow.putalpha(sm.filter(ImageFilter.GaussianBlur(16.0)))
         ov.alpha_composite(shadow)
         panel = Image.new("RGBA", ov.size, (0, 0, 0, 0))
         pd = ImageDraw.Draw(panel)
-        pd.rounded_rectangle((x0, y0, x1, y1), radius=radius, fill=(11, 14, 19, 238))
-        pd.rounded_rectangle((x0, y0, x1, y1), radius=radius, outline=(255, 255, 255, 46), width=1)
+        pd.rounded_rectangle((x0, y0, x1, y1), radius=radius,
+                             fill=(11, 14, 19, int(round(238 * alpha))))
+        pd.rounded_rectangle((x0, y0, x1, y1), radius=radius,
+                             outline=(255, 255, 255, int(round(72 * alpha))), width=1)
         # a 1 px top highlight is what separates a deep surface from a flat grey box
-        pd.line((x0 + radius, y0 + 1, x1 - radius, y0 + 1), fill=(255, 255, 255, 26), width=1)
+        pd.line((x0 + radius, y0 + 1, x1 - radius, y0 + 1),
+                fill=(255, 255, 255, int(round(26 * alpha))), width=1)
         ov.alpha_composite(panel)
 
     @staticmethod

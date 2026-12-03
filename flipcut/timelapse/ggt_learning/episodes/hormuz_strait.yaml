@@ -72,6 +72,7 @@ beats:
       - {op: label, at: IRAN_LBL, text: "IRAN"}
       - {op: label, at: OMAN_LBL, text: "OMAN"}
       - {op: label, at: UAE_LBL, text: "UAE"}
+      - {op: chokepoint_ring, at: MUSANDAM, pulse: true}
       - {op: dot, at: MUSANDAM, label: {text: "MUSANDAM", dx: 10, dy: 50}}
       - {op: measure, line: strait, draw: [0.0, 1.2], label: "50 KM", at_frac: 0.45}
 
@@ -107,6 +108,7 @@ beats:
     camera:
       - {at_frac: [0.0, 0.40], bbox: [54.0, 23.8, 60.5, 28.4], pad: 0.15, min_span: 9}
     ops:
+      - {op: pin, at: ASIA_LBL}
       - {op: label, at: OMAN_GULF_LBL, text: "GULF OF OMAN"}
       - {op: label, at: ASIA_LBL, text: "TO ASIA"}
       - {op: dot, at: HORMUZ}
@@ -155,6 +157,7 @@ beats:
     camera:
       - {at_frac: [0.0, 0.40], bbox: [55.0, 25.0, 58.4, 28.0], pad: 0.22, min_span: 7}
     ops:
+      - {op: chokepoint_ring, at: HORMUZ, pulse: true, until: 2.2}
       - {op: wash, country: Iran}
       - {op: label, at: IRAN_LBL, text: "IRAN"}
       # G-NUM-NOOVERLAP at t=52.2: the block sat on the IRAN label 1.2 deg north of the strait;

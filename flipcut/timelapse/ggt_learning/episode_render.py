@@ -1255,10 +1255,19 @@ class EpisodeRenderer:
         # A device (photo card / magnifier / inset) is a foreground object: a name printed on
         # top of the photograph is unreadable, so a label whose ink box lands inside a device
         # that is on screen this frame is withheld rather than painted over it.
-        dev_boxes = [tuple(int(v) for v in d["box"]) for d in self.device_records
-                     if abs(float(d.get("t", -99)) - float(t)) < 0.5]
+        _live = [d for d in self.device_records if abs(float(d.get("t", -99)) - float(t)) < 0.5]
+        dev_boxes = [tuple(int(v) for v in d["box"]) for d in _live]
+        _owned = {str(i) for d in _live for i in (d.get("owns") or [])}
         for rec in placed:
             if float(rec.get("alpha") or 0.0) <= 0.0:
+                continue
+            # One lead: while the comparison pair is on screen, a spec number in the same beat
+            # that repeats its figure ("-50% / 13,213 ships") is the duplicate badge the user
+            # pointed at - the panel already carries the number, so the extra one stands down.
+            _cpv = getattr(self, "_cmp_panel", None)
+            _cp_here = bool(_cpv) and abs(float(_cpv.get("t", -99)) - float(t)) < 1e-6
+            if (_cp_here or any(d.get("device") == "compare_panel" for d in _live)) and \
+                    str(rec.get("id", "")).startswith(f"number:{bid}:") and ":cmp:" not in str(rec.get("id")):
                 continue
             if dev_boxes:
                 bb = rec.get("ink") or rec.get("bbox")
@@ -1273,7 +1282,7 @@ class EpisodeRenderer:
                         h = min(float(bb[3]), by2) - max(float(bb[1]), by0)
                         if w > 0 and h > 0:
                             inter += w * h
-                    if inter / a > 0.18:
+                    if inter / a > 0.18 and str(rec.get("id")) not in _owned:
                         continue
             lead = rec.get("leader")
             if lead:
@@ -1342,6 +1351,24 @@ class EpisodeRenderer:
             ey = mark["y"] + math.sin(math.radians(mark["angle_deg"])) * mark["length"]
             self._flow_boxes.append((int(min(mark["x"], ex)) - 10, int(min(mark["y"], ey)) - 10,
                                      int(max(mark["x"], ex)) + 10, int(max(mark["y"], ey)) + 10))
+        # ---- the comparison panel, drawn from the boxes its figures actually landed in -------
+        cp = getattr(self, "_cmp_panel", None)
+        if cp and abs(float(cp.get("t", -99)) - float(t)) < 1e-6:
+            boxes = [r["paint"] for r in self.text_paint
+                     if str(r.get("id")) in cp["ids"] and abs(float(r["t"]) - float(t)) < 0.05]
+            alphas = [float(r.get("alpha", 1.0)) for r in self.text_paint
+                      if str(r.get("id")) in cp["ids"] and abs(float(r["t"]) - float(t)) < 0.05]
+            if boxes:
+                bx0 = min(b[0] for b in boxes) - 34
+                by0 = min(b[1] for b in boxes) - 26
+                bx1 = max(b[2] for b in boxes) + 34
+                by1 = max(b[3] for b in boxes) + 30
+                self.text._draw_editorial_panel(dev_ov, (int(bx0), int(by0), int(bx1), int(by1)),
+                                                alpha=float(cp["alpha"]) * (min(alphas) if alphas else 1.0))
+                dev_boxes.append((int(bx0), int(by0), int(bx1), int(by1)))
+                self.device_records.append({"t": round(float(t), 3), "beat": bid,
+                                            "device": "compare_panel", "owns": list(cp["ids"]),
+                                            "box": [int(bx0), int(by0), int(bx1), int(by1)]})
         ov.alpha_composite(dev_ov)
         self.layer_order.append("devices")
         ov.alpha_composite(typ)
@@ -2039,6 +2066,17 @@ def op_chokepoint_ring(self, ctx, op):
     return ctx
 
 
+def _on_lead(self, ctx, x: float, y: float) -> bool:
+    """True when (x, y) sits on a lead device drawn this frame (card, magnifier, compare panel)."""
+    for d in self.device_records:
+        if abs(float(d.get("t", -99)) - float(ctx["t"])) >= 0.5:
+            continue
+        b = d.get("box") or []
+        if len(b) == 4 and b[0] <= x <= b[2] and b[1] <= y <= b[3]:
+            return True
+    return False
+
+
 def op_pin(self, ctx, op):
     """Route-point pin: the GGT red teardrop (53x72 px), tip on the place.
 
@@ -2052,6 +2090,8 @@ def op_pin(self, ctx, op):
         return ctx
     a = _level_alpha(ctx, op)
     if a <= 0:
+        return ctx
+    if _on_lead(self, ctx, *ctx["scr"](_point(self.spec, op["at"]))):
         return ctx
     x, y = ctx["scr"](_point(self.spec, op["at"]))
     if not MOD.on_screen(x, y, margin=30):
@@ -3223,7 +3263,12 @@ def narr_compare(self, ctx, op):
         x1 = max(xy[0] + iw / 2.0 for _r, _t, _s, xy, _f, iw, _ih in pair)
         y0 = min(xy[1] - ih / 2.0 for _r, _t, _s, xy, _f, _iw, ih in pair)
         y1 = max(xy[1] + ih / 2.0 for _r, _t, _s, xy, _f, _iw, ih in pair)
-        self.text._draw_editorial_panel(ctx["ov"], (int(x0), int(y0), int(x1), int(y1)))
+        # The panel is drawn *after* the pair is painted (see the paint loop): its box must be
+        # the box the glyphs actually landed in, because the label layout can move a figure a
+        # few dozen pixels after it is queued (at 72.8 s the old panel sat 90 px above its own
+        # numbers and cut through them).
+        self._cmp_panel = {"ids": [f"number:{ctx['bid']}:cmp:base", f"number:{ctx['bid']}:cmp:new"],
+                           "t": float(ctx["t"]), "alpha": min(1.0, max(0.0, u) / 0.35)}
     for role, txt, sub, xy, fill, iw, ih in pair:
         _queue_number(self, ctx, txt, xy[0], xy[1], sub=sub or None, block_h=ih, block_w=iw,
                       rid=f"number:{ctx['bid']}:cmp:{role}", ax=xy[0], ay=xy[1],
