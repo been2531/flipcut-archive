@@ -56,6 +56,7 @@ beats:
       - {at_s: [0.95, 1.75], bbox: [54.0, 24.6, 58.8, 28.4], pad: 0.20, min_span: 16}
       - {at_s: [1.75, 2.75], bbox: [52.5, 23.5, 60.5, 29.8], pad: 0.15, min_span: 24}
     ops:
+      - {op: inset, bbox: [50.0, 20.0, 64.0, 31.0], corner: tr, size: 0.28, bbox_pad: 0, until_frac: 1.0}
       - {op: ring, at: HORMUZ, pulse: true, label: {text: "STRAIT OF HORMUZ", until: 1.4, dy: 70}}
       - {op: number, at: HORMUZ, text: "20%", sub: "of seaborne oil", type: percent, dy: -150, at_frac: 0.55}
 
@@ -82,6 +83,7 @@ beats:
     camera:
       - {at_frac: [0.0, 0.40], bbox: [55.4, 25.6, 57.4, 27.4], pad: 0.25, min_span: 5}
     ops:
+      - {op: ring_magnifier, at: HORMUZ, span_deg: 0.9, label: "two lanes", dx: -0.17, dy: 0.09, at_frac: 0.15, until_frac: 0.95}
       - {op: dot, at: HORMUZ, label: {text: "SHIPPING LANES", dx: 10, dy: 54}}
       - {op: number, at: HORMUZ, text: "3 km", sub: "per lane", type: quantity, dy: -150, at_frac: 0.45}
 
@@ -93,6 +95,7 @@ beats:
     camera:
       - {at_frac: [0.0, 0.45], bbox: [54.8, 25.2, 58.2, 27.8], pad: 0.22, min_span: 7}
     ops:
+      - {op: photo_card, src: assets/photos/hormuz_VLCC_Sea_Spray_Europoort.jpg, label: "Crude carrier, VLCC", x: 0.5, y: 0.56, size: 0.62, at_frac: 0.28, until_frac: 0.86}
       - {op: ring, at: HORMUZ, pulse: true}
       - {op: number, at: HORMUZ, text: "20 M", sub: "barrels a day", type: count, dy: -150, at_frac: 0.40}
 
@@ -154,7 +157,9 @@ beats:
     ops:
       - {op: wash, country: Iran}
       - {op: label, at: IRAN_LBL, text: "IRAN"}
-      - {op: number, at: HORMUZ, text: "1984-88", sub: "Tanker War", type: date, white: false, dy: -150, at_frac: 0.40}
+      # G-NUM-NOOVERLAP at t=52.2: the block sat on the IRAN label 1.2 deg north of the strait;
+      # it now hangs below the strait, clear of both the label and the top type.
+      - {op: number, at: HORMUZ, text: "1984-88", sub: "Tanker War", type: date, white: false, dy: 190, at_frac: 0.40}
 
   - id: h04_ending
     type: ending_payoff

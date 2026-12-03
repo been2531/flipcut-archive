@@ -63,6 +63,7 @@ beats:
       - {at_s: [0.95, 1.75], bbox: [-82.5, 5.5, -76.5, 12.5], pad: 0.20, min_span: 18}
       - {at_s: [1.75, 2.75], bbox: [-85.0, 3.0, -68.0, 16.0], pad: 0.10, min_span: 26}
     ops:
+      - {op: inset, bbox: [-104.0, -14.0, -58.0, 28.0], corner: tr, size: 0.30, at_frac: 0.12, until_frac: 1.0}
       - {op: ring, at: CANAL, pulse: true, label: {text: "PANAMA CANAL", until: 1.4, dy: 70}}
       - {op: number, at: CANAL, text: "5%", sub: "of sea trade", type: percent, dy: -150, at_frac: 0.55}
 
@@ -113,6 +114,7 @@ beats:
       - {kind: route_follow, route: canal, at_frac: [0.10, 0.62], span: [9, 7], from_idx: 0, to_idx: 4}
       - {at_frac: [0.62, 0.97], bbox: [-80.2, 8.4, -78.9, 9.9], pad: 0.25, min_span: 5}
     ops:
+      - {op: photo_card, src: assets/photos/panama_RMS_Franconia__entering_Panama_Canal_locks.jpg, label: "Miraflores Locks", x: 0.5, y: 0.55, size: 0.62, at_frac: 0.26, until_frac: 0.86, focus: top}
       - {op: route, route: canal, draw: [0.10, 0.62], ship: canal_ship, arrow: true}
       - {op: label, at: COSTA_RICA_LBL, text: "COSTA RICA"}
       - {op: label, at: COLOMBIA_LBL, text: "COLOMBIA"}
@@ -141,6 +143,7 @@ beats:
       # them parked the frame for 4.4 s (camera QC holds cap 2.5 s)
       - {at_frac: [0.58, 0.70], bbox: [-80.6, 8.2, -78.6, 9.9], pad: 0.22, min_span: 5}
     ops:
+      - {op: ring_magnifier, at: GATUN, span_deg: 0.8, label: "Gatun Lake", dx: 0.15, dy: 0.09, at_frac: 0.12, until_frac: 0.95}
       - {op: dot, at: MIRAFLORES, color: red, label: {text: "MIRAFLORES", dx: 10, dy: 54}}
       - {op: number, at: MIRAFLORES, text: "36 -> 14", sub: "ships a day", type: count, dy: -150, at_frac: 0.42}
       - {op: number, at: [-80.9, 7.6], text: "-60%", sub: "throughput", type: percent, dy: 0, at_frac: 0.72}

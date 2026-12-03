@@ -71,6 +71,7 @@ import render_event_test as R  # noqa: E402
 import selector as SEL  # noqa: E402
 import style_system as SS  # noqa: E402
 import vector_borders as VB  # noqa: E402
+import nonmap as NM  # noqa: E402  (measured non-map devices: photo card / ring magnifier / inset)
 
 W, H, FPS = K.W, K.H, K.FPS
 YELLOW, WHITE, RED = K.YELLOW, K.WHITE, K.RED
@@ -775,6 +776,7 @@ class EpisodeRenderer:
         self.zone_frames: list[dict] = []
         # GeoGlobeTales parts (2026-12-01): chokepoint range rings, red teardrop route pins and
         # first-appearance type tags. Recorded so the grammar gate judges what was drawn.
+        self.device_records: list[dict] = []    # non-map devices actually drawn (nonmap.py)
         self.ring_records: list[dict] = []
         self.pin_records: list[dict] = []
         self.tag_records: list[dict] = []
@@ -2653,6 +2655,123 @@ def op_hook_text(self, ctx, op):
     return ctx
 
 
+def _device_view(self, lon: float, lat: float, span: float):
+    """The map at another camera, drawn in the episode's own inks (for a magnifier or an inset).
+
+    Same plate stack, the same grade, the same measured border hairline as the main frame; only
+    the camera differs, so a magnifier can never look like a screenshot pasted on the map. Cached
+    per camera because a locator usually holds still while the main camera moves.
+    """
+    key = (round(float(lon), 3), round(float(lat), 3), round(float(span), 3))
+    cache = getattr(self, "_device_cache", None)
+    if cache is None:
+        cache = self._device_cache = {}
+    if key in cache:
+        return cache[key]
+    frame, _ = self.stack.render(float(lon), float(lat), float(span))
+    if self.ocean_tile is not None:
+        frame = K.blend_ocean_texture(frame, self.ocean_tile, float(lon), float(lat), float(span))
+    frame = self.extras.grade(frame)
+    frame = GL.satellite_look(frame, self.tokens.get("plate_look"),
+                              amount=float((self.spec.get("render") or {}).get("look", 1.0)))
+    frame = GL.ocean_tone_lock(frame, *self._ocean_hsv())
+    frame = self.border_layer.render(frame, float(lon), float(lat), float(span))
+    img = Image.fromarray(cv2.cvtColor(np.clip(frame, 0, 255).astype(np.uint8), cv2.COLOR_BGR2RGB))
+    if len(cache) > 48:                     # bounded: a long episode must not grow a plate bank
+        cache.clear()
+    cache[key] = img
+    return img
+
+
+def op_photo_card(self, ctx, op):
+    """A measured photo card (see nonmap.py): an archive still inside the map's own ink.
+
+    The card is a foreground object, so it is drawn on the asset layer and reserved in the
+    layout, which keeps labels off it (G-NUM-NOOVERLAP / G-LBL-OCC read the same boxes).
+    """
+    a = _level_alpha(ctx, op)
+    if a <= 0:
+        return ctx
+    src = Path(str(op.get("src") or ""))
+    if not src.is_absolute():
+        src = Path(__file__).resolve().parent / src
+    w_px = float(op.get("size", 0.66)) * W
+    cx = float(op.get("x", 0.5)) * W
+    cy = float(op.get("y", 0.42)) * H
+    box = NM.photo_card(ctx["asset_ov"], src, (cx, cy), w_px, a,
+                        label=op.get("label"), scale=NM.entry_scale(a))
+    if box[2] > box[0]:
+        ctx["box_around"]((box[0] + box[2]) / 2, (box[1] + box[3]) / 2,
+                          (box[2] - box[0]) / 2, (box[3] - box[1]) / 2)
+        self.device_records.append({"t": round(float(ctx["t"]), 3), "beat": ctx["bid"],
+                                    "device": "photo_card", "src": src.name,
+                                    "box": [int(v) for v in box]})
+    return ctx
+
+
+def op_ring_magnifier(self, ctx, op):
+    """A circular magnifier on a place: the same map at ``zoom`` x the current span."""
+    a = _level_alpha(ctx, op)
+    if a <= 0:
+        return ctx
+    lon, lat, span, _ = self.plan.evaluate(float(ctx["t"]))
+    pt = op.get("at_screen")
+    if pt is not None:
+        cx, cy = float(pt[0]) * W, float(pt[1]) * H
+        glon, glat = lon, lat
+    else:
+        glon, glat = _point(self.spec, op.get("at") or [lon, lat])
+        cx, cy = ctx["scr"]([glon, glat])
+    z = float(op.get("zoom", 0.45))
+    vspan = float(op["span_deg"]) if op.get("span_deg") else max(1.2, span * z)
+    view = _device_view(self, glon, glat, vspan)
+    # the ring is placed on the place it magnifies unless the spec gives a screen point, and a
+    # `dx`/`dy` (frame fractions) moves it clear of type the beat also draws there
+    cx += float(op.get("dx", 0.0)) * W
+    cy += float(op.get("dy", 0.0)) * H
+    box = NM.ring_magnifier(ctx["asset_ov"], view, (cx, cy), a, label=op.get("label"),
+                            scale=float(op.get("scale", 0.62)) * NM.entry_scale(a))
+    if box[2] > box[0]:
+        ctx["box_around"]((box[0] + box[2]) / 2, (box[1] + box[3]) / 2,
+                          (box[2] - box[0]) / 2, (box[3] - box[1]) / 2)
+        self.device_records.append({"t": round(float(ctx["t"]), 3), "beat": ctx["bid"],
+                                    "device": "ring_magnifier", "box": [int(v) for v in box]})
+    return ctx
+
+
+def op_inset(self, ctx, op):
+    """A corner locator: the region at a wide span, with the current view marked on it."""
+    a = _level_alpha(ctx, op)
+    if a <= 0:
+        return ctx
+    lon, lat, span, _ = self.plan.evaluate(float(ctx["t"]))
+    bbox = op.get("bbox")
+    if bbox:
+        wlon = (float(bbox[0]) + float(bbox[2])) / 2.0
+        wlat = (float(bbox[1]) + float(bbox[3])) / 2.0
+        wspan = max(4.0, float(bbox[2]) - float(bbox[0]))
+    else:
+        wlon, wlat, wspan = float(op.get("lon", lon)), float(op.get("lat", lat)), float(op.get("span", span * 4.0))
+    view = _device_view(self, wlon, wlat, wspan)
+    # the current camera, projected into the locator's own frame
+    sc = view.width / max(1e-6, wspan)              # inset px per degree of longitude
+    vw, vh = view.width, view.height
+    x0 = vw / 2 + (lon - wlon) * sc
+    y0 = vh / 2 + (CP.lat_to_merc_y(lat) - CP.lat_to_merc_y(wlat)) * 360.0 * sc
+    half_w = (span / 2.0) * sc
+    half_h = half_w * (H / W)
+    box_rect = (max(0, x0 - half_w), max(0, y0 - half_h), min(vw - 1, x0 + half_w), min(vh - 1, y0 + half_h))
+    box = NM.inset_card(ctx["asset_ov"], view, str(op.get("corner", "tr")), a,
+                        w_px=float(op.get("size", 0.30)) * W,
+                        scale=float(op.get("scale", 1.0)), box_rect=box_rect)
+    if box[2] > box[0]:
+        ctx["box_around"]((box[0] + box[2]) / 2, (box[1] + box[3]) / 2,
+                          (box[2] - box[0]) / 2, (box[3] - box[1]) / 2)
+        self.device_records.append({"t": round(float(ctx["t"]), 3), "beat": ctx["bid"],
+                                    "device": "inset", "box": [int(v) for v in box]})
+    return ctx
+
+
 def op_curve_arrow(self, ctx, op):
     """Free hand-drawn curved arrow between two geo points (or screen fractions)."""
     a = _level_alpha(ctx, op)
@@ -3221,6 +3340,8 @@ OPS = {"dot": op_dot, "ring": op_ring, "label": op_label, "number": op_number, "
        # flag branch rule (ggt_flag_rules) + documentary tone (ggt_docu_tone)
        "micro_flag": op_micro_flag, "tactical": op_tactical, "leader": op_docu_leader,
        "target": op_target,
+       # non-map devices (nonmap.py): measured photo card / ring magnifier / corner inset
+       "photo_card": op_photo_card, "ring_magnifier": op_ring_magnifier, "inset": op_inset,
        # a state/range hatch: painted on the plate by _plate_image, so its handler is a no-op
        "hatch_zone": lambda self, ctx, op: ctx,
        # focus dim is a plate pass (see _plate_image); the op only marks the beat's window
@@ -3229,19 +3350,12 @@ OPS = {"dot": op_dot, "ring": op_ring, "label": op_label, "number": op_number, "
 
 # --------------------------------------------------------------------------- audio
 
-def build_audio(spec: dict, timing: dict, work_dir: Path, total: float) -> Path:
-    bs = timing["beat_starts"]
-    sfx = [(0.05, "whoosh")] + [(float(b) - 0.05, "whoosh") for b in bs[1:]]
-    for i, b in enumerate(spec["beats"]):
-        t0 = float(bs[i])
-        for op in b.get("ops") or []:
-            if op.get("op") == "number" and op.get("at_frac") is not None:
-                sfx.append((t0 + float(op["at_frac"]) * (float(timing["beat_ends"][i]) - t0), "thud"))
-            if op.get("op") == "strikes":
-                from_t = float(op.get("from", 1.0))
-                step = float(op.get("step", 0.45))
-                for k in range(len((spec.get("geo", {}).get("strikes") or {}).get("targets") or [])):
-                    sfx.append((t0 + from_t + k * step, "thud"))
+def build_audio(spec: dict, timing: dict, work_dir: Path, total: float, plan=None) -> Path:
+    """Narration + one sound per visible event (sfx_plan.py), each at its own appear time."""
+    import sfx_plan as SFP
+    events = SFP.plan_sfx(spec, timing, plan)
+    SFP.write_plan(events, work_dir / "sfx_plan.json")
+    sfx = [(e["t"], e["sound"], e["db"]) for e in events]
     infos = timing.get("infos")
     if not infos:
         raise SpecError("audio needs the per-line TTS files: run once with a timing file absent "
@@ -3748,7 +3862,7 @@ def render(spec_path: Path, out_mp4: Path, plates_dir: Path, work_dir: Path,
         (stem.parent / f"{stem.name}.dry_run.json").write_text(json.dumps(doc, indent=1))
         return doc
 
-    audio = build_audio(spec, timing, work_dir, total)
+    audio = build_audio(spec, timing, work_dir, total, plan=getattr(renderer, "plan", None))
     log(f"[4/6] audio {audio}")
 
     if float(from_s) > 1e-6:

@@ -139,12 +139,18 @@ def synthesize_narration(lines: list[str], tmp_dir: Path, voice: str = "en-US-Br
 def build_audio_track(
     line_infos: list[dict],
     beat_starts: list[float],
-    sfx_events: list[tuple[float, str]],
+    sfx_events: list[tuple],
     total_dur: float,
     tmp_dir: Path,
     out_wav: Path,
 ):
-    """Mix voice narration + subtle band-limited event SFX (NO continuous BGM bed)."""
+    """Mix voice narration + event SFX (NO continuous BGM bed).
+
+    ``sfx_events`` items are ``(t, kind)`` or ``(t, kind, db)``; ``db`` is the hit's level
+    relative to the voice RMS (the measured reference table's unit — see sfx_plan.py), so the
+    mix carries the *relationship* between a zoom-through and a number rather than one hand-set
+    gain for everything.
+    """
     sr = 48000
     n_samples = int(math.ceil(total_dur * sr))
     mix = np.zeros(n_samples, dtype=np.float32)
@@ -160,9 +166,15 @@ def build_audio_track(
         if s1 > s0:
             mix[s0:s1] += pcm[: s1 - s0] * 0.92
 
+    # the voice's own level sets every hit's gain (dB relative to voice RMS)
+    voiced = mix[np.abs(mix) > 1e-4]
+    voice_rms = float(np.sqrt(np.mean(voiced ** 2))) if voiced.size else 0.05
+
     # Synthesize clean band-limited SFX (soft low whoosh + muted pop/thud, zero hiss)
     rng = np.random.default_rng(42)
-    for t_ev, kind in sfx_events:
+    for ev in sfx_events:
+        t_ev, kind = float(ev[0]), str(ev[1])
+        db = float(ev[2]) if len(ev) > 2 else None
         s0 = int(round(t_ev * sr))
         if s0 < 0 or s0 >= n_samples:
             continue
@@ -192,6 +204,9 @@ def build_audio_track(
             # subtle click transient
             sig[: int(0.004 * sr)] += rng.normal(0.0, 0.03, size=int(0.004 * sr)).astype(np.float32)
 
+        if db is not None:
+            r = float(np.sqrt(np.mean(sig ** 2)) + 1e-9)
+            sig = sig * (voice_rms * (10.0 ** (db / 20.0)) / r)
         s1 = min(n_samples, s0 + len(sig))
         mix[s0:s1] += sig[: s1 - s0]
 

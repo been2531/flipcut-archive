@@ -1,39 +1,90 @@
 {
-  "schema": "flipcut.ggt_assets/1.0",
-  "source_repo": "been2531/flipcut-archive@main",
-  "source_dir": "next6/eng_test/geo_template/assets/hero_lib",
-  "assets": {
-    "container_neopanamax_photoreal_3d.png": {
-      "category": "ship_container",
-      "dimensions": [1222, 261],
-      "orientation": "top_down_90deg_bow_+X",
-      "license": "In-house generated asset (Grok Bot GenerateImage + hero_key.py matte, been2531/flipcut-archive)",
-      "commercial_ok": true,
-      "status": "usable_as_is"
-    },
-    "tanker_vlcc_photoreal_3d.png": {
-      "category": "ship_tanker",
-      "dimensions": [1223, 264],
-      "orientation": "top_down_90deg_bow_+X",
-      "license": "In-house generated asset (Grok Bot GenerateImage + hero_key.py matte, been2531/flipcut-archive)",
-      "commercial_ok": true,
-      "status": "usable_as_is"
-    },
-    "wake_photoreal_matte.png": {
-      "category": "ship_wake",
-      "dimensions": [1280, 720],
-      "orientation": "top_down_90deg_apex_+X",
-      "license": "In-house generated asset (Grok Bot GenerateImage + hero_key.py matte, approved t684u)",
-      "commercial_ok": true,
-      "status": "usable_as_is"
-    },
-    "ocean_photo_seamless.jpg": {
-      "category": "ocean_texture",
-      "dimensions": [1024, 1024],
-      "orientation": "top_down_seamless",
-      "license": "In-house generated asset (Grok Bot GenerateImage, approved t684u)",
-      "commercial_ok": true,
-      "status": "usable_as_is"
-    }
+ "schema": "flipcut.ggt_assets/1.0",
+ "source_repo": "been2531/flipcut-archive@main",
+ "source_dir": "next6/eng_test/geo_template/assets/hero_lib",
+ "assets": {
+  "container_neopanamax_photoreal_3d.png": {
+   "category": "ship_container",
+   "dimensions": [
+    1222,
+    261
+   ],
+   "orientation": "top_down_90deg_bow_+X",
+   "license": "In-house generated asset (Grok Bot GenerateImage + hero_key.py matte, been2531/flipcut-archive)",
+   "commercial_ok": true,
+   "status": "usable_as_is"
+  },
+  "tanker_vlcc_photoreal_3d.png": {
+   "category": "ship_tanker",
+   "dimensions": [
+    1223,
+    264
+   ],
+   "orientation": "top_down_90deg_bow_+X",
+   "license": "In-house generated asset (Grok Bot GenerateImage + hero_key.py matte, been2531/flipcut-archive)",
+   "commercial_ok": true,
+   "status": "usable_as_is"
+  },
+  "wake_photoreal_matte.png": {
+   "category": "ship_wake",
+   "dimensions": [
+    1280,
+    720
+   ],
+   "orientation": "top_down_90deg_apex_+X",
+   "license": "In-house generated asset (Grok Bot GenerateImage + hero_key.py matte, approved t684u)",
+   "commercial_ok": true,
+   "status": "usable_as_is"
+  },
+  "ocean_photo_seamless.jpg": {
+   "category": "ocean_texture",
+   "dimensions": [
+    1024,
+    1024
+   ],
+   "orientation": "top_down_seamless",
+   "license": "In-house generated asset (Grok Bot GenerateImage, approved t684u)",
+   "commercial_ok": true,
+   "status": "usable_as_is"
+  },
+  "red_sea_Bab-el-Mandeb_Seen_From_Midchannel__cropped_.jpg": {
+   "category": "photo_card_still",
+   "dimensions": [
+    2783,
+    1818
+   ],
+   "license": "CC0 — File:Bab-el-Mandeb Seen From Midchannel (cropped).jpg (Wikimedia Commons)",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Bab-el-Mandeb_Seen_From_Midchannel_(cropped).jpg",
+   "artist": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:Richard_Weil&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"U",
+   "commercial_ok": true,
+   "status": "usable_as_is"
+  },
+  "red_sea_Ever_Given_in_Suez_Canal_viewed_from_ISS.jpg": {
+   "category": "photo_card_still",
+   "dimensions": [
+    1674,
+    1159
+   ],
+   "license": "Public domain — File:Ever Given in Suez Canal viewed from ISS.jpg (Wikimedia Commons)",
+   "license_url": "",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Ever_Given_in_Suez_Canal_viewed_from_ISS.jpg",
+   "artist": "NASA JSC ISS image library",
+   "commercial_ok": true,
+   "status": "usable_as_is"
+  },
+  "panama_RMS_Franconia__entering_Panama_Canal_locks.jpg": {
+   "category": "photo_card_still",
+   "dimensions": [
+    1560,
+    960
+   ],
+   "license": "Public domain — File:RMS Franconia, entering Panama Canal locks.jpg (Wikimedia Commons)",
+   "license_url": "",
+   "source_page": "https://commons.wikimedia.org/wiki/File:RMS_Franconia,_entering_Panama_Canal_locks.jpg",
+   "artist": "Unknown author<span style=\"display: none;\"",
+   "commercial_ok": true,
+   "status": "usable_as_is"
   }
+ }
 }
