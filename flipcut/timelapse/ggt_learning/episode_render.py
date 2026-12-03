@@ -2348,6 +2348,12 @@ def _draw_ship(self, ctx, asset_id: str, rt: dict, n: int, route_name: str = "",
         self._prev_seen[asset_id] = bool(fr.visible)
         self.stage.motion_traces.append(fr.motion_trace(t, asset_id, px_per_idx=_arc_since_last(fr.s)))
         return ctx
+    # A device on screen is a foreground object: a hull drawn on top of a photo card is a ship
+    # sailing over a photograph, and it costs G-ASSET-CONTRAST as well (panama 2026-12-03).
+    _dv = [tuple(int(v) for v in d["box"]) for d in self.device_records
+           if abs(float(d.get("t", -99)) - float(t)) < 0.5]
+    if _dv and any(bx0 <= fr.xy[0] <= bx2 and by0 <= fr.xy[1] <= by2 for bx0, by0, bx2, by2 in _dv):
+        return ctx
     if vrec["mode"] == "water_marker":
         # Canal symbol: the learned px band, a contact shadow (paste_hull) and a
         # short translucent wake. Not a flat ellipse on the sprite.
