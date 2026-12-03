@@ -11,6 +11,8 @@ from .flow import FlowRoutes, from_eia_data as flow_from_data, draw as draw_flow
 from .heatmap import Heatmap, from_ne_egypt as heatmap_from_ne_egypt, from_grid as heatmap_from_grid, draw as draw_heatmap, KIND as KIND_HEATMAP
 from .timeline import Timeline, from_events as timeline_from_events, draw as draw_timeline, active as timeline_active, KIND as KIND_TIMELINE
 from .story import compile_story, validate as validate_story, beat_at, call_module, subject_rings
+from . import brandmap as brandmap_mod
+from .brandmap import BrandMap, from_spec as brandmap_from_spec, KIND_FILL as KIND_BRANDMAP_FILL, KIND_LOGO as KIND_BRANDMAP_LOGO
 from .core import plan_glides, pose_at
 from .boundary import (FactionTint, MuteOutside, FrontLine, Steamroll, FrontSteamroll,
                        draw as draw_boundary, draw_front,
@@ -30,6 +32,8 @@ HANDLERS = {
     KIND_TIMELINE: draw_timeline,
     KIND_BOUNDARY: draw_boundary,
     KIND_FRONT: draw_front,
+    KIND_BRANDMAP_FILL: brandmap_mod.draw_fill,
+    KIND_BRANDMAP_LOGO: brandmap_mod.draw_logo,
 }
 HANDLERS.update(EXTRA_DRAW)
 HANDLERS.update(REF_DRAW)

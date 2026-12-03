@@ -1,0 +1,159 @@
+{
+  "logos": [
+    {
+      "key": "daihatsu",
+      "file": "assets/brandmap/logos/daihatsu.png",
+      "title": "File:Daihatsu Logo.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Daihatsu_Logo.svg",
+      "licence": "Public domain",
+      "artist": "Daihatsu",
+      "px": [
+        1920,
+        299
+      ],
+      "note": "1920x299, ink 43.2%",
+      "sha256": "362aa25d9f75e6c6"
+    },
+    {
+      "key": "honda",
+      "file": "assets/brandmap/logos/honda.png",
+      "title": "File:Honda.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Honda.svg",
+      "licence": "Public domain",
+      "artist": "Unknown author<span style=\"display: none;\">Unknown author</span>",
+      "px": [
+        1920,
+        1859
+      ],
+      "note": "1920x1859, ink 38.7%",
+      "sha256": "cc6b6e71463559a9"
+    },
+    {
+      "key": "lexus",
+      "file": "assets/brandmap/logos/lexus.png",
+      "title": "File:Lexus logo.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Lexus.svg",
+      "licence": "Public domain",
+      "artist": "<a href=\"https://de.wikipedia.org/wiki/Benutzer:Gaspard\" class=\"extiw\" title=\"de:Benutzer:Gaspard\">Gaspard</a>",
+      "px": [
+        1808,
+        308
+      ],
+      "note": "1808x308, ink 29.6%",
+      "sha256": "d441a220ea0e53c4"
+    },
+    {
+      "key": "mazda",
+      "file": "assets/brandmap/logos/mazda.png",
+      "title": "File:Mazda logo.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Mazda_logo.svg",
+      "licence": "Public domain",
+      "artist": "TTTNIS",
+      "px": [
+        1920,
+        327
+      ],
+      "note": "1920x327, ink 76.9%",
+      "sha256": "c8686cb26a307919"
+    },
+    {
+      "key": "nintendo",
+      "file": "assets/brandmap/logos/nintendo.png",
+      "title": "File:Nintendo logo.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Nintendo_logo.svg",
+      "licence": "Public domain",
+      "artist": "Nintendo",
+      "px": [
+        1920,
+        473
+      ],
+      "note": "1920x473, ink 46.2%",
+      "sha256": "392038f2f61e27ab"
+    },
+    {
+      "key": "nissan",
+      "file": "assets/brandmap/logos/nissan.png",
+      "title": "File:Nissan 2020 logo.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Nissan_2020_logo.svg",
+      "licence": "Public domain",
+      "artist": "Nissan Motor Corporation",
+      "px": [
+        1920,
+        1607
+      ],
+      "note": "1920x1607, ink 16.6%",
+      "sha256": "b381c4728522e7a7"
+    },
+    {
+      "key": "panasonic",
+      "file": "assets/brandmap/logos/panasonic.png",
+      "title": "File:Panasonic logo.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Panasonic_logo.svg",
+      "licence": "Public domain",
+      "artist": "Panasonic",
+      "px": [
+        1920,
+        294
+      ],
+      "note": "1920x294, ink 54.5%",
+      "sha256": "ca042ebea99aa409"
+    },
+    {
+      "key": "subaru",
+      "file": "assets/brandmap/logos/subaru.png",
+      "title": "File:Subaru logo.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Subaru_logo.svg",
+      "licence": "Public domain",
+      "artist": "Subaru",
+      "px": [
+        1912,
+        259
+      ],
+      "note": "1912x259, ink 36.4%",
+      "sha256": "4c108faa9c9b4b98"
+    },
+    {
+      "key": "suzuki",
+      "file": "assets/brandmap/logos/suzuki.png",
+      "title": "File:Suzuki logo.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Suzuki_logo.svg",
+      "licence": "Public domain",
+      "artist": "<a href=\"//commons.wikimedia.org/wiki/User:TTTNIS\" title=\"User:TTTNIS\">TTTNIS</a>",
+      "px": [
+        1920,
+        304
+      ],
+      "note": "1920x304, ink 64.0%",
+      "sha256": "ff58d747bb5f5a44"
+    },
+    {
+      "key": "toto",
+      "file": "assets/brandmap/logos/toto.png",
+      "title": "File:TOTO logo.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:TOTO_logo.svg",
+      "licence": "Public domain",
+      "artist": "<a href=\"//commons.wikimedia.org/wiki/User:Monaneko\" title=\"User:Monaneko\">Monaneko</a>",
+      "px": [
+        1920,
+        431
+      ],
+      "note": "1920x431, ink 44.4%",
+      "sha256": "41aaf92c94fb21ea"
+    },
+    {
+      "key": "toyota",
+      "file": "assets/brandmap/logos/toyota.png",
+      "title": "File:Toyota carlogo.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Toyota_carlogo.svg",
+      "licence": "Public domain",
+      "artist": "Toyota Motor Corporation",
+      "px": [
+        1920,
+        318
+      ],
+      "note": "1920x318, ink 33.1%",
+      "sha256": "0d66a30bd7ed0b3c"
+    }
+  ],
+  "source": "Wikimedia Commons file pages; raster = Commons SVG thumbnail renderer (iiurlwidth)"
+}

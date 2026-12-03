@@ -199,6 +199,83 @@
       "bytes": 6329893
     },
     {
+      "name": "japan_bm8",
+      "file": "data/basemap_cache/regions/japan_bm8.jpg",
+      "x0": 0.84722222,
+      "x1": 0.91388889,
+      "y0": 0.34968011,
+      "y1": 0.42361473,
+      "w": 4428,
+      "h": 4910,
+      "lon0": 125.0,
+      "lat0": 26.5,
+      "lon1": 149.0,
+      "lat1": 47.5,
+      "ppd_lat": 231.0,
+      "ppd_lon": 184.5,
+      "src": {
+        "layer": "BlueMarble_NextGeneration",
+        "time": "default",
+        "tms": "GoogleMapsCompatible_Level8",
+        "z": 8,
+        "epsg": 3857,
+        "endpoint": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/"
+      },
+      "licence": "Public domain (NASA Blue Marble Next Generation, via NASA GIBS)",
+      "credit_required": false,
+      "note": "Japan (Kyushu..Hokkaido) for the BrandMap template — prefecture-scale beats at hd 3-8° and the wide hook at hd 20°",
+      "repaired_pct": 0.0,
+      "calibration": {
+        "sea": {
+          "before": [
+            7.5,
+            39.6,
+            61.4
+          ],
+          "target": [
+            10.6,
+            49.2,
+            63.5
+          ],
+          "gain": [
+            1.404,
+            1.243,
+            1.034
+          ]
+        },
+        "land": {
+          "before": [
+            31.7,
+            47.5,
+            13.7
+          ],
+          "target": [
+            66.5,
+            93.0,
+            47.8
+          ],
+          "gain": [
+            2.099,
+            1.958,
+            3.496
+          ]
+        }
+      },
+      "sea_fraction": 0.7392,
+      "sea_rgb_mean": [
+        8.2,
+        56.3,
+        62.8
+      ],
+      "land_rgb_mean": [
+        66.0,
+        92.5,
+        47.2
+      ],
+      "sha256_16": "6b325d18ca7c8e69",
+      "bytes": 2753235
+    },
+    {
       "name": "korea_bm8",
       "file": "data/basemap_cache/regions/korea_bm8.jpg",
       "x0": 0.84166667,

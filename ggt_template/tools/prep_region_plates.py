@@ -122,6 +122,19 @@ SPECS = [
              'Hopewell Rocks) — the third 80 s test episode needs a coast at '
              'hd 2–4 that the 4096 world plate cannot hold',
     ),
+    dict(
+        name='japan_bm8',
+        # BrandMap template: one country read at 1080×1920 with its admin-1
+        # (prefecture) mesh visible — the 4096 px world plate upsamples ~7× at
+        # hd 6-8° and the prefecture borders land on stair blocks.
+        layer='BlueMarble_NextGeneration', time='default',
+        tms='GoogleMapsCompatible_Level8', z=8,
+        bbox=(125.0, 26.5, 149.0, 47.5), ppd_lat=231.0,
+        licence='Public domain (NASA Blue Marble Next Generation, via NASA GIBS)',
+        credit=False, repair=False, smooth=0.8, calibrate_to='korea_bm8',
+        note='Japan (Kyushu..Hokkaido) for the BrandMap template — prefecture-scale '
+             'beats at hd 3-8° and the wide hook at hd 20°',
+    ),
 ]
 
 NE_SHP = Path('/workspace/research/ne/admin0/ne_10m_admin_0_countries.shp')
