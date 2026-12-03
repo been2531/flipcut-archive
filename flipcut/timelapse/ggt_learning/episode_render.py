@@ -923,6 +923,37 @@ class EpisodeRenderer:
             self.flag_modes[k] = FRG.decide_episode(
                 v, remote=remote.get(k, False), playlist=playlist, subject=subject.get(k, False))
 
+    def _map_color(self) -> dict:
+        return ((getattr(self.extras, "t", None) or {}).get("map_color") or {})
+
+    def _ocean_hsv(self) -> tuple[float, float]:
+        """The measured reference ocean as (S, V) in 0..1 - ``map_color.ocean_hsv``.
+
+        The same measurement that ``#2B5261`` carries (0.55 / 0.38); read from the table so a
+        re-measure of the reference moves the plate water with it, never a literal in code.
+        """
+        o = self._map_color().get("ocean_hsv") or {}
+        return (float(o.get("s") or 0.55), float(o.get("v") or 0.38))
+
+    def _canal_ink_hex(self) -> str:
+        """Water ink for canals/lakes the plate leaves as land (``map_color.canal_water_hex``)."""
+        return str(self._map_color().get("canal_water_hex") or "#4E7A86")
+
+    def _night_sea_rgb(self) -> tuple[int, int, int]:
+        """Night sea: a deep member of the measured ocean tone, still read as water by the gate.
+
+        G-ASSET-PLATE samples the plate under a hull and asks water for ``b > 62`` (and
+        ``b >= r-8``); with the frame's own value vignette (0.78 at the corners) a night sea
+        has to sit around #254753 to stay water everywhere a hull can be. That is ~15 % darker
+        than the daytime ocean and far darker than the land ink, so a night beat still reads as
+        night while the sea does not turn into a black hole. Scale is a look constant: the
+        gate's floor is not moved.
+        """
+        hexes = self._map_color().get("ocean_hex") or ["#2B5261"]
+        h = str(hexes[0]).lstrip("#")
+        rgb = tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+        return tuple(int(round(c * 0.86)) for c in rgb)
+
     def _plate_image(self, t: float, with_tilt: bool = False) -> np.ndarray:
         """The map under everything (BGR): terrain, grade, borders, night ink, country fills.
 
@@ -947,13 +978,21 @@ class EpisodeRenderer:
         # look and the grammar gate together.
         frame = GL.satellite_look(frame, self.tokens.get("plate_look"),
                                   amount=float((self.spec.get("render") or {}).get("look", 1.0)))
+        # Canal corridors are painted first and the water is then put on the reference's own
+        # measured ocean tone (map_color.ocean_hex[0] #2B5261 = HSV 0.55/0.38): a cut or lake
+        # the DEM leaves as land lands on the same water tone as the open sea, and the grade's
+        # 34 % dark-navy tint can no longer leave a hull sitting on `rgb(13,45,60)`.
+        frame = self.extras.canal_water(frame, self.water_grid, lon, lat, span,
+                                        color_hex=self._canal_ink_hex())
+        frame = GL.ocean_tone_lock(frame, *self._ocean_hsv())
         # Night / tactical plate: solid ink, no hatch stripes (the brief's level-up 2). Applied
         # before the borders, so the national hairlines keep their normal ink instead of being
         # darkened with the photograph underneath them.
         night = bid in self.night_beats
         if night:
-            frame = GL.night_frame(frame)
-        frame = self.extras.canal_water(frame, self.water_grid, lon, lat, span)
+            # A hull on a night beat (red_sea b05) samples this sea: a deep member of the
+            # daytime ocean tone, not the old near-black that read as land.
+            frame = GL.night_frame(frame, sea=self._night_sea_rgb())
         frame = self.border_layer.render(frame, lon, lat, span)
         frame = np.clip(frame.astype(np.float32) * self.vignette, 0, 255).astype(np.uint8)
         # Focus dim (visual.palette.focus_dim): a beat that names a chokepoint mutes the rest of

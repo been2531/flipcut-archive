@@ -371,22 +371,83 @@ def satellite_look(frame_bgr: np.ndarray, look: dict | None, amount: float = 1.0
     return cv2.resize(small_out, (w, h), interpolation=cv2.INTER_LINEAR)
 
 
+def water_mask(frame_bgr: np.ndarray, lo: float = 8.0, hi: float = 20.0,
+               blur: float = 1.2) -> np.ndarray:
+    """Soft 0..1 mask of open water on a plate: the blue-dominant field.
+
+    One definition of "water" for every plate step. A luminance split (what the old night
+    plate and the navy tint used) reads bright shallow water as land and dark land as sea; a
+    satellite sea is blue-dominant at every depth (Red Sea ``(16,46,62)``: B-R 46; desert
+    ``(190,170,150)``: B-R -40) at every exposure, so the channel difference is the stable
+    fact. ``lo..hi`` is the soft ramp; ``blur`` keeps coastlines from stair-stepping.
+    """
+    f = np.asarray(frame_bgr, dtype=np.float32)
+    excess = f[..., 0] - f[..., 2]                       # B - R (BGR)
+    m = np.clip((excess - float(lo)) / max(1e-6, float(hi) - float(lo)), 0.0, 1.0)
+    if blur and blur > 0:
+        m = cv2.GaussianBlur(m.astype(np.float32), (0, 0), float(blur))
+    return np.clip(m, 0.0, 1.0)
+
+
+def ocean_tone_lock(frame_bgr: np.ndarray, s_target: float = 0.55, v_target: float = 0.38,
+                    mix: float = 1.0, min_frac: float = 0.004) -> np.ndarray:
+    """Put the plate's water on the measured reference ocean tone (``#2B5261`` family).
+
+    The plate grade (``satellite_look``) pushes the sea 34 % toward a near-black navy and
+    then contrast 1.08, which lands deep Red Sea water on ``rgb(13,45,60)``: water, but a
+    tone the eye (and G-ASSET-PLATE's water test, ``b > 62``) cannot separate from a dark
+    land shadow. The learned reference ocean is ``#2B5261`` - ``map_color.ocean_hex[0]``,
+    i.e. HSV ``s 0.55 / v 0.38`` - so the sea is put back on *that* measured tone instead of
+    on a gate number.
+
+    Hue and the depth gradient are kept: one gain on S and one on V, taken from the medians
+    over the water mask, so shallow shelf keeps its lighter, less saturated read while deep
+    water lands on the reference. ``mix`` scales how far the gain goes; ``min_frac`` skips a
+    frame whose water is a sliver (a canal close-up) where the median would be noise.
+    """
+    m = water_mask(frame_bgr)
+    if m.size == 0 or float(m.mean()) < float(min_frac):
+        return frame_bgr
+    sel = m > 0.5
+    if int(sel.sum()) < 64:
+        return frame_bgr
+    hsv = cv2.cvtColor(np.ascontiguousarray(frame_bgr), cv2.COLOR_BGR2HSV).astype(np.float32)
+    s_med = float(np.median(hsv[..., 1][sel])) / 255.0
+    v_med = float(np.median(hsv[..., 2][sel])) / 255.0
+    if s_med <= 1e-3 or v_med <= 1e-3 or float(mix) <= 0.0:
+        return frame_bgr
+    s_gain = (float(s_target) / s_med) ** float(mix)
+    v_gain = (float(v_target) / v_med) ** float(mix)
+    s_gain = float(np.clip(s_gain, 0.35, 2.5))
+    v_gain = float(np.clip(v_gain, 0.35, 2.5))
+    hsv[..., 1] = np.clip((hsv[..., 1] / 255.0) * (1.0 + (s_gain - 1.0) * m), 0.0, 1.0) * 255.0
+    hsv[..., 2] = np.clip((hsv[..., 2] / 255.0) * (1.0 + (v_gain - 1.0) * m), 0.0, 1.0) * 255.0
+    return cv2.cvtColor(np.clip(hsv, 0, 255).astype(np.uint8), cv2.COLOR_HSV2BGR)
+
+
 def night_frame(frame_bgr: np.ndarray, sea: tuple = (16, 20, 28), land: tuple = (54, 50, 44),
-                relief: float = 1.05) -> np.ndarray:
+                relief: float = 1.05, sea_relief: float = 0.10,
+                sea_floor: float = 0.96) -> np.ndarray:
     """Solid night/tactical plate: no hatch stripes, no photo grain, just ink and relief.
 
-    Water is a near-black navy and land a dark warm grey; the original luminance drives a
-    mild relief so coastlines still read. Country fills then sit on it as solid colour with
-    an outer glow, which is what the reference's night plate does.
+    Land is a dark warm grey and water a deep navy that is still *water*: G-ASSET-PLATE
+    samples the plate under a hull and asks it to read as water (``b >= r-8`` and ``b > 62``),
+    and the old near-black sea ``(16,20,28)`` shrank to ``rgb(11,14,19)`` here - a hull in a
+    night beat (red_sea b05, t=34.8) failed on its own plate. The sea now keeps the frame's
+    water mask (``water_mask``: a canal corridor counts, a dark land shadow does not) and a
+    nearly flat navy ``sea`` tone instead of the land relief curve; the caller hands in the
+    reference ocean tone scaled down, so night water is the same family as day water.
     """
     f = frame_bgr.astype(np.float32)                      # BGR
     luma = (0.114 * f[..., 0] + 0.587 * f[..., 1] + 0.299 * f[..., 2]) / 255.0
     luma = cv2.GaussianBlur(luma, (3, 3), 0)
-    is_land = np.clip((luma - 0.16) / 0.14, 0.0, 1.0)[..., None]
+    is_water = water_mask(frame_bgr)[..., None]
     sea_c = np.array(list(reversed(sea)), dtype=np.float32)[None, None, :]   # RGB -> BGR
     land_c = np.array(list(reversed(land)), dtype=np.float32)[None, None, :]
-    base = sea_c * (1 - is_land) + land_c * is_land
-    shade = (0.62 + relief * np.clip(luma - 0.10, 0.0, 1.0) * 1.6)[..., None]
+    base = sea_c * is_water + land_c * (1.0 - is_water)
+    shade_land = 0.62 + relief * np.clip(luma - 0.10, 0.0, 1.0) * 1.6
+    shade_sea = sea_floor + sea_relief * np.clip(luma - 0.10, 0.0, 1.0)
+    shade = (shade_land * (1.0 - is_water[..., 0]) + shade_sea * is_water[..., 0])[..., None]
     return np.clip(base * shade, 0, 255).astype(np.uint8)
 
 
