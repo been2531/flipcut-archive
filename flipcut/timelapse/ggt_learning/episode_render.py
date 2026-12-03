@@ -2234,8 +2234,17 @@ def op_pin(self, ctx, op):
     lb = op.get("label")
     if lb and (lb.get("until") is None or ctx["t_local"] < float(lb["until"])):
         kind = self.text.label_kind(lb["text"], lb.get("type"))
+        dy_lb = float(lb.get("dy", -h - 26))
+        # A beat that ends in a comparison pair carries a panel under the same point the pin
+        # names. A name seated 104 px below the tip lands on that panel mid-hold, is withheld
+        # for the frames it is covered (0.2 s) and the run reads as a flicker (G-LBL-FLICKER,
+        # geo:SUEZ CANAL t=72.0, 2026-12-04). Decided once, for the whole beat, from the ops
+        # the beat actually has - so the name never jumps sides inside its own run.
+        if dy_lb > 0 and any(str(o.get("op")) == "compare"
+                             for o in (self.narr_ops.get(str(ctx["bid"])) or ())):
+            dy_lb = -h - 26.0
         _queue_label(self, ctx, self.text.case(kind, lb["text"]), x, y,
-                     dx=lb.get("dx", 0), dy=lb.get("dy", -h - 26), rid=f"geo:{lb['text']}",
+                     dx=lb.get("dx", 0), dy=dy_lb, rid=f"geo:{lb['text']}",
                      kind=kind, font=self.text.font(kind), tilt=self.text.tilt(kind),
                      style_px=(self.text.style(kind).get("px") or {}).get("p50"))
     return ctx
