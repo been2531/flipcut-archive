@@ -3361,7 +3361,7 @@ def build_audio(spec: dict, timing: dict, work_dir: Path, total: float, plan=Non
         raise SpecError("audio needs the per-line TTS files: run once with a timing file absent "
                         "(cached) or keep the generated timing.json with 'infos'")
     audio = work_dir / "audio_mix.wav"
-    R.build_audio_track(infos, [float(b) for b in bs], sfx, total, work_dir, audio)
+    R.build_audio_track(infos, [float(b) for b in timing["beat_starts"]], sfx, total, work_dir, audio)
     return audio
 
 
