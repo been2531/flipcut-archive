@@ -2235,14 +2235,19 @@ def op_pin(self, ctx, op):
     if lb and (lb.get("until") is None or ctx["t_local"] < float(lb["until"])):
         kind = self.text.label_kind(lb["text"], lb.get("type"))
         dy_lb = float(lb.get("dy", -h - 26))
-        # A beat that ends in a comparison pair carries a panel under the same point the pin
-        # names. A name seated 104 px below the tip lands on that panel mid-hold, is withheld
-        # for the frames it is covered (0.2 s) and the run reads as a flicker (G-LBL-FLICKER,
-        # geo:SUEZ CANAL t=72.0, 2026-12-04). Decided once, for the whole beat, from the ops
-        # the beat actually has - so the name never jumps sides inside its own run.
-        if dy_lb > 0 and any(str(o.get("op")) == "compare"
-                             for o in (self.narr_ops.get(str(ctx["bid"])) or ())):
-            dy_lb = -h - 26.0
+        # A beat that ends in a comparison pair puts a panel in the space under the same point
+        # the pin names, so a name seated below the tip is covered for a frame or two as the
+        # panel arrives: the run breaks, the label comes back after the flicker gap, and the
+        # gate reads a 0.2-0.4 s flicker (G-LBL-FLICKER, geo:SUEZ CANAL t=72.0, 2026-12-04).
+        # The name retires where the panel starts: one clean run in the seat the spec chose,
+        # and the two never contest the same pixels.
+        cmp_t0 = None
+        for _o in (self.narr_ops.get(str(ctx["bid"])) or ()):
+            if str(_o.get("op")) == "compare":
+                cmp_t0 = float(_o.get("t0") or 0.0)
+                break
+        if cmp_t0 is not None and float(ctx["t"]) >= cmp_t0 - 0.05:
+            return ctx
         _queue_label(self, ctx, self.text.case(kind, lb["text"]), x, y,
                      dx=lb.get("dx", 0), dy=dy_lb, rid=f"geo:{lb['text']}",
                      kind=kind, font=self.text.font(kind), tilt=self.text.tilt(kind),
