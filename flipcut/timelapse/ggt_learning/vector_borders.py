@@ -143,6 +143,7 @@ class VectorBorderLayer:
         shadow_rgba: tuple[int, int, int, int] | None = None,
         shadow_offset_px: float | None = None,
         supersample: int = 2,
+        soft_px: float = 0.0,
     ) -> np.ndarray:
         """Draw the measured hairline (and its under-shadow, when the preset has one).
 
@@ -206,6 +207,12 @@ class VectorBorderLayer:
             return frame_bgr
 
         def _coverage(mask: np.ndarray) -> np.ndarray:
+            # A hairlines' coverage is quantised by the supersample grid; one extra low-pass at
+            # sub-pixel scale removes the last step between frames and keeps a 1.6 px stroke's
+            # peak where it was (the filter is normalised, not attenuating).
+            if soft_px > 0 and supersample > 1:
+                k = max(3, int(round(soft_px * supersample * 2)) | 1)
+                mask = cv2.GaussianBlur(mask, (k, k), soft_px * supersample * 0.5)
             # Box-filter the supersampled coverage down to the frame: every pixel carries the
             # fraction of its own area the stroke covers, which is what makes a moving hairline
             # keep its brightness between frames instead of stepping between 0 and 1.
