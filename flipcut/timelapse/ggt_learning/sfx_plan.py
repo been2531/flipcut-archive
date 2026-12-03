@@ -35,7 +35,11 @@ KIND = {
     "route": ("whoosh", -25.0),
 }
 
-MIN_GAP_S = 0.085          # two hits closer than this read as one (v2core/sfx.py MIN_GAP)
+MIN_GAP_S = 0.085
+# A run of shot changes inside half a second reads as *one* camera gesture, not five whooshes:
+# the cadence pass can put cuts 0.2 s apart inside a pull-out, and five whooshes there sound
+# like a machine gun (measured: red_sea's opening had 7 in 2 s before this).
+ZOOM_MERGE_S = 0.55          # two hits closer than this read as one (v2core/sfx.py MIN_GAP)
 BURST_WINDOW_S = 3.0
 BURST_MAX = 7              # hits allowed in any 3 s window; the quietest are dropped
 
@@ -96,6 +100,17 @@ def _shot_events(plan) -> list[dict]:
     return out
 
 
+def _merge_runs(events: list[dict], kind: str, window_s: float) -> list[dict]:
+    """Collapse runs of one kind closer than ``window_s`` into the first hit of the run."""
+    out: list[dict] = []
+    for e in events:
+        if (out and e["kind"] == kind and out[-1]["kind"] == kind
+                and float(e["t"]) - float(out[-1]["t"]) < window_s):
+            continue
+        out.append(e)
+    return out
+
+
 def _merge(events: list[dict]) -> list[dict]:
     """One hit per MIN_GAP window (the loudest wins), then thin any 3 s burst."""
     events = sorted(events, key=lambda e: float(e["t"]))
@@ -106,6 +121,7 @@ def _merge(events: list[dict]) -> list[dict]:
                 merged[-1] = e
             continue
         merged.append(e)
+    merged = _merge_runs(merged, "zoom_through", ZOOM_MERGE_S)
     # burst thinning: keep the loudest BURST_MAX hits of any rolling window
     out: list[dict] = []
     for e in merged:
