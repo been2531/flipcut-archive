@@ -1362,11 +1362,13 @@ class EpisodeRenderer:
                 al = float(cp["alpha"]) * (min(alphas) if alphas else 1.0)
                 boxes.sort(key=lambda b: b[0])
                 base_bx, new_bx = boxes[0], boxes[-1]
-                sub_h = 34 if (cp.get("base_sub") or cp.get("new_sub")) else 0
+                sub_h = _cmp_sub_reserve(self) if (cp.get("base_sub") or cp.get("new_sub")) else 0.0
                 chip = _cmp_chip(cp)   # kept in the record for a later chip layout; not drawn
                 chip_w = 0.0
                 bx0 = base_bx[0] - 30
-                by0 = min(b[1] for b in boxes) - 20 - sub_h
+                # With a basis label the panel's top edge clears that label; without one it
+                # keeps the plain 20 px seat above the figures.
+                by0 = min(b[1] for b in boxes) - (sub_h if sub_h else 20.0)
                 bx1 = max(new_bx[2] + 30 + chip_w, new_bx[2] + 30)
                 by1 = max(b[3] for b in boxes) + 26
                 self.text._draw_editorial_panel(dev_ov, (int(bx0), int(by0), int(bx1), int(by1)),
@@ -2101,7 +2103,18 @@ def _cmp_chip_width(chip: str) -> float:
     return max(64.0, 23.0 * len(chip))
 
 
-def _cmp_annotations(self, ov, base_bx, new_bx, cp: dict, alpha: float, chip: str, sub_h: int,
+def _cmp_sub_reserve(self) -> float:
+    """Room the pair's basis label needs above the figures' cap (px), measured on the font.
+
+    The reserve and the label's own y come from the same glyph metrics, so the panel's top
+    edge can never end up cutting through the year it was made taller for.
+    """
+    bb = self.f_lbl.getbbox("2024")
+    ink_h = float(bb[3] - bb[1])
+    return float(CMP_SUB_AIR) + ink_h + float(CMP_SUB_PAD)
+
+
+def _cmp_annotations(self, ov, base_bx, new_bx, cp: dict, alpha: float, chip: str, sub_h: float,
                      panel: tuple[float, float, float, float] | None = None) -> None:
     """The pair's small type: a grey basis label over each figure, one arrow between, one chip.
 
@@ -2109,6 +2122,10 @@ def _cmp_annotations(self, ov, base_bx, new_bx, cp: dict, alpha: float, chip: st
     basis -> value -> direction -> change. The basis labels are the years the narration gave
     (``base_sub`` / ``new_sub`` of the comparison op); when a sentence gives none, nothing is
     invented and the row simply has no labels.
+
+    Nothing here is placed by a guessed offset: a glyph's ink box decides where it lands. A
+    fixed y for the arrow (previous: ``y_mid - 28``) put Anton's baseline-touching "→" on the
+    figures' baseline, where it read as "_," under the comma (seen at 72.8 s, 02/04).
     """
     if alpha <= 0.01:
         return
@@ -2116,6 +2133,7 @@ def _cmp_annotations(self, ov, base_bx, new_bx, cp: dict, alpha: float, chip: st
     grey = (168, 176, 188, int(round(210 * alpha)))
     dim = (226, 232, 240, int(round(232 * alpha)))
     f_sub = self.f_lbl
+    sbb = f_sub.getbbox("2024")          # digit ink; its bottom is the label's baseline
     for box, txt in ((base_bx, cp.get("base_sub")), (new_bx, cp.get("new_sub"))):
         if not txt:
             continue
@@ -2124,17 +2142,30 @@ def _cmp_annotations(self, ov, base_bx, new_bx, cp: dict, alpha: float, chip: st
             tw = d.textlength(t, font=f_sub)
         except Exception:  # noqa: BLE001
             tw = len(t) * 18
-        d.text(((box[0] + box[2]) / 2 - tw / 2, box[1] - 34), t, font=f_sub, fill=grey)
-    # the arrow sits in the gap between the two figures and scales with that gap
-    gap0, gap1 = base_bx[2], new_bx[0]
-    mid = (gap0 + gap1) / 2
-    y_mid = (max(base_bx[3], new_bx[3]) + min(base_bx[1], new_bx[1])) / 2 - 6
-    try:
-        aw = d.textlength("→", font=self.f_num)
-    except Exception:  # noqa: BLE001
-        aw = 40
-    if gap1 - gap0 > 6:
-        d.text((mid - aw / 2, y_mid - 28), "→", font=self.f_num, fill=dim)
+        # Baseline CMP_SUB_AIR above the figure's cap, centred over the figure: the label is a
+        # caption on the value under it, not a line of its own.
+        d.text(((box[0] + box[2]) / 2 - tw / 2, float(box[1]) - CMP_SUB_AIR - float(sbb[3])),
+               t, font=f_sub, fill=grey)
+    # the arrow sits in the gap between the two figures, centred on their cap-height middle
+    gap0, gap1 = float(base_bx[2]), float(new_bx[0])
+    mid = (gap0 + gap1) / 2.0
+    gap = gap1 - gap0
+    if gap > 6:
+        kind = str(cp.get("kind") or "count")
+        hero = float(cp.get("hero") or 0.0)
+        font = self.text.font(kind, hero or None)
+        abb = font.getbbox("→")
+        aw = float(abb[2] - abb[0])
+        # Never wider than the figures, and always CMP_ARROW_AIR clear of both of them: the
+        # arrow is the row's smallest mark and must not touch the numbers on either side.
+        fit = 1.0
+        if aw > 0 and gap - 2 * CMP_ARROW_AIR < aw:
+            fit = max(0.35, (gap - 2 * CMP_ARROW_AIR) / aw)
+        a_font = self.text.font(kind, hero * fit) if fit < 0.999 and hero else font
+        ab = a_font.getbbox("→")
+        cy = (min(base_bx[1], new_bx[1]) + max(base_bx[3], new_bx[3])) / 2.0
+        d.text((mid - (ab[0] + ab[2]) / 2.0, cy - (ab[1] + ab[3]) / 2.0), "→",
+               font=a_font, fill=dim)
     # The chip is optional in the agreed design and it is the one element whose text the label
     # layer does not paint, so it cannot be measured against the painted row; until it can be
     # laid out from the same paint boxes as the figures, the row ships without it rather than
@@ -3173,6 +3204,13 @@ def narr_number(self, ctx, op):
 
 _HALO = (8, 10, 14, 180)
 _TRACK = (248, 250, 252, 78)
+# The comparison pair's small type: the basis label's baseline sits this far above the
+# figures' cap, with this much air between it and the panel's top edge, and the arrow keeps
+# this much clearance from the figures on each side. All three are about the basis label's
+# own stroke weight (an Inter 50 line), not a guess at 1080x1920 pixels.
+CMP_SUB_AIR = 12.0
+CMP_SUB_PAD = 12.0
+CMP_ARROW_AIR = 10.0
 # A drop is coral, not the route red. (228, 68, 52) measures about 2.5:1 on a dark
 # sea, under G-TXT-CONTRAST's 3.0 (red_sea b10 "13,213"). This is the same red
 # family at a higher value: it still passes qc_narr_visual's red mask.
@@ -3304,14 +3342,28 @@ def narr_compare(self, ctx, op):
     base_sub = str(op.get("base_sub") or "")
     new_sub = str(op.get("new_sub") or "")
     font = self.text.font(kind, hero)
+    # The figure's own block is the number alone: the basis ("2023") is not the value's unit
+    # line, it is the pair's small label printed above the row by ``_cmp_annotations``. Feeding
+    # it to the label layer would both grow the figure's block downwards and print the year
+    # twice (once under the value, once above it).
     bw = bh = nw = nh = 0.0
     if base_txt:
-        bw, bh = self.text.ink_size(kind, base_txt, base_sub or None, px=hero, tilt_deg=0.0)
+        bw, bh = self.text.ink_size(kind, base_txt, None, px=hero, tilt_deg=0.0)
     if new_txt:
-        nw, nh = self.text.ink_size(kind, new_txt, new_sub or None, px=hero, tilt_deg=0.0)
+        nw, nh = self.text.ink_size(kind, new_txt, None, px=hero, tilt_deg=0.0)
     if bw <= 0.0 and nw <= 0.0:
         return ctx
     seat = _compare_seats(x, y, bw or nw, bh or nh, nw or bw, nh or bh, lay)
+    if base_sub or new_sub:
+        # The basis labels ride above the figures inside the panel. The pair moves down by the
+        # room they take, so the panel keeps the top edge it has without them: a panel that
+        # grows upward instead reaches into the tags seated above it and pushes a place name
+        # off the frame for the rest of the beat.
+        drop_px = max(0.0, _cmp_sub_reserve(self) - 20.0)
+        for _k in ("base", "new", "chev"):
+            seat[_k] = (seat[_k][0], seat[_k][1] + drop_px)
+        _rx0, _rx1, _ry = seat["rule"]
+        seat["rule"] = (_rx0, _rx1, _ry + drop_px)
     accent = _DROP if drop else YELLOW
     _chevron(ctx["d"], seat["chev"][0], seat["chev"][1], seat["chev_px"], accent, seat["point"])
     x0, x1, ry = seat["rule"]
@@ -3331,7 +3383,7 @@ def narr_compare(self, ctx, op):
             ("new", new_txt, new_sub, seat["new"], accent)):
         if not txt:
             continue
-        iw, ih = self.text.ink_size(kind, txt, sub or None, px=hero, tilt_deg=0.0)
+        iw, ih = self.text.ink_size(kind, txt, None, px=hero, tilt_deg=0.0)
         pair.append((role, txt, sub, xy, fill, iw, ih))
     if len(pair) >= 2:
         x0 = min(xy[0] - iw / 2.0 for _r, _t, _s, xy, _f, iw, _ih in pair)
@@ -3346,12 +3398,14 @@ def narr_compare(self, ctx, op):
                            "t": float(ctx["t"]), "alpha": min(1.0, max(0.0, u) / 0.35),
                            "base_sub": base_sub, "new_sub": new_sub,
                            "base": base_v, "new": new_v,
-                           "accent": accent}
+                           "accent": accent, "kind": kind, "hero": float(hero)}
     for role, txt, sub, xy, fill, iw, ih in pair:
         # the row is a two-column reading: value | arrow | value, so each figure gives the
-        # centre 24 px to the arrow (and the pair stays centred as a whole).
-        xy = (xy[0] - (24 if role == "base" else -24), xy[1])
-        _queue_number(self, ctx, txt, xy[0], xy[1], sub=sub or None, block_h=ih, block_w=iw,
+        # centre 24 px to the arrow (and the pair stays centred as a whole). A stacked pair
+        # has the arrow below the base, not between the figures, so it keeps one column.
+        _give = 0 if seat.get("point") == "down" else (24 if role == "base" else -24)
+        xy = (xy[0] - _give, xy[1])
+        _queue_number(self, ctx, txt, xy[0], xy[1], sub=None, block_h=ih, block_w=iw,
                       rid=f"number:{ctx['bid']}:cmp:{role}", ax=xy[0], ay=xy[1],
                       num_kind=kind, font=font, tilt=0.0, style_px=hero, fill=fill,
                       plate=False)

@@ -125,6 +125,22 @@ def _is_year(tok: str) -> bool:
     return bool(re.fullmatch(r"(1[89]\d\d|20\d\d|21\d\d)", tok))
 
 
+def _year_in_token(tok: str) -> str:
+    """The year a token carries when the token is *only* that year ("By 2024", "In 2023,").
+
+    The TTS aligner glues a preposition to the year it introduces, so the year never arrives
+    as its own token: "By 2024, Suez Canal traffic..." is one word. Read as a bare token it
+    was neither a year nor a quantity, and every figure in the sentence lost the basis the
+    narration had just given it (the pair printed 26,434 -> 13,213 with no 2023/2024 label).
+    """
+    bare = str(tok).replace(",", "").strip(".;:'\"")
+    m = re.search(r"(?<!\d)(1[89]\d\d|20\d\d|21\d\d)(?!\d)", bare)
+    if not m:
+        return ""
+    rest = (bare[:m.start()] + bare[m.end():])
+    return m.group(1) if not re.search(r"\d", rest) else ""
+
+
 def parse_numbers(words: list[dict]) -> list[Number]:
     """Numbers the narration *says*, with the time of the word that says them."""
     out: list[Number] = []
@@ -163,6 +179,7 @@ def parse_numbers(words: list[dict]) -> list[Number]:
             j = k - 1
             raw = " ".join(str(words[x].get("text", "")) for x in range(i, k))
         if val is None:
+            year_ctx = _year_in_token(low) or year_ctx
             i += 1
             continue
         # unit noun right after the number (skipping "of", a scale word already eaten)
@@ -530,6 +547,12 @@ def plan(spec: dict, scene: dict, timing: dict, tokens: dict | None = None) -> d
             out_ops.append({"op": "compare", "t0": round(cmp_["t0"], 3),
                             "base": round(float(cmp_["base"]), 3), "new": round(float(cmp_["new"]), 3),
                             "base_text": cmp_["base_text"], "new_text": cmp_["new_text"],
+                            # The basis each figure was spoken under ("26,434 (2023) ->
+                            # 13,213 (2024)"). The renderer prints it as the pair's small
+                            # top label; when the sentence gives no year the key is empty
+                            # and the panel simply has no label - nothing is invented here.
+                            "base_sub": cmp_.get("base_sub") or "",
+                            "new_sub": cmp_.get("new_sub") or "",
                             "unit": cmp_.get("unit") or "", "family": cmp_["family"],
                             "ramp_s": round(max(0.4, 0.55 * max(0.1, t1 - cmp_["t0"])), 3),
                             "at": subject, "why": "comparison spoken; editorial pair (R-NARR-VIS-3)"})

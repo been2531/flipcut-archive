@@ -233,7 +233,8 @@ def _fast_bridge_s(ratio: float, cap_s: float) -> float:
     # The reference's transition is a *snap*: two to three frames, read as one gesture. A bridge
     # long enough to be tracked frame by frame (the old 0.27 s solve) is a whip instead: the map
     # smears for eight frames and every 1 px ridge in it changes brightness between frames, which
-    # is exactly what motion_strip's border_flicker then measures (red_sea 0.28-0.36 vs 0.26).
+    # is exactly what motion_strip's border_flicker then measures (0.28-0.36 vs 0.26 on a
+    # shipped episode).
     # Three frames still clear the detector floor by a wide margin (1.5x in 0.1 s = 500 %/s).
     return max(3.0 / 30.0, min(float(cap_s), math.log(max(1.0001, ratio)) / (math.log(floor) * _DETECT_FPS)))
 
