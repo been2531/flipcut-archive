@@ -167,7 +167,7 @@ beats:
     camera:
       - {kind: chokepoint_focus, at_frac: [0.0, 0.42], bbox: [29.55, 27.0, 35.55, 33.0], pad: 0.30, min_span: 9}
     ops:
-      - {op: photo_card, src: assets/photos/red_sea_Ever_Given_in_Suez_Canal_viewed_from_ISS.jpg, label: "Ever Given, Suez, 2021", x: 0.5, y: 0.40, size: 0.62, at_frac: 0.30, until_frac: 0.88}
+      - {op: photo_card, src: assets/photos/red_sea_Ever_Given_in_Suez_Canal_viewed_from_ISS.jpg, label: "Ever Given, Suez", x: 0.5, y: 0.40, size: 0.62, at_frac: 0.30, until_frac: 0.88}
       - {op: route, route: asia, ship: asia_container}
       - {op: pin, at: SUEZ, label: {text: "SUEZ CANAL", dx: 0, dy: 86}}
       - {op: number, at: SUEZ, text: "26,434", sub: "ships in 2023", type: count, dy: -170, at_frac: 0.45}

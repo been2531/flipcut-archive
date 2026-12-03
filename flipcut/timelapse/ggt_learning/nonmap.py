@@ -41,10 +41,14 @@ INSET_MARGIN_PCT = 6.0
 DEVICE_MAX_BOTTOM_FRAC = 0.655
 INSET_W_PX_720 = 210.0          # corner locator card width (reference locator card)
 INSET_ASPECT = 0.82             # width / height
-CARD_RIM_PX = 2.0               # cream hairline on a card, matches the vector border ink
-CARD_CASE_PX = 4.0              # dark casing under it (keeps the card off a bright desert)
-CARD_RADIUS_PX = 22.0
-CARD_PLATE_RGBA = (18, 22, 28, 226)
+CARD_RIM_PX = 1.0               # a 1 px hairline, not a frame: the reference surface edge
+CARD_CASE_PX = 1.0              # one dark pixel outside it so a bright desert cannot eat the edge
+CARD_RADIUS_PX = 20.0
+CARD_PLATE_RGBA = (12, 15, 20, 238)   # deep neutral surface (not a translucent grey box)
+HAIRLINE_RGBA = (255, 255, 255, 64)
+HAIRLINE_DARK = (0, 0, 0, 130)
+SURFACE_RGBA = (11, 14, 19, 236)
+ACCENT_RGB = (255, 201, 60)
 INK = (226, 232, 238)           # the ivory hairline colour of the map borders
 CASE = (10, 12, 14)
 
@@ -65,6 +69,21 @@ def _font(px: int) -> ImageFont.ImageFont:
             except Exception:  # noqa: BLE001
                 continue
     return ImageFont.load_default()
+
+
+def _tracked(draw: ImageDraw.ImageDraw, xy: tuple[float, float], text: str,
+             font: ImageFont.ImageFont, fill, tracking: float = 1.4) -> float:
+    """Letterspaced small caps — the label row of a designed surface, not a caption line."""
+    x, y = xy
+    for ch in text:
+        draw.text((x, y), ch, font=font, fill=fill)
+        x += draw.textlength(ch, font=font) + tracking
+    return x - xy[0]
+
+
+def _tracked_width(draw: ImageDraw.ImageDraw, text: str, font: ImageFont.ImageFont,
+                   tracking: float = 1.4) -> float:
+    return sum(draw.textlength(c, font=font) for c in text) + tracking * max(0, len(text) - 1)
 
 
 def _fit_text(text: str, max_w: float, px: int):
@@ -120,40 +139,50 @@ def _paste_card(dst: Image.Image, card: Image.Image, xy: tuple[float, float], al
 def photo_card(ov: Image.Image, src: Path, centre: tuple[float, float], w_px: float,
                alpha: float, label: str | None = None, scale: float = 1.0,
                radius: float = CARD_RADIUS_PX) -> tuple[int, int, int, int]:
-    """A measured archive-card: photo, cream hairline rim over a dark casing, caption strip.
+    """An archive card on a designed surface: photo, 1 px hairline, tracked caption row.
 
-    ``w_px`` is the card body width; the card is 4:3 and the caption strip sits inside the
-    card's lower edge, so the device reads as one object and never as loose text.
+    The card is one object: a deep neutral surface, a single hairline that reads as an edge
+    rather than a frame, the photograph inset by a fixed margin, and the caption set in
+    letterspaced small caps under a 2 px accent tick. No drop shadow, no second frame.
     """
     src = Path(src)
     if not src.is_file():
         return (0, 0, 0, 0)
     body_w = int(round(w_px))
     body_h = int(round(body_w * 0.75))
-    pad = int(round(6 * SCALE))
-    cap_h = int(round((46 if label else 0) * SCALE))
+    pad = int(round(7 * SCALE))
+    cap_h = int(round((52 if label else 14) * SCALE))
     cw = body_w + 2 * pad
     ch = body_h + 2 * pad + cap_h
     card = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
-    plate = Image.new("RGBA", (cw, ch), CARD_PLATE_RGBA)
-    card.alpha_composite(Image.composite(plate, Image.new("RGBA", (cw, ch), (0, 0, 0, 0)),
+    surface = Image.new("RGBA", (cw, ch), CARD_PLATE_RGBA)
+    card.alpha_composite(Image.composite(surface, Image.new("RGBA", (cw, ch), (0, 0, 0, 0)),
                                         _rounded_mask((cw, ch), radius)))
     photo = Image.open(src).convert("RGB")
     card.paste(_cover(photo, (body_w, body_h)), (pad, pad))
     d = ImageDraw.Draw(card)
     if label:
-        # the caption strip is part of the card: dark band, then the label fitted to its width
-        band_y0 = pad + body_h
-        d.rectangle((pad, band_y0, pad + body_w, band_y0 + cap_h), fill=(16, 20, 25, 236))
-        parts = _fit_text(str(label), body_w - int(10 * SCALE), int(30 * SCALE))
-        d.text((pad + int(5 * SCALE), band_y0 + (cap_h - parts[0][1]) / 2), parts[0][0],
-               font=parts[0][2], fill=INK + (240,))
-    # rim: dark casing then cream hairline, drawn on the rounded outline
-    d.rounded_rectangle((1, 1, cw - 2, ch - 2), radius=int(radius),
-                        outline=CASE + (200,), width=int(round(CARD_CASE_PX * SCALE)))
-    d.rounded_rectangle((int(round(2.5 * SCALE)), int(round(2.5 * SCALE)),
-                         cw - 1 - int(round(2.5 * SCALE)), ch - 1 - int(round(2.5 * SCALE))),
-                        radius=int(radius), outline=INK + (232,),
+        cap_y = pad + body_h + int(9 * SCALE)
+        small = max(1, int(round(2 * SCALE)))
+        d.rectangle((pad + int(1 * SCALE), cap_y + int(3 * SCALE),
+                     pad + int(1 * SCALE) + small, cap_y + int(19 * SCALE)), fill=ACCENT_RGB + (235,))
+        avail = body_w - int(12 * SCALE)
+        txt = str(label).upper()
+        px_cap = max(14, int(round(body_w * 0.040)))
+        while px_cap > 12:
+            f = _font(px_cap)
+            if _tracked_width(d, txt, f, tracking=1.6 * SCALE) <= avail:
+                break
+            px_cap -= 1
+        f = _font(px_cap)
+        while txt and _tracked_width(d, txt + "…", f, tracking=1.6 * SCALE) > avail:
+            txt = txt[:-1]
+        if txt != str(label).upper():
+            txt = txt.rstrip() + "…"
+        _tracked(d, (pad + int(9 * SCALE), cap_y), txt, f, INK + (232,), tracking=1.6 * SCALE)
+    d.rounded_rectangle((0, 0, cw - 1, ch - 1), radius=int(radius), outline=HAIRLINE_DARK,
+                        width=max(1, int(round(CARD_CASE_PX * SCALE))))
+    d.rounded_rectangle((1, 1, cw - 2, ch - 2), radius=int(radius), outline=HAIRLINE_RGBA,
                         width=max(1, int(round(CARD_RIM_PX * SCALE))))
     half_h = (card.height * scale) / 2.0
     cy = min(centre[1], DEVICE_MAX_BOTTOM_FRAC * H - half_h)
@@ -169,38 +198,41 @@ def _circle_mask(d: int) -> Image.Image:
 def ring_magnifier(ov: Image.Image, view: Image.Image, centre: tuple[float, float],
                    alpha: float, label: str | None = None, scale: float = 1.0,
                    margin_px: float = 26.0) -> tuple[int, int, int, int]:
-    """A circular magnifier of a tighter map view, ringed in the map's own ivory hairline.
+    """A circular magnifier, ringed by a single hairline on a deep surface.
 
-    ``view`` is the magnified map already rendered by the caller at the frame's aspect; this
-    crops it to the circle and keeps the place name on its own dark chip *under* the circle, so
-    the label never sits on the thing it names and never gets clipped by the ring. ``centre`` is
-    clamped inside the frame: a device half off the edge reads as a mistake, not a composition.
+    The measured reference ring is a thick cream band; at 1080 that reads as a donut and hides
+    the thing it magnifies. What survives of the measurement is the diameter (388 px @ 720). The
+    edge here is one 2 px ivory hairline with a 1 px dark step outside it, and the name rides on
+    a surface chip under the circle in letterspaced caps - the same surface language as the
+    comparison panel and the photo card.
     """
     if alpha <= 0.003 or view is None:
         return (0, 0, 0, 0)
     d = int(round(RING_OUTER_PX_720 * SCALE * max(0.35, scale)))
     if d < 120:
         return (0, 0, 0, 0)
-    band = max(8, int(round(18 * (d / (RING_OUTER_PX_720 * SCALE)))))
+    band = max(2, int(round(2 * (d / (RING_OUTER_PX_720 * SCALE)))))
     inner = d - 2 * band
-    chip_h = int(round(58 * SCALE)) if label else 0
-    tile = Image.new("RGBA", (d, d + chip_h), (0, 0, 0, 0))
+    chip_h = int(round(54 * SCALE)) if label else 0
+    tile = Image.new("RGBA", (d, d + chip_h + int(round(10 * SCALE))), (0, 0, 0, 0))
     tile.paste(_cover(view.convert("RGB"), (inner, inner)), (band, band), _circle_mask(inner))
     dr = ImageDraw.Draw(tile)
-    dr.ellipse((band, band, d - 1 - band, d - 1 - band), outline=(10, 12, 14, 235), width=band + 2)
-    dr.ellipse((band, band, d - 1 - band, d - 1 - band), outline=INK + (238,), width=band)
+    dr.ellipse((band - 1, band - 1, d - band, d - band), outline=HAIRLINE_DARK, width=1)
+    dr.ellipse((band, band, d - 1 - band, d - 1 - band), outline=(236, 240, 246, 232), width=band)
     if label:
-        f = _font(int(round(34 * SCALE)))
-        tw = dr.textlength(str(label), font=f)
-        chip_w = tw + 36
+        f = _font(int(round(25 * SCALE)))
+        tw = _tracked_width(dr, str(label).upper(), f, tracking=1.8 * SCALE)
+        chip_w = tw + 40 * SCALE
         chip = Image.new("RGBA", (int(round(chip_w)) + 2, chip_h), (0, 0, 0, 0))
         dc = ImageDraw.Draw(chip)
-        dc.rounded_rectangle((0, 0, chip_w + 1, chip_h - 2), radius=chip_h // 2,
-                             fill=(14, 18, 22, 234), outline=INK + (215,), width=2)
-        dc.text((chip_w / 2 - tw / 2, (chip_h - 2) / 2 - f.getbbox("H")[3] / 2 + 3), str(label),
-                font=f, fill=INK + (242,))
-        tile.alpha_composite(chip, (int((d - chip_w) / 2), d - int(round(10 * SCALE))))
-    cy = min(max(margin_px + d / 2, centre[1]), DEVICE_MAX_BOTTOM_FRAC * H - d / 2 - chip_h)
+        dc.rounded_rectangle((0, 0, chip_w + 1, chip_h - 1), radius=int(chip_h * 0.34),
+                             fill=SURFACE_RGBA, outline=HAIRLINE_RGBA, width=1)
+        _tracked(dc, ((chip_w - tw) / 2, chip_h * 0.30), str(label).upper(), f, INK + (238,),
+                 tracking=1.8 * SCALE)
+        tile.alpha_composite(chip, (int((d - chip_w) / 2), d + int(round(6 * SCALE))))
+    full_h = d + chip_h + int(round(6 * SCALE))
+    cy = min(max(margin_px + full_h / 2, centre[1] - chip_h / 2),
+             DEVICE_MAX_BOTTOM_FRAC * H - full_h / 2)
     return _paste_card(ov, tile, (max(margin_px + d / 2, min(W - margin_px - d / 2, centre[0])), cy),
                        alpha, scale=1.0, radius=d / 2)
 
@@ -227,9 +259,8 @@ def inset_card(ov: Image.Image, view: Image.Image, corner: str, alpha: float,
     d = ImageDraw.Draw(card)
     if box_rect:
         d.rectangle([int(v) for v in box_rect], outline=(255, 214, 102, 240), width=3)
-    d.rectangle((0, 0, bw - 1, bh - 1), outline=CASE + (220,), width=int(round(4 * SCALE)))
-    d.rectangle((int(2 * SCALE), int(2 * SCALE), bw - 1 - int(2 * SCALE), bh - 1 - int(2 * SCALE)),
-                outline=INK + (230,), width=max(1, int(round(2 * SCALE))))
+    d.rectangle((0, 0, bw - 1, bh - 1), outline=HAIRLINE_DARK, width=1)
+    d.rectangle((1, 1, bw - 2, bh - 2), outline=(236, 240, 246, 216), width=max(1, int(round(1 * SCALE))))
     a = card.getchannel("A").point(lambda v: int(v * alpha))
     card.putalpha(a)
     ov.alpha_composite(card, (int(x), int(y)))

@@ -3187,16 +3187,27 @@ def narr_compare(self, ctx, op):
              + float(getattr(labels, "exit_s", 0.2) or 0.2))
     if room + 1e-6 < dwell:
         return ctx
+    # One panel for the pair, not one chip per figure: the two values are a single editorial
+    # object (deep surface, 1 px hairline), and a shared surface is what makes them read that way.
+    pair = []
     for role, txt, sub, xy, fill in (
             ("base", base_txt, base_sub, seat["base"], WHITE),
             ("new", new_txt, new_sub, seat["new"], accent)):
         if not txt:
             continue
         iw, ih = self.text.ink_size(kind, txt, sub or None, px=hero, tilt_deg=0.0)
+        pair.append((role, txt, sub, xy, fill, iw, ih))
+    if len(pair) >= 2:
+        x0 = min(xy[0] - iw / 2.0 for _r, _t, _s, xy, _f, iw, _ih in pair)
+        x1 = max(xy[0] + iw / 2.0 for _r, _t, _s, xy, _f, iw, _ih in pair)
+        y0 = min(xy[1] - ih / 2.0 for _r, _t, _s, xy, _f, _iw, ih in pair)
+        y1 = max(xy[1] + ih / 2.0 for _r, _t, _s, xy, _f, _iw, ih in pair)
+        self.text._draw_editorial_panel(ctx["ov"], (int(x0), int(y0), int(x1), int(y1)))
+    for role, txt, sub, xy, fill, iw, ih in pair:
         _queue_number(self, ctx, txt, xy[0], xy[1], sub=sub or None, block_h=ih, block_w=iw,
                       rid=f"number:{ctx['bid']}:cmp:{role}", ax=xy[0], ay=xy[1],
                       num_kind=kind, font=font, tilt=0.0, style_px=hero, fill=fill,
-                      plate=True)
+                      plate=False)
     return ctx
 
 

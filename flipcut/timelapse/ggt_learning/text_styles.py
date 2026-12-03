@@ -477,13 +477,12 @@ class TextStyles:
                 self._draw_contrast_plate(ov, (px0 + painted[0], py0 + painted[1],
                                               px0 + painted[2], py0 + painted[3]))
         if plate and painted:
-            # A deliberate thin plate under an editorial figure (the comparison pair): the
-            # reference sets its big values on the map with a quiet dark card so the two
-            # numbers read as one object. Tighter and crisper than the contrast floor above,
-            # which is a rescue, not a style.
-            self._draw_contrast_plate(ov, (px0 + painted[0], py0 + painted[1],
-                                          px0 + painted[2], py0 + painted[3]),
-                                      pad=16, alpha=0.38, blur=3.0)
+            # The comparison pair rides on a deliberate panel, not on the soft rescue plate: a
+            # deep surface, a 1 px hairline and a shadow that lifts it a millimetre off the map.
+            # The old blurred lozenge (pad 16, alpha 0.38, blur 3) read as a grey box drawn by
+            # hand; a crisp edge is what makes the two figures read as one designed object.
+            self._draw_editorial_panel(ov, (px0 + painted[0], py0 + painted[1],
+                                           px0 + painted[2], py0 + painted[3]))
         ov.alpha_composite(layer, (px0, py0))
         # Layout/collision uses the ink box (what the reader sees), not the padded layer
         # that carries the shadow and stroke margin.
@@ -503,6 +502,34 @@ class TextStyles:
                              "family": FAMILY_FILE.get(st.get("font_choice") or "inter", "inter"),
                              "tilt": round(float(tilt_deg), 2), "px": px or (st.get("px") or {}).get("p50")})
         return box
+
+    @staticmethod
+    def _draw_editorial_panel(ov: Image.Image, box: tuple[int, int, int, int],
+                              pad_x: int = 26, pad_y: int = 18) -> None:
+        """A designed panel for an editorial figure pair: deep surface, 1 px hairline, soft shadow.
+
+        Deliberately *not* blurred at the edge: the reference look this follows (Linear /
+        Anthropic product surfaces) is a precise edge on a deep neutral, with the accent carried
+        by one value and nothing else. The shadow is the only soft part, and it sits outside the
+        border so the panel keeps its measured rectangle for the contrast gate.
+        """
+        x0, y0 = max(0, int(box[0]) - pad_x), max(0, int(box[1]) - pad_y)
+        x1, y1 = min(W, int(box[2]) + pad_x), min(H, int(box[3]) + pad_y)
+        if x1 - x0 < 8 or y1 - y0 < 8:
+            return
+        radius = int(max(10, min(22, (y1 - y0) * 0.16)))
+        shadow = Image.new("RGBA", ov.size, (0, 0, 0, 0))
+        sm = Image.new("L", ov.size, 0)
+        ImageDraw.Draw(sm).rounded_rectangle((x0, y0 + 4, x1, y1 + 8), radius=radius, fill=150)
+        shadow.putalpha(sm.filter(ImageFilter.GaussianBlur(16.0)))
+        ov.alpha_composite(shadow)
+        panel = Image.new("RGBA", ov.size, (0, 0, 0, 0))
+        pd = ImageDraw.Draw(panel)
+        pd.rounded_rectangle((x0, y0, x1, y1), radius=radius, fill=(11, 14, 19, 238))
+        pd.rounded_rectangle((x0, y0, x1, y1), radius=radius, outline=(255, 255, 255, 46), width=1)
+        # a 1 px top highlight is what separates a deep surface from a flat grey box
+        pd.line((x0 + radius, y0 + 1, x1 - radius, y0 + 1), fill=(255, 255, 255, 26), width=1)
+        ov.alpha_composite(panel)
 
     @staticmethod
     def _draw_contrast_plate(ov: Image.Image, box: tuple[int, int, int, int],
