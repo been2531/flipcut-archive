@@ -1,19 +1,26 @@
 #!/usr/bin/env python3
 """Private YouTube upload for the Actions workflow (stdlib only; never prints a credential).
 
-Uploads every episode whose QC verdict is not FAIL as PRIVATE (no publishAt, never public, never scheduled),
-then adds it to the "Current Issues" playlist (an existing one is reused; otherwise created PRIVATE).
+Uploads every episode whose QC verdict is not FAIL as PRIVATE, then adds it to the "Current Issues" playlist
+(an existing one is reused; otherwise created PRIVATE).
 Same insert body the box uploader uses (categoryId 27, selfDeclaredMadeForKids false, containsSyntheticMedia true).
 The box uploader's contract (topic approval files, publish-gate queue, custom thumbnails, 24 localizations) lives on
 the box and cannot run in CI, so this script keeps only the safe core: channel guard, private status, never twice.
 
+Scheduled release: with PUBLISH_AT set, that same private upload also carries status.publishAt, so YouTube makes
+the video public at that time and nobody has to press publish in Studio.  A naive value is read as KST (the
+workflow sets TZ=Asia/Seoul); it must be at least MIN_LEAD_MINUTES ahead, or it is refused before any network
+call and nothing is uploaded.  Without PUBLISH_AT the request body is the old one byte for byte.
+
 env: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN, OUT_DIR, EPISODES, EXPECT_CHANNEL_ID,
      TITLE_VERSION (optional, e.g. "v2": the title becomes "<title> (v2)" so a re-render never collides with, or
-     replaces, an earlier upload)
+     replaces, an earlier upload),
+     PUBLISH_AT (optional: KST "2026-12-06 10:00" or any ISO-8601 with an offset; empty = no schedule)
 Writes OUT_DIR/upload_results.json. Exit code is always 0 so the Telegram step still runs.
 """
 from __future__ import annotations
 
+import datetime as dt
 import json
 import os
 import sys
@@ -28,6 +35,8 @@ Y = "https://www.googleapis.com/youtube/v3"
 UP = "https://www.googleapis.com/upload/youtube/v3/videos"
 PLAYLIST_TITLE = "Current Issues"
 PLAYLIST_ALIASES = ("current issues", "current affairs", "world issues")
+KST = dt.timezone(dt.timedelta(hours=9), "KST")
+MIN_LEAD_MINUTES = 15            # a release closer than this is almost certainly a typo, not a plan
 META = {
     "red_sea": {
         "title": "Why 12% of World Trade Squeezes Through One Narrow Gap",
@@ -83,6 +92,50 @@ def jget(tok, path, **q):
     return json.loads(b)
 
 
+class PublishAtError(ValueError):
+    """A PUBLISH_AT that must stop the run before it touches the network."""
+
+
+def publish_at_plan(raw, *, now=None, min_lead_minutes=MIN_LEAD_MINUTES):
+    """PUBLISH_AT -> (UTC 'YYYY-MM-DDTHH:MM:SSZ', 'YYYY-MM-DD HH:MM KST'), or (None, None) when empty.
+
+    A naive value is read as KST; a value with an offset is taken as written.  `now` (an aware
+    datetime) and `min_lead_minutes` let a test pin the clock; their defaults are the real clock
+    and the 15 minutes the workflow documents.
+    """
+    s = (raw or "").strip()
+    if not s:
+        return None, None
+    if "T" not in s and " " not in s:
+        raise PublishAtError(f"PUBLISH_AT {raw!r} has no time (\"2026-12-06\" would mean midnight KST); "
+                             f"write it as \"2026-12-06 10:00\"")
+    try:
+        t = dt.datetime.fromisoformat(s.replace("Z", "+00:00"))
+    except ValueError:
+        raise PublishAtError(f"PUBLISH_AT is not ISO-8601: {raw!r} "
+                             f"(use \"2026-12-06 10:00\" in KST, or an ISO-8601 value with an offset)") from None
+    if t.tzinfo is None:
+        t = t.replace(tzinfo=KST)
+    utc = t.astimezone(dt.timezone.utc)
+    ref = (now or dt.datetime.now(dt.timezone.utc)).astimezone(dt.timezone.utc)
+    if utc < ref + dt.timedelta(minutes=min_lead_minutes):
+        raise PublishAtError(f"PUBLISH_AT {t.astimezone(KST):%Y-%m-%d %H:%M} KST is not at least "
+                             f"{min_lead_minutes} minutes ahead")
+    return utc.strftime("%Y-%m-%dT%H:%M:%SZ"), t.astimezone(KST).strftime("%Y-%m-%d %H:%M KST")
+
+
+def video_body(meta: dict, publish_at_utc=None) -> dict:
+    """The insert body. privacyStatus is always private; publishAt appears only when one was asked for."""
+    status = {"privacyStatus": "private", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True,
+              "embeddable": True, "publicStatsViewable": True, "license": "youtube"}
+    if publish_at_utc:
+        status["publishAt"] = publish_at_utc
+    assert status["privacyStatus"] == "private"
+    return {"snippet": {"title": meta["title"], "description": meta["description"], "tags": meta["tags"],
+                         "categoryId": "27", "defaultLanguage": "en", "defaultAudioLanguage": "en"},
+            "status": status}
+
+
 def access_token() -> str:
     data = urllib.parse.urlencode({"client_id": os.environ["YT_CLIENT_ID"], "client_secret": os.environ["YT_CLIENT_SECRET"],
                                    "refresh_token": os.environ["YT_REFRESH_TOKEN"], "grant_type": "refresh_token"}).encode()
@@ -93,12 +146,8 @@ def access_token() -> str:
     return json.loads(b)["access_token"]
 
 
-def upload(tok: str, path: str, meta: dict) -> str:
-    body = {"snippet": {"title": meta["title"], "description": meta["description"], "tags": meta["tags"],
-                        "categoryId": "27", "defaultLanguage": "en", "defaultAudioLanguage": "en"},
-            "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True,
-                       "embeddable": True, "publicStatsViewable": True, "license": "youtube"}}
-    assert body["status"]["privacyStatus"] == "private" and "publishAt" not in body["status"]
+def upload(tok: str, path: str, meta: dict, publish_at_utc=None) -> str:
+    body = video_body(meta, publish_at_utc)
     size = os.path.getsize(path)
     s, h, b = http("POST", f"{UP}?uploadType=resumable&part=snippet,status", body=body, tok=tok,
                    headers={"X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(size)}, tries=2)
@@ -139,9 +188,20 @@ def find_playlist(tok: str):
 
 def main() -> int:
     out, eps = os.environ["OUT_DIR"], os.environ["EPISODES"].split()
-    res = {"videos": {}, "playlist": None, "error": None}
+    res = {"videos": {}, "playlist": None, "error": None, "publish_at": None}
     path = f"{out}/upload_results.json"
     try:
+        # First thing, before any credential or HTTP call: a schedule that cannot be honoured
+        # (not ISO, in the past, inside the 15-minute lead) stops the run with zero uploads.
+        try:
+            pub_utc, pub_kst = publish_at_plan(os.environ.get("PUBLISH_AT"))
+        except PublishAtError as ex:
+            res["error"] = f"nothing uploaded: {ex}"
+            print("upload error:", res["error"])
+            return 0
+        if pub_utc:
+            res["publish_at"] = {"utc": pub_utc, "kst": pub_kst}
+            print("publish_at:", pub_kst, "->", pub_utc)
         todo = []
         for e in eps:
             v = C.verdict(out, e)
@@ -184,8 +244,12 @@ def main() -> int:
                 m["title"] = f"{m['title']} ({ver})"
             if m["title"] in existing:                       # never twice
                 vid, state = existing[m["title"]], "already on the channel (not uploaded again)"
+                if pub_kst:
+                    state += "; its release schedule was NOT changed"
             else:
-                vid, state = upload(tok, f"{out}/{e}.mp4", m), "uploaded PRIVATE"
+                vid, state = upload(tok, f"{out}/{e}.mp4", m, pub_utc), "uploaded PRIVATE"
+                if pub_kst:
+                    state += f", scheduled {pub_kst}"
                 s, _, b = http("POST", f"{Y}/playlistItems?part=snippet", tok=tok, tries=2,
                                body={"snippet": {"playlistId": pl, "resourceId": {"kind": "youtube#video", "videoId": vid}}})
                 if s != 200:
