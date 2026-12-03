@@ -1920,7 +1920,13 @@ class EpisodeRenderer:
             # "visible" while the plate shows no glyph - survives: only deliberate holds skip.
             if str(rec.get("id")) in getattr(self, "_frame_withheld", ()):
                 continue
-            box = rec.get("paint") or rec.get("ink")
+            # No paint this frame at all: the trace says "visible" but the plate carries no
+            # glyph (an alpha ramp that has not reached the ink, a hold). Its reservation box is
+            # map, so measuring it scores the terrain. Whether a visible trace really painted is
+            # a trace question, not a contrast one.
+            if not rec.get("paint"):
+                continue
+            box = rec["paint"]
             got = TM.pixel_text_contrast(rgb, box)
             if got is None:
                 continue
