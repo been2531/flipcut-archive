@@ -1859,11 +1859,17 @@ class EpisodeRenderer:
                   fill=(250, 250, 248, int(240 * a)))
 
     def _water_luma(self, ctx: dict, x: float, y: float, hull_px: float) -> float | None:
-        """Median plate luma on a ring just outside the hull (the gate's own water ring).
+        """Background luma a hull must separate from: the darker side of the plate ring.
 
         G-ASSET-CONTRAST compares the hull's pixels with the water around it, so the hull's
         separation lift has to be driven by the same ring. The plate (before any hull) is read
         once per frame and cached on the ctx.
+
+        The ring's *median* is the wrong driver where land is in it: a hull inside a canal has
+        water under it and both banks beside it, so the median is sand (luma ~100), the lift
+        then reads the hull as "already separate" and the hull keeps the canal's own value
+        (panama canal_ship, dL 4.9). A hull drawn in water is separated from the *water*, so
+        the dark quartile of the ring is what it has to clear.
         """
         fn = ctx.get("plate_luma_fn")
         if fn is None:
@@ -1876,7 +1882,7 @@ class EpisodeRenderer:
             xx = int(max(0, min(W - 1, x + r * math.cos(ang))))
             yy = int(max(0, min(H - 1, y + r * math.sin(ang))))
             vals.append(float(luma[yy, xx]))
-        return float(np.median(vals)) if vals else None
+        return float(np.percentile(vals, 25)) if vals else None
 
     def _label_bg_for(self, rec: dict, luma: np.ndarray) -> float:
         """Background luma for this label record, fixed for the run it belongs to."""
@@ -2509,6 +2515,18 @@ def _draw_ship(self, ctx, asset_id: str, rt: dict, n: int, route_name: str = "",
     self._hull_px[asset_id] = float(vrec["px"])
     nose = self.asset.nose(atype)
     axis = self._sprite_axis(sprite_key)
+    # A device on screen is a foreground object: a hull drawn on top of a photo card is a ship
+    # sailing over a photograph, and it costs G-ASSET-CONTRAST as well (panama 2026-12-03).
+    # The test runs *before* the record: G-ASSET-CONTRAST re-reads the record's frame to measure
+    # the hull's own pixels, so a record left behind by a hull that was not drawn made the gate
+    # measure the photo card behind it as a hull that does not separate (panama canal_ship
+    # t=36.6 mode=water_marker dL 4.9: the card's own pixels). A hull that is not drawn has no
+    # record.
+    _dv = [tuple(int(v) for v in d["box"]) for d in self.device_records
+           if abs(float(d.get("t", -99)) - float(t)) < 0.5]
+    if _dv and any(bx0 <= fr.xy[0] <= bx2 and by0 <= fr.xy[1] <= by2 for bx0, by0, bx2, by2 in _dv):
+        self._prev_seen[asset_id] = bool(fr.visible)
+        return ctx
     self._record_drawn_heading(
         asset_id, atype, t, fr.xy[0], fr.xy[1], math.degrees(fr.angle), nose,
         AP.pil_rotate_paste_ship(math.degrees(fr.angle), nose),
@@ -2540,17 +2558,18 @@ def _draw_ship(self, ctx, asset_id: str, rt: dict, n: int, route_name: str = "",
         return ctx
     # A device on screen is a foreground object: a hull drawn on top of a photo card is a ship
     # sailing over a photograph, and it costs G-ASSET-CONTRAST as well (panama 2026-12-03).
-    _dv = [tuple(int(v) for v in d["box"]) for d in self.device_records
-           if abs(float(d.get("t", -99)) - float(t)) < 0.5]
-    if _dv and any(bx0 <= fr.xy[0] <= bx2 and by0 <= fr.xy[1] <= by2 for bx0, by0, bx2, by2 in _dv):
-        return ctx
     if vrec["mode"] == "water_marker":
         # Canal symbol: the learned px band, a contact shadow (paste_hull) and a
         # short translucent wake. Not a flat ellipse on the sprite.
+        # The canal symbol sits on water by construction, and it used to be the one hull path
+        # that never received the background luma: on the Panama cut a dark hull on the
+        # `#2B5261` canal measured dL 4.9 (G-ASSET-CONTRAST needs 30.8). Same separation lift
+        # as every other hull, driven by the plate ring the gate measures.
         K.paste_ship_with_wake(ctx["asset_ov"], fr.xy[0], fr.xy[1], fr.angle, vrec["px"],
                                self.stage.sprites[src.get("sprite", "container")], None, with_wake=False,
                                sid=asset_id, inst_speed_px_s=fr.cap, tracker=self.stage.wake_tracker,
-                               t_s=t, samples=self.stage.wake_samples, separate=self.asset.separate())
+                               t_s=t, samples=self.stage.wake_samples, separate=self.asset.separate(),
+                               bg_luma=self._water_luma(ctx, fr.xy[0], fr.xy[1], vrec["px"]))
         half = float(vrec["px"]) * 0.5
         ctx["box_around"](fr.xy[0], fr.xy[1], half, half * 0.42)
     else:
@@ -3782,6 +3801,15 @@ def qc_report(renderer: EpisodeRenderer, out_stem: Path, audio: Path, total: flo
                                                            "native_crop")}}
     doc["passed"] = bool(cam_qc["passed"] and gates["pass"] and tags["pass"]
                          and gq["status"] != "FAIL")
+    # Screen-space devices (photo card / ring magnifier / inset / compare panel) as they were
+    # actually drawn, one record per frame. They are composited *after* the camera and do not
+    # move with the map, so a QC that registers two frames with one global transform cannot
+    # measure them (and, being large and textured, they capture that transform). motion_strip's
+    # border_flicker reads this sidecar to measure the plate's own thin ink only.
+    dev = [{"t": float(d["t"]), "device": d.get("device"), "box": [int(v) for v in d["box"]]}
+           for d in getattr(renderer, "device_records", []) if d.get("box")]
+    (out_stem.parent / f"{out_stem.name}.devices.json").write_text(json.dumps(
+        {"spec": spec["id"], "t0": 0.0, "t1": round(total, 3), "devices": dev}, indent=0))
     (out_stem.parent / f"{out_stem.name}.episode_qc.json").write_text(json.dumps(doc, indent=1))
     return doc
 

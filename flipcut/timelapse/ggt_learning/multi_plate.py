@@ -112,6 +112,15 @@ def choose_lod(span_lon_deg: float, plates: list[dict], center: tuple[float, flo
     return best
 
 
+# Mip ladder depth: a plate is sampled through a Gaussian-reduced level so the sampler always
+# magnifies (scale >= 1) instead of minifying. Minification with bilinear taps is the one
+# resampling step cv2.warpAffine cannot filter (INTER_AREA is not implemented for warps), so a
+# fine plate detail under a moving camera changes value every frame - measured as
+# motion_strip's border_flicker (0.41 on red_sea's b-roll zoom before this ladder, 0.20 after).
+MIP_MIN_PX = 192
+MIP_MAX_LEVELS = 5
+
+
 class PlateStack:
     """Loaded LOD plates (BGR arrays + meta) with crossfaded view rendering and edge-safe fallback."""
 
@@ -150,6 +159,24 @@ class PlateStack:
         self.plates.sort(key=lambda p: p["z"])
         self.tints: dict[str, dict[str, np.ndarray]] = {}
 
+    @staticmethod
+    def _mips(p: dict) -> list[np.ndarray]:
+        """Gaussian pyramid of the plate (level 0 = the plate itself), built once per plate."""
+        mips = p.get("mips")
+        if mips is None:
+            mips = [p["img"]]
+            while len(mips) < MIP_MAX_LEVELS and min(mips[-1].shape[:2]) > MIP_MIN_PX:
+                mips.append(cv2.pyrDown(mips[-1]))
+            p["mips"] = mips
+        return mips
+
+    def _level(self, p: dict, scale: float) -> int:
+        """Smallest mip whose sampling stays a magnification (1 <= scale * 2**level < 2)."""
+        if scale >= 1.0:
+            return 0
+        lvl = int(math.ceil(math.log2(1.0 / max(1e-6, scale)) - 1e-9))
+        return max(0, min(lvl, len(self._mips(p)) - 1))
+
     def add_tint(self, key: str, rings_lonlat: list[np.ndarray], bgr: tuple[int, int, int], alpha: float, feather_px: int = 0):
         """Register a country tint. Copies are baked per plate on first use, not up front.
 
@@ -162,63 +189,91 @@ class PlateStack:
                                  "feather_px": feather_px}
         self.tints.setdefault(key, {})
 
-    def _bake_tint(self, key: str, p: dict) -> np.ndarray:
+    def _bake_tint(self, key: str, p: dict, level: int = 0) -> np.ndarray:
+        """The country tint baked onto one mip level (a tint is a polygon fill in geo space, so
+        it is baked per level rather than resampled from a full-res tint: edges stay crisp)."""
         spec = self._tint_specs[key]
         rings_lonlat, bgr = spec["rings"], spec["bgr"]
         alpha, feather_px = spec["alpha"], spec["feather_px"]
         cache = self.tints[key]
-        if p["name"] in cache:
-            return cache[p["name"]]
-        ih, iw = p["img"].shape[:2]
+        ckey = f"{p['name']}#{level}"
+        if ckey in cache:
+            return cache[ckey]
+        base = self._mips(p)[level]
+        ih, iw = base.shape[:2]
+        fx = iw / float(p["img"].shape[1])
+        fy = ih / float(p["img"].shape[0])
         mask = np.zeros((ih, iw), dtype=np.float32)
         for ring in rings_lonlat:
-            pts = np.array([self.geo_to_px(lon, lat, p) for lon, lat in ring], dtype=np.int32)
+            pts = np.array([(x * fx, y * fy) for x, y in
+                            (self.geo_to_px(lon, lat, p) for lon, lat in ring)], dtype=np.int32)
             if len(pts) >= 3:
                 cv2.fillPoly(mask, [pts], 1.0)
         if feather_px > 0:
-            k = max(3, int(round(feather_px * (2 ** (p["z"] - 6)))) | 1)
+            k = max(3, int(round(feather_px * (2 ** (p["z"] - 6)) * fx)) | 1)
             mask = cv2.GaussianBlur(mask, (k, k), 0)
         w = (mask * float(alpha))[..., None]
-        tint_img = np.clip(p["img"].astype(np.float32) * (1.0 - w)
+        tint_img = np.clip(base.astype(np.float32) * (1.0 - w)
                            + np.array(bgr, dtype=np.float32) * w, 0, 255).astype(np.uint8)
-        cache[p["name"]] = tint_img
+        cache[ckey] = tint_img
         return tint_img
 
     @staticmethod
     def geo_to_px(lon: float, lat: float, p: dict) -> tuple[float, float]:
         return ((lon + 180.0) / 360.0 * p["wp"] - p["ox"], lat_to_merc_y(lat) * p["wp"] - p["oy"])
 
-    def _source_img(self, p: dict, tint: str | None, tint_w: float) -> tuple[np.ndarray, int]:
-        src = p["img"]
+    def _source_img(self, p: dict, tint: str | None, tint_w: float,
+                    level: int = 0) -> tuple[np.ndarray, int]:
+        base = self._mips(p)[level]
+        src = base
         if tint and tint_w > 0:
-            timg = self._bake_tint(tint, p)
-            src = timg if tint_w >= 1.0 else cv2.addWeighted(p["img"], 1.0 - tint_w, timg, tint_w, 0.0)
+            timg = self._bake_tint(tint, p, level)
+            src = timg if tint_w >= 1.0 else cv2.addWeighted(base, 1.0 - tint_w, timg, tint_w, 0.0)
         pad_x = p["wrap_pad_x"]
         if pad_x > 0:
+            pad_x = max(1, int(round(pad_x * base.shape[1] / float(p["img"].shape[1]))))
             src = np.concatenate([src[:, -pad_x:], src, src[:, :pad_x]], axis=1)
         return src, pad_x
 
     def _warp(self, p: dict, lon: float, lat: float, span: float, tint: str | None, tint_w: float) -> np.ndarray:
-        src, pad_x = self._source_img(p, tint, tint_w)
-        cx, cy = self.geo_to_px(lon, lat, p)
-        cx += pad_x
         scale = W / max(1e-6, span / 360.0 * p["wp"])
+        level = self._level(p, scale)
+        src, pad_x = self._source_img(p, tint, tint_w, level)
+        cx, cy = self.geo_to_px(lon, lat, p)
+        if level:
+            base = self._mips(p)[level]
+            fx = base.shape[1] / float(p["img"].shape[1])
+            fy = base.shape[0] / float(p["img"].shape[0])
+            cx, cy = cx * fx, cy * fy
+            # one scale for x/y: the pyramid keeps the aspect ratio to within a pixel
+            scale = scale / fx
+        cx += pad_x
         M = np.array([[scale, 0, W / 2 - cx * scale], [0, scale, H / 2 - cy * scale]], dtype=np.float32)
         return cv2.warpAffine(
             src, M, (W, H),
-            flags=cv2.INTER_LINEAR if scale >= 1 else cv2.INTER_AREA,
+            flags=cv2.INTER_LINEAR,
             borderMode=cv2.BORDER_REPLICATE,
         )
 
     def _warp_masked(self, p: dict, lon: float, lat: float, span: float, tint: str | None, tint_w: float) -> tuple[np.ndarray, np.ndarray]:
-        src, pad_x = self._source_img(p, tint, tint_w)
+        scale0 = W / max(1e-6, span / 360.0 * p["wp"])
+        level = self._level(p, scale0)
+        src, pad_x = self._source_img(p, tint, tint_w, level)
         cx, cy = self.geo_to_px(lon, lat, p)
+        scale = scale0
+        if level:
+            base = self._mips(p)[level]
+            fx = base.shape[1] / float(p["img"].shape[1])
+            fy = base.shape[0] / float(p["img"].shape[0])
+            cx, cy = cx * fx, cy * fy
+            scale = scale0 / fx
         cx += pad_x
-        scale = W / max(1e-6, span / 360.0 * p["wp"])
         M = np.array([[scale, 0, W / 2 - cx * scale], [0, scale, H / 2 - cy * scale]], dtype=np.float32)
-        interp = cv2.INTER_LINEAR if scale >= 1 else cv2.INTER_AREA
+        interp = cv2.INTER_LINEAR
         rgb = cv2.warpAffine(src, M, (W, H), flags=interp, borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0))
         msk_src = p["edge_mask"]
+        if level:
+            msk_src = cv2.resize(msk_src, (base.shape[1], base.shape[0]), interpolation=cv2.INTER_AREA)
         if pad_x > 0:
             msk_src = np.concatenate([msk_src[:, -pad_x:], msk_src, msk_src[:, :pad_x]], axis=1)
         alpha = cv2.warpAffine(msk_src, M, (W, H), flags=interp, borderMode=cv2.BORDER_CONSTANT, borderValue=0)
