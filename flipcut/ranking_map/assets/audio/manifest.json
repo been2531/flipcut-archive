@@ -1,0 +1,88 @@
+{
+  "sample_rate": 48000,
+  "sfx": [
+    {
+      "file": "sfx/impact_deep_01.wav",
+      "source": "https://freesound.org/s/754420/",
+      "preview": "https://cdn.freesound.org/previews/754/754420_726853-hq.mp3",
+      "license": "CC0 1.0 (public domain dedication)",
+      "note": "deep cinematic impact 1 — 국가 컷 타격(주)",
+      "sha256": "9e29364d4184e3decdbe2d9ef4ddbc09b9c4d0ef0a8f59365de4b30773d92fe4",
+      "bytes": 1517376
+    },
+    {
+      "file": "sfx/impact_deep_02.wav",
+      "source": "https://freesound.org/s/754423/",
+      "preview": "https://cdn.freesound.org/previews/754/754423_726853-hq.mp3",
+      "license": "CC0 1.0 (public domain dedication)",
+      "note": "deep cinematic impact 4 — 컷 타격(교대)·몽타주",
+      "sha256": "1a857688662c57ed5abd7b22bd4ec4f48f059ba0f0d5e768bbf65437fd28fb97",
+      "bytes": 1539872
+    },
+    {
+      "file": "sfx/braam_hit.wav",
+      "source": "https://freesound.org/s/856173/",
+      "preview": "https://cdn.freesound.org/previews/856/856173_18901108-hq.mp3",
+      "license": "CC0 1.0 (public domain dedication)",
+      "note": "brass braam impact — 드롭·히어로",
+      "sha256": "f0501a879864ff26b14fc77c5992f58d0a76b325806ee9d52d8f91e536fc381c",
+      "bytes": 768044
+    },
+    {
+      "file": "sfx/sub_drop.wav",
+      "source": "https://freesound.org/s/856174/",
+      "preview": "https://cdn.freesound.org/previews/856/856174_18901108-hq.mp3",
+      "license": "CC0 1.0 (public domain dedication)",
+      "note": "sub-bass rumble drop — 히어로 서브",
+      "sha256": "ee9e13e946f877e099cf90125e7c7d654ef134f216394b26ab90321936499c68",
+      "bytes": 768044
+    },
+    {
+      "file": "sfx/riser_cine.wav",
+      "source": "https://freesound.org/s/859482/",
+      "preview": "https://cdn.freesound.org/previews/859/859482_18689440-hq.mp3",
+      "license": "CC0 1.0 (public domain dedication)",
+      "note": "cinematic riser — 빌드",
+      "sha256": "433cb281d12b414fe1dad07f6a26ed3660337168de5edbc755a09789c080ca42",
+      "bytes": 550100
+    },
+    {
+      "file": "sfx/riser_sub.wav",
+      "source": "https://freesound.org/s/860422/",
+      "preview": "https://cdn.freesound.org/previews/860/860422_17675683-hq.mp3",
+      "license": "CC0 1.0 (public domain dedication)",
+      "note": "sub drop and rise — 몽타주·히어로 빌드",
+      "sha256": "141509f85e17a5dbf8efafbcf0de23c8004f26bc3b85cc710fb9fe7e1bb274d5",
+      "bytes": 731296
+    },
+    {
+      "file": "sfx/whoosh_low.wav",
+      "source": "https://freesound.org/s/398638/",
+      "preview": "https://cdn.freesound.org/previews/398/398638_6920303-hq.mp3",
+      "license": "CC0 1.0 (public domain dedication)",
+      "note": "low frequency whoosh — 컷 직전",
+      "sha256": "341078f0bd6fe9d9d95060b73fd500bda188558e700893da15acf2bde95a5916",
+      "bytes": 524132
+    },
+    {
+      "file": "sfx/whoosh_air.wav",
+      "source": "https://freesound.org/s/701104/",
+      "preview": "https://cdn.freesound.org/previews/701/701104_13504080-hq.mp3",
+      "license": "CC0 1.0 (public domain dedication)",
+      "note": "whoosh stereo light — 공기층",
+      "sha256": "1beea8b46cfd658fadc73d1ba0f0f5ab4ac8a8ddd59f705b1a9acace91ac9606",
+      "bytes": 431404
+    }
+  ],
+  "bgm": {
+    "file": "bgm/praise_the_lord_arulo_140.mp3",
+    "title": "Praise the Lord",
+    "artist": "Arulo",
+    "url": "https://assets.mixkit.co/music/262/262.mp3",
+    "source": "https://mixkit.co/free-stock-music/trap/",
+    "license": "Mixkit Stock Music Free License",
+    "license_url": "https://mixkit.co/license/#musicFree",
+    "sha256": "4ec6ae3b224ba3b3b1f47f4f364542184aad9446384d1325642277439d10b127",
+    "bytes": 3184012
+  }
+}

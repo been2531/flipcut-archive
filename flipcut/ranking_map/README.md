@@ -15,7 +15,7 @@
 ```bash
 cd <repo root>
 
-# 1) 오디오 (합성 BGM + 임팩트, -14.5 LUFS 마스터)
+# 1) 오디오 (BGM 트랙 + 임팩트 SFX 믹스, -14.5 LUFS / TP -2.0 dBTP 마스터)
 python3 -m flipcut.ranking_map.audio \
         --spec flipcut/ranking_map/episodes/gdp2075.json --out mix.wav
 
@@ -36,13 +36,37 @@ python3 -m flipcut.ranking_map.qc_sheet out.mp4 sheet.jpg --step 0.5 --cols 7 --
 | 파일 | 역할 |
 |---|---|
 | `engine.py` | 42° 틸트 원근 카메라 · 메르카토르 캔버스 굽기(위성/국기/마스크) · **호모그래피 워프**(프레임당 1회) · 톤(탈색·바다·림·비네트·헤이즈) · 텍스트/스프라이트 합성 |
-| `audio.py` | BGM·808·킥·스네어·햇·임팩트·라이저·리버스 whoosh 합성(외부 샘플 0) + loudnorm 2패스 |
+| `audio.py` | **실제 프로듀싱된 BGM + 임팩트 SFX 샘플**로 편집·덕킹·마스터 (템포 정렬, 라이저 스웰 정렬, loudnorm 2패스) |
 | `episode.py` | 타임라인(인트로 3.2s → 국가 2.6s×10 → 몽타주 0.7s×10 → 히어로 5.8s) · 카운트업 · **안전 밴드 카메라 프레이밍(`fit_cam`)** · ffmpeg 파이프 |
 | `qc_sheet.py` | 완성 MP4에서 0.5초 간격 검수 시트 |
 | `qc/layout_qc.py` | **지도 가림 게이트** — 프레임별 영토 마스크 안에 들어온 텍스트 픽셀 수를 세어 0이어야 통과 |
 | `tools/fetch_plate.py` | EOX Sentinel-2 타일 → 메르카토르 플레이트(`assets/plates/*.jpg` + `*.json`) |
 | `episodes/gdp2075.json` | 편 스펙(순위·값·섹션 길이) |
 | `cams.json` | 국가별 오토핏 카메라(경도·위도·고도·틸트·FOV) |
+
+## 오디오 (실제 소스 · 2026-12-04 교체)
+
+이전 버전은 신스·808을 파이썬으로 합성했다(외부 샘플 0). 전자음·아마추어 질감이 나서
+**실제 프로듀싱된 BGM 1트랙 + 임팩트/브람/라이저/whoosh SFX 8종**으로 갈아엎었다.
+`audio.py`는 편집·타이밍·덕킹·마스터만 한다(합성 코드 없음).
+
+| 구간 | 오디오 |
+|---|---|
+| 인트로 0–3.2s | BGM의 808·킥을 하이패스로 걷어내고 로우패스가 열리는 빌드(0.14→1.0) + 라이저(피크가 3.2s에 오도록 배치) |
+| 첫 국가 3.2s | **드롭** — 브람 + 딥 임팩트 + 저역 whoosh, BGM 풀밴드 |
+| 국가 컷 10회 | 딥 임팩트 2종 교대 + 컷 직전 whoosh, BGM은 컷마다 4.2 dB 덕킹 |
+| 몽타주 29.2–36.2s | 0.7초 임팩트를 **0.42초로 잘라** 겹침 방지, 덕킹 4.5 dB, 29.2s에 라이저+서브 라이즈 |
+| 히어로 36.2s | 최대 타격(브람 0.74 + 서브 드롭 0.50 + 임팩트 0.50) + 4.4초 테일 |
+
+- **템포 정렬**: 국가 1컷 2.6초 = **6박** → BGM을 140 → **138.46 BPM**으로 피치 유지 타임스트레치(rubberband).
+  그래야 21개 컷이 전부 박 위에 떨어지고, 42초 내내 위상이 밀리지 않는다.
+- **BGM 다듬기**: 컴프레서(3.2:1) + 룩어헤드 피크 리미터(-13 dBFS)로 원곡의 큰 킥만 눌러
+  임팩트가 드러나게 하고, 컷마다 사이드체인 근사 덕킹. 베드는 RMS **-22.5 dBFS** 고정.
+- **마스터**: 22 Hz 하이패스 → loudnorm 2패스 **-14.5 LUFS / TP -2.4 dBTP**
+  (AAC 인코딩 후 실측 **-14.5 LUFS · -2.2 dBTP · LRA 3.9 LU**).
+- **QC**: `qc/audio_gdp2075.json` — 컷 21개 전부 SFX 어택이 **±15 ms 이내**(겹치는 whoosh 포함 측정)에 떨어지는지 자동 검사.
+  스펙트로그램 `qc/audio_gdp2075_spectrogram.png`.
+- 에셋 재생성: `python3 flipcut/ranking_map/tools/fetch_audio.py` (BGM 트랙 교체는 `--bgm <Mixkit 번호>` + `bgm/cue.json`의 bpm/drop 수정)
 
 ## 레이아웃 규칙 (지도 가림 0건)
 
@@ -88,7 +112,8 @@ python3 -m flipcut.ranking_map.qc.layout_qc --json layout_qc.json
 - 국경: Natural Earth 10m admin-0 (public domain)
 - 국기: flagcdn.com (public domain)
 - 서체: Anton, Montserrat (SIL OFL 1.1)
-- 음악·효과음: 이 저장소의 `audio.py`가 합성(CC0) — 트렌드 트랙을 쓰지 않으므로 라이선스 리스크 없음
+- 음악: Mixkit Stock Music Free License — Arulo, “Praise the Lord”(트랙 262). 효과음: Freesound **CC0** 8종.
+  파일·출처·라이선스 원문은 `assets/audio/LICENSE.md`, 해시는 `assets/audio/manifest.json`.
 
 ## 알려진 한계
 

@@ -412,7 +412,8 @@ def ffmpeg():
 def mix(video, audio, out):
     tmp = out + ".mux.mp4"
     subprocess.run([ffmpeg(), "-y", "-i", video, "-i", audio, "-c:v", "copy", "-c:a", "aac",
-                    "-b:a", "192k", "-shortest", "-movflags", "+faststart", tmp], check=True)
+                    "-b:a", "256k", "-ar", "48000", "-shortest", "-movflags", "+faststart", tmp],
+                   check=True)
     os.replace(tmp, out)
     print("muxed", out)
 

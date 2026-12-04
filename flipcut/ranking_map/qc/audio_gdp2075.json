@@ -1,0 +1,145 @@
+{
+  "file": "mix.wav (gdp2075.mp4의 오디오 트랙)",
+  "spec": "gdp2075",
+  "timeline": {
+    "dur": 42.00000000000002,
+    "intro": 3.2,
+    "montage_start": 29.200000000000006,
+    "finale": 36.200000000000024
+  },
+  "loudness": {
+    "I": "-14.5 LUFS",
+    "LRA": "3.9 LU",
+    "TP": "-2.4 dBFS"
+  },
+  "cuts": [
+    {
+      "kind": "rank",
+      "cut": 3.2,
+      "attack_ms": -9.0,
+      "fx_peak_dbfs": 0.5
+    },
+    {
+      "kind": "rank",
+      "cut": 5.8,
+      "attack_ms": -9.0,
+      "fx_peak_dbfs": -10.0
+    },
+    {
+      "kind": "rank",
+      "cut": 8.4,
+      "attack_ms": 8.0,
+      "fx_peak_dbfs": -9.1
+    },
+    {
+      "kind": "rank",
+      "cut": 11.0,
+      "attack_ms": -8.0,
+      "fx_peak_dbfs": -10.0
+    },
+    {
+      "kind": "rank",
+      "cut": 13.6,
+      "attack_ms": 8.0,
+      "fx_peak_dbfs": -9.1
+    },
+    {
+      "kind": "rank",
+      "cut": 16.2,
+      "attack_ms": -8.0,
+      "fx_peak_dbfs": -10.0
+    },
+    {
+      "kind": "rank",
+      "cut": 18.8,
+      "attack_ms": 8.0,
+      "fx_peak_dbfs": -9.1
+    },
+    {
+      "kind": "rank",
+      "cut": 21.4,
+      "attack_ms": -8.0,
+      "fx_peak_dbfs": -10.0
+    },
+    {
+      "kind": "rank",
+      "cut": 24.0,
+      "attack_ms": 8.0,
+      "fx_peak_dbfs": -9.1
+    },
+    {
+      "kind": "rank",
+      "cut": 26.6,
+      "attack_ms": -8.0,
+      "fx_peak_dbfs": -10.0
+    },
+    {
+      "kind": "montage",
+      "cut": 29.2,
+      "attack_ms": -10.0,
+      "fx_peak_dbfs": -0.6
+    },
+    {
+      "kind": "montage",
+      "cut": 29.9,
+      "attack_ms": -9.0,
+      "fx_peak_dbfs": -5.0
+    },
+    {
+      "kind": "montage",
+      "cut": 30.6,
+      "attack_ms": -10.0,
+      "fx_peak_dbfs": -6.4
+    },
+    {
+      "kind": "montage",
+      "cut": 31.3,
+      "attack_ms": 4.0,
+      "fx_peak_dbfs": -10.3
+    },
+    {
+      "kind": "montage",
+      "cut": 32.0,
+      "attack_ms": 15.0,
+      "fx_peak_dbfs": -9.0
+    },
+    {
+      "kind": "montage",
+      "cut": 32.7,
+      "attack_ms": 4.0,
+      "fx_peak_dbfs": -10.6
+    },
+    {
+      "kind": "montage",
+      "cut": 33.4,
+      "attack_ms": 15.0,
+      "fx_peak_dbfs": -9.4
+    },
+    {
+      "kind": "montage",
+      "cut": 34.1,
+      "attack_ms": -8.0,
+      "fx_peak_dbfs": -6.3
+    },
+    {
+      "kind": "montage",
+      "cut": 34.8,
+      "attack_ms": -10.0,
+      "fx_peak_dbfs": -7.5
+    },
+    {
+      "kind": "montage",
+      "cut": 35.5,
+      "attack_ms": -10.0,
+      "fx_peak_dbfs": -6.4
+    },
+    {
+      "kind": "finale",
+      "cut": 36.2,
+      "attack_ms": -10.0,
+      "fx_peak_dbfs": -0.0
+    }
+  ],
+  "worst_cut_attack_ms": 15.0,
+  "cut_count": 21
+}
