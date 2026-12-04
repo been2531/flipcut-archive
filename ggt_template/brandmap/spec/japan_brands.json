@@ -50,6 +50,24 @@
       ]
     }
   ],
+  "narration": {
+    "voice": "M1",
+    "speed": 1.1,
+    "bgm": "assets/audio/bgm_docu_suspense_loop_01.wav",
+    "bed_db": -22.0,
+    "lift_db": 8.0,
+    "target_lufs": -14.5,
+    "max_tp": -2.0,
+    "lines": [
+      {"role": "hook", "t": 0.3, "text": "Eight brands hold Japan together. You know all eight."},
+      {"role": "beat", "t": 3.75, "text": "Toyota in Aichi. Suzuki in Shizuoka."},
+      {"role": "beat", "t": 9.35, "text": "Nissan in Kanagawa. Honda in Tokyo."},
+      {"role": "beat", "t": 14.15, "text": "Panasonic in Osaka. Nintendo in Kyoto."},
+      {"role": "beat", "t": 19.55, "text": "Mazda in Hiroshima. TOTO in Fukuoka."},
+      {"role": "outro", "t": 25.3, "text": "Eight brands. Eight prefectures."},
+      {"role": "cta", "t": 27.35, "text": "Which brand did I miss?"}
+    ]
+  },
   "caption_y": 1400,
   "regions": [
     {

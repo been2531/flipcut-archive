@@ -24,6 +24,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -404,6 +405,100 @@ def clip(spec, out, fps=None, merc=None):
     return out
 
 
+# --------------------------------------------------------------------------- #
+# audio (TTS narration + bed + SFX) and the muxed cut
+# --------------------------------------------------------------------------- #
+def _audio_mod():
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import audio as _a
+    return _a
+
+
+def audio_workdir(spec, work=None):
+    d = Path(work) if work else Path('/workspace/work_brandmap_audio') / spec['slug']
+    d.mkdir(parents=True, exist_ok=True)
+    return d
+
+
+def build_audio(spec, work=None, wav=None, quiet=True):
+    """Narrate the spec onto the cut's own beat grid and master it to spec."""
+    A = _audio_mod()
+    errs = A.validate(spec)
+    if errs:
+        raise SystemExit('narration spec: ' + '; '.join(errs))
+    work = audio_workdir(spec, work)
+    wav = Path(wav) if wav else work / 'mix.wav'
+    timings = A.synthesize(spec, work / 'tts', quiet=quiet)
+    mix_info, loud = A.mix(spec, timings, wav, quiet=quiet)
+    rep = A.report(spec, timings, wav, mix_info, loud)
+    (work / 'audio_report.json').write_text(json.dumps(rep, indent=1, ensure_ascii=False) + '\n')
+    if rep['overruns']:
+        raise SystemExit(f"narration overruns: {rep['overruns']}")
+    if not loud['ok']:
+        raise SystemExit(f"loudness off spec: {loud}")
+    return rep
+
+
+def streams(path):
+    """The `ffmpeg -i` read-out: one entry per stream, for the report."""
+    p = subprocess.run(['ffmpeg', '-hide_banner', '-i', str(path)],
+                       capture_output=True, text=True)
+    out = []
+    for line in p.stderr.splitlines():
+        s = line.strip()
+        if s.startswith('Stream #'):
+            out.append(s.split('Stream #')[1].split(':')[0].strip() + ': ' + s.split(': ', 1)[-1])
+    dur = None
+    for line in p.stderr.splitlines():
+        if 'Duration:' in line:
+            dur = line.split('Duration:')[1].split(',')[0].strip()
+    return {'duration': dur, 'streams': out, 'has_video': any('Video:' in s for s in out),
+            'has_audio': any('Audio:' in s for s in out)}
+
+
+def sheet_from_video(spec, video, out, step=0.4, cols=6, w=240):
+    """0.4 s inspection sheet taken from the DELIVERED mp4, not from stills.
+
+    A still-based sheet can differ from the encode; this one samples the real
+    file (`fps=1/step`) so what is labelled 12.0 s is the frame at 12.0 s.
+    """
+    from modules.core import font as _font
+    work = Path(out).parent / ('_frames_' + Path(out).stem)
+    if work.exists():
+        shutil.rmtree(work)
+    work.mkdir(parents=True)
+    subprocess.run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-i', str(video),
+                    '-vf', f'fps={1.0 / step:.6f}', '-q:v', '2', str(work / 'f_%04d.jpg')],
+                   check=True)
+    files = sorted(work.glob('f_*.jpg'))
+    h = int(round(w * H / W))
+    pad, head = 30, 96
+    rows = (len(files) + cols - 1) // cols
+    S = Image.new('RGB', (cols * w, head + rows * (h + pad)), (14, 16, 20))
+    d = ImageDraw.Draw(S)
+    d.text((26, 26), f'{spec.get("title", spec["slug"])}  ·  {step}s sheet  ·  '
+                     f'{len(files)} frames from {Path(video).name}',
+           fill=(255, 255, 255), font=_font(30))
+    labels = [(1.3, 'HOOK')]
+    for r in spec['regions']:
+        labels.append((r['t_on'] + 0.9, r['caption']))
+    shots = outro_shots(spec)
+    for i, s in enumerate(shots):
+        labels.append((float(s['arrive']) + 0.35,
+                       'OUTRO' if len(shots) == 1 else 'OUTRO ' + str(s.get('name') or i + 1)))
+    for i, f in enumerate(files):
+        t = round(i * step, 2)
+        im = Image.open(f).resize((w, h), Image.LANCZOS)
+        x, y = (i % cols) * w, head + (i // cols) * (h + pad)
+        S.paste(im, (x, y + pad))
+        near = min(labels, key=lambda q: abs(q[0] - t))[1]
+        d.text((x + 8, y + 8), f'{i + 1}. {near}  {t:.1f}s',
+               fill=(236, 240, 246), font=_font(16))
+    S.save(out, quality=90)
+    shutil.rmtree(work, ignore_errors=True)
+    return out
+
+
 def description(spec):
     """The YouTube description for one episode: credits + trademark notice.
 
@@ -448,6 +543,10 @@ def main(argv=None):
     ap.add_argument('--qc')
     ap.add_argument('--description', help='write the YouTube description (credits + '
                                           'trademark notice) for this episode')
+    ap.add_argument('--audio', help='narration + bed + SFX mix (mastered wav) for this spec')
+    ap.add_argument('--mp4', help='render the clip and mux the mastered narration into it')
+    ap.add_argument('--sheet04', help='0.4s inspection sheet taken from the delivered mp4')
+    ap.add_argument('--work', help='working dir for tts/video/mix (default /workspace/work_brandmap_audio/<slug>)')
     a = ap.parse_args(argv)
     spec = load(a.spec)
     set_ocean_merc(None) if False else None
@@ -455,6 +554,35 @@ def main(argv=None):
     set_ocean_merc(merc)
     keys, holds = camera(spec)
     els = elements(spec, keys, holds)
+    arep = None
+    if a.audio or a.mp4:
+        work = audio_workdir(spec, a.work)
+        wav = Path(a.audio) if a.audio else work / 'mix.wav'
+        arep = build_audio(spec, work=work, wav=wav, quiet=False)
+        if a.audio:
+            print('audio', wav)
+    if a.mp4:
+        work = audio_workdir(spec, a.work)
+        video = work / 'video.mp4'
+        if not video.is_file():
+            # a killed render must not leave a file the next run would trust
+            part = work / 'video.part.mp4'
+            clip(spec, part, merc=merc)
+            part.replace(video)
+        _audio_mod().N.mux(video, work / 'mix.wav', Path(a.mp4))
+        st = streams(a.mp4)
+        print('mp4', a.mp4, json.dumps(st, ensure_ascii=False))
+        if not (st['has_video'] and st['has_audio']):
+            raise SystemExit(f'{a.mp4} is missing a stream: {st}')
+        if arep:
+            arep['format'] = st
+            (audio_workdir(spec, a.work) / 'audio_report.json').write_text(
+                json.dumps(arep, indent=1, ensure_ascii=False) + '\n')
+    if a.sheet04:
+        if not a.mp4:
+            raise SystemExit('--sheet04 needs --mp4 (the sheet is taken from the delivered file)')
+        sheet_from_video(spec, Path(a.mp4), a.sheet04)
+        print('sheet04', a.sheet04)
     if a.stills:
         ts = [float(x) for x in a.stills.split(',')]
         for t in ts:
