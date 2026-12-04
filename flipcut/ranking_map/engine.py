@@ -43,18 +43,24 @@ MARK = "@globeflipx"
 
 
 class Cam:
-    """tilt_map 카메라와 같은 속성만 가진 가벼운 홀더."""
+    """tilt_map 카메라와 같은 속성만 가진 가벼운 홀더.
 
-    __slots__ = ("lon", "lat", "alt", "tilt", "azi", "fov")
+    `cy`(주점 y)는 화면을 **평행이동**하는 프레이밍 손잡이다 — 카메라 방향은 그대로라
+    42° 틸트 룩을 유지한 채 영토만 아래로 밀 수 있다(텍스트 밴드와의 충돌 해소용).
+    """
 
-    def __init__(self, lon, lat, alt, tilt=42.0, azi=0.0, fov=46.0):
+    __slots__ = ("lon", "lat", "alt", "tilt", "azi", "fov", "cx", "cy")
+
+    def __init__(self, lon, lat, alt, tilt=42.0, azi=0.0, fov=46.0, cx=None, cy=None):
         self.lon, self.lat, self.alt = float(lon), float(lat), float(alt)
         self.tilt, self.azi, self.fov = float(tilt), float(azi), float(fov)
+        self.cx = None if cx is None else float(cx)
+        self.cy = None if cy is None else float(cy)
 
     def with_(self, **kw):
-        c = Cam(self.lon, self.lat, self.alt, self.tilt, self.azi, self.fov)
+        c = Cam(self.lon, self.lat, self.alt, self.tilt, self.azi, self.fov, self.cx, self.cy)
         for k, v in kw.items():
-            setattr(c, k, float(v))
+            setattr(c, k, None if v is None else float(v))
         return c
 
     def __repr__(self):
@@ -146,6 +152,29 @@ def project(cam, lon, lat):
     sx = cx + (P @ right) / z / tw * (W / 2.0)
     sy = cy + (P @ up) / z / th * (H / 2.0)
     return sx, sy, z
+
+
+def territory_bbox(cc, cam):
+    """영토(=국기 채움 대상)의 화면 bbox — 정규화 좌표 (x0, x1, y0, y1).
+
+    마스크를 굽지 않고 경계 링 정점만 투영한다(호모그래피와 같은 식). 레이아웃이
+    텍스트 밴드를 침범했는지 프레임마다 기하로 판정하는 데 쓴다.
+    """
+    rings = conus_rings(cc) if cc == "US" else country_rings(cc)
+    xs, ys = [], []
+    for r in rings:
+        sx, sy, z = project(cam, r[:, 0], r[:, 1])
+        ok = z > 1e-6
+        if ok.sum() < 3:
+            continue
+        xs.append(sx[ok])
+        ys.append(sy[ok])
+    if not xs:
+        return None
+    sx = np.concatenate(xs)
+    sy = np.concatenate(ys)
+    return (float(sx.min()) / W, float(sx.max()) / W,
+            float(sy.min()) / H, float(sy.max()) / H)
 
 
 def homography(cam, meta):
@@ -373,6 +402,19 @@ def draw_line(arr, text, size, cy, color, glow=None, glow_a=0.5, glow_r=24, max_
     reg = reg * (1 - a) + np.array(color, np.float32) * a
     arr[dy0:dy0 + ch, dx0:dx0 + cw] = reg
     return arr
+
+
+def with_shadow(sprite, blur=26, dy=18, dark=0.55):
+    """RGBA 스프라이트 아래 떨어지는 그림자를 미리 굽는다."""
+    h, w = sprite.shape[:2]
+    pad = blur * 3
+    al = Image.fromarray(sprite[:, :, 3]).filter(ImageFilter.GaussianBlur(blur))
+    sh_a = np.asarray(al, np.float32) * dark
+    sh = np.zeros((h + pad * 2, w + pad * 2, 4), np.uint8)
+    sh[pad + dy:pad + dy + h, pad:pad + w, 3] = np.clip(sh_a, 0, 255).astype(np.uint8)
+    body = Image.new("RGBA", (w + pad * 2, h + pad * 2), (0, 0, 0, 0))
+    body.paste(Image.fromarray(sprite), (pad, pad), Image.fromarray(sprite))
+    return np.asarray(Image.alpha_composite(Image.fromarray(sh), body))
 
 
 def text_sprite(text, size, color, glow=None, glow_a=0.5, glow_r=24, max_w=0.9):
