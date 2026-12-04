@@ -53,8 +53,9 @@ def main(argv):
         q = {x['key']: x for x in BM.deck(regions, cam, t0 + 0.6, lead,
                                           int(spec.get('logo_w', 205)), True)}[r['key']]
         cx, cy = q['x'], q['y']
-        box = (max(0, int(cx - 250)), max(0, int(cy - 250)), min(1080, int(cx + 250)),
-               min(1920, int(cy + 250)))
+        m = 300
+        box = (max(0, int(cx - m)), max(0, int(cy - m)), min(1080, int(cx + m)),
+               min(1920, int(cy + m)))
         res.append(dict(key=r['key'], frames=frames, box=box, t0=t0))
 
     work = Path('/workspace/work_brandmap_audio/jp_v2/strip')
@@ -71,10 +72,10 @@ def main(argv):
     head, lab = 120, 96
     S = Image.new('RGB', (4 * cw + 20, head + len(res) * (ch + lab)), (12, 14, 18))
     d = ImageDraw.Draw(S)
-    d.text((24, 24), f'{spec["title"]} — logo pop vs voice start (frames from the delivered mp4)',
-           fill=(255, 255, 255), font=_font(28))
-    d.text((24, 64), 'col 1 = t_on − 3 frames · col 2 = t_on · col 3 = +0.2 s · col 4 = +0.6 s',
-           fill=(160, 170, 185), font=_font(19))
+    d.text((24, 20), 'Logo pop vs voice start — frames decoded from the delivered mp4',
+           fill=(255, 255, 255), font=_font(27))
+    d.text((24, 60), f'{spec["title"]}  ·  col 1 = t_on − 3 frames · col 2 = t_on · col 3 = +0.2 s · col 4 = +0.6 s',
+           fill=(160, 170, 185), font=_font(18))
     durs = spec['narration']['measured']['durations']
     lines = spec['narration']['lines']
     beat = [i for i, l in enumerate(lines) if l['role'] == 'beat']

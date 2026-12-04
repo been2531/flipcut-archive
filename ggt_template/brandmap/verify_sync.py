@@ -105,37 +105,68 @@ def main(argv):
 
 
 def chart(x, sr, rows, spec, png):
-    """Envelope of the delivered mix with each brand's voice start marked."""
+    """Envelope of the delivered mix, line plot in dB, with each voice start."""
     from PIL import Image, ImageDraw
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     from modules.core import font as _font
 
-    W, H = 1600, 620
+    W, H = 1600, 720
     im = Image.new('RGB', (W, H), (12, 14, 18))
     d = ImageDraw.Draw(im)
     total = float(spec['total'])
-    top, bot = 110, 470
+    left, right, top, bot = 60, W - 30, 120, 500
     hop = int(0.01 * sr)
     n = len(x) // hop
     env = np.array([np.sqrt(np.mean(x[i * hop:(i + 1) * hop] ** 2)) for i in range(n)])
     db = 20 * np.log10(env + 1e-9)
-    db = np.clip((db + 60) / 60, 0, 1)
-    for i in range(n):
-        px = int(36 + (W - 60) * (i * hop / sr) / total)
-        h = int((bot - top) * db[i])
-        d.line([(px, bot - h), (px, bot)], fill=(90, 190, 255) if db[i] > 0.25 else (44, 70, 92))
-    d.text((36, 30), 'brandmap_jp.mp4 — delivered AAC audio envelope, brand voice starts',
-           fill=(255, 255, 255), font=_font(30))
-    d.text((36, 68), 'blue = voice, lines = t_on (camera parked / fill / logo pop)',
-           fill=(150, 160, 175), font=_font(20))
+
+    def X(t):
+        return left + (right - left) * t / total
+
+    def Y(v):
+        return bot - (bot - top) * min(1.0, max(0.0, (v + 58) / 58))
+
+    for g in (-50, -40, -30, -20, -10, 0):
+        d.line([(left, Y(g)), (right, Y(g))], fill=(30, 34, 42))
+        d.text((8, Y(g) - 9), f'{g} dB', fill=(110, 118, 130), font=_font(15))
+    pts = [(X(i * hop / sr), Y(db[i])) for i in range(n)]
+    d.polygon([(left, bot)] + pts + [(right, bot)], fill=(24, 48, 68))
+    d.line(pts, fill=(80, 180, 255), width=2)
+    d.text((left, 30), 'brandmap_jp.mp4 — delivered AAC audio, brand voice starts',
+           fill=(255, 255, 255), font=_font(32))
+    d.text((left, 74), 'envelope 10 ms · yellow = t_on (camera parked / fill / logo pop) · '
+                       'red = hook / outro / CTA line',
+           fill=(150, 160, 175), font=_font(19))
     for r in rows:
-        px = int(36 + (W - 60) * r['authored'] / total)
+        px = X(r['authored'])
         col = (234, 179, 8) if r['role'] == 'beat' else (235, 90, 90)
-        d.line([(px, top - 22), (px, bot + 18)], fill=col, width=2)
+        d.line([(px, top - 18), (px, bot)], fill=col, width=2)
         lab = r.get('region') or r['role'].upper()
-        y = bot + 26 + (0 if r['role'] == 'beat' else 44)
-        d.text((px - 22, y), lab, fill=col, font=_font(17))
-        d.text((px - 16, y + 20), f"{r['authored']:.2f}s", fill=(200, 205, 215), font=_font(14))
+        y = bot + 8
+        wpx = d.textlength(lab, font=_font(18))
+        d.text((min(px - wpx / 2, right - wpx), y), lab, fill=col, font=_font(18))
+        d.text((min(px - 18, right - 40), y + 24), f"{r['authored']:.2f}s",
+               fill=(200, 205, 215), font=_font(15))
+    # zoom on the widest brand line, so the onset can be seen against the bed
+    z = max((r for r in rows if r['role'] == 'beat'), key=lambda r: r['dur'])
+    a = z['authored']
+    i0, i1 = int((a - 0.40) / (hop / sr)), int((a + z['dur'] + 0.40) / (hop / sr))
+    zt, zb, zl, zr = 625, 705, 760, 1570
+    d.text((left, 585), f'zoom: {z["region"].upper()} — bed vs voice onset at t_on',
+           fill=(160, 170, 185), font=_font(22))
+    seg = db[max(0, i0):i1]
+    if len(seg) > 2:
+        def ZX(i):
+            return zl + (zr - zl) * i / (len(seg) - 1)
+
+        def ZY(v):
+            return zb - (zb - zt) * min(1.0, max(0.0, (v + 50) / 50))
+        d.polygon([(zl, zb)] + [(ZX(i), ZY(v)) for i, v in enumerate(seg)] + [(zr, zb)],
+                  fill=(24, 48, 68))
+        d.line([(ZX(i), ZY(v)) for i, v in enumerate(seg)], fill=(80, 180, 255), width=2)
+        k = int((a - (a - 0.40)) / (hop / sr))
+        d.line([(ZX(k), zt - 10), (ZX(k), zb)], fill=(234, 179, 8), width=2)
+        d.text((ZX(k) + 6, zt - 4), f't_on {a:.2f}s', fill=(234, 179, 8), font=_font(17))
     im.save(png, quality=92)
     print('chart', png)
 
