@@ -39,7 +39,9 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from functools import lru_cache
+
+from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps
 from shapely.affinity import translate as shp_translate
 from shapely.geometry import Point
 from shapely.ops import transform as shp_transform
@@ -56,6 +58,8 @@ YELLOW = (255, 198, 26)
 OLIVE = (122, 138, 62)
 HOT = (255, 96, 44)
 
+FLAG_DIR = HERE / 'assets' / 'flags'
+
 FONT_BLACK = FONT_DIR / 'Montserrat-Black.ttf'
 FONT_BOLD = FONT_DIR / 'Montserrat-Bold.ttf'
 FONT_SEMI = FONT_DIR / 'Montserrat-SemiBold.ttf'
@@ -63,6 +67,7 @@ FONT_MED = FONT_DIR / 'Montserrat-Medium.ttf'
 
 SAFE_TOP = 300
 SAFE_BOTTOM = H - 430
+CARD_Y0, CARD_Y1 = 1556, 1696      # slim result bar on the verdict beat
 
 
 # --------------------------------------------------------------------- easing
@@ -115,6 +120,26 @@ class Cam:
         sx = W / 2.0 + (xy[:, 0] - self.cx) / self.k
         sy = H / 2.0 - (xy[:, 1] - self.cy) / self.k
         return sx, sy
+
+
+@lru_cache(maxsize=16)
+def load_flag(code):
+    """National flag, dropped into the country's own outline (flag drape).
+
+The archive keeps ISO-coded flags in `ggt_template/assets/flags/`; the three
+pilots ship their own copy under `truesize/assets/flags/` so the module renders
+without the rest of the tree. Python's `P`-mode PNGs stay palette images —
+converting once here keeps the per-frame paste off the decode path.
+    """
+    if not code:
+        return None
+    name = str(code).upper()
+    for p in (FLAG_DIR / f'{name}.png', ROOT / 'assets' / 'flags' / f'{name}.png'):
+        if p.is_file():
+            im = Image.open(p).convert('RGB')
+            im.load()
+            return im
+    return None
 
 
 def cam_from(lon, lat, span_km, proj):
@@ -171,6 +196,33 @@ class Shape:
                         extra.append((kind, arr + np.array([dx, 0.0])))
                 self.rings.extend(extra)
         self.bbox = (min(xs), min(ys), max(xs), max(ys)) if xs else (0, 0, 0, 0)
+        # Russia's rings unwrap past 180°, so the full bbox covers half the world
+        # and is useless as a framing target. The mainland ring (most vertices)
+        # is what the eye reads as "where the country is".
+        big = max(self.rings, key=lambda r: len(r[1]) if r[0] == 'ext' else 0, default=None)
+        if big is not None and len(big[1]):
+            arr = big[1]
+            self.core_bbox = (float(arr[:, 0].min()), float(arr[:, 1].min()),
+                              float(arr[:, 0].max()), float(arr[:, 1].max()))
+        else:
+            self.core_bbox = self.bbox
+        # Framing extent: the mainland plus its near islands, i.e. every ring
+        # whose centre is within 7,000 km of the mainland centre. The full bbox
+        # of a dateline country (Russia) is half the world and useless here;
+        # the core alone would clip Thule and the Aleutians.
+        ccx = (self.core_bbox[0] + self.core_bbox[2]) / 2
+        ccy = (self.core_bbox[1] + self.core_bbox[3]) / 2
+        vx, vy = [], []
+        for kind, arr in self.rings:
+            if kind != 'ext' or len(arr) < 3:
+                continue
+            rx = (float(arr[:, 0].min()) + float(arr[:, 0].max())) / 2
+            ry = (float(arr[:, 1].min()) + float(arr[:, 1].max())) / 2
+            if abs(rx - ccx) > 7000 or abs(ry - ccy) > 7000:
+                continue
+            vx += [float(arr[:, 0].min()), float(arr[:, 0].max())]
+            vy += [float(arr[:, 1].min()), float(arr[:, 1].max())]
+        self.view_bbox = ((min(vx), min(vy), max(vx), max(vy)) if vx else self.core_bbox)
         self.geom_km = shp_transform(lambda x, y, z=None: project(proj, x, y), geom)
 
     @property
@@ -181,18 +233,27 @@ class Shape:
     def cy(self):
         return (self.bbox[1] + self.bbox[3]) / 2.0
 
-    def mask(self, cam: Cam, offset=(0.0, 0.0), blur=1.4, outline_only=False):
+    def mask(self, cam: Cam, offset=(0.0, 0.0), blur=1.4, outline_only=False, near_km=None):
         m = Image.new('L', (W, H), 0)
         d = ImageDraw.Draw(m)
         ox, oy = offset
+        ccx = (self.core_bbox[0] + self.core_bbox[2]) / 2
+        ccy = (self.core_bbox[1] + self.core_bbox[3]) / 2
         for kind, arr in self.rings:
             if outline_only and kind != 'ext':
                 continue
             if len(arr) > 1 and abs(float(arr[:, 0].max() - arr[:, 0].min())) > 120000:
                 continue          # duplicated half of a dateline country
+            if near_km is not None:
+                rx = (float(arr[:, 0].min()) + float(arr[:, 0].max())) / 2 + ox
+                ry = (float(arr[:, 1].min()) + float(arr[:, 1].max())) / 2 + oy
+                if abs(rx - ccx) > near_km or abs(ry - ccy) > near_km:
+                    continue      # far-flung islet: not part of the draped mass
             sx, sy = cam.screen(arr + np.array([ox, oy]))
             if len(sx) < 3:
                 continue
+            if len(sx) > 1 and (sy.max() - sy.min()) < 5 and (sx.max() - sx.min()) > 40:
+                continue          # island chain thinner than a hairline
             if outline_only and (sx.max() - sx.min() < 7 and sy.max() - sy.min() < 7):
                 continue                    # specks read as dirt at 1080 px
             d.polygon(list(zip(sx.tolist(), sy.tolist())), fill=255 if kind == 'ext' else 0)
@@ -200,15 +261,29 @@ class Shape:
             m = m.filter(ImageFilter.GaussianBlur(blur))
         return m
 
-    def stroke(self, cam: Cam, offset=(0.0, 0.0), width=2, color=(255, 250, 235, 95)):
+    def screen_box(self, cam: Cam, offset=(0.0, 0.0), core=True):
+        """Projected bbox corners → screen box (x0, y0, x1, y1)."""
+        x0, y0, x1, y1 = self.view_bbox if core else self.bbox
+        sx, sy = cam.screen(np.array([[x0 + offset[0], y1 + offset[1]],
+                                      [x1 + offset[0], y0 + offset[1]]], float))
+        return float(sx[0]), float(sy[0]), float(sx[1]), float(sy[1])
+
+    def stroke(self, cam: Cam, offset=(0.0, 0.0), width=2, color=(255, 250, 235, 95), near_km=None):
         """Outline layer for the drawn edge (a real stroke, not FIND_EDGES:
         the edge filter fattens into blobs on fjord-dense coastlines)."""
         layer = Image.new('RGBA', (W, H), (0, 0, 0, 0))
         d = ImageDraw.Draw(layer)
         ox, oy = offset
+        ccx = (self.core_bbox[0] + self.core_bbox[2]) / 2
+        ccy = (self.core_bbox[1] + self.core_bbox[3]) / 2
         for kind, arr in self.rings:
             if kind != 'ext':
                 continue
+            if near_km is not None:
+                rx = (float(arr[:, 0].min()) + float(arr[:, 0].max())) / 2 + ox
+                ry = (float(arr[:, 1].min()) + float(arr[:, 1].max())) / 2 + oy
+                if abs(rx - ccx) > near_km or abs(ry - ccy) > near_km:
+                    continue
             sx, sy = cam.screen(arr + np.array([ox, oy]))
             if len(sx) < 4:
                 continue
@@ -216,6 +291,8 @@ class Shape:
                 continue
             if sx.max() - sx.min() > 3 * W:
                 continue          # a dateline-crossing ring, not a coastline
+            if (sy.max() - sy.min()) < 5 and (sx.max() - sx.min()) > 40:
+                continue          # island chain thinner than a hairline
             d.line(list(zip(sx.tolist(), sy.tolist())), fill=color, width=width,
                    joint='curve')
         return layer
@@ -233,6 +310,8 @@ class State:
     counter: str = ''
     fill_prog: float = 0.0          # 0..1 progressive fill of B (the "pour")
     fill_color: tuple = YELLOW
+    fill_flag = None                 # texture for the pour (flag drape) or None
+    mute: float = 0.0                # 0..1 desaturation of the base plate
     dim: float = 0.0
     flash: float = 0.0
 
@@ -249,6 +328,20 @@ class Episode:
             s['color'] = tuple(int(c) for c in s.get('color', (255, 198, 26)))
             s['geom'] = composite(s['name'])
             s['pub'] = published(s['name'])
+            fill = s.get('fill') or {}
+            # 'flag' drops the national flag into the territory; a continent has
+            # no flag, so it stays a clean flat fill ('solid') - the house rule
+            # from GeoGlobeTales / the @histriphy ranking map.
+            s['fill_mode'] = fill.get('mode', 'solid')
+            s['flag_img'] = load_flag(fill.get('flag')) if s['fill_mode'] == 'flag' else None
+            if s['fill_mode'] == 'flag' and s['flag_img'] is None:
+                raise SystemExit(f'subject {key} ({s["name"]}) wants a flag fill but '
+                                 f'{fill.get("flag")!r} is not in assets/flags')
+        self.mute = float(spec.get('mute', 0.40))
+        # HUD default is off for this format: the reference channels put one big
+        # title on the map and nothing else. A spec can turn any element back on.
+        self.hud = {'chip': False, 'scale': False, 'kicker': False}
+        self.hud.update(spec.get('hud') or {})
         self.scenes = spec['scenes']
         self.fps = spec.get('fps', FPS)
         self.shapes = {}
@@ -273,20 +366,14 @@ def load_episode(name: str) -> Episode:
 
 # ------------------------------------------------------------------- overlays
 def draw_top(img, ep):
+    """One line, big, centred — no kicker, no chip: the map is the design."""
     d = ImageDraw.Draw(img, 'RGBA')
-    kicker = ep.spec['top']['kicker']
     title = ep.spec['top']['title']
-    f_k = FONTS.get(FONT_BOLD, 26)
-    f_t = FONTS.get(FONT_BLACK, 46)
-    tw = d.textlength(kicker, font=f_k) + 13 * (len(kicker) - 1)
-    x = W / 2 - tw / 2
-    for ch in kicker:
-        d.text((x, 62), ch, font=f_k, fill=(255, 255, 255, 170))
-        x += d.textlength(ch, font=f_k) + 13
-    d.text((W / 2, 104), title, font=f_t, fill=(255, 255, 255, 246), anchor='ma',
-           stroke_width=2, stroke_fill=(0, 0, 0, 90))
+    f_t = FONTS.get(FONT_BLACK, 52)
+    d.text((W / 2, 96), title, font=f_t, fill=(255, 255, 255, 250), anchor='ma',
+           stroke_width=2, stroke_fill=(0, 0, 0, 70))
     tw2 = d.textlength(title, font=f_t)
-    d.rectangle([W / 2 - tw2 / 2, 168, W / 2 + tw2 / 2, 170], fill=(255, 198, 26, 210))
+    d.rectangle([W / 2 - tw2 / 2, 170, W / 2 + tw2 / 2, 172], fill=(255, 198, 26, 190))
 
 
 def draw_chip(img, text):
@@ -317,26 +404,31 @@ def wrap_lines(d, text, font, max_w):
     return lines
 
 
-def draw_caption(img, text):
+def draw_caption(img, text, y_center=1520, size=44):
     if not text:
         return
     d = ImageDraw.Draw(img, 'RGBA')
-    f = FONTS.get(FONT_SEMI, 44)
-    lines = wrap_lines(d, text, f, W - 190)[:3]
-    total = len(lines) * 60
-    y = 1520 - total / 2 + 8
+    f = FONTS.get(FONT_SEMI, size)
+    lines = wrap_lines(d, text, f, W - 190)[:2]
+    total = len(lines) * (size + 16)
+    y = y_center - total / 2 + 8
     for ln in lines:
         d.text((W / 2, y), ln, font=f, fill=(255, 255, 255, 252), anchor='ma',
                stroke_width=3, stroke_fill=(0, 0, 0, 150))
-        y += 60
+        y += size + 16
 
 
 def draw_scrims(img):
     """Top and bottom gradients: the keyword bar and the caption must never
-    fight a bright landmass for contrast."""
+    fight a bright landmass for contrast.
+
+    The top scrim runs 420 px because a wide Equal Earth frame puts the Arctic
+    ice edge just under the keyword bar; at 220 px that ice read as a white
+    letterbox stripe across the top of the shot.
+    """
     d = ImageDraw.Draw(img, 'RGBA')
-    for i in range(220):
-        a = int(150 * (1 - i / 220.0) ** 1.4)
+    for i in range(420):
+        a = int(172 * (1 - i / 420.0) ** 1.7)
         d.line([0, i, W, i], fill=(0, 0, 0, a))
     for i in range(430):
         y = H - 430 + i
@@ -365,23 +457,65 @@ def draw_scalebar(img, cam):
            fill=(255, 255, 255, 210))
 
 
-def draw_label(img, txt, sub, xy, color):
+def draw_label(img, txt, sub, xy, color, swatch=None):
     d = ImageDraw.Draw(img, 'RGBA')
-    f = FONTS.get(FONT_BLACK, 30)
-    f2 = FONTS.get(FONT_SEMI, 21)
+    f = FONTS.get(FONT_BOLD, 27)
+    f2 = FONTS.get(FONT_SEMI, 20)
     tw = d.textlength(txt, font=f)
     sw = d.textlength(sub, font=f2) if sub else 0
-    w = max(tw, sw) + 36
-    h = 48 + (26 if sub else 0)
+    w = max(tw, sw) + 52
+    h = 44 + (24 if sub else 0)
     x, y = xy
     x0, y0 = x - w / 2, y - h / 2
-    d.rounded_rectangle([x0, y0, x0 + w, y0 + h], radius=6,
-                        fill=(6, 8, 12, 228), outline=(255, 255, 255, 35))
-    d.rectangle([x0, y0, x0 + 5, y0 + h], fill=color + (255,))
-    d.text((x, y0 + 11), txt, font=f, fill=(255, 255, 255, 252), anchor='ma')
+    d.rounded_rectangle([x0, y0, x0 + w, y0 + h], radius=9,
+                        fill=(8, 10, 14, 198), outline=(255, 255, 255, 55))
+    if swatch is not None:
+        s = swatch.resize((28, 18), Image.LANCZOS)
+        img.paste(s, (int(x0 + 10), int(y0 + h / 2 - 9)))
+        d.rounded_rectangle([x0 + 10, y0 + h / 2 - 9, x0 + 38, y0 + h / 2 + 9],
+                            radius=2, outline=(255, 255, 255, 90))
+    else:
+        d.rounded_rectangle([x0 + 9, y0 + h / 2 - 5, x0 + 19, y0 + h / 2 + 5], radius=5,
+                            fill=color + (255,))
+    d.text((x + 6, y0 + 8), txt, font=f, fill=(255, 255, 255, 250), anchor='ma')
     if sub:
-        d.text((x, y0 + 44), sub, font=f2, fill=(255, 255, 255, 195), anchor='ma')
+        d.text((x + 6, y0 + 39), sub, font=f2, fill=(255, 255, 255, 190), anchor='ma')
     return (x0, y0, x0 + w, y0 + h)
+
+
+def draw_verdict(img, ep):
+    """Slim result bar over a live map — no dimming, no heavy panel.
+
+    The map is the deliverable; the number is a caption line on it. One bar,
+    about 140 px tall, sits in the bottom margin: ratio on the left, the two
+    measured areas in one line on the right.
+    """
+    s = ep.subjects
+    a, b = s['a']['pub'], s['b']['pub']
+    big = max(a['area'], b['area']) / min(a['area'], b['area'])
+    d = ImageDraw.Draw(img, 'RGBA')
+    x0, x1 = 56, W - 56
+    y0, y1 = CARD_Y0, CARD_Y1
+    d.rounded_rectangle([x0, y0 + 8, x1, y1 + 8], radius=24, fill=(0, 0, 0, 90))
+    d.rounded_rectangle([x0, y0, x1, y1], radius=24, fill=(8, 12, 18, 196),
+                        outline=(255, 255, 255, 40), width=2)
+    d.line([x0 + 22, y0 + 2, x1 - 22, y0 + 2], fill=(255, 255, 255, 70), width=2)
+
+    d.text((x0 + 34, y0 + 22), f'{big:.1f}×', font=FONTS.get(FONT_BLACK, 74),
+           fill=YELLOW + (255,))
+    d.text((x0 + 34, y1 - 34), 'REAL RATIO', font=FONTS.get(FONT_BOLD, 16),
+           fill=(255, 255, 255, 140))
+    mid = x0 + 300
+    d.line([mid, y0 + 24, mid, y1 - 24], fill=(255, 255, 255, 36), width=2)
+
+    f_l = FONTS.get(FONT_BOLD, 27)
+    f_a = FONTS.get(FONT_MED, 24)
+    line1 = f"{s['b']['label']}  {s['b']['pub']['area'] / 1e6:.2f}M km²"
+    line2 = f"{s['a']['label']}  {s['a']['pub']['area'] / 1e6:.2f}M km²"
+    d.rounded_rectangle([mid + 26, y0 + 34, mid + 38, y0 + 46], radius=3, fill=(255, 255, 255, 235))
+    d.text((mid + 50, y0 + 22), line1, font=f_l, fill=(255, 255, 255, 240))
+    d.rounded_rectangle([mid + 26, y0 + 82, mid + 38, y0 + 94], radius=3, fill=(255, 255, 255, 120))
+    d.text((mid + 50, y0 + 70), line2, font=f_a, fill=(255, 255, 255, 185))
 
 
 def draw_counter(img, text, unit=''):
@@ -393,37 +527,6 @@ def draw_counter(img, text, unit=''):
         d.text((W - 60, 344), unit, font=FONTS.get(FONT_BOLD, 24),
                fill=(255, 255, 255, 210), anchor='ra',
                stroke_width=3, stroke_fill=(0, 0, 0, 110))
-
-
-def draw_verdict(img, ep):
-    s = ep.subjects
-    a, b = s['a']['pub'], s['b']['pub']
-    big = max(a['area'], b['area']) / min(a['area'], b['area'])
-    d = ImageDraw.Draw(img, 'RGBA')
-    d.rectangle([0, 176, W, H], fill=(4, 6, 10, 168))
-    d.text((W / 2, 596), 'THE REAL RATIO', font=FONTS.get(FONT_BOLD, 26),
-           fill=(255, 255, 255, 170), anchor='ma')
-    d.text((W / 2, 646), f'{big:.1f}×', font=FONTS.get(FONT_BLACK, 150),
-           fill=YELLOW + (255,), anchor='ma')
-    d.text((W / 2, 850), f"{s['b']['label']} ÷ {s['a']['label']}",
-           font=FONTS.get(FONT_BLACK, 38), fill=(255, 255, 255, 235), anchor='ma')
-    d.rectangle([W / 2 - 70, 930, W / 2 + 70, 932], fill=(255, 255, 255, 90))
-    y = 986
-    for key in ('b', 'a'):
-        sub = s[key]
-        d.text((W / 2, y), sub['label'], font=FONTS.get(FONT_BLACK, 40),
-               fill=sub['color'] + (255,), anchor='ma')
-        d.text((W / 2, y + 56), f"{sub['pub']['area']:,} km²",
-               font=FONTS.get(FONT_MED, 30), fill=(255, 255, 255, 205), anchor='ma')
-        y += 150
-    f_s = FONTS.get(FONT_MED, 21)
-    src = ep.spec.get('source_line') or ''
-    if src:
-        for i, ln in enumerate(wrap_lines(d, src, f_s, W - 180)):
-            d.text((W / 2, H - 300 + i * 30), ln, font=f_s,
-                   fill=(255, 255, 255, 150), anchor='ma')
-    d.text((W / 2, H - 232), 'Equal Earth projection · Natural Earth 10m outlines',
-           font=f_s, fill=(255, 255, 255, 105), anchor='ma')
 
 
 # ------------------------------------------------------------------ rendering
@@ -492,7 +595,7 @@ class Renderer:
             pimg = self._draw_state(prev, 1.0, st[idx - 1]['caption'])
             img = self._wipe(pimg, img, q)
 
-        if self.ep.scenes[idx]['kind'] == 'verdict':
+        if self.ep.scenes[idx]['kind'] == 'verdict' and not getattr(self, 'no_card', False):
             draw_verdict(img, self.ep)
         return img
 
@@ -517,7 +620,9 @@ class Renderer:
         return getattr(self, '_s_' + sc['kind'])(sc, p, idx)
 
     def _base(self, sc, proj, p):
-        return State(proj=proj, cam=cam_keys(sc['cams'], p, proj), chip=sc.get('chip', ''))
+        st = State(proj=proj, cam=cam_keys(sc['cams'], p, proj), chip=sc.get('chip', ''))
+        st.mute = float(sc.get('mute', self.ep.mute))
+        return st
 
     def _simple_fills(self, st, sc, p, lift=None):
         a_c = self.ep.subjects['a']['color']
@@ -525,10 +630,12 @@ class Renderer:
         fill_a = sc.get('fill_a', True)
         fill_b = sc.get('fill_b', True)
         if fill_b:
-            st.fills.append(dict(key='b', color=b_c, alpha=sc.get('alpha_b', 0.78), offset=(0.0, 0.0)))
+            st.fills.append(dict(key='b', color=b_c, alpha=sc.get('alpha_b', 0.90),
+                                 offset=(0.0, 0.0), rim=2, rim_color=(255, 255, 255, 130)))
         if fill_a:
             off = lift if lift else (0.0, 0.0)
-            st.fills.append(dict(key='a', color=a_c, alpha=sc.get('alpha_a', 0.84), offset=off))
+            st.fills.append(dict(key='a', color=a_c, alpha=sc.get('alpha_a', 0.94),
+                                 offset=off, rim=3, rim_color=(255, 255, 255, 225)))
         for key in ('a', 'b'):
             spec = (sc.get('labels') or {}).get(key)
             if not spec or p < spec.get('at', 0.0):
@@ -559,8 +666,12 @@ class Renderer:
         # arc: lift the shape slightly mid-flight
         arc = math.sin(math.pi * q) * sc.get('arc_km', 0.0)
         cur = (off[0] * q, off[1] * q + arc)
-        st.fills.append(dict(key='b', color=self.ep.subjects['b']['color'], alpha=0.72, offset=(0.0, 0.0)))
-        st.fills.append(dict(key='a', color=self.ep.subjects['a']['color'], alpha=0.88, offset=cur))
+        # the destination keeps a ghost of its flag so the eye still reads it
+        # under the traveller; the traveller is fully draped with a bright rim
+        st.fills.append(dict(key='b', color=self.ep.subjects['b']['color'], alpha=0.80,
+                             offset=(0.0, 0.0), rim=3, rim_color=(255, 255, 255, 210)))
+        st.fills.append(dict(key='a', color=self.ep.subjects['a']['color'], alpha=0.97,
+                             offset=cur, rim=4, rim_color=(255, 255, 255, 240)))
         if q >= 0.995:
             st.flash = 0.25 * (1.0 - ramp(p, 0.62, 0.72))
         for key in ('a', 'b'):
@@ -574,11 +685,13 @@ class Renderer:
 
     def _s_tiles(self, sc, p, idx):
         st = self._base(sc, 'ee', p)
-        st.fills.append(dict(key='b', color=self.ep.subjects['b']['color'], alpha=0.20, offset=(0.0, 0.0)))
+        st.fills.append(dict(key='b', color=self.ep.subjects['b']['color'], alpha=0.24,
+                             offset=(0.0, 0.0), rim=2, rim_color=(255, 255, 255, 120)))
         n = int(sc.get('count') or round(self.ep.ratio()))
         prog = ramp(p, 0.10, 0.86)
         st.fill_prog = prog
         st.fill_color = self.ep.subjects['a']['color']
+        st.fill_flag = self.ep.subjects['a'].get('flag_img')
         k = int(round(lerp(1, n, prog))) if p > 0.04 else 0
         if k:
             st.counter = f'×{k}'
@@ -587,8 +700,10 @@ class Renderer:
     def _s_overflow(self, sc, p, idx):
         st = self._base(sc, 'ee', p)
         off = self.landing_offset(idx)
-        st.fills.append(dict(key='b', color=self.ep.subjects['b']['color'], alpha=0.30, offset=(0.0, 0.0)))
-        st.fills.append(dict(key='a', color=self.ep.subjects['a']['color'], alpha=0.22, offset=off))
+        st.fills.append(dict(key='b', color=self.ep.subjects['b']['color'], alpha=0.34,
+                             offset=(0.0, 0.0), rim=2, rim_color=(255, 255, 255, 130)))
+        st.fills.append(dict(key='a', color=self.ep.subjects['a']['color'], alpha=0.26,
+                             offset=off, rim=3, rim_color=(255, 255, 255, 200)))
         q = ramp(p, 0.10, 0.55)
         if q > 0:
             st.excess.append(dict(geom=self.excess_geom(idx), color=HOT, alpha=0.62 * q))
@@ -603,6 +718,11 @@ class Renderer:
     def _s_verdict(self, sc, p, idx):
         st = self._base(sc, 'ee', p)
         self._simple_fills(st, sc, p)
+        if sc.get('keep') == 'pour':
+            # the comparison stays finished under the card: B is already full of A
+            st.fill_prog = 1.0
+            st.fill_color = self.ep.subjects['a']['color']
+            st.fill_flag = self.ep.subjects['a'].get('flag_img')
         st.dim = 0.0
         return st
 
@@ -677,6 +797,9 @@ class Renderer:
     # -------------------------------------------------------------- drawing
     def _draw_state(self, state: State, p, caption='', verdict=False):
         base = self.plate(state.proj).crop(state.cam.cx, state.cam.cy, state.cam.k, (W, H))
+        if state.mute > 0.01:
+            base = self._mute(base, state.mute)
+        base = self._polar_haze(base, state)
         img = base.convert('RGB')
 
         for f in state.fills:
@@ -686,16 +809,39 @@ class Renderer:
                 sh = shape.mask(state.cam, offset=(off[0], off[1] - 16 * state.cam.k), blur=12)
                 img.paste((0, 0, 0), (0, 0), sh.point(lambda v: int(v * 0.40)))
             m = shape.mask(state.cam, offset=off)
-            img.paste(Image.new('RGB', (W, H), f['color']), (0, 0),
-                      m.point(lambda v: int(v * f['alpha'])))
-        # coastline stroke on top of every fill
+            subject = self.ep.subjects[f['key']]
+            draped = (subject['fill_mode'] == 'flag' and subject['flag_img'] is not None
+                      and f.get('mode', 'flag') == 'flag')
+            if draped:
+                # a chain of islets 2,000 km off the coast (the Aleutians) turns
+                # into a long white smear once the flag is stretched over the
+                # whole bbox; the drape covers the mass the eye reads
+                m = shape.mask(state.cam, offset=off, near_km=2600)
+                self._paste_flag(img, shape, state, off, subject['flag_img'],
+                                 float(f.get('alpha', 0.96)), m, base)
+            else:
+                img.paste(Image.new('RGB', (W, H), f['color']), (0, 0),
+                          m.point(lambda v: int(v * f['alpha'])))
+        # coastline stroke on top of every fill: the drape needs a bright hairline
+        # to stay readable, and two shapes overlapping need two different rims
         for f in state.fills:
             shape = self.ep.shape(f['key'], state.proj)
+            subject = self.ep.subjects[f['key']]
+            draped = subject['fill_mode'] == 'flag' and f.get('mode', 'flag') == 'flag'
+            if draped:
+                # a dark under-stroke keeps a white flag field from dissolving
+                # into pale ice/desert under it
+                img = Image.alpha_composite(img.convert('RGBA'),
+                                            shape.stroke(state.cam, offset=f['offset'],
+                                                         width=f.get('rim', 3) + 5,
+                                                         color=(8, 12, 18, 135), near_km=2600)).convert('RGB')
             img = Image.alpha_composite(img.convert('RGBA'),
-                                        shape.stroke(state.cam, offset=f['offset'])).convert('RGB')
+                                        shape.stroke(state.cam, offset=f['offset'],
+                                                     width=f.get('rim', 2),
+                                                     color=f.get('rim_color', (255, 250, 235, 95)),
+                                                     near_km=2600 if draped else None)).convert('RGB')
 
         if state.fill_prog > 0.001:
-            from PIL import ImageChops
             bshape = self.ep.shape('b', state.proj)
             bmask = bshape.mask(state.cam, blur=0.9)
             top = int(lerp(0, H, state.fill_prog))
@@ -707,8 +853,12 @@ class Renderer:
                 edge = edge.filter(ImageFilter.GaussianBlur(7))
                 sweep = ImageChops.lighter(sweep, edge)
             m = ImageChops.multiply(bmask, sweep)
-            img.paste(Image.new('RGB', (W, H), state.fill_color), (0, 0),
-                      m.point(lambda v: int(v * 0.90)))
+            if state.fill_flag is not None:
+                self._paste_flag(img, bshape, state, (0.0, 0.0), state.fill_flag,
+                                 0.90, m, base)
+            else:
+                img.paste(Image.new('RGB', (W, H), state.fill_color), (0, 0),
+                          m.point(lambda v: int(v * 0.90)))
 
         for e in state.excess:
             m = self._geom_mask(e['geom'], state.cam)
@@ -720,12 +870,16 @@ class Renderer:
 
         draw_scrims(img)
         draw_top(img, self.ep)
-        draw_chip(img, state.chip)
-        if not verdict:
+        if self.ep.hud.get('chip'):
+            draw_chip(img, state.chip)
+        if not verdict and self.ep.hud.get('scale'):
             draw_scalebar(img, state.cam)
         if state.counter:
             draw_counter(img, state.counter, self.ep.subjects['a']['label'])
-        draw_caption(img, caption)
+        if verdict:
+            pass                                  # the slim bar carries the numbers
+        else:
+            draw_caption(img, caption)
         if state.flash > 0.005:
             d = ImageDraw.Draw(img, 'RGBA')
             d.rectangle([0, 0, W, H], fill=(255, 255, 255, int(state.flash * 170)))
@@ -742,7 +896,75 @@ class Renderer:
         sy = clamp(sy, SAFE_TOP + 40, SAFE_BOTTOM - 20)
         txt = sub['label']
         sub_txt = f"{sub['pub']['area']:,} km²" if lb.get('area') else ''
-        draw_label(img, txt, sub_txt, (sx, sy), sub['color'])
+        draw_label(img, txt, sub_txt, (sx, sy), sub['color'], swatch=sub.get('flag_img'))
+
+    def _polar_haze(self, img, state):
+        """Fade the top of the frame into the plate's water colour above ~75°N.
+
+        A 9:16 frame at these zooms runs past the baked plate, and where the
+        bright Arctic ice met the flat pad the seam read as a white smear across
+        the shot. The haze is computed from latitude, not pixels, so it lands in
+        the same place whatever the camera does.
+        """
+        from .projection import equal_earth_inv, mercator_inv
+        ys = np.arange(H, dtype=np.float64)
+        y_km = state.cam.cy + (H / 2.0 - ys) * state.cam.k
+        xs = np.full_like(y_km, state.cam.cx)
+        f = equal_earth_inv if state.proj == 'ee' else mercator_inv
+        _, lat = f(xs, y_km)
+        w = np.clip((lat - 74.0) / 14.0, 0, 1) ** 1.5 * 0.88
+        if float(w.max()) < 0.02:
+            return img
+        arr = np.asarray(img, dtype=np.float32)
+        bg = np.asarray((9, 24, 44), np.float32)
+        arr = arr * (1 - w[:, None, None]) + bg * w[:, None, None]
+        return Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
+
+    def _mute(self, img, amount):
+        """Push the base plate toward a neutral studio map.
+
+        A flag drape and two overlapping fills only read clean when the ground
+        under them is quiet; the reference channels all mute the imagery for the
+        comparison beats and let the subject carry the only saturated colour.
+        """
+        a = clamp(amount)
+        out = ImageEnhance.Color(img).enhance(1.0 - 0.82 * a)
+        out = ImageEnhance.Brightness(out).enhance(1.0 + 0.06 * a)
+        out = ImageEnhance.Contrast(out).enhance(1.0 + 0.04 * a)
+        return out
+
+    def _paste_flag(self, img, shape, state, off, flag, alpha, mask, base):
+        """Stretch the flag across the country's bbox and clip it to the outline.
+
+        Same grammar as `v2core.border.paint_flag_fill` and the @histriphy
+        ranking map: the flag is the fill, its own colours carry the identity,
+        the territory outline is the only cut. A light multiply against the
+        plate's luminance keeps the terrain shading so the drape sits on the
+        map instead of floating over it like a sticker.
+        """
+        if alpha <= 0.02:
+            return
+        x0, y0, x1, y1 = shape.screen_box(state.cam, off)
+        x0, y0 = int(math.floor(x0)), int(math.floor(y0))
+        x1, y1 = int(math.ceil(x1)), int(math.ceil(y1))
+        bx0, by0 = max(0, x0), max(0, y0)
+        bx1, by1 = min(W, x1), min(H, y1)
+        w, h = bx1 - bx0, by1 - by0
+        if w < 8 or h < 8:
+            return
+        tile = flag.resize((max(1, x1 - x0), max(1, y1 - y0)), Image.LANCZOS)
+        tile = tile.crop((bx0 - x0, by0 - y0, bx0 - x0 + w, by0 - y0 + h))
+        # terrain shading from the plate under the shape, held to a gentle range
+        lum = ImageOps.grayscale(base.crop((bx0, by0, bx1, by1)))
+        lum = ImageOps.autocontrast(lum, cutoff=3)
+        shade = lum.point(lambda v: int(255 * (0.72 + 0.26 * (v / 255.0))))
+        tile = ImageChops.multiply(tile, Image.merge('RGB', (shade, shade, shade)))
+        a = mask.crop((bx0, by0, bx1, by1)).point(lambda v: int(v * alpha))
+        img.paste(tile, (bx0, by0), a)
+        # Inner edge: a 2 px dark ring just inside the outline. A white flag field
+        # over white ice has no other way to show where the country ends.
+        ring = ImageChops.subtract(mask, mask.filter(ImageFilter.MinFilter(5)))
+        img.paste((10, 14, 20), (0, 0), ring.point(lambda v: int(v * 0.80)))
 
     def _geom_mask(self, geom, cam):
         m = Image.new('L', (W, H), 0)
@@ -784,11 +1006,23 @@ def contact_sheet(paths, cols, thumb_w, out_path, label_every=1, stamps=None):
 def main(argv=None):
     ap = argparse.ArgumentParser(description='Render a True Size Comparison episode.')
     ap.add_argument('--episode', required=True)
+    ap.add_argument('--style', default='v3', choices=['v3', 'v5'],
+                    help='v3 = the beat grammar below; v5 = the overlay cut (v5motion)')
     ap.add_argument('--stills', default='', help='comma list of seconds → PNGs + sheet')
     ap.add_argument('--dry-run', action='store_true', help='no mp4, only timeline + stills')
     ap.add_argument('--no-audio', action='store_true')
     ap.add_argument('--fps', type=int, default=0)
     args = ap.parse_args(argv)
+
+    if args.style == 'v5':
+        # The v5 overlay cut is its own renderer (v5motion) with the same scene
+        # pipeline contract — prepare(lines) / total() / frame_at(t) — but it
+        # needs no Mercator plate, so it is delegated here and nowhere else.
+        from . import v5motion
+        extra = ['--stills', args.stills] if args.stills else []
+        if args.fps:
+            extra += ['--fps', str(args.fps)]
+        return v5motion.main(['--episode', v5motion.cut_id_for(args.episode)] + extra)
 
     # Bake the base plates first, in their own process: building the equal-area
     # plate while a renderer already holds the Mercator plate is what pushes this

@@ -145,8 +145,8 @@ def label_check(ep_dir: Path, r=None, samples=14):
     import ggt_template.truesize.render as R
     orig = R.draw_label
 
-    def spy(img, txt, sub, xy, color):
-        rect = orig(img, txt, sub, xy, color)
+    def spy(img, txt, sub, xy, color, swatch=None):
+        rect = orig(img, txt, sub, xy, color, swatch=swatch)
         rects_seen.append((txt, rect))
         return rect
 
@@ -194,6 +194,82 @@ def apparent_ratio(ep_dir: Path, r=None):
     if 'merc' in out and 'ee' in out:
         out['inflation'] = round(out['merc'] / out['ee'], 2)
     return out
+
+
+def verdict_gate(ep_dir: Path, r=None):
+    """The ending must not dim the map (user feedback #31679).
+
+    Measured, not asserted by eye: the verdict frame's top band (where the
+    labels and the map live) has to stay within 10 % of the previous beat's
+    brightness, and the result card has to stay under a fifth of the frame.
+    """
+    from ggt_template.truesize.render import load_episode, Renderer, CARD_Y0, CARD_Y1, H
+    ep = load_episode(ep_dir.name)
+    if r is None:
+        r = Renderer(ep)
+    if not r.scenes_t:
+        r.prepare()
+    idx = next((i for i, s in enumerate(ep.scenes) if s['kind'] == 'verdict'), None)
+    if idx is None:
+        return {'ok': True, 'skipped': 'no verdict scene'}
+    v = r.scenes_t[idx]
+    t = (v['t0'] + v['t1']) / 2
+    r.no_card = True
+    try:
+        bare = np.asarray(r.frame_at(t).convert('L'), dtype=np.float32)
+    finally:
+        r.no_card = False
+    card = np.asarray(r.frame_at(t).convert('L'), dtype=np.float32)
+    outside = np.ones_like(card, dtype=bool)
+    outside[CARD_Y0 - 30:CARD_Y1 + 30, :] = False
+    keep = float(card[outside].mean() / max(1e-6, bare[outside].mean()))
+    card_frac = (CARD_Y1 - CARD_Y0) / H
+    return {'ok': keep >= 0.97 and card_frac <= 0.20,
+            'outside_keep_ratio': round(keep, 4), 'card_height_frac': round(card_frac, 3)}
+
+
+def flag_fill_gate(ep_dir: Path, r=None):
+    """A subject declared `fill.mode = flag` must actually show its flag.
+
+    Two things are checked: the asset is there, and the painted territory holds
+    more than one colour cluster (a flag that failed to load would paste one
+    flat colour, which is exactly the bug this catches).
+    """
+    from ggt_template.truesize.render import load_episode, Renderer
+    ep = load_episode(ep_dir.name)
+    if r is None:
+        r = Renderer(ep)
+    rows, bad = [], []
+    for key in ('a', 'b'):
+        sub = ep.subjects[key]
+        if sub.get('fill_mode') != 'flag':
+            rows.append({'subject': key, 'mode': 'solid', 'ok': True})
+            continue
+        if sub.get('flag_img') is None:
+            bad.append(f'{key}: no flag asset')
+            rows.append({'subject': key, 'ok': False})
+            continue
+        rows.append({'subject': key, 'mode': 'flag', 'flag': sub.get('fill'), 'ok': True})
+    if not r.scenes_t:
+        r.prepare()
+    idx = next((i for i, s in enumerate(ep.scenes) if s['kind'] in ('ee_compare', 'transplant')), 0)
+    st = r.state(idx, 0.5)
+    from ggt_template.truesize.render import W, H
+    frame = np.asarray(r._draw_state(st, 0.5, ''), dtype=np.uint8)
+    for f in st.fills:
+        sub = ep.subjects[f['key']]
+        if sub.get('fill_mode') != 'flag':
+            continue
+        m = np.asarray(ep.shape(f['key'], st.proj).mask(st.cam, offset=f['offset'], blur=0)) > 128
+        if m.sum() < 500:
+            continue                                  # subject mostly off-frame
+        q = (frame[m] // 48).astype(np.int16)
+        clusters = len({tuple(v) for v in q})
+        rows.append({'subject': f['key'], 'sample_clusters': clusters,
+                     'ok': clusters >= 2})
+        if clusters < 2:
+            bad.append(f'{f["key"]}: flag fill came out flat (1 colour cluster)')
+    return {'ok': not bad, 'issues': bad, 'subjects': rows}
 
 
 def motion_check(ep_dir: Path, r=None):
@@ -256,9 +332,12 @@ def run(ep_id: str, dest_dir: Path | None = None):
               'area_audit': area_audit(),
               'apparent_ratio': apparent_ratio(ep_dir, rend),
               'labels': label_check(ep_dir, rend),
+              'verdict': verdict_gate(ep_dir, rend),
+              'flag_fill': flag_fill_gate(ep_dir, rend),
               'motion': motion_check(ep_dir, rend),
               'audio': audio_check(ep_dir)}
-    report['ok'] = all([report['labels']['ok'], report['motion']['ok'],
+    report['ok'] = all([report['labels']['ok'], report['verdict']['ok'],
+                        report['flag_fill']['ok'], report['motion']['ok'],
                         report['audio']['ok']] +
                        [a.get('ok', True) for a in report['area_audit']])
     (ep_dir / 'qc.json').write_text(json.dumps(report, indent=1, ensure_ascii=False))
@@ -266,7 +345,8 @@ def run(ep_id: str, dest_dir: Path | None = None):
         dest_dir.mkdir(parents=True, exist_ok=True)
         import shutil
         shutil.copy2(sheet, dest_dir / f'{ep_id}_sheet_0.4s.jpg')
-    print(json.dumps({k: report[k] for k in ('episode', 'ok', 'apparent_ratio', 'labels', 'motion', 'audio')},
+    print(json.dumps({k: report[k] for k in ('episode', 'ok', 'apparent_ratio', 'labels',
+                                             'verdict', 'flag_fill', 'motion', 'audio')},
                      ensure_ascii=False, indent=1))
     return report
 

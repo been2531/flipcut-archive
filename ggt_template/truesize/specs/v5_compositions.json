@@ -1,0 +1,128 @@
+{
+ "note": "True Size v5 — the overlay frame. One still per episode: the pair printed at one uniform Equal Earth scale with the smaller country physically carried onto the larger one. No header, no rule, no ratio sticker, no km measure, no area table: full-bleed map, two clean labels, one caption line. Camera is km-per-pixel over a base-country anchor. ring_tol_km is a Douglas–Peucker pass in projected km (it is what removes the polar 'comb' without eating area); per-side min_ring_km2/clip only drop islet gravel and the far Aleutians.",
+ "cuts": [
+  {
+   "id": "v5_ep01",
+   "episode": "ep01_greenland_africa",
+   "base": {
+    "name": "Africa",
+    "label": "AFRICA",
+    "min_ring_km2": 5000,
+    "ring_tol_km": 8
+   },
+   "over": {
+    "name": "Greenland",
+    "label": "GREENLAND",
+    "min_ring_km2": 12000,
+    "ring_tol_km": 8
+   },
+   "cam": {
+    "k": 6.5,
+    "dx_km": 0,
+    "dy_km": 0
+   },
+   "over_anchor": {
+    "dx_km": -150,
+    "dy_km": 1150
+   },
+   "ground_tint": 0.52,
+   "caption": "14 Greenlands fit inside Africa.",
+   "caption_hi": "14",
+   "labels": {
+    "over": {
+     "auto": true,
+     "color": "ink",
+     "y_max": 1100
+    },
+    "base": {
+     "auto": true,
+     "y_min": 1150
+    }
+   }
+  },
+  {
+   "id": "v5_ep02",
+   "episode": "ep02_russia_china",
+   "base": {
+    "name": "Russia",
+    "label": "RUSSIA",
+    "min_ring_km2": 12000,
+    "ring_tol_km": 8
+   },
+   "over": {
+    "name": "China",
+    "label": "CHINA",
+    "min_ring_km2": 20000,
+    "ring_tol_km": 12
+   },
+   "cam": {
+    "k": 7.0,
+    "dx_km": -1949,
+    "dy_km": -1892
+   },
+   "over_anchor": {
+    "dx_km": -249,
+    "dy_km": 22
+   },
+   "ground_tint": 0.6,
+   "dim": 0.34,
+   "caption": "China is 56% of Russia's area.",
+   "caption_hi": "56%",
+   "labels": {
+    "over": {
+     "auto": true,
+     "color": "ink"
+    },
+    "base": {
+     "auto": true,
+     "y_max": 1000
+    }
+   },
+   "note_ep02": "re-anchored 2026-12-04: at k=6.2 the China overlay ran off both frame edges and Russia read as a strip, so the 56% claim did not land; the pair is now carried north-east onto Russia and the camera is 13% wider."
+  },
+  {
+   "id": "v5_ep03",
+   "episode": "ep03_alaska_lower48",
+   "base": {
+    "name": "Lower 48",
+    "label": "LOWER 48",
+    "min_ring_km2": 3000,
+    "ring_tol_km": 8
+   },
+   "over": {
+    "name": "Alaska",
+    "label": "ALASKA",
+    "min_ring_km2": 20000,
+    "ring_tol_km": 12,
+    "clip": [
+     -168.0,
+     50.0,
+     -129.0,
+     72.0
+    ]
+   },
+   "cam": {
+    "k": 4.5,
+    "dx_km": 0,
+    "dy_km": -650
+   },
+   "over_anchor": {
+    "dx_km": -400,
+    "dy_km": 250
+   },
+   "ground_tint": 0.6,
+   "caption": "Alaska covers nearly 20% of the Lower 48.",
+   "caption_hi": "20%",
+   "labels": {
+    "over": {
+     "auto": true,
+     "color": "ink"
+    },
+    "base": {
+     "dx_km": 260,
+     "dy_km": -417
+    }
+   }
+  }
+ ]
+}

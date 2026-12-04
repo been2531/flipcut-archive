@@ -1,0 +1,125 @@
+{
+ "note": "True Size v4 hero frames (BrandMap grammar). One cut per episode: the payoff frame — both countries in Equal Earth, amber vs cyan, one giant ratio number on the map, one caption line. Layout (header, scale measure, caption, source) is fixed; only the camera and the number's clean ground change.",
+ "cuts": [
+  {
+   "id": "v4_ep01",
+   "episode": "ep01_greenland_africa",
+   "kicker": "TRUE SIZE",
+   "title": "GREENLAND vs AFRICA",
+   "a": {
+    "name": "Greenland",
+    "label": "GREENLAND"
+   },
+   "b": {
+    "name": "Africa",
+    "label": "AFRICA"
+   },
+   "cam": {
+    "h": 0.745,
+    "dx_km": 0
+   },
+   "num_at": [
+    -29.0,
+    18.0
+   ],
+   "labels": {
+    "a": {
+     "lon": -44.0,
+     "lat": 66.0,
+     "dx_km": -420,
+     "dy_km": -120,
+     "leader": true
+    },
+    "b": {
+     "lon": 15.0,
+     "lat": 0.0,
+     "dy_km": -260
+    }
+   },
+   "equator": true,
+   "caption_order": [
+    "a",
+    "b"
+   ],
+   "source": "Areas: CIA World Factbook 2025 (Greenland) · UN Statistics Division (Africa)"
+  },
+  {
+   "id": "v4_ep02",
+   "episode": "ep02_russia_china",
+   "kicker": "TRUE SIZE",
+   "title": "RUSSIA vs CHINA",
+   "a": {
+    "name": "China",
+    "label": "CHINA"
+   },
+   "b": {
+    "name": "Russia",
+    "label": "RUSSIA"
+   },
+   "cam": {
+    "h": 0.64,
+    "dx_km": 1556
+   },
+   "num_at": [
+    112.0,
+    63.0
+   ],
+   "labels": {
+    "a": {
+     "lon": 104.0,
+     "lat": 34.0
+    },
+    "b": {
+     "lon": 143.0,
+     "lat": 60.0
+    }
+   },
+   "equator": false,
+   "caption_order": [
+    "b",
+    "a"
+   ],
+   "source": "Areas: CIA World Factbook 2025 (Russia, China)"
+  },
+  {
+   "id": "v4_ep03",
+   "episode": "ep03_alaska_lower48",
+   "kicker": "TRUE SIZE",
+   "title": "ALASKA vs LOWER 48",
+   "a": {
+    "name": "Alaska",
+    "label": "ALASKA"
+   },
+   "b": {
+    "name": "Lower 48",
+    "label": "LOWER 48"
+   },
+   "cam": {
+    "h": 0.55,
+    "dx_km": 0
+   },
+   "num_at": [
+    -143.0,
+    33.0
+   ],
+   "labels": {
+    "a": {
+     "lon": -151.0,
+     "lat": 64.0,
+     "dy_km": -60
+    },
+    "b": {
+     "lon": -96.0,
+     "lat": 38.0,
+     "dy_km": 0
+    }
+   },
+   "equator": false,
+   "caption_order": [
+    "a",
+    "b"
+   ],
+   "source": "Areas: US Census Bureau 2010 (land area)"
+  }
+ ]
+}
