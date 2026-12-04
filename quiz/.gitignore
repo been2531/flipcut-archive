@@ -1,0 +1,7 @@
+# build output: video lives in GitHub Releases (see VIDEOS_MANIFEST.json)
+build/
+
+# generated caches
+assets/bg/*.png
+assets/audio/*.wav
+__pycache__/

@@ -1,0 +1,16 @@
+{
+  "kind": "flags",
+  "id": "IT",
+  "file": "flags/IT.png",
+  "commons_title": "File:Flag of Italy.svg",
+  "commons_page": "https://commons.wikimedia.org/wiki/File:Flag_of_Italy.svg",
+  "licence": "Public domain",
+  "usage": "Public domain",
+  "artist": "See below.",
+  "source_size": [
+    1500,
+    1000
+  ],
+  "sha256": "f0028361d367633524f4af4b5c9a02f79bfd687ec62f02c4e41b1b5513799a90",
+  "fetched": "2026-12-04"
+}

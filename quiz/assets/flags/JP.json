@@ -1,0 +1,16 @@
+{
+  "kind": "flags",
+  "id": "JP",
+  "file": "flags/JP.png",
+  "commons_title": "File:Flag of Japan.svg",
+  "commons_page": "https://commons.wikimedia.org/wiki/File:Flag_of_Japan.svg",
+  "licence": "Public domain",
+  "usage": "Public domain",
+  "artist": "Various",
+  "source_size": [
+    900,
+    600
+  ],
+  "sha256": "b7d6a7c9ad9a370cee2971a5207a59256a748972a0bf6672abf80ba56fc2f460",
+  "fetched": "2026-12-04"
+}

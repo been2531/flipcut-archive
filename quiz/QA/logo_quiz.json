@@ -1,0 +1,40 @@
+{
+  "id": "logo_quiz",
+  "title": "LOGO QUIZ",
+  "kind": "logo",
+  "questions": 6,
+  "plan": {
+    "n": 6,
+    "q_len": 4.05,
+    "intro": [
+      0.0,
+      2.0
+    ],
+    "outro": [
+      26.299999999999997,
+      28.9
+    ],
+    "total": 28.9
+  },
+  "timing": {
+    "intro": 2.0,
+    "count": 3.0,
+    "reveal": 1.05,
+    "gap": 0.0,
+    "outro": 2.6
+  },
+  "fps": 30,
+  "audio_report": {
+    "duration": 28.9,
+    "sr": 48000,
+    "channels": 2,
+    "lufs": -14.5,
+    "true_peak_db": -1.5
+  },
+  "render_seconds": 200.4,
+  "qc": {
+    "ok": true,
+    "findings": [],
+    "frames": 145
+  }
+}

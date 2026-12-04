@@ -1,0 +1,16 @@
+{
+  "kind": "flags",
+  "id": "BT",
+  "file": "flags/BT.png",
+  "commons_title": "File:Flag of Bhutan.svg",
+  "commons_page": "https://commons.wikimedia.org/wiki/File:Flag_of_Bhutan.svg",
+  "licence": "Public domain",
+  "usage": "Public domain",
+  "artist": "See <i><b>File history</b></i> below for details.",
+  "source_size": [
+    900,
+    600
+  ],
+  "sha256": "cf53533b1d655affd0973d20f2c668941c82c7d8104ad76c228e32827fc902da",
+  "fetched": "2026-12-04"
+}

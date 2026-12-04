@@ -1,0 +1,16 @@
+{
+  "kind": "flags",
+  "id": "NO",
+  "file": "flags/NO.png",
+  "commons_title": "File:Flag of Norway.svg",
+  "commons_page": "https://commons.wikimedia.org/wiki/File:Flag_of_Norway.svg",
+  "licence": "Public domain",
+  "usage": "Public domain",
+  "artist": "<div style=\"display:inline-block;padding:0 3px;background-color:#CCF;color:var(--color-base-fixed, #202122);\">Original:</div> <div style=\"display:inline-block;padding:3px 0;\">Fredrik Meltzer</div> <di",
+  "source_size": [
+    512,
+    372
+  ],
+  "sha256": "24cf3cf5bb6ce6cf40e4361a663ea58cf80f2a7e1c041c512f8b4c51996c5fb9",
+  "fetched": "2026-12-04"
+}
