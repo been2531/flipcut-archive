@@ -407,8 +407,13 @@ def _outline(fr, view, rings, col, u, al):
 # --------------------------------------------------------------------------- #
 # draw: logo deck
 # --------------------------------------------------------------------------- #
-def _boxes(regions, view, t, lead, logo_w, safe=(24, 210, W - 24, 1330)):
+def _boxes(regions, view, t, lead, logo_w, safe=(24, 210, W - 24, 1316)):
     """Screen box of every logo that is on screen at `t`, in placement order.
+
+    Safe bottom is 1316, not 1330: the caption band sits at CAP_Y=1400 and a
+    TWO-LINE closing line reaches up to y≈1321, so a deck logo clamped to 1330
+    touched it (measured on the US east outro: Coca-Cola 1177–1330 vs caption
+    top 1321).
 
     A logo whose hometown is outside the frame is not drawn at all — a deck cut
     by the frame edge reads as a mistake.
@@ -466,7 +471,7 @@ def _sprite(r, w):
 _SPRITES = {}
 LOGO_MAX_H = 0.74          # tallest mark = 74 % of the deck width (Honda/H) 
 
-def resolve(boxes, top=210, bottom=1330, gap=44, iters=240, safe_x=(24, W - 24)):
+def resolve(boxes, top=210, bottom=1316, gap=44, iters=240, safe_x=(24, W - 24)):
     """Lay the deck out without overlaps, keeping each logo over its own longitude.
 
     Separation is VERTICAL only: a logo's x is its hometown (clamped into the safe
