@@ -195,8 +195,8 @@ Three fixes came out of this cut:
   (the 16.4 s cell already showed the next combo). The combo sheet selects frames
   by number, `n = round(t·fps)`, so a label cannot drift from its frame.
 
-Delivered (`downloads/truesize_v5_combo1.mp4`, 25.00 s / 750 frames / −14.5 LUFS /
-−2.4 dBTP / speech 56 %).
+Delivered (`downloads/truesize_v5_combo1.mp4`, 25.00 s / 750 frames / −14.5 LUFS on
+the master, −2.6 dBTP / speech 57 %).
 
 Audio is the archive line end to end: `modules.narrate` (Supertonic M1) for the
 three spoken lines, its synthetic SFX bank on the beat table (`whoosh` on the
