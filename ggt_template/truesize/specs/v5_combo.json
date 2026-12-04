@@ -148,7 +148,7 @@
    },
    "lines": [
     "Alaska looks half the country.",
-    "It is twenty percent of the Lower 48.",
+    "It is nearly twenty percent of the Lower 48.",
     "One scale. The map was lying."
    ],
    "beats": [
@@ -160,7 +160,7 @@
     },
     {
      "kind": "land",
-     "caption": "Alaska is 20% of the Lower 48.",
+     "caption": "Alaska is nearly 20% of the Lower 48.",
      "hi": "20%",
      "min_dur": 3.45,
      "text_at": 0.1

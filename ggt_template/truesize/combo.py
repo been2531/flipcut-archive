@@ -206,6 +206,14 @@ def build_audio(r: ComboRenderer, out_dir: Path):
     adir.mkdir(parents=True, exist_ok=True)
     lines = [ln['text'] for ln in r.lines_with_starts()]
     starts, events = audio_plan(r)
+    # `narrate.synthesize_lines` caches by index (`sent_00.wav`, …) and will
+    # happily speak yesterday's sentence when a line is re-written. Keep the
+    # text next to the audio and drop the cache when it no longer matches.
+    stamp = adir / 'lines.json'
+    if not stamp.is_file() or json.loads(stamp.read_text(encoding='utf-8')) != lines:
+        for f in adir.glob('sent_*.wav'):
+            f.unlink()
+        stamp.write_text(json.dumps(lines, ensure_ascii=False, indent=1), encoding='utf-8')
     total = r.total()
     info = narrate.synthesize_lines(lines, adir, starts=starts, total=total, audio_first=False)
     print(f'  tts {info["speech_s"]:.2f}s of speech in {total:.2f}s '
