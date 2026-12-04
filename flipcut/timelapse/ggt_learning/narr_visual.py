@@ -343,10 +343,19 @@ def _find_compare(words: list[dict], numbers: list[Number],
         near = next((n for n in numbers if n.word_index > i), None) or \
             next((n for n in reversed(numbers) if n.word_index < i), None)
         if near is None:
+            # "a third" with no figure to divide: there is nothing to compare, and the old
+            # 1× -> 0.333333× panel was a debug value on screen (and it sat on the beat's own
+            # device label). The clause gets one figure instead, which is what the sentence
+            # says: the fraction itself.
+            inv = round(1.0 / factor) if factor > 0 else 0
+            if factor < 1.0 and inv in (2, 3, 4) and abs(1.0 / inv - factor) < 1e-6:
+                fac_txt = f"1/{inv}"
+            else:
+                fac_txt = f"{factor:.2f}".rstrip("0").rstrip(".")
             out.append({"kind": "factor", "base": 1.0, "new": factor,
-                        "base_text": "1×", "new_text": f"{factor:g}×",
+                        "base_text": "", "new_text": fac_txt,
                         "family": "count", "unit": "", "t0": float(words[i].get("t0", 0.0)),
-                        "consumes": []})
+                        "consumes": [], "figure_only": True})
             continue
         base = near.value / factor if factor > 0 else near.value
         base_text = _fmt(base, near.unit, near.family)
@@ -534,7 +543,10 @@ def plan(spec: dict, scene: dict, timing: dict, tokens: dict | None = None) -> d
                     drawn_assets.add(a)
         staged_ship = any(op.get("op") in ("route", "ship") for op in ops)
         washed = {str(op.get("country") or "").lower() for op in ops if op.get("op") == "wash"}
-        subject = _beat_subject(scene_by_id.get(bid) or {})
+        # A beat may name the point its narration visuals sit on (``narr_anchor``): the
+        # narration's own subject can sit where the beat already draws a device (panama p04:
+        # the Gatun Lake magnifier chip) and the figure then lands on top of it.
+        subject = b.get("narr_anchor") or _beat_subject(scene_by_id.get(bid) or {})
         out_ops: list[dict] = []
         retime: list[dict] = []
         acts = {a["kind"]: a for a in seg.actions}
@@ -544,6 +556,22 @@ def plan(spec: dict, scene: dict, timing: dict, tokens: dict | None = None) -> d
         # 1) comparisons first: the pair carries both values, so those values are not
         #    also drawn as free-standing figures (the screen would show each number twice).
         for cmp_ in seg.compares:
+            if cmp_.get("figure_only"):
+                # A factor with nothing to divide ("a third"): no base figure is invented, so the
+                # pair carries the factor itself (1x -> 1/3x) and the clause still has a read.
+                # The old 0.333333x was a debug value, and it sat on the beat's own device label
+                # (panama p04, the Gatun Lake chip) - the beat's ``narr_anchor`` moves it clear.
+                inv = round(1.0 / float(cmp_["new"])) if float(cmp_["new"]) > 0 else 0
+                if 0 < float(cmp_["new"]) < 1.0 and inv in (2, 3, 4):
+                    cmp_["new_text"] = f"1/{inv}×"
+                out_ops.append({"op": "compare", "t0": round(cmp_["t0"], 3),
+                                "base": 1.0, "new": round(float(cmp_["new"]), 3),
+                                "base_text": "1×", "new_text": cmp_["new_text"],
+                                "base_sub": "", "new_sub": "", "unit": "", "family": "count",
+                                "ramp_s": round(max(0.4, 0.55 * max(0.1, t1 - cmp_["t0"])), 3),
+                                "at": subject,
+                                "why": "spoken fraction; pair with an implied base 1x"})
+                continue
             out_ops.append({"op": "compare", "t0": round(cmp_["t0"], 3),
                             "base": round(float(cmp_["base"]), 3), "new": round(float(cmp_["new"]), 3),
                             "base_text": cmp_["base_text"], "new_text": cmp_["new_text"],

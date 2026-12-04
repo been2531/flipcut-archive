@@ -74,6 +74,10 @@ beats:
       - {op: label, at: UAE_LBL, text: "UAE"}
       - {op: chokepoint_ring, at: MUSANDAM, pulse: true}
       - {op: dot, at: MUSANDAM, label: {text: "MUSANDAM", dx: 10, dy: 50}}
+      # The sentence names Musandam; the flag sticker the narration selector picked for it was
+      # already spent on the hook, so this beat had no mark of its own at the coverage gate's
+      # 540 px measure. The peninsula takes the grammar's pin.
+      - {op: pin, at: MUSANDAM, h: 76}
       - {op: measure, line: strait, draw: [0.0, 1.2], label: "50 KM", at_frac: 0.45}
 
   - id: h02b_lanes
@@ -169,7 +173,7 @@ beats:
       # element at 540 px, and the sentence is exactly "they threatened to close this point". The
       # strait takes the grammar's red teardrop pin, which is the mark the reference uses for
       # "the place this is about".
-      - {op: pin, at: HORMUZ, h: 76}
+      - {op: pin, at: HORMUZ, h: 76, until: 4.6}
       # G-NUM-NOOVERLAP at t=52.2: the block sat on the IRAN label 1.2 deg north of the strait;
       # it now hangs below the strait, clear of both the label and the top type.
       - {op: number, at: HORMUZ, text: "1984-88", sub: "Tanker War", type: date, white: false, dy: 190, at_frac: 0.40}
@@ -184,4 +188,5 @@ beats:
       - {at_frac: [0.0, 0.30], bbox: [54.0, 24.4, 59.0, 28.2], pad: 0.15, min_span: 9}
       - {at_frac: [0.40, 0.70], bbox: [52.5, 23.5, 60.5, 29.8], pad: 0.08, min_span: 14}
     ops:
+      - {op: pin, at: HORMUZ, h: 76}
       - {op: ring, at: HORMUZ, pulse: true, label: {text: "STRAIT OF HORMUZ", until: 2.5, dy: 70}}
