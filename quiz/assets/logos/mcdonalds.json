@@ -1,0 +1,16 @@
+{
+  "kind": "logos",
+  "id": "mcdonalds",
+  "file": "logos/mcdonalds.png",
+  "commons_title": "File:McDonald's Golden Arches.svg",
+  "commons_page": "https://commons.wikimedia.org/wiki/File:McDonald%27s_Golden_Arches.svg",
+  "licence": "Public domain",
+  "usage": "Public domain",
+  "artist": "<a href=\"https://en.wikipedia.org/wiki/McDonald%27s\" class=\"extiw\" title=\"w:McDonald's\">McDonald's</a>",
+  "source_size": [
+    273,
+    239
+  ],
+  "sha256": "b15509a6de779a2bd057964ef2eb53c89c1f69f5a2677173d649389499bdfee8",
+  "fetched": "2026-12-04"
+}

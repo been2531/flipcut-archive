@@ -1,0 +1,16 @@
+{
+  "kind": "flags",
+  "id": "KR",
+  "file": "flags/KR.png",
+  "commons_title": "File:Flag of South Korea.svg",
+  "commons_page": "https://commons.wikimedia.org/wiki/File:Flag_of_South_Korea.svg",
+  "licence": "Public domain",
+  "usage": "Public domain",
+  "artist": "<div style=\"display:inline-block;padding:0 3px;background-color:#CCF;color:var(--color-base-fixed, #202122);\">Original:</div> <div style=\"display:inline-block;padding:3px 0;\">Government of the Republi",
+  "source_size": [
+    900,
+    600
+  ],
+  "sha256": "6779bf6e331736b3a6be91ed4fa0a638f930345899e1c260df79f9fc42ea76ab",
+  "fetched": "2026-12-04"
+}

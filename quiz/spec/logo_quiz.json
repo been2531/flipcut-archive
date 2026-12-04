@@ -1,0 +1,76 @@
+{
+  "id": "logo_quiz",
+  "title": "LOGO QUIZ",
+  "kind": "logo",
+  "hook": "Six logos. Three seconds each.",
+  "voice": {
+    "intro": "Six logos. Three seconds each.",
+    "outro": "How many did you get? Comment your score."
+  },
+  "questions": [
+    {
+      "asset": "assets/logos/apple.png",
+      "answer": "APPLE",
+      "detail": "United States · Technology",
+      "tier": "EASY",
+      "reveal": {
+        "mode": "silhouette"
+      }
+    },
+    {
+      "asset": "assets/logos/nike.png",
+      "answer": "NIKE",
+      "detail": "United States · Sportswear",
+      "tier": "EASY",
+      "reveal": {
+        "mode": "silhouette"
+      }
+    },
+    {
+      "asset": "assets/logos/mcdonalds.png",
+      "answer": "MCDONALD'S",
+      "detail": "United States · Fast food",
+      "tier": "MEDIUM",
+      "reveal": {
+        "mode": "mask",
+        "side": "right",
+        "frac": 0.55
+      }
+    },
+    {
+      "asset": "assets/logos/toyota.png",
+      "answer": "TOYOTA",
+      "detail": "Japan · Automotive",
+      "tier": "MEDIUM",
+      "reveal": {
+        "mode": "mask",
+        "side": "right",
+        "frac": 0.58
+      }
+    },
+    {
+      "asset": "assets/logos/adidas.png",
+      "answer": "ADIDAS",
+      "detail": "Germany · Sportswear",
+      "tier": "HARD",
+      "reveal": {
+        "mode": "mask",
+        "side": "left",
+        "frac": 0.6
+      }
+    },
+    {
+      "asset": "assets/logos/cocacola.png",
+      "answer": "COCA-COLA",
+      "detail": "United States · Beverages",
+      "tier": "BRUTAL",
+      "reveal": {
+        "mode": "window",
+        "frac": 0.26
+      }
+    }
+  ],
+  "timing": {
+    "intro": 2.0
+  }
+}

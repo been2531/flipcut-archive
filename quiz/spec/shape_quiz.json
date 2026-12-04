@@ -1,0 +1,57 @@
+{
+  "id": "shape_quiz",
+  "title": "SHAPE QUIZ",
+  "kind": "shape",
+  "hook": "Six countries. Three seconds each.",
+  "voice": {
+    "intro": "Six countries. Three seconds each.",
+    "outro": "How many did you get? Comment your score."
+  },
+  "questions": [
+    {
+      "asset": "assets/shapes/ITA.png",
+      "answer": "ITALY",
+      "detail": "Europe",
+      "tier": "EASY",
+      "chip": "assets/flags/IT.png"
+    },
+    {
+      "asset": "assets/shapes/JPN.png",
+      "answer": "JAPAN",
+      "detail": "Asia",
+      "tier": "EASY",
+      "chip": "assets/flags/JP.png"
+    },
+    {
+      "asset": "assets/shapes/NOR.png",
+      "answer": "NORWAY",
+      "detail": "Europe",
+      "tier": "MEDIUM",
+      "chip": "assets/flags/NO.png"
+    },
+    {
+      "asset": "assets/shapes/CHL.png",
+      "answer": "CHILE",
+      "detail": "South America",
+      "tier": "MEDIUM",
+      "chip": "assets/flags/CL.png"
+    },
+    {
+      "asset": "assets/shapes/LKA.png",
+      "answer": "SRI LANKA",
+      "detail": "Asia",
+      "tier": "HARD",
+      "chip": "assets/flags/LK.png"
+    },
+    {
+      "asset": "assets/shapes/NZL.png",
+      "answer": "NEW ZEALAND",
+      "detail": "Oceania",
+      "tier": "BRUTAL",
+      "chip": "assets/flags/NZ.png"
+    }
+  ],
+  "timing": {
+    "intro": 2.0
+  }
+}

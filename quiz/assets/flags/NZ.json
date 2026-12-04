@@ -1,0 +1,16 @@
+{
+  "kind": "flags",
+  "id": "NZ",
+  "file": "flags/NZ.png",
+  "commons_title": "File:Flag of New Zealand.svg",
+  "commons_page": "https://commons.wikimedia.org/wiki/File:Flag_of_New_Zealand.svg",
+  "licence": "Public domain",
+  "usage": "Public domain",
+  "artist": "<div style=\"display:inline-block;padding:0 3px;background-color:#CCF;color:var(--color-base-fixed, #202122);\">Original:</div> <div style=\"display:inline-block;padding:3px 0;\"><a href=\"https://en.wikip",
+  "source_size": [
+    1200,
+    600
+  ],
+  "sha256": "6166b313d29537570d76c985947f77d137c12e9588a6938583063c396862299e",
+  "fetched": "2026-12-04"
+}

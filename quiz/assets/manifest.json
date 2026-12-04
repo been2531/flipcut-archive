@@ -1,0 +1,337 @@
+{
+  "assets": [
+    {
+      "kind": "flags",
+      "id": "BR",
+      "file": "flags/BR.png",
+      "commons_title": "File:Flag of Brazil.svg",
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Flag_of_Brazil.svg",
+      "licence": "Public domain",
+      "usage": "Public domain",
+      "artist": "Raimundo Teixeira Mendes",
+      "source_size": [
+        1000,
+        700
+      ],
+      "sha256": "2edd24a6d4ff0bda00ab0bd63dd47c283d257dae73b100d58c54ad3f43bc6e5c",
+      "fetched": "2026-12-04"
+    },
+    {
+      "kind": "flags",
+      "id": "BT",
+      "file": "flags/BT.png",
+      "commons_title": "File:Flag of Bhutan.svg",
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Flag_of_Bhutan.svg",
+      "licence": "Public domain",
+      "usage": "Public domain",
+      "artist": "See <i><b>File history</b></i> below for details.",
+      "source_size": [
+        900,
+        600
+      ],
+      "sha256": "cf53533b1d655affd0973d20f2c668941c82c7d8104ad76c228e32827fc902da",
+      "fetched": "2026-12-04"
+    },
+    {
+      "kind": "flags",
+      "id": "CA",
+      "file": "flags/CA.png",
+      "commons_title": "File:Flag of Canada (Pantone).svg",
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Flag_of_Canada_(Pantone).svg",
+      "licence": "Public domain",
+      "usage": "Public domain",
+      "artist": "<p><b>Original:</b> <a href=\"https://en.wikipedia.org/wiki/George_Stanley\" class=\"extiw\" title=\"w:George Stanley\">George F. G. Stanley</a>\n</p>\n<b>Modified by:</b> The original uploader was <a href=\"/",
+      "source_size": [
+        1200,
+        600
+      ],
+      "sha256": "b9a146b28787d3742f877cd4b0d0ec877e186e10ad997b904d9cae10865f4c2e",
+      "fetched": "2026-12-04"
+    },
+    {
+      "kind": "flags",
+      "id": "CL",
+      "file": "flags/CL.png",
+      "commons_title": "File:Flag of Chile.svg",
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Flag_of_Chile.svg",
+      "licence": "Public domain",
+      "usage": "Public domain",
+      "artist": "See <i><b>file history</b></i> below for details.",
+      "source_size": [
+        900,
+        600
+      ],
+      "sha256": "77a80fb47051500f6a61a3dbe17b0a1e7936790911cf8bde41d6cdcb8908157f",
+      "fetched": "2026-12-04"
+    },
+    {
+      "kind": "flags",
+      "id": "IT",
+      "file": "flags/IT.png",
+      "commons_title": "File:Flag of Italy.svg",
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Flag_of_Italy.svg",
+      "licence": "Public domain",
+      "usage": "Public domain",
+      "artist": "See below.",
+      "source_size": [
+        1500,
+        1000
+      ],
+      "sha256": "f0028361d367633524f4af4b5c9a02f79bfd687ec62f02c4e41b1b5513799a90",
+      "fetched": "2026-12-04"
+    },
+    {
+      "kind": "flags",
+      "id": "JP",
+      "file": "flags/JP.png",
+      "commons_title": "File:Flag of Japan.svg",
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Flag_of_Japan.svg",
+      "licence": "Public domain",
+      "usage": "Public domain",
+      "artist": "Various",
+      "source_size": [
+        900,
+        600
+      ],
+      "sha256": "b7d6a7c9ad9a370cee2971a5207a59256a748972a0bf6672abf80ba56fc2f460",
+      "fetched": "2026-12-04"
+    },
+    {
+      "kind": "flags",
+      "id": "KR",
+      "file": "flags/KR.png",
+      "commons_title": "File:Flag of South Korea.svg",
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Flag_of_South_Korea.svg",
+      "licence": "Public domain",
+      "usage": "Public domain",
+      "artist": "<div style=\"display:inline-block;padding:0 3px;background-color:#CCF;color:var(--color-base-fixed, #202122);\">Original:</div> <div style=\"display:inline-block;padding:3px 0;\">Government of the Republi",
+      "source_size": [
+        900,
+        600
+      ],
+      "sha256": "6779bf6e331736b3a6be91ed4fa0a638f930345899e1c260df79f9fc42ea76ab",
+      "fetched": "2026-12-04"
+    },
+    {
+      "kind": "flags",
+      "id": "LK",
+      "file": "flags/LK.png",
+      "commons_title": "File:Flag of Sri Lanka.svg",
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Flag_of_Sri_Lanka.svg",
+      "licence": "Public domain",
+      "usage": "Public domain",
+      "artist": "<ul><li><b>Original: </b> <a href=\"https://en.wikipedia.org/wiki/Sri_Lanka\" class=\"extiw\" title=\"w:Sri Lanka\">Sri Lanka</a></li>\n<li><b>Vectorization: </b> Zscout370, <a href=\"//commons.wikimedia.org/",
+      "source_size": [
+        1200,
+        600
+      ],
+      "sha256": "accb1aefb9ea43e984b7080095fb49c025b5b9879155ef89881f19003a7a1752",
+      "fetched": "2026-12-04"
+    },
+    {
+      "kind": "flags",
+      "id": "NO",
+      "file": "flags/NO.png",
+      "commons_title": "File:Flag of Norway.svg",
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Flag_of_Norway.svg",
+      "licence": "Public domain",
+      "usage": "Public domain",
+      "artist": "<div style=\"display:inline-block;padding:0 3px;background-color:#CCF;color:var(--color-base-fixed, #202122);\">Original:</div> <div style=\"display:inline-block;padding:3px 0;\">Fredrik Meltzer</div> <di",
+      "source_size": [
+        512,
+        372
+      ],
+      "sha256": "24cf3cf5bb6ce6cf40e4361a663ea58cf80f2a7e1c041c512f8b4c51996c5fb9",
+      "fetched": "2026-12-04"
+    },
+    {
+      "kind": "flags",
+      "id": "NP",
+      "file": "flags/NP.png",
+      "commons_title": "File:Flag of Nepal.svg",
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Flag_of_Nepal.svg",
+      "licence": "Public domain",
+      "usage": "Public domain",
+      "artist": "Drawn by <a href=\"//commons.wikimedia.org/wiki/User:Pumbaa80\" title=\"User:Pumbaa80\">Pumbaa80</a>, <a href=\"//commons.wikimedia.org/wiki/User:Achim1999\" title=\"User:Achim1999\">Achim1999</a>",
+      "source_size": [
+        726,
+        885
+      ],
+      "sha256": "3536ea15148b41297786e7b553ed42765135223723405e264a06850c7de05603",
+      "fetched": "2026-12-04"
+    },
+    {
+      "kind": "flags",
+      "id": "NZ",
+      "file": "flags/NZ.png",
+      "commons_title": "File:Flag of New Zealand.svg",
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Flag_of_New_Zealand.svg",
+      "licence": "Public domain",
+      "usage": "Public domain",
+      "artist": "<div style=\"display:inline-block;padding:0 3px;background-color:#CCF;color:var(--color-base-fixed, #202122);\">Original:</div> <div style=\"display:inline-block;padding:3px 0;\"><a href=\"https://en.wikip",
+      "source_size": [
+        1200,
+        600
+      ],
+      "sha256": "6166b313d29537570d76c985947f77d137c12e9588a6938583063c396862299e",
+      "fetched": "2026-12-04"
+    },
+    {
+      "kind": "logos",
+      "id": "adidas",
+      "file": "logos/adidas.png",
+      "commons_title": "File:Adidas Logo.svg",
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Adidas_Logo.svg",
+      "licence": "Public domain",
+      "usage": "Public domain",
+      "artist": "<a href=\"https://en.wikipedia.org/wiki/Adidas\" class=\"extiw\" title=\"w:Adidas\">Adidas</a>",
+      "source_size": [
+        725,
+        500
+      ],
+      "sha256": "3195fcfd90c559c8519b2c74b55bec2665303c909a52d2cc061e390ea5050d57",
+      "fetched": "2026-12-04"
+    },
+    {
+      "kind": "logos",
+      "id": "apple",
+      "file": "logos/apple.png",
+      "commons_title": "File:Apple logo black.svg",
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Apple_logo_black.svg",
+      "licence": "Public domain",
+      "usage": "Public domain",
+      "artist": "<b>Original: </b> <a rel=\"nofollow\" class=\"external text\" href=\"https://robjanoff.com/\">Rob Janoff</a>",
+      "source_size": [
+        814,
+        1000
+      ],
+      "sha256": "21e3bed8ce18fb10858b9fdbfff1ec3bbc9edc6b1038cfa03ad22498ccb6aad4",
+      "fetched": "2026-12-04"
+    },
+    {
+      "kind": "logos",
+      "id": "cocacola",
+      "file": "logos/cocacola.png",
+      "commons_title": "File:Coca-Cola logo.svg",
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Coca-Cola_logo.svg",
+      "licence": "Public domain",
+      "usage": "Public domain",
+      "artist": "The Coca-Cola Company",
+      "source_size": [
+        512,
+        161
+      ],
+      "sha256": "951c351752686b20ba6e0ec489d7e6705a8712e916789ae7103e5382913f0172",
+      "fetched": "2026-12-04"
+    },
+    {
+      "kind": "logos",
+      "id": "mcdonalds",
+      "file": "logos/mcdonalds.png",
+      "commons_title": "File:McDonald's Golden Arches.svg",
+      "commons_page": "https://commons.wikimedia.org/wiki/File:McDonald%27s_Golden_Arches.svg",
+      "licence": "Public domain",
+      "usage": "Public domain",
+      "artist": "<a href=\"https://en.wikipedia.org/wiki/McDonald%27s\" class=\"extiw\" title=\"w:McDonald's\">McDonald's</a>",
+      "source_size": [
+        273,
+        239
+      ],
+      "sha256": "b15509a6de779a2bd057964ef2eb53c89c1f69f5a2677173d649389499bdfee8",
+      "fetched": "2026-12-04"
+    },
+    {
+      "kind": "logos",
+      "id": "nike",
+      "file": "logos/nike.png",
+      "commons_title": "File:Logo NIKE.svg",
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Logo_NIKE.svg",
+      "licence": "Public domain",
+      "usage": "Public domain",
+      "artist": "<a href=\"https://en.wikipedia.org/wiki/en:Carolyn_Davidson_(graphic_designer)\" class=\"extiw\" title=\"w:en:Carolyn Davidson (graphic designer)\"><span title=\"American artist\">Carolyn Davidson</span></a>,",
+      "source_size": [
+        1000,
+        356
+      ],
+      "sha256": "2130cb2f6e8751d5f92fdda8fa3dc2866d73dbfe5202226c78b9d329bca047b0",
+      "fetched": "2026-12-04"
+    },
+    {
+      "kind": "logos",
+      "id": "toyota",
+      "file": "logos/toyota.png",
+      "commons_title": "File:Toyota Logo.svg",
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Toyota_Logo.svg",
+      "licence": "Public domain",
+      "usage": "Public domain",
+      "artist": "<a href=\"//commons.wikimedia.org/wiki/Toyota\" title=\"Toyota\">Toyota Motor Corporation</a>",
+      "source_size": [
+        950,
+        686
+      ],
+      "sha256": "3eea1c42fdcd2949359fa93c9f2f7fba72e1a5d73256d7303fa793ac44029c1a",
+      "fetched": "2026-12-04"
+    },
+    {
+      "kind": "shapes",
+      "id": "CHL",
+      "file": "shapes/CHL.png",
+      "name": "Chile",
+      "source": "Natural Earth 1:50m admin-0 countries (public domain)",
+      "source_url": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/",
+      "licence": "Public domain",
+      "sha256": "8b581573609dc8ba7518afdab6d79f5bed4a2f7b319fb44ddd828ee140b1d6c4"
+    },
+    {
+      "kind": "shapes",
+      "id": "ITA",
+      "file": "shapes/ITA.png",
+      "name": "Italy",
+      "source": "Natural Earth 1:50m admin-0 countries (public domain)",
+      "source_url": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/",
+      "licence": "Public domain",
+      "sha256": "cb1c51ae3403643accb5d5648a6d4f7897156e561088c35e0114ad02e8298045"
+    },
+    {
+      "kind": "shapes",
+      "id": "JPN",
+      "file": "shapes/JPN.png",
+      "name": "Japan",
+      "source": "Natural Earth 1:50m admin-0 countries (public domain)",
+      "source_url": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/",
+      "licence": "Public domain",
+      "sha256": "c3e6abbef7bd888ecc98232a4a1febd634924f731fca8631c163e43caf1b7e38"
+    },
+    {
+      "kind": "shapes",
+      "id": "LKA",
+      "file": "shapes/LKA.png",
+      "name": "Sri Lanka",
+      "source": "Natural Earth 1:50m admin-0 countries (public domain)",
+      "source_url": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/",
+      "licence": "Public domain",
+      "sha256": "3b5e3c1ace3f3ddb37a4c42aede486dbc4999d77e839cd6b1ce32cb5c8f5bc48"
+    },
+    {
+      "kind": "shapes",
+      "id": "NOR",
+      "file": "shapes/NOR.png",
+      "name": "Norway",
+      "source": "Natural Earth 1:50m admin-0 countries (public domain)",
+      "source_url": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/",
+      "licence": "Public domain",
+      "sha256": "c3d18e2f83323cf3f35277abc5f30c0377fd38d1ad1f317c26cff29324e0c01b"
+    },
+    {
+      "kind": "shapes",
+      "id": "NZL",
+      "file": "shapes/NZL.png",
+      "name": "New Zealand",
+      "source": "Natural Earth 1:50m admin-0 countries (public domain)",
+      "source_url": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/",
+      "licence": "Public domain",
+      "sha256": "2b73b4edcf567b24edd41a0bccf05da21036c1c701151cc824fa7b29232e2896"
+    }
+  ],
+  "source": "Wikimedia Commons (public-domain flags and simple brand marks)"
+}

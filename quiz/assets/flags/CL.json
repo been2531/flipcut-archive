@@ -1,0 +1,16 @@
+{
+  "kind": "flags",
+  "id": "CL",
+  "file": "flags/CL.png",
+  "commons_title": "File:Flag of Chile.svg",
+  "commons_page": "https://commons.wikimedia.org/wiki/File:Flag_of_Chile.svg",
+  "licence": "Public domain",
+  "usage": "Public domain",
+  "artist": "See <i><b>file history</b></i> below for details.",
+  "source_size": [
+    900,
+    600
+  ],
+  "sha256": "77a80fb47051500f6a61a3dbe17b0a1e7936790911cf8bde41d6cdcb8908157f",
+  "fetched": "2026-12-04"
+}

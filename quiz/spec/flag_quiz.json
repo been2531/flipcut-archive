@@ -1,0 +1,51 @@
+{
+  "id": "flag_quiz",
+  "title": "FLAG QUIZ",
+  "kind": "flag",
+  "hook": "Six flags. Three seconds each.",
+  "voice": {
+    "intro": "Six flags. Three seconds each.",
+    "outro": "How many did you get? Comment your score."
+  },
+  "questions": [
+    {
+      "asset": "assets/flags/JP.png",
+      "answer": "JAPAN",
+      "detail": "Asia · Tokyo",
+      "tier": "EASY"
+    },
+    {
+      "asset": "assets/flags/CA.png",
+      "answer": "CANADA",
+      "detail": "North America · Ottawa",
+      "tier": "EASY"
+    },
+    {
+      "asset": "assets/flags/BR.png",
+      "answer": "BRAZIL",
+      "detail": "South America · Brasília",
+      "tier": "MEDIUM"
+    },
+    {
+      "asset": "assets/flags/KR.png",
+      "answer": "SOUTH KOREA",
+      "detail": "Asia · Seoul",
+      "tier": "MEDIUM"
+    },
+    {
+      "asset": "assets/flags/NP.png",
+      "answer": "NEPAL",
+      "detail": "Asia · Kathmandu",
+      "tier": "HARD"
+    },
+    {
+      "asset": "assets/flags/BT.png",
+      "answer": "BHUTAN",
+      "detail": "Asia · Thimphu",
+      "tier": "BRUTAL"
+    }
+  ],
+  "timing": {
+    "intro": 2.0
+  }
+}

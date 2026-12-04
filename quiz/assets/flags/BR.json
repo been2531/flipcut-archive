@@ -1,0 +1,16 @@
+{
+  "kind": "flags",
+  "id": "BR",
+  "file": "flags/BR.png",
+  "commons_title": "File:Flag of Brazil.svg",
+  "commons_page": "https://commons.wikimedia.org/wiki/File:Flag_of_Brazil.svg",
+  "licence": "Public domain",
+  "usage": "Public domain",
+  "artist": "Raimundo Teixeira Mendes",
+  "source_size": [
+    1000,
+    700
+  ],
+  "sha256": "2edd24a6d4ff0bda00ab0bd63dd47c283d257dae73b100d58c54ad3f43bc6e5c",
+  "fetched": "2026-12-04"
+}
