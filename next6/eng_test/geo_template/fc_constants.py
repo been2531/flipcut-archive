@@ -11,6 +11,20 @@ LEAN2D_DEFAULTS = {
 LEAN2D_FX_OFF = (
     "hero_photoreal", "coupled_wake", "photo_sea", "sea_ice", "weather_fx", "cinema_fx", "clouds", "cartoon_faces",
 )
+_EPISODE_LABEL_STYLE = "ggt3d"
+
+
+def set_episode_label_style(style):
+    global _EPISODE_LABEL_STYLE
+    _EPISODE_LABEL_STYLE = style or "ggt3d"
+
+
+def episode_label_style():
+    return _EPISODE_LABEL_STYLE
+
+
+def lean_map_labels():
+    return _EPISODE_LABEL_STYLE == "lean_map"
 
 
 def clamp(x, lo, hi):
@@ -34,6 +48,8 @@ def apply_style_defaults(spec):
     ep = dict(spec.get("episode") or {})
     ep.setdefault("tts_speed", 1.10)
     spec["episode"] = ep
+    spec.setdefault("label_style", "lean_map")
+    set_episode_label_style(spec["label_style"])
     fx = set(spec.get("fx") or [])
     if not fx.intersection(LEAN2D_FX_OFF):
         spec.setdefault("_lean2d_fx_off", list(LEAN2D_FX_OFF))

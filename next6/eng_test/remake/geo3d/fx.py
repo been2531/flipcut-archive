@@ -1,6 +1,10 @@
 """fx — screen-space infographic glyphs (no faces, no logos)."""
-import math,numpy as np,skia,sys
-sys.path.insert(0,"/workspace/next6/eng_test/remake/b1v3")
+import math, os, numpy as np, skia, sys
+_GT = os.path.join(os.environ.get("FLIPCUT_ROOT", "/workspace/next6"), "eng_test", "geo_template")
+if _GT not in sys.path:
+    sys.path.insert(0, _GT)
+from fc_paths import REMAKE_B1V3
+sys.path.insert(0, REMAKE_B1V3)
 import mapr3 as M
 from mapr3 import W,H,clamp,ease,eo,spring
 GOLD=(255,211,77); RED=(232,50,60); BLUE=(80,170,255); WHITE=(255,255,255)

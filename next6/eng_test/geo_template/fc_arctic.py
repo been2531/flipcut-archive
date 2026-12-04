@@ -128,9 +128,15 @@ class ClipGlowSplineFX(GlowSplineFX):
     """GlowSplineFX kept out of the caption band (faded 940..1050 px) - for meridians / calipers that run off the bottom."""
     def draw(s, cv, view, t):
         if not s.env(t): return
-        cv.saveLayer(skia.Rect(0, 0, W, H), None); lab = s.label; s.label = None
-        GlowSplineFX.draw(s, cv, view, t); s.label = lab; _fade_bottom(cv, 940.0, 1050.0); cv.restore()
-        al = s.env(t); dt = t - s.t0; draw_label(cv, s.label, dt, s.bobv(dt), al, s.f_lab)
+        cv.saveLayer(skia.Rect(0, 0, W, H), None)
+        lab = s.label
+        gap_rect = s._label_gap_rect(view, t, lab=lab)
+        al = s.env(t)
+        dt = t - s.t0
+        s._draw_spline_glow(cv, view, t, al, gap_rect=s._gap_clip_rect(view, t, gap_rect))
+        _fade_bottom(cv, 940.0, 1050.0)
+        cv.restore()
+        draw_label(cv, lab, dt, s.bobv(dt), al, s.f_lab)
 
 class CalendarFlipFX(FCActor):
     """photoreal tear-off desk calendar (hero_lib calendar_blank_photoreal_3d) with the day printed on its page; with flip_at the

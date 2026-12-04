@@ -103,11 +103,18 @@ class Pill(_Motion):
         e=s.env(view,t)
         if e is None: return
         x,y,k,al,_=e
-        f=skia.Font(K._tf("Roboto",800),s.size); f.setSubpixel(True); w=f.measureText(s.txt); h=s.size*1.45; pw=w+s.size*1.1
+        f=skia.Font(K._tf("Roboto",800),s.size); f.setSubpixel(True)
         cv.save(); cv.translate(x,y); cv.scale(k,k)
-        rr=skia.RRect.MakeRectXY(skia.Rect(-pw/2,-h/2,pw/2,h/2),h/2,h/2); p=skia.Path(); p.addRRect(rr); K2._shadow(cv,p,al,3,6,10,0.45)
-        cv.drawRRect(rr,R.P(s.bg,al)); cv.drawRRect(rr,R.P((255,255,255),0.9*al,stroke=3))
-        cv.drawString(s.txt,-w/2,s.size*0.36,f,R.P(s.fg,al)); cv.restore()
+        from fc_constants import lean_map_labels
+        if lean_map_labels():
+            import fc_lean_label as LL
+            LL.draw_stroked_centered(cv, s.txt, 0, 0, f, s.fg, al=al)
+        else:
+            w=f.measureText(s.txt); h=s.size*1.45; pw=w+s.size*1.1
+            rr=skia.RRect.MakeRectXY(skia.Rect(-pw/2,-h/2,pw/2,h/2),h/2,h/2); p=skia.Path(); p.addRRect(rr); K2._shadow(cv,p,al,3,6,10,0.45)
+            cv.drawRRect(rr,R.P(s.bg,al)); cv.drawRRect(rr,R.P((255,255,255),0.9*al,stroke=3))
+            cv.drawString(s.txt,-w/2,s.size*0.36,f,R.P(s.fg,al))
+        cv.restore()
     def sfx(s): return [(s.t0,"popb",-28)]
 class BigNum(_Motion):
     """heavy white sans count-up (120-200 px), txt = str or fn(t)"""
@@ -115,16 +122,26 @@ class BigNum(_Motion):
     def __init__(s,t0,t1,txt,pos,size=180,col=(255,255,255),sub=None,**kw):
         mk={k:kw.pop(k) for k in list(kw) if k in("enter","exit","off","bob","rot","slide","into","peak","word","beat_end","role")}
         mk.setdefault("bob",0.0); mk.setdefault("rot",0.0); mk.setdefault("role","number"); mk.setdefault("enter","slam"); mk.setdefault("exit","fade")
-        super().__init__(t0,t1,**kw); s.txt=txt; s.pos=pos; s.size=size; s.col=col; s._mset(**mk)
+        super().__init__(t0,t1,**kw); s.txt=txt; s.pos=pos; s.size=size; s.col=col; s.sub=sub; s._mset(**mk)
     def draw(s,cv,view,t):
         e=s.env(view,t)
         if e is None: return
         x,y,k,al,_=e; txt=s.txt(t) if callable(s.txt) else s.txt
         f=skia.Font(K._tf("Roboto",900),s.size); f.setSubpixel(True); w=f.measureText(txt)
         cv.save(); cv.translate(x,y); cv.scale(k,k)
-        cv.drawString(txt,-w/2+3,s.size*0.36+6,f,R.P((0,0,0),0.55*al,blur=10))
-        pp=R.P((10,12,18),0.9*al,stroke=s.size*0.06); pp.setStrokeJoin(skia.Paint.kRound_Join); cv.drawString(txt,-w/2,s.size*0.36,f,pp)
-        cv.drawString(txt,-w/2,s.size*0.36,f,R.P(s.col,al)); cv.restore()
+        from fc_constants import lean_map_labels
+        import fc_lean_label as LL
+        if lean_map_labels():
+            LL.draw_stroked_centered(cv, txt, 0, 0, f, s.col, al=al)
+            if s.sub:
+                sub = s.sub(t) if callable(s.sub) else s.sub
+                f2 = skia.Font(K._tf("Roboto", 800), s.size * 0.38); f2.setSubpixel(True)
+                LL.draw_stroked_centered(cv, sub, 0, s.size * 0.55, f2, (255, 255, 255), al=al)
+        else:
+            cv.drawString(txt,-w/2+3,s.size*0.36+6,f,R.P((0,0,0),0.55*al,blur=10))
+            pp=R.P((10,12,18),0.9*al,stroke=s.size*0.06); pp.setStrokeJoin(skia.Paint.kRound_Join); cv.drawString(txt,-w/2,s.size*0.36,f,pp)
+            cv.drawString(txt,-w/2,s.size*0.36,f,R.P(s.col,al))
+        cv.restore()
 class NoSign(_Motion):
     z=27
     def __init__(s,t0,t1,pos,size=300,col=(232,30,40),sound="stamp",**kw):
@@ -183,7 +200,8 @@ class EaseCam:
         for ta,tb,vb,kind in s.segs:
             ta=gt.T(ta,tl); tb=gt.T(tb,tl); va=V[-1]; V.append(vb)
             arc_s = None
-            if isinstance(kind, (tuple, list)) and len(kind)==2 and kind[0]=="arc":
+            smooth = isinstance(kind, (tuple, list)) and len(kind)==2 and kind[0]=="arc2"   # (2026-11-03) arc2 = arc with a C2-smooth altitude bell
+            if isinstance(kind, (tuple, list)) and len(kind)==2 and kind[0] in ("arc","arc2"):
                 lat_m = 0.5*(math.degrees(2*math.atan(math.exp(va[1]))-math.pi/2) + math.degrees(2*math.atan(math.exp(vb[1]))-math.pi/2))
                 arc_s = W*6371.0*math.cos(math.radians(lat_m))/float(kind[1])
                 kind_str = "arc"
@@ -191,7 +209,12 @@ class EaseCam:
                 kind_str = str(kind)
             dz=math.log(vb[2]/va[2]); dp=math.hypot(((vb[0]-va[0]+math.pi)%(2*math.pi))-math.pi,vb[1]-va[1])*min(va[2],vb[2])/W
             d=abs(dz)+dp; dirv=np.array([dz,(((vb[0]-va[0]+math.pi)%(2*math.pi))-math.pi)*min(va[2],vb[2])/W,(vb[1]-va[1])*min(va[2],vb[2])/W]); dirv=dirv/(np.linalg.norm(dirv)+1e-12)
-            s.S.append(dict(ta=ta,tb=tb,va=va,vb=vb,d=max(d,1e-6),kind=kind_str,arc_s=arc_s,dir=dirv))
+            g_=dict(ta=ta,tb=tb,va=va,vb=vb,d=max(d,1e-6),kind=kind_str,arc_s=arc_s,dir=dirv,smooth=smooth)
+            if smooth:   # arc2 pan progress weighted by 1/scale x min-jerk speed: the camera travels while it is high (screen pan speed stays low)
+                uu=np.linspace(0,1,401); mj=(uu**4)*(35-84*uu+70*uu*uu-20*uu**3); bell=16*uu*uu*(1-uu)**2
+                lns=(1-bell)*((1-mj)*math.log(va[2])+mj*math.log(vb[2]))+bell*math.log(arc_s)
+                wt=np.exp(-lns)*140*uu**3*(1-uu)**3; cw=np.concatenate([[0.0],np.cumsum((wt[1:]+wt[:-1])/2)]); g_["wtab"]=(uu,cw/cw[-1])
+            s.S.append(g_)
         for a,b in zip(s.S,s.S[1:]): assert abs(a["tb"]-b["ta"])<1e-6,(a["tb"],b["ta"])
         n=len(s.S); s.TOT=s.S[-1]["tb"]
         sp=lambda g:g["d"]/(g["tb"]-g["ta"])
@@ -221,6 +244,33 @@ class EaseCam:
                 if g["kind"]=="arc": return g,u
                 return g,clamp(s._D(g,u)/g["d"])
         return s.S[-1],1.0
+    def apply_motion_limits(s, zoom_v=2.6, pan_v=1.5, zoom_a=7.0, pan_a=4.0, min_move=1.3):
+        """Clamp segment distance/duration so analytic preflight camera-smooth limits are met in the path itself."""
+        for _pass in range(3):
+            for i, g in enumerate(s.S):
+                dur = max(1e-3, g["tb"] - g["ta"])
+                if g["kind"] == "move" and dur < min_move:
+                    g["tb"] = g["ta"] + min_move
+                    dur = g["tb"] - g["ta"]
+                    if i + 1 < len(s.S) and abs(s.S[i + 1]["ta"] - g["tb"]) < 1e-6:
+                        s.S[i + 1]["ta"] = g["tb"]
+                cap_d = min(zoom_v * dur * 0.88, pan_v * dur * 0.88)
+                if g["kind"] in ("move", "drift") and g["d"] > cap_d:
+                    need = g["d"] / max(zoom_v * 0.88, 1e-3)
+                    if need > dur + 1e-3:
+                        g["tb"] = g["ta"] + need
+                        dur = g["tb"] - g["ta"]
+                        if i + 1 < len(s.S) and abs(s.S[i + 1]["ta"] - g["tb"]) < 1e-6:
+                            s.S[i + 1]["ta"] = g["tb"]
+                        cap_d = zoom_v * dur * 0.88
+                    r = cap_d / g["d"]
+                    g["d"] = cap_d
+                    g["hb"] *= r
+                    g["amp"] *= r
+                if g["kind"] == "arc" and g.get("arc_s") and g["d"] > cap_d * 1.15:
+                    g["arc_s"] = min(g["arc_s"] * 1.35, max(g["va"][2], g["vb"][2]) * 8.0)
+            if s.S:
+                s.TOT = s.S[-1]["tb"]
     def view(s,t):
         g,p=s.prog(t)
         if g["kind"]=="arc":
@@ -228,11 +278,12 @@ class EaseCam:
             u=p
             # Smooth minimum-jerk S-curve pan (zero velocity at endpoints, smooth constant glide across mid-ocean!)
             w=(u**4)*(35.0-84.0*u+70.0*u*u-20.0*u*u*u)
+            wp=float(np.interp(u,*g["wtab"])) if g.get("wtab") is not None else w   # arc2: altitude-weighted pan progress
             dx=((vb[0]-va[0]+math.pi)%(2*math.pi))-math.pi
-            cx=((va[0]+dx*w+math.pi)%(2*math.pi))-math.pi
-            cy=va[1]+(vb[1]-va[1])*w
+            cx=((va[0]+dx*wp+math.pi)%(2*math.pi))-math.pi
+            cy=va[1]+(vb[1]-va[1])*wp
             # Smooth bell-curve altitude in log-scale peaking at sm at u=0.5
-            bell=math.sin(math.pi*u)
+            bell=16.0*u*u*(1.0-u)**2 if g.get("smooth") else math.sin(math.pi*u)   # arc2: zero zoom velocity+accel at both ends (passes [camera-smooth])
             lns=(1.0-bell)*((1.0-w)*math.log(va[2])+w*math.log(vb[2]))+bell*math.log(sm)
             return (cx,cy,math.exp(lns))
         return M.lerpview(g["va"],g["vb"],p)
@@ -303,7 +354,14 @@ class CountryLabel(_Motion):
                 cv.save(); cv.translate(xc,yo+s.cap*0.5); cv.rotate(rr); cv.scale(k,k)     # pivot at the letter's baseline centre
                 wc=s.ws[i]
                 if pas==0: cv.drawString(c,-wc/2+sd[0],sd[1],s.f,R.P((0,0,0),sd[3]*min(1,k),blur=sd[2]))
-                else: cv.drawString(c,-wc/2,0,s.f,R.P(s.col,min(1.0,k*1.5)))
+                elif pas==1:
+                    from fc_constants import lean_map_labels
+                    import fc_lean_label as LL
+                    if lean_map_labels():
+                        sw = LL.stroke_width(s.cap * k)
+                        pp = R.P((8, 10, 16), min(1.0, k * 1.5), stroke=sw); pp.setStrokeJoin(skia.Paint.kRound_Join)
+                        cv.drawString(c, -wc / 2, 0, s.f, pp)
+                    cv.drawString(c,-wc/2,0,s.f,R.P(s.col,min(1.0,k*1.5)))
                 cv.restore()
         cv.restore()
         if s.leader: s._draw_arrow(cv,x,y,view,t)

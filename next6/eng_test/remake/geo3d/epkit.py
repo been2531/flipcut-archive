@@ -1,7 +1,11 @@
 """epkit — episode framework: TTS timeline, captions, 2D map / 3D (geo3d) cameras with matched transitions,
 motion blur, parallel render, mix (mixkit.py), mux, measurements.  Scene scripts subclass Scene."""
 import os,sys,json,math,subprocess,re,wave,numpy as np,skia
-HERE=os.path.dirname(os.path.abspath(__file__)); B1V3="/workspace/next6/eng_test/remake/b1v3"
+HERE=os.path.dirname(os.path.abspath(__file__))
+_GT=os.path.join(os.environ.get("FLIPCUT_ROOT","/workspace/next6"),"eng_test","geo_template")
+if _GT not in sys.path: sys.path.insert(0,_GT)
+from fc_paths import REMAKE_B1V3, GEO_TEMPLATE
+B1V3=REMAKE_B1V3
 sys.path.insert(0,B1V3); sys.path.insert(0,HERE)
 import mapr3 as M
 from mapr3 import W,H,FPS,clamp,ease,eio,eo,spring,SAMP
@@ -17,14 +21,17 @@ def lerp(a,b,k): return a+(b-a)*k
 # ------------------------------------------------------------------ timeline
 class Timeline:
     def __init__(s,ep,gaps=None,default_gap=0.25,head=0.22,tail=0.35):
-        s.ep=ep; s.lines=json.load(open(f"{ep}/lines.json"))
+        s.ep=ep
+        if GEO_TEMPLATE not in sys.path: sys.path.insert(0, GEO_TEMPLATE)
+        import fc_lines as _FL
+        _, s.lines = _FL.load_lines(f"{ep}/lines.json")
         try:
             s.words=json.load(open(f"{ep}/tts/words.json"))
         except (FileNotFoundError, json.JSONDecodeError):
             s.words={}
         if not s.words or not all(s.words.get(k) for k in s.lines):
             try:
-                sys.path.insert(0,"/workspace/next6/eng_test/geo_template")
+                if GEO_TEMPLATE not in sys.path: sys.path.insert(0, GEO_TEMPLATE)
                 import fc_wordalign as WA
                 s.words=WA.merge_or_fallback(ep)
             except Exception:

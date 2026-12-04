@@ -201,11 +201,66 @@ class GlowSplineFX(FCActor):
         kw.setdefault("bob", (5.0, 3.4)); super().__init__(t0, t1, **kw)
         s.spline = list(spline); s.col = tuple(col); s.core_w = core_w; s.glow_w = glow_w; s.head = head; s.grow = grow; s.halo = halo
         s.sweep = sweep   # dict(period=1.1, len=0.18, n=2, col=(255,255,255), w=16.0, a=0.95): bright comets travelling the line (rotation / flow)
-    def draw(s, cv, view, t):
-        al = s.env(t)
-        if not al: return
-        dt = t - s.t0; u = GS._ee(clamp(dt / s.grow)); bob = s.bobv(dt)
+    def _gap_clip_rect(s, view, t, label_rect=None):
+        """Union label pill + any map text (BigNum, etc.) overlapping this spline for glow clipping."""
+        rects = []
+        if label_rect is not None:
+            rects.append(label_rect)
+        elif s.label and isinstance(s.label, dict) and s.label.get("text"):
+            lr = s._label_gap_rect(view, t)
+            if lr is not None:
+                rects.append(lr)
+        ep = getattr(s, "_render_ep", None)
+        if ep is not None and getattr(s, "spline", None):
+            try:
+                from fc_layout import _intersects, _spline_obstacle_box, _text_box
+                import fc_keepout as KO
+
+                sb = _spline_obstacle_box(s, ep, view, t)
+                if sb:
+                    for a in ep.actors:
+                        if a is s or not (float(a.t0) <= t <= float(a.t1)):
+                            continue
+                        if KO.kind(a) != "text" and type(a).__name__ not in ("BigNum",):
+                            continue
+                        tb = _text_box(a, view, t, getattr(a, "off", (0, 0)) or (0, 0))
+                        if tb and _intersects(tb, sb):
+                            rects.append(skia.Rect.Make(*tb))
+            except Exception:
+                pass
+        if not rects:
+            return None
+        pad = 40.0 if str(getattr(s, "tag", "")).lower() in ("date_line", "gap", "gapfx") else 28.0
+        x0 = min(r.left() for r in rects) - pad
+        y0 = min(r.top() for r in rects) - pad
+        x1 = max(r.right() for r in rects) + pad
+        y1 = max(r.bottom() for r in rects) + pad
+        return skia.Rect.Make(x0, y0, x1, y1)
+
+    def _label_gap_rect(s, view, t, lab=None):
+        lab = lab if lab is not None else s.label
+        if not (lab and isinstance(lab, dict) and lab.get("text")):
+            return None
+        try:
+            import ggt_kit as K
+            sz = float(lab.get("size", 44))
+            f = skia.Font(K._tf("Fredoka", 700), sz)
+            from fc_constants import lean_map_labels
+            if lean_map_labels():
+                import fc_lean_label as LL
+                return skia.Rect.Make(*LL.text_bounds_cx_cy(f, lab["text"], float(lab.get("x", W / 2)), float(lab.get("y", H / 2))))
+            tw = f.measureText(lab["text"])
+            return skia.Rect.Make(float(lab.get("x", 0)) - tw / 2 - 20, float(lab.get("y", 0)) - sz, float(lab.get("x", 0)) + tw / 2 + 20, float(lab.get("y", 0)) + sz)
+        except Exception:
+            return None
+    def _draw_spline_glow(s, cv, view, t, al, gap_rect=None):
+        dt = t - s.t0; u = GS._ee(clamp(dt / s.grow))
         pa = s.spath(view, t, s.spline)
+        if gap_rect is not None:
+            cv.save()
+            clip = skia.Path()
+            clip.addRect(gap_rect)
+            cv.clipPath(clip, skia.ClipOp.kDifference, doAntiAlias=True)
         if s.halo:
             hl = s.halo
             pa_h = pa
@@ -221,7 +276,17 @@ class GlowSplineFX(FCActor):
                 q = skia.Path(); pm.getSegment(float(L * max(0.0, c - ln)), float(L * c), q, True)
                 cv.drawPath(q, CS._st(tuple(sw.get("col", (255, 255, 255))), 0.55 * al, sw.get("w", 16.0) * 2.2, sw.get("w", 16.0)))
                 cv.drawPath(q, CS._st(tuple(sw.get("col", (255, 255, 255))), sw.get("a", 0.95) * al, sw.get("w", 16.0) * 0.45))
-        draw_label(cv, s.label, dt, bob, al, s.f_lab)
+        if gap_rect is not None:
+            cv.restore()
+    def draw(s, cv, view, t):
+        al = s.env(t)
+        if not al: return
+        dt = t - s.t0; bob = s.bobv(dt)
+        gap_rect = None
+        if s.label and isinstance(s.label, dict) and s.label.get("text"):
+            draw_label(cv, s.label, dt, bob, al, s.f_lab)
+            gap_rect = s._label_gap_rect(view, t)
+        s._draw_spline_glow(cv, view, t, al, gap_rect=s._gap_clip_rect(view, t, gap_rect))
 
 # ------------------------------------------------------------------ 5. launch sequence
 class LaunchSequenceFX(FCActor):
@@ -780,7 +845,8 @@ def _land_mask():
     """legacy 4096-px world land mask (~10 km/px).  Kept for old callers; SeaSurfaceFX no longer uses it (t698u)."""
     if "m" not in _LANDM:
         from PIL import Image as _I; _I.MAX_IMAGE_PIXELS = None
-        _LANDM["m"] = np.asarray(_I.open("/workspace/next6/eng_test/maps3/world4_bmng.jpg").convert("L").resize((4096, 4096))) > 30
+        from fc_paths import MAPS3
+        _LANDM["m"] = np.asarray(_I.open(os.path.join(MAPS3, "world4_bmng.jpg")).convert("L").resize((4096, 4096))) > 30
     return _LANDM["m"]
 # ---------------------------------------------------------------- sea/land mask (t698u "땅에도 바다 때문에 영향이 있는 것 같은데?")
 # Root cause of the ocean-on-land leak (all SeaSurfaceFX episodes since the photo sea, 2026-10-29):

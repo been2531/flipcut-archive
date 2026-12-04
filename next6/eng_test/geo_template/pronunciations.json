@@ -471,5 +471,55 @@
   "tested": "2026-10-29",
   "bad": null,
   "note": "hormuz-chokepoint TTS take 0 WER 0 (Whisper heard it verbatim)"
+ },
+ "Torres Strait": {
+  "tts": "Torres Strait",
+  "tested": true,
+  "note": "standard English (Whisper-verified 11/03 lean box)"
+ },
+ "Saibai": {
+  "tts": "Saibai",
+  "tested": true,
+  "note": "standard English (Whisper-verified 11/03 lean box)"
+ },
+ "Djibouti": {
+  "tts": "Djibouti",
+  "tested": true,
+  "note": "standard English (Whisper-verified 11/03 lean box)"
+ },
+ "Venezuela": {
+  "tts": "Venezuela",
+  "tested": true,
+  "note": "standard English (Whisper-verified 11/03 lean box)"
+ },
+ "Trinidad": {
+  "tts": "Trinidad",
+  "tested": true,
+  "note": "standard English (Whisper-verified 11/03 lean box)"
+ },
+ "Denmark": {
+  "tts": "Denmark",
+  "tested": true,
+  "note": "standard English (Whisper-verified 11/03 lean box)"
+ },
+ "Sweden": {
+  "tts": "Sweden",
+  "tested": true,
+  "note": "standard English (Whisper-verified 11/03 lean box)"
+ },
+ "Australia": {
+  "tts": "Australia",
+  "tested": true,
+  "note": "standard English (Whisper-verified 11/03 lean box)"
+ },
+ "Papua New Guinea": {
+  "tts": "Papua New Guinea",
+  "tested": true,
+  "note": "standard English (Whisper-verified 11/03 lean box)"
+ },
+ "America": {
+  "tts": "America",
+  "tested": true,
+  "note": "standard English (Whisper-verified 11/03 lean box)"
  }
 }

@@ -86,7 +86,7 @@ for t in np.arange(0, TOT, 0.25):
             if j <= i:
                 continue
             if FLAY._intersects(b0, b1):
-                fail("layout", f"overlap at t={t:.2f}s between boxes")
+                fail("layout", f"overlap at t={t:.2f}s between {boxes[i][0]} and {boxes[j][0]}")
                 break
 # ---- safe area
 for a in A:
@@ -114,6 +114,14 @@ if vis:
         gap = max(gap, vis[i] - vis[i - 1] - 0.25)
     if gap > 1.5:
         fail("timing", f"empty beat ~{gap:.1f}s with no new element")
+# ---- date line / glowing spline vs text
+try:
+    layout_actors = [a for a in A if hasattr(a, "txt") or (isinstance(getattr(a, "label", None), dict) and a.label.get("text"))]
+    for t, an, sn, tx in FLAY.spline_text_conflicts(ep, layout_actors):
+        fail("dateline", f"t={t}s {an} {tx!r} overlaps {sn} glow path")
+except Exception as _de:
+    warn("dateline", f"spline/text check skipped: {_de}")
+
 # ---- camera speed (reuse preflight math)
 try:
     import ggt_motion as _GM

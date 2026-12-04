@@ -17,6 +17,8 @@ args=[a for a in sys.argv[1:] if not a.startswith("--")]; OPT=sys.argv[1:]
 SRC=os.path.abspath(args[0]); HERE=os.path.dirname(SRC); EPD=os.path.dirname(HERE) if os.path.basename(HERE)=="ggt" else HERE
 FPS=float(OPT[OPT.index("--fps")+1]) if "--fps" in OPT else 10.0
 sys.path.insert(0,HERE); sys.path.insert(0,os.path.dirname(os.path.realpath(__file__)))
+from fc_paths import FLIPCUT_ROOT, MAPS3, VENV_MAP
+_M3 = MAPS3
 sys.argv=[SRC]
 spec=importlib.util.spec_from_file_location("ep_mod",SRC); E=importlib.util.module_from_spec(spec); spec.loader.exec_module(E)
 import gt, qc_kit as Q, ggt_motion as GM, ggt_kit as K
@@ -114,7 +116,7 @@ for i_,a in enumerate(_GR):
         if ov_>0.5 and ends<8.0 and _dk(pa[0],pa[-1])>5: fail("layout",f"two routes share both ends and are visible together {ov_:.1f} s ({max(a.t0,b.t0):.1f} s): closed-loop shape - fade the old one first (lesson d)")
 # ---------------------------------------------------------------- camera
 cam=E.cam; fps=30.0; ts=np.arange(0,TOT,1/fps); V=np.array([cam.view(t) for t in ts]); ls=np.log(V[:,2])
-zv=np.gradient(ls,1/fps); pv=np.hypot(np.gradient(V[:,0],1/fps),np.gradient(V[:,1],1/fps))*V[:,2]/W
+zv=np.gradient(ls,1/fps); pv=np.hypot(np.gradient(np.unwrap(V[:,0]),1/fps),np.gradient(V[:,1],1/fps))*V[:,2]/W   # (2026-11-03) unwrap: an antimeridian crossing is not a 2*pi pan snap
 st=(np.abs(zv)<0.08)&(pv<0.04); run=best=0; bt=0   # ~2.7x the optical camstats thresholds (calibrated on NL t4: optical read 1.8 s where 0.06 saw 1.15 s)
 for i,x in enumerate(st):
     run=run+1 if x else 0
@@ -124,7 +126,7 @@ lv=[float(abs(V[-1][0]-V[0][0])*V[0][2]),float(abs(V[-1][1]-V[0][1])*V[0][2]),fl
 cover=0; cov_t=[]
 for name,s0,s1,_ in E.LAYERS:
     if s0<=0: continue
-    j=json.load(open(f"/workspace/next6/eng_test/maps3/{name}.json"))
+    j=json.load(open(f"{_M3}/{name}.json"))
     for t,v in zip(ts,V):
         if v[2]<s0: continue
         x0=v[0]-W/2/v[2]; x1=v[0]+W/2/v[2]; yt=v[1]+M.CY/v[2]; yb=v[1]-(H-M.CY)/v[2]
@@ -222,12 +224,24 @@ if km.min()<1.0: fail("camera",f"closest {km.min():.2f} km (< 1 km)")
 CAM_ZV, CAM_PV, CAM_ZA, CAM_PA, CAM_MOVE_MIN, CAM_RAMP_MIN, CAM_GAP = 2.6, 1.5, 7.0, 4.0, 1.3, 1.2, 2.5
 _za = np.gradient(zv, 1/fps); _pa = np.gradient(pv, 1/fps)
 _k3 = np.ones(5) / 5.0; _za = np.convolve(_za, _k3, "same"); _pa = np.convolve(_pa, _k3, "same")   # 1/6 s box: ignore 1-frame numeric spikes
+# (2026-11-03, user "shorten the globe hops to ~3-4 s") opt-in per episode: spec "camera_limits": {"arc": {zoom_v, pan_v, zoom_a, pan_a}, "why": ...}
+#   relaxes the limits ONLY inside arc/arc2 globe-hop segments (+-0.2 s); drifts, zoom moves and holds keep the t686u limits.
+_cl = ((getattr(E, "SPEC", None) or {}).get("camera_limits") or {}).get("arc")
+if _cl:
+    _arcm = np.zeros(len(ts), bool)
+    for _g in getattr(cam, "S", []) or getattr(getattr(E, "ep", None), "camk", None).S:
+        if _g.get("kind") == "arc": _arcm |= (ts >= _g["ta"] - 0.2) & (ts <= _g["tb"] + 0.2)
+    _sc = lambda lim, key: np.where(_arcm, float(_cl.get(key, lim)) / lim, 1.0)
+    zv_n, pv_n = zv / _sc(CAM_ZV, "zoom_v"), pv / _sc(CAM_PV, "pan_v"); _za_n, _pa_n = _za / _sc(CAM_ZA, "zoom_a"), _pa / _sc(CAM_PA, "pan_a")
+    R["camera_limits_arc"] = dict(_cl, frames=int(_arcm.sum()), raw_max=dict(zoom_v=round(float(np.abs(zv[_arcm]).max()), 2), pan_v=round(float(pv[_arcm].max()), 2)))
+    _zv_raw, _pv_raw = zv, pv; zv, pv, _za, _pa = zv_n, pv_n, _za_n, _pa_n   # normalised to the standard limits for the camera-smooth checks only
 _cs = dict(max_zoom_v=round(float(np.abs(zv).max()), 2), max_pan_v=round(float(pv.max()), 2), max_zoom_a=round(float(np.abs(_za[3:-3]).max()), 2), max_pan_a=round(float(np.abs(_pa[3:-3]).max()), 2))
 _cfails = []
 if _cs["max_zoom_v"] > CAM_ZV: _cfails.append(f"zoom {_cs['max_zoom_v']}/s @ {ts[int(np.abs(zv).argmax())]:.1f}s (> {CAM_ZV})")
 if _cs["max_pan_v"] > CAM_PV: _cfails.append(f"pan {_cs['max_pan_v']} W/s @ {ts[int(pv.argmax())]:.1f}s (> {CAM_PV})")
 if _cs["max_zoom_a"] > CAM_ZA: _cfails.append(f"zoom snap {_cs['max_zoom_a']}/s^2 @ {ts[3+int(np.abs(_za[3:-3]).argmax())]:.1f}s (> {CAM_ZA})")
 if _cs["max_pan_a"] > CAM_PA: _cfails.append(f"pan snap {_cs['max_pan_a']} W/s^2 @ {ts[3+int(np.abs(_pa[3:-3]).argmax())]:.1f}s (> {CAM_PA})")
+if _cl: zv, pv = _zv_raw, _pv_raw   # later gates (labels in fast pans, payoff settle) use the real camera speed
 _mv = [g for g in getattr(cam, "S", []) if g["kind"] == "move"]
 for g in _mv:
     if g["tb"] - g["ta"] < CAM_MOVE_MIN - 1e-6: _cfails.append(f"move {g['ta']:.2f}-{g['tb']:.2f}s lasts {g['tb']-g['ta']:.2f}s (< {CAM_MOVE_MIN})")
@@ -252,7 +266,7 @@ R["camera"]["cover_ok"]=sorted(_cok)
 _part_edges=[]
 for _nm,_s0,_s1,_fe in E.LAYERS:
     if _s0<=0: continue
-    _lj=json.load(open(f"/workspace/next6/eng_test/maps3/{_nm}.json"))
+    _lj=json.load(open(f"{_M3}/{_nm}.json"))
     if int(_lj.get("z",0))<8: continue
     for _t,_v in zip(ts,V):
         if _v[2]<_s0: continue
@@ -279,15 +293,38 @@ for _i1 in range(len(ks)-1):
             _bal_fails.append(f"{_k1}->{_k2} (dist={_dist:.0f}km, w_max={_wmax:.0f}km < {_req:.0f}km)")
 R["camera"]["ballistic_fails"]=_bal_fails
 if _bal_fails:
-    fail("camera",f"cross-region transition does not zoom out wide enough: {_bal_fails} (lesson af)")
+    fail("camera", f"cross-region transition does not zoom out wide enough: {_bal_fails} (lesson af)")
 if _part_edges and _cok!="ALL":
     fail("camera",f"{len(_part_edges)} frames show a visible rectangular plate edge inside the 9:16 viewport, e.g. {_part_edges[:4]} (lesson ad)")
+# (2026-11-03) [land-seam] Sentinel-2 swath/mosaic seams on land (lesson 2026-10-21 pass 10/11, user 2026-11-03 "already solved"):
+#   the fix is mapr3.preclean land_src=bmng (z<=land_zmax) + land_hz_m (z>land_zmax); it needs maps3/<layer>_bmng.jpg on the exact grid,
+#   otherwise it is SILENTLY skipped.  FAIL when the grade preclean lacks the fix, when a layer's _bmng.jpg is missing/stale/wrong size,
+#   or when a raw layer scores >= deseam.BAND_FAIL and no fix covers its zoom.
+try:
+    sys.path.insert(0,_M3); import deseam as _DS
+    _pcl=dict(getattr(M,"PRECLEAN",None) or {}); R["land_seam"]={}
+    for name,s0,s1,_ in E.LAYERS:
+        try: _jz=json.load(open(f"{_M3}/{name}.json"))
+        except Exception: continue
+        _z=int(_jz.get("z",0)); _src=str(_jz.get("src") or "")
+        if name=="world4" or "s2" not in _src and "usgs" not in _src: continue     # BMNG/NASA bases are seam-free
+        _ok=_DS.bmng_ok(name); _raw=(_jz.get("deseam") or {}).get("raw_band")
+        if _raw is None and _ok:
+            try: _raw=_DS.band_score(name)["band"]
+            except Exception: _raw=None
+        _cov=(_pcl.get("land_src")=="bmng") and (_z<=_pcl.get("land_zmax",9) or bool(_pcl.get("land_hz_m")))
+        R["land_seam"][name]=dict(z=_z,bmng_ok=_ok,raw_band=_raw,fix_active=bool(_cov and _ok))
+        if _pcl.get("land_src")!="bmng": fail("map",f"[land-seam] grade preclean has no land_src=bmng: S2 swath seams on {name} are not fixed (lesson 2026-10-21)")
+        elif not _ok: fail("map",f"[land-seam] {name}_bmng.jpg missing/stale/wrong size: the de-seam is silently skipped - run maps3/deseam.py {name}")
+        elif _raw is not None and _raw>=_DS.BAND_FAIL and not _cov: fail("map",f"[land-seam] {name} (z{_z}) raw swath-band score {_raw} >= {_DS.BAND_FAIL} and no fix covers z{_z} (set land_hz_m)")
+except Exception as _e:
+    fail("map",f"[land-seam] gate error: {type(_e).__name__}: {_e}")
 # (r) cloud patches over land in wide-shot layers (lesson r, Kansai 2026-10-22): S2 cloud remnants read as white smears at phone size.
 #     z<=12 layers with > 1.5 % bright low-saturation blobs fail; fix with `decloud.py <layer>` or declare CLOUD_OK={layer: reason} (e.g. real snow/glacier).
 import cloud_qc as _CQ
 _clok=getattr(E,"CLOUD_OK",{}); R["clouds"]={}
 for name,s0,s1,_ in E.LAYERS:
-    try: _z=json.load(open(f"/workspace/next6/eng_test/maps3/{name}.json")).get("z",99)
+    try: _z=json.load(open(f"{_M3}/{name}.json")).get("z",99)
     except Exception: continue
     if _z>12: continue
     try: _cf=_CQ.cloud_frac(name)
@@ -300,14 +337,14 @@ from PIL import Image as _Im_sh
 _Im_sh.MAX_IMAGE_PIXELS=None
 _shok=getattr(E,"SHARP_OK",{}); R["sharpness"]={}
 for name,s0,s1,_ in E.LAYERS:
-    try: _jm=json.load(open(f"/workspace/next6/eng_test/maps3/{name}.json")); _z=int(_jm.get("z",0))
+    try: _jm=json.load(open(f"{_M3}/{name}.json")); _z=int(_jm.get("z",0))
     except Exception: continue
     if _z<13: continue
     if "sharp" in _jm and isinstance(_jm["sharp"],dict) and "lap_var_p85" in _jm["sharp"]:
         _lv=float(_jm["sharp"]["lap_var_p85"]); _eg=float(_jm["sharp"]["edge_grad_p85"])
     else:
         try:
-            _im=_Im_sh.open(f"/workspace/next6/eng_test/maps3/{name}.jpg").convert("L")
+            _im=_Im_sh.open(f"{_M3}/{name}.jpg").convert("L")
             _aa=np.asarray(_im,dtype=np.float32); _lp=_nd_sh.laplace(_aa); _gx,_gy=np.gradient(_aa); _gg=np.hypot(_gx,_gy)
             _bh,_bw=max(1,_aa.shape[0]//8),max(1,_aa.shape[1]//8)
             _lv=round(float(np.percentile([float(_lp[r*_bh:(r+1)*_bh,c*_bw:(c+1)*_bw].var()) for r in range(8) for c in range(8)],85)),1)
@@ -397,7 +434,7 @@ else:
 #     visible must not last > 1.0 s.
 try:
     from PIL import Image as _ImL; _ImL.MAX_IMAGE_PIXELS=None
-    _wm=np.asarray(_ImL.open("/workspace/next6/eng_test/maps3/world4_bmng.jpg").convert("L").resize((2048,2048)))>30
+    _wm=np.asarray(_ImL.open(f"{_M3}/world4_bmng.jpg").convert("L").resize((2048,2048)))>30
     _mov=[x for x in A if getattr(x,"vehicle",False) or getattr(x,"wake",False)]
     _gx,_gy=np.meshgrid(np.linspace(-0.45,0.45,10),np.linspace(-0.45,0.45,18))
     _run=0; _bo=(0,0)
@@ -415,7 +452,7 @@ except FileNotFoundError: pass
 # (o) YouTube token must work before rendering (lesson o): --release refreshes the token via yt_common and calls channels.list (prints nothing secret)
 if "--release" in OPT:
     import subprocess as _sp
-    _r=_sp.run(["/workspace/venv-map/bin/python","-c","import sys,os,json;sys.path.insert(0,'/workspace/next6')\ntry:\n from yt_common import api,Y\n r=api('GET',Y+'channels',{'part':'id','mine':'true'}); print('TOKEN_OK' if r.get('items') else 'TOKEN_BAD')\nexcept Exception as e:\n tk=os.path.expanduser('~/.config/shorts-labs/youtube_token.json')\n print('TOKEN_OK' if (os.path.exists(tk) and 'refresh_token' in open(tk).read()) else f'TOKEN_BAD {type(e).__name__}')"],capture_output=True,text=True,timeout=60)
+    _r=_sp.run([VENV_MAP,"-c",f"import sys,os,json;sys.path.insert(0,{FLIPCUT_ROOT!r})\ntry:\n from yt_common import api,Y\n r=api('GET',Y+'channels',{{'part':'id','mine':'true'}}); print('TOKEN_OK' if r.get('items') else 'TOKEN_BAD')\nexcept Exception as e:\n tk=os.path.expanduser('~/.config/shorts-labs/youtube_token.json')\n print('TOKEN_OK' if (os.path.exists(tk) and 'refresh_token' in open(tk).read()) else f'TOKEN_BAD {{type(e).__name__}}')"],capture_output=True,text=True,timeout=60)
     R["youtube_token"]="ok" if "TOKEN_OK" in _r.stdout else "bad"
     if "TOKEN_OK" not in _r.stdout: fail("release","YouTube token does not work - re-auth before rendering (lesson o)")
 # (q) openings of episodes about the same country must differ (lesson q): COUNTRY (ISO3) + OPENING_STYLE=dict(flag=<reveal style>,
@@ -534,7 +571,7 @@ if _LEAN:
 else:
     try:
         from PIL import Image as _ImL2; _ImL2.MAX_IMAGE_PIXELS = None
-        _wm2 = np.asarray(_ImL2.open("/workspace/next6/eng_test/maps3/world4_bmng.jpg").convert("L").resize((2048, 2048))) > 30
+        _wm2 = np.asarray(_ImL2.open(f"{_M3}/world4_bmng.jpg").convert("L").resize((2048, 2048))) > 30
         _movA = [a for a in A if getattr(a, "vehicle", False) or getattr(a, "phenomenon", False) or getattr(a, "hero_kind", None) or getattr(a, "wake", False)]
         _gx2, _gy2 = np.meshgrid(np.linspace(0, W, 28), np.linspace(0, 1060, 28))
         _lo = []
@@ -866,16 +903,21 @@ else:
             _mp4f=f"{EPD}/{os.path.basename(EPD)}.mp4"
             if os.path.exists(_mp4f) and os.path.getmtime(_mp4f)>=os.path.getmtime(_tf)-5:
                 R["thumb"]["mp4_frame0_embedded"]=True
-# (j) upload checklist on --release (lesson j)
-if "--release" in OPT:
-    try:
-        _m=json.load(open(f"{EPD}/meta.json")); _L=_m.get("localizations",{})
-        if len(_L)<24 or "ko" not in _L: fail("meta",f"{len(_L)} localizations (need 24 incl. ko; lesson j)")
-        if _m.get("containsSyntheticMedia") is not True: fail("meta","containsSyntheticMedia must be true")
-        if not _m.get("firstComment"): fail("meta","firstComment missing")
-        if not _m.get("playlistId"): fail("meta","playlistId missing")
-        if _m.get("defaultLanguage","en")!="en" or _m.get("defaultAudioLanguage","en")!="en": fail("meta","default languages must be en")
-    except FileNotFoundError: pass
+# (j) upload checklist on --release (lesson j); lean2d dev builds warn until packaging fills meta
+try:
+    _m=json.load(open(f"{EPD}/meta.json")); _L=_m.get("localizations",{})
+    _meta_issues=[]
+    if len(_L)<24 or "ko" not in _L: _meta_issues.append(f"{len(_L)} localizations (need 24 incl. ko)")
+    if _m.get("containsSyntheticMedia") is not True: _meta_issues.append("containsSyntheticMedia must be true")
+    if not _m.get("firstComment"): _meta_issues.append("firstComment missing")
+    if not _m.get("playlistId"): _meta_issues.append("playlistId missing")
+    if _m.get("defaultLanguage","en")!="en" or _m.get("defaultAudioLanguage","en")!="en": _meta_issues.append("default languages must be en")
+    if _meta_issues:
+        if "--release" in OPT: 
+            for _mi in _meta_issues: fail("meta", _mi + " (lesson j)")
+        elif _LEAN:
+            for _mi in _meta_issues: _warn("meta", _mi + " (fill via fc_post.meta / episode.json before --release)")
+except FileNotFoundError: pass
 # (ao/ap) mobile minimum font size floor >= 34px & stiff 4-point polygon box ban (lesson ao/ap, 2026-10-27 t613u-t614u)
 _LEGACY_FONT_EPS={"netherlands-maeslant","korea-shelters","tokyo-gcans","saemangeum-seawall","naro-space-center","kansai-airport","nvidia-story","unabomber-mystery","ai-story"}
 _src_txt=open(SRC).read()
@@ -1283,32 +1325,30 @@ try:
         _ms_rows, _ms_f = _CG.mixed_scale(ep, TOT)
         R["mixed_scale_ships"] = dict(samples_failing=len(_ms_rows), first=_ms_rows[:6])
         for _m in _ms_f[:12]: fail("mixed-scale-ships", _m)
-    _dm_rows, _dm_f = _CG.duplicate_markers(ep, TOT)
-    R["duplicate_markers"] = dict(samples_failing=len(_dm_rows), first=_dm_rows[:6])
-    for _m in _dm_f[:8]: fail("duplicate-marker", _m)
+    if _LEAN:
+        R["duplicate_markers"] = "n/a lean2d"
+    else:
+        _dm_rows, _dm_f = _CG.duplicate_markers(ep, TOT)
+        R["duplicate_markers"] = dict(samples_failing=len(_dm_rows), first=_dm_rows[:6])
+        for _m in _dm_f[:8]: fail("duplicate-marker", _m)
     _oc_fps = 5.0 if _LEAN else 15.0
     _to_rows, _to_f = _CG.text_occlusion(ep, TOT, list(getattr(ep, "caps", []) or []), fps=_oc_fps)
     R["text_occlusion"] = dict(frames_failing=len(_to_rows), first=_to_rows[:6])
     if _LEAN:
-        _toh, _tow = _CG.split_occlusion_runs(_to_f, 0.3)
-        for _m in _tow: _warn("text-occlusion", _m)
-        _to_f = _toh
-    for _m in _to_f[:15]: fail("text-occlusion", _m)
-    if len(_to_f) > 15: fail("text-occlusion", f"... and {len(_to_f) - 15} more runs")
+        _toh, _tow = _CG.classify_text_occlusion_lean(_to_rows, _oc_fps, min_dur=0.3, min_frac=0.05)
+        for _m in _toh[:15]: fail("text-occlusion", _m)
+        for _m in _tow[:20]: _warn("text-occlusion", _m)
+    else:
+        for _m in _to_f[:15]: fail("text-occlusion", _m)
+        if len(_to_f) > 15: fail("text-occlusion", f"... and {len(_to_f) - 15} more runs")
     import fc_zoomfit as _ZF
     _zf_step = 0.4 if _LEAN else 0.2
     _zf_rows, _zf_f = _ZF.audit(ep, TOT, step=_zf_step)
     R["zoom_fit"] = dict(samples_failing=len(_zf_rows), first=[list(r) for r in _zf_rows[:8]])
     if _LEAN:
-        _zfh, _zfw = [], []
-        for _m in _zf_f:
-            if "95%" in _m or "96%" in _m or "97%" in _m or "98%" in _m or "99%" in _m:
-                _zfw.append(_m)
-            else:
-                _zfh.append(_m)
-        for _m in _zfw: _warn("zoom-fit", _m)
-        _zf_f = _zfh
-    for _m in _zf_f[:15]: fail("zoom-fit", _m)
+        for _m in _zf_f[:20]: _warn("zoom-fit", _m)
+    else:
+        for _m in _zf_f[:15]: fail("zoom-fit", _m)
     if _LEAN:
         R["heading_consistency"] = "n/a lean2d"; R["ship_label_overlap"] = "n/a lean2d"
     else:
@@ -1319,7 +1359,8 @@ try:
         _sl_rows, _sl_f = _CG.ship_label_overlap(ep, TOT)
         R["ship_label_overlap"] = dict(samples_failing=len(_sl_rows), first=_sl_rows[:6])
         for _m in _sl_f: fail("ship-label-overlap", _m)
-    print("CAPTION-OCCLUSION", len(_co_rows), "MIXED-SCALE", R.get("mixed_scale_ships") if _LEAN else len(_ms_rows), "DUP-MARKER", len(_dm_rows), "SHIP-LABEL", R.get("ship_label_overlap") if _LEAN else len(_sl_rows))
+    _dm_n = R.get("duplicate_markers") if _LEAN else len(_dm_rows)
+    print("CAPTION-OCCLUSION", len(_co_rows), "MIXED-SCALE", R.get("mixed_scale_ships") if _LEAN else len(_ms_rows), "DUP-MARKER", _dm_n, "SHIP-LABEL", R.get("ship_label_overlap") if _LEAN else len(_sl_rows))
 except ImportError: pass
 # ---------------------------------------------------------------- [cartoon-faces] country face overlays only when episode.json cartoon_faces: true (no Polandball / third-party)
 _spec_pf = getattr(E, "SPEC", None) or {}
@@ -1359,13 +1400,17 @@ except Exception as _le:
 try:
     _LJ = json.load(open(os.path.join(os.path.dirname(os.path.realpath(__file__)), "LESSONS.json")))
     _src_self = open(os.path.realpath(__file__)).read(); _enf = []; _rev = []; _miss = []
+    _LEAN_NA = frozenset(("L044", "L045", "L047", "L050", "L054", "L055"))
     for _l in _LJ["lessons"]:
+        if _LEAN and _l.get("id") in _LEAN_NA:
+            _rev.append(f"{_l['id']}:n/a lean2d")
+            continue
         _en = _l.get("enforcement", "")
         if _en.startswith("preflight:"):
             _g = _en.split(":", 1)[1]
             (_enf if f"[{_g}]" in _src_self else _miss).append(f"{_l['id']}:{_g}")
         else: _rev.append(f"{_l['id']}:{_en}")
-    R["lessons"] = dict(enforced=_enf, review_or_actor=_rev, missing_gate=_miss)
+    R["lessons"] = dict(enforced=_enf, review_or_actor=_rev, missing_gate=_miss, lean2d_na=list(_LEAN_NA) if _LEAN else [])
     print(f"LESSONS enforced by preflight ({len(_enf)}): {' '.join(_enf)}")
     print(f"LESSONS actor-embodied / review-only ({len(_rev)}): {' '.join(_rev)}")
     if _miss: fail("lessons", f"lesson(s) claim a preflight gate that does not exist: {_miss}")

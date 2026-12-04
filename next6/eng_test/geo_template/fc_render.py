@@ -15,7 +15,8 @@ import os, sys, json, hashlib, time, math, subprocess, numpy as np
 
 ENC = ["-c:v", "libx264", "-preset", "medium", "-crf", "15", "-pix_fmt", "yuv420p"]   # identical to epkit 'part'
 TPL = os.path.dirname(os.path.abspath(__file__))
-ROOT = "/workspace/next6/eng_test"
+sys.path.insert(0, TPL)
+from fc_paths import ENG_TEST as ROOT, FC_CACHE
 
 # ------------------------------------------------------------------ signatures
 def _stable(o, depth=0):
@@ -85,7 +86,7 @@ def chunk_sigs(ep, jobs, global_sig, fps):
         out.append(h.hexdigest())
     return out
 
-CACHE = os.environ.get("FC_CACHE", "/workspace/next6/.fc_cache")
+CACHE = FC_CACHE
 CACHE_MAX_GB = float(os.environ.get("FC_CACHE_GB", "3"))
 def chunk_dir(ep):
     """chunk cache lives OUTSIDE build_ggt so the standing cleanup rule (rm parts/video.mp4/mix.wav) keeps working."""
@@ -152,6 +153,10 @@ def _render_chunk(job):
 def warm(ep):
     """load everything forked workers should share: map layers, typefaces, FX textures, sprites (one frame per actor window)."""
     import mapr3 as M
+    for a in getattr(ep, "actors", []) or []:
+        a._render_ep = ep
+    if hasattr(M, "prewarm_layer_cache"):
+        M.prewarm_layer_cache()
     M.layers()
     try:
         import ggt_cinema_skills as CS
@@ -183,6 +188,80 @@ def render_video(ep, B, P=None, chunk=None, force=None):
     if todo:
         global _EP
         _EP = ep; tw = time.time(); warm(ep); stats["warm_s"] = round(time.time() - tw, 2)
+        if os.environ.get("FC_RENDER_PROFILE") == "1" and ep.tl.nframes > 0:
+            import time as _time
+            import skia as _skia
+            import mapr3 as _M
+            import gt as _gt
+            _n = ep.tl.nframes
+            _idx = sorted({int(round(x * (_n - 1))) for x in np.linspace(0, 1, 12)})
+            _map_t = _act_t = _actors_t = 0.0
+            _frame_base_t = _frame_post_t = _keepout_t = 0.0
+            _by_type = {}
+            import fc_keepout as _KO
+            _KO._PROFILE_KO_S = 0.0
+            for fi in _idx:
+                t = fi / FPS
+                surf = _skia.Surface(_M.W, _M.H)
+                t0 = _time.time()
+                _M.draw_base(surf.getCanvas(), ep.cam(t)[1])
+                _map_t += _time.time() - t0
+                t0 = _time.time()
+                base = surf.makeImageSnapshot()
+                cv = _skia.Surface(_M.W, _M.H).getCanvas()
+                cv.drawImage(base, 0, 0)
+                view = ep.cam(t)[1]
+                for a in ep.actors:
+                    if not (getattr(a, "t0", 0) <= t <= getattr(a, "t1", 0)):
+                        continue
+                    ta = _time.time()
+                    try:
+                        a.draw(cv, view, t)
+                    except Exception:
+                        pass
+                    dt = _time.time() - ta
+                    _by_type[type(a).__name__] = _by_type.get(type(a).__name__, 0.0) + dt
+                    _actors_t += dt
+                tb = _time.time()
+                try:
+                    _ko0 = _KO._PROFILE_KO_S
+                    _b = ep.base(t)
+                    _keepout_t += _KO._PROFILE_KO_S - _ko0
+                    _frame_base_t += _time.time() - tb
+                    tp = _time.time()
+                    pf = ep.postfx(t)
+                    _M.post(_b, int(t * FPS), pf.get("vign", 0.5), pf.get("sep", 0.0), pf.get("bright", 1.0), pf.get("flash", 0.0))
+                    _frame_post_t += _time.time() - tp
+                except Exception:
+                    pass
+                t0 = _time.time()
+                ep.frame(t)
+                _act_t += _time.time() - t0
+            _enc_t = 0.0
+            if todo:
+                f0, f1, o = todo[0]
+                prof = o + ".prof.mp4"
+                t0 = _time.time()
+                try:
+                    _render_chunk((f0, min(f0 + 3, f1), prof))
+                    _enc_t = _time.time() - t0
+                finally:
+                    try:
+                        os.remove(prof)
+                    except OSError:
+                        pass
+            stats["profile"] = dict(
+                sample_frames=len(_idx),
+                sample_indices=_idx,
+                map_base_s=round(_map_t, 3),
+                actors_draw_s=round(_actors_t, 3),
+                episode_base_s=round(_frame_base_t, 3),
+                episode_post_grade_s=round(_frame_post_t, 3),
+                keepout_s=round(_keepout_t, 3),
+                full_frame_s=round(_act_t, 3),
+                by_actor_type={k: round(v, 3) for k, v in sorted(_by_type.items(), key=lambda kv: -kv[1])[:12]},
+                encode_sample_s=round(_enc_t, 3),
+            )
         os.environ.setdefault("OMP_NUM_THREADS", "1")
         import multiprocessing as mp
         tr = time.time()

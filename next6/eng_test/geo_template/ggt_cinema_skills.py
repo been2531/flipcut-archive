@@ -11,6 +11,8 @@ import os, math, numpy as np, skia
 from PIL import Image, ImageOps
 import gt, props as PR, ggt_kit as K, ggt_fx as FX, cinema_fx as CFX, svg_art as SA, ggt_sprites as GS
 from gt import M, W, H, clamp
+from fc_paths import GEO_TEMPLATE
+_AS = os.path.join(GEO_TEMPLATE, "assets")
 
 _HF_CACHE = {}
 _ARCH_CACHE = {}
@@ -18,7 +20,7 @@ _ARCH_CACHE = {}
 def hf_img(name):
     if name in _HF_CACHE:
         return _HF_CACHE[name]
-    p = f"/workspace/next6/eng_test/geo_template/assets/icons_hf/{name}.png"
+    p = os.path.join(_AS, "icons_hf", f"{name}.png")
     im = skia.Image.open(p) if os.path.exists(p) else None
     _HF_CACHE[name] = im
     return im
@@ -29,7 +31,7 @@ def archival_sticker(filename, w, h, circle=False, rim_px=8, tint_sepia=False):
     key = (filename, int(w), int(h), bool(circle), int(rim_px), bool(tint_sepia))
     if key in _ARCH_CACHE:
         return _ARCH_CACHE[key]
-    p = f"/workspace/next6/eng_test/geo_template/assets/archival/{filename}"
+    p = os.path.join(_AS, "archival", filename)
     pil = Image.open(p).convert("RGB")
     pil = ImageOps.fit(pil, (int(w), int(h)), Image.LANCZOS, centering=(0.5, 0.38))
     arr = np.asarray(pil).astype(np.float32)
@@ -251,8 +253,26 @@ def draw_pill_label(cv, txt, cx, cy, fnt, text_col=(255, 255, 255), bg_col=(10, 
     clean_txt = clean_ascii_label(txt)
     if not clean_txt:
         return
+    from fc_constants import lean_map_labels
+    import fc_lean_label as LL
+
     tw = float(fnt.measureText(clean_txt))
     sz = float(fnt.getSize())
+    cy_clamped = float(cy)
+    if lean_map_labels():
+        fg = tuple(text_col)
+        if border_col and max(border_col) >= 200 and border_col[0] > border_col[2]:
+            fg = tuple(border_col) if sum(border_col) > sum(text_col) else fg
+        x0, y0, x1, y1 = LL.text_bounds_cx_cy(fnt, clean_txt, cx, cy_clamped)
+        _m_cv = cv.getTotalMatrix()
+        _inv_sc = 1080.0 / max(1.0, float(cv.getBaseLayerSize().width()))
+        _r_scr = _m_cv.mapRect(skia.Rect.MakeLTRB(x0, y0, x1, y1))
+        _sx0, _sy0, _sx1, _sy1 = float(_r_scr.left() * _inv_sc), float(_r_scr.top() * _inv_sc), float(_r_scr.right() * _inv_sc), float(_r_scr.bottom() * _inv_sc)
+        _QC_BOXES.append(("label:" + clean_txt, _sx0, _sy0, _sx1, _sy1))
+        if _QC_CUR_T is not None:
+            _QC_TIMED_BOXES.append((float(_QC_CUR_T), int(_QC_CUR_IDX), float(al), "label:" + clean_txt, _sx0, _sy0, _sx1, _sy1))
+        LL.draw_stroked_centered(cv, clean_txt, cx, cy_clamped, fnt, fg, al=al)
+        return
     pw = tw + 2.0 * pad_x
     ph = sz + 2.0 * pad_y
     _m_cv = cv.getTotalMatrix()
@@ -275,7 +295,7 @@ def logo_card_sticker(fname, w=220, h=96, pad=14, rim_px=5, circle=False, bg_col
     key = ("logo_card_v1", fname, int(w), int(h), int(pad), int(rim_px), bool(circle), tuple(bg_col))
     if key in _ARCH_CACHE:
         return _ARCH_CACHE[key]
-    p = f"/workspace/next6/eng_test/geo_template/assets/archival/{fname}"
+    p = os.path.join(_AS, "archival", fname)
     im = Image.open(p).convert("RGBA")
     avail_w = max(16, int(w - 2 * pad))
     avail_h = max(16, int(h - 2 * pad))
@@ -345,7 +365,7 @@ def _lib_sticker(rel_path, target_px=96, rim_px=4):
     key = (rel_path, int(target_px), int(rim_px))
     if key in _LIB_SPRITE_CACHE:
         return _LIB_SPRITE_CACHE[key]
-    p = f"/workspace/next6/eng_test/geo_template/assets/{rel_path}"
+    p = os.path.join(_AS, rel_path)
     pil = Image.open(p).convert("RGBA")
     sc = float(target_px) / max(1, max(pil.size))
     nw, nh = max(1, int(round(pil.width * sc))), max(1, int(round(pil.height * sc)))
@@ -504,7 +524,7 @@ def _asset_sprite(name, target_len_px):
     key = (name, int(target_len_px))
     if key in _ASSET_CACHE:
         return _ASSET_CACHE[key]
-    pil = Image.open(f"/workspace/next6/eng_test/geo_template/assets/icons_hf/{name}.png").convert("RGBA")
+    pil = Image.open(os.path.join(_AS, "icons_hf", f"{name}.png")).convert("RGBA")
     a = np.asarray(pil)[..., 3]
     ys, xs = np.where(a > 12)
     pil = pil.crop((int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1))

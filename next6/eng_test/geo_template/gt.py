@@ -6,7 +6,9 @@ and calls run(Episode(...)).  Times can be numbers or anchors made with at("L03"
 See README.md for the full spec."""
 import os,sys,math,json,pickle,numpy as np,skia
 HERE=os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0,"/workspace/next6/eng_test/remake/geo3d"); sys.path.insert(0,HERE)
+sys.path.insert(0, HERE)
+from fc_paths import REMAKE_GEO3D
+sys.path.insert(0, REMAKE_GEO3D)
 from epkit import Scene,Timeline,fade,seg,pop,M,W,H,FPS,clamp,ease,eio,eo,spring,SAMP
 import fx, props as R
 CY=M.CY
@@ -335,9 +337,16 @@ class Label(Actor):
         x,y=_pos(s.pos,view,t); ox,oy=s.kw.get("off",(0,0)); x+=ox; y+=oy      # opt-in screen-px offset
         if s.kw.get("leader") and al>0.01:
             lx,ly=_pos(s.kw["leader"],view,t); cv.drawLine(x,y+s.size*0.12,lx,ly,R.P((255,255,255),0.9*al,stroke=2.2))
-        if s.kw.get("tf"): M.label(cv,s.txt,x,y,s.size,al,clamp(spring(t-s.t0),0,1.2),col=s.col,tf=s.kw["tf"],track=s.kw.get("track",0.06))
-        elif s.serif: M.label(cv,s.txt,x,y,s.size,al,clamp(spring(t-s.t0),0,1.2),col=R.C((60,36,16)),tf=TF_SERIF,shadow=False,track=0.08)
-        else: M.label(cv,s.txt,x,y,s.size,al,clamp(spring(t-s.t0),0,1.2),col=s.col)
+        k=clamp(spring(t-s.t0),0,1.2)
+        from fc_constants import lean_map_labels
+        if lean_map_labels() and not s.serif and not s.kw.get("tf"):
+            import ggt_sprites as GS
+            import fc_lean_label as LL
+            f=skia.Font(M.TF_LAB if hasattr(M,"TF_LAB") else skia.Typeface(None), s.size); f.setSubpixel(True)
+            tw=f.measureText(s.txt); GS._lstr(cv, s.txt, x-tw/2, y, f, R.C(s.col) if isinstance(s.col,int) else s.col, al=al*k, shadow=True, outline_w=LL.stroke_width(s.size))
+        elif s.kw.get("tf"): M.label(cv,s.txt,x,y,s.size,al,k,col=s.col,tf=s.kw["tf"],track=s.kw.get("track",0.06))
+        elif s.serif: M.label(cv,s.txt,x,y,s.size,al,k,col=R.C((60,36,16)),tf=TF_SERIF,shadow=False,track=0.08)
+        else: M.label(cv,s.txt,x,y,s.size,al,k,col=s.col)
 class Tag(Actor):
     """rounded pill tag with leader line to a point (callout)"""
     z=13

@@ -11,11 +11,12 @@ CC BY / BY-SA credit lines are collected for fc_post.meta to append to the YouTu
 import os, re, json, hashlib, glob
 
 TPL = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(TPL)
+from fc_paths import FLIPCUT_ROOT, MAPS3
+
 ASSETS = os.path.join(TPL, "assets")
-M3 = os.path.join(ROOT, "maps3")
-BGM_MAN = os.path.join(ROOT, "..", "bgm", "MANIFEST.json")
-BGM_DIR = os.path.join(ROOT, "..", "bgm")
+M3 = MAPS3
+BGM_MAN = os.path.join(FLIPCUT_ROOT, "bgm", "MANIFEST.json")
+BGM_DIR = os.path.join(FLIPCUT_ROOT, "bgm")
 
 _NC = re.compile(r"\bNC\b|non[- ]?commercial|noncommercial", re.I)
 _ND = re.compile(r"\bND\b|no[- ]?deriv", re.I)

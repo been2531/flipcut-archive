@@ -10,6 +10,7 @@ Spec value mini-language (inside actor args / camera / extra_sfx):
     [scalars]          -> tuple (colours, ("scr",x,y), (line,word)); nested lists stay lists
 See MODULES.md for the full schema and episode.json of kourou-rocket for a worked example."""
 import os, sys, re, json
+import numpy as np
 TPL = os.path.dirname(os.path.abspath(__file__))
 if TPL not in sys.path: sys.path.insert(0, TPL)
 
@@ -39,6 +40,8 @@ def resolver(named, T):
         if isinstance(v, str):
             if v.startswith("@"): return named[v[1:]]
             if v.startswith("="): return T(v)
+            if v.startswith("flag:"):   # (2026-11-03) flag texture for gt.Cutout tex= (maps3/flags/Flag_of_<name>.png; licence in assets/archival/LICENSES.json)
+                import ggt_kit as _K; return _K.flag("Flag_of_" + v[5:])
             return v
         if isinstance(v, dict): return {k: R(x) for k, x in v.items()}
         if isinstance(v, list):
@@ -51,8 +54,9 @@ def load(ep_file, spec_path=None):
     """build everything the old hand-written ep_ggt.py module exposed (ep, TL, TOT, SEGS, cam, A, THUMB, FOCUS, ...)."""
     HERE = os.path.dirname(os.path.abspath(ep_file))
     spec_path = spec_path or os.path.join(HERE, "episode.json")
-    from fc_constants import apply_style_defaults
+    from fc_constants import apply_style_defaults, set_episode_label_style
     S = apply_style_defaults(json.load(open(spec_path)))
+    set_episode_label_style(S.get("label_style", "ggt3d" if S.get("style") != "lean2d" else "lean_map"))
     import gt, ggt_kit as K, ggt_motion as GM, ggt_fx as FX, ggt_sprites as GS, ggt_cinema_skills as CS, icons_hf
     import fc_actors as FA, fc_geo as G
     import fc_cross_section, fc_before_after, fc_same_scale_compare, fc_dot_density, fc_election, fc_cartoon_faces
@@ -68,14 +72,21 @@ def load(ep_file, spec_path=None):
     if gr.get("name") and gr.get("sea_match"):   # t688u: one sea colour across zoom layers (map ocean == photo ocean, no teal<->navy jump)
         import fc_seamatch; gt.M.set_grade(fc_seamatch.register(gt.M, gr["name"], gr["sea_match"]))
     elif gr.get("name"): gt.M.set_grade(gr["name"])
-    if gr.get("preclean"): gt.M.set_preclean(dict(gr["preclean"]))
+    if gr.get("preclean"):
+        pc = dict(gr["preclean"])
+        # (2026-11-03) land-seam fix is a default: BMNG land base (z<=9, lesson 2026-10-21) + high-zoom tone match (z>9).
+        # Opt out per spec with "land_src": "s2" or "land_hz_m": 0.
+        pc.setdefault("land_src", "bmng"); pc.setdefault("land_match", 1.0); pc.setdefault("land_detail", 1.0); pc.setdefault("land_hz_m", 1200)
+        if not pc.get("land_hz_m"): pc.pop("land_hz_m", None)
+        gt.M.set_preclean(pc)
     if S.get("icons_hf", True): icons_hf.enable(); icons_hf.enable_lib()
     K.set_captions(S.get("captions_style", "ggt"))
     TLK = dict(S["tlk"]); TL = Timeline(HERE, **TLK); lead = S.get("lead", -0.08); T = time_fn(TL, lead)
     # ---- geometry
     named = {}
     for k, p in S.get("points", {}).items(): named[k] = tuple(p)
-    for k, r in S.get("rings", {}).items(): named[k] = G.iso_rings(r["iso"], r.get("lon"), r.get("lat"))
+    for k, r in S.get("rings", {}).items():   # (2026-11-03) {"pts": [[[lon,lat],..],..]} = explicit (e.g. NE 1:10m clipped) rings
+        named[k] = [np.asarray(x, float) for x in r["pts"]] if "pts" in r else G.iso_rings(r["iso"], r.get("lon"), r.get("lat"))
     import fc_searoute as SR
     SR.register_named(named, S)
     for k, sp in S.get("splines", {}).items():
@@ -86,13 +97,42 @@ def load(ep_file, spec_path=None):
     cs = S["camera"]; views = {k: G.V(*v) for k, v in cs.get("views", {}).items()}
     def VW(v): return views[v] if isinstance(v, str) else G.V(*v)
     U0 = VW(cs["start"])
-    SEGS = [(T(a), T(b), VW(v), kind) for a, b, v, kind in cs["segs"]]
+
+    def _widen_lean_arc_kind(kind, va, vb, min_peak_km=3000.0):
+        """Raise arc peak width (km) toward min_peak_km by lowering kind[1] (EaseCam arc divisor)."""
+        import math
+        from fc_constants import W as _W
+        if not isinstance(kind, (tuple, list)) or len(kind) < 2 or kind[0] not in ("arc", "arc2"):
+            return kind
+        lat_m = 0.5 * (math.degrees(2 * math.atan(math.exp(va[1])) - math.pi / 2) + math.degrees(2 * math.atan(math.exp(vb[1])) - math.pi / 2))
+        peak = _W * 6371.0 * math.cos(math.radians(lat_m)) / float(kind[1])
+        if peak >= min_peak_km:
+            return kind
+        scale = peak / min_peak_km
+        return (kind[0], float(kind[1]) * scale)
+
+    SEGS = []
+    _vprev = U0
+    _min_arc = float(cs.get("min_arc_peak_km", 3000 if S.get("style") == "lean2d" else 0))
+    for a, b, v, kind in cs["segs"]:
+        vb = VW(v)
+        if _min_arc > 0 and isinstance(kind, (tuple, list)) and len(kind) >= 2 and kind[0] in ("arc", "arc2"):
+            kind = _widen_lean_arc_kind(kind, _vprev, vb, _min_arc)
+        SEGS.append((T(a), T(b), vb, kind))
+        _vprev = vb
     cam = GM.EaseCam(U0, SEGS, loop=cs.get("loop", True))
+    _motion_lim = cs.get("motion_limits") if isinstance(cs.get("motion_limits"), dict) else None
     # ---- actors
     mods = dict(GS=GS, GM=GM, FX=FX, CS=CS, K=K, gt=gt)
     A = []; aliases = {}
     import fc_hero as HR
+    import fc_lean_fx as _LFX
+    actor_entries = []
     for e in S["actors"]:
+        se = _LFX.sanitize_actor_kw(e, S)
+        if _LFX.actor_allowed(se, S):
+            actor_entries.append(se)
+    for e in actor_entries:
         if e.get("type") in ("GM.CountryLabel", "CountryLabel") and S.get("label_float", 4.0):   # lesson L010: labels never sit frozen
             e = dict(e); e["kw"] = dict({"float": S.get("label_float", 4.0)}, **e.get("kw", {}))
         if e.get("hero"):   # hero_lib reference: library preset supplies type + default kw (episode kw wins)
@@ -107,6 +147,9 @@ def load(ep_file, spec_path=None):
             cls = aliases[key]
         args = [R(x) for x in e.get("args", [])]; kw = {k: R(v) for k, v in e.get("kw", {}).items()}
         A.append(cls(T(e["t0"]), T(e["t1"]), *args, **kw))
+        A[-1].layout_id = len(A) - 1
+        if e.get("beat"):
+            A[-1].layout_beat = e["beat"]
         if e.get("shows"): A[-1].shows = set(getattr(A[-1], "shows", set())) | {str(x).lower() for x in e["shows"]}   # [vo-noun-match] coverage
     # ---- hero tracking shots (lesson L012: hero close-up then pull-back)
     shots = []
@@ -135,11 +178,10 @@ def load(ep_file, spec_path=None):
                         flashes=[(T(t), v) for t, v in E.get("flashes", [])], transitions=E.get("transitions", []), vign=E.get("vign", 0.22),
                         auto_flash=E.get("auto_flash", False), build_dir=E.get("build_dir", "build_ggt"), blurs=S.get("blurs", []),
                         globe=[(T(t), g) for t, g in E.get("globe", [])], **TLK)
-    try:
-        import fc_layout as _FL
-        _FL.solve(ep, caps=CAPS, here=HERE, spec_path=spec_path, log=lambda *a, **k: None)
-    except Exception as _le:
-        print(f"[fc_spec] WARN fc_layout.solve: {_le}", flush=True)
+    if _motion_lim is not None and S.get("style") != "lean2d":
+        cam.apply_motion_limits(**_motion_lim)
+    import fc_layout as _FL
+    _FL.solve(ep, caps=CAPS, here=HERE, spec_path=spec_path, log=lambda *a, **k: None)
     if S.get("style") == "lean2d":
         try:
             import fc_zoomfit as _ZF
@@ -150,7 +192,7 @@ def load(ep_file, spec_path=None):
                     pass  # band available for authors; camera segs should stay inside
         except Exception:
             pass
-    for a, e in zip(A, S["actors"]):
+    for a, e in zip(A, actor_entries):
         if e.get("globe"): a.layer = "screen"; a.globe_fn = ep.globe_at   # drawn after the globe re-projection, positions follow the curvature
     th = dict(S.get("thumb", {}))
     if "view" in th: th["view"] = tuple(th["view"])

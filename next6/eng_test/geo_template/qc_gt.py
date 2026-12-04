@@ -2,16 +2,21 @@
 Template QC: motion/static %, visual-change interval, loudness, Hangul OCR, loop seam, per-second sharpness
 (Laplacian variance on the full-res luma, caption band masked) vs references, contact sheet, side-by-side vs the
 benchmark (GeoGlobeTales xAiHu447QUg) + B1v3 baseline.  Writes measure.json, sharpness.json, contact.jpg, compare_vs_refs.jpg."""
-import sys,os,json,subprocess,numpy as np
-sys.path.insert(0,"/workspace/next6/eng_test/remake/geo3d")
-from PIL import Image,ImageDraw,ImageFont
+import sys, os, json, subprocess, numpy as np
+TPL = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, TPL)
+from fc_paths import REMAKE_GEO3D, ENG_TEST, REMAKE
+sys.path.insert(0, REMAKE_GEO3D)
+from PIL import Image, ImageDraw, ImageFont
 import importlib.util
-spec=importlib.util.spec_from_file_location("qcm","/workspace/next6/eng_test/remake/geo3d/qc.py")
-src=open("/workspace/next6/eng_test/remake/geo3d/qc.py").read().split("m=dict(file=vid")[0]
+_QC_PY = os.path.join(REMAKE_GEO3D, "qc.py")
+spec = importlib.util.spec_from_file_location("qcm", _QC_PY)
+src = open(_QC_PY).read().split("m=dict(file=vid")[0]
 src="\n".join(l for l in src.splitlines() if not l.startswith("vid,D="))
 QC={}; exec(src+"\n",QC)        # reuse dur/motion/loud/grab only
 vid,D=os.path.abspath(sys.argv[1]),os.path.abspath(sys.argv[2]); slug=os.path.basename(D.rstrip("/"))
-BENCH="/workspace/next6/eng_test/research1021/benchmark/xAiHu447QUg.mp4"; B1="/workspace/next6/eng_test/remake/b1v3/b1v3.mp4"
+BENCH = os.path.join(ENG_TEST, "research1021", "benchmark", "xAiHu447QUg.mp4")
+B1 = os.path.join(REMAKE, "b1v3", "b1v3.mp4")
 SC=f"{D}/_qc_scratch"; os.makedirs(SC,exist_ok=True)
 FONT=ImageFont.truetype("/usr/share/fonts/truetype/sand-box/google/Poppins/Poppins-SemiBold.ttf",22)
 def frame_gray(f,t,w=1080,h=1920):
@@ -26,7 +31,7 @@ def sharp_series(f,step=1.0):
 m=dict(file=vid,dur=round(QC["dur"](vid),3),motion=QC["motion"](vid),loudness=QC["loud"](vid))
 r=subprocess.run(["ffprobe","-v","error","-select_streams","v:0","-show_entries","stream=width,height,bit_rate,r_frame_rate:format=bit_rate","-of","json",vid],capture_output=True,text=True)
 pj=json.loads(r.stdout); m["video"]=dict(w=pj["streams"][0]["width"],h=pj["streams"][0]["height"],fps=pj["streams"][0]["r_frame_rate"],mbps=round(int(pj["format"]["bit_rate"])/1e6,2))
-hs=subprocess.run(["/usr/bin/python3","/workspace/next6/eng_test/remake/hscan/scan.py",vid,slug+"_gt"],capture_output=True,text=True).stdout.strip()
+hs=subprocess.run(["/usr/bin/python3", os.path.join(REMAKE, "hscan", "scan.py"), vid, slug + "_gt"], capture_output=True, text=True).stdout.strip()
 m["hangul_ocr"]=hs.splitlines()[0] if hs else "?"
 # loop seam: first vs last frame difference relative to typical 1-frame motion
 a=frame_gray(vid,0.0,270,480); b=frame_gray(vid,m["dur"]-0.04,270,480); c=frame_gray(vid,0.5,270,480)

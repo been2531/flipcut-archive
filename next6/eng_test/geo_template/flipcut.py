@@ -14,9 +14,13 @@ Stages (each cached by an input hash; unchanged inputs are skipped):
 Per-stage seconds + cache hits go to country/<slug>/ggt/qc/flipcut_stages.json.  Never uploads or schedules anything."""
 import os, sys, json, time, hashlib, subprocess, shutil, glob
 os.environ.setdefault("OMP_NUM_THREADS", "1")
-TPL = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(TPL)
+TPL = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, TPL)
-PY_MAP = "/workspace/venv-map/bin/python"; PY_KOKORO = "/workspace/venv-kokoro/bin/python"
+from fc_paths import FLIPCUT_ROOT, ENG_TEST, FC_CACHE, FLIPCUT_SYNC, VENV_MAP, VENV_KOKORO
+
+ROOT = ENG_TEST
+PY_MAP = VENV_MAP
+PY_KOKORO = VENV_KOKORO
 if __name__ == "__main__" and os.path.exists(PY_MAP) and not os.environ.get("FC_REEXEC"):
     try: import skia  # noqa: F401
     except ImportError: os.environ["FC_REEXEC"] = "1"; os.execv(PY_MAP, [PY_MAP] + sys.argv)   # `python3 flipcut.py ...` works too: hop into the render venv
@@ -93,19 +97,41 @@ class Pipeline:
         import fc_lines as _FL
         script_locked, lines = _FL.load_lines(f"{s.HERE}/lines.json")
         try:
-            tts_speed = json.load(open(s.SPEC)).get("episode", {}).get("tts_speed", 1.10)
+            _S = json.load(open(s.SPEC))
+            tts_speed = float(_S["tts_speed"]) if _S.get("tts_speed") is not None else float(_S.get("episode", {}).get("tts_speed", 1.10))
         except Exception:
             tts_speed = 1.10
         PR = json.load(open(f"{TPL}/pronunciations.json")) if os.path.exists(f"{TPL}/pronunciations.json") else {}
         info = json.load(open(f"{s.HERE}/tts/takes.json")) if os.path.exists(f"{s.HERE}/tts/takes.json") else {}
         missing, drift = [], []
+        migrated = False
         for k, txt in lines.items():
             used = None
             for pn, pe in PR.items():
                 if isinstance(pe, dict) and pe.get("tts") and pn.lower() in txt.lower() and pe["tts"] != pn: used = pe["tts"]
-            h = hashlib.md5((txt + "|" + str(used)).encode()).hexdigest()[:10]
-            if not os.path.exists(f"{s.HERE}/tts/{k}_c.wav"): missing.append(k)
-            elif info.get(k, {}).get("hash") != h: drift.append(k)
+            h = _FL.tts_line_hash(txt, used, tts_speed)
+            leg = _FL.tts_line_hash_legacy(txt, used)
+            if not os.path.exists(f"{s.HERE}/tts/{k}_c.wav"):
+                missing.append(k)
+            elif info.get(k, {}).get("hash") not in (h, leg):
+                drift.append(k)
+            elif info.get(k, {}).get("hash") == leg:
+                prev_sp = float(info.get(k, {}).get("speed", tts_speed))
+                if abs(prev_sp - tts_speed) < 1e-3:
+                    info[k] = dict(info[k], hash=h, speed=tts_speed)
+                    migrated = True
+                else:
+                    drift.append(k)
+        if migrated:
+            json.dump(info, open(f"{s.HERE}/tts/takes.json", "w"), indent=1)
+            drift = []
+            for k, txt in lines.items():
+                used = None
+                for pn, pe in PR.items():
+                    if isinstance(pe, dict) and pe.get("tts") and pn.lower() in txt.lower() and pe["tts"] != pn:
+                        used = pe["tts"]
+                if info.get(k, {}).get("hash") != _FL.tts_line_hash(txt, used, tts_speed):
+                    drift.append(k)
         forced = [f for f in s.o["force"] if f == "tts" or f.startswith("tts:")]
         if script_locked and forced and not s.o.get("unlock"):
             print("[tts      ] FAIL script locked — use --unlock to re-voice after lock", flush=True)
@@ -115,7 +141,7 @@ class Pipeline:
         redo += [f.split(":", 1)[1] for f in forced if ":" in f]
         redo = [k for k in dict.fromkeys(redo) if k in lines]
         if drift and not redo: print(f"[tts      ] WARN text changed since synthesis for {drift}; keeping existing approved takes (use --force tts:<L> to re-voice)", flush=True)
-        key = H(lines, fsig(*[f"{s.HERE}/tts/{k}_c.wav" for k in lines]))
+        key = H(lines, round(tts_speed, 3), fsig(*[f"{s.HERE}/tts/{k}_c.wav" for k in lines]))
         if not redo and s.cached("tts", key): return s.skip("tts")
         if redo:
             print(f"[tts      ] synthesising {redo} (max 2 takes, WER<=0.15, speed={tts_speed})", flush=True)
@@ -129,14 +155,19 @@ class Pipeline:
             json.dump(info, open(f"{s.HERE}/tts/takes.json", "w"), indent=1)
             sub = f"{s.HERE}/tts/_redo_lines.json"; json.dump({k: lines[k] for k in redo}, open(sub, "w"), indent=1)
             subprocess.run([PY_KOKORO, f"{ROOT}/tools/takes_nolock.py", s.HERE, sub], check=True, cwd=s.HERE)
-            os.remove(sub); key = H(lines, fsig(*[f"{s.HERE}/tts/{k}_c.wav" for k in lines]))
+            os.remove(sub); key = H(lines, round(tts_speed, 3), fsig(*[f"{s.HERE}/tts/{k}_c.wav" for k in lines]))
         if redo or "wordalign" in s.o["force"] or not os.path.exists(f"{s.HERE}/tts/words.json"):
             try:
                 import fc_wordalign as WA
                 WA.align_episode(s.HERE, lines)
             except Exception as e:
                 print(f"[tts      ] WARN wordalign: {e} (timeline uses proportional fallback)", flush=True)
-        s.done("tts", key, time.time() - t, note=f"{len(lines)} lines, re-voiced={redo}, text-drift kept={[k for k in drift if k not in redo]}")
+        info = json.load(open(f"{s.HERE}/tts/takes.json")) if os.path.exists(f"{s.HERE}/tts/takes.json") else {}
+        wer_warn = [k for k in lines if info.get(k, {}).get("wer_warn")]
+        note = f"{len(lines)} lines, re-voiced={redo}, text-drift kept={[k for k in drift if k not in redo]}"
+        if wer_warn:
+            note += f", WER>{0.15} kept best take (warn): {wer_warn}"
+        s.done("tts", key, time.time() - t, note=note)
     def st_maps(s):
         """mosaics must exist; graded + feathered layers are cached as raw .npy (mapr3 LCACHE) keyed by layer/grade/mtime."""
         t = time.time(); ns = s.load_ns(); import mapr3 as M
@@ -144,7 +175,10 @@ class Pipeline:
         if miss: return s.done("maps", "", time.time() - t, ok=False, note=f"missing mosaics {miss}: fetch them first (MAP_FORMAT.md)")
         key = maps_sig(ns["LAYERS"])
         if s.cached("maps", key) and all(os.path.exists(M._layer_key(n, fe)) for n, a, b, fe in ns["LAYERS"]): return s.skip("maps")
-        M.layers()
+        if hasattr(M, "prewarm_layer_cache"):
+            M.prewarm_layer_cache()
+        else:
+            M.layers()
         s.done("maps", key, time.time() - t, note=f"{len(ns['LAYERS'])} layers graded+cached")
     def st_assets(s):
         t = time.time(); ns = s.load_ns(); import fc_assets
@@ -183,8 +217,14 @@ class Pipeline:
         if s.cached("preflight", key): return s.skip("preflight")
         r = subprocess.run([PY_MAP, f"{TPL}/preflight.py", s.SRC] + (["--release"] if rel else []), capture_output=True, text=True, cwd=s.HERE)
         ok = "PREFLIGHT PASS" in r.stdout
-        fails = [l for l in r.stdout.splitlines() if l.startswith("[") or "FAIL" in l][:12]
-        if not ok: print(r.stdout[-4000:])
+        fails = [l for l in r.stdout.splitlines() if l.startswith("FAIL ") or (l.startswith("[") and "FAIL" in l)][:12]
+        if not ok:
+            print(r.stdout[-4000:])
+            if r.stderr.strip():
+                print(r.stderr[-4000:], file=sys.stderr)
+            if not fails and "PREFLIGHT FAIL" not in r.stdout:
+                tail = (r.stdout + "\n" + r.stderr).strip()[-6000:]
+                fails = [tail[-800:] if tail else "preflight produced no verdict (see stdout/stderr above)"]
         if ok and rel: s.log_staging()
         s.done("preflight", key, time.time() - t, ok=ok, note=("PASS" if ok else "FAIL") + (" (--release)" if rel else ""), fails=fails)
     def log_staging(s):
@@ -214,7 +254,7 @@ class Pipeline:
         key = H(open(f"{B}/timeline.json", "rb").read(), open(f"{B}/sfx.json", "rb").read(), open(f"{B}/music.json", "rb").read(),
                 fsig(*[f"{s.HERE}/tts/{k}_c.wav" for k in tl["lines"]], ep.music["file"]),
                 open(f"{ROOT}/remake/geo3d/mixkit.py", "rb").read(), open(f"{ROOT}/remake/geo3d/mixkit2.py", "rb").read() if os.path.exists(f"{ROOT}/remake/geo3d/mixkit2.py") else b"")
-        cdir = f"/workspace/next6/.fc_cache/{s.slug}"; os.makedirs(cdir, exist_ok=True); cmix = f"{cdir}/mix_{key[:16]}.wav"
+        cdir = os.path.join(FC_CACHE, s.slug); os.makedirs(cdir, exist_ok=True); cmix = f"{cdir}/mix_{key[:16]}.wav"
         hit = os.path.exists(cmix) and "mix" not in s.o["force"]
         import fc_bgm as _BG
         _BG.ensure(ep.music["file"])
@@ -252,7 +292,7 @@ class Pipeline:
     def st_sync(s):
         t = time.time()
         if not s.o["sync"]: s.report.append(("sync", 0.0, "skipped", "pass --sync")); print("[sync     ] skipped (pass --sync)"); return
-        r = subprocess.run(["bash", "/workspace/next6/flipcut_sync.sh"], capture_output=True, text=True)
+        r = subprocess.run(["bash", FLIPCUT_SYNC], capture_output=True, text=True)
         ok = "pushed to github.com" in r.stdout or "no file changes" in r.stdout
         s.done("sync", "", time.time() - t, ok=ok, note=" | ".join(l for l in r.stdout.splitlines() if "pushed" in l or "committed" in l or "ERROR" in l)[:200])
     # -------------------------------------------------------------- driver
@@ -339,7 +379,7 @@ def main(argv):
         import fc_lines as _FL
         _FL.dump_lines(f"{ggt}/lines.json", lines, locked=bool(_o("--lock")))
         open(f"{ggt}/ep_ggt.py", "w").write(
-            'import sys; sys.path.insert(0,"/workspace/next6/eng_test/geo_template")\n'
+            f'import sys; sys.path.insert(0,{TPL!r})\n'
             'import fc_spec; globals().update(fc_spec.load(__file__))\n'
             'if __name__=="__main__": fc_spec.run(globals())\n')
         print(f"created {epd} from template {tmpl}"); return 0
@@ -354,7 +394,7 @@ def main(argv):
     elif cmd == "status": print(json.dumps(p.state, indent=1))
     elif cmd == "clean":
         p.o["only"] = {"cleanup"}; p.run()
-        if "--purge-cache" in argv: shutil.rmtree(f"/workspace/next6/.fc_cache/{slug}", ignore_errors=True); print("purged cache")
+        if "--purge-cache" in argv: shutil.rmtree(os.path.join(FC_CACHE, slug), ignore_errors=True); print("purged cache")
     else: print(__doc__); return 2
     return 0
 
