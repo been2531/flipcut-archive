@@ -37,8 +37,10 @@ KIND_FILL = 'factory_brandmap_fill'
 KIND_LOGO = 'factory_brandmap_logo'
 
 NE_ADMIN1 = Path('/workspace/research/ne/admin1/ne_10m_admin_1_states_provinces.shp')
+NE_ADMIN0 = Path('/workspace/research/ne/admin0/ne_10m_admin_0_countries.shp')
 
 _GEOM = {}
+_GEOM0 = {}
 
 
 # --------------------------------------------------------------------------- #
@@ -69,6 +71,34 @@ def _read_admin1(country):
                         type=str(d.get('type_en') or ''),
                         rings=[list(map(tuple, r_)) for r_ in rings])
     _GEOM[country] = out
+    return out
+
+
+def country_rings(country):
+    """Outer rings of one admin-0 country (10m, PD) in lon/lat.
+
+    Used by the focus lift: an inland country shares the base plate's tone with
+    its neighbours, so at the hook nothing says "this is Germany" — the sea does
+    that job for Japan and cannot for Germany or the US.
+    """
+    if country in _GEOM0:
+        return _GEOM0[country]
+    import shapefile
+
+    r = shapefile.Reader(str(NE_ADMIN0))
+    fields = [f[0] for f in r.fields[1:]]
+    out = []
+    for rec, shp in zip(r.iterRecords(), r.iterShapes()):
+        d = dict(zip(fields, rec))
+        if str(d.get('ADMIN') or '') != country:
+            continue
+        pts = shp.points
+        parts = list(shp.parts) + [len(pts)]
+        for i in range(len(parts) - 1):
+            ring = pts[parts[i]:parts[i + 1]]
+            if len(ring) >= 4:
+                out.append(list(map(tuple, ring)))
+    _GEOM0[country] = out
     return out
 
 
@@ -213,7 +243,8 @@ def _emit(e, host):
 
 def BrandMap(regions, units=None, a=0.0, b=10.0, col=(234, 179, 8),
              alpha=0.90, outline=4, mesh=(255, 255, 255, 78), mesh_w=2,
-             logo_w=230, logo_lead=0.22, logo_off=None, host=None, txt='brandmap'):
+             logo_w=230, logo_lead=0.22, logo_off=None, host=None, txt='brandmap',
+             country=None, lift=0.0, border=None):
     """Emit the fill element and the logo element for one episode.
 
     regions: [{iso, name, t_on, lon, lat, brand:{key,file}, logo_w?, label?}]
@@ -226,7 +257,8 @@ def BrandMap(regions, units=None, a=0.0, b=10.0, col=(234, 179, 8),
     """
     e_fill = dict(kind=KIND_FILL, regions=list(regions), units=list(units or []),
                   a=a, b=b, col=tuple(col), alpha=alpha, outline=outline,
-                  mesh=tuple(mesh), mesh_w=mesh_w, txt=txt, layer='under')
+                  mesh=tuple(mesh), mesh_w=mesh_w, txt=txt, layer='under',
+                  country=country, lift=lift, border=border)
     e_logo = dict(kind=KIND_LOGO, regions=list(regions), a=a, b=b,
                   logo_w=logo_w, lead=logo_lead, t_off=logo_off,
                   txt=txt + ':logos', layer='over')
@@ -265,7 +297,9 @@ def from_spec(spec, country=None, host=None):
                     outline=int(spec.get('outline', 4)),
                     logo_w=int(spec.get('logo_w', 230)),
                     logo_off=spec.get('logo_off'),
-                    host=host, txt=spec.get('slug', 'brandmap'))
+                    host=host, txt=spec.get('slug', 'brandmap'),
+                    country=country, lift=float(spec.get('lift') or 0.0),
+                    border=spec.get('border'))
 
 
 def _rgb(v):
@@ -290,6 +324,44 @@ def draw_fill(fr, view, e, t):
     if al <= 0:
         return
     col = tuple(e.get('col') or (234, 179, 8))
+
+    # Focus lift: the target country reads ~8% brighter than the land around it,
+    # so the hook's silhouette is legible on an inland plate where every
+    # neighbouring country shares the same satellite tone. The sea is untouched
+    # (the polygon is land-only), so no halo appears along the coast.
+    lift = float(e.get('lift') or 0.0)
+    if lift > 0 and e.get('country'):
+        ov = Image.new('RGBA', (W, H), (255, 255, 255, 0))
+        d0 = ImageDraw.Draw(ov)
+        for ring in country_rings(e['country']):
+            pts = [view(lo, la) for lo, la in ring[::2]]
+            if len(pts) >= 3:
+                d0.polygon(pts, fill=(255, 255, 255, int(round(255 * lift))))
+        fr.alpha_composite(ov.filter(ImageFilter.GaussianBlur(2.0)))
+    # Country edge: the lift alone is a tone step, not a shape — on a hook where
+    # every neighbour is the same green, the outline is what tells the eye where
+    # the country starts. Drawn as a dark halo under a light line so it survives
+    # both snow and forest.
+    bd = e.get('border')
+    if bd and e.get('country'):
+        ov = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+        d0 = ImageDraw.Draw(ov)
+        for ring in country_rings(e['country']):
+            pts = [view(lo, la) for lo, la in ring]
+            if len(pts) >= 3:
+                w = int(bd.get('w', 3))
+                d0.line(pts, fill=tuple(bd.get('halo', (0, 0, 0))) + (int(170 * bd.get('alpha', 0.55)),),
+                        width=w + 3, joint='curve')
+        ov = ov.filter(ImageFilter.GaussianBlur(1.4))
+        fr.alpha_composite(ov)
+        ov = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+        d0 = ImageDraw.Draw(ov)
+        for ring in country_rings(e['country']):
+            pts = [view(lo, la) for lo, la in ring]
+            if len(pts) >= 3:
+                d0.line(pts, fill=_rgb(bd.get('col', '#FFFFFF')) + (int(255 * bd.get('alpha', 0.55)),),
+                        width=int(bd.get('w', 3)), joint='curve')
+        fr.alpha_composite(ov)
 
     # Country mesh: every admin-1 border, so the country reads as provinces
     # before any of them is filled (the reference's thin light lines).
@@ -375,10 +447,16 @@ PULL = 60
 
 
 def _sprite(r, w):
+    # Quantised width: the deck follows the zoom, so a continuously varying w
+    # minted a new sprite every frame (hundreds of 300x300 RGBA buffers — the US
+    # sheet render was OOM-killed on it). 6 px steps are invisible on screen.
+    w = max(48, int(round(w / 6.0)) * 6)
     br = r.get('brand') or {}
     key = (br['file'], int(w), tuple(br.get('crop') or ()))
     if key in _SPRITES:
         return _SPRITES[key]
+    if len(_SPRITES) > 240:
+        _SPRITES.clear()
     s = logo_sprite(br['file'], int(w), height=int(w * LOGO_MAX_H),
                     crop=br.get('crop'))
     _SPRITES[key] = s

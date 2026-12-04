@@ -36,13 +36,15 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE / 'modules'))
 
 from modules.core import (W, H, Cam, WHITE, INK, text_sprite, paste,   # noqa: E402
-                          build_mercator, plan_glides, pose_at, collect_reacts)
+                          build_mercator, plan_glides, pose_at, collect_reacts,
+                          interpolate_cam)
 from modules import brandmap as BM                                     # noqa: E402
 from modules.demo_render import render_still                           # noqa: E402
 from modules.searoute import set_ocean_merc                            # noqa: E402
 
 CAP_Y = 1400
 SAFE_BOTTOM = 1500
+PUSH = 1.16          # cut-beat entry scale (see cut_points)
 
 
 # --------------------------------------------------------------------------- #
@@ -66,6 +68,7 @@ def elements(spec, keys=None, holds=None):
     150–215 px (the reference deck sits at 15–20 % of the frame).
     """
     if keys:
+        lo, hi = int(spec.get('logo_min', 165)), int(spec.get('logo_max', 215))
         for r in spec['regions']:
             lon, lat, hd, rot = pose_at(r['t_on'] + 0.45, keys, holds or set())
             cam = Cam(lon, lat, hd, rot)
@@ -76,12 +79,52 @@ def elements(spec, keys=None, holds=None):
                 ring = BM.widest_ring(g['rings'])
             xs = [cam(lo, la)[0] for lo, la in ring]
             uw = max(xs) - min(xs)
-            r['logo_w'] = int(min(215, max(165, 0.78 * uw)))
+            r['logo_w'] = int(min(hi, max(lo, 0.78 * uw)))
     return BM.from_spec(spec)
 
 
+def outro_shots(spec):
+    """Outro as a list of shots: [{arrive, lon, lat, hd, caption, caption_t}].
+
+    One shot is the compact case (Japan's first cut pulled back over the whole
+    belt). A country whose belt is wider than one portrait frame (the east/west
+    halves of Japan, the US) needs two: the deck cannot shrink far enough to keep
+    8 logos legible over 1 000 km, and the module is honest about it (a mark that
+    would have to drift > 130 px from its hometown is not drawn at all), so the
+    eighth logo simply vanished from the single-shot outro. Two shots — the half
+    that just closed, then a cut to the other half — keep every mark on its own
+    ground. `cut: true` on a shot makes the join a hard cut, not a glide.
+    """
+    o = spec['outro']
+    return [o] if isinstance(o, dict) else list(o)
+
+
+def cut_points(spec):
+    """Hard cuts: a beat that opens its own camera segment, or an outro shot.
+
+    A continent is not a prefecture chain: the US hops are 10-23° apart, and a
+    glide that big needs ~6 s at the house pan cap. Asked for a 2.6 s beat the
+    planner simply starts the move earlier, so the beat's fill lands while the
+    camera is still crossing Nevada (measured at hd 26: 9 s of glide for the
+    Texas beat). The format's answer is a cut — each state gets its own frame,
+    the hold drift keeps it alive, and the deck still accumulates.
+    """
+    out = []
+    for r in spec['regions']:
+        cam = r.get('cam') or {}
+        if r.get('cut'):
+            t = round(float(r['t_on']) - 0.62, 3)
+            out.append(dict(t=t, kind='beat',
+                            pose=(float(cam['lon']), float(cam['lat']), float(cam['hd']))))
+    for s in outro_shots(spec)[1:]:
+        if s.get('cut'):
+            out.append(dict(t=float(s['arrive']), kind='shot',
+                            pose=(float(s['lon']), float(s['lat']), float(s['hd']))))
+    return sorted(out, key=lambda c: c['t'])
+
+
 def targets(spec):
-    """Camera destinations: hook pose, one per unit, outro.
+    """Camera destinations: hook pose, one per unit, outro shot(s).
 
     A unit's beat frames the BELT it belongs to (`cam`), not the unit alone: the
     format's payoff is the growing yellow mass, so the camera stays wide enough
@@ -100,21 +143,75 @@ def targets(spec):
     cam = dict(lon=spec['hook']['lon'], lat=spec['hook']['lat'], hd=spec['hook']['hd'])
     for r in spec['regions']:
         cam = dict(r.get('cam') or cam)
+        if r.get('cut'):
+            # A cut beat starts its own segment: one target, the pose it settles
+            # on after the push-in (camera() opens it 16 % wider and a little
+            # off-axis, so the beat still moves without travelling the continent).
+            out.append(dict(t=round(r['t_on'] + 1.0, 3), lon=cam['lon'], lat=cam['lat'],
+                            hd=cam['hd']))
+            continue
         out.append(dict(t=round(r['t_on'] - 0.55, 3), lon=cam['lon'], lat=cam['lat'],
                         hd=cam['hd'], snap=bool(r.get('snap'))))
         # a same-pose target keeps the camera on the beat instead of drifting
         # toward the next one the moment the fill lands
         out.append(dict(t=round(r['t_on'] + 1.35, 3), lon=cam['lon'], lat=cam['lat'],
                         hd=cam['hd']))
-    o = spec['outro']
-    out.append(dict(t=o['arrive'], lon=o['lon'], lat=o['lat'], hd=o['hd']))
-    out.append(dict(t=spec['total'], lon=o['lon'], lat=o['lat'], hd=o['hd']))
+    for s in outro_shots(spec):
+        out.append(dict(t=s['arrive'], lon=s['lon'], lat=s['lat'], hd=s['hd']))
+        out.append(dict(t=round(s['arrive'] + 0.9, 3), lon=s['lon'], lat=s['lat'],
+                        hd=s.get('hd1', s['hd'])))
+    last = outro_shots(spec)[-1]
+    out.append(dict(t=spec['total'], lon=last['lon'], lat=last['lat'], hd=last['hd']))
     return out
 
 
 def camera(spec):
-    keys, holds = plan_glides(targets(spec), spec['total'], hook_k=1.6, settle=1.0)
-    return keys, holds
+    """Keys/holds for the episode, split at every declared cut.
+
+    Each segment is planned independently (its own arrive budget) and then
+    joined: a segment's first key IS the cut, so no glide is spent travelling
+    between them. A segment opens with `hook_k=1.0` so the planner takes the
+    authored pose as the start key instead of synthesising a 1.6x opening zoom.
+    The outgoing frame is frozen one frame before each cut — without that key the
+    gap reads as a slow pan instead of a cut.
+    """
+    fps = float(spec.get('fps', 30))
+    total = float(spec['total'])
+    cuts = cut_points(spec)
+    if not cuts:
+        return plan_glides(targets(spec), total, hook_k=1.6, settle=1.0)
+    all_t = targets(spec)
+    bounds = [0.0] + [c['t'] for c in cuts] + [total]
+    keys, holds = [], set()
+    for i in range(len(bounds) - 1):
+        t0, t1 = bounds[i], bounds[i + 1]
+        seg = [t for t in all_t
+               if ((0.0 <= float(t['t']) < t1 - 1e-6) if i == 0
+                   else (t0 + 1e-6 < float(t['t']) < t1 - 1e-6))]
+        # plan in segment-relative time: plan_glides' hook path always opens at
+        # 0.0, so absolute times would put every segment's first key at 0 s
+        seg = [dict(t=round(float(t['t']) - t0, 3), lon=t['lon'], lat=t['lat'], hd=t['hd'])
+               for t in seg]
+        if i > 0:
+            lo, la, hd = cuts[i - 1]['pose']
+            if cuts[i - 1]['kind'] == 'beat':
+                # enter 16 % wide and ~2 % off-axis: the push-in plus the drift
+                # keeps a single-state beat alive without a continental pan
+                seg = [dict(t=0.02, lon=lo + 0.02 * hd, lat=la + 0.015 * hd,
+                            hd=hd * PUSH)] + seg
+            else:
+                seg = [dict(t=0.0, lon=lo, lat=la, hd=hd)] + seg
+        k, h = plan_glides(seg, t1 - t0, hook_k=(1.6 if i == 0 else 1.0),
+                           settle=(1.0 if i == 0 else 0.2))
+        keys += [(round(t0 + t, 4), lo, la, hd) for t, lo, la, hd in k]
+        holds |= {round(t0 + t, 4) for t in h}
+        pre = round(t1 - 1.0 / fps, 4)
+        if i < len(bounds) - 2 and pre > keys[-1][0] + 1e-6:
+            lo0, la0, hd0 = interpolate_cam(keys, pre)
+            keys.append((pre, lo0, la0, hd0))
+            holds.add(pre)
+    uniq = {round(k[0], 4): k for k in keys}
+    return [uniq[t] for t in sorted(uniq)], holds
 
 
 def captions(spec):
@@ -138,10 +235,10 @@ def captions(spec):
         t0 = r['t_on'] - 0.12
         t1 = r['t_on'] + 1.58
         out.append((t0, t1, cap(r['caption'])))
-    o = spec['outro']
-    if o.get('caption'):
-        t0, t1 = o.get('caption_t') or [o['arrive'] + 0.3, spec['total']]
-        out.append((t0, t1, cap(o['caption'])))
+    for o in outro_shots(spec):
+        if o.get('caption'):
+            t0, t1 = o.get('caption_t') or [o['arrive'] + 0.3, spec['total']]
+            out.append((t0, t1, cap(o['caption'])))
     return out
 
 
@@ -210,7 +307,10 @@ def sheet(spec, times, out, merc=None):
     for r in spec['regions']:
         labels.append((r['t_on'] + 0.9, r['caption']))
     labels.append((times[0], 'HOOK'))
-    labels.append((times[-1], 'OUTRO'))
+    shots = outro_shots(spec)
+    for i, s in enumerate(shots):
+        name = 'OUTRO' if len(shots) == 1 else 'OUTRO ' + str(s.get('name') or i + 1)
+        labels.append((float(s['arrive']) + 0.35, name))
     for i, t in enumerate(times):
         im, cam = still(spec, t, merc=merc, keys=keys, holds=holds, els=els)
         x, y = (i % cols) * w, head + (i // cols) * (h + pad)
@@ -304,6 +404,41 @@ def clip(spec, out, fps=None, merc=None):
     return out
 
 
+def description(spec):
+    """The YouTube description for one episode: credits + trademark notice.
+
+    The deck is made of real company marks, so the upload needs two things the
+    licence manifest cannot carry on its own: the map/source credits the factory
+    rules ask for, and the statement that every logo is its owner's trademark,
+    reproduced to show where that company is headquartered. HQ sources come from
+    the spec so the description can be checked line by line against it.
+    """
+    regions = spec['regions']
+    brands = ', '.join(r['caption'].split(' — ')[0] for r in regions)
+    src = spec.get('sources') or []
+    out = [
+        spec.get('title', spec['slug']),
+        '',
+        f"{len(regions)} brands, {len(regions)} places. Every mark sits on the "
+        f"{spec.get('unit_name', 'region')} its company is headquartered in.",
+        '',
+        'Brands: ' + brands,
+        '',
+        'Sources (company headquarters):',
+    ]
+    for s in src:
+        out.append(f"- {s['brand']}: {s['hq']} ({s['url']})")
+    out += [
+        '',
+        'Map: NASA Blue Marble Next Generation via NASA GIBS (public domain). '
+        'Borders: Natural Earth (public domain).',
+        'Logos: each logo is the trademark of its owner and is shown here to '
+        'identify the company behind a location; they are not affiliated with or '
+        'endorsing this video.',
+    ]
+    return '\n'.join(out) + '\n'
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument('spec')
@@ -311,6 +446,8 @@ def main(argv=None):
     ap.add_argument('--stills')
     ap.add_argument('--clip')
     ap.add_argument('--qc')
+    ap.add_argument('--description', help='write the YouTube description (credits + '
+                                          'trademark notice) for this episode')
     a = ap.parse_args(argv)
     spec = load(a.spec)
     set_ocean_merc(None) if False else None
@@ -332,6 +469,9 @@ def main(argv=None):
     if a.clip:
         clip(spec, a.clip, merc=merc)
         print('clip', a.clip)
+    if a.description:
+        Path(a.description).write_text(description(spec), encoding='utf-8')
+        print('description', a.description)
     q = qc(spec, keys, holds, els)
     print(json.dumps(q, ensure_ascii=False, indent=1))
     if a.qc:

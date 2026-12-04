@@ -7,7 +7,7 @@
   "outline": 4,
   "logo_w": 205,
   "fps": 30,
-  "total": 27.4,
+  "total": 29.6,
   "hook": {
     "lon": 136.4,
     "lat": 36.9,
@@ -21,17 +21,35 @@
     "t1": 2.85,
     "hold_to": 2.75
   },
-  "outro": {
-    "lon": 136.0,
-    "lat": 35.05,
-    "hd": 12.6,
-    "arrive": 25.0,
-    "caption": "Where Japan's\nindustrial base lives",
-    "caption_t": [
-      25.2,
-      27.2
-    ]
-  },
+  "outro": [
+    {
+      "name": "WEST",
+      "arrive": 24.9,
+      "lon": 133.35,
+      "lat": 34.45,
+      "hd": 11.9,
+      "hd1": 12.3,
+      "caption": "Kyushu to Kansai",
+      "caption_t": [
+        25.2,
+        26.8
+      ]
+    },
+    {
+      "name": "EAST",
+      "arrive": 27.0,
+      "cut": true,
+      "lon": 138.5,
+      "lat": 35.35,
+      "hd": 7.7,
+      "hd1": 8.0,
+      "caption": "8 brands,\n8 prefectures",
+      "caption_t": [
+        27.35,
+        29.4
+      ]
+    }
+  ],
   "caption_y": 1400,
   "regions": [
     {
@@ -191,9 +209,10 @@
     6.6,
     9.2,
     11.8,
-    14.4,
     17.0,
-    26.0
+    21.9,
+    25.9,
+    28.6
   ],
   "sources": [
     {

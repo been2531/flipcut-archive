@@ -36,6 +36,10 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'assets' / 'brandmap' / 'logos'
 UA = 'flipcut-ggt/1.0 (asset-prep; contact: been2531)'
 THUMB_W = 1600
+# Marks that are a filled field by design (SAP's blue square, BMW's roundel): the
+# opaque-border test above exists to catch flattened JPG exports, not these, so
+# they are allowed through and drawn as the solid chip the brand actually uses.
+FILLED_MARKS = {'sap'}
 
 # commons file title candidates, first that exists wins
 BRANDS = {
@@ -56,6 +60,25 @@ BRANDS = {
     'toto': ['File:TOTO logo.svg', 'File:Toto logo.svg'],
     'kawasaki': ['File:Kawasaki logo.svg', 'File:Kawasaki Heavy Industries logo.svg'],
     'kyocera': ['File:Kyocera logo.svg'],
+    # Germany (ep 2) — the mark people know, not the group wordmark where the two
+    # differ: Beiersdorf ships NIVEA, its consumer brand.
+    'volkswagen': ['File:Volkswagen logo 2019.svg', 'File:Volkswagen Logo.svg'],
+    'nivea': ['File:NIVEA logo 2021.svg', 'File:Nivea logo.svg'],
+    'thyssenkrupp': ['File:Thyssenkrupp AG Logo 2015.svg'],
+    'basf': ['File:BASF-Logo.svg'],
+    'sap': ['File:SAP 2011 logo.svg', 'File:SAP Logo 2014.svg', 'File:SAP logo.svg'],
+    'mercedes': ['File:Mercedes-Benz Logo 2010.svg', 'File:Mercedes-Benz (2025).svg'],
+    'adidas': ['File:Adidas Logo.svg', 'File:Adidas 2022 logo.svg'],
+    'bmw': ['File:BMW.svg'],
+    # United States (ep 3)
+    'microsoft': ['File:Microsoft logo (2012).svg'],
+    'apple': ['File:Apple logo black.svg'],
+    'exxonmobil': ['File:ExxonMobil Logo.svg'],
+    'walmart': ['File:Walmart logo (2025).svg', 'File:Walmart logo (2008).svg'],
+    'ford': ['File:Ford Motor Company Logo.svg', 'File:Ford-Logo-Vector.svg'],
+    'pg': ['File:Procter & Gamble logo.svg'],
+    'cocacola': ['File:Coca-Cola logo.svg', 'File:The Coca-Cola Company (2020).svg'],
+    'ibm': ['File:IBM logo.svg', 'File:IBM Logo.svg'],
 }
 
 
@@ -89,7 +112,7 @@ def fetch(url, dest: Path):
         dest.write_bytes(r.read())
 
 
-def prep(src: Path, dest: Path):
+def prep(src: Path, dest: Path, filled=False):
     """Trim the transparent margin and report the real ink coverage.
 
     A logo that arrives with a WHITE rectangle (a flattened JPG export) would
@@ -102,7 +125,7 @@ def prep(src: Path, dest: Path):
     # an opaque outer border; a real logo only touches the edge where a glyph
     # is cut off (the Mazda wordmark runs into all four edges).
     border = np.concatenate([a[0], a[-1], a[:, 0], a[:, -1]])
-    if float((border > 200).mean()) > 0.5:
+    if not filled and float((border > 200).mean()) > 0.5:
         return None, f'opaque border {(border > 200).mean() * 100:.0f}% (flattened background)'
     bbox = im.getchannel('A').point(lambda v: 255 if v > 8 else 0).getbbox()
     if not bbox:
@@ -140,7 +163,7 @@ def main(argv):
             print(f'{key}: download failed {e}')
             continue
         dest = OUT / f'{key}.png'
-        im, note = prep(tmp, dest) if tmp.suffix != '.png' else prep(tmp, dest)
+        im, note = prep(tmp, dest, filled=key in FILLED_MARKS)
         tmp.unlink(missing_ok=True)
         if im is None:
             print(f'{key}: REJECTED ({note})')

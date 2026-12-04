@@ -1,0 +1,18 @@
+The Brands That Keep America Alive
+
+8 brands, 8 places. Every mark sits on the state its company is headquartered in.
+
+Brands: Microsoft, Apple, ExxonMobil, Walmart, Coca-Cola, Procter & Gamble, Ford, IBM
+
+Sources (company headquarters):
+- Microsoft: One Microsoft Way, Redmond, WA 98052-6399 (https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000789019&type=10-K)
+- Apple: One Apple Park Way, Cupertino, CA 95014 (https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000320193&type=10-K)
+- ExxonMobil: 22777 Springwoods Village Parkway, Spring, TX 77389 (https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000034088&type=10-K)
+- Walmart: 1 Customer Drive, Bentonville, AR 72716 (https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000104169&type=10-K)
+- Coca-Cola: One Coca-Cola Plaza NW, Atlanta, GA 30313 (https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000021344&type=10-K)
+- Procter & Gamble: One Procter & Gamble Plaza, Cincinnati, OH 45202 (https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000080424&type=10-K)
+- Ford: One American Road, Dearborn, MI 48126 (https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000037996&type=10-K)
+- IBM: 1 New Orchard Road, Armonk, NY 10504 (https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000051143&type=10-K)
+
+Map: NASA Blue Marble Next Generation via NASA GIBS (public domain). Borders: Natural Earth (public domain).
+Logos: each logo is the trademark of its owner and is shown here to identify the company behind a location; they are not affiliated with or endorsing this video.
