@@ -24,6 +24,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import re
 import shutil
 import subprocess
 import sys
@@ -244,10 +245,22 @@ def captions(spec):
 
 
 def title_sprites(spec):
+    """Hook title, auto-fitted to the 920 px safe width like the captions.
+
+    At the fixed 84 px the authored lines measured 942 px (Japan), 1 058 (US)
+    and 1 100 (Germany) — Germany was clipped by the frame edge and the other
+    two sat inside the 80 px margin. The size now walks down until the widest
+    line fits 920 px ("KEEP AMERICA ALIVE" lands at 74 px).
+    """
     h = spec['hook']
     kick = text_sprite(h.get('kicker', ''), 40, (234, 179, 8), stroke=4) if h.get('kicker') else None
-    lines = [text_sprite(t, 84, WHITE, stroke=7) for t in h.get('title') or []]
-    return kick, lines
+    size = 84
+    while True:
+        lines = [text_sprite(t, size, WHITE, stroke=max(4, size // 12))
+                 for t in h.get('title') or []]
+        if max((s.width for s in lines), default=0) <= 920 or size <= 56:
+            return kick, lines
+        size -= 2
 
 
 def draw_text(fr, sprites, t, spec):
@@ -385,18 +398,28 @@ def qc(spec, keys, holds, els, step=0.25):
 # --------------------------------------------------------------------------- #
 # clip
 # --------------------------------------------------------------------------- #
-def clip(spec, out, fps=None, merc=None):
+def clip(spec, out, fps=None, merc=None, t0=0.0, t1=None):
+    """Encode [t0, t1) — a chunk of the cut, default the whole of it.
+
+    Each call opens its own encoder, so a render that does not fit in one
+    process's budget can be split on frame boundaries and joined with the
+    concat demuxer (`render_chunks.py`); identical encoder settings keep the
+    join a stream copy. The camera plan is always built from the FULL spec:
+    planning a truncated episode would change the glide timing and leave a
+    seam at the join.
+    """
     fps = fps or int(spec.get('fps', 30))
     keys, holds = camera(spec)
     els = elements(spec, keys, holds)
     merc = merc or build_mercator()
-    n = int(round(spec['total'] * fps))
+    i0 = int(round(float(t0) * fps))
+    n = int(round((float(t1) if t1 is not None else spec['total']) * fps))
     cmd = ['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y',
            '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(fps),
            '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18',
            '-pix_fmt', 'yuv420p', out]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
-    for i in range(n):
+    for i in range(i0, n):
         im, _cam = still(spec, i / fps, merc=merc, keys=keys, holds=holds, els=els)
         p.stdin.write(np.asarray(im).tobytes())
     p.stdin.close()
@@ -467,10 +490,20 @@ def sheet_from_video(spec, video, out, step=0.4, cols=6, w=240):
     if work.exists():
         shutil.rmtree(work)
     work.mkdir(parents=True)
-    subprocess.run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-i', str(video),
-                    '-vf', f'fps={1.0 / step:.6f}', '-q:v', '2', str(work / 'f_%04d.jpg')],
-                   check=True)
+    # `showinfo` gives the real PTS of every sampled frame: the fps filter picks
+    # the nearest source frame, so a label computed from the index alone can sit
+    # one frame off the thing it claims to show.
+    import math as _m
+    fps = float(spec.get('fps', 30))
+    every = max(1, int(round(fps * step)))
+    r = subprocess.run(['ffmpeg', '-hide_banner', '-y', '-i', str(video),
+                        '-vf', f'select=not(mod(n\\,{every})),showinfo', '-vsync', '0',
+                        '-q:v', '2', str(work / 'f_%04d.jpg')],
+                       capture_output=True, text=True)
+    pts = [float(x) for x in re.findall(r'pts_time:([\d.]+)', r.stderr)]
     files = sorted(work.glob('f_*.jpg'))
+    if len(pts) != len(files):
+        pts = [i * step for i in range(len(files))]
     h = int(round(w * H / W))
     pad, head = 30, 96
     rows = (len(files) + cols - 1) // cols
@@ -487,7 +520,7 @@ def sheet_from_video(spec, video, out, step=0.4, cols=6, w=240):
         labels.append((float(s['arrive']) + 0.35,
                        'OUTRO' if len(shots) == 1 else 'OUTRO ' + str(s.get('name') or i + 1)))
     for i, f in enumerate(files):
-        t = round(i * step, 2)
+        t = round(pts[i], 2)
         im = Image.open(f).resize((w, h), Image.LANCZOS)
         x, y = (i % cols) * w, head + (i // cols) * (h + pad)
         S.paste(im, (x, y + pad))

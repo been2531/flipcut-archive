@@ -344,6 +344,44 @@ def loudness_file(path):
     return measure(path)
 
 
+def stream_durations(path):
+    """(video, audio) stream durations in seconds, from ffprobe."""
+    r = subprocess.run([FFPROBE, '-v', 'error', '-show_entries',
+                        'stream=codec_type,duration', '-of', 'csv=p=0', str(path)],
+                       capture_output=True, text=True)
+    out = {}
+    for line in r.stdout.splitlines():
+        parts = line.split(',')
+        if len(parts) >= 2 and parts[0] in ('video', 'audio'):
+            try:
+                out[parts[0]] = float(parts[1])
+            except ValueError:
+                pass
+    return out.get('video'), out.get('audio')
+
+
+def mux_exact(video, wav, out):
+    """Mux with the audio cut to the video's own length.
+
+    `narrate.mux` maps `-shortest`, but the chunked render's last segment can
+    come out a few frames short (x264 flush at the pipe close), so the assembled
+    video is sometimes 0.1 s shorter than the authored cut while the WAV is
+    exactly `total`. Leaving that alone makes the AAC track outlast the picture
+    by three frames; this trims the audio to the video instead of padding the
+    picture, keeping the delivered video stream a stream copy.
+    """
+    vdur, _ = stream_durations(video)
+    if vdur is None:
+        raise SystemExit(f'no video duration for {video}')
+    subprocess.run([FFMPEG, '-hide_banner', '-loglevel', 'error', '-y',
+                    '-i', str(video), '-i', str(wav),
+                    '-map', '0:v:0', '-map', '1:a:0', '-c:v', 'copy',
+                    '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-ac', '2',
+                    '-t', f'{vdur:.6f}', '-movflags', '+faststart', str(out)],
+                   check=True)
+    return out, vdur
+
+
 def main(argv=None):
     import argparse
     ap = argparse.ArgumentParser(description='BrandMap narration mix')

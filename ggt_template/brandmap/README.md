@@ -49,6 +49,87 @@ python3 brandmap/build.py brandmap/spec/japan_brands.json \
         --description brandmap/descriptions/japan_brands.txt
 ```
 
+## 오디오 — TTS 내레이션 + BGM/SFX
+
+포맷은 무음이었습니다(기존 3편은 영상만). 유튜브 YPP '반복적 콘텐츠' 판정은 편별
+내레이션·해설이 있는지로 갈리므로, 공장의 기존 음성 모듈을 그대로 붙였습니다.
+
+| 편 | 내레이션 | 발화 비율 | 최종 mp4 (ebur128) |
+|---|---|---|---|
+| 일본 | 7줄 · 13.4 s | 45.4 % | **-14.6 LUFS · TP -2.3 dBTP · LRA 10.2** |
+| 독일 | 7줄 · 14.7 s | 49.8 % | **-14.6 LUFS · TP -2.2 dBTP · LRA 8.6** |
+| 미국 | 7줄 · 14.3 s | 44.6 % | **-14.6 LUFS · TP -2.1 dBTP · LRA 8.7** |
+
+```bash
+cd ggt_template
+python3 brandmap/audio.py brandmap/spec/japan_brands.json --wav /tmp/mix.wav   # 음성만 검수
+python3 brandmap/build.py brandmap/spec/japan_brands.json --audio /tmp/mix.wav  # 위와 동일 + 검증
+python3 brandmap/build.py brandmap/spec/japan_brands.json --mp4 out.mp4         # 렌더 + 먹스
+python3 brandmap/build.py brandmap/spec/japan_brands.json --mp4 out.mp4 \
+        --sheet04 sheet.jpg                                                     # 전달 mp4에서 0.4 s 시트
+```
+
+### 스펙의 `narration` 블록
+
+```jsonc
+"narration": {
+  "voice": "M1", "speed": 1.1,
+  "bgm": "assets/audio/bgm_docu_suspense_loop_01.wav",   // 저장소 내 CC0 루프
+  "bed_db": -22.0, "lift_db": 8.0,                       // 목소리 대비 / 무발화 구간 리프트
+  "target_lufs": -14.5, "max_tp": -2.0,
+  "lines": [
+    {"role": "hook",  "t": 0.30, "text": "Eight brands hold Japan together. You know all eight."},
+    {"role": "beat",  "t": 3.75, "text": "Toyota in Aichi. Suzuki in Shizuoka."},
+    {"role": "cta",   "t": 27.35, "text": "Which brand did I miss?"}
+  ]
+}
+```
+
+- **저작된 시작시각**: 각 줄은 그 편의 비트 그리드(`t_on`) 위에 놓입니다. 오디오가 편 길이를
+  정하는 `audio-first`가 아니라, 영상이 정한 29.6/32.0 s 안에 말이 들어가는 쪽(공장의 `authored` 모드)입니다.
+- **검증(`audio.validate`)**: 첫 줄 0.60 s 이내, 줄 순서, 컷 밖 시작 금지, `?`로 끝나는 댓글 유도,
+  그리고 **8개 로고의 브랜드명이 실제로 발화되는지** — 하나라도 빠지면 빌드가 exit 1.
+- **줄 겹침**(`overruns`): 앞 줄 끝이 다음 줄 시작을 0.05 s 안으로 침범하면 실패.
+
+### 왜 VO 컴프레션인가
+
+이 포맷은 발화가 45 %뿐이고 3–4 s짜리 빈 구간을 베드가 메웁니다. 무압축 M1 테이크는
+크레스트가 18–22 dB라, -14.5 LUFS까지 게인을 올리면 플로시브가 트루피크 상한을 4–5 dB
+넘고 리미터가 SFX가 아니라 **목소리**를 깎습니다. 그래서 VO만 3.5:1 @ -25 dB
+(attack 5 ms · release 120 ms · knee 6 · makeup +3.5 dB)로 다듬은 뒤,
+게인 + 트루피크 리미터를 **파일에 대고 반복 측정**해 -14.5 LUFS에 수렴시킵니다
+(`audio.master`, 2패스에서 수렴). 리미터는 목표보다 0.4 dB 낮게(-2.4 dB) 걸어
+AAC 인코딩 오버슈트(≈0.2 dB)가 mp4에서 -2.0 dBTP를 넘지 않게 합니다.
+
+### SFX는 그래픽에 붙습니다
+
+`audio.sfx()`가 비트 그리드에서 이벤트를 만듭니다: 훅 타이틀 `stamp`(-12 dB),
+지역 채움 `fill`(-17 dB), 로고 팝 `popb`(-24 dB, fill +0.22 s), 아웃트로 컷 `whoosh`(-20 dB),
+마지막 자막 `label`. 전부 `modules.narrate._sfx_bank`의 합성 음원이라 추가 라이선스가 없습니다.
+베드는 저장소의 `bgm_docu_suspense_loop_01`(합성 CC0)이고, 발화 구간에서 목소리 -21.9 dB,
+빈 구간에서 +8 dB로 올라갑니다(실측 `bed_vs_voice_gap_db` -14.3 dB).
+
+### 렌더 (청크)
+
+이 박스(2 vCPU)에서 1080×1920 한 프레임이 2.1–3.6 s(`basemap_style.satellite_finish`가 병목)라
+한 편이 33–36분입니다. 셸 한 번이 5분이므로 `brandmap/render_chunks.py`가 짧은 세그먼트(기본 64프레임)
+로 잘라 예산 안에서 이어 돌고, 전부 차면 concat(`-c copy`) → 먹스까지 합니다.
+```bash
+python3 brandmap/render_chunks.py brandmap/spec/usa_brands.json \
+        --out /workspace/downloads/brandmap_us.mp4 --work /tmp/bm_us --budget 240
+```
+- 세그먼트는 `.part.mp4`로 쓰고 완료 시 rename — 중간에 죽은 파일을 다음 호출이 신뢰하지 않습니다.
+- **세그먼트 길이(`--seg-frames`)는 도중에 바꾸지 마세요.** 재개는 인덱스로 하므로 길이가 섞이면
+  같은 구간이 두 번 들어갑니다(이번에 56→40으로 바꿔 3편의 앞부분에 중복이 생겼고, 프레임 대조로 찾아 제거했습니다).
+- 마지막 세그먼트가 x264 flush에서 몇 프레임 짧게 나올 수 있어 `audio.mux_exact`가 오디오를
+  영상 길이에 맞춰 자릅니다(영상 스트림은 copy).
+
+### 훅 타이틀 자동 축소
+
+84 px 고정이면 "KEEP GERMANY ALIVE"가 1 100 px로 프레임 밖까지 나갔습니다(일본 942 px, 미국 1 058 px —
+자막 안전 여백 920 px 초과). `title_sprites`가 자막과 같은 규칙으로 920 px에 맞출 때까지 줄입니다
+(독일 66 px, 미국 74 px, 일본 76 px).
+
 ## 스펙 필드
 
 ```jsonc
