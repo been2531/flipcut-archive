@@ -31,6 +31,7 @@ EE_WIDTH = 6000
 
 OCEAN_DEEP = (9, 24, 44)
 OCEAN_SHELF = (26, 62, 96)
+_BG = OCEAN_DEEP          # Plate.crop fill: must equal the pad's outer row
 LAND_WARM = (232, 214, 180)
 LAND_OLIVE = (150, 158, 112)
 
@@ -187,29 +188,36 @@ def build_ee(width: int = EE_WIDTH, force: bool = False) -> dict:
         out = (out.astype(np.float32) * (1 - w) + base * w).astype(np.uint8)
     # Above 81.5° the Mercator source has nothing but a smeared ice edge; fade it
     # to deep water so the top of the plate is polar night, not a white bar.
-    w = np.clip((np.abs(lats) - 81.5) / 2.0, 0, 1)[:, None, None].astype(np.float32)
+    w = np.clip((np.abs(lats) - 80.0) / 7.0, 0, 1)[:, None, None].astype(np.float32)
     out = (out.astype(np.float32) * (1 - w) + np.asarray(OCEAN_DEEP, np.float32) * w).astype(np.uint8)
+    # Held-back polar ice: the NE2 Arctic/Antarctic ice is near-white, and a
+    # white flag drape (Russia's top band, Greenland's field) disappears into
+    # it. Take ~20 % off the ice above 68° so the drape always reads brighter
+    # than the ground - the ice is not something this format measures.
+    ice = 1.0 - 0.20 * np.clip((np.abs(lats) - 68.0) / 12.0, 0, 1)[:, None, None]
+    out = (out.astype(np.float32) * ice).astype(np.uint8)
     im = Image.fromarray(grade(out)).filter(ImageFilter.UnsharpMask(radius=2.2, percent=70, threshold=2))
 
     # A 9:16 frame is 1.78× taller than it is wide, so a legible Africa-scale
     # window runs past the poles. Pad with the ocean colour and feather the seam
     # instead of letting the plate end as a straight line mid-frame.
-    pad = int(round(h * 0.34))
+    pad = int(round(h * 0.42))
     body = np.asarray(im, dtype=np.uint8)
     # A 9:16 frame showing mid-latitudes is taller than the world, so the plate
-    # has to be tall too. Continue the edge row into open ocean over ~60 rows and
-    # then hold a flat deep-water colour: no seam, no torn band, and nothing in
-    # the padded strip pretends to be geography.
-    feather = 260
-    edge_col = body[0].astype(np.float32)
-    top = np.zeros((pad, width, 3), np.float32)
-    bot = np.zeros((pad, width, 3), np.float32)
-    top[:] = np.asarray(OCEAN_DEEP, np.float32)
-    bot[:] = np.asarray(OCEAN_DEEP, np.float32)
-    for i in range(feather):
-        a = (i + 1) / feather
-        top[pad - 1 - i] = edge_col * (1 - 0.55 * a) * (1 - a) + np.asarray(OCEAN_DEEP, np.float32) * a
-        bot[i] = body[-1] * (1 - 0.55 * a) * (1 - a) + np.asarray(OCEAN_DEEP, np.float32) * a
+    # has to be tall too. Continue the edge row into open ocean: the row is
+    # blurred across the width and then carried into deep water over the whole
+    # pad, so there is no straight seam where the map ends (the old 260-row
+    # feather showed up as a hard horizontal line at wide cameras).
+    from scipy.ndimage import gaussian_filter
+    deep = np.asarray(OCEAN_DEEP, np.float32)
+    top_src = np.repeat(body[:1].astype(np.float32), pad, axis=0)
+    bot_src = np.repeat(body[-1:].astype(np.float32), pad, axis=0)
+    top = gaussian_filter(top_src, sigma=(0.0, width * 0.006, 0), mode='nearest')
+    bot = gaussian_filter(bot_src, sigma=(0.0, width * 0.006, 0), mode='nearest')
+    wtop = np.linspace(1.0, 0.0, pad, dtype=np.float32)[:, None, None] ** 2.0
+    wbot = np.linspace(0.0, 1.0, pad, dtype=np.float32)[:, None, None] ** 2.0
+    top = top * (1 - wtop) + deep * wtop
+    bot = bot * (1 - wbot) + deep * wbot
     side = int(round(width * 0.02))
     body = np.concatenate([body[:, :1].repeat(side, 1), body, body[:, -1:].repeat(side, 1)], axis=1)
     top = np.concatenate([top[:, :1].repeat(side, 1), top, top[:, -1:].repeat(side, 1)], axis=1)
@@ -263,7 +271,7 @@ class Plate:
         want_h = h * km_per_px * p * supersample
         left = self.img.size[0] / 2 + cx_km * p - want_w / 2
         top = self.img.size[1] / 2 - cy_km * p - want_h / 2
-        out = Image.new('RGB', (w * supersample, h * supersample), (10, 22, 40))
+        out = Image.new('RGB', (w * supersample, h * supersample), _BG)
         ix0 = max(0.0, left)
         iy0 = max(0.0, top)
         ix1 = min(float(self.img.size[0]), left + want_w)
@@ -279,6 +287,36 @@ class Plate:
             piece = self.img.crop(box)
             if dx1 > dx0 and dy1 > dy0:
                 piece = piece.resize((dx1 - dx0, dy1 - dy0), Image.BICUBIC)
+                # Feather any side that stops inside the output: at wide cameras
+                # the plate ends mid-frame, and a hard cut there reads as a
+                # straight horizon line across the shot.
+                arr = np.asarray(piece, dtype=np.float32)
+                ph, pw = arr.shape[:2]
+                bg = np.asarray(_BG, np.float32)
+                band = 170
+
+                def _ramp(n, up):
+                    t = np.linspace(0, 1, n) if up else np.linspace(1, 0, n)
+                    return t ** 1.3
+
+                oy = w * supersample, h * supersample
+                if dy0 > 0 and ph:
+                    n = min(band, ph)
+                    r = _ramp(n, True)[:, None, None]
+                    arr[:n] = arr[:n] * r + bg * (1 - r)
+                if dy1 < oy[1] and ph:
+                    n = min(band, ph)
+                    r = _ramp(n, False)[:, None, None]
+                    arr[ph - n:] = arr[ph - n:] * r + bg * (1 - r)
+                if dx0 > 0 and pw:
+                    n = min(band, pw)
+                    r = _ramp(n, True)[None, :, None]
+                    arr[:, :n] = arr[:, :n] * r + bg * (1 - r)
+                if dx1 < oy[0] and pw:
+                    n = min(band, pw)
+                    r = _ramp(n, False)[None, :, None]
+                    arr[:, pw - n:] = arr[:, pw - n:] * r + bg * (1 - r)
+                piece = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
                 out.paste(piece, (dx0, dy0))
         if supersample > 1:
             out = out.resize((w, h), Image.LANCZOS)

@@ -1,0 +1,102 @@
+{
+ "note": "True Size v5 in motion — the overlay frame animated in three beats. Geometry, camera and the landing anchor are inherited from specs/v5_compositions.json (single source of truth); this file adds only what motion needs: the spoken lines, the caption per beat, the beat minimums and the travel window. Beat 1 holds the pair at one equal-area scale in their own places and pushes in slowly; beat 2 keeps pushing while the labels arrive; beat 3 lifts the small country off its own ground and carries it (translation only, never a resize) onto the larger one, then holds the finished v5 frame.",
+ "fps": 30,
+ "cuts": [
+  {
+   "id": "v5m_ep01",
+   "cut": "v5_ep01",
+   "episode": "ep01_greenland_africa",
+   "lines": [
+    "Every web map you have ever used draws Greenland the size of Africa. It is not.",
+    "Mercator stretches the north. Take that away, and this is the area both countries actually cover.",
+    "Fourteen Greenlands fit inside Africa. The map was lying to you the whole time."
+   ],
+   "captions": [
+    "No Mercator stretch. True size.",
+    "One scale for both countries.",
+    "14 Greenlands fit inside Africa."
+   ],
+   "min_dur": [
+    5.8,
+    6.0,
+    13.2
+   ],
+   "text_at": [
+    0.1,
+    0.1,
+    0.22
+   ],
+   "travel": [
+    0.06,
+    0.44
+   ],
+   "arc_km": 700,
+   "open_pad": 0.22,
+   "open_dx_km": 0
+  },
+  {
+   "id": "v5m_ep02",
+   "cut": "v5_ep02",
+   "episode": "ep02_russia_china",
+   "lines": [
+    "Every web map makes Russia look five times the size of China. It is nowhere near.",
+    "Mercator stretches the north. On one equal-area scale, the gap closes a long way.",
+    "China is a little over half of Russia. One point eight of them would fill it."
+   ],
+   "captions": [
+    "No Mercator stretch. True size.",
+    "One scale for both countries.",
+    "China is 56% of Russia's area."
+   ],
+   "min_dur": [
+    5.8,
+    6.0,
+    13.2
+   ],
+   "text_at": [
+    0.1,
+    0.1,
+    0.22
+   ],
+   "travel": [
+    0.06,
+    0.44
+   ],
+   "arc_km": 900,
+   "open_pad": 0.1,
+   "open_dx_km": 1500
+  },
+  {
+   "id": "v5m_ep03",
+   "cut": "v5_ep03",
+   "episode": "ep03_alaska_lower48",
+   "lines": [
+    "Every web map draws Alaska bigger than the entire Lower 48. That is the lie.",
+    "Mercator stretches the north twice over. At its true area, Alaska is a fifth of it.",
+    "Alaska covers twenty percent of the Lower 48. The map had it backwards."
+   ],
+   "captions": [
+    "No Mercator stretch. True size.",
+    "One scale for both countries.",
+    "Alaska covers nearly 20% of the Lower 48."
+   ],
+   "min_dur": [
+    5.8,
+    6.0,
+    13.2
+   ],
+   "text_at": [
+    0.1,
+    0.1,
+    0.22
+   ],
+   "travel": [
+    0.06,
+    0.44
+   ],
+   "arc_km": 800,
+   "open_pad": 0.1,
+   "open_dx_km": 0
+  }
+ ]
+}
