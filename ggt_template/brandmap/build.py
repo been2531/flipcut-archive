@@ -289,10 +289,17 @@ def captions(spec):
                 return sprs
             size -= 2
 
-    for i, r in enumerate(spec['regions']):
-        t0 = r['t_on'] - 0.12
-        t1 = r['t_on'] + 1.58
-        out.append((t0, t1, cap(r['caption'])))
+    if spec.get('beat_captions', True):
+        # The per-beat subtitle is the factory default. Japan's audio-first pass
+        # turns it off (`beat_captions: false`): the logo already carries the
+        # brand, the voice already says the prefecture, and a third copy of the
+        # same two words at the bottom pulled the eye off the map. The `caption`
+        # fields stay in the spec — the sheet labels and the description read
+        # them; only the drawn band goes away.
+        for i, r in enumerate(spec['regions']):
+            t0 = r['t_on'] - 0.12
+            t1 = r['t_on'] + 1.58
+            out.append((t0, t1, cap(r['caption'])))
     for o in outro_shots(spec):
         if o.get('caption'):
             t0, t1 = o.get('caption_t') or [o['arrive'] + 0.3, spec['total']]
@@ -597,7 +604,8 @@ def sheet_from_video(spec, video, out, step=0.4, cols=6, w=240):
     fps = float(spec.get('fps', 30))
     every = max(1, int(round(fps * step)))
     r = subprocess.run(['ffmpeg', '-hide_banner', '-y', '-i', str(video),
-                        '-vf', f'select=not(mod(n\\,{every})),showinfo', '-vsync', '0',
+                        '-vf', f'select=not(mod(n\\,{every})),showinfo',
+                        '-fps_mode', 'passthrough',
                         '-q:v', '2', str(work / 'f_%04d.jpg')],
                        capture_output=True, text=True)
     pts = [float(x) for x in re.findall(r'pts_time:([\d.]+)', r.stderr)]

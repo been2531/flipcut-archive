@@ -6,9 +6,12 @@
   "alpha": 0.94,
   "outline": 4,
   "logo_w": 205,
+  "logo_lead": 0.0,
+  "sfx_pop_lead": 0.22,
+  "beat_captions": false,
   "deck": "rigid",
   "fps": 30,
-  "total": 29.6,
+  "total": 29.8,
   "arrive_lead": 0.2,
   "hook": {
     "lon": 136.4,
@@ -19,22 +22,22 @@
       "THE BRANDS THAT",
       "KEEP JAPAN ALIVE"
     ],
-    "t0": 0.45,
-    "t1": 2.85,
-    "hold_to": 2.75
+    "t0": 0.3,
+    "t1": 3.12,
+    "hold_to": 2.82
   },
   "outro": [
     {
       "name": "JAPAN",
-      "arrive": 25.2,
+      "arrive": 25.42,
       "lon": 135.45,
       "lat": 35.05,
       "hd": 19.2,
       "hd1": 18.7,
       "caption": "8 brands,\n8 prefectures",
       "caption_t": [
-        25.45,
-        29.35
+        25.52,
+        29.8
       ]
     }
   ],
@@ -46,15 +49,163 @@
     "lift_db": 8.0,
     "target_lufs": -14.5,
     "max_tp": -2.0,
+    "timeline": "audio-first",
+    "hook_t": 0.3,
+    "hook_gap": 1.0,
+    "beat_min": 2.6,
+    "beat_gap": 0.45,
+    "outro_gap": 1.5,
+    "outro_lead": 3.45,
+    "cta_gap": 0.75,
+    "cta_lead": 2.05,
+    "tail": 1.0,
     "lines": [
-      {"role": "hook", "t": 0.3, "text": "Eight brands hold Japan together. You know all eight."},
-      {"role": "beat", "t": 3.75, "text": "Toyota in Aichi. Suzuki in Shizuoka."},
-      {"role": "beat", "t": 9.35, "text": "Nissan in Kanagawa. Honda in Tokyo."},
-      {"role": "beat", "t": 14.15, "text": "Panasonic in Osaka. Nintendo in Kyoto."},
-      {"role": "beat", "t": 19.55, "text": "Mazda in Hiroshima. TOTO in Fukuoka."},
-      {"role": "outro", "t": 25.3, "text": "Eight brands. Eight prefectures."},
-      {"role": "cta", "t": 27.35, "text": "Which brand did I miss?"}
-    ]
+      {
+        "role": "hook",
+        "t": 0.3,
+        "text": "Eight brands hold Japan together. You know all eight."
+      },
+      {
+        "role": "beat",
+        "t": 3.87,
+        "text": "Toyota in Aichi."
+      },
+      {
+        "role": "beat",
+        "t": 6.47,
+        "text": "Suzuki in Shizuoka."
+      },
+      {
+        "role": "beat",
+        "t": 9.07,
+        "text": "Nissan in Kanagawa."
+      },
+      {
+        "role": "beat",
+        "t": 11.67,
+        "text": "Honda in Tokyo."
+      },
+      {
+        "role": "beat",
+        "t": 14.27,
+        "text": "Panasonic in Osaka."
+      },
+      {
+        "role": "beat",
+        "t": 16.87,
+        "text": "Nintendo in Kyoto."
+      },
+      {
+        "role": "beat",
+        "t": 19.47,
+        "text": "Mazda in Hiroshima."
+      },
+      {
+        "role": "beat",
+        "t": 22.07,
+        "text": "TOTO in Fukuoka."
+      },
+      {
+        "role": "outro",
+        "t": 25.52,
+        "text": "Eight brands. Eight prefectures."
+      },
+      {
+        "role": "cta",
+        "t": 27.72,
+        "text": "Which brand did I miss?"
+      }
+    ],
+    "measured": {
+      "method": "audio-first: median of 3 Supertonic takes per line, measured after the factory silence trim",
+      "date": "2026-12-05",
+      "speed": 1.1,
+      "durations": [
+        2.57,
+        0.69,
+        1.03,
+        1.02,
+        0.6,
+        1.03,
+        0.9,
+        1.02,
+        0.97,
+        1.45,
+        1.05
+      ],
+      "candidates": [
+        [
+          2.57,
+          2.57,
+          2.7
+        ],
+        [
+          0.34,
+          0.69,
+          0.76
+        ],
+        [
+          0.88,
+          1.03,
+          1.09
+        ],
+        [
+          0.91,
+          1.02,
+          1.12
+        ],
+        [
+          0.49,
+          0.6,
+          0.67
+        ],
+        [
+          0.91,
+          1.03,
+          1.05
+        ],
+        [
+          0.78,
+          0.9,
+          0.96
+        ],
+        [
+          0.94,
+          1.02,
+          1.02
+        ],
+        [
+          0.91,
+          0.97,
+          1.03
+        ],
+        [
+          1.42,
+          1.45,
+          1.58
+        ],
+        [
+          0.95,
+          1.05,
+          1.1
+        ]
+      ],
+      "s_per_syllable": [
+        0.214,
+        0.138,
+        0.147,
+        0.146,
+        0.12,
+        0.129,
+        0.15,
+        0.146,
+        0.162,
+        0.207,
+        0.21
+      ],
+      "speech_s": 12.33,
+      "total": 29.8
+    }
   },
   "caption_y": 1400,
   "regions": [
@@ -64,7 +215,7 @@
       "name": "Aichi",
       "lon": 137.156,
       "lat": 35.082,
-      "t_on": 3.55,
+      "t_on": 3.87,
       "brand": {
         "key": "toyota",
         "file": "assets/brandmap/logos/toyota.png"
@@ -82,7 +233,7 @@
       "name": "Shizuoka",
       "lon": 137.726,
       "lat": 34.711,
-      "t_on": 6.15,
+      "t_on": 6.47,
       "brand": {
         "key": "suzuki",
         "file": "assets/brandmap/logos/suzuki.png"
@@ -100,7 +251,7 @@
       "name": "Kanagawa",
       "lon": 139.638,
       "lat": 35.444,
-      "t_on": 8.75,
+      "t_on": 9.07,
       "brand": {
         "key": "nissan",
         "file": "assets/brandmap/logos/nissan.png"
@@ -118,7 +269,7 @@
       "name": "Tokyo",
       "lon": 139.746,
       "lat": 35.667,
-      "t_on": 11.35,
+      "t_on": 11.67,
       "brand": {
         "key": "honda",
         "file": "assets/brandmap/logos/honda.png",
@@ -142,7 +293,7 @@
       "name": "Osaka",
       "lon": 135.574,
       "lat": 34.739,
-      "t_on": 13.95,
+      "t_on": 14.27,
       "brand": {
         "key": "panasonic",
         "file": "assets/brandmap/logos/panasonic.png"
@@ -160,7 +311,7 @@
       "name": "Kyoto",
       "lon": 135.757,
       "lat": 34.968,
-      "t_on": 16.55,
+      "t_on": 16.87,
       "brand": {
         "key": "nintendo",
         "file": "assets/brandmap/logos/nintendo.png"
@@ -178,7 +329,7 @@
       "name": "Hiroshima",
       "lon": 132.566,
       "lat": 34.568,
-      "t_on": 19.15,
+      "t_on": 19.47,
       "brand": {
         "key": "mazda",
         "file": "assets/brandmap/logos/mazda.png"
@@ -196,7 +347,7 @@
       "name": "Fukuoka",
       "lon": 130.879,
       "lat": 33.883,
-      "t_on": 21.75,
+      "t_on": 22.07,
       "brand": {
         "key": "toto",
         "file": "assets/brandmap/logos/toto.png"
@@ -211,14 +362,15 @@
   ],
   "sheet_times": [
     1.3,
-    4.0,
-    6.6,
-    9.2,
-    11.8,
-    17.0,
-    22.5,
-    25.9,
-    28.6
+    4.4,
+    7.0,
+    9.6,
+    12.2,
+    14.8,
+    17.4,
+    20.0,
+    22.6,
+    26.1
   ],
   "sources": [
     {

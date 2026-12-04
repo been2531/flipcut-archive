@@ -6,7 +6,7 @@
 
 | 편 | 제목 | 행정구역 | 브랜드 (8) | 길이 |
 |---|---|---|---|---|
-| `japan_brands` | The Brands That Keep Japan Alive | 도도부현 (JP-xx) | Toyota · Suzuki · Nissan · Honda · Panasonic · Nintendo · Mazda · TOTO | 29.6 s |
+| `japan_brands` | The Brands That Keep Japan Alive | 도도부현 (JP-xx) | Toyota · Suzuki · Nissan · Honda · Panasonic · Nintendo · Mazda · TOTO | 29.8 s |
 | `germany_brands` | The Brands That Keep Germany Alive | 주/Land (DE-xx) | BMW · adidas · Mercedes-Benz · SAP · BASF · thyssenkrupp · Beiersdorf (NIVEA) · Volkswagen | 29.6 s |
 | `usa_brands` | The Brands That Keep America Alive | 주 (US-xx) | Microsoft · Apple · ExxonMobil · Walmart · Coca-Cola · Procter & Gamble · Ford · IBM | 32.0 s |
 
@@ -56,13 +56,15 @@ python3 brandmap/build.py brandmap/spec/japan_brands.json \
 
 | 편 | 내레이션 | 발화 비율 | 최종 mp4 (ebur128) |
 |---|---|---|---|
-| 일본 | 7줄 · 13.4 s | 45.4 % | **-14.6 LUFS · TP -2.3 dBTP · LRA 10.2** |
+| 일본 | **11줄 · 12.3 s** (audio-first) | 41.4 % | **-14.6 LUFS · TP -2.1 dBTP · LRA 3.8** |
 | 독일 | 7줄 · 14.7 s | 49.8 % | **-14.6 LUFS · TP -2.2 dBTP · LRA 8.6** |
 | 미국 | 7줄 · 14.3 s | 44.6 % | **-14.6 LUFS · TP -2.1 dBTP · LRA 8.7** |
 
 ```bash
 cd ggt_template
 python3 brandmap/audio.py brandmap/spec/japan_brands.json --wav /tmp/mix.wav   # 음성만 검수
+python3 brandmap/audio.py brandmap/spec/japan_brands.json --wav /tmp/mix.wav \
+        --plan /tmp/plan.json            # audio-first: 테이크 측정 → 시각 시간 산출 (JSON)
 python3 brandmap/build.py brandmap/spec/japan_brands.json --audio /tmp/mix.wav  # 위와 동일 + 검증
 python3 brandmap/build.py brandmap/spec/japan_brands.json --mp4 out.mp4         # 렌더 + 먹스
 python3 brandmap/build.py brandmap/spec/japan_brands.json --mp4 out.mp4 \
@@ -77,19 +79,36 @@ python3 brandmap/build.py brandmap/spec/japan_brands.json --mp4 out.mp4 \
   "bgm": "assets/audio/bgm_docu_suspense_loop_01.wav",   // 저장소 내 CC0 루프
   "bed_db": -22.0, "lift_db": 8.0,                       // 목소리 대비 / 무발화 구간 리프트
   "target_lufs": -14.5, "max_tp": -2.0,
+  "timeline": "audio-first",                             // 일본: 시각 시간을 음성에서 역산
+  "hook_t": 0.30, "hook_gap": 1.00, "beat_min": 2.60, "beat_gap": 0.45,
+  "outro_gap": 1.50, "outro_lead": 3.45, "cta_gap": 0.75, "tail": 1.00,
   "lines": [
     {"role": "hook",  "t": 0.30, "text": "Eight brands hold Japan together. You know all eight."},
-    {"role": "beat",  "t": 3.75, "text": "Toyota in Aichi. Suzuki in Shizuoka."},
-    {"role": "cta",   "t": 27.35, "text": "Which brand did I miss?"}
-  ]
+    {"role": "beat",  "t": 3.87, "text": "Toyota in Aichi."},
+    {"role": "beat",  "t": 6.47, "text": "Suzuki in Shizuoka."},   // …8개, 브랜드당 1줄
+    {"role": "outro", "t": 25.52, "text": "Eight brands. Eight prefectures."},
+    {"role": "cta",   "t": 27.72, "text": "Which brand did I miss?"}
+  ],
+  "measured": {"speed": 1.1, "durations": [2.57, 0.69, 1.03, …], "candidates": [[…]]}
 }
 ```
 
-- **저작된 시작시각**: 각 줄은 그 편의 비트 그리드(`t_on`) 위에 놓입니다. 오디오가 편 길이를
-  정하는 `audio-first`가 아니라, 영상이 정한 29.6/32.0 s 안에 말이 들어가는 쪽(공장의 `authored` 모드)입니다.
+- **audio-first (일본 1편, `--plan`)**: ① 줄마다 테이크를 3개 뽑아 **중앙값**을 채택(엔진의 길이 예측이
+  확률적이라 같은 문장이 0.52 s와 0.91 s로 갈렸고, 짧은 쪽은 음절이 잘렸습니다) → ② 실측 길이로
+  타임라인을 풀고 → ③ 그 값을 스펙에 **저작값으로 굳힙니다**. 각 브랜드의 `t_on`이 곧 그 줄의 시작
+  시각이고, `logo_lead: 0.0`이라 로고 팝도 같은 프레임에서 시작합니다(카메라는 `arrive_lead` 0.2 s 전 도착).
+  `measured.durations`는 QC용 대조군: 합성된 테이크가 ±0.02 s 넘게 어긋나면 믹스가 exit 1.
+- **저작 모드(독일·미국)**: 영상이 정한 29.6/32.0 s 안에 말이 들어가는 쪽(공장의 `authored` 모드). 줄은
+  비트 그리드 위에 놓입니다.
 - **검증(`audio.validate`)**: 첫 줄 0.60 s 이내, 줄 순서, 컷 밖 시작 금지, `?`로 끝나는 댓글 유도,
-  그리고 **8개 로고의 브랜드명이 실제로 발화되는지** — 하나라도 빠지면 빌드가 exit 1.
+  **8개 로고의 브랜드명이 실제로 발화되는지**, 그리고 **비트 줄 수 = 지역 수 + 각 비트 줄의 시작 = 그 지역의
+  `t_on`** — 하나라도 빠지면 빌드가 exit 1.
 - **줄 겹침**(`overruns`): 앞 줄 끝이 다음 줄 시작을 0.05 s 안으로 침범하면 실패.
+- **본문 자막**(`beat_captions: false`): 일본은 비트 하단 자막(`Toyota — Aichi`)을 그리지 않습니다.
+  로고가 브랜드를, 음성이 현을 이미 말하는데 같은 두 단어가 한 번 더 뜨면 시선이 지도에서 빠집니다.
+  스펙의 `caption` 필드는 시트 라벨·설명란 때문에 그대로 둡니다.
+- **동기 검수 도구**: `brandmap/verify_sync.py`(voice/mix/mp4 3중 온셋 대조 + 엔벨로프 차트),
+  `brandmap/sync_strip.py`(전달 mp4에서 브랜드별 t_on±프레임 8×4 스트립), `brandmap/probe_tts.py`(줄별 실측).
 
 ### 왜 VO 컴프레션인가
 

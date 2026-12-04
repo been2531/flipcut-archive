@@ -304,6 +304,7 @@ def from_spec(spec, country=None, host=None):
                     alpha=float(spec.get('alpha', 0.90)),
                     outline=int(spec.get('outline', 4)),
                     logo_w=int(spec.get('logo_w', 230)),
+                    logo_lead=float(spec.get('logo_lead', 0.22)),
                     logo_off=spec.get('logo_off'),
                     host=host, txt=spec.get('slug', 'brandmap'),
                     country=country, lift=float(spec.get('lift') or 0.0),
