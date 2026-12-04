@@ -12,6 +12,7 @@
 *.osm
 
 # intermediates / caches
+ggt_template/data/basemap_cache/truesize/
 __pycache__/
 *.pyc
 *.pyo
