@@ -1,0 +1,94 @@
+{
+  "id": "gdp2075",
+  "title": "BIGGEST ECONOMIES IN 2075",
+  "source": "Goldman Sachs, 'The Path to 2075' (2022) — GDP projection, 2075",
+  "credit": "Imagery: EOX Sentinel-2 cloudless 2016 (CC BY 4.0) · Borders: Natural Earth · Music: original synthesis (CC0)",
+  "mark": "@globeflipx",
+  "fps": 30,
+  "sections": {
+    "intro": 3.2,
+    "rank": 2.6,
+    "montage": 0.7,
+    "finale": 5.8
+  },
+  "rank": [
+    {
+      "rank": 10,
+      "cc": "GB",
+      "plate": "uk",
+      "name": "UNITED KINGDOM",
+      "value": 7.6
+    },
+    {
+      "rank": 9,
+      "cc": "DE",
+      "plate": "de",
+      "name": "GERMANY",
+      "value": 8.1
+    },
+    {
+      "rank": 8,
+      "cc": "BR",
+      "plate": "br",
+      "name": "BRAZIL",
+      "value": 8.7
+    },
+    {
+      "rank": 7,
+      "cc": "EG",
+      "plate": "eg",
+      "name": "EGYPT",
+      "value": 10.4
+    },
+    {
+      "rank": 6,
+      "cc": "PK",
+      "plate": "pk",
+      "name": "PAKISTAN",
+      "value": 12.3
+    },
+    {
+      "rank": 5,
+      "cc": "NG",
+      "plate": "ng",
+      "name": "NIGERIA",
+      "value": 13.1
+    },
+    {
+      "rank": 4,
+      "cc": "ID",
+      "plate": "id",
+      "name": "INDONESIA",
+      "value": 13.7
+    },
+    {
+      "rank": 3,
+      "cc": "US",
+      "plate": "us",
+      "name": "UNITED STATES",
+      "value": 51.5
+    },
+    {
+      "rank": 2,
+      "cc": "IN",
+      "plate": "in",
+      "name": "INDIA",
+      "value": 52.5
+    },
+    {
+      "rank": 1,
+      "cc": "CN",
+      "plate": "cn",
+      "name": "CHINA",
+      "value": 57.0
+    }
+  ],
+  "intro_plate": "asia_wide",
+  "intro_cam": {
+    "lon": 100.0,
+    "lat": 22.0,
+    "alt": 1250.0,
+    "tilt": 56.0,
+    "fov": 46.0
+  }
+}
