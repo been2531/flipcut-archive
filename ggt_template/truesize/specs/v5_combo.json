@@ -1,0 +1,177 @@
+{
+ "id": "v5_combo1",
+ "note": "True Size v5 — the 3-combo cut (2026-12-04). The shipped ep01 held one pair on screen for 16.8 s with only the caption changing; the measured references (downloads/truesize_vertical_refs_sheet.png: @Geo Facts 21.86 M, @Destruktor 9.17 M) put a NEW country on screen every 5–8 s, each flight landing inside ~1.3 s. This cut chains the three finished stills (specs/v5_compositions.json) with that clock: 0–8.0 Greenland→Africa, 8.0–16.5 China→Russia, 16.5–25.0 Alaska→Lower 48. Geometry is the stills' own; a part only overrides cam/anchor when the pair does not hold inside a 9:16 frame. One caption per beat, the number in AMBER, the look of v5 untouched.",
+ "fps": 30,
+ "defaults": {
+  "press": 0.93,
+  "flight_q0": 0.22,
+  "arc_km": 700,
+  "open_at": 1.0,
+  "open_pad": 0.0
+ },
+ "combos": [
+  {
+   "cut": "v5_ep01",
+   "flight": [
+    0.0,
+    1.3
+   ],
+   "open_at": 1.0,
+   "arc_km": 700,
+   "lines": [
+    "No Mercator stretch.",
+    "Fourteen Greenlands fit inside Africa.",
+    "Every map draws it as a continent.",
+    "Mercator stretches the north."
+   ],
+   "beats": [
+    {
+     "kind": "hook",
+     "caption": "No Mercator stretch.",
+     "min_dur": 1.3,
+     "text_at": 0.1
+    },
+    {
+     "kind": "land",
+     "caption": "14 Greenlands fit inside Africa.",
+     "hi": "14",
+     "min_dur": 3.0,
+     "text_at": 0.1
+    },
+    {
+     "kind": "why",
+     "caption": "Every map draws it as a continent.",
+     "min_dur": 1.9,
+     "text_at": 0.1
+    },
+    {
+     "kind": "why",
+     "caption": "Mercator stretches the north.",
+     "min_dur": 1.8,
+     "text_at": 0.1
+    }
+   ]
+  },
+  {
+   "still": {
+    "id": "v5_combo1_c2",
+    "episode": "combo1_c2_china_africa",
+    "note": "Built for this cut. The shipped ep02 (China onto Russia) cannot hold Russia whole in a 9:16 frame at a legible China: ~40% of Russia sits outside the frame, so China reads BIGGER than Russia while the caption says 56% — the claim and the picture disagree. Africa as the ground holds both shapes with margins and is the beat the brief asks for (a giant lands on Africa); China is the same verified shape ep02 uses.",
+    "base": {
+     "name": "Africa",
+     "label": "AFRICA",
+     "min_ring_km2": 5000,
+     "ring_tol_km": 8
+    },
+    "over": {
+     "name": "China",
+     "label": "CHINA",
+     "min_ring_km2": 20000,
+     "ring_tol_km": 12
+    },
+    "cam": {
+     "k": 6.9,
+     "dx_km": 0,
+     "dy_km": 0
+    },
+    "over_anchor": {
+     "dx_km": -200,
+     "dy_km": 500
+    },
+    "ground_tint": 0.6,
+    "caption": "3 Chinas fit inside Africa.",
+    "caption_hi": "3",
+    "labels": {
+     "over": {
+      "auto": true,
+      "color": "ink"
+     },
+     "base": {
+      "auto": true,
+      "y_min": 1150
+     }
+    }
+   },
+   "flight": [
+    0.0,
+    1.3
+   ],
+   "open_k": 8.4,
+   "open_at": 0.45,
+   "arc_km": 1200,
+   "lines": [
+    "Africa is not small.",
+    "Three Chinas fit inside Africa.",
+    "The equator is drawn short."
+   ],
+   "beats": [
+    {
+     "kind": "hook",
+     "caption": "Africa is not small.",
+     "min_dur": 1.4,
+     "text_at": 0.1
+    },
+    {
+     "kind": "land",
+     "caption": "3 Chinas fit inside Africa.",
+     "hi": "3",
+     "min_dur": 3.2,
+     "text_at": 0.1
+    },
+    {
+     "kind": "why",
+     "caption": "The equator is drawn short.",
+     "min_dur": 3.9,
+     "text_at": 0.1
+    }
+   ]
+  },
+  {
+   "cut": "v5_ep03",
+   "flight": [
+    0.0,
+    1.3
+   ],
+   "open_k": 5.6,
+   "open_at": 0.55,
+   "arc_km": 700,
+   "override": {
+    "cam": {
+     "k": 4.8,
+     "dx_km": 0,
+     "dy_km": -650
+    },
+    "over_anchor": {
+     "dx_km": 260,
+     "dy_km": 420
+    }
+   },
+   "lines": [
+    "Alaska looks half the country.",
+    "It is twenty percent of the Lower 48.",
+    "One scale. The map was lying."
+   ],
+   "beats": [
+    {
+     "kind": "hook",
+     "caption": "Alaska looks half the country.",
+     "min_dur": 1.45,
+     "text_at": 0.1
+    },
+    {
+     "kind": "land",
+     "caption": "Alaska is 20% of the Lower 48.",
+     "hi": "20%",
+     "min_dur": 3.45,
+     "text_at": 0.1
+    },
+    {
+     "kind": "close",
+     "caption": "One scale. The map was lying.",
+     "min_dur": 3.6,
+     "text_at": 0.1
+    }
+   ]
+  }
+ ]
+}

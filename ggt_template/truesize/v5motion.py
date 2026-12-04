@@ -186,25 +186,42 @@ class MotionCut:
 
 # ------------------------------------------------------------------ fast masks
 def fast_mask(shape, cam, offset=(0.0, 0.0), open_r=0, close_r=0, smooth_px=None,
-              level=104, blur=0.8):
+              level=104, blur=0.8, edge_pad=16):
     """`v5.shape_mask` with scipy morphology — the PIL Min/MaxFilter chain cost
-    0.46 s of the 2.9 s a still frame takes, and it is per frame here."""
+    0.46 s of the 2.9 s a still frame takes, and it is per frame here.
+
+    `edge_pad` replicates the silhouette over the frame border before smoothing.
+    Without it `GaussianBlur` fades the last few pixels of a country that runs
+    off the frame to black, the fill stops ~4 px short of the border and
+    `fast_rim` draws its white band along that inner line — a vertical hairline
+    on a shape entering the frame (2026-12-04, combo cut, t=8.1 s).  Blurring a
+    padded copy keeps the interior bit-identical and makes the frame edge a cut,
+    not a coastline.
+    """
     if not smooth_px:
         smooth_px = float(np.clip(0.34 * cam.k, 2.0, 4.2))
     m = shape.mask(cam, offset=offset, blur=0)
+    pad = max(0, int(edge_pad))
+    if pad:
+        m = Image.fromarray(np.pad(np.asarray(m, np.uint8), pad, mode='edge'))
     m = m.filter(ImageFilter.GaussianBlur(smooth_px)).point(lambda v: 255 if v > level else 0)
     if open_r or close_r:
         # Morphology on the half-resolution silhouette: a 5×5 opening at 540 px
         # is the same 2 px at 1080, and the edge is blurred afterwards anyway.
-        h = m.resize((W // 2, H // 2), Image.BOX)
+        # It runs on the padded canvas too — an opening erodes the border, which
+        # would pull the silhouette back off the frame edge it is entering.
+        ww, hh = m.size
+        h = m.resize((ww // 2, hh // 2), Image.BOX)
         arr = np.asarray(h) > 127
         if open_r:
             arr = ndi.binary_opening(arr, np.ones((2 * open_r + 1,) * 2, bool))
         if close_r:
             arr = ndi.binary_closing(arr, np.ones((2 * close_r + 1,) * 2, bool))
-        m = Image.fromarray(arr.astype(np.uint8) * 255).resize((W, H), Image.BILINEAR)
+        m = Image.fromarray(arr.astype(np.uint8) * 255).resize((ww, hh), Image.BILINEAR)
     if blur:
         m = m.filter(ImageFilter.GaussianBlur(blur))
+    if pad:
+        m = m.crop((pad, pad, pad + W, pad + H))
     return m
 
 

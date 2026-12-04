@@ -139,6 +139,65 @@ python3 -m ggt_template.truesize.v5motion --episode v5m_ep01 --finish
 python3 -m ggt_template.truesize.render --episode ep02_russia_china --style v5
 ```
 
+## v5 combo — three pairs in one 25 s cut (`combo.py`)
+
+Both cuts above spend a whole short on one pair. Measured on the same 2026-12-04
+sheet, the reference channels cut the format the other way round: a new country
+arrives every five to eight seconds, each flight lands inside ~1.3 s, and the
+caption changes only two or three times per pair. That is what `combo.py` does —
+it chains three finished stills and leaves the look to `HookRenderer`.
+
+| part | time | pair | claim on screen |
+|---|---|---|---|
+| 1 | 0.0 – 8.0 s | Greenland → Africa | `14 Greenlands fit inside Africa.` |
+| 2 | 8.0 – 16.5 s | China → Africa | `3 Chinas fit inside Africa.` |
+| 3 | 16.5 – 25.0 s | Alaska → the Lower 48 | `Alaska is 20% of the Lower 48.` |
+
+Every part opens with its own shape already in the air (`flight_q0` 22 %) and
+lands at **1.30 s**; k never rises; one caption per beat, the number in amber;
+the last caption is held to the cut, so the next combo arrives on a hard cut with
+the new shape already moving. A part may name its opening zoom (`open_k`) and how
+far to lean towards the pair's centre (`open_at`): a pair spread across 7–8,000 km
+of Asia or North America fits a 9:16 frame only as a strip, so the opening is
+sized to the frame rather than to the pair's bounding box.
+
+```bash
+python3 -m ggt_template.truesize.combo --stills 0,1.3,8.5,17.8   # look first
+python3 -m ggt_template.truesize.combo --prepare                 # TTS + mix + timeline
+python3 -m ggt_template.truesize.combo --segment 0:300           # segments join in order
+python3 -m ggt_template.truesize.combo --finish --name truesize_v5_combo1
+```
+
+**Why part 2 is China on Africa, not China on Russia.** The brief allowed either.
+The shipped ep02 pair cannot hold its claim in a combo: at any zoom where China is
+legible (k ≤ 9.4) only ~40 % of Russia is inside the frame, so China reads *bigger*
+than its ground while the caption says 56 %. Russia on Africa needs k ≈ 10.6, where
+the 9:16 frame is taller than the map body — a third of the picture is open ocean,
+the plate's Antarctic edge shows at the bottom and Chukotka is clipped at the right.
+Africa as the ground holds China whole with margins at k = 6.9, and "a giant lands
+on Africa" is the brief's own beat (Greenland in part 1, a second giant in part 2).
+
+Three fixes came out of this cut:
+
+* **`fast_mask(edge_pad=16)`** — `GaussianBlur` used to fade the last pixels of a
+  country that runs off the frame to black, so the fill stopped ~4 px short of the
+  border and `fast_rim` drew its white band along that inner line: a vertical
+  hairline on a shape entering frame (t = 8.1 s). The silhouette is now blurred and
+  morphologically opened on an edge-replicated canvas and cropped back; the
+  interior is bit-identical to before.
+* **`south_fade`** — a combo opening has to show the carried country's own place,
+  which makes the frame taller than the map body; the baked plate's smeared
+  Antarctic coast then sat under the caption for the first second. It fades to the
+  plate's deep water exactly like the northern polar night (`polar_fade`), and
+  costs nothing when the frame does not reach that far.
+* **`sheet_exact`** — `qc.extract_frames`'s `fps=1/step` resampler dropped one frame
+  at a segment join, so every label after 14 s on the review sheet sat 0.4 s early
+  (the 16.4 s cell already showed the next combo). The combo sheet selects frames
+  by number, `n = round(t·fps)`, so a label cannot drift from its frame.
+
+Delivered (`downloads/truesize_v5_combo1.mp4`, 25.00 s / 750 frames / −14.5 LUFS /
+−2.4 dBTP / speech 56 %).
+
 Audio is the archive line end to end: `modules.narrate` (Supertonic M1) for the
 three spoken lines, its synthetic SFX bank on the beat table (`whoosh` on the
 lift, `boom` on the landing), the CC0 docu bed at −22 dB under the voice, then a
