@@ -1,0 +1,11 @@
+{
+  "file": "bgm/praise_the_lord_arulo_140.mp3",
+  "title": "Praise the Lord",
+  "artist": "Arulo",
+  "source": "https://mixkit.co/free-stock-music/trap/ (track 262)",
+  "license": "Mixkit Stock Music Free License",
+  "bpm": 140.0,
+  "drop": 27.0,
+  "note": "drop = beat 63 on the 140 BPM grid (2.6s cut = 6 beats → 138.46 BPM). 측정: ACF 140.005 BPM, 컷 격자 정렬 확인.",
+  "mood_tags": ["Hip Hop", "Disturbing", "Relaxed"]
+}
