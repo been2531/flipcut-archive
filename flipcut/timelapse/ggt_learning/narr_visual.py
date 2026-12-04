@@ -118,6 +118,7 @@ class Number:
     t0: float
     word_index: int
     raw: str = ""
+    year: str = ""            # the year the sentence gives this figure, if any
 
 
 def _is_year(tok: str) -> bool:
@@ -129,6 +130,7 @@ def parse_numbers(words: list[dict]) -> list[Number]:
     out: list[Number] = []
     i = 0
     n = len(words)
+    year_ctx = ""
     while i < n:
         tok = str(words[i].get("text", "")).strip()
         low = tok.lower().strip(",.;:")
@@ -138,7 +140,9 @@ def parse_numbers(words: list[dict]) -> list[Number]:
         if re.fullmatch(r"\d[\d,]*(\.\d+)?", low):
             val = float(low.replace(",", ""))
             if _is_year(low) and val >= 1800:
-                # A year is temporal context ("In 2023, ..."), not a quantity to draw.
+                # A year is temporal context ("In 2023, ..."), not a quantity to draw - but it
+                # is the label a comparison value carries, so it is remembered here.
+                year_ctx = low
                 i += 1
                 continue
         elif low in ONES:
@@ -179,7 +183,8 @@ def parse_numbers(words: list[dict]) -> list[Number]:
                 kind, unit, family = prev.kind, prev.unit, prev.family
         text = _fmt(val, unit, family)
         out.append(Number(value=val, text=text, unit=unit, kind=kind, family=family,
-                          t0=float(words[i].get("t0", 0.0)), word_index=i, raw=raw))
+                          t0=float(words[i].get("t0", 0.0)), word_index=i, raw=raw,
+                          year=year_ctx))
         i = j + 1
     return out
 
@@ -306,6 +311,7 @@ def _find_compare(words: list[dict], numbers: list[Number],
                 out.append({"kind": "range", "base": a.value, "new": b.value,
                             "base_text": a.text, "new_text": b.text,
                             "family": a.family, "unit": a.unit,
+                            "base_sub": a.year, "new_sub": b.year,
                             "t0": float(words[j_to].get("t0", 0.0)),
                             "consumes": [a.word_index, b.word_index]})
             continue
@@ -329,6 +335,8 @@ def _find_compare(words: list[dict], numbers: list[Number],
         out.append({"kind": "factor", "base": base, "new": near.value,
                     "base_text": base_text, "new_text": near.text,
                     "family": near.family, "unit": near.unit,
+                    "base_sub": (prev.year if prev is not None else ""),
+                    "new_sub": near.year,
                     "t0": float(words[i].get("t0", 0.0)),
                     "consumes": [near.word_index]})
     return out

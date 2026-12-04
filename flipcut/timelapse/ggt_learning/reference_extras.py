@@ -54,17 +54,26 @@ class ReferenceExtras:
         return cv2.cvtColor(hsv.astype(np.uint8), cv2.COLOR_HSV2BGR)
 
     def canal_water(self, frame_bgr: np.ndarray, grid, lon: float, lat: float, span: float,
-                    color_hex: str = "#3F6E7A") -> np.ndarray:
+                    color_hex: str = "#4E7A86", mix: float = 0.72) -> np.ndarray:
         """Paint canals/lakes/rivers the plate leaves as land (G-ASSET-PLATE).
 
         The plate is DEM hillshade only, so Gatun and the Suez cut sample as olive land.
         This draws every waterway cell in view in a water tone that follows the local
         ocean tone, at least one pixel wide.
+
+        ``mix`` must be high enough that the painted corridor is *blue-dominant* (B-R > 8):
+        at the old 0.38 over olive land (140,130,90) the paint came out ``(111,122,102)``,
+        red-dominant, so a hull at the canal centre line still read as land. At 0.72 toward
+        ``map_color.canal_water_hex`` (#4E7A86) it reads blue-dominant over olive land as well
+        as over Gatun's bright grey lake (panama t=35 came out ``(90,95,97)`` at 0.62 - a gate
+        pass but a grey canal), and the following ``ocean_tone_lock`` puts it on the same
+        reference water tone as the open sea.
         """
         if grid is None:
             return frame_bgr
         out = frame_bgr.copy()
         col = np.array(_hex_bgr(color_hex), dtype=np.float32)
+        a = float(np.clip(mix, 0.0, 1.0))
         lat_scale = 1.0 / math.cos(math.radians(max(-70.0, min(70.0, lat))))
         # inverse of episode_kit.MP_screen: screen px per degree at this span/lat
         px_per_lon = W / float(span)
@@ -90,7 +99,7 @@ class ReferenceExtras:
         m[np.clip(ys.astype(int), 0, H - 1)[:, None], np.clip(xs.astype(int), 0, W - 1)[None, :]] = mask.astype(np.uint8)
         m = cv2.dilate(m, np.ones((3, 3), np.uint8), iterations=2)
         sel = m.astype(bool)
-        out[sel] = (0.62 * out[sel] + 0.38 * col).astype(np.uint8)
+        out[sel] = ((1.0 - a) * out[sel] + a * col).astype(np.uint8)
         return out
 
     # ---- path line / ending ---------------------------------------------

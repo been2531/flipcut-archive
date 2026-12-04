@@ -770,8 +770,43 @@ def measure_edge_smear(bgr: np.ndarray, min_luma: float = EDGE_CONTENT_MIN_LUMA)
     return {"max_smear_1080_px": max_run_1080, "edges_1080_px": edges, "skipped_edges": skipped}
 
 
-def symmetric_border_flicker_pair(a_bgr: np.ndarray, b_bgr: np.ndarray) -> float | None:
-    """Symmetric midpoint-aligned thin-border ridge flicker between two 1080x1920 frames."""
+def pair_registers(ga: np.ndarray, gb: np.ndarray, M_ab: np.ndarray, valid: np.ndarray,
+                   max_mean_diff: float = 24.0) -> bool:
+    """Does ``M_ab`` actually bring frame A onto frame B?
+
+    The ridge pair below only means something when the two frames show the same picture. A
+    whip pan, a plate/LOD swap or a beat-level look change within one sample leaves the affine
+    explaining almost nothing; the ridge difference then measures how far the content moved,
+    not how the border behaved. The interpolation floor for a well-registered pair is a few
+    gray levels (thin lines included), so a mean difference well above it is a pair to skip and
+    report, not to score. ``max_mean_diff`` is a *validity* floor for the comparison — the
+    border gate itself is unchanged.
+    """
+    h, w = ga.shape[:2]
+    wa = cv2.warpAffine(ga, M_ab.astype(np.float32), (w, h), flags=cv2.INTER_LINEAR,
+                        borderMode=cv2.BORDER_REFLECT)
+    vm = cv2.warpAffine(valid, M_ab.astype(np.float32), (w, h), flags=cv2.INTER_NEAREST) > 0
+    if int(vm.sum()) < 1000:
+        return False
+    return float(np.mean(np.abs(wa.astype(np.float32) - gb.astype(np.float32))[vm])) <= max_mean_diff
+
+
+def symmetric_border_flicker_pair(a_bgr: np.ndarray, b_bgr: np.ndarray,
+                                  stats: dict | None = None) -> float | None:
+    """Symmetric midpoint-aligned thin-border ridge flicker between two 1080x1920 frames.
+
+    ``stats`` (optional) collects why a pair could not be measured:
+    ``no_features`` (too few trackable corners), ``no_fit`` (the tracked points do not agree
+    on one transform) and ``unregistered`` (the fitted transform does not bring the two frames
+    into register — the pair shows two different pictures, e.g. a plate swap or a whip the
+    affine cannot follow). A pair that cannot be registered has no border to compare: what it
+    would score is the tracking error, not the border's own brightness. Those pairs are counted
+    and reported, never folded into the median.
+    """
+    if stats is not None:
+        for k in ("pairs", "no_features", "no_fit", "unregistered", "measured"):
+            stats.setdefault(k, 0)
+        stats["pairs"] += 1
     h, w = a_bgr.shape[:2]
     ga = cv2.cvtColor(a_bgr, cv2.COLOR_BGR2GRAY)
     gb = cv2.cvtColor(b_bgr, cv2.COLOR_BGR2GRAY)
@@ -785,16 +820,28 @@ def symmetric_border_flicker_pair(a_bgr: np.ndarray, b_bgr: np.ndarray) -> float
     valid = cv2.erode(u, np.ones((11, 11), np.uint8))
     pts = cv2.goodFeaturesToTrack(ga, maxCorners=280, qualityLevel=0.015, minDistance=20, mask=valid)
     if pts is None or len(pts) < 12:
+        if stats is not None:
+            stats["no_features"] += 1
         return None
     p2, st, _ = cv2.calcOpticalFlowPyrLK(ga, gb, pts, None, winSize=(21, 21), maxLevel=4)
     ok = st.ravel() == 1
     if int(ok.sum()) < 10:
+        if stats is not None:
+            stats["no_features"] += 1
         return None
     M_ab, inl = cv2.estimateAffinePartial2D(pts[ok], p2[ok], method=cv2.RANSAC, ransacReprojThreshold=1.5)
     if M_ab is None or inl is None:
+        if stats is not None:
+            stats["no_fit"] += 1
         return None
     sc = float(math.hypot(M_ab[0, 0], M_ab[1, 0]))
     if float(inl.sum()) / max(1, len(pts)) < 0.40 or not (0.88 <= sc <= 1.13):
+        if stats is not None:
+            stats["no_fit"] += 1
+        return None
+    if not pair_registers(ga, gb, M_ab, valid):
+        if stats is not None:
+            stats["unregistered"] += 1
         return None
     ident = np.array([[1.0, 0.0, 0.0], [0.0, 1.0, 0.0]], dtype=np.float64)
     M_a_mid = 0.5 * (ident + M_ab)
@@ -810,6 +857,8 @@ def symmetric_border_flicker_pair(a_bgr: np.ndarray, b_bgr: np.ndarray) -> float
         return None
     diff = np.abs(ra - rb)[bmask]
     mean_r = float(np.mean(0.5 * (ra + rb)[bmask]))
+    if stats is not None:
+        stats["measured"] += 1
     return float(np.mean(diff) / max(1.0, mean_r))
 
 
@@ -920,11 +969,17 @@ def rhythm_checks(m: dict, table: dict) -> list[dict]:
 
 
 def measure_temporal_border_flicker(video_path: Path, dur_s: float) -> dict:
-    """Sample short 1080p clips across the video to detect border Moire/shimmer during motion."""
+    """Sample short 1080p clips across the video to detect border Moire/shimmer during motion.
+
+    ``skipped`` counts the pairs that could not be registered (see
+    ``symmetric_border_flicker_pair``); they are reported so the sample count on the sheet is
+    the number of pairs the number was actually measured on.
+    """
     if dur_s < 1.2:
-        return {"median": 0.0, "p90": 0.0, "samples": 0}
+        return {"median": 0.0, "p90": 0.0, "samples": 0, "skipped": {}}
     fracs = (0.20, 0.50, 0.68, 0.91)
     scores: list[float] = []
+    stats: dict = {}
     for f in fracs:
         t0 = max(0.0, min(dur_s - 1.1, dur_s * f))
         cmd = [
@@ -943,15 +998,17 @@ def measure_temporal_border_flicker(video_path: Path, dur_s: float) -> dict:
             for i in range(n_fr)
         ]
         for a, b in zip(frs[:-1], frs[1:]):
-            val = symmetric_border_flicker_pair(a, b)
+            val = symmetric_border_flicker_pair(a, b, stats=stats)
             if val is not None:
                 scores.append(val)
+    skipped = {k: v for k, v in stats.items() if k in ("no_features", "no_fit", "unregistered") and v}
     if not scores:
-        return {"median": 0.0, "p90": 0.0, "samples": 0}
+        return {"median": 0.0, "p90": 0.0, "samples": 0, "skipped": skipped}
     return {
         "median": round(float(np.median(scores)), 4),
         "p90": round(float(np.percentile(scores, 90)), 4),
         "samples": len(scores),
+        "skipped": skipped,
     }
 
 
@@ -1155,7 +1212,15 @@ def evaluate_motion_strip(
                 crossfade_overlaps.append({"t_s": c["t_s"], "band_count": c["band_count"], "span_1080_px": c["span_1080_px"]})
                 flag(c["t_s"], "XFD")
 
-    max_pop_pct = round(max([p["pop_pct"] for p in scale_pops], default=0.0), 2)
+    # The gate counts a *label* that changed size. An event the cause classifier names
+    # ``detector_artifact`` is the box, not the label: a neighbouring word joined the dilated
+    # line, a glyph set changed, or no drawn label sat in the box at all (plate ink read as a
+    # line). Those stay in the payload with their cause, and their own count is reported, but
+    # they are not a label scale pop.
+    real_pops = [p for p in scale_pops if p.get("cause") != "detector_artifact"]
+    artifact_pops = [p for p in scale_pops if p.get("cause") == "detector_artifact"]
+    max_pop_pct = round(max([p["pop_pct"] for p in real_pops], default=0.0), 2)
+    max_artifact_pop_pct = round(max([p["pop_pct"] for p in artifact_pops], default=0.0), 2)
     n_xfd = len(crossfade_overlaps)
 
     sh_sum = summarize_shadow_offsets(shadow_samples, rules)
@@ -1175,10 +1240,12 @@ def evaluate_motion_strip(
 
     pop_w = float(rules.get("label_scale_pop_pct_warn", 12.0))
     pop_f = float(rules.get("label_scale_pop_pct_fail", 25.0))
+    artifact_note = (f"; {len(artifact_pops)} detector read(s) up to {max_artifact_pop_pct}% excluded"
+                     if artifact_pops else "")
     add_check(
         "max_label_scale_pop_pct", max_pop_pct,
         "FAIL" if max_pop_pct >= pop_f else ("WARN" if max_pop_pct >= pop_w else "PASS"),
-        f"{len(scale_pops)} pops >= {pop_w}% (FAIL >= {pop_f}%)",
+        f"{len(real_pops)} label scale pops >= {pop_w}% (FAIL >= {pop_f}%){artifact_note}",
     )
 
     yj_w = float(rules.get("subtitle_y_jitter_px_warn", 4.0))
@@ -1245,7 +1312,9 @@ def evaluate_motion_strip(
     add_check(
         "border_flicker_rel", bf["median"],
         "FAIL" if bf["median"] >= bf_f else ("WARN" if bf["median"] >= bf_w else "PASS"),
-        f"median={bf['median']}, p90={bf['p90']} across {bf['samples']} aligned pairs (FAIL >= {bf_f})",
+        f"median={bf['median']}, p90={bf['p90']} across {bf['samples']} aligned pairs (FAIL >= {bf_f})"
+        + (f"; {sum((bf.get('skipped') or {}).values())} unregistered pair(s) skipped"
+           if bf.get('skipped') else ""),
     )
 
     rhythm_metrics = None
@@ -1280,7 +1349,9 @@ def evaluate_motion_strip(
         "summary_counts": {s: statuses.count(s) for s in ("PASS", "WARN", "FAIL")},
         "metrics": {
             "max_label_scale_pop_pct": max_pop_pct,
-            "label_scale_pop_events": scale_pops,
+            "max_detector_artifact_pop_pct": max_artifact_pop_pct,
+            "label_scale_pop_events": real_pops,
+            "detector_artifact_pop_events": artifact_pops,
             "subtitle_y_jitter_range_px": y_range,
             "subtitle_y_jitter_std_px": y_std,
             "subtitle_max_width_px": max_w,
@@ -1299,6 +1370,7 @@ def evaluate_motion_strip(
             "edge_smear_max_px": max_smear_px,
             "edge_smear_t_s": max_smear_t,
             "border_flicker_rel_median": bf["median"],
+            "border_flicker_skipped": bf.get("skipped") or {},
             "border_flicker_rel_p90": bf["p90"],
             "border_flicker_samples": bf["samples"],
             "rhythm": rhythm_metrics,

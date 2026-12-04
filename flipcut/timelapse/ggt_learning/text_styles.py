@@ -362,7 +362,8 @@ class TextStyles:
              font=None, px: float | None = None, bg_luma: float | None = None,
              fill_lock: tuple | None = None,
              scrim_luma: float | None = None,
-             scrim_state: bool | None = None) -> tuple[int, int, int, int]:
+             scrim_state: bool | None = None,
+             plate: bool = False) -> tuple[int, int, int, int]:
         st = self.style(kind) or {}
         fill = _hex(st.get("fill_hex") or "#FFFFFF")
         if kind == "water_body":
@@ -475,6 +476,14 @@ class TextStyles:
             if scrim_on:
                 self._draw_contrast_plate(ov, (px0 + painted[0], py0 + painted[1],
                                               px0 + painted[2], py0 + painted[3]))
+        if plate and painted:
+            # A deliberate thin plate under an editorial figure (the comparison pair): the
+            # reference sets its big values on the map with a quiet dark card so the two
+            # numbers read as one object. Tighter and crisper than the contrast floor above,
+            # which is a rescue, not a style.
+            self._draw_contrast_plate(ov, (px0 + painted[0], py0 + painted[1],
+                                          px0 + painted[2], py0 + painted[3]),
+                                      pad=16, alpha=0.38, blur=3.0)
         ov.alpha_composite(layer, (px0, py0))
         # Layout/collision uses the ink box (what the reader sees), not the padded layer
         # that carries the shadow and stroke margin.
@@ -487,7 +496,7 @@ class TextStyles:
         paint = ((painted[0] + px0, painted[1] + py0, painted[2] + px0, painted[3] + py0)
                  if painted else box)
         self.records.append({"kind": kind, "text": text_main, "sub": text_sub,
-                             "scrim": bool(scrim_on),
+                             "scrim": bool(scrim_on), "plate": bool(plate),
                              "bbox": box, "paint": list(paint), "fill": list(fill[:3]),
                              "stroke_px": stroke_px,
                              "weight": self.__dict__.get("_weight_cache", {}).get(kind),

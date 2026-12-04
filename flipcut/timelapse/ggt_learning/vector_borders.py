@@ -1,8 +1,17 @@
 """Screen-space anti-aliased vector border renderer (zero raster LOD shimmer).
 
-Renders Chaikin-smoothed country borders directly in screen space on a 2x supersampled
-subpixel (shift=4 -> 32x subpixel grid) mask per frame, then composites once so shared
-borders never double-darken and zoom/pan transitions remain temporally rock-solid.
+Renders Chaikin-smoothed country borders directly in screen space on a supersampled
+subpixel mask per frame, then composites once so shared borders never double-darken and
+zoom/pan transitions remain temporally rock-solid.
+
+Ink and width come from the reference measurement, not from taste: ``geoglobetales_presets.json``
+carries, per playlist, the border the reference corpus actually draws — ``modern_geo``
+``overlays.modern_borders`` is ``{"style": "solid hairline", "rgba": [214, 226, 238, 90],
+"width_px": 1.1}`` measured on the 720p reference frames. A 1.1 px line at 35 % alpha is a
+*faint* ridge; a hard-drawn 2.4 px casing under a 1.15 px 66 % hairline read as a heavy
+contrast stroke, which is both further from the reference look and the least temporally stable
+thing on screen: a one-pixel ridge changes brightness by its whole amplitude when the camera
+moves a fraction of a pixel, and motion_strip's border_flicker measures exactly that.
 """
 from __future__ import annotations
 
@@ -14,8 +23,55 @@ import cv2
 import numpy as np
 
 W, H = 1080, 1920
-VECTOR_BORDER_OUTER_PX_1080 = 2.4
+VECTOR_BORDER_OUTER_PX_1080 = 2.4      # legacy dark casing; drawn only when a style has a shadow
 VECTOR_BORDER_INNER_PX_1080 = 1.15
+REF_FRAME_H = 720.0                    # preset frames were measured on 720 x 1280 shorts
+HERE = Path(__file__).resolve().parent
+PRESETS_PATH = HERE / "geoglobetales_presets.json"
+
+# Measured fallbacks (geoglobetales_presets.json -> playlists.<pl>...map_plate.overlays).
+DEFAULT_BORDER_STYLE = {
+    "playlist": "modern_geo",
+    "hair_px_720": 1.1,
+    "hair_rgba": (214, 226, 238, 90),
+    "shadow_px_720": 0.0,
+    "shadow_rgba": (0, 0, 0, 0),
+    "shadow_offset_px_720": 0.0,
+    "source": "measured fallback (modern_geo overlays.modern_borders)",
+}
+
+
+def reference_border_style(playlist: str | None = None, presets_path: Path | None = None) -> dict:
+    """The measured border ink for a playlist (values stay in the preset's 720p units).
+
+    ``modern_geo`` names the layer ``modern_borders``; the historical playlists name it
+    ``borders``. Anything unreadable falls back to the literal measured default, so a missing
+    preset can never turn into a hand-picked width.
+    """
+    style = dict(DEFAULT_BORDER_STYLE)
+    path = Path(presets_path or PRESETS_PATH)
+    try:
+        presets = json.loads(path.read_text(encoding="utf-8"))
+        pls = presets.get("playlists") or {}
+        pl = pls.get(playlist or "modern_geo") or pls.get("modern_geo") or {}
+        ov = ((pl.get("visual_and_geo_from_playlist_presets") or {}).get("map_plate") or {}).get("overlays") or {}
+        b = ov.get("modern_borders") or ov.get("borders")
+        if b:
+            style["playlist"] = playlist or "modern_geo"
+            if b.get("width_px") is not None:
+                style["hair_px_720"] = float(b["width_px"])
+            rgba = b.get("rgba") or b.get("light_rgba")
+            if rgba and len(rgba) == 4:
+                style["hair_rgba"] = tuple(int(v) for v in rgba)
+            shadow = b.get("under_shadow") or b.get("dark_rgba")
+            if shadow and len(shadow) == 4:
+                style["shadow_px_720"] = float(b.get("width_px") or style["hair_px_720"])
+                style["shadow_rgba"] = tuple(int(v) for v in shadow)
+                style["shadow_offset_px_720"] = float(b.get("dark_offset_px") or 1.0)
+            style["source"] = f"presets:{style['playlist']}"
+    except Exception:  # a preset read must never stop a render; the measured default stands
+        pass
+    return style
 
 
 def lat_to_merc_y(lat: float) -> float:
@@ -27,7 +83,9 @@ def lat_to_merc_y(lat: float) -> float:
 class VectorBorderLayer:
     """Pre-projected Mercator country border rings with fast frustum culling."""
 
-    def __init__(self, geojson_paths: list[Path]):
+    def __init__(self, geojson_paths: list[Path], playlist: str | None = None,
+                 style: dict | None = None):
+        self.style = dict(style) if style else reference_border_style(playlist)
         by_name: dict[str, list[dict]] = {}
         # Load coarser paths first, finer paths overwrite by country name
         for gp in geojson_paths:
@@ -79,13 +137,29 @@ class VectorBorderLayer:
         cam_lon: float,
         cam_lat: float,
         span_lon_deg: float,
-        outer_px: float = VECTOR_BORDER_OUTER_PX_1080,
-        inner_px: float = VECTOR_BORDER_INNER_PX_1080,
+        hair_px: float | None = None,
+        hair_rgba: tuple[int, int, int, int] | None = None,
+        shadow_px: float | None = None,
+        shadow_rgba: tuple[int, int, int, int] | None = None,
+        shadow_offset_px: float | None = None,
         supersample: int = 2,
     ) -> np.ndarray:
+        """Draw the measured hairline (and its under-shadow, when the preset has one).
+
+        ``hair_px`` is in *render* pixels; the caller passes the preset's 720p value scaled to
+        the frame height. Everything else comes from ``self.style`` (the reference measurement).
+        """
         if not self.rings:
             return frame_bgr
+        st = self.style
         h, w = frame_bgr.shape[:2]
+        scale = float(h) / REF_FRAME_H
+        hp = float(hair_px if hair_px is not None else st["hair_px_720"] * scale)
+        hr = tuple(hair_rgba or st["hair_rgba"])
+        sp = float(shadow_px if shadow_px is not None else st.get("shadow_px_720", 0.0) * scale)
+        sr = tuple(shadow_rgba or st.get("shadow_rgba", (0, 0, 0, 0)))
+        soff = float(shadow_offset_px if shadow_offset_px is not None
+                     else st.get("shadow_offset_px_720", 0.0) * scale)
         cx = (cam_lon + 180.0) / 360.0
         cy = lat_to_merc_y(cam_lat)
         s_norm = w / max(1e-6, span_lon_deg / 360.0)
@@ -100,10 +174,11 @@ class VectorBorderLayer:
         oy = h * 0.5 * mul
         scale_fp = s_norm * mul
 
-        m_out = np.zeros((h * supersample, w * supersample), dtype=np.uint8)
-        m_in = np.zeros((h * supersample, w * supersample), dtype=np.uint8)
-        t_out = max(1, int(round(outer_px * supersample)))
-        t_in = max(1, int(round(inner_px * supersample)))
+        m_line = np.zeros((h * supersample, w * supersample), dtype=np.uint8)
+        m_shadow = (np.zeros_like(m_line) if (sp > 0 and sr[3] > 0) else None)
+        t_line = max(1, int(round(hp * supersample)))
+        t_shadow = max(1, int(round(sp * supersample)))
+        sh_off = np.round(soff * supersample * (1 << shift))
 
         drawn = 0
         for r in self.rings:
@@ -119,28 +194,37 @@ class VectorBorderLayer:
                 py = ((mxy[:, 1] - cy) * scale_fp + oy)
                 pts = np.round(np.column_stack([px, py])).astype(np.int32).reshape((-1, 1, 2))
                 is_closed = bool(r.get("closed", True))
-                cv2.polylines(m_out, [pts], isClosed=is_closed, color=255, thickness=t_out, lineType=cv2.LINE_AA, shift=shift)
-                cv2.polylines(m_in, [pts], isClosed=is_closed, color=255, thickness=t_in, lineType=cv2.LINE_AA, shift=shift)
+                cv2.polylines(m_line, [pts], isClosed=is_closed, color=255, thickness=t_line,
+                              lineType=cv2.LINE_AA, shift=shift)
+                if m_shadow is not None:
+                    pts_sh = (pts + sh_off).astype(np.int32)
+                    cv2.polylines(m_shadow, [pts_sh], isClosed=is_closed, color=255,
+                                  thickness=t_shadow, lineType=cv2.LINE_AA, shift=shift)
                 drawn += 1
 
         if drawn == 0:
             return frame_bgr
 
-        if supersample > 1:
-            a_out = cv2.resize(m_out, (w, h), interpolation=cv2.INTER_AREA).astype(np.float32) / 255.0
-            a_in = cv2.resize(m_in, (w, h), interpolation=cv2.INTER_AREA).astype(np.float32) / 255.0
-        else:
-            a_out = m_out.astype(np.float32) / 255.0
-            a_in = m_in.astype(np.float32) / 255.0
+        def _coverage(mask: np.ndarray) -> np.ndarray:
+            # Box-filter the supersampled coverage down to the frame: every pixel carries the
+            # fraction of its own area the stroke covers, which is what makes a moving hairline
+            # keep its brightness between frames instead of stepping between 0 and 1.
+            if supersample > 1:
+                return cv2.resize(mask, (w, h), interpolation=cv2.INTER_AREA).astype(np.float32) / 255.0
+            return (mask.astype(np.float32) / 255.0)
+
+        a_line = _coverage(m_line)
+        a_shadow = _coverage(m_shadow) if m_shadow is not None else None
 
         # Smooth opacity fade at continent scale so dense interior borders stay calm
         fade_u = max(0.0, min(1.0, (span_lon_deg - 28.0) / 54.0))
         zoom_fade = 1.0 - 0.40 * fade_u
-        w_out = (a_out * (0.56 * zoom_fade))[..., None]
-        w_in = (a_in * (0.66 * zoom_fade))[..., None]
-
-        # BGR: dark outer casing (14, 12, 10), warm ivory inner hairline (220, 240, 248)
         out = frame_bgr.astype(np.float32)
-        out = out * (1.0 - w_out) + np.array([14.0, 12.0, 10.0], dtype=np.float32) * w_out
-        out = out * (1.0 - w_in) + np.array([220.0, 240.0, 248.0], dtype=np.float32) * w_in
+        if a_shadow is not None:
+            w_sh = (a_shadow * (sr[3] / 255.0) * zoom_fade)[..., None]
+            out = out * (1.0 - w_sh) + np.array([float(sr[2]), float(sr[1]), float(sr[0])],
+                                                dtype=np.float32) * w_sh
+        w_line = (a_line * (hr[3] / 255.0) * zoom_fade)[..., None]
+        line_bgr = np.array([float(hr[2]), float(hr[1]), float(hr[0])], dtype=np.float32)
+        out = out * (1.0 - w_line) + line_bgr * w_line
         return np.clip(out, 0, 255).astype(np.uint8)

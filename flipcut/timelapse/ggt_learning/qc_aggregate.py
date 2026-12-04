@@ -84,8 +84,13 @@ def summarize(root: Path, ep: str) -> dict:
             gates = {k: _gate(v) for k, v in (doc.get("gates") or {}).items()}
             fails = [k for k, v in gates.items() if v == "FAIL"]
             warns = [k for k, v in gates.items() if v == "WARN"]
+            # A WARN that names only its gate sends the reviewer back to the artifact zip. The
+            # gate's own payload goes into the log beside the name, so the CI log says what the
+            # number was (a CI sheet cannot carry it and the render zip is the heavy artifact).
+            why = {k: (doc.get("gates") or {}).get(k) for k in fails + warns}
             out["sections"][kind] = {"status": "FAIL" if fails else ("WARN" if warns else "PASS"),
-                                     "fails": fails, "warns": warns, "n": len(gates)}
+                                     "fails": fails, "warns": warns, "n": len(gates),
+                                     "why": why}
         elif kind == "motion_strip":
             st = doc.get("status") or ("PASS" if doc.get("pass") else "WARN")
             out["sections"][kind] = {"status": _gate(st),
@@ -139,6 +144,8 @@ def main(argv=None) -> int:
                   + (f"{v.get('detail') or ''}" if v.get("detail") else "")
                   + (f" fails={v['fails']}" if v.get("fails") else "")
                   + (f" warns={v['warns']}" if v.get("warns") else ""))
+            for name, payload in (v.get("why") or {}).items():
+                print(f"      {name}: {json.dumps(payload, ensure_ascii=False, sort_keys=True)[:600]}")
     txt = json.dumps(doc, ensure_ascii=False, indent=1)
     if args.out_json:
         args.out_json.parent.mkdir(parents=True, exist_ok=True)

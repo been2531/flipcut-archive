@@ -704,7 +704,7 @@ class EpisodeRenderer:
         self.stack = MP.PlateStack(plate_jsons)
         self.plate_js = self._border_plate(spec["region"]["bbox"])
         gj = Path(json.loads(Path(self.plate_js).read_text())["smoothed_borders_geojson"])
-        self.border_layer = VB.VectorBorderLayer([gj])
+        self.border_layer = VB.VectorBorderLayer([gj], playlist=self.spec.get("playlist"))
         self.gj = json.loads(gj.read_text())
 
         # region tints (Yemen / Egypt / houthi zone), applied per beat by the wash op
@@ -923,6 +923,37 @@ class EpisodeRenderer:
             self.flag_modes[k] = FRG.decide_episode(
                 v, remote=remote.get(k, False), playlist=playlist, subject=subject.get(k, False))
 
+    def _map_color(self) -> dict:
+        return ((getattr(self.extras, "t", None) or {}).get("map_color") or {})
+
+    def _ocean_hsv(self) -> tuple[float, float]:
+        """The measured reference ocean as (S, V) in 0..1 - ``map_color.ocean_hsv``.
+
+        The same measurement that ``#2B5261`` carries (0.55 / 0.38); read from the table so a
+        re-measure of the reference moves the plate water with it, never a literal in code.
+        """
+        o = self._map_color().get("ocean_hsv") or {}
+        return (float(o.get("s") or 0.55), float(o.get("v") or 0.38))
+
+    def _canal_ink_hex(self) -> str:
+        """Water ink for canals/lakes the plate leaves as land (``map_color.canal_water_hex``)."""
+        return str(self._map_color().get("canal_water_hex") or "#4E7A86")
+
+    def _night_sea_rgb(self) -> tuple[int, int, int]:
+        """Night sea: a deep member of the measured ocean tone, still read as water by the gate.
+
+        G-ASSET-PLATE samples the plate under a hull and asks water for ``b > 62`` (and
+        ``b >= r-8``); with the frame's own value vignette (0.78 at the corners) a night sea
+        has to sit around #254753 to stay water everywhere a hull can be. That is ~15 % darker
+        than the daytime ocean and far darker than the land ink, so a night beat still reads as
+        night while the sea does not turn into a black hole. Scale is a look constant: the
+        gate's floor is not moved.
+        """
+        hexes = self._map_color().get("ocean_hex") or ["#2B5261"]
+        h = str(hexes[0]).lstrip("#")
+        rgb = tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+        return tuple(int(round(c * 0.86)) for c in rgb)
+
     def _plate_image(self, t: float, with_tilt: bool = False) -> np.ndarray:
         """The map under everything (BGR): terrain, grade, borders, night ink, country fills.
 
@@ -947,13 +978,21 @@ class EpisodeRenderer:
         # look and the grammar gate together.
         frame = GL.satellite_look(frame, self.tokens.get("plate_look"),
                                   amount=float((self.spec.get("render") or {}).get("look", 1.0)))
+        # Canal corridors are painted first and the water is then put on the reference's own
+        # measured ocean tone (map_color.ocean_hex[0] #2B5261 = HSV 0.55/0.38): a cut or lake
+        # the DEM leaves as land lands on the same water tone as the open sea, and the grade's
+        # 34 % dark-navy tint can no longer leave a hull sitting on `rgb(13,45,60)`.
+        frame = self.extras.canal_water(frame, self.water_grid, lon, lat, span,
+                                        color_hex=self._canal_ink_hex())
+        frame = GL.ocean_tone_lock(frame, *self._ocean_hsv())
         # Night / tactical plate: solid ink, no hatch stripes (the brief's level-up 2). Applied
         # before the borders, so the national hairlines keep their normal ink instead of being
         # darkened with the photograph underneath them.
         night = bid in self.night_beats
         if night:
-            frame = GL.night_frame(frame)
-        frame = self.extras.canal_water(frame, self.water_grid, lon, lat, span)
+            # A hull on a night beat (red_sea b05) samples this sea: a deep member of the
+            # daytime ocean tone, not the old near-black that read as land.
+            frame = GL.night_frame(frame, sea=self._night_sea_rgb())
         frame = self.border_layer.render(frame, lon, lat, span)
         frame = np.clip(frame.astype(np.float32) * self.vignette, 0, 255).astype(np.uint8)
         # Focus dim (visual.palette.focus_dim): a beat that names a chokepoint mutes the rest of
@@ -1823,7 +1862,7 @@ class EpisodeRenderer:
                              tilt_deg=float(rec.get("tilt") or 0.0), alpha=float(rec["alpha"]),
                              font=rec.get("font") or None, px=rec.get("style_px"),
                              bg_luma=bg_luma, scrim_luma=scrim_luma, scrim_state=scrim_state,
-                             fill_lock=extra.get("fill_lock"))
+                             fill_lock=extra.get("fill_lock"), plate=bool(extra.get("plate")))
         paint = (self.text.records[-1].get("paint") if self.text.records else None)
         return box, paint
 
@@ -1868,7 +1907,7 @@ def _queue_label(self, ctx, text, x, y, dx=0.0, dy=0.0, rid=None, kind="place", 
 
 def _queue_number(self, ctx, text, x, y, sub=None, dx=0.0, dy=0.0, follow=False, rid=None,
                   ax=None, ay=None, white=False, num_kind="count", font=None, tilt=0.0, style_px=None,
-                  block_h=None, block_w=None, fill=None):
+                  block_h=None, block_w=None, fill=None, plate=False):
     lock = None
     if fill is not None and len(fill) >= 3:
         lock = (int(fill[0]), int(fill[1]), int(fill[2]))
@@ -1879,7 +1918,7 @@ def _queue_number(self, ctx, text, x, y, sub=None, dx=0.0, dy=0.0, follow=False,
                            "kind": "number", "font": font or (self.f_unit if white else self.f_num),
                            "follow": follow, "tilt": float(tilt), "style_px": style_px,
                            "block_h": block_h, "block_w": block_w,
-                           "extra": {"secondary": sub, "num_kind": num_kind,
+                           "extra": {"secondary": sub, "num_kind": num_kind, "plate": bool(plate),
                                      "fill_p": None, "fill_s": None, "fill_lock": lock}})
 
 
@@ -2983,12 +3022,17 @@ def narr_compare(self, ctx, op):
     drop = new_v < base_v
     base_txt = str(op.get("base_text") or "")
     new_txt = str(op.get("new_text") or "")
+    # The comparison's own context: the year the narration gives each figure ("26,434 (2023)
+    # -> 13,213 (2024)"). Only what the sentence says - nothing is invented for a value that
+    # has no such word.
+    base_sub = str(op.get("base_sub") or "")
+    new_sub = str(op.get("new_sub") or "")
     font = self.text.font(kind, hero)
     bw = bh = nw = nh = 0.0
     if base_txt:
-        bw, bh = self.text.ink_size(kind, base_txt, None, px=hero, tilt_deg=0.0)
+        bw, bh = self.text.ink_size(kind, base_txt, base_sub or None, px=hero, tilt_deg=0.0)
     if new_txt:
-        nw, nh = self.text.ink_size(kind, new_txt, None, px=hero, tilt_deg=0.0)
+        nw, nh = self.text.ink_size(kind, new_txt, new_sub or None, px=hero, tilt_deg=0.0)
     if bw <= 0.0 and nw <= 0.0:
         return ctx
     seat = _compare_seats(x, y, bw or nw, bh or nh, nw or bw, nh or bh, lay)
@@ -3003,15 +3047,16 @@ def narr_compare(self, ctx, op):
              + float(getattr(labels, "exit_s", 0.2) or 0.2))
     if room + 1e-6 < dwell:
         return ctx
-    for role, txt, xy, fill in (
-            ("base", base_txt, seat["base"], WHITE),
-            ("new", new_txt, seat["new"], accent)):
+    for role, txt, sub, xy, fill in (
+            ("base", base_txt, base_sub, seat["base"], WHITE),
+            ("new", new_txt, new_sub, seat["new"], accent)):
         if not txt:
             continue
-        iw, ih = self.text.ink_size(kind, txt, None, px=hero, tilt_deg=0.0)
-        _queue_number(self, ctx, txt, xy[0], xy[1], block_h=ih, block_w=iw,
+        iw, ih = self.text.ink_size(kind, txt, sub or None, px=hero, tilt_deg=0.0)
+        _queue_number(self, ctx, txt, xy[0], xy[1], sub=sub or None, block_h=ih, block_w=iw,
                       rid=f"number:{ctx['bid']}:cmp:{role}", ax=xy[0], ay=xy[1],
-                      num_kind=kind, font=font, tilt=0.0, style_px=hero, fill=fill)
+                      num_kind=kind, font=font, tilt=0.0, style_px=hero, fill=fill,
+                      plate=True)
     return ctx
 
 
@@ -3570,6 +3615,7 @@ def _plan_and_stage(spec_path: Path, plates_dir: Path, work_dir: Path):
     iz = MOD.IdentZoom(tokens)
     iz.opportunities(scene)
     plan = iz.overlay(plan, scene)
+    plan = SP.cadence(plan, scene=scene, presets=presets, spec=spec)
     plan = SP.pace(plan, presets)
     return spec, timing, presets, scene, tokens, plan, iz, movers, narr
 
@@ -3674,6 +3720,7 @@ def render(spec_path: Path, out_mp4: Path, plates_dir: Path, work_dir: Path,
     iz = MOD.IdentZoom(tokens)
     iz.opportunities(scene)
     plan = iz.overlay(plan, scene)
+    plan = SP.cadence(plan, scene=scene, presets=preouts, spec=spec)
     plan = SP.pace(plan, preouts)
     presets = preouts
     cam_qc = CP.validate_plan(plan, scene, presets)

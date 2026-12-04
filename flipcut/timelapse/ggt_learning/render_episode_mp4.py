@@ -358,7 +358,8 @@ def main():
             pick = p
             break
     pick = pick or stack.plates[0]
-    border_layer = VB.VectorBorderLayer([Path(pick["smoothed_borders_geojson"])])
+    border_layer = VB.VectorBorderLayer([Path(pick["smoothed_borders_geojson"])],
+                                        playlist=spec.get("playlist"))
     print(f"      borders from {pick['name']}", flush=True)
     print(f"[3/5] plates {[p['name'] for p in stack.plates]}", flush=True)
     if args.dry_run:
