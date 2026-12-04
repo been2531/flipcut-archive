@@ -1,0 +1,211 @@
+{
+ "id": "ep03_alaska_lower48",
+ "top": {
+  "kicker": "TRUE SIZE",
+  "title": "ALASKA vs LOWER 48"
+ },
+ "source_line": "Areas: US Census Bureau 2010 (land area)",
+ "subjects": {
+  "a": {
+   "name": "Alaska",
+   "label": "ALASKA",
+   "color": [
+    255,
+    198,
+    26
+   ]
+  },
+  "b": {
+   "name": "Lower 48",
+   "label": "LOWER 48",
+   "color": [
+    122,
+    138,
+    62
+   ]
+  }
+ },
+ "scenes": [
+  {
+   "kind": "merc_open",
+   "chip": "MERCATOR · 1569",
+   "line": "On a US map, Alaska looks like more than half the country.",
+   "cams": [
+    [
+     0.0,
+     -118,
+     52,
+     12400
+    ],
+    [
+     1.0,
+     -115.5,
+     53.2,
+     10788
+    ]
+   ],
+   "labels": {
+    "a": {
+     "lon": -152,
+     "lat": 64,
+     "at": 0.1
+    },
+    "b": {
+     "lon": -96,
+     "lat": 36,
+     "at": 0.16
+    }
+   }
+  },
+  {
+   "kind": "merc_hold",
+   "chip": "MERCATOR · 1569",
+   "line": "It is the same stretch, at sixty degrees north.",
+   "cams": [
+    [
+     0.0,
+     -116,
+     52,
+     11500
+    ],
+    [
+     1.0,
+     -113.5,
+     53.2,
+     10005
+    ]
+   ],
+   "labels": {
+    "a": {
+     "lon": -152,
+     "lat": 64,
+     "at": 0.0
+    },
+    "b": {
+     "lon": -96,
+     "lat": 35,
+     "at": 0.0
+    }
+   }
+  },
+  {
+   "kind": "ee_compare",
+   "chip": "EQUAL AREA",
+   "wipe_in": 1.05,
+   "line": "Corrected, Alaska is one fifth of the lower forty eight.",
+   "cams": [
+    [
+     0.0,
+     -112,
+     16,
+     10600
+    ],
+    [
+     1.0,
+     -111,
+     14,
+     10100
+    ]
+   ],
+   "labels": {
+    "a": {
+     "lon": -152,
+     "lat": 64,
+     "at": 0.55,
+     "area": true
+    },
+    "b": {
+     "lon": -94,
+     "lat": 33,
+     "at": 0.55,
+     "area": true
+    }
+   }
+  },
+  {
+   "kind": "transplant",
+   "line": "Five Alaskas fit inside it.",
+   "cams": [
+    [
+     0.0,
+     -111,
+     14,
+     10100
+    ],
+    [
+     1.0,
+     -108,
+     12,
+     9800
+    ]
+   ],
+   "land": [
+    -104,
+    40
+   ],
+   "move": [
+    0.18,
+    0.62
+   ],
+   "arc_km": 260,
+   "labels": {
+    "b": {
+     "lon": -92,
+     "lat": 31,
+     "at": 0.0
+    },
+    "a": {
+     "lon": -104,
+     "lat": 35,
+     "at": 0.7,
+     "dy_km": 700
+    }
+   }
+  },
+  {
+   "kind": "tiles",
+   "count": 5,
+   "line": "Alaska holds sixteen percent of all American land.",
+   "cams": [
+    [
+     0.0,
+     -108,
+     12,
+     9800
+    ],
+    [
+     1.0,
+     -106,
+     11,
+     9500
+    ]
+   ],
+   "labels": {
+    "b": {
+     "lon": -92,
+     "lat": 31,
+     "at": 0.0
+    }
+   }
+  },
+  {
+   "kind": "verdict",
+   "line": "One point five million square kilometres, against seven point seven.",
+   "cams": [
+    [
+     0.0,
+     -106,
+     12,
+     9500
+    ],
+    [
+     1.0,
+     -106,
+     12,
+     9300
+    ]
+   ],
+   "labels": {}
+  }
+ ]
+}

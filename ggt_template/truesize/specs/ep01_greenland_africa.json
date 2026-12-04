@@ -1,0 +1,211 @@
+{
+ "id": "ep01_greenland_africa",
+ "top": {
+  "kicker": "TRUE SIZE",
+  "title": "GREENLAND vs AFRICA"
+ },
+ "source_line": "Areas: CIA World Factbook 2025 (Greenland) · UN Statistics Division (Africa)",
+ "subjects": {
+  "a": {
+   "name": "Greenland",
+   "label": "GREENLAND",
+   "color": [
+    255,
+    198,
+    26
+   ]
+  },
+  "b": {
+   "name": "Africa",
+   "label": "AFRICA",
+   "color": [
+    122,
+    138,
+    62
+   ]
+  }
+ },
+ "scenes": [
+  {
+   "kind": "merc_open",
+   "chip": "MERCATOR · 1569",
+   "line": "Every map puts Greenland in the same weight class as Africa.",
+   "cams": [
+    [
+     0.0,
+     -16,
+     52,
+     14600
+    ],
+    [
+     1.0,
+     -13.5,
+     53.2,
+     12702
+    ]
+   ],
+   "labels": {
+    "a": {
+     "lon": -42,
+     "lat": 73,
+     "at": 0.1
+    },
+    "b": {
+     "lon": 17,
+     "lat": 6,
+     "at": 0.16
+    }
+   }
+  },
+  {
+   "kind": "merc_hold",
+   "chip": "MERCATOR · 1569",
+   "line": "That is not geography. That is Mercator, stretching the north.",
+   "cams": [
+    [
+     0.0,
+     -14,
+     50,
+     13600
+    ],
+    [
+     1.0,
+     -11.5,
+     51.2,
+     11832
+    ]
+   ],
+   "labels": {
+    "a": {
+     "lon": -42,
+     "lat": 73,
+     "at": 0.0
+    },
+    "b": {
+     "lon": 17,
+     "lat": 4,
+     "at": 0.0
+    }
+   }
+  },
+  {
+   "kind": "ee_compare",
+   "chip": "EQUAL AREA",
+   "wipe_in": 1.05,
+   "line": "Correct the projection, and Greenland collapses.",
+   "cams": [
+    [
+     0.0,
+     4,
+     18,
+     10800
+    ],
+    [
+     1.0,
+     6.5,
+     19.2,
+     9396
+    ]
+   ],
+   "labels": {
+    "a": {
+     "lon": -42,
+     "lat": 74,
+     "at": 0.55,
+     "area": true
+    },
+    "b": {
+     "lon": 19,
+     "lat": 4,
+     "at": 0.55,
+     "area": true
+    }
+   }
+  },
+  {
+   "kind": "transplant",
+   "line": "Africa is fourteen times bigger.",
+   "cams": [
+    [
+     0.0,
+     6,
+     15,
+     10200
+    ],
+    [
+     1.0,
+     8.5,
+     16.2,
+     8874
+    ]
+   ],
+   "land": [
+    21,
+    7
+   ],
+   "move": [
+    0.18,
+    0.62
+   ],
+   "arc_km": 260,
+   "labels": {
+    "b": {
+     "lon": 19,
+     "lat": -6,
+     "at": 0.0
+    },
+    "a": {
+     "lon": 21,
+     "lat": 7,
+     "at": 0.7,
+     "dy_km": 900
+    }
+   }
+  },
+  {
+   "kind": "tiles",
+   "count": 14,
+   "line": "Fourteen Greenlands fit inside it.",
+   "cams": [
+    [
+     0.0,
+     8,
+     12,
+     9800
+    ],
+    [
+     1.0,
+     10.5,
+     13.2,
+     8526
+    ]
+   ],
+   "labels": {
+    "b": {
+     "lon": 19,
+     "lat": -14,
+     "at": 0.0
+    }
+   }
+  },
+  {
+   "kind": "verdict",
+   "line": "Two point two million square kilometres, against thirty. The map was lying.",
+   "cams": [
+    [
+     0.0,
+     10,
+     10,
+     9400
+    ],
+    [
+     1.0,
+     12.5,
+     11.2,
+     8178
+    ]
+   ],
+   "labels": {}
+  }
+ ]
+}

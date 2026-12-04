@@ -1,0 +1,214 @@
+{
+ "id": "ep02_russia_china",
+ "top": {
+  "kicker": "TRUE SIZE",
+  "title": "RUSSIA vs CHINA"
+ },
+ "source_line": "Areas: CIA World Factbook 2025 (Russia, China)",
+ "subjects": {
+  "a": {
+   "name": "China",
+   "label": "CHINA",
+   "color": [
+    255,
+    198,
+    26
+   ]
+  },
+  "b": {
+   "name": "Russia",
+   "label": "RUSSIA",
+   "color": [
+    122,
+    138,
+    62
+   ]
+  }
+ },
+ "scenes": [
+  {
+   "kind": "merc_open",
+   "chip": "MERCATOR · 1569",
+   "line": "On every web map, Russia looks about five times the size of China.",
+   "cams": [
+    [
+     0.0,
+     78,
+     52,
+     16200
+    ],
+    [
+     1.0,
+     80.5,
+     53.2,
+     14094
+    ]
+   ],
+   "labels": {
+    "b": {
+     "lon": 95,
+     "lat": 62,
+     "at": 0.1
+    },
+    "a": {
+     "lon": 104,
+     "lat": 31,
+     "at": 0.16
+    }
+   }
+  },
+  {
+   "kind": "merc_hold",
+   "chip": "MERCATOR · 1569",
+   "line": "It is one and eight tenths. The rest is latitude.",
+   "cams": [
+    [
+     0.0,
+     80,
+     54,
+     14800
+    ],
+    [
+     1.0,
+     82.5,
+     55.2,
+     12876
+    ]
+   ],
+   "labels": {
+    "b": {
+     "lon": 95,
+     "lat": 63,
+     "at": 0.0
+    },
+    "a": {
+     "lon": 104,
+     "lat": 30,
+     "at": 0.0
+    }
+   }
+  },
+  {
+   "kind": "ee_compare",
+   "chip": "EQUAL AREA",
+   "wipe_in": 1.05,
+   "line": "Corrected for area, Russia is less than twice China.",
+   "cams": [
+    [
+     0.0,
+     92,
+     8,
+     13000
+    ],
+    [
+     1.0,
+     96,
+     5,
+     12300
+    ]
+   ],
+   "labels": {
+    "b": {
+     "lon": 92,
+     "lat": 66,
+     "at": 0.55,
+     "area": true
+    },
+    "a": {
+     "lon": 104,
+     "lat": 28,
+     "at": 0.55,
+     "area": true
+    }
+   }
+  },
+  {
+   "kind": "transplant",
+   "line": "China covers fifty-six percent of Russia.",
+   "cams": [
+    [
+     0.0,
+     96,
+     5,
+     12300
+    ],
+    [
+     1.0,
+     94,
+     4,
+     12000
+    ]
+   ],
+   "land": [
+    70,
+    58
+   ],
+   "move": [
+    0.18,
+    0.62
+   ],
+   "arc_km": 300,
+   "labels": {
+    "b": {
+     "lon": 96,
+     "lat": 68,
+     "at": 0.0
+    },
+    "a": {
+     "lon": 70,
+     "lat": 52,
+     "at": 0.7,
+     "dy_km": 700
+    }
+   }
+  },
+  {
+   "kind": "overflow",
+   "line": "The leftover is seven and a half million square kilometres, almost exactly Australia.",
+   "cams": [
+    [
+     0.0,
+     94,
+     4,
+     12000
+    ],
+    [
+     1.0,
+     94,
+     3,
+     11700
+    ]
+   ],
+   "land": [
+    70,
+    58
+   ],
+   "labels": {
+    "b": {
+     "lon": 96,
+     "lat": 66,
+     "at": 0.0
+    }
+   }
+  },
+  {
+   "kind": "verdict",
+   "line": "Seventeen million against nine point six. Twice as big, not five times.",
+   "cams": [
+    [
+     0.0,
+     94,
+     4,
+     11700
+    ],
+    [
+     1.0,
+     94,
+     4,
+     11400
+    ]
+   ],
+   "labels": {}
+  }
+ ]
+}
