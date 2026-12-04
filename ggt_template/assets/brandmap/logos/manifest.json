@@ -1,0 +1,383 @@
+{
+  "logos": [
+    {
+      "key": "adidas",
+      "file": "assets/brandmap/logos/adidas.png",
+      "title": "File:Adidas Logo.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Adidas_Logo.svg",
+      "licence": "Public domain",
+      "artist": "<a href=\"https://en.wikipedia.org/wiki/Adidas\" class=\"extiw\" title=\"w:Adidas\">Adidas</a>",
+      "px": [
+        1901,
+        1281
+      ],
+      "note": "1901x1281, ink 38.3%",
+      "sha256": "3195fcfd90c559c8"
+    },
+    {
+      "key": "apple",
+      "file": "assets/brandmap/logos/apple.png",
+      "title": "File:Apple logo black.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Apple_logo_black.svg",
+      "licence": "Public domain",
+      "artist": "<b>Original: </b> <a rel=\"nofollow\" class=\"external text\" href=\"https://robjanoff.com/\">Rob Janoff</a>",
+      "px": [
+        1920,
+        2359
+      ],
+      "note": "1920x2359, ink 63.4%",
+      "sha256": "21e3bed8ce18fb10"
+    },
+    {
+      "key": "basf",
+      "file": "assets/brandmap/logos/basf.png",
+      "title": "File:BASF-Logo.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:BASF-Logo.svg",
+      "licence": "Public domain",
+      "artist": "Unknown author<span style=\"display: none;\">Unknown author</span>",
+      "px": [
+        1744,
+        1744
+      ],
+      "note": "1744x1744, ink 100.0%",
+      "sha256": "f660a1c659cecc9a"
+    },
+    {
+      "key": "bmw",
+      "file": "assets/brandmap/logos/bmw.png",
+      "title": "File:BMW.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:BMW.svg",
+      "licence": "Public domain",
+      "artist": "BMW",
+      "px": [
+        1918,
+        1919
+      ],
+      "note": "1918x1919, ink 78.5%",
+      "sha256": "909f7df778b28671"
+    },
+    {
+      "key": "cocacola",
+      "file": "assets/brandmap/logos/cocacola.png",
+      "title": "File:Coca-Cola logo.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Coca-Cola_logo.svg",
+      "licence": "Public domain",
+      "artist": "The Coca-Cola Company",
+      "px": [
+        1920,
+        603
+      ],
+      "note": "1920x603, ink 34.9%",
+      "sha256": "951c351752686b20"
+    },
+    {
+      "key": "daihatsu",
+      "file": "assets/brandmap/logos/daihatsu.png",
+      "title": "File:Daihatsu Logo.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Daihatsu_Logo.svg",
+      "licence": "Public domain",
+      "artist": "Daihatsu",
+      "px": [
+        1920,
+        299
+      ],
+      "note": "1920x299, ink 43.2%",
+      "sha256": "362aa25d9f75e6c6"
+    },
+    {
+      "key": "exxonmobil",
+      "file": "assets/brandmap/logos/exxonmobil.png",
+      "title": "File:ExxonMobil Logo.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:ExxonMobil_Logo.svg",
+      "licence": "Public domain",
+      "artist": "Unknown author<span style=\"display: none;\">Unknown author</span>",
+      "px": [
+        1920,
+        354
+      ],
+      "note": "1920x354, ink 38.2%",
+      "sha256": "64a04deac2680f50"
+    },
+    {
+      "key": "ford",
+      "file": "assets/brandmap/logos/ford.png",
+      "title": "File:Ford Motor Company Logo.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Ford_Motor_Company_Logo.svg",
+      "licence": "Public domain",
+      "artist": "Unknown author<span style=\"display: none;\">Unknown author</span>",
+      "px": [
+        1920,
+        720
+      ],
+      "note": "1920x720, ink 78.6%",
+      "sha256": "fec397168571d512"
+    },
+    {
+      "key": "honda",
+      "file": "assets/brandmap/logos/honda.png",
+      "title": "File:Honda.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Honda.svg",
+      "licence": "Public domain",
+      "artist": "Unknown author<span style=\"display: none;\">Unknown author</span>",
+      "px": [
+        1920,
+        1859
+      ],
+      "note": "1920x1859, ink 38.7%",
+      "sha256": "cc6b6e71463559a9"
+    },
+    {
+      "key": "ibm",
+      "file": "assets/brandmap/logos/ibm.png",
+      "title": "File:IBM logo.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:IBM_logo.svg",
+      "licence": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Paul_Rand\" class=\"extiw\" title=\"w:en:Paul Rand\"><span title=\"American graphic designer (1914–1996)\">Paul Rand</span></a></bdi>",
+      "px": [
+        1919,
+        717
+      ],
+      "note": "1919x717, ink 36.2%",
+      "sha256": "9214b5a038909b29"
+    },
+    {
+      "key": "lexus",
+      "file": "assets/brandmap/logos/lexus.png",
+      "title": "File:Lexus logo.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Lexus.svg",
+      "licence": "Public domain",
+      "artist": "<a href=\"https://de.wikipedia.org/wiki/Benutzer:Gaspard\" class=\"extiw\" title=\"de:Benutzer:Gaspard\">Gaspard</a>",
+      "px": [
+        1808,
+        308
+      ],
+      "note": "1808x308, ink 29.6%",
+      "sha256": "d441a220ea0e53c4"
+    },
+    {
+      "key": "mazda",
+      "file": "assets/brandmap/logos/mazda.png",
+      "title": "File:Mazda logo.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Mazda_logo.svg",
+      "licence": "Public domain",
+      "artist": "TTTNIS",
+      "px": [
+        1920,
+        327
+      ],
+      "note": "1920x327, ink 76.9%",
+      "sha256": "c8686cb26a307919"
+    },
+    {
+      "key": "mercedes",
+      "file": "assets/brandmap/logos/mercedes.png",
+      "title": "File:Mercedes-Benz Logo 2010.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_Logo_2010.svg",
+      "licence": "Public domain",
+      "artist": "Mercedes-Benz",
+      "px": [
+        1920,
+        487
+      ],
+      "note": "1920x487, ink 13.4%",
+      "sha256": "d321a1d898dfcb5b"
+    },
+    {
+      "key": "microsoft",
+      "file": "assets/brandmap/logos/microsoft.png",
+      "title": "File:Microsoft logo (2012).svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Microsoft_logo_(2012).svg",
+      "licence": "Public domain",
+      "artist": "<a href=\"https://en.wikipedia.org/wiki/Microsoft\" class=\"extiw\" title=\"en:Microsoft\">Microsoft Corporation</a> — Jason Wells",
+      "px": [
+        1920,
+        410
+      ],
+      "note": "1920x410, ink 38.0%",
+      "sha256": "736efff3370990a8"
+    },
+    {
+      "key": "nintendo",
+      "file": "assets/brandmap/logos/nintendo.png",
+      "title": "File:Nintendo logo.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Nintendo_logo.svg",
+      "licence": "Public domain",
+      "artist": "Nintendo",
+      "px": [
+        1920,
+        473
+      ],
+      "note": "1920x473, ink 46.2%",
+      "sha256": "392038f2f61e27ab"
+    },
+    {
+      "key": "nissan",
+      "file": "assets/brandmap/logos/nissan.png",
+      "title": "File:Nissan 2020 logo.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Nissan_2020_logo.svg",
+      "licence": "Public domain",
+      "artist": "Nissan Motor Corporation",
+      "px": [
+        1920,
+        1607
+      ],
+      "note": "1920x1607, ink 16.6%",
+      "sha256": "b381c4728522e7a7"
+    },
+    {
+      "key": "nivea",
+      "file": "assets/brandmap/logos/nivea.png",
+      "title": "File:NIVEA logo 2021.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:NIVEA_logo_2021.svg",
+      "licence": "Public domain",
+      "artist": "Beiersdof AG",
+      "px": [
+        1920,
+        1920
+      ],
+      "note": "1920x1920, ink 78.6%",
+      "sha256": "dcc173379ea8ccc0"
+    },
+    {
+      "key": "panasonic",
+      "file": "assets/brandmap/logos/panasonic.png",
+      "title": "File:Panasonic logo.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Panasonic_logo.svg",
+      "licence": "Public domain",
+      "artist": "Panasonic",
+      "px": [
+        1920,
+        294
+      ],
+      "note": "1920x294, ink 54.5%",
+      "sha256": "ca042ebea99aa409"
+    },
+    {
+      "key": "pg",
+      "file": "assets/brandmap/logos/pg.png",
+      "title": "File:Procter & Gamble logo.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Procter_%26_Gamble_logo.svg",
+      "licence": "Public domain",
+      "artist": "<p>Procter &amp; Gamble.\nThe original uploader was <a href=\"https://en.wikipedia.org/wiki/User:KarimKoueider\" class=\"extiw\" title=\"wikipedia:User:KarimKoueider\">KarimKoueider</a> at <a href=\"https://en.wikipedia.org/wiki/\" class=\"extiw\" title=\"wikipedia:\">English Wikipedia</a>..\n</p>\nLater version(s) were uploaded by <a href=\"https://en.wikipedia.org/wiki/User:Cristianocampo93\" class=\"extiw\" title=\"en:User:Cristianocampo93\">Cristianocampo93</a>, <a href=\"https://en.wikipedia.org/wiki/User:JJMC89\" class=\"extiw\" title=\"en:User:JJMC89\">JJMC89</a>, <a href=\"https://en.wikipedia.org/wiki/User:Ridwan97\" class=\"extiw\" title=\"en:User:Ridwan97\">Ridwan97</a> at <a class=\"external text\" href=\"https://en.wikipedia.org\">en.wikipedia</a>.",
+      "px": [
+        1920,
+        1920
+      ],
+      "note": "1920x1920, ink 78.6%",
+      "sha256": "a7cee48a39624ec0"
+    },
+    {
+      "key": "sap",
+      "file": "assets/brandmap/logos/sap.png",
+      "title": "File:SAP 2011 logo.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:SAP_2011_logo.svg",
+      "licence": "Public domain",
+      "artist": "SAP SE",
+      "px": [
+        1920,
+        950
+      ],
+      "note": "1920x950, ink 75.3%",
+      "sha256": "ea7e42a00b2bb6df"
+    },
+    {
+      "key": "subaru",
+      "file": "assets/brandmap/logos/subaru.png",
+      "title": "File:Subaru logo.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Subaru_logo.svg",
+      "licence": "Public domain",
+      "artist": "Subaru",
+      "px": [
+        1912,
+        259
+      ],
+      "note": "1912x259, ink 36.4%",
+      "sha256": "4c108faa9c9b4b98"
+    },
+    {
+      "key": "suzuki",
+      "file": "assets/brandmap/logos/suzuki.png",
+      "title": "File:Suzuki logo.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Suzuki_logo.svg",
+      "licence": "Public domain",
+      "artist": "<a href=\"//commons.wikimedia.org/wiki/User:TTTNIS\" title=\"User:TTTNIS\">TTTNIS</a>",
+      "px": [
+        1920,
+        304
+      ],
+      "note": "1920x304, ink 64.0%",
+      "sha256": "ff58d747bb5f5a44"
+    },
+    {
+      "key": "thyssenkrupp",
+      "file": "assets/brandmap/logos/thyssenkrupp.png",
+      "title": "File:Thyssenkrupp AG Logo 2015.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Thyssenkrupp_AG_Logo_2015.svg",
+      "licence": "Public domain",
+      "artist": "thyssenkrupp AG",
+      "px": [
+        1732,
+        1325
+      ],
+      "note": "1732x1325, ink 15.6%",
+      "sha256": "6915adc8704fd7d5"
+    },
+    {
+      "key": "toto",
+      "file": "assets/brandmap/logos/toto.png",
+      "title": "File:TOTO logo.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:TOTO_logo.svg",
+      "licence": "Public domain",
+      "artist": "<a href=\"//commons.wikimedia.org/wiki/User:Monaneko\" title=\"User:Monaneko\">Monaneko</a>",
+      "px": [
+        1920,
+        431
+      ],
+      "note": "1920x431, ink 44.4%",
+      "sha256": "41aaf92c94fb21ea"
+    },
+    {
+      "key": "toyota",
+      "file": "assets/brandmap/logos/toyota.png",
+      "title": "File:Toyota carlogo.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Toyota_carlogo.svg",
+      "licence": "Public domain",
+      "artist": "Toyota Motor Corporation",
+      "px": [
+        1920,
+        318
+      ],
+      "note": "1920x318, ink 33.1%",
+      "sha256": "0d66a30bd7ed0b3c"
+    },
+    {
+      "key": "volkswagen",
+      "file": "assets/brandmap/logos/volkswagen.png",
+      "title": "File:Volkswagen logo 2019.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Volkswagen_logo_2019.svg",
+      "licence": "Public domain",
+      "artist": "<a href=\"https://en.wikipedia.org/wiki/Volkswagen\" class=\"extiw\" title=\"w:Volkswagen\">Volkswagen</a>",
+      "px": [
+        1911,
+        1911
+      ],
+      "note": "1911x1911, ink 34.2%",
+      "sha256": "42d4e7dbfbf94d6a"
+    },
+    {
+      "key": "walmart",
+      "file": "assets/brandmap/logos/walmart.png",
+      "title": "File:Walmart logo (2025).svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Walmart_logo_(2025).svg",
+      "licence": "Public domain",
+      "artist": "<a href=\"https://pt.wikipedia.org/wiki/Walmart\" class=\"extiw\" title=\"pt:Walmart\">Walmart</a>",
+      "px": [
+        1920,
+        366
+      ],
+      "note": "1920x366, ink 57.3%",
+      "sha256": "44001f1b0f06ad6d"
+    }
+  ],
+  "source": "Wikimedia Commons file pages; raster = Commons SVG thumbnail renderer (iiurlwidth)"
+}

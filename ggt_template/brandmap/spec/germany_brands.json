@@ -1,0 +1,267 @@
+{
+  "slug": "germany_brands",
+  "title": "The Brands That Keep Germany Alive",
+  "country": "Germany",
+  "unit_name": "state",
+  "col": "#EAB308",
+  "alpha": 0.94,
+  "outline": 4,
+  "logo_w": 205,
+  "fps": 30,
+  "total": 29.6,
+  "hook": {
+    "lon": 10.35,
+    "lat": 50.65,
+    "hd": 13.4,
+    "kicker": "GERMANY",
+    "title": [
+      "THE BRANDS THAT",
+      "KEEP GERMANY ALIVE"
+    ],
+    "t0": 0.45,
+    "t1": 2.85,
+    "hold_to": 2.75
+  },
+  "outro": [
+    {
+      "name": "NORTH",
+      "arrive": 24.9,
+      "lon": 8.9,
+      "lat": 52.4,
+      "hd": 6.4,
+      "hd1": 6.7,
+      "caption": "Hamburg to the Ruhr",
+      "caption_t": [
+        25.2,
+        26.8
+      ]
+    },
+    {
+      "name": "SOUTH",
+      "arrive": 27.0,
+      "cut": true,
+      "lon": 10.1,
+      "lat": 48.9,
+      "hd": 6.5,
+      "hd1": 6.8,
+      "caption": "8 brands,\n8 Länder",
+      "caption_t": [
+        27.35,
+        29.4
+      ]
+    }
+  ],
+  "caption_y": 1400,
+  "regions": [
+    {
+      "key": "bmw",
+      "iso": "DE-BY",
+      "name": "Bavaria",
+      "lon": 11.5596,
+      "lat": 48.1768,
+      "t_on": 3.55,
+      "brand": {
+        "key": "bmw",
+        "file": "assets/brandmap/logos/bmw.png"
+      },
+      "caption": "BMW — Bavaria",
+      "cam": {
+        "lon": 11.35,
+        "lat": 48.3,
+        "hd": 9.2
+      }
+    },
+    {
+      "key": "adidas",
+      "iso": "DE-BY",
+      "name": "Bavaria",
+      "lon": 10.8925,
+      "lat": 49.5807,
+      "t_on": 6.15,
+      "brand": {
+        "key": "adidas",
+        "file": "assets/brandmap/logos/adidas.png"
+      },
+      "caption": "adidas — Bavaria",
+      "cam": {
+        "lon": 10.75,
+        "lat": 49.5,
+        "hd": 9.0
+      }
+    },
+    {
+      "key": "mercedes",
+      "iso": "DE-BW",
+      "name": "Baden-Württemberg",
+      "lon": 9.2255,
+      "lat": 48.7836,
+      "t_on": 8.75,
+      "brand": {
+        "key": "mercedes",
+        "file": "assets/brandmap/logos/mercedes.png",
+        "crop": [
+          0.0,
+          0.0,
+          0.28,
+          1.0
+        ]
+      },
+      "caption": "Mercedes-Benz — Baden-Württemberg",
+      "cam": {
+        "lon": 9.2,
+        "lat": 48.8,
+        "hd": 7.0
+      }
+    },
+    {
+      "key": "sap",
+      "iso": "DE-BW",
+      "name": "Baden-Württemberg",
+      "lon": 8.642,
+      "lat": 49.294,
+      "t_on": 11.35,
+      "brand": {
+        "key": "sap",
+        "file": "assets/brandmap/logos/sap.png"
+      },
+      "caption": "SAP — Baden-Württemberg",
+      "cam": {
+        "lon": 8.9,
+        "lat": 49.1,
+        "hd": 7.0
+      }
+    },
+    {
+      "key": "basf",
+      "iso": "DE-RP",
+      "name": "Rhineland-Palatinate",
+      "lon": 8.428,
+      "lat": 49.4955,
+      "t_on": 13.95,
+      "brand": {
+        "key": "basf",
+        "file": "assets/brandmap/logos/basf.png"
+      },
+      "caption": "BASF — Rhineland-Palatinate",
+      "cam": {
+        "lon": 8.2,
+        "lat": 49.7,
+        "hd": 6.0
+      }
+    },
+    {
+      "key": "thyssenkrupp",
+      "iso": "DE-NW",
+      "name": "North Rhine-Westphalia",
+      "lon": 7.0116,
+      "lat": 51.4614,
+      "t_on": 16.55,
+      "brand": {
+        "key": "thyssenkrupp",
+        "file": "assets/brandmap/logos/thyssenkrupp.png"
+      },
+      "caption": "thyssenkrupp — North Rhine-Westphalia",
+      "cam": {
+        "lon": 7.3,
+        "lat": 51.45,
+        "hd": 6.5
+      }
+    },
+    {
+      "key": "nivea",
+      "iso": "DE-HH",
+      "name": "Hamburg",
+      "lon": 9.9463,
+      "lat": 53.5796,
+      "t_on": 19.15,
+      "brand": {
+        "key": "nivea",
+        "file": "assets/brandmap/logos/nivea.png"
+      },
+      "caption": "Beiersdorf (NIVEA) — Hamburg",
+      "cam": {
+        "lon": 9.9,
+        "lat": 53.6,
+        "hd": 3.6
+      }
+    },
+    {
+      "key": "volkswagen",
+      "iso": "DE-NI",
+      "name": "Lower Saxony",
+      "lon": 10.7855,
+      "lat": 52.4278,
+      "t_on": 21.75,
+      "brand": {
+        "key": "volkswagen",
+        "file": "assets/brandmap/logos/volkswagen.png"
+      },
+      "caption": "Volkswagen — Lower Saxony",
+      "cam": {
+        "lon": 10.3,
+        "lat": 52.5,
+        "hd": 9.5
+      }
+    }
+  ],
+  "sheet_times": [
+    1.3,
+    4.0,
+    6.6,
+    9.2,
+    11.8,
+    14.4,
+    17.0,
+    22.5,
+    25.7,
+    28.5
+  ],
+  "sources": [
+    {
+      "brand": "BMW",
+      "hq": "Petuelring 130, 80809 München",
+      "url": "https://www.bmwgroup.com/de/general/impressum.html"
+    },
+    {
+      "brand": "adidas",
+      "hq": "World of Sports, Adi-Dassler-Straße 1, 91074 Herzogenaurach",
+      "url": "https://company.adidas.com/en/imprint"
+    },
+    {
+      "brand": "Mercedes-Benz",
+      "hq": "Mercedesstraße 120, 70372 Stuttgart",
+      "url": "https://group.mercedes-benz.com/provider/"
+    },
+    {
+      "brand": "SAP",
+      "hq": "Dietmar-Hopp-Allee 16, 69190 Walldorf",
+      "url": "https://www.sap.com/about/legal/impressum-se.html"
+    },
+    {
+      "brand": "BASF",
+      "hq": "Carl-Bosch-Straße 38, 67056 Ludwigshafen am Rhein",
+      "url": "https://www.basf.com/global/en/who-we-are/organization/locations/europe/german-sites/ludwigshafen/access-to-the-site"
+    },
+    {
+      "brand": "thyssenkrupp",
+      "hq": "thyssenkrupp Allee 1, 45143 Essen",
+      "url": "https://www.thyssenkrupp.com/en/imprint"
+    },
+    {
+      "brand": "Volkswagen",
+      "hq": "Berliner Ring 2, 38440 Wolfsburg",
+      "url": "https://www.volkswagen-group.com/en/site-notice-15695"
+    },
+    {
+      "brand": "Beiersdorf (NIVEA)",
+      "hq": "Beiersdorfstraße 1-9, 22529 Hamburg",
+      "url": "https://www.beiersdorf.com/imprint"
+    }
+  ],
+  "lift": 0.09,
+  "border": {
+    "col": "#FFFFFF",
+    "alpha": 0.5,
+    "w": 3
+  }
+}

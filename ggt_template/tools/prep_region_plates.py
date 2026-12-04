@@ -122,11 +122,76 @@ SPECS = [
              'Hopewell Rocks) — the third 80 s test episode needs a coast at '
              'hd 2–4 that the 4096 world plate cannot hold',
     ),
+    dict(
+        name='japan_bm8',
+        # BrandMap template: one country read at 1080×1920 with its admin-1
+        # (prefecture) mesh visible — the 4096 px world plate upsamples ~7× at
+        # hd 6-8° and the prefecture borders land on stair blocks.
+        layer='BlueMarble_NextGeneration', time='default',
+        tms='GoogleMapsCompatible_Level8', z=8,
+        bbox=(125.0, 26.5, 149.0, 47.5), ppd_lat=231.0,
+        licence='Public domain (NASA Blue Marble Next Generation, via NASA GIBS)',
+        credit=False, repair=False, smooth=0.8, calibrate_to='korea_bm8',
+        note='Japan (Kyushu..Hokkaido) for the BrandMap template — prefecture-scale '
+             'beats at hd 3-8° and the wide hook at hd 20°',
+    ),
+    dict(
+        name='germany_bm8',
+        # BrandMap ep 2. The box must cover every BEAT's camera rect, not just the
+        # country: BMW's Bavaria beat at hd 9.2 reaches 43.7 N, and a plate that
+        # stopped at 44.6 N silently fell back to the 4096 px world plate for the
+        # whole frame (blurred land, and the world plate's bright blue sea next to
+        # the regional teal). 280 px/deg is BMNG z8's own resolution at this
+        # latitude, so the plate is downsampled from the source, never above it.
+        layer='BlueMarble_NextGeneration', time='default',
+        tms='GoogleMapsCompatible_Level8', z=8,
+        bbox=(3.9, 42.4, 16.9, 57.8), ppd_lat=280.0,
+        licence='Public domain (NASA Blue Marble Next Generation, via NASA GIBS)',
+        credit=False, repair=False, smooth=0.8, calibrate_to='japan_bm8',
+        note='Germany (16 Länder) for the BrandMap template — state-scale beats at '
+             'hd 3-5° and the wide hook at hd 12°',
+    ),
+    dict(
+        name='usa_bm8',
+        # BrandMap ep 3. Continental US at 150 px/deg: large enough for the
+        # state beats (hd 7-9) and small enough to stay a sane JPEG (~3 MB).
+        # The hook (hd ~78) is deliberately NOT covered — at that scale the
+        # 4096 px world plate is a 1.7x upsample, which is fine for a wide
+        # establishing frame, and a plate big enough to cover it would be
+        # ~200 MP.
+        layer='BlueMarble_NextGeneration', time='default',
+        tms='GoogleMapsCompatible_Level8', z=8,
+        bbox=(-125.5, 24.0, -66.5, 49.5), ppd_lat=150.0, lakes=True,
+        licence='Public domain (NASA Blue Marble Next Generation, via NASA GIBS)',
+        credit=False, repair=False, smooth=0.8, calibrate_to='japan_bm8',
+        note='contiguous United States for the BrandMap template — state beats at '
+             'hd 7-9°',
+    ),
+    dict(
+        name='usa_wide_bm8',
+        # The hook frame for ep 3. `usa_bm8` covers the beats but not a 56°-wide
+        # opening frame (the 4096 px world plate would serve it at a 1.7x
+        # upsample); this coarse plate covers the whole continent so the picker
+        # still lands on public-domain GIBS imagery at hd 78.
+        layer='BlueMarble_NextGeneration', time='default',
+        tms='GoogleMapsCompatible_Level8', z=8,
+        bbox=(-130.0, 18.0, -58.0, 53.0), ppd_lat=45.0, lakes=True,
+        licence='Public domain (NASA Blue Marble Next Generation, via NASA GIBS)',
+        credit=False, repair=False, smooth=0.8, calibrate_to='japan_bm8',
+        note='North America wide plate for the BrandMap US hook (hd ~78°)',
+    ),
 ]
 
 NE_SHP = Path('/workspace/research/ne/admin0/ne_10m_admin_0_countries.shp')
 NE_WANT = ('South Korea', 'North Korea', 'China', 'Japan', 'Russia', 'United States of America',
-           'Canada')
+           'Canada', 'Germany', 'France', 'Poland', 'Czechia', 'Austria', 'Switzerland',
+           'Netherlands', 'Belgium', 'Denmark', 'Luxembourg', 'Mexico',
+           # everything else the Germany plate's box sees: without these the
+           # Adriatic stayed photographic bright blue (unmasked = "land") and
+           # read as a lake of neon next to the factory teal.
+           'Italy', 'Slovenia', 'Croatia', 'Bosnia and Herzegovina', 'Hungary',
+           'Slovakia', 'Serbia', 'Montenegro', 'Albania', 'Sweden', 'Norway',
+           'United Kingdom', 'Ireland', 'Lithuania', 'Belarus')
 
 
 # --------------------------------------------------------------------------- #
@@ -367,8 +432,36 @@ def ne_rings(want=NE_WANT):
     return _NE_RINGS
 
 
-def land_mask(geo, want=NE_WANT):
-    """255 = land, 0 = sea, rasterised from NE 10m admin-0 polygons."""
+def lake_rings(spec):
+    """Outer rings of NE 10m lakes inside the plate box (public domain)."""
+    import shapefile
+
+    p = Path('/workspace/research/lakes/ne_10m_lakes.shp')
+    if not p.is_file():
+        return []
+    bbox = spec['bbox']
+    r = shapefile.Reader(str(p))
+    out = []
+    for shp in r.iterShapes():
+        xs, ys, xe, ye = shp.bbox
+        if xe < bbox[0] or xs > bbox[2] or ye < bbox[1] or ys > bbox[3]:
+            continue
+        pts = shp.points
+        parts = list(shp.parts) + [len(pts)]
+        for i in range(len(parts) - 1):
+            ring = pts[parts[i]:parts[i + 1]]
+            if len(ring) >= 3:
+                out.append(ring)
+    return out
+
+
+def land_mask(geo, want=NE_WANT, lake_spec=None):
+    """255 = land, 0 = sea, rasterised from NE 10m admin-0 polygons.
+
+    `lake_spec` also punches out the NE 10m lakes layer: without it the Great
+    Lakes are graded as LAND (BMNG's deep-navy water crushed to near-black by the
+    land curve), so the Michigan beat reads as a state floating on a void.
+    """
     m = Image.new('L', (geo['w'], geo['h']), 0)
     d = ImageDraw.Draw(m)
     world = geo['world']
@@ -385,6 +478,12 @@ def land_mask(geo, want=NE_WANT):
                         (yfrac(la) - geo['y0']) * world) for lo, la in ring]
                 if len(pts) >= 3:
                     d.polygon(pts, fill=0 if k else 255)
+    if lake_spec:
+        for ring in lake_rings(lake_spec):
+            pts = [((xfrac(lo) - geo['x0']) * world, (yfrac(la) - geo['y0']) * world)
+                   for lo, la in ring]
+            if len(pts) >= 3:
+                d.polygon(pts, fill=0)
     return m
 
 
@@ -445,22 +544,42 @@ def calibrate(plate, mask, target, log=print):
     """
     if not target:
         return plate, None
-    arr = np.asarray(plate).astype(np.float32)
+    # Strip-wise: a 27 MP plate is 331 MB as float32 and a second copy is what
+    # the US bake died on (OOM kill) once the lakes mask pushed the peak higher.
+    src = np.asarray(plate)
+    h, w = src.shape[:2]
     m = np.asarray(mask) == 0
-    out = arr.copy()
     info = {}
+    gains = {}
     for key, sel in (('sea', m), ('land', ~m)):
         tgt = target.get(key)
         if not tgt or not sel.any():
             continue
-        cur = arr[sel].mean(0)
-        gain = np.clip(np.asarray(tgt, np.float32) / np.maximum(cur, 1e-3), 0.5, 4.0)
-        out[sel] = np.clip(arr[sel] * gain[None, :], 0, 255)
+        tot = np.zeros(3, np.float64)
+        n = 0
+        for y0 in range(0, h, 512):
+            sl = slice(y0, min(h, y0 + 512))
+            sub = src[sl].astype(np.float32)
+            s2 = sel[sl]
+            tot += sub[s2].sum(0, dtype=np.float64)
+            n += int(s2.sum())
+        cur = tot / max(1, n)
+        gains[key] = np.clip(np.asarray(tgt, np.float32) / np.maximum(cur, 1e-3), 0.5, 4.0)
         info[key] = dict(before=[round(float(v), 1) for v in cur],
                          target=[float(v) for v in tgt],
-                         gain=[round(float(v), 3) for v in gain])
+                         gain=[round(float(v), 3) for v in gains[key]])
         log(f'  calibrate {key}: {info[key]["before"]} -> {tgt} gain {info[key]["gain"]}')
-    return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)), info
+    out = np.empty((h, w, 3), np.uint8)
+    for y0 in range(0, h, 512):
+        sl = slice(y0, min(h, y0 + 512))
+        sub = src[sl].astype(np.float32)
+        s2, l2 = m[sl], ~m[sl]
+        if 'sea' in gains:
+            sub[s2] = np.clip(sub[s2] * gains['sea'][None, :], 0, 255)
+        if 'land' in gains:
+            sub[l2] = np.clip(sub[l2] * gains['land'][None, :], 0, 255)
+        out[sl] = sub.astype(np.uint8)
+    return Image.fromarray(out), info
 
 
 def _target_means(name):
@@ -491,11 +610,12 @@ def build(spec, tiles, log=print):
     frac = 0.0
     if spec.get('repair'):
         photo, frac = repair_artifacts(photo, log=log)
-    mask = land_mask(geo)
+    mask = land_mask(geo, lake_spec=(spec if spec.get('lakes') else None))
     sea_frac = 1.0 - float(np.asarray(mask).mean()) / 255.0
     log(f'  sea fraction {sea_frac * 100:.1f}%')
     plate = grade(photo, mask, log=log, sea_detail=spec.get('sea_detail'),
                   sea_photo=spec.get('sea_photo'))
+    photo = None
     calib = None
     if spec.get('calibrate_to'):
         plate, calib = calibrate(plate, mask, _target_means(spec['calibrate_to']), log=log)

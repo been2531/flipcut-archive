@@ -1,0 +1,287 @@
+{
+  "slug": "usa_brands",
+  "title": "The Brands That Keep America Alive",
+  "country": "United States of America",
+  "unit_name": "state",
+  "col": "#EAB308",
+  "alpha": 0.94,
+  "outline": 4,
+  "logo_w": 300,
+  "fps": 30,
+  "total": 32.0,
+  "lift": 0.09,
+  "border": {
+    "col": "#FFFFFF",
+    "alpha": 0.5,
+    "w": 3
+  },
+  "hook": {
+    "lon": -97.5,
+    "lat": 38.5,
+    "hd": 78.0,
+    "kicker": "AMERICA",
+    "title": [
+      "THE BRANDS THAT",
+      "KEEP AMERICA ALIVE"
+    ],
+    "t0": 0.45,
+    "t1": 2.85,
+    "hold_to": 2.75
+  },
+  "outro": [
+    {
+      "name": "WEST",
+      "arrive": 24.9,
+      "lon": -121.7,
+      "lat": 41.5,
+      "hd": 24.0,
+      "hd1": 24.6,
+      "caption": "The West Coast",
+      "caption_t": [
+        25.2,
+        26.9
+      ]
+    },
+    {
+      "name": "CENTER",
+      "arrive": 27.2,
+      "cut": true,
+      "lon": -94.8,
+      "lat": 33.2,
+      "hd": 15.0,
+      "hd1": 15.4,
+      "caption": "Texas and the heartland",
+      "caption_t": [
+        27.5,
+        29.2
+      ]
+    },
+    {
+      "name": "EAST",
+      "arrive": 29.5,
+      "cut": true,
+      "lon": -79.0,
+      "lat": 38.0,
+      "hd": 24.0,
+      "hd1": 24.6,
+      "caption": "8 brands,\n8 states",
+      "caption_t": [
+        29.85,
+        31.8
+      ]
+    }
+  ],
+  "caption_y": 1400,
+  "regions": [
+    {
+      "key": "microsoft",
+      "iso": "US-WA",
+      "name": "Washington",
+      "lon": -122.1286,
+      "lat": 47.6396,
+      "t_on": 3.55,
+      "brand": {
+        "key": "microsoft",
+        "file": "assets/brandmap/logos/microsoft.png"
+      },
+      "caption": "Microsoft — Washington",
+      "cam": {
+        "lon": -120.5,
+        "lat": 47.3,
+        "hd": 17.5
+      },
+      "cut": true
+    },
+    {
+      "key": "apple",
+      "iso": "US-CA",
+      "name": "California",
+      "lon": -122.009,
+      "lat": 37.3349,
+      "t_on": 6.15,
+      "brand": {
+        "key": "apple",
+        "file": "assets/brandmap/logos/apple.png"
+      },
+      "caption": "Apple — California",
+      "cam": {
+        "lon": -119.7,
+        "lat": 37.2,
+        "hd": 19.0
+      },
+      "cut": true
+    },
+    {
+      "key": "exxonmobil",
+      "iso": "US-TX",
+      "name": "Texas",
+      "lon": -95.4146,
+      "lat": 30.0638,
+      "t_on": 8.75,
+      "brand": {
+        "key": "exxonmobil",
+        "file": "assets/brandmap/logos/exxonmobil.png"
+      },
+      "caption": "ExxonMobil — Texas",
+      "cam": {
+        "lon": -99.3,
+        "lat": 31.2,
+        "hd": 26.0
+      },
+      "cut": true
+    },
+    {
+      "key": "walmart",
+      "iso": "US-AR",
+      "name": "Arkansas",
+      "lon": -94.2088,
+      "lat": 36.3729,
+      "t_on": 11.35,
+      "brand": {
+        "key": "walmart",
+        "file": "assets/brandmap/logos/walmart.png"
+      },
+      "caption": "Walmart — Arkansas",
+      "cam": {
+        "lon": -92.4,
+        "lat": 34.9,
+        "hd": 13.5
+      },
+      "cut": true
+    },
+    {
+      "key": "cocacola",
+      "iso": "US-GA",
+      "name": "Georgia",
+      "lon": -84.3926,
+      "lat": 33.7712,
+      "t_on": 13.95,
+      "brand": {
+        "key": "cocacola",
+        "file": "assets/brandmap/logos/cocacola.png"
+      },
+      "caption": "Coca-Cola — Georgia",
+      "cam": {
+        "lon": -83.4,
+        "lat": 32.7,
+        "hd": 13.5
+      },
+      "cut": true
+    },
+    {
+      "key": "pg",
+      "iso": "US-OH",
+      "name": "Ohio",
+      "lon": -84.51,
+      "lat": 39.125,
+      "t_on": 16.55,
+      "brand": {
+        "key": "pg",
+        "file": "assets/brandmap/logos/pg.png"
+      },
+      "caption": "Procter & Gamble — Ohio",
+      "cam": {
+        "lon": -82.8,
+        "lat": 40.2,
+        "hd": 12.0
+      },
+      "anchor_note": "P&G Plaza sits on the Ohio River; the NE 10m state polygon excludes the riverfront sliver, so the anchor is the nearest inland point (2 km, same city/state).",
+      "cut": true
+    },
+    {
+      "key": "ford",
+      "iso": "US-MI",
+      "name": "Michigan",
+      "lon": -83.2125,
+      "lat": 42.3137,
+      "t_on": 19.15,
+      "brand": {
+        "key": "ford",
+        "file": "assets/brandmap/logos/ford.png"
+      },
+      "caption": "Ford — Michigan",
+      "cam": {
+        "lon": -85.4,
+        "lat": 44.3,
+        "hd": 16.0
+      },
+      "cut": true
+    },
+    {
+      "key": "ibm",
+      "iso": "US-NY",
+      "name": "New York",
+      "lon": -73.7146,
+      "lat": 41.1106,
+      "t_on": 21.75,
+      "brand": {
+        "key": "ibm",
+        "file": "assets/brandmap/logos/ibm.png"
+      },
+      "caption": "IBM — New York",
+      "cam": {
+        "lon": -75.5,
+        "lat": 43.0,
+        "hd": 13.0
+      },
+      "cut": true
+    }
+  ],
+  "sheet_times": [
+    1.3,
+    4.0,
+    6.6,
+    9.2,
+    11.8,
+    14.4,
+    19.6,
+    22.4,
+    25.6,
+    28.0,
+    30.6
+  ],
+  "sources": [
+    {
+      "brand": "Microsoft",
+      "hq": "One Microsoft Way, Redmond, WA 98052-6399",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000789019&type=10-K"
+    },
+    {
+      "brand": "Apple",
+      "hq": "One Apple Park Way, Cupertino, CA 95014",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000320193&type=10-K"
+    },
+    {
+      "brand": "ExxonMobil",
+      "hq": "22777 Springwoods Village Parkway, Spring, TX 77389",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000034088&type=10-K"
+    },
+    {
+      "brand": "Walmart",
+      "hq": "1 Customer Drive, Bentonville, AR 72716",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000104169&type=10-K"
+    },
+    {
+      "brand": "Coca-Cola",
+      "hq": "One Coca-Cola Plaza NW, Atlanta, GA 30313",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000021344&type=10-K"
+    },
+    {
+      "brand": "Procter & Gamble",
+      "hq": "One Procter & Gamble Plaza, Cincinnati, OH 45202",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000080424&type=10-K"
+    },
+    {
+      "brand": "Ford",
+      "hq": "One American Road, Dearborn, MI 48126",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000037996&type=10-K"
+    },
+    {
+      "brand": "IBM",
+      "hq": "1 New Orchard Road, Armonk, NY 10504",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000051143&type=10-K"
+    }
+  ],
+  "logo_min": 240,
+  "logo_max": 360
+}

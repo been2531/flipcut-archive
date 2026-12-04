@@ -1,0 +1,259 @@
+{
+  "slug": "japan_brands",
+  "title": "The Brands That Keep Japan Alive",
+  "country": "Japan",
+  "col": "#EAB308",
+  "alpha": 0.94,
+  "outline": 4,
+  "logo_w": 205,
+  "fps": 30,
+  "total": 29.6,
+  "hook": {
+    "lon": 136.4,
+    "lat": 36.9,
+    "hd": 16.4,
+    "kicker": "JAPAN",
+    "title": [
+      "THE BRANDS THAT",
+      "KEEP JAPAN ALIVE"
+    ],
+    "t0": 0.45,
+    "t1": 2.85,
+    "hold_to": 2.75
+  },
+  "outro": [
+    {
+      "name": "WEST",
+      "arrive": 24.9,
+      "lon": 133.35,
+      "lat": 34.45,
+      "hd": 11.9,
+      "hd1": 12.3,
+      "caption": "Kyushu to Kansai",
+      "caption_t": [
+        25.2,
+        26.8
+      ]
+    },
+    {
+      "name": "EAST",
+      "arrive": 27.0,
+      "cut": true,
+      "lon": 138.5,
+      "lat": 35.35,
+      "hd": 7.7,
+      "hd1": 8.0,
+      "caption": "8 brands,\n8 prefectures",
+      "caption_t": [
+        27.35,
+        29.4
+      ]
+    }
+  ],
+  "caption_y": 1400,
+  "regions": [
+    {
+      "key": "toyota",
+      "iso": "JP-23",
+      "name": "Aichi",
+      "lon": 137.156,
+      "lat": 35.082,
+      "t_on": 3.55,
+      "brand": {
+        "key": "toyota",
+        "file": "assets/brandmap/logos/toyota.png"
+      },
+      "caption": "Toyota — Aichi",
+      "cam": {
+        "lon": 137.25,
+        "lat": 35.0,
+        "hd": 7.8
+      }
+    },
+    {
+      "key": "suzuki",
+      "iso": "JP-22",
+      "name": "Shizuoka",
+      "lon": 137.726,
+      "lat": 34.711,
+      "t_on": 6.15,
+      "brand": {
+        "key": "suzuki",
+        "file": "assets/brandmap/logos/suzuki.png"
+      },
+      "caption": "Suzuki — Shizuoka",
+      "cam": {
+        "lon": 137.6,
+        "lat": 34.9,
+        "hd": 7.8
+      }
+    },
+    {
+      "key": "nissan",
+      "iso": "JP-14",
+      "name": "Kanagawa",
+      "lon": 139.638,
+      "lat": 35.444,
+      "t_on": 8.75,
+      "brand": {
+        "key": "nissan",
+        "file": "assets/brandmap/logos/nissan.png"
+      },
+      "caption": "Nissan — Kanagawa",
+      "cam": {
+        "lon": 139.05,
+        "lat": 35.35,
+        "hd": 7.6
+      }
+    },
+    {
+      "key": "honda",
+      "iso": "JP-13",
+      "name": "Tokyo",
+      "lon": 139.746,
+      "lat": 35.667,
+      "t_on": 11.35,
+      "brand": {
+        "key": "honda",
+        "file": "assets/brandmap/logos/honda.png",
+        "crop": [
+          0.0,
+          0.0,
+          1.0,
+          0.845
+        ]
+      },
+      "caption": "Honda — Tokyo",
+      "cam": {
+        "lon": 139.2,
+        "lat": 35.45,
+        "hd": 7.6
+      }
+    },
+    {
+      "key": "panasonic",
+      "iso": "JP-27",
+      "name": "Osaka",
+      "lon": 135.574,
+      "lat": 34.739,
+      "t_on": 13.95,
+      "brand": {
+        "key": "panasonic",
+        "file": "assets/brandmap/logos/panasonic.png"
+      },
+      "caption": "Panasonic — Osaka",
+      "cam": {
+        "lon": 135.65,
+        "lat": 34.9,
+        "hd": 7.6
+      }
+    },
+    {
+      "key": "nintendo",
+      "iso": "JP-26",
+      "name": "Kyoto",
+      "lon": 135.757,
+      "lat": 34.968,
+      "t_on": 16.55,
+      "brand": {
+        "key": "nintendo",
+        "file": "assets/brandmap/logos/nintendo.png"
+      },
+      "caption": "Nintendo — Kyoto",
+      "cam": {
+        "lon": 135.85,
+        "lat": 35.0,
+        "hd": 7.6
+      }
+    },
+    {
+      "key": "mazda",
+      "iso": "JP-34",
+      "name": "Hiroshima",
+      "lon": 132.566,
+      "lat": 34.568,
+      "t_on": 19.15,
+      "brand": {
+        "key": "mazda",
+        "file": "assets/brandmap/logos/mazda.png"
+      },
+      "caption": "Mazda — Hiroshima",
+      "cam": {
+        "lon": 132.95,
+        "lat": 34.6,
+        "hd": 8.0
+      }
+    },
+    {
+      "key": "toto",
+      "iso": "JP-40",
+      "name": "Fukuoka",
+      "lon": 130.879,
+      "lat": 33.883,
+      "t_on": 21.75,
+      "brand": {
+        "key": "toto",
+        "file": "assets/brandmap/logos/toto.png"
+      },
+      "caption": "TOTO — Fukuoka",
+      "cam": {
+        "lon": 131.25,
+        "lat": 33.9,
+        "hd": 8.2
+      }
+    }
+  ],
+  "sheet_times": [
+    1.3,
+    4.0,
+    6.6,
+    9.2,
+    11.8,
+    17.0,
+    22.5,
+    25.9,
+    28.6
+  ],
+  "sources": [
+    {
+      "brand": "Toyota",
+      "hq": "1 Toyota-cho, Toyota City, Aichi 471-8571",
+      "url": "https://global.toyota/en/company/profile/overview/"
+    },
+    {
+      "brand": "Suzuki",
+      "hq": "300 Takatsuka-cho, Chuo-ku, Hamamatsu, Shizuoka 432-8611",
+      "url": "https://www.globalsuzuki.com/corporate/outline/"
+    },
+    {
+      "brand": "Nissan",
+      "hq": "1-1 Takashima 1-chome, Nishi-ku, Yokohama, Kanagawa 220-8686",
+      "url": "https://www.nissan-global.com/EN/COMPANY/PROFILE/"
+    },
+    {
+      "brand": "Honda",
+      "hq": "Toranomon Alcea Tower, 2-2-3 Toranomon, Minato-ku, Tokyo 105-8404",
+      "url": "https://global.honda/en/about/overview.html"
+    },
+    {
+      "brand": "Panasonic",
+      "hq": "1006 Kadoma, Kadoma City, Osaka 571-8501",
+      "url": "https://holdings.panasonic/global/corporate/phd/profile.html"
+    },
+    {
+      "brand": "Nintendo",
+      "hq": "11-1 Hokotate-cho, Kamitoba, Minami-ku, Kyoto 601-8501",
+      "url": "https://www.nintendo.co.jp/corporate/en/outline/index.html"
+    },
+    {
+      "brand": "Mazda",
+      "hq": "3-1 Shinchi, Fuchu-cho, Aki-gun, Hiroshima 730-8670",
+      "url": "https://www.mazda.com/en/about/outline/"
+    },
+    {
+      "brand": "TOTO",
+      "hq": "2-1-1 Nakashima, Kokurakita-ku, Kitakyushu, Fukuoka 802-8601",
+      "url": "https://jp.toto.com/company/profile/"
+    }
+  ]
+}

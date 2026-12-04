@@ -158,6 +158,83 @@
       "bytes": 347394
     },
     {
+      "name": "germany_bm8",
+      "file": "data/basemap_cache/regions/germany_bm8.jpg",
+      "x0": 0.51083333,
+      "x1": 0.54694444,
+      "y0": 0.30223538,
+      "y1": 0.36971716,
+      "w": 2335,
+      "h": 4363,
+      "lon0": 3.9,
+      "lat0": 42.4,
+      "lon1": 16.9,
+      "lat1": 57.8,
+      "ppd_lat": 280.0,
+      "ppd_lon": 179.6,
+      "src": {
+        "layer": "BlueMarble_NextGeneration",
+        "time": "default",
+        "tms": "GoogleMapsCompatible_Level8",
+        "z": 8,
+        "epsg": 3857,
+        "endpoint": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/"
+      },
+      "licence": "Public domain (NASA Blue Marble Next Generation, via NASA GIBS)",
+      "credit_required": false,
+      "note": "Germany (16 Länder) for the BrandMap template — state-scale beats at hd 3-5° and the wide hook at hd 12°",
+      "repaired_pct": 0.0,
+      "calibration": {
+        "sea": {
+          "before": [
+            6.6,
+            39.5,
+            55.2
+          ],
+          "target": [
+            8.2,
+            56.3,
+            62.8
+          ],
+          "gain": [
+            1.246,
+            1.427,
+            1.138
+          ]
+        },
+        "land": {
+          "before": [
+            48.7,
+            55.3,
+            22.1
+          ],
+          "target": [
+            66.0,
+            92.5,
+            47.2
+          ],
+          "gain": [
+            1.354,
+            1.672,
+            2.14
+          ]
+        }
+      },
+      "sea_fraction": 0.2753,
+      "sea_rgb_mean": [
+        7.7,
+        56.6,
+        61.3
+      ],
+      "land_rgb_mean": [
+        65.4,
+        91.6,
+        46.1
+      ],
+      "sha256_16": "3564d8fc4779cee5",
+      "bytes": 2968622
+    },
+    {
       "name": "incheon_ls12",
       "file": "data/basemap_cache/regions/incheon_ls12.jpg",
       "x0": 0.84805556,
@@ -197,6 +274,83 @@
       ],
       "sha256_16": "6ebc07aef6615908",
       "bytes": 6329893
+    },
+    {
+      "name": "japan_bm8",
+      "file": "data/basemap_cache/regions/japan_bm8.jpg",
+      "x0": 0.84722222,
+      "x1": 0.91388889,
+      "y0": 0.34968011,
+      "y1": 0.42361473,
+      "w": 4428,
+      "h": 4910,
+      "lon0": 125.0,
+      "lat0": 26.5,
+      "lon1": 149.0,
+      "lat1": 47.5,
+      "ppd_lat": 231.0,
+      "ppd_lon": 184.5,
+      "src": {
+        "layer": "BlueMarble_NextGeneration",
+        "time": "default",
+        "tms": "GoogleMapsCompatible_Level8",
+        "z": 8,
+        "epsg": 3857,
+        "endpoint": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/"
+      },
+      "licence": "Public domain (NASA Blue Marble Next Generation, via NASA GIBS)",
+      "credit_required": false,
+      "note": "Japan (Kyushu..Hokkaido) for the BrandMap template — prefecture-scale beats at hd 3-8° and the wide hook at hd 20°",
+      "repaired_pct": 0.0,
+      "calibration": {
+        "sea": {
+          "before": [
+            7.5,
+            39.6,
+            61.4
+          ],
+          "target": [
+            10.6,
+            49.2,
+            63.5
+          ],
+          "gain": [
+            1.404,
+            1.243,
+            1.034
+          ]
+        },
+        "land": {
+          "before": [
+            31.7,
+            47.5,
+            13.7
+          ],
+          "target": [
+            66.5,
+            93.0,
+            47.8
+          ],
+          "gain": [
+            2.099,
+            1.958,
+            3.496
+          ]
+        }
+      },
+      "sea_fraction": 0.7392,
+      "sea_rgb_mean": [
+        8.2,
+        56.3,
+        62.8
+      ],
+      "land_rgb_mean": [
+        66.0,
+        92.5,
+        47.2
+      ],
+      "sha256_16": "6b325d18ca7c8e69",
+      "bytes": 2753235
     },
     {
       "name": "korea_bm8",
@@ -274,6 +428,160 @@
       ],
       "sha256_16": "870d4b782283cf30",
       "bytes": 1040597
+    },
+    {
+      "name": "usa_bm8",
+      "file": "data/basemap_cache/regions/usa_bm8.jpg",
+      "x0": 0.15138889,
+      "x1": 0.31527778,
+      "y0": 0.34129437,
+      "y1": 0.43129365,
+      "w": 7091,
+      "h": 3894,
+      "lon0": -125.5,
+      "lat0": 24.0,
+      "lon1": -66.5,
+      "lat1": 49.5,
+      "ppd_lat": 150.0,
+      "ppd_lon": 120.2,
+      "src": {
+        "layer": "BlueMarble_NextGeneration",
+        "time": "default",
+        "tms": "GoogleMapsCompatible_Level8",
+        "z": 8,
+        "epsg": 3857,
+        "endpoint": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/"
+      },
+      "licence": "Public domain (NASA Blue Marble Next Generation, via NASA GIBS)",
+      "credit_required": false,
+      "note": "contiguous United States for the BrandMap template — state beats at hd 7-9°",
+      "repaired_pct": 0.0,
+      "calibration": {
+        "sea": {
+          "before": [
+            6.8,
+            40.8,
+            57.3
+          ],
+          "target": [
+            8.2,
+            56.3,
+            62.8
+          ],
+          "gain": [
+            1.202,
+            1.381,
+            1.096
+          ]
+        },
+        "land": {
+          "before": [
+            65.3,
+            66.7,
+            33.4
+          ],
+          "target": [
+            66.0,
+            92.5,
+            47.2
+          ],
+          "gain": [
+            1.01,
+            1.387,
+            1.415
+          ]
+        }
+      },
+      "sea_fraction": 0.3103,
+      "sea_rgb_mean": [
+        8.1,
+        58.9,
+        62.5
+      ],
+      "land_rgb_mean": [
+        65.3,
+        92.3,
+        45.6
+      ],
+      "sha256_16": "f99de80bc13afc39",
+      "bytes": 5559613
+    },
+    {
+      "name": "usa_wide_bm8",
+      "file": "data/basemap_cache/regions/usa_wide_bm8.jpg",
+      "x0": 0.13888889,
+      "x1": 0.33888889,
+      "y0": 0.32575184,
+      "y1": 0.44915664,
+      "w": 2638,
+      "h": 1628,
+      "lon0": -130.0,
+      "lat0": 18.0,
+      "lon1": -58.0,
+      "lat1": 53.0,
+      "ppd_lat": 45.0,
+      "ppd_lon": 36.6,
+      "src": {
+        "layer": "BlueMarble_NextGeneration",
+        "time": "default",
+        "tms": "GoogleMapsCompatible_Level8",
+        "z": 8,
+        "epsg": 3857,
+        "endpoint": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/"
+      },
+      "licence": "Public domain (NASA Blue Marble Next Generation, via NASA GIBS)",
+      "credit_required": false,
+      "note": "North America wide plate for the BrandMap US hook (hd ~78°)",
+      "repaired_pct": 0.0,
+      "calibration": {
+        "sea": {
+          "before": [
+            6.8,
+            40.2,
+            56.5
+          ],
+          "target": [
+            8.2,
+            56.3,
+            62.8
+          ],
+          "gain": [
+            1.205,
+            1.399,
+            1.112
+          ]
+        },
+        "land": {
+          "before": [
+            58.0,
+            61.5,
+            29.5
+          ],
+          "target": [
+            66.0,
+            92.5,
+            47.2
+          ],
+          "gain": [
+            1.138,
+            1.505,
+            1.602
+          ]
+        }
+      },
+      "sea_fraction": 0.4466,
+      "sea_rgb_mean": [
+        7.9,
+        54.9,
+        61.4
+      ],
+      "land_rgb_mean": [
+        65.5,
+        91.9,
+        46.5
+      ],
+      "sha256_16": "667b46b307a2da6f",
+      "bytes": 817336
     }
   ]
 }

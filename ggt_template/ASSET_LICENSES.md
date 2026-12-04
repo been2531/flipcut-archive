@@ -259,3 +259,56 @@ Inchon from USS Mount McKinley (AGC-7), 15 September 1950. Registered in `ASSET_
 (Contains modified Copernicus Sentinel data 2020)", CC BY 4.0, credit required; sea filled from `korea_mid`).
 Baked with `tools/bake_plates.py episodes/v2/inchon_1950/plates.json`; the S2 plates' land colour is matched to
 `korea_mid` with `tools/match_plates.py` so zoom handoffs read as one map. Coastlines: Natural Earth (public domain).
+
+## BrandMap — brand logos + regional plates (added 2026-12-04 KST)
+
+Format: `brandmap/README.md`. Three shipped specs — `japan_brands`, `germany_brands`, `usa_brands` — each 8 brands on the admin-1 unit (prefecture / Land / state) their company is headquartered in.
+
+**Trademark.** Each logo is the trademark of its owner and is shown here to identify the company behind a location; they are not affiliated with or endorsing this video. Nominative editorial use: a mark names the company whose headquarters the map is pointing at, at deck size, unaltered (one crop to the emblem where the file stacks emblem over wordmark). No logo is used as a channel identity, thumbnail badge, or endorsement. A brand whose mark Commons does not host as free text-logo is not used.
+
+**Description lines (every upload).**
+
+```
+Map: NASA Blue Marble Next Generation via NASA GIBS (public domain). Borders: Natural Earth (public domain).
+Each logo is the trademark of its owner and is shown here to identify the company behind a location; they are not affiliated with or endorsing this video.
+```
+
+Per-episode descriptions are generated from the spec (HQ address + source URL per brand) by `python3 brandmap/build.py brandmap/spec/<slug>.json --description brandmap/descriptions/<slug>.txt`; the three current files are in `brandmap/descriptions/`.
+
+| brand | owner | episode | Commons file | licence |
+|---|---|---|---|---|
+| adidas | adidas AG | germany_brands | [File:Adidas Logo.svg](https://commons.wikimedia.org/wiki/File:Adidas_Logo.svg) | Public domain |
+| apple | Apple Inc. | usa_brands | [File:Apple logo black.svg](https://commons.wikimedia.org/wiki/File:Apple_logo_black.svg) | Public domain |
+| basf | BASF SE | germany_brands | [File:BASF-Logo.svg](https://commons.wikimedia.org/wiki/File:BASF-Logo.svg) | Public domain |
+| bmw | Bayerische Motoren Werke AG | germany_brands | [File:BMW.svg](https://commons.wikimedia.org/wiki/File:BMW.svg) | Public domain |
+| cocacola | The Coca-Cola Company | usa_brands | [File:Coca-Cola logo.svg](https://commons.wikimedia.org/wiki/File:Coca-Cola_logo.svg) | Public domain |
+| exxonmobil | Exxon Mobil Corporation | usa_brands | [File:ExxonMobil Logo.svg](https://commons.wikimedia.org/wiki/File:ExxonMobil_Logo.svg) | Public domain |
+| ford | Ford Motor Company | usa_brands | [File:Ford Motor Company Logo.svg](https://commons.wikimedia.org/wiki/File:Ford_Motor_Company_Logo.svg) | Public domain |
+| honda | Honda Motor Co., Ltd. | japan_brands | [File:Honda.svg](https://commons.wikimedia.org/wiki/File:Honda.svg) | Public domain |
+| ibm | International Business Machines Corporation | usa_brands | [File:IBM logo.svg](https://commons.wikimedia.org/wiki/File:IBM_logo.svg) | Public domain |
+| mazda | Mazda Motor Corporation | japan_brands | [File:Mazda logo.svg](https://commons.wikimedia.org/wiki/File:Mazda_logo.svg) | Public domain |
+| mercedes | Mercedes-Benz Group AG | germany_brands | [File:Mercedes-Benz Logo 2010.svg](https://commons.wikimedia.org/wiki/File:Mercedes-Benz_Logo_2010.svg) | Public domain |
+| microsoft | Microsoft Corporation | usa_brands | [File:Microsoft logo (2012).svg](https://commons.wikimedia.org/wiki/File:Microsoft_logo_(2012).svg) | Public domain |
+| nintendo | Nintendo Co., Ltd. | japan_brands | [File:Nintendo logo.svg](https://commons.wikimedia.org/wiki/File:Nintendo_logo.svg) | Public domain |
+| nissan | Nissan Motor Co., Ltd. | japan_brands | [File:Nissan 2020 logo.svg](https://commons.wikimedia.org/wiki/File:Nissan_2020_logo.svg) | Public domain |
+| nivea | Beiersdorf AG | germany_brands | [File:NIVEA logo 2021.svg](https://commons.wikimedia.org/wiki/File:NIVEA_logo_2021.svg) | Public domain |
+| panasonic | Panasonic Holdings Corporation | japan_brands | [File:Panasonic logo.svg](https://commons.wikimedia.org/wiki/File:Panasonic_logo.svg) | Public domain |
+| pg | The Procter & Gamble Company | usa_brands | [File:Procter & Gamble logo.svg](https://commons.wikimedia.org/wiki/File:Procter_%26_Gamble_logo.svg) | Public domain |
+| sap | SAP SE | germany_brands | [File:SAP 2011 logo.svg](https://commons.wikimedia.org/wiki/File:SAP_2011_logo.svg) | Public domain |
+| suzuki | Suzuki Motor Corporation | japan_brands | [File:Suzuki logo.svg](https://commons.wikimedia.org/wiki/File:Suzuki_logo.svg) | Public domain |
+| thyssenkrupp | thyssenkrupp AG | germany_brands | [File:Thyssenkrupp AG Logo 2015.svg](https://commons.wikimedia.org/wiki/File:Thyssenkrupp_AG_Logo_2015.svg) | Public domain |
+| toto | TOTO Ltd. | japan_brands | [File:TOTO logo.svg](https://commons.wikimedia.org/wiki/File:TOTO_logo.svg) | Public domain |
+| toyota | Toyota Motor Corporation | japan_brands | [File:Toyota carlogo.svg](https://commons.wikimedia.org/wiki/File:Toyota_carlogo.svg) | Public domain |
+| volkswagen | Volkswagen AG | germany_brands | [File:Volkswagen logo 2019.svg](https://commons.wikimedia.org/wiki/File:Volkswagen_logo_2019.svg) | Public domain |
+| walmart | Walmart Inc. | usa_brands | [File:Walmart logo (2025).svg](https://commons.wikimedia.org/wiki/File:Walmart_logo_(2025).svg) | Public domain |
+
+Regional plates (all NASA Blue Marble Next Generation via NASA GIBS, public domain; coastline and admin-1/lakes/state borders from Natural Earth 10m, public domain):
+
+| plate | px | sha256 | note |
+|---|---|---|---|
+| `germany_bm8.jpg` | 2335×4363 | `3564d8fc4779cee5` | Germany (16 Länder) for the BrandMap template — state-scale beats at hd 3-5° and the wide hook at hd 12° |
+| `japan_bm8.jpg` | 4428×4910 | `6b325d18ca7c8e69` | Japan (Kyushu..Hokkaido) for the BrandMap template — prefecture-scale beats at hd 3-8° and the wide hook at hd 20° |
+| `usa_bm8.jpg` | 7091×3894 | `f99de80bc13afc39` | contiguous United States for the BrandMap template — state beats at hd 7-9° |
+| `usa_wide_bm8.jpg` | 2638×1628 | `667b46b307a2da6f` | North America wide plate for the BrandMap US hook (hd ~78°) |
+
+Machine-readable rows: `ASSET_LICENSES.json` → `brandmap` (regenerated by `tools/sync_brandmap_licenses.py`; `--check` fails when it drifts from the logo manifest or a spec).
