@@ -564,6 +564,268 @@ class V5Renderer:
         return img
 
 
+# ------------------------------------------------------------------ tempo-first cut
+class HookRenderer(V5Renderer):
+    """v5 in motion, tempo-first: the flight *is* the first beat.
+
+The shipped cut (2026-12-04) held the opening framing for twelve seconds with
+the carried country hanging half off the top-left corner before anything moved.
+On a shorts feed that is the whole episode lost in the first second, so this
+timeline turns the format inside out: the camera opens on both countries at one
+scale with the carried country already in the air, it lands inside 1.5 s with its
+label and the answer caption, and every beat after that is explanation — one
+caption per beat, camera pushing in the whole way, not one dead second.
+
+The look is the still's (`frame_at` draws the same masks, fills, rims, labels,
+caption and grain); only the clock changes.  A `beats` list in the motion spec
+switches the cut to this path; the legacy three-beat cut is untouched so the
+other two episodes keep rendering exactly what they shipped.
+"""
+
+    def __init__(self, cut: MotionCut, spec: dict | None = None):
+        super().__init__(cut, spec)
+        fl = self.spec.get('flight') or [0.05, 1.45]
+        self.flight = (float(fl[0]), float(fl[1]))
+        self.press_k = float(self.spec.get('press', 0.965))
+
+    # -------------------------------------------------------------- timeline
+    def prepare(self, lines_meta=None):
+        beats = self.spec['beats']
+        out = []
+        t = 0.0
+        for i, bd in enumerate(beats):
+            off = float(bd.get('text_at', 0.10))
+            if lines_meta and i < len(lines_meta) and lines_meta[i].get('dur'):
+                dur = max(float(bd['min_dur']),
+                           float(lines_meta[i]['dur']) + off + float(bd.get('tail', 1.30)))
+            else:
+                dur = float(bd['min_dur'])
+            cap = bd.get('caption', '')
+            hi = bd.get('hi') or ''
+            if not hi:
+                m = re.search(r'[0-9][0-9.,]*\s?[×%]?', cap)
+                hi = m.group(0).strip() if m else ''
+            out.append(Beat(bd.get('kind', f'b{i}'), t, t + dur, cap, hi, off))
+            t += dur
+        self.scenes_t = out
+        return out
+
+    # ---------------------------------------------------------------- cameras
+    def land_xy(self):
+        """Where the carried country comes to rest (area centroid + anchor)."""
+        bc = self.cut.base.centroid_km
+        anc = self.cut.raw.get('over_anchor') or {}
+        return (bc[0] + float(anc.get('dx_km', 0.0)), bc[1] + float(anc.get('dy_km', 0.0)))
+
+    def hook_cams(self):
+        """(open, final, press).
+
+        `open` is the pair's own fit — wide enough that both countries are fully
+        on screen at one scale, which is what makes the flight legible: the
+        viewer sees the shape leave the corner it belongs in.  `final` is the
+        still's camera and is reached exactly when the shape lands, so the
+        landing frame is the shipped composition.  `press` is that frame a
+        further 3.5 % in, drifted a hair towards the landing: the slow push that
+        keeps the explanation beats alive.
+        """
+        if 'hcams' in self._spots:
+            return self._spots['hcams']
+        pair = hang(self.cut.pair_cam())
+        final = hang(self.cut.cam())
+        pad = float(self.spec.get('open_pad', 0.0))
+        open_ = hang(Cam(pair.cx, pair.cy, pair.k * (1.0 + pad)))
+        lx, ly = self.land_xy()
+        press = hang(Cam(lerp(final.cx, lx, 0.05), lerp(final.cy, ly, 0.05),
+                         final.k * self.press_k))
+        self._spots['hcams'] = (open_, final, press)
+        return self._spots['hcams']
+
+    def camera(self, t):
+        open_, final, press = self.hook_cams()
+        tf = self.flight[1]
+        if t <= tf:
+            # the push in lives on the flight: the frame is still arriving when
+            # the country is, so the landing is also the end of the move.  The
+            # zoom is kept near-linear (0.8·t + 0.2·smooth) so its peak rate stays
+            # inside the house 0.40 log-zoom/s cap even at a 1.4 s flight — an
+            # eased push would front-load the same distance past 0.67/s.
+            x = clamp(t / max(1e-6, tf))
+            return cam_mix(open_, final, 0.8 * x + 0.2 * smooth(x))
+        # explanation beats: the push continues, but each beat starts with a
+        # quicker settle than the beat before — so every caption change arrives
+        # with a movement under it instead of on a frozen frame
+        tail = [b for b in self.scenes_t if b.t1 > tf + 1e-6]
+        n = max(1, len(tail))
+        prog = 1.0
+        for i, b in enumerate(tail):
+            if t < b.t1:
+                x = clamp((t - max(b.t0, tf)) / max(1e-6, b.t1 - max(b.t0, tf)))
+                prog = (i + 0.72 * ease_out(x, 0.45) + 0.28 * x) / n
+                break
+        return cam_mix(final, press, prog)
+
+    def top_fade(self, cam):
+        """Hide the polar cut at the top of a wide opening frame.
+
+        The map body ends at the pole and the plate continues as open ocean; at
+        the pair's own fit that seam sits ~200 px into frame.  A top gradient,
+        strongest on the wide opening and gone by the payoff camera, keeps the
+        first second clean without touching the composition the still ships.
+        """
+        return clamp((cam.k - 6.8) / 2.6) * 0.92
+
+    def over_offset(self, t):
+        """(dx, dy, air) for the carried country: translation only, plus an arc.
+
+        `flight_q0` starts the cut with the country already in the air.  Its own
+        place is the one spot in Equal Earth that touches the pole, and a frame
+        wide enough to hold it also shows the straight cut where the map's land
+        ends — the one line this format cannot hide.  Starting the flight a
+        fifth of the way in keeps the whole frame inside the body and gives the
+        first frame a country in motion instead of a country on a shelf.
+        """
+        a, b = self.flight
+        q0 = clamp(float(self.spec.get('flight_q0', 0.0)), 0.0, 0.9)
+        x = clamp((t - a) / max(1e-6, b - a))
+        # front-loaded: the country is already moving on the first frame and
+        # decelerates onto the ground, so the hook never opens on a still frame
+        # and the landing still has a held beat to land in
+        q = q0 + (1.0 - q0) * (1.0 - (1.0 - x) ** 2.2)
+        arc = float(self.spec.get('arc_km', 700.0)) * math.sin(math.pi * min(q, 1.0)) ** 0.8
+        air = math.sin(math.pi * min(q, 1.0))
+        return self.cut.offset[0] * q, self.cut.offset[1] * q + arc, air
+
+    # -------------------------------------------------------------- drawing
+    def frame_at(self, t):
+        cam = self.camera(t)
+        ox, oy, air = self.over_offset(t)
+        base = self.plate_crop(cam)
+        img = base.convert('RGB')
+
+        c = self.cut
+        m_base = fast_mask(c.base, cam, close_r=2)
+        m_over = fast_mask(c.over, cam, (ox, oy), open_r=2, close_r=4)
+
+        tint_shape(img, base, c.base, m_base, CYAN_LO, CYAN_HI,
+                   float(c.raw.get('ground_tint', 0.6)))
+        land_t = self.flight[1]
+        flash = clamp(1.0 - (t - land_t) / 0.55) if t >= land_t else 0.0
+        img = fast_rim(img, m_base, mix_col(CYAN_RIM, WHITE, 0.65 * flash),
+                       width=2 + int(flash > 0.35))
+
+        contact_shadow(img, m_over, drop_px=int(7 + 11 * air), blur=int(18 + 9 * air),
+                       alpha=0.40 - 0.16 * air)
+        amber_shape(img, base, m_over)
+        img = fast_rim(img, m_over, WHITE, width=2)
+
+        context_dim(img, [m_base, m_over], float(c.raw.get('dim', 0.26)))
+
+        img = self.draw_labels(img, t, cam)
+        img = Image.alpha_composite(img.convert('RGBA'), self.scrim).convert('RGB')
+        tfade = self.top_fade(cam)
+        if tfade > 0.02:
+            img = Image.alpha_composite(img.convert('RGBA'), self._top_scrim(tfade)).convert('RGB')
+        img = self.draw_caption_at(img, t)
+        img = Image.blend(img, self.grain, 0.05)
+        img = Image.alpha_composite(img.convert('RGBA'), self.vignette).convert('RGB')
+        return img
+
+    def _top_scrim(self, strength=1.0):
+        if 'topscrim' not in self._spots:
+            lay = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+            d = ImageDraw.Draw(lay)
+            depth, top = 460, 210
+            for i in range(depth):
+                a = int(top * (1.0 - i / depth) ** 1.8)
+                d.line([0, i, W, i], fill=(3, 6, 10, a))
+            self._spots['topscrim'] = lay
+        lay = self._spots['topscrim']
+        if strength < 0.995:
+            lay = lay.copy()
+            lay.putalpha(lay.split()[3].point(lambda v: int(v * strength)))
+        return lay
+
+    def _label_spot(self, kind):
+        key = f'hook_{kind}'
+        if key in self._spots:
+            return self._spots[key]
+        c = self.cut
+        spec = (c.raw.get('labels') or {}).get(kind) or {}
+        name = c.raw[kind]['label']
+        size = int(spec.get('size', LABEL_SIZE))
+        trk = float(spec.get('track', LABEL_TRACK))
+        tw, th = self._text_size(name, size, trk)
+        if kind == 'base':
+            cam = self.hook_cams()[1]
+            m = fast_mask(c.base, cam, close_r=2)
+            m_over = fast_mask(c.over, cam, c.offset, open_r=2, close_r=4)
+            p = label_fit(m, tw + 26, th, pad=10, y_min=int(spec.get('y_min', 300)),
+                          y_max=int(spec.get('y_max', 1500)), avoid=m_over)
+        else:
+            cam = self.hook_cams()[1]
+            m = fast_mask(c.over, cam, c.offset, open_r=2, close_r=4)
+            p = label_fit(m, tw + 26, th, pad=10, y_min=300, y_max=1450)
+        val = km_of(cam, *p) if p else None
+        self._spots[key] = val
+        return val
+
+    def draw_labels(self, img, t, cam):
+        c = self.cut
+        lab = c.raw.get('labels') or {}
+        # the ground country is named as soon as the frame is readable
+        base_a = clamp((t - 0.40) / 0.35)
+        spec = lab.get('base') or {}
+        size = int(spec.get('size', LABEL_SIZE))
+        trk = float(spec.get('track', LABEL_TRACK))
+        col = {'ink': INK, 'white': WHITE, 'amber': AMBER}.get(spec.get('color', 'white'), WHITE)
+        bs = self._label_spot('base')
+        if bs and base_a > 0:
+            tile, anc = self.tile(c.raw['base']['label'], col, size, trk)
+            x, y = c.screen(bs[0], bs[1], cam)
+            x = float(np.clip(x, anc[0] + 12, W - anc[0] - 12))
+            y = float(np.clip(y, anc[1] + 12, 1560))
+            paste_tile(img, tile, anc, x, y, base_a)
+
+        # the carried country is named when it arrives, not while it is in the air
+        land_a = clamp((t - self.flight[1] - 0.10) / 0.30)
+        spec = lab.get('over') or {}
+        size = int(spec.get('size', LABEL_SIZE))
+        trk = float(spec.get('track', LABEL_TRACK))
+        col = {'ink': INK, 'white': WHITE, 'amber': AMBER}.get(spec.get('color', 'white'), WHITE)
+        s = self._label_spot('over')
+        if s and land_a > 0:
+            tile, anc = self.tile(c.raw['over']['label'], col, size, trk)
+            x, y = c.screen(s[0], s[1], cam)
+            x = float(np.clip(x, anc[0] + 12, W - anc[0] - 12))
+            y = float(np.clip(y, anc[1] + 12, 1560))
+            paste_tile(img, tile, anc, x, y, land_a)
+        return img
+
+    def caption_schedule(self):
+        return [(b.t0, b.t1, b) for b in self.scenes_t]
+
+    def draw_caption_at(self, img, t):
+        sch = self.caption_schedule()
+        for i, (t0, t1, beat) in enumerate(sch):
+            if t0 - 1e-6 <= t < t1:
+                lead = 0.13 if t0 <= 1e-6 else 0.0
+                out_a = 1.0 if i == len(sch) - 1 else clamp((t1 - t) / 0.14)
+                a = min(clamp((t - t0 + lead) / 0.19), out_a)
+                if a <= 0.01 or not beat.caption:
+                    return img
+                tile, anc = self.tile(beat.caption, WHITE, CAPTION_SIZE, 0.4, hi=beat.hi)
+                rise = 13.0 * (1.0 - ease_io(a))
+                return paste_tile(img, tile, anc, W / 2.0, CAPTION_Y + rise, a)
+        return img
+
+
+def renderer_for(cut, spec=None):
+    """A `beats` list makes the cut tempo-first; without one it is the legacy
+    three-beat hook/scale/land cut, unchanged."""
+    spec = spec or {}
+    return HookRenderer(cut, spec) if spec.get('beats') else V5Renderer(cut, spec)
+
+
 # ------------------------------------------------------------------ helpers
 def hang(cam: Cam) -> Cam:
     """Keep the frame inside the map body.
@@ -621,7 +883,24 @@ def _ffmpeg():
 
 
 def audio_plan(cut: MotionCut, beats):
-    """Where each line lands, and the SFX the picture actually shows."""
+    """Where each line lands, and the SFX the picture actually shows.
+
+    Tempo-first cuts (`beats` in the spec) put the flight at the head of the
+    clip, so their hits are read off absolute times instead of beat 3: the lift
+    whoosh and the landing boom fire where the picture shows them, and each
+    caption change gets a light transition so no cut arrives silently.
+    """
+    if cut.m.get('beats'):
+        fl = cut.m.get('flight') or [0.05, 1.45]
+        ev = [(float(fl[0]), 'whooshL', -16.0),
+              (float(fl[0]) + 0.02, 'whoosh', -22.0),
+              (float(fl[1]), 'boom', -15.5),
+              (float(fl[1]) + 0.12, 'label', -26.0),
+              (float(fl[1]) + 0.30, 'fill', -22.0)]
+        for b in beats[2:]:
+            ev.append((b.t0, 'whoosh', -26.0))
+        starts = [b.t0 + b.text_at for b in beats]
+        return starts, sorted(ev)
     ev = [(0.06, 'whoosh', -21.0)]
     b0, b1, b2 = beats
     ev.append((b1.t0, 'whoosh', -20.0))
@@ -729,7 +1008,7 @@ def loudness(mix, dst: Path, i_lufs=-14.5, tp=-2.0, lra=11, iters=9):
         d = i_lufs - m['I']
         if best is None or abs(d) < abs(i_lufs - best[1]['I']):
             best = (y, m, gain)
-        if abs(d) < 0.12 and (m['TP'] is None or m['TP'] <= tp + 0.02):
+        if abs(d) < 0.04 and (m['TP'] is None or m['TP'] <= tp + 0.02):
             break
         gain += d * 0.9
     y, m, gain = best
@@ -737,7 +1016,7 @@ def loudness(mix, dst: Path, i_lufs=-14.5, tp=-2.0, lra=11, iters=9):
     # a dB is taken with a plain trim, which can only help the true peak
     for _ in range(3):
         d = i_lufs - m['I']
-        if abs(d) < 0.1:
+        if abs(d) < 0.03:
             break
         y2 = y * 10 ** (d / 20.0)
         sf.write(str(tmp), np.stack([y2, y2], 1), sr)
@@ -788,8 +1067,8 @@ def _unused_norm_two_pass(mix, dst: Path, i_lufs=-14.5, tp=-2.0, lra=11):
 
 # ------------------------------------------------------------------ encode
 def encode(dir_path: Path, cut: MotionCut, beats, fps, tag, f0, f1, out_mp4: Path,
-           stills: list | None = None):
-    r = V5Renderer(cut)
+           stills: list | None = None, spec: dict | None = None):
+    r = renderer_for(cut, spec if spec is not None else cut.m)
     r.prepare([{'dur': b.dur} for b in beats])
     r.scenes_t = beats              # keep the exact timeline the segment expects
     ff = _ffmpeg()
@@ -828,7 +1107,7 @@ def prepare_episode(cut, spec, out_dir: Path, fps: int):
     out_dir.mkdir(parents=True, exist_ok=True)
     adir = out_dir / 'audio'
     adir.mkdir(parents=True, exist_ok=True)
-    r = V5Renderer(cut, spec)
+    r = renderer_for(cut, spec)
     seed = r.prepare(None)
     starts, _ev = audio_plan(cut, seed)
     info = narrate.synthesize_lines(spec['lines'], adir, starts=starts,
@@ -836,6 +1115,13 @@ def prepare_episode(cut, spec, out_dir: Path, fps: int):
     lines_meta = [{'text': s0['text'], 'dur': s0['b'] - s0['a']} for s0 in info['sentences']]
     beats = r.prepare(lines_meta)
     total = r.total()
+    if spec.get('beats'):
+        # the flight has to be over inside the first ~1.5 s; if a slow spoken
+        # line or a long opening beat ever pushed the landing past that, say so
+        # instead of shipping a hook that starts late
+        land = float((spec.get('flight') or [0.0, 1.45])[1])
+        if land > 1.6 or beats[0].dur < land:
+            print(f'  warning: first beat {beats[0].dur:.2f}s does not hold the {land:.2f}s landing')
     print(f'[{cut.id}] {len(beats)} beats, {total:.2f}s  ('
           + ', '.join(f'{b.kind} {b.dur:.1f}s' for b in beats) + ')')
     mix_path, mix_info = build_audio(cut, beats, out_dir, total)
@@ -863,7 +1149,7 @@ def timeline_beats(out_dir: Path):
 def render_segment(cut, spec, out_dir: Path, f0: int, f1: int, fps: int):
     beats, tl = timeline_beats(out_dir)
     out = out_dir / f'seg_{f0:04d}.mp4'
-    rc = encode(out_dir, cut, beats, fps, f'{f0}-{f1}', f0, f1, out)
+    rc = encode(out_dir, cut, beats, fps, f'{f0}-{f1}', f0, f1, out, spec=spec)
     return rc or 0
 
 
@@ -976,7 +1262,7 @@ def main(argv=None):
         fps = args.fps or int(spec.get('fps', 30))
         out_dir = OUT / cid
         if args.stills:
-            r = V5Renderer(cut, spec)
+            r = renderer_for(cut, spec)
             r.prepare(None)
             out_dir.mkdir(parents=True, exist_ok=True)
             for t in [float(x) for x in args.stills.split(',') if x.strip()]:

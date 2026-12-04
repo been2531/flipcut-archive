@@ -6,15 +6,60 @@
    "id": "v5m_ep01",
    "cut": "v5_ep01",
    "episode": "ep01_greenland_africa",
+   "tempo_note": "2026-12-04 개정: 첫 12초 정지 결함 교정. 이동을 0.05s에 掛하고 1.45s에 착지시킨다. 비트 2부터가 해설이며, 18~20초로 압축. 캡션은 비트마다 1장, 숫자는 지면 캡션의 AMBER 하이라이트.",
    "lines": [
-    "Every web map you have ever used draws Greenland the size of Africa. It is not.",
-    "Mercator stretches the north. Take that away, and this is the area both countries actually cover.",
-    "Fourteen Greenlands fit inside Africa. The map was lying to you the whole time."
+    "No Mercator stretch. True size.",
+    "Fourteen Greenlands fit inside Africa.",
+    "Every web map draws it the size of a continent.",
+    "One scale, so the area is honest.",
+    "Fourteen Greenlands. The map was lying."
    ],
+   "beats": [
+    {
+     "kind": "fling",
+     "caption": "No Mercator stretch. True size.",
+     "min_dur": 2.05,
+     "text_at": 0.1,
+     "tail": 0.40
+    },
+    {
+     "kind": "land",
+     "caption": "14 Greenlands fit inside Africa.",
+     "hi": "14",
+     "min_dur": 3.8,
+     "text_at": 0.12
+    },
+    {
+     "kind": "why",
+     "caption": "Every web map draws it the size of a continent.",
+     "min_dur": 4.5,
+     "text_at": 0.1
+    },
+    {
+     "kind": "scale",
+     "caption": "One scale. Same area.",
+     "min_dur": 3.4,
+     "text_at": 0.1
+    },
+    {
+     "kind": "close",
+     "caption": "14 Greenlands. The map was lying.",
+     "hi": "14",
+     "min_dur": 4.3,
+     "text_at": 0.1
+    }
+   ],
+   "flight": [
+    0.05,
+    1.45
+   ],
+   "press": 0.93,
+   "flight_q0": 0.22,
+   "open_pad": 0.0,
    "captions": [
     "No Mercator stretch. True size.",
-    "One scale for both countries.",
-    "14 Greenlands fit inside Africa."
+    "14 Greenlands fit inside Africa.",
+    "Every web map draws it the size of a continent."
    ],
    "min_dur": [
     5.8,
@@ -31,7 +76,6 @@
     0.44
    ],
    "arc_km": 700,
-   "open_pad": 0.22,
    "open_dx_km": 0
   },
   {

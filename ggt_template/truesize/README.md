@@ -77,8 +77,10 @@ figure that goes on screen):
 ## v5 in motion — the three shorts (`v5motion.py`)
 
 The still is a frame; the format is a video. `v5motion.py` animates the same cut
-in three beats and imports the still's grade, masks, fills, rims, labels,
-caption and grain, so the last frame of the video **is** the shipped still.
+and imports the still's grade, masks, fills, rims, labels, caption and grain, so
+the last frame of the video **is** the shipped still. Two timelines render the
+same look: the **three-beat** cut the other two episodes ship, and the
+**tempo-first** cut a spec can ask for with a `beats` list (below).
 
 | beat | what moves | what it holds |
 |---|---|---|
@@ -92,6 +94,39 @@ new ground; the answer caption is held back until the country has actually
 landed; the camera is hung inside the plate body, because a 9:16 frame wide
 enough to hold Greenland *and* Africa also holds the straight cut where the
 plate's land ends at the pole — the one line a full-bleed frame cannot hide.
+
+### tempo-first cut — `beats` in the motion spec
+
+The three-beat cut above is right on a long-form feed and wrong on a shorts one:
+measured on the 2026-12-04 sheet, ep01 held its opening framing for **11.6 s**
+with the carried country hanging off the top-left corner before the flight
+started — on a phone the viewer is gone inside the first second. A cut with a
+`beats` list is rendered by `HookRenderer` instead, and the clock is turned
+inside out:
+
+| beat | time | what happens |
+|---|---|---|
+| **fling** | 0.00 – 2.2 s | the country is already in the air on frame 0 (`flight_q0` = 22 % of the travel) and lands at **1.45 s**; the camera opens on the pair at one scale and pushes onto the still's camera so the push and the flight end together |
+| **land** | 2.2 – 6.0 s | the landing camera *is* the shipped still; `AFRICA` at 0.75 s, `GREENLAND` at 1.55 s, the answer caption at 2.2 s |
+| **why / scale / close** | 6.0 – 18.2 s | explanation: one caption per beat, the push continues and each beat starts with a quicker settle than the last, so every caption change has a movement under it |
+
+What keeps the hook clean:
+
+* **The flight is front-loaded** (`q = 1 − (1 − x)^2.2`): the country is moving on
+the first frame and decelerates onto the ground, so no frame of the cut is a
+still and the landing still has a held beat to land in.
+* **It does not open on the country's own place.** Greenland's own place is the
+one spot in Equal Earth that touches the pole, and a frame that holds it also
+shows the straight cut where the plate's land ends. Starting 22 % into the
+flight keeps the whole frame inside the body and gives frame 0 a country in
+motion instead of a country on a shelf (a top gradient, strongest on the wide
+opening and gone by the payoff camera, closes what little seam is left).
+* **The zoom rate stays inside the house cap.** A 1.4 s push from k 9.98 to 6.5
+is 0.43 log-zoom in total; eased it peaks at 0.68/s, over the 0.40 cap, so the
+flight camera is mixed near-linear (0.8·x + 0.2·smooth) and peaks at 0.33/s.
+* **Labels and the answer arrive on the landing, not before it**: a caption that
+promises `14 Greenlands fit inside Africa` while the shape is in the air spends
+the reveal early, and a label on a country that is still moving reads as a bug.
 
 ```bash
 # one cut, end to end (TTS → mix → frames → mp4 → 0.4 s sheet)
@@ -117,9 +152,14 @@ Delivered 2026-12-04 (`downloads/truesize_v5_ep0*.mp4`):
 
 | cut | length | frames | integrated | true peak | speech | drawn ratio / published |
 |---|---|---|---|---|---|---|
-| ep01 Greenland on Africa | 25.86 s | 776 | −14.4 LUFS | −2.4 dBTP | 53 % | 14.5 / 14.02 |
+| ep01 Greenland on Africa (tempo-first, re-cut) | 18.23 s | 547 | −14.5 LUFS | −2.3 dBTP | 52 % | 14.5 / 14.02 |
 | ep02 China on Russia | 25.00 s | 750 | −14.5 LUFS | −2.3 dBTP | 49 % | 1.79 / 1.78 |
 | ep03 Alaska on the Lower 48 | 25.29 s | 759 | −14.6 LUFS | −2.4 dBTP | 53 % | 5.56 / 5.18 |
+
+ep01 was re-cut the same day on the tempo note above (was 25.86 s / 776 frames /
+−14.4 LUFS, with the flight starting at 12.0 s). Its three lines became five so
+every beat carries its own sentence; ep02 and ep03 still ship the three-beat cut
+and are re-cut one at a time.
 
 Two still corrections came with this cut:
 
