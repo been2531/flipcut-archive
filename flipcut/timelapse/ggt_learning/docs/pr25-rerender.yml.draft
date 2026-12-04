@@ -1,0 +1,216 @@
+# DRAFT - install with one command from the repo root (the Actions App token cannot push
+# .github/workflows/ without the `workflows` permission, so this PR cannot do it itself):
+#
+#   cp flipcut/timelapse/ggt_learning/docs/pr25-rerender.yml.draft .github/workflows/pr25-rerender.yml
+#   git add .github/workflows/pr25-rerender.yml && git commit -m "ci: pr25-rerender publish_at input" && git push
+#
+# This file is the whole workflow with only the publish_at input (and the header note about it)
+# added, so the copy replaces the file one for one.
+name: pr25-rerender
+# Heavy FlipCut renders run here, not on the bot box.
+#  - workflow_dispatch: any episode list (JSON array), optional private YouTube upload (default on).
+#    With publish_at set, that upload is also scheduled (status.publishAt): YouTube makes it public
+#    at that time, so nobody has to press publish in Studio.  Empty publish_at keeps the old body.
+#  - pull_request (same-repo PRs only, ggt_learning code changes only): one episode (red_sea) by default,
+#    render + QC + comparison sheet + Telegram, NO upload.
+# One validation pass, then a summary. There is no auto-fix and no retry loop.
+on:
+  workflow_dispatch:
+    inputs:
+      episodes:
+        description: 'Episodes as a JSON array of spec ids'
+        default: '["red_sea"]'
+        required: false
+      upload:
+        description: 'Upload episodes without a QC FAIL to YouTube as PRIVATE'
+        type: boolean
+        default: true
+      version:
+        description: 'Version tag appended to the YouTube title, e.g. v2 (empty = none)'
+        default: 'v2'
+        required: false
+      publish_at:
+        description: 'Scheduled public release (upload only): KST "2026-12-06 10:00" or ISO-8601 with an offset; at least 15 min ahead; empty = stays private'
+        default: ''
+        required: false
+  pull_request:
+    paths: ['flipcut/timelapse/ggt_learning/**']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr25-rerender-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  G: flipcut/timelapse/ggt_learning
+  TZ: Asia/Seoul
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  plan:
+    # Fork PRs get no secrets and must never reach upload/notify, so they do not run at all.
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.p.outputs.matrix }}
+      names: ${{ steps.p.outputs.names }}
+    steps:
+      - id: p
+        env:
+          INPUT_EPISODES: ${{ github.event.inputs.episodes }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re
+          raw = os.environ.get("INPUT_EPISODES") or '["red_sea"]'
+          eps = json.loads(raw)
+          assert isinstance(eps, list) and 1 <= len(eps) <= 6, "episodes must be a JSON array of 1-6 ids"
+          assert all(isinstance(e, str) and re.fullmatch(r"[a-z0-9_]+", e) for e in eps), "bad episode id"
+          eps = list(dict.fromkeys(eps))
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write("matrix=" + json.dumps(eps) + "\n")
+              f.write("names=" + " ".join(eps) + "\n")
+          print("episodes:", eps)
+          PY
+
+  render:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        episode: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      OUT: ${{ github.workspace }}/ci_out
+      EP: ${{ matrix.episode }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            flipcut/timelapse
+            flipcut/README.md
+          sparse-checkout-cone-mode: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          pip install -r $G/requirements.txt scipy scikit-image
+          ffmpeg -version | head -1
+      - name: Plates cache
+        uses: actions/cache@v4
+        with:
+          path: ci_out/plates
+          key: plates-${{ matrix.episode }}-${{ hashFiles('flipcut/timelapse/ggt_learning/region_plates.py', 'flipcut/timelapse/ggt_learning/prep_terrain_borders.py', format('flipcut/timelapse/ggt_learning/episodes/{0}.yaml', matrix.episode)) }}
+      - name: Render + QC (motion strip, audio pace; bot_qc and label_qc are written by the render)
+        working-directory: flipcut/timelapse/ggt_learning
+        run: |
+          mkdir -p "$OUT/plates"
+          rc=0
+          echo "::group::$EP render (plates are built on first use from public DEM tiles and Natural Earth in the repo)"
+          python3 episode_render.py --spec "episodes/$EP.yaml" --plates-dir "$OUT/plates" \
+            --out-mp4 "$OUT/$EP.mp4" --work-dir "$OUT/work/$EP" --preset veryfast --crf 19 || rc=1
+          echo "::endgroup::"
+          if [ -f "$OUT/$EP.mp4" ]; then
+            python3 qc_motion_strip.py --video "$OUT/$EP.mp4" --out-png "$OUT/${EP}_motion_strip.png" \
+              --out-json "$OUT/${EP}_qc_motion_strip.json" || true
+            python3 qc_audio_pace.py --video "$OUT/$EP.mp4" --narration-meta "$OUT/$EP.narration_meta.json" \
+              --out-json "$OUT/${EP}_qc_audio_pace.json" || true
+            # P1: narration->visual pixel coverage / density, and the reference-distance regression.
+            # Both measure the final mp4; without a reference mp4 or a baseline they record their
+            # measurement and WARN/SKIP instead of inventing a threshold.
+            python3 qc_narr_visual.py --video "$OUT/$EP.mp4" --narration-meta "$OUT/$EP.narration_meta.json" \
+              --out-json "$OUT/${EP}.qc_narr_visual.json" || true
+            python3 qc_ref_sim.py --video "$OUT/$EP.mp4" --spec "episodes/$EP.yaml" \
+              --narration "$OUT/$EP.narration_meta.json" --out-json "$OUT/${EP}.ref_sim.json" || true
+            # One verdict with an exit code: a FAIL in any sidecar now fails the job (the two
+            # lines above used to end in `|| true`, so their results never reached the exit code).
+            python3 qc_aggregate.py --dir "$OUT" --episode "$EP" \
+              --out-json "$OUT/${EP}.qc_aggregate.json" || rc=1
+          fi
+          exit $rc
+      - name: Upload artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: render-${{ matrix.episode }}
+          path: |
+            ci_out/${{ matrix.episode }}.mp4
+            ci_out/${{ matrix.episode }}.*.json
+            ci_out/${{ matrix.episode }}_*.json
+            ci_out/${{ matrix.episode }}_*.png
+          if-no-files-found: warn
+          retention-days: 14
+
+  publish_and_notify:
+    needs: [plan, render]
+    # always(): runs after failed or cancelled renders too, so there is exactly one summary. The fork guard is
+    # repeated because always() replaces the implicit success() check.
+    if: always() && needs.plan.result == 'success' && (github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      OUT: ${{ github.workspace }}/ci_out
+      OUT_DIR: ${{ github.workspace }}/ci_out
+      EPISODES: ${{ needs.plan.outputs.names }}
+      EXPECT_CHANNEL_ID: UCnHLNv3MZ3WuPRThbD5q8gA
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            flipcut/timelapse/ggt_learning
+          sparse-checkout-cone-mode: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          pip install Pillow
+      - name: Collect artifacts
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          pattern: render-*
+          path: ci_out
+          merge-multiple: true
+      - name: Comparison sheet
+        working-directory: flipcut/timelapse/ggt_learning
+        run: python3 ci_sheet.py
+      - name: Private YouTube upload (episodes without a QC FAIL only)
+        if: github.event_name == 'workflow_dispatch' && github.event.inputs.upload != 'false'
+        working-directory: flipcut/timelapse/ggt_learning
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          TITLE_VERSION: ${{ github.event.inputs.version }}
+          PUBLISH_AT: ${{ github.event.inputs.publish_at }}
+        run: python3 yt_private_upload.py
+      - name: Publish artifacts (sheet + upload results)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: summary
+          path: |
+            ci_out/upload_results.json
+            ci_out/ci_sheet.jpg
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Telegram (one message per run)
+        if: always()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          JOB_STATUS: ${{ needs.render.result }}
+          RUN_EVENT: ${{ github.event_name }}
+          UPLOAD_ENABLED: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.upload != 'false' }}
+        working-directory: flipcut/timelapse/ggt_learning
+        run: python3 ci_notify.py

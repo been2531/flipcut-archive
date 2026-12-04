@@ -41,7 +41,9 @@ for e in eps:
     lines.append(row)
 now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime("%Y-%m-%d %H:%M KST")
 head = "✅ FlipCut PR25 re-render done" if ok else "❌ FlipCut PR25 re-render failed"
-nxt = ("next: check the private videos in Studio and make them public yourself" if ok and up.get("videos")
+pub = (up.get("publish_at") or {}).get("kst")
+nxt = (f"next: it publishes itself at {pub}" if ok and pub
+       else "next: check the private videos in Studio and make them public yourself" if ok and up.get("videos")
        else "next: review the mp4s from the run artifacts" if ok else "next: check the failing items in the run and fix them")
 extra = []
 if up.get("playlist"):
