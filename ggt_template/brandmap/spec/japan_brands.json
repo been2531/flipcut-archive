@@ -6,8 +6,10 @@
   "alpha": 0.94,
   "outline": 4,
   "logo_w": 205,
+  "deck": "rigid",
   "fps": 30,
   "total": 29.6,
+  "arrive_lead": 0.2,
   "hook": {
     "lon": 136.4,
     "lat": 36.9,
@@ -23,30 +25,16 @@
   },
   "outro": [
     {
-      "name": "WEST",
-      "arrive": 24.9,
-      "lon": 133.35,
-      "lat": 34.45,
-      "hd": 11.9,
-      "hd1": 12.3,
-      "caption": "Kyushu to Kansai",
-      "caption_t": [
-        25.2,
-        26.8
-      ]
-    },
-    {
-      "name": "EAST",
-      "arrive": 27.0,
-      "cut": true,
-      "lon": 138.5,
-      "lat": 35.35,
-      "hd": 7.7,
-      "hd1": 8.0,
+      "name": "JAPAN",
+      "arrive": 25.2,
+      "lon": 135.45,
+      "lat": 35.05,
+      "hd": 19.2,
+      "hd1": 18.7,
       "caption": "8 brands,\n8 prefectures",
       "caption_t": [
-        27.35,
-        29.4
+        25.45,
+        29.35
       ]
     }
   ],
@@ -83,9 +71,9 @@
       },
       "caption": "Toyota — Aichi",
       "cam": {
-        "lon": 137.25,
-        "lat": 35.0,
-        "hd": 7.8
+        "lon": 137.156,
+        "lat": 35.082,
+        "hd": 10.2
       }
     },
     {
@@ -101,9 +89,9 @@
       },
       "caption": "Suzuki — Shizuoka",
       "cam": {
-        "lon": 137.6,
-        "lat": 34.9,
-        "hd": 7.8
+        "lon": 137.726,
+        "lat": 34.711,
+        "hd": 10.2
       }
     },
     {
@@ -119,9 +107,9 @@
       },
       "caption": "Nissan — Kanagawa",
       "cam": {
-        "lon": 139.05,
-        "lat": 35.35,
-        "hd": 7.6
+        "lon": 139.638,
+        "lat": 35.444,
+        "hd": 10.2
       }
     },
     {
@@ -143,9 +131,9 @@
       },
       "caption": "Honda — Tokyo",
       "cam": {
-        "lon": 139.2,
-        "lat": 35.45,
-        "hd": 7.6
+        "lon": 139.746,
+        "lat": 35.667,
+        "hd": 10.2
       }
     },
     {
@@ -161,9 +149,9 @@
       },
       "caption": "Panasonic — Osaka",
       "cam": {
-        "lon": 135.65,
-        "lat": 34.9,
-        "hd": 7.6
+        "lon": 135.574,
+        "lat": 34.739,
+        "hd": 10.2
       }
     },
     {
@@ -179,9 +167,9 @@
       },
       "caption": "Nintendo — Kyoto",
       "cam": {
-        "lon": 135.85,
-        "lat": 35.0,
-        "hd": 7.6
+        "lon": 135.757,
+        "lat": 34.968,
+        "hd": 10.2
       }
     },
     {
@@ -197,9 +185,9 @@
       },
       "caption": "Mazda — Hiroshima",
       "cam": {
-        "lon": 132.95,
-        "lat": 34.6,
-        "hd": 8.0
+        "lon": 132.566,
+        "lat": 34.568,
+        "hd": 10.2
       }
     },
     {
@@ -215,9 +203,9 @@
       },
       "caption": "TOTO — Fukuoka",
       "cam": {
-        "lon": 131.25,
-        "lat": 33.9,
-        "hd": 8.2
+        "lon": 130.879,
+        "lat": 33.883,
+        "hd": 10.2
       }
     }
   ],

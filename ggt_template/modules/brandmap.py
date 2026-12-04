@@ -13,6 +13,11 @@ fill is `modules.boundary.fill_rings` clipped to the photographed coastline. So
 this file only adds the two things the format was missing: admin-1 geometry
 keyed by ISO 3166-2, and a logo deck that pops in, never overlaps, and stays.
 
+The deck is laid out ONCE per zoom scale (`solve_layout`) and carried as a
+fixed screen offset per mark, so a camera pan moves the marks as one rigid body
+with their land: no per-frame collision relaxation, no drift cap that deletes a
+mark mid-move, no anchor clamp that shoves it sideways.
+
 Data contract (see `brandmap/spec/*.json`):
     regions: [{key, iso, name, lon, lat, brand: {key, file}, hd, caption}]
     headless: []            # one-country template -> nothing else needed
@@ -244,7 +249,7 @@ def _emit(e, host):
 def BrandMap(regions, units=None, a=0.0, b=10.0, col=(234, 179, 8),
              alpha=0.90, outline=4, mesh=(255, 255, 255, 78), mesh_w=2,
              logo_w=230, logo_lead=0.22, logo_off=None, host=None, txt='brandmap',
-             country=None, lift=0.0, border=None):
+             country=None, lift=0.0, border=None, rigid=True):
     """Emit the fill element and the logo element for one episode.
 
     regions: [{iso, name, t_on, lon, lat, brand:{key,file}, logo_w?, label?}]
@@ -261,7 +266,7 @@ def BrandMap(regions, units=None, a=0.0, b=10.0, col=(234, 179, 8),
                   country=country, lift=lift, border=border)
     e_logo = dict(kind=KIND_LOGO, regions=list(regions), a=a, b=b,
                   logo_w=logo_w, lead=logo_lead, t_off=logo_off,
-                  txt=txt + ':logos', layer='over')
+                  rigid=rigid, txt=txt + ':logos', layer='over')
     out = [_emit(e_fill, host)]
     if host is not None:
         _emit(e_logo, host)
@@ -285,7 +290,10 @@ def from_spec(spec, country=None, host=None):
         regions.append(dict(key=r['key'], iso=r['iso'], name=r.get('name') or g['name'],
                             rings=g['rings'], lon=float(lon), lat=float(lat),
                             t_on=float(r['t_on']), brand=r['brand'],
-                            logo_w=r.get('logo_w'), caption=r.get('caption', '')))
+                            logo_w=r.get('logo_w'), caption=r.get('caption', ''),
+                            beat_hd=r.get('beat_hd'), off=r.get('off'),
+                            off_out=r.get('off_out'), hd_beat=r.get('hd_beat'),
+                            hd_out=r.get('hd_out')))
     # b = end of the ELEMENT lifetime. It must be the episode length, not a
     # default: at `b` the fills and the deck fade out (env()), so a 20 s default
     # deleted the whole accumulated belt during a 27 s outro — the map went empty
@@ -299,7 +307,8 @@ def from_spec(spec, country=None, host=None):
                     logo_off=spec.get('logo_off'),
                     host=host, txt=spec.get('slug', 'brandmap'),
                     country=country, lift=float(spec.get('lift') or 0.0),
-                    border=spec.get('border'))
+                    border=spec.get('border'),
+                    rigid=(spec.get('deck', 'flow') == 'rigid'))
 
 
 def _rgb(v):
@@ -407,24 +416,45 @@ def _outline(fr, view, rings, col, u, al):
 # --------------------------------------------------------------------------- #
 # draw: logo deck
 # --------------------------------------------------------------------------- #
-def _boxes(regions, view, t, lead, logo_w, safe=(24, 210, W - 24, 1316)):
-    """Screen box of every logo that is on screen at `t`, in placement order.
+def _offset(r, hd):
+    """Screen offset of one mark from its hometown at this zoom.
 
-    Safe bottom is 1316, not 1330: the caption band sits at CAP_Y=1400 and a
-    TWO-LINE closing line reaches up to y≈1321, so a deck logo clamped to 1330
-    touched it (measured on the US east outro: Coca-Cola 1177–1330 vs caption
-    top 1321).
+    The offsets are SOLVED ONCE per scale (`solve_layout`, one per entry in
+    `r['offs']`) and carried on the region; here they are interpolated by the
+    camera's current `hd`. A pan at a constant `hd` therefore moves the whole
+    deck as one rigid body with the map — nothing is re-solved frame by frame,
+    so nothing creeps — and a zoom-out walks the deck through layouts that were
+    each solved at their own scale, so marks never cross on the way.
+    """
+    offs = r.get('offs')
+    if not offs:
+        return tuple(r.get('off') or (0.0, 0.0))
+    if hd <= offs[0][0]:
+        return offs[0][1]
+    for (h0, a), (h1, b) in zip(offs, offs[1:]):
+        if hd <= h1:
+            w = (hd - h0) / max(1e-6, h1 - h0)
+            return (a[0] + (b[0] - a[0]) * w, a[1] + (b[1] - a[1]) * w)
+    return offs[-1][1]
 
-    A logo whose hometown is outside the frame is not drawn at all — a deck cut
-    by the frame edge reads as a mistake.
 
-    The deck also follows the zoom: at the outro the camera pulls back past the
+def _boxes(regions, view, t, lead, logo_w):
+    """Screen box of every logo that has popped in and touches the frame.
+
+    Nothing is dropped for being far from home, near the edge, or crowded: the
+    previous build dropped a mark whose resolved position drifted > 130 px from
+    its hometown (`MAX_SHIFT`) or whose anchor sat within 60 px of the safe
+    column (`PULL`), which is what made Toyota/Suzuki/Nissan/Honda blink out
+    mid-pan and reappear seconds later. A mark now leaves the picture the way
+    its land does — sliding out, dissolving over the last 90 px of frame edge
+    (`draw_logo`), never by vanishing on the spot.
+
+    The deck follows the zoom: at the outro the camera pulls back past the
     beat's framing, and a mark held at beat size would swallow three prefectures
     and collide with its neighbours. `sqrt(beat_hd / hd)` keeps the deck glued to
     the map (0.60 floor) instead of floating at a fixed pixel size.
     """
     out = []
-    l, top, rgt, bot = safe
     hd = float(getattr(view, 'hd', 0) or 0)
     for r in regions:
         t0 = r['t_on'] + lead
@@ -435,20 +465,23 @@ def _boxes(regions, view, t, lead, logo_w, safe=(24, 210, W - 24, 1316)):
         if hd > 0 and bh > 0:
             w = int(round(w * min(1.0, max(0.60, (bh / hd) ** 0.5))))
         spr = _sprite(r, w)
-        x, y = view(r['lon'], r['lat'])
+        ax, ay = view(r['lon'], r['lat'])
+        dx, dy = _offset(r, hd)
+        x, y = ax + dx, ay + dy
         box = spr.info.get('box') or (0, 0, spr.width, spr.height)
         bw, bh_ = box[2] - box[0], box[3] - box[1]
-        if y < top - bh_ / 2 or y > bot + bh_ / 2:
+        # Safe-band clamp: the deck must not run under the caption band (1316)
+        # or over the top margin (210). This only bites where a mark's own seat
+        # is out of bounds — on every frame of the Japanese cut the solved seat
+        # is already inside it, so the deck stays rigid there.
+        y = min(max(y, TOP + bh_ / 2), BOTTOM - bh_ / 2)
+        if y + bh_ / 2 < 0 or y - bh_ / 2 > H:
             continue
-        xc = min(max(x, l + bw / 2), rgt - bw / 2)
-        if abs(xc - x) > PULL:
+        if x + bw / 2 < 0 or x - bw / 2 > W:
             continue
-        out.append(dict(r=r, spr=spr, w=bw, h=bh_, x=xc, y=y,
+        out.append(dict(r=r, spr=spr, w=bw, h=bh_, x=x, y=y,
                         t0=t0, age=t - t0))
     return out
-
-
-PULL = 60
 
 
 def _sprite(r, w):
@@ -469,26 +502,35 @@ def _sprite(r, w):
 
 
 _SPRITES = {}
-LOGO_MAX_H = 0.74          # tallest mark = 74 % of the deck width (Honda/H) 
+LOGO_MAX_H = 0.74          # tallest mark = 74 % of the deck width (Honda/H)
+TOP, BOTTOM = 210, 1316    # deck safe band (the caption band sits at CAP_Y=1400)
 
-def resolve(boxes, top=210, bottom=1316, gap=44, iters=240, safe_x=(24, W - 24)):
-    """Lay the deck out without overlaps, keeping each logo over its own longitude.
+def solve_layout(items, gap=44, iters=240):
+    """Fixed (dx, dy) per mark so the deck never overlaps at one scale.
 
-    Separation is VERTICAL only: a logo's x is its hometown (clamped into the safe
-    columns), and crowded marks cascade downward/upward like the reference's
-    Kanto stack. That keeps the geography readable — a relaxation that moved in
-    both axes slid Panasonic (Osaka) east of Nintendo (Kyoto) while making room,
-    which reads as a lie on a map.
+    Separation is VERTICAL only: a mark's x stays its hometown (no clamping, so
+    the layout is translation-invariant and a pan moves it as a rigid body), and
+    crowded marks cascade like the reference's Kanto stack. A relaxation that
+    moved in both axes slid Panasonic (Osaka) east of Nintendo (Kyoto) while
+    making room, which reads as a lie on a map.
 
-    Two passes: a spring relaxation (continuous, so nothing pops while the camera
-    moves) followed by a hard separation that guarantees the requested gap — the
-    spring equilibrium alone left ~20 px, which still read as "touching" on
-    screen once the keyline and the drop shadow were drawn.
+    items: [{key, x, y, w, h}] anchor boxes at this scale. Returns
+    {key: (dx, dy)}; dx is always 0.0.
+
+    Two passes: a spring relaxation, then a hard separation that guarantees the
+    requested gap (the spring equilibrium alone left ~20 px, which still read as
+    "touching" once the keyline and the drop shadow were drawn).
+
+    No frame clamp: the anchors are drawn where the camera actually puts them, so
+    a y-clamp here would be applied against the layout's reference pose and hang
+    a permanent offset on every mark that sits far from that latitude (it shoved
+    TOTO 331 px off its hometown). The frame bounds are the spec's job — the beat
+    cameras and the outro pose keep every anchor inside them.
     """
-    if not boxes:
-        return []
-    bx = [dict(b) for b in boxes]
-    px = [min(max(b['x'], safe_x[0] + b['w'] / 2), safe_x[1] - b['w'] / 2) for b in bx]
+    if not items:
+        return {}
+    bx = [dict(b) for b in items]
+    px = [b['x'] for b in bx]
     py = [b['y'] for b in bx]
     for _ in range(iters):
         fy = [0.0] * len(bx)
@@ -503,8 +545,56 @@ def resolve(boxes, top=210, bottom=1316, gap=44, iters=240, safe_x=(24, W - 24))
                     fy[j] -= s
         for i, b in enumerate(bx):
             py[i] += fy[i] * 0.55 + (b['y'] - py[i]) * 0.02
-            py[i] = min(max(py[i], top + b['h'] / 2), bottom - b['h'] / 2)
     # hard pass: guarantee the gap (the spring leaves a few px of deficit)
+    for _ in range(80):
+        moved = False
+        for i in range(len(bx)):
+            for j in range(i + 1, len(bx)):
+                a, b = bx[i], bx[j]
+                ox = (a['w'] + b['w']) / 2 + gap - abs(px[i] - px[j])
+                oy = (a['h'] + b['h']) / 2 + gap - abs(py[i] - py[j])
+                if ox > 0 and oy > 0:
+                    d = oy * 0.5
+                    if py[i] >= py[j]:
+                        py[i] += d
+                        py[j] -= d
+                    else:
+                        py[i] -= d
+                        py[j] += d
+                    moved = True
+        if not moved:
+            break
+    return {b['key']: (0.0, y - b['y']) for b, x, y in zip(bx, px, py)}
+
+
+def resolve(boxes, top=TOP, bottom=BOTTOM, gap=44, iters=240):
+    """Per-frame separation for a deck that has no pre-solved layout.
+
+    Specs whose outro is cut into several shots (`cut: true`) change the anchor
+    geometry segment by segment, so their marks cannot be laid out once; this is
+    the house spring + hard-separation pass the module always had, with the
+    frame clamp, and WITHOUT the old deletion rules (a mark is never dropped for
+    drifting or for sitting near the edge).
+    """
+    if not boxes:
+        return []
+    bx = [dict(b) for b in boxes]
+    px = [b['x'] for b in bx]
+    py = [b['y'] for b in bx]
+    for _ in range(iters):
+        fy = [0.0] * len(bx)
+        for i in range(len(bx)):
+            for j in range(i + 1, len(bx)):
+                a, b = bx[i], bx[j]
+                ox = (a['w'] + b['w']) / 2 + gap - abs(px[i] - px[j])
+                oy = (a['h'] + b['h']) / 2 + gap - abs(py[i] - py[j])
+                if ox > 0 and oy > 0:
+                    sgn = 1.0 if py[i] >= py[j] else -1.0
+                    fy[i] += sgn * oy * 0.5
+                    fy[j] -= sgn * oy * 0.5
+        for i, b in enumerate(bx):
+            py[i] += fy[i] * 0.55 + (b['y'] - py[i]) * 0.02
+            py[i] = min(max(py[i], top + b['h'] / 2), bottom - b['h'] / 2)
     for _ in range(80):
         moved = False
         for i in range(len(bx)):
@@ -525,21 +615,9 @@ def resolve(boxes, top=210, bottom=1316, gap=44, iters=240, safe_x=(24, W - 24))
             py[i] = min(max(py[i], top + b['h'] / 2), bottom - b['h'] / 2)
         if not moved:
             break
-    out = []
     for b, x, y in zip(bx, px, py):
-        # Honesty cap: a mark pushed further than MAX_SHIFT from its hometown is
-        # not drawn on this frame at all. Suzuki parked 2° out in the Pacific to
-        # make room at a wide outro reads as a wrong location, which is worse
-        # than the mark being absent (its own beat introduced it).
-        b['drift'] = abs(y - b['y'])
-        b['box'] = (x - b['w'] / 2, y - b['h'] / 2, x + b['w'] / 2, y + b['h'] / 2)
-        b['cx'], b['cy'] = x, y
-        if b['drift'] <= MAX_SHIFT:
-            out.append(b)
-    return out
-
-
-MAX_SHIFT = 130
+        b['x'], b['y'] = x, y
+    return bx
 
 
 def _overlap(a, b, gap=0):
@@ -547,9 +625,20 @@ def _overlap(a, b, gap=0):
                 or a[3] + gap <= b[1] or b[3] + gap <= a[1])
 
 
+EDGE_FADE = 70      # px of clear frame edge an outgoing mark dissolves over
+
+
+def _edge_alpha(b):
+    """1 while the mark is clear of the frame edge, 0 as it reaches it."""
+    m = min(b['x'] - b['w'] / 2, W - (b['x'] + b['w'] / 2))
+    return 0.0 if m <= 0 else min(1.0, m / EDGE_FADE)
+
+
 def draw_logo(fr, view, e, t):
     boxes = _boxes(e['regions'], view, t, float(e.get('lead') or 0.22),
                    int(e.get('logo_w') or 230))
+    if boxes and not e.get('rigid', True):
+        boxes = resolve(boxes)
     if not boxes:
         return
     deck = 1.0
@@ -558,23 +647,47 @@ def draw_logo(fr, view, e, t):
         deck = 1.0 - min(1.0, (t - off) / 0.35)
         if deck <= 0:
             return
-    for b in resolve(boxes):
+    for b in boxes:
         al, sc = env(t, b['t0'], e['b'], 0.34, 0.30)
         if al <= 0:
+            continue
+        # frame-edge dissolve: the mark is fully opaque while it is comfortably
+        # inside the picture and dissolves to nothing over the last EDGE_FADE px
+        # BEFORE it reaches the edge, so a pan never shows a mark sliced in half
+        # by the frame (the earlier build faded only once it was already cut).
+        edge = _edge_alpha(b)
+        if edge <= 0:
             continue
         # spring pop: 0 -> 106 % -> 100 % (house anim kit envelope)
         pop = 1.0 + 0.10 * math.sin(min(1.0, max(0.0, b['age'] / 0.34)) * math.pi) \
             if b['age'] < 0.34 else 1.0
-        paste(fr, b['spr'], b['box'][0] + b['w'] / 2, b['box'][1] + b['h'] / 2,
-              al=al * deck, sc=sc * pop)
+        paste(fr, b['spr'], b['x'], b['y'],
+              al=al * deck * edge, sc=sc * pop)
 
 
 # --------------------------------------------------------------------------- #
 # QC helpers used by the builder
 # --------------------------------------------------------------------------- #
-def logo_boxes(regions, view, t, lead=0.22, logo_w=230):
-    """Public: resolved logo boxes at `t` (builder self-check, sheet labels)."""
+def deck(regions, view, t, lead=0.22, logo_w=230, rigid=True):
+    """Public: the deck at `t` — one entry per mark that touches the frame.
+
+    `edge` is the frame-edge dissolve the renderer applies (1 = fully inside,
+    0 = about to be cut); the builder's self-check uses it to tell a mark that
+    is leaving with its land from a mark that was deleted.
+    """
+    out = []
     boxes = _boxes(regions, view, t, lead, logo_w)
-    if not boxes:
-        return []
-    return [(b['r']['key'], b['box']) for b in resolve(boxes)]
+    if not rigid:
+        boxes = resolve(boxes)
+    for b in boxes:
+        out.append(dict(key=b['r']['key'],
+                        box=(b['x'] - b['w'] / 2, b['y'] - b['h'] / 2,
+                             b['x'] + b['w'] / 2, b['y'] + b['h'] / 2),
+                        x=b['x'], y=b['y'], w=b['w'], h=b['h'], t0=b['t0'],
+                        edge=_edge_alpha(b)))
+    return out
+
+
+def logo_boxes(regions, view, t, lead=0.22, logo_w=230):
+    """Public: logo boxes at `t` (builder self-check, sheet labels)."""
+    return [(d['key'], d['box']) for d in deck(regions, view, t, lead, logo_w)]

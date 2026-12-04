@@ -68,6 +68,10 @@ def elements(spec, keys=None, holds=None):
     is 1/5 the screen width of Aichi, and a fixed 205 px mark swallowed Kanagawa
     whole on the Honda beat. Rule: 0.78 × the unit's on-screen width, clamped to
     150–215 px (the reference deck sits at 15–20 % of the frame).
+
+    The deck layout itself is solved ONCE at the beat scale and once at the
+    outro scale (`deck_layouts`) and carried on each region as a fixed screen
+    offset, so panning never re-solves it and never nudges a mark.
     """
     if keys:
         lo, hi = int(spec.get('logo_min', 165)), int(spec.get('logo_max', 215))
@@ -82,7 +86,50 @@ def elements(spec, keys=None, holds=None):
             xs = [cam(lo, la)[0] for lo, la in ring]
             uw = max(xs) - min(xs)
             r['logo_w'] = int(min(hi, max(lo, 0.78 * uw)))
-    return BM.from_spec(spec)
+    els = BM.from_spec(spec)
+    if spec.get('deck') == 'rigid':
+        deck_layouts(spec, els)
+    return els
+
+
+def deck_layouts(spec, els):
+    """Solve the deck once per zoom scale and hang it on the regions.
+
+    The beat scale (all beats share one `hd`, so a pan translates the deck
+    without changing it) and then a ~14 % geometric ladder up to the outro scale
+    (the pull-back to the whole country, where all eight marks are on screen at
+    once and the anchors are ~2.3× closer together). Each rung is solved at its
+    own logo size, so the marks walk to their wide arrangement through layouts
+    that are collision-free at every rung — a designed move, not a re-flow.
+    """
+    regions = els[0]['regions']
+    lw = int(spec.get('logo_w', 230))
+    hd_beat = float(spec.get('deck_hd') or 0) or float(regions[0].get('beat_hd') or 8.6)
+    hd_out = float(outro_shots(spec)[-1]['hd'])
+
+    def solve(hd):
+        ref = Cam(spec['hook']['lon'], spec['hook']['lat'], hd)
+        items = []
+        for r in regions:
+            w = int(r.get('logo_w') or lw)
+            bh = float(r.get('beat_hd') or hd)
+            if hd > bh:
+                w = int(round(w * max(0.60, (bh / hd) ** 0.5)))
+            spr = BM._sprite(r, w)
+            box = spr.info.get('box') or (0, 0, spr.width, spr.height)
+            x, y = ref(r['lon'], r['lat'])
+            items.append(dict(key=r['key'], x=x, y=y,
+                              w=box[2] - box[0], h=box[3] - box[1]))
+        return BM.solve_layout(items)
+
+    scales = [hd_beat]
+    while scales[-1] < hd_out - 1e-6:
+        scales.append(min(hd_out, scales[-1] * 1.14))
+    solved = [(hd, solve(hd)) for hd in scales]
+    for r in regions:
+        r['offs'] = [(hd, o[r['key']]) for hd, o in solved]
+        r['hd_beat'] = hd_beat
+        r['hd_out'] = hd_out
 
 
 def outro_shots(spec):
@@ -143,6 +190,11 @@ def targets(spec):
         out.append(dict(t=hold_to, lon=spec['hook']['lon'], lat=spec['hook']['lat'],
                         hd=spec['hook']['hd']))
     cam = dict(lon=spec['hook']['lon'], lat=spec['hook']['lat'], hd=spec['hook']['hd'])
+    # How long before a beat the camera is already parked on it. The house value
+    # is 0.55 s; a country whose belt doubles back (Japan: Tokyo -> Osaka is 4.2°
+    # back west) cannot spend that much of the beat on the arrival, or the beat's
+    # own mark pops while the camera is already leaving it.
+    lead = float(spec.get('arrive_lead', 0.55))
     for r in spec['regions']:
         cam = dict(r.get('cam') or cam)
         if r.get('cut'):
@@ -152,12 +204,16 @@ def targets(spec):
             out.append(dict(t=round(r['t_on'] + 1.0, 3), lon=cam['lon'], lat=cam['lat'],
                             hd=cam['hd']))
             continue
-        out.append(dict(t=round(r['t_on'] - 0.55, 3), lon=cam['lon'], lat=cam['lat'],
+        out.append(dict(t=round(r['t_on'] - lead, 3), lon=cam['lon'], lat=cam['lat'],
                         hd=cam['hd'], snap=bool(r.get('snap'))))
         # a same-pose target keeps the camera on the beat instead of drifting
-        # toward the next one the moment the fill lands
-        out.append(dict(t=round(r['t_on'] + 1.35, 3), lon=cam['lon'], lat=cam['lat'],
-                        hd=cam['hd']))
+        # toward the next one the moment the fill lands. It is not a fixed
+        # 1.35 s: on a country whose belt doubles back, a hold that long leaves
+        # the next hop only ~1 s and the planner takes it out of the PREVIOUS
+        # beat (the mark pops while the camera is already leaving). `hold_beat`
+        # trades a shorter hold for an unhurried hop.
+        out.append(dict(t=round(r['t_on'] + float(spec.get('hold_beat', 1.35)), 3),
+                        lon=cam['lon'], lat=cam['lat'], hd=cam['hd']))
     for s in outro_shots(spec):
         out.append(dict(t=s['arrive'], lon=s['lon'], lat=s['lat'], hd=s['hd']))
         out.append(dict(t=round(s['arrive'] + 0.9, 3), lon=s['lon'], lat=s['lat'],
@@ -342,6 +398,9 @@ def sheet(spec, times, out, merc=None):
 def qc(spec, keys, holds, els, step=0.25):
     regions = els[0]['regions']
     cap = captions(spec)
+    lw = int(spec.get('logo_w', 230))
+    lead = float(spec.get('logo_lead', 0.22))
+    rigid = els[1].get('rigid', True)
     bad = []
     prev = None
     moved = 0
@@ -353,16 +412,18 @@ def qc(spec, keys, holds, els, step=0.25):
             if abs(math.log(hd / prev[2])) > 1e-4 or math.hypot(lon - prev[0], lat - prev[1]) > 1e-4:
                 moved += 1
         prev = (lon, lat, hd)
-        boxes = BM.logo_boxes(regions, cam, float(t), spec.get('logo_lead', 0.22),
-                              spec.get('logo_w', 230))
-        for i, (k1, b1) in enumerate(boxes):
-            if b1[0] < 24 or b1[1] < 24 or b1[2] > W - 24 or b1[3] > H - 24:
-                bad.append((round(float(t), 2), 'EDGE', k1, [round(v) for v in b1]))
+        d = BM.deck(regions, cam, float(t), lead, lw, rigid)
+        live = [q for q in d if q['edge'] >= 0.999]    # whole mark on screen
+        for i, q1 in enumerate(live):
+            b1 = q1['box']
+            if b1[1] < 24 or b1[3] > H - 24 or b1[0] < 0 or b1[2] > W:
+                bad.append((round(float(t), 2), 'EDGE', q1['key'], [round(v) for v in b1]))
             if b1[3] > SAFE_BOTTOM:
-                bad.append((round(float(t), 2), 'UI', k1, [round(v) for v in b1]))
-            for k2, b2 in boxes[i + 1:]:
+                bad.append((round(float(t), 2), 'UI', q1['key'], [round(v) for v in b1]))
+            for q2 in live[i + 1:]:
+                b2 = q2['box']
                 if not (b1[2] <= b2[0] or b2[2] <= b1[0] or b1[3] <= b2[1] or b2[3] <= b1[1]):
-                    bad.append((round(float(t), 2), 'OVERLAP', f'{k1}/{k2}', None))
+                    bad.append((round(float(t), 2), 'OVERLAP', f"{q1['key']}/{q2['key']}", None))
             for t0, t1, sprs in cap:
                 if not (t0 <= t < t1):
                     continue
@@ -372,10 +433,11 @@ def qc(spec, keys, holds, els, step=0.25):
                     cb = (W / 2 - spr.width / 2, cy - spr.height / 2,
                           W / 2 + spr.width / 2, cy + spr.height / 2)
                     if not (b1[2] <= cb[0] or cb[2] <= b1[0] or b1[3] <= cb[1] or cb[3] <= b1[1]):
-                        bad.append((round(float(t), 2), 'CAPTION_HIT', k1, None))
+                        bad.append((round(float(t), 2), 'CAPTION_HIT', q1['key'], None))
                     if cb[0] < 80 or cb[2] > W - 80:
                         bad.append((round(float(t), 2), 'CAPTION_EDGE', spr.width, None))
-    # every unit is on screen and big enough on its own beat
+    # every unit is on screen and big enough on its own beat, and its own mark
+    # is actually drawn there — fully inside the picture, near its hometown.
     sizes = {}
     for r in regions:
         lon, lat, hd, rot = pose_at(r['t_on'] + 0.9, keys, holds)
@@ -391,6 +453,44 @@ def qc(spec, keys, holds, els, step=0.25):
             bad.append((round(r['t_on'], 2), 'UNIT_SMALL', r['key'], sizes[r['key']]))
         if not BM.inside(r['rings'], r['lon'], r['lat']):
             bad.append((round(r['t_on'], 2), 'ANCHOR_OUTSIDE', r['key'], None))
+        qi = {q['key']: q for q in BM.deck(regions, cam, r['t_on'] + 0.9, lead, lw, rigid)}.get(r['key'])
+        if qi is None or qi['edge'] < 0.999:
+            bad.append((round(r['t_on'], 2), 'OWN_MARK_MISSING', r['key'],
+                        None if qi is None else round(qi['edge'], 2)))
+        else:
+            ax, ay = cam(r['lon'], r['lat'])
+            band = 0.16 * H
+            if abs(qi['y'] - ay) > band:
+                bad.append((round(r['t_on'], 2), 'MARK_DRIFT', r['key'], round(qi['y'] - ay)))
+    # never delete a mark that is still over its own land: on every beat, every
+    # earlier mark whose hometown is inside the safe frame must still be drawn.
+    for r in regions[1:]:
+        t = r['t_on'] + 0.9
+        lon, lat, hd, rot = pose_at(t, keys, holds)
+        cam = Cam(lon, lat, hd, rot)
+        have = {q['key']: q for q in BM.deck(regions, cam, t, lead, lw, rigid)}
+        for q0 in regions:
+            if q0['t_on'] + lead > t:
+                continue
+            ax, ay = cam(q0['lon'], q0['lat'])
+            if 260 <= ax <= W - 260 and 240 <= ay <= 1240:
+                e = (have.get(q0['key']) or {}).get('edge', 0.0)
+                if e < 0.99:
+                    bad.append((round(t, 2), 'MARK_LOST', q0['key'], round(e, 2)))
+    # the outro payoff: on a ONE-SHOT outro all eight marks must be held at the
+    # settle point. A multi-shot outro splits the deck on purpose (the US belt is
+    # 10.7° across and cannot hold eight legible marks in one frame), so the rule
+    # only applies where the spec promises a single frame.
+    if len(outro_shots(spec)) == 1:
+        last = outro_shots(spec)[-1]
+        t = float(last['arrive']) + 1.0
+        lon, lat, hd, rot = pose_at(t, keys, holds)
+        cam = Cam(lon, lat, hd, rot)
+        held = {q['key']: q for q in BM.deck(regions, cam, t, lead, lw, rigid)
+                if q['edge'] >= 0.99}
+        missing = [r['key'] for r in regions if r['t_on'] + lead <= t and r['key'] not in held]
+        if missing:
+            bad.append((round(t, 2), 'OUTRO_MISSING', ','.join(missing), None))
     return dict(ok=not bad, findings=bad, motion_share=round(moved / max(1, len(samples) - 1), 3),
                 unit_area_pct=sizes, frames=len(samples))
 
