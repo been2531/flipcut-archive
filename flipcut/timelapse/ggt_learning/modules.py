@@ -420,7 +420,11 @@ class IdentCallouts:
         dy = self.dy.setdefault(key, dy)
         first_t = self.done[key]
         age = t - first_t
-        hold = (float(ggt.get("hold_s") or 1.3) if allow_type
+        # A type tag's *painted* window is the hold plus the label module's own exit fade, and
+        # the gate reads the painted window (1.0-1.5 s, +/- one 0.2 s sample). Eligibility is
+        # therefore armed 0.3 s short of the learned hold: panama's "Container SHIP" measured
+        # 1.8 s painted off a 1.3 s request (G-NUM/type-tag FAIL 2026-12-03).
+        hold = ((float(ggt.get("hold_s") or 1.3) - 0.3) if allow_type
                 else float(self.tokens["motion"]["ident_hold_s"]) + 0.2)
         fade = float(typ["exit_fade_s"])
         if 0 <= age <= hold + fade:

@@ -76,3 +76,6 @@ flipcut/timelapse/ggt_learning/ggt_learning_test_output/
 # learning-run outputs (bot PC): MP4s, per-video audits, reports
 flipcut/timelapse/ggt_learning/bot_learning_out/
 flipcut/timelapse/ggt_learning/*.json.bak
+
+# 2.5D baked plates (big rasters, regenerated from the source plate ladder)
+flipcut/timelapse/ggt_learning/plate_25d/

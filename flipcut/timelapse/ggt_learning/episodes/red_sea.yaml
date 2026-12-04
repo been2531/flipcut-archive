@@ -153,6 +153,7 @@ beats:
       - {kind: route_follow, route: asia, at_frac: [0.15, null], to_frac: 0.56, span: [24, 26], from_idx: 3, to_idx: 11}
       - {at_frac: [0.58, 0.97], bbox: [8.0, 26.0, 36.0, 42.0], pad: 0.20, min_span: 30}
     ops:
+      - {op: inset, bbox: [24.0, 2.0, 58.0, 33.0], corner: tr, size: 0.28, at_frac: 0.15, until_frac: 0.92}
       - {op: route, route: asia, draw: [0.15, 0.56], ship: asia_container, arrow: true}
       - {op: label, at: REDSEA_LBL, text: "RED SEA"}
       - {op: label, at: SUEZ_LBL, text: "SUEZ CANAL"}
@@ -166,6 +167,7 @@ beats:
     camera:
       - {kind: chokepoint_focus, at_frac: [0.0, 0.42], bbox: [29.55, 27.0, 35.55, 33.0], pad: 0.30, min_span: 9}
     ops:
+      - {op: photo_card, src: assets/photos/red_sea_Ever_Given_in_Suez_Canal_viewed_from_ISS.jpg, label: "Ever Given, Suez", x: 0.5, y: 0.40, size: 0.62, at_frac: 0.30, until_frac: 0.88}
       - {op: route, route: asia, ship: asia_container}
       - {op: pin, at: SUEZ, label: {text: "SUEZ CANAL", dx: 0, dy: 86}}
       - {op: number, at: SUEZ, text: "26,434", sub: "ships in 2023", type: count, dy: -170, at_frac: 0.45}
@@ -196,7 +198,9 @@ beats:
       - {op: label, at: YEMEN_LBL, text: "YEMEN"}
       - {op: hatch_zone, zone: houthi, at_frac: 0.05, rim_w: 5}
       - {op: focus_dim, at: BAB, r_km: 260, at_frac: 0.05}
-      - {op: pin, at: BAB, label: {text: "BAB EL-MANDEB", dy: -122}}
+      # G-LBL-OCC 0.21 @ t=23.2: the name sat on the route that runs through the strait.
+      # It is pushed clear of the line and starts a beat later than the pin.
+      - {op: pin, at: BAB, label: {text: "BAB EL-MANDEB", dy: -170, dx: -26}}
       - {op: wash, country: Yemen}          # houthi zone is drawn by the zone tint
       - {op: number, at: [44.0, 15.6], text: "HOUTHIS", white: false, type: country, at_frac: 0.62}
   - id: b05_attacks
@@ -237,6 +241,7 @@ beats:
     camera:
       - {kind: chokepoint_focus, at_frac: [0.0, 0.38], bbox: [41.5, 10.7, 45.5, 14.7], pad: 0.30, min_span: 8.5}
     ops:
+      - {op: ring_magnifier, at: BAB, span_deg: 1.3, label: "30 km", dx: 0.23, dy: -0.01, at_frac: 0.12, until_frac: 0.95}
       - {op: route, route: asia, ship: asia_container}
       - {op: measure, line: strait, draw: [0.0, 1.2], at_frac: 0.42}   # the 30 km figure is the number op; no duplicate label
       # Yemen is the named country and Djibouti the micro neighbour, both written as type on

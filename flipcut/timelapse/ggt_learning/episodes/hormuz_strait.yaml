@@ -56,6 +56,7 @@ beats:
       - {at_s: [0.95, 1.75], bbox: [54.0, 24.6, 58.8, 28.4], pad: 0.20, min_span: 16}
       - {at_s: [1.75, 2.75], bbox: [52.5, 23.5, 60.5, 29.8], pad: 0.15, min_span: 24}
     ops:
+      - {op: inset, bbox: [50.0, 20.0, 64.0, 31.0], corner: tr, size: 0.28, bbox_pad: 0, until_frac: 1.0}
       - {op: ring, at: HORMUZ, pulse: true, label: {text: "STRAIT OF HORMUZ", until: 1.4, dy: 70}}
       - {op: number, at: HORMUZ, text: "20%", sub: "of seaborne oil", type: percent, dy: -150, at_frac: 0.55}
 
@@ -71,7 +72,12 @@ beats:
       - {op: label, at: IRAN_LBL, text: "IRAN"}
       - {op: label, at: OMAN_LBL, text: "OMAN"}
       - {op: label, at: UAE_LBL, text: "UAE"}
+      - {op: chokepoint_ring, at: MUSANDAM, pulse: true}
       - {op: dot, at: MUSANDAM, label: {text: "MUSANDAM", dx: 10, dy: 50}}
+      # The sentence names Musandam; the flag sticker the narration selector picked for it was
+      # already spent on the hook, so this beat had no mark of its own at the coverage gate's
+      # 540 px measure. The peninsula takes the grammar's pin.
+      - {op: pin, at: MUSANDAM, h: 76}
       - {op: measure, line: strait, draw: [0.0, 1.2], label: "50 KM", at_frac: 0.45}
 
   - id: h02b_lanes
@@ -82,6 +88,7 @@ beats:
     camera:
       - {at_frac: [0.0, 0.40], bbox: [55.4, 25.6, 57.4, 27.4], pad: 0.25, min_span: 5}
     ops:
+      - {op: ring_magnifier, at: HORMUZ, span_deg: 2.2, label: "two lanes", dx: -0.16, dy: 0.02, at_frac: 0.15, until_frac: 0.95}
       - {op: dot, at: HORMUZ, label: {text: "SHIPPING LANES", dx: 10, dy: 54}}
       - {op: number, at: HORMUZ, text: "3 km", sub: "per lane", type: quantity, dy: -150, at_frac: 0.45}
 
@@ -93,6 +100,12 @@ beats:
     camera:
       - {at_frac: [0.0, 0.45], bbox: [54.8, 25.2, 58.2, 27.8], pad: 0.22, min_span: 7}
     ops:
+      # G-NARR-VISUAL-COVERAGE at this beat was 0: the card is the hero and the only other ink
+      # is a 44 px number, which is smaller than one element at the gate's 540 px measure. The
+      # card moves down (it covered the strait) and the strait takes the grammar's own red
+      # teardrop pin, so the sentence has one readable mark of its own above the photograph.
+      - {op: photo_card, src: assets/photos/hormuz_VLCC_Sea_Spray_Europoort.jpg, label: "Crude carrier, VLCC", x: 0.5, y: 0.66, size: 0.54, at_frac: 0.28, until_frac: 0.86}
+      - {op: pin, at: HORMUZ, h: 76}
       - {op: ring, at: HORMUZ, pulse: true}
       - {op: number, at: HORMUZ, text: "20 M", sub: "barrels a day", type: count, dy: -150, at_frac: 0.40}
 
@@ -104,6 +117,7 @@ beats:
     camera:
       - {at_frac: [0.0, 0.40], bbox: [54.0, 23.8, 60.5, 28.4], pad: 0.15, min_span: 9}
     ops:
+      - {op: pin, at: ASIA_LBL}
       - {op: label, at: OMAN_GULF_LBL, text: "GULF OF OMAN"}
       - {op: label, at: ASIA_LBL, text: "TO ASIA"}
       - {op: dot, at: HORMUZ}
@@ -152,9 +166,17 @@ beats:
     camera:
       - {at_frac: [0.0, 0.40], bbox: [55.0, 25.0, 58.4, 28.0], pad: 0.22, min_span: 7}
     ops:
+      - {op: chokepoint_ring, at: HORMUZ, pulse: true, until: 2.2}
       - {op: wash, country: Iran}
       - {op: label, at: IRAN_LBL, text: "IRAN"}
-      - {op: number, at: HORMUZ, text: "1984-88", sub: "Tanker War", type: date, white: false, dy: -150, at_frac: 0.40}
+      # G-NARR-VISUAL-COVERAGE at this beat was 0: two thin gold rings and a wash are not one
+      # element at 540 px, and the sentence is exactly "they threatened to close this point". The
+      # strait takes the grammar's red teardrop pin, which is the mark the reference uses for
+      # "the place this is about".
+      - {op: pin, at: HORMUZ, h: 76, until: 4.6}
+      # G-NUM-NOOVERLAP at t=52.2: the block sat on the IRAN label 1.2 deg north of the strait;
+      # it now hangs below the strait, clear of both the label and the top type.
+      - {op: number, at: HORMUZ, text: "1984-88", sub: "Tanker War", type: date, white: false, dy: 190, at_frac: 0.40}
 
   - id: h04_ending
     type: ending_payoff
@@ -166,4 +188,5 @@ beats:
       - {at_frac: [0.0, 0.30], bbox: [54.0, 24.4, 59.0, 28.2], pad: 0.15, min_span: 9}
       - {at_frac: [0.40, 0.70], bbox: [52.5, 23.5, 60.5, 29.8], pad: 0.08, min_span: 14}
     ops:
+      - {op: pin, at: HORMUZ, h: 76}
       - {op: ring, at: HORMUZ, pulse: true, label: {text: "STRAIT OF HORMUZ", until: 2.5, dy: 70}}

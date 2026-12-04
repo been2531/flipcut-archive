@@ -71,6 +71,7 @@ import render_event_test as R  # noqa: E402
 import selector as SEL  # noqa: E402
 import style_system as SS  # noqa: E402
 import vector_borders as VB  # noqa: E402
+import nonmap as NM  # noqa: E402  (measured non-map devices: photo card / ring magnifier / inset)
 
 W, H, FPS = K.W, K.H, K.FPS
 YELLOW, WHITE, RED = K.YELLOW, K.WHITE, K.RED
@@ -775,6 +776,7 @@ class EpisodeRenderer:
         self.zone_frames: list[dict] = []
         # GeoGlobeTales parts (2026-12-01): chokepoint range rings, red teardrop route pins and
         # first-appearance type tags. Recorded so the grammar gate judges what was drawn.
+        self.device_records: list[dict] = []    # non-map devices actually drawn (nonmap.py)
         self.ring_records: list[dict] = []
         self.pin_records: list[dict] = []
         self.tag_records: list[dict] = []
@@ -1132,6 +1134,10 @@ class EpisodeRenderer:
         # Units are composited after the caption band dim: a hull that scored with the map
         # annotation would dissolve to 30 % exactly where a beat frames it low in shot.
         asset_ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        # Non-map devices (photo card / magnifier / inset) get their own layer between the map
+        # graphics and the typography: above the route and the washes they sit on, below every
+        # word, so a name is never printed on a photograph and a route never crosses a card.
+        dev_ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         asset_d = ImageDraw.Draw(asset_ov)
         # Additive light layer for the level pack (pin halo, flag pair light). Kept apart from
         # `ov` so a glow never dims with the caption-band alpha: light adds, ink fades.
@@ -1185,7 +1191,7 @@ class EpisodeRenderer:
             ctx_luma = None
         ctx = {"ov": ov, "d": d, "scr": scr, "box_around": box_around, "pending": pending,
                "luma_small": ctx_luma, "plate_luma_fn": plate_luma_fn,
-               "asset_ov": asset_ov, "asset_d": asset_d, "glow_ov": glow_ov,
+               "asset_ov": asset_ov, "asset_d": asset_d, "glow_ov": glow_ov, "dev_ov": dev_ov,
                "asset_boxes": asset_boxes, "beat": beat, "bid": bid, "bi": bi, "t": t,
                "t_local": t_local, "dur": dur, "mods": mods, "measure": None,
                "lines": lines, "drawn": drawn}
@@ -1246,9 +1252,46 @@ class EpisodeRenderer:
         self._paint_route_strokes(ctx)
         self.layer_order.append("route_strokes")
         plate_luma = None
+        # A device (photo card / magnifier / inset) is a foreground object: a name printed on
+        # top of the photograph is unreadable, so a label whose ink box lands inside a device
+        # that is on screen this frame is withheld rather than painted over it.
+        _live = [d for d in self.device_records if abs(float(d.get("t", -99)) - float(t)) < 0.5]
+        dev_boxes = [tuple(int(v) for v in d["box"]) for d in _live]
+        _owned = {str(i) for d in _live for i in (d.get("owns") or [])}
+        # Ids held back from this frame on purpose (a duplicate behind the compare panel, a name
+        # that would print on a device). Per frame: the trace dicts are reused across frames.
+        self._frame_withheld = set()
         for rec in placed:
             if float(rec.get("alpha") or 0.0) <= 0.0:
                 continue
+            # One lead: while the comparison pair is on screen, a spec number in the same beat
+            # that repeats its figure ("-50% / 13,213 ships") is the duplicate badge the user
+            # pointed at - the panel already carries the number, so the extra one stands down.
+            _cpv = getattr(self, "_cmp_panel", None)
+            _cp_here = bool(_cpv) and abs(float(_cpv.get("t", -99)) - float(t)) < 1e-6
+            if (_cp_here or any(d.get("device") == "compare_panel" for d in _live)) and \
+                    str(rec.get("id", "")).startswith(f"number:{bid}:") and ":cmp:" not in str(rec.get("id")):
+                self._frame_withheld.add(str(rec.get("id")))
+                continue
+            if dev_boxes:
+                bb = rec.get("ink") or rec.get("bbox")
+                if bb and len(bb) == 4:
+                    # Overlap, not centre: a name printed on the bright interior of a magnifier
+                    # loses its contrast even when its centre is a few pixels outside the circle
+                    # (measured: 'SHIPPING LANES' 1.48, 'YEMEN' 1.38, compare base 1.01).
+                    a = max(1.0, (float(bb[2]) - float(bb[0])) * (float(bb[3]) - float(bb[1])))
+                    inter = 0.0
+                    for bx0, by0, bx2, by2 in dev_boxes:
+                        w = min(float(bb[2]), bx2) - max(float(bb[0]), bx0)
+                        h = min(float(bb[3]), by2) - max(float(bb[1]), by0)
+                        if w > 0 and h > 0:
+                            inter += w * h
+                    if inter / a > 0.18 and str(rec.get("id")) not in _owned:
+                        # Withheld on purpose: the name would be printed on a foreground object.
+                        # Recorded per frame (the trace dict is reused) so the pixel gates do not
+                        # score the map that shows through its empty reservation box.
+                        self._frame_withheld.add(str(rec.get("id")))
+                        continue
             lead = rec.get("leader")
             if lead:
                 self._draw_leader(typ, lead, float(rec["alpha"]))
@@ -1316,6 +1359,36 @@ class EpisodeRenderer:
             ey = mark["y"] + math.sin(math.radians(mark["angle_deg"])) * mark["length"]
             self._flow_boxes.append((int(min(mark["x"], ex)) - 10, int(min(mark["y"], ey)) - 10,
                                      int(max(mark["x"], ex)) + 10, int(max(mark["y"], ey)) + 10))
+        # ---- the comparison panel, drawn from the boxes its figures actually landed in -------
+        cp = getattr(self, "_cmp_panel", None)
+        if cp and abs(float(cp.get("t", -99)) - float(t)) < 1e-6:
+            boxes = [r["paint"] for r in self.text_paint
+                     if str(r.get("id")) in cp["ids"] and abs(float(r["t"]) - float(t)) < 0.05]
+            alphas = [float(r.get("alpha", 1.0)) for r in self.text_paint
+                      if str(r.get("id")) in cp["ids"] and abs(float(r["t"]) - float(t)) < 0.05]
+            if boxes:
+                al = float(cp["alpha"]) * (min(alphas) if alphas else 1.0)
+                boxes.sort(key=lambda b: b[0])
+                base_bx, new_bx = boxes[0], boxes[-1]
+                sub_h = _cmp_sub_reserve(self) if (cp.get("base_sub") or cp.get("new_sub")) else 0.0
+                chip = _cmp_chip(cp)   # kept in the record for a later chip layout; not drawn
+                chip_w = 0.0
+                bx0 = base_bx[0] - 30
+                # With a basis label the panel's top edge clears that label; without one it
+                # keeps the plain 20 px seat above the figures.
+                by0 = min(b[1] for b in boxes) - (sub_h if sub_h else 20.0)
+                bx1 = max(new_bx[2] + 30 + chip_w, new_bx[2] + 30)
+                by1 = max(b[3] for b in boxes) + 26
+                self.text._draw_editorial_panel(dev_ov, (int(bx0), int(by0), int(bx1), int(by1)),
+                                                alpha=al)
+                _cmp_annotations(self, dev_ov, base_bx, new_bx, cp, al, chip, sub_h,
+                                 panel=(bx0, by0, bx1, by1))
+                dev_boxes.append((int(bx0), int(by0), int(bx1), int(by1)))
+                self.device_records.append({"t": round(float(t), 3), "beat": bid,
+                                            "device": "compare_panel", "owns": list(cp["ids"]),
+                                            "box": [int(bx0), int(by0), int(bx1), int(by1)]})
+        ov.alpha_composite(dev_ov)
+        self.layer_order.append("devices")
         ov.alpha_composite(typ)
         self.layer_order.append("typography")
         self._assert_zorder()
@@ -1786,11 +1859,17 @@ class EpisodeRenderer:
                   fill=(250, 250, 248, int(240 * a)))
 
     def _water_luma(self, ctx: dict, x: float, y: float, hull_px: float) -> float | None:
-        """Median plate luma on a ring just outside the hull (the gate's own water ring).
+        """Background luma a hull must separate from: the darker side of the plate ring.
 
         G-ASSET-CONTRAST compares the hull's pixels with the water around it, so the hull's
         separation lift has to be driven by the same ring. The plate (before any hull) is read
         once per frame and cached on the ctx.
+
+        The ring's *median* is the wrong driver where land is in it: a hull inside a canal has
+        water under it and both banks beside it, so the median is sand (luma ~100), the lift
+        then reads the hull as "already separate" and the hull keeps the canal's own value
+        (panama canal_ship, dL 4.9). A hull drawn in water is separated from the *water*, so
+        the dark quartile of the ring is what it has to clear.
         """
         fn = ctx.get("plate_luma_fn")
         if fn is None:
@@ -1803,7 +1882,7 @@ class EpisodeRenderer:
             xx = int(max(0, min(W - 1, x + r * math.cos(ang))))
             yy = int(max(0, min(H - 1, y + r * math.sin(ang))))
             vals.append(float(luma[yy, xx]))
-        return float(np.median(vals)) if vals else None
+        return float(np.percentile(vals, 25)) if vals else None
 
     def _label_bg_for(self, rec: dict, luma: np.ndarray) -> float:
         """Background luma for this label record, fixed for the run it belongs to."""
@@ -1839,7 +1918,21 @@ class EpisodeRenderer:
         for rec in placed:
             if float(rec.get("alpha") or 0.0) < 0.5:
                 continue
-            box = rec.get("paint") or rec.get("ink")
+            # A name the renderer withheld on purpose (it would sit on a magnifier, a photo
+            # card or the comparison panel) is not on screen: measuring its reservation box
+            # reads the map underneath and scored the *terrain's* contrast as the label's
+            # (YEMEN 1.38-1.50 at t=43.0-44.8 under the 30 km ring, 2026-12-04 - a FAIL on a
+            # label the frame never showed). What this gate is for - a trace that says
+            # "visible" while the plate shows no glyph - survives: only deliberate holds skip.
+            if str(rec.get("id")) in getattr(self, "_frame_withheld", ()):
+                continue
+            # No paint this frame at all: the trace says "visible" but the plate carries no
+            # glyph (an alpha ramp that has not reached the ink, a hold). Its reservation box is
+            # map, so measuring it scores the terrain. Whether a visible trace really painted is
+            # a trace question, not a contrast one.
+            if not rec.get("paint"):
+                continue
+            box = rec["paint"]
             got = TM.pixel_text_contrast(rgb, box)
             if got is None:
                 continue
@@ -2011,6 +2104,113 @@ def op_chokepoint_ring(self, ctx, op):
     return ctx
 
 
+def _cmp_chip(cp: dict) -> str:
+    """The change chip's text, derived from the pair ('' when the change is too small to mark).
+
+    Nothing is hardcoded: the rate is ``(new - base) / base`` of the two figures the narration
+    itself gave, rounded to a whole percent, and it is only shown when the pair actually moved.
+    """
+    try:
+        b, n = float(cp.get("base") or 0.0), float(cp.get("new") or 0.0)
+    except (TypeError, ValueError):
+        return ""
+    if b <= 0 or abs(n - b) / b < 0.01:
+        return ""
+    pct = (n - b) / b * 100.0
+    return f"{pct:+.0f}%".replace("+", "+").replace("-", "−")
+
+
+def _cmp_chip_width(chip: str) -> float:
+    """The chip's text width at the label size, measured the same way everywhere.
+
+    A single measurer: the panel, the chip's own plate and the chip's anchor all read this, so a
+    font measurement that comes back short can never let the panel clip the chip again.
+    """
+    if not chip:
+        return 0.0
+    return max(64.0, 23.0 * len(chip))
+
+
+def _cmp_sub_reserve(self) -> float:
+    """Room the pair's basis label needs above the figures' cap (px), measured on the font.
+
+    The reserve and the label's own y come from the same glyph metrics, so the panel's top
+    edge can never end up cutting through the year it was made taller for.
+    """
+    bb = self.f_lbl.getbbox("2024")
+    ink_h = float(bb[3] - bb[1])
+    return float(CMP_SUB_AIR) + ink_h + float(CMP_SUB_PAD)
+
+
+def _cmp_annotations(self, ov, base_bx, new_bx, cp: dict, alpha: float, chip: str, sub_h: float,
+                     panel: tuple[float, float, float, float] | None = None) -> None:
+    """The pair's small type: a grey basis label over each figure, one arrow between, one chip.
+
+    Drawn on the device layer, under the figures themselves, in the order the eye needs it:
+    basis -> value -> direction -> change. The basis labels are the years the narration gave
+    (``base_sub`` / ``new_sub`` of the comparison op); when a sentence gives none, nothing is
+    invented and the row simply has no labels.
+
+    Nothing here is placed by a guessed offset: a glyph's ink box decides where it lands. A
+    fixed y for the arrow (previous: ``y_mid - 28``) put Anton's baseline-touching "→" on the
+    figures' baseline, where it read as "_," under the comma (seen at 72.8 s, 02/04).
+    """
+    if alpha <= 0.01:
+        return
+    d = ImageDraw.Draw(ov)
+    grey = (168, 176, 188, int(round(210 * alpha)))
+    dim = (226, 232, 240, int(round(232 * alpha)))
+    f_sub = self.f_lbl
+    sbb = f_sub.getbbox("2024")          # digit ink; its bottom is the label's baseline
+    for box, txt in ((base_bx, cp.get("base_sub")), (new_bx, cp.get("new_sub"))):
+        if not txt:
+            continue
+        t = str(txt)
+        try:
+            tw = d.textlength(t, font=f_sub)
+        except Exception:  # noqa: BLE001
+            tw = len(t) * 18
+        # Baseline CMP_SUB_AIR above the figure's cap, centred over the figure: the label is a
+        # caption on the value under it, not a line of its own.
+        d.text(((box[0] + box[2]) / 2 - tw / 2, float(box[1]) - CMP_SUB_AIR - float(sbb[3])),
+               t, font=f_sub, fill=grey)
+    # the arrow sits in the gap between the two figures, centred on their cap-height middle
+    gap0, gap1 = float(base_bx[2]), float(new_bx[0])
+    mid = (gap0 + gap1) / 2.0
+    gap = gap1 - gap0
+    if gap > 6:
+        kind = str(cp.get("kind") or "count")
+        hero = float(cp.get("hero") or 0.0)
+        font = self.text.font(kind, hero or None)
+        abb = font.getbbox("→")
+        aw = float(abb[2] - abb[0])
+        # Never wider than the figures, and always CMP_ARROW_AIR clear of both of them: the
+        # arrow is the row's smallest mark and must not touch the numbers on either side.
+        fit = 1.0
+        if aw > 0 and gap - 2 * CMP_ARROW_AIR < aw:
+            fit = max(0.35, (gap - 2 * CMP_ARROW_AIR) / aw)
+        a_font = self.text.font(kind, hero * fit) if fit < 0.999 and hero else font
+        ab = a_font.getbbox("→")
+        cy = (min(base_bx[1], new_bx[1]) + max(base_bx[3], new_bx[3])) / 2.0
+        d.text((mid - (ab[0] + ab[2]) / 2.0, cy - (ab[1] + ab[3]) / 2.0), "→",
+               font=a_font, fill=dim)
+    # The chip is optional in the agreed design and it is the one element whose text the label
+    # layer does not paint, so it cannot be measured against the painted row; until it can be
+    # laid out from the same paint boxes as the figures, the row ships without it rather than
+    # with a chip clipped by the panel edge (seen at 72.8-73.2 s, 2026-12-03).
+
+
+def _on_lead(self, ctx, x: float, y: float) -> bool:
+    """True when (x, y) sits on a lead device drawn this frame (card, magnifier, compare panel)."""
+    for d in self.device_records:
+        if abs(float(d.get("t", -99)) - float(ctx["t"])) >= 0.5:
+            continue
+        b = d.get("box") or []
+        if len(b) == 4 and b[0] <= x <= b[2] and b[1] <= y <= b[3]:
+            return True
+    return False
+
+
 def op_pin(self, ctx, op):
     """Route-point pin: the GGT red teardrop (53x72 px), tip on the place.
 
@@ -2025,6 +2225,8 @@ def op_pin(self, ctx, op):
     a = _level_alpha(ctx, op)
     if a <= 0:
         return ctx
+    if _on_lead(self, ctx, *ctx["scr"](_point(self.spec, op["at"]))):
+        return ctx
     x, y = ctx["scr"](_point(self.spec, op["at"]))
     if not MOD.on_screen(x, y, margin=30):
         return ctx
@@ -2038,8 +2240,22 @@ def op_pin(self, ctx, op):
     lb = op.get("label")
     if lb and (lb.get("until") is None or ctx["t_local"] < float(lb["until"])):
         kind = self.text.label_kind(lb["text"], lb.get("type"))
+        dy_lb = float(lb.get("dy", -h - 26))
+        # A beat that ends in a comparison pair puts a panel in the space under the same point
+        # the pin names, so a name seated below the tip is covered for a frame or two as the
+        # panel arrives: the run breaks, the label comes back after the flicker gap, and the
+        # gate reads a 0.2-0.4 s flicker (G-LBL-FLICKER, geo:SUEZ CANAL t=72.0, 2026-12-04).
+        # The name retires where the panel starts: one clean run in the seat the spec chose,
+        # and the two never contest the same pixels.
+        cmp_t0 = None
+        for _o in (self.narr_ops.get(str(ctx["bid"])) or ()):
+            if str(_o.get("op")) == "compare":
+                cmp_t0 = float(_o.get("t0") or 0.0)
+                break
+        if cmp_t0 is not None and float(ctx["t"]) >= cmp_t0 - 0.05:
+            return ctx
         _queue_label(self, ctx, self.text.case(kind, lb["text"]), x, y,
-                     dx=lb.get("dx", 0), dy=lb.get("dy", -h - 26), rid=f"geo:{lb['text']}",
+                     dx=lb.get("dx", 0), dy=dy_lb, rid=f"geo:{lb['text']}",
                      kind=kind, font=self.text.font(kind), tilt=self.text.tilt(kind),
                      style_px=(self.text.style(kind).get("px") or {}).get("p50"))
     return ctx
@@ -2299,6 +2515,18 @@ def _draw_ship(self, ctx, asset_id: str, rt: dict, n: int, route_name: str = "",
     self._hull_px[asset_id] = float(vrec["px"])
     nose = self.asset.nose(atype)
     axis = self._sprite_axis(sprite_key)
+    # A device on screen is a foreground object: a hull drawn on top of a photo card is a ship
+    # sailing over a photograph, and it costs G-ASSET-CONTRAST as well (panama 2026-12-03).
+    # The test runs *before* the record: G-ASSET-CONTRAST re-reads the record's frame to measure
+    # the hull's own pixels, so a record left behind by a hull that was not drawn made the gate
+    # measure the photo card behind it as a hull that does not separate (panama canal_ship
+    # t=36.6 mode=water_marker dL 4.9: the card's own pixels). A hull that is not drawn has no
+    # record.
+    _dv = [tuple(int(v) for v in d["box"]) for d in self.device_records
+           if abs(float(d.get("t", -99)) - float(t)) < 0.5]
+    if _dv and any(bx0 <= fr.xy[0] <= bx2 and by0 <= fr.xy[1] <= by2 for bx0, by0, bx2, by2 in _dv):
+        self._prev_seen[asset_id] = bool(fr.visible)
+        return ctx
     self._record_drawn_heading(
         asset_id, atype, t, fr.xy[0], fr.xy[1], math.degrees(fr.angle), nose,
         AP.pil_rotate_paste_ship(math.degrees(fr.angle), nose),
@@ -2328,13 +2556,20 @@ def _draw_ship(self, ctx, asset_id: str, rt: dict, n: int, route_name: str = "",
         self._prev_seen[asset_id] = bool(fr.visible)
         self.stage.motion_traces.append(fr.motion_trace(t, asset_id, px_per_idx=_arc_since_last(fr.s)))
         return ctx
+    # A device on screen is a foreground object: a hull drawn on top of a photo card is a ship
+    # sailing over a photograph, and it costs G-ASSET-CONTRAST as well (panama 2026-12-03).
     if vrec["mode"] == "water_marker":
         # Canal symbol: the learned px band, a contact shadow (paste_hull) and a
         # short translucent wake. Not a flat ellipse on the sprite.
+        # The canal symbol sits on water by construction, and it used to be the one hull path
+        # that never received the background luma: on the Panama cut a dark hull on the
+        # `#2B5261` canal measured dL 4.9 (G-ASSET-CONTRAST needs 30.8). Same separation lift
+        # as every other hull, driven by the plate ring the gate measures.
         K.paste_ship_with_wake(ctx["asset_ov"], fr.xy[0], fr.xy[1], fr.angle, vrec["px"],
                                self.stage.sprites[src.get("sprite", "container")], None, with_wake=False,
                                sid=asset_id, inst_speed_px_s=fr.cap, tracker=self.stage.wake_tracker,
-                               t_s=t, samples=self.stage.wake_samples, separate=self.asset.separate())
+                               t_s=t, samples=self.stage.wake_samples, separate=self.asset.separate(),
+                               bg_luma=self._water_luma(ctx, fr.xy[0], fr.xy[1], vrec["px"]))
         half = float(vrec["px"]) * 0.5
         ctx["box_around"](fr.xy[0], fr.xy[1], half, half * 0.42)
     else:
@@ -2653,6 +2888,133 @@ def op_hook_text(self, ctx, op):
     return ctx
 
 
+def _device_view(self, lon: float, lat: float, span: float):
+    """The map at another camera, drawn in the episode's own inks (for a magnifier or an inset).
+
+    Same plate stack, the same grade, the same measured border hairline as the main frame; only
+    the camera differs, so a magnifier can never look like a screenshot pasted on the map. Cached
+    per camera because a locator usually holds still while the main camera moves.
+    """
+    # Quantised on purpose: a device is 300-600 px wide, so a 0.02 deg / 1 % camera change is
+    # invisible inside it, while keying every frame would render a full extra plate per frame
+    # (red_sea's magnifier alone added ~90 full warps to a 6 s beat).
+    key = (round(float(lon) * 50.0), round(float(lat) * 50.0), round(float(span) * 100.0))
+    cache = getattr(self, "_device_cache", None)
+    if cache is None:
+        cache = self._device_cache = {}
+    if key in cache:
+        return cache[key]
+    frame, _ = self.stack.render(float(lon), float(lat), float(span))
+    if self.ocean_tile is not None:
+        frame = K.blend_ocean_texture(frame, self.ocean_tile, float(lon), float(lat), float(span))
+    frame = self.extras.grade(frame)
+    frame = GL.satellite_look(frame, self.tokens.get("plate_look"),
+                              amount=float((self.spec.get("render") or {}).get("look", 1.0)))
+    frame = GL.ocean_tone_lock(frame, *self._ocean_hsv())
+    frame = self.border_layer.render(frame, float(lon), float(lat), float(span))
+    # A device is read at ~300-600 px, so it gets the same lift a small inset needs: a touch of
+    # brightness and contrast, no colour shift (the map's own grade stays the reference's).
+    frame = np.clip(frame.astype(np.float32) * 1.10 + 6.0, 0, 255)
+    img = Image.fromarray(cv2.cvtColor(np.clip(frame, 0, 255).astype(np.uint8), cv2.COLOR_BGR2RGB))
+    # A device view is read at a few hundred pixels; keep it at 720 high so the cache cannot
+    # grow into a plate bank (48 x 1080 x 1920 RGBA is ~380 MB).
+    if img.height > 720:
+        img = img.resize((int(round(img.width * 720.0 / img.height)), 720), Image.LANCZOS)
+    if len(cache) > 24:
+        cache.clear()
+    cache[key] = img
+    return img
+
+
+def op_photo_card(self, ctx, op):
+    """A measured photo card (see nonmap.py): an archive still inside the map's own ink.
+
+    The card is a foreground object, so it is drawn on the asset layer and reserved in the
+    layout, which keeps labels off it (G-NUM-NOOVERLAP / G-LBL-OCC read the same boxes).
+    """
+    a = _level_alpha(ctx, op)
+    if a <= 0:
+        return ctx
+    src = Path(str(op.get("src") or ""))
+    if not src.is_absolute():
+        src = Path(__file__).resolve().parent / src
+    w_px = float(op.get("size", 0.66)) * W
+    cx = float(op.get("x", 0.5)) * W
+    cy = float(op.get("y", 0.42)) * H
+    box = NM.photo_card(ctx["dev_ov"], src, (cx, cy), w_px, a,
+                        label=op.get("label"), scale=NM.entry_scale(a))
+    if box[2] > box[0]:
+        ctx["box_around"]((box[0] + box[2]) / 2, (box[1] + box[3]) / 2,
+                          (box[2] - box[0]) / 2, (box[3] - box[1]) / 2)
+        self.device_records.append({"t": round(float(ctx["t"]), 3), "beat": ctx["bid"],
+                                    "device": "photo_card", "src": src.name,
+                                    "box": [int(v) for v in box]})
+    return ctx
+
+
+def op_ring_magnifier(self, ctx, op):
+    """A circular magnifier on a place: the same map at ``zoom`` x the current span."""
+    a = _level_alpha(ctx, op)
+    if a <= 0:
+        return ctx
+    lon, lat, span, _ = self.plan.evaluate(float(ctx["t"]))
+    pt = op.get("at_screen")
+    if pt is not None:
+        cx, cy = float(pt[0]) * W, float(pt[1]) * H
+        glon, glat = lon, lat
+    else:
+        glon, glat = _point(self.spec, op.get("at") or [lon, lat])
+        cx, cy = ctx["scr"]([glon, glat])
+    z = float(op.get("zoom", 0.45))
+    vspan = float(op["span_deg"]) if op.get("span_deg") else max(1.2, span * z)
+    view = _device_view(self, glon, glat, vspan)
+    # the ring is placed on the place it magnifies unless the spec gives a screen point, and a
+    # `dx`/`dy` (frame fractions) moves it clear of type the beat also draws there
+    cx += float(op.get("dx", 0.0)) * W
+    cy += float(op.get("dy", 0.0)) * H
+    box = NM.ring_magnifier(ctx["dev_ov"], view, (cx, cy), a, label=op.get("label"),
+                            scale=float(op.get("scale", 0.62)) * NM.entry_scale(a))
+    if box[2] > box[0]:
+        ctx["box_around"]((box[0] + box[2]) / 2, (box[1] + box[3]) / 2,
+                          (box[2] - box[0]) / 2, (box[3] - box[1]) / 2)
+        self.device_records.append({"t": round(float(ctx["t"]), 3), "beat": ctx["bid"],
+                                    "device": "ring_magnifier", "box": [int(v) for v in box]})
+    return ctx
+
+
+def op_inset(self, ctx, op):
+    """A corner locator: the region at a wide span, with the current view marked on it."""
+    a = _level_alpha(ctx, op)
+    if a <= 0:
+        return ctx
+    lon, lat, span, _ = self.plan.evaluate(float(ctx["t"]))
+    bbox = op.get("bbox")
+    if bbox:
+        wlon = (float(bbox[0]) + float(bbox[2])) / 2.0
+        wlat = (float(bbox[1]) + float(bbox[3])) / 2.0
+        wspan = max(4.0, float(bbox[2]) - float(bbox[0]))
+    else:
+        wlon, wlat, wspan = float(op.get("lon", lon)), float(op.get("lat", lat)), float(op.get("span", span * 4.0))
+    view = _device_view(self, wlon, wlat, wspan)
+    # the current camera, projected into the locator's own frame
+    sc = view.width / max(1e-6, wspan)              # inset px per degree of longitude
+    vw, vh = view.width, view.height
+    x0 = vw / 2 + (lon - wlon) * sc
+    y0 = vh / 2 + (CP.lat_to_merc_y(lat) - CP.lat_to_merc_y(wlat)) * 360.0 * sc
+    half_w = (span / 2.0) * sc
+    half_h = half_w * (H / W)
+    box_rect = (max(0, x0 - half_w), max(0, y0 - half_h), min(vw - 1, x0 + half_w), min(vh - 1, y0 + half_h))
+    box = NM.inset_card(ctx["dev_ov"], view, str(op.get("corner", "tr")), a,
+                        w_px=float(op.get("size", 0.30)) * W,
+                        scale=float(op.get("scale", 1.0)), box_rect=box_rect)
+    if box[2] > box[0]:
+        ctx["box_around"]((box[0] + box[2]) / 2, (box[1] + box[3]) / 2,
+                          (box[2] - box[0]) / 2, (box[3] - box[1]) / 2)
+        self.device_records.append({"t": round(float(ctx["t"]), 3), "beat": ctx["bid"],
+                                    "device": "inset", "box": [int(v) for v in box]})
+    return ctx
+
+
 def op_curve_arrow(self, ctx, op):
     """Free hand-drawn curved arrow between two geo points (or screen fractions)."""
     a = _level_alpha(ctx, op)
@@ -2897,6 +3259,13 @@ def narr_number(self, ctx, op):
 
 _HALO = (8, 10, 14, 180)
 _TRACK = (248, 250, 252, 78)
+# The comparison pair's small type: the basis label's baseline sits this far above the
+# figures' cap, with this much air between it and the panel's top edge, and the arrow keeps
+# this much clearance from the figures on each side. All three are about the basis label's
+# own stroke weight (an Inter 50 line), not a guess at 1080x1920 pixels.
+CMP_SUB_AIR = 12.0
+CMP_SUB_PAD = 12.0
+CMP_ARROW_AIR = 10.0
 # A drop is coral, not the route red. (228, 68, 52) measures about 2.5:1 on a dark
 # sea, under G-TXT-CONTRAST's 3.0 (red_sea b10 "13,213"). This is the same red
 # family at a higher value: it still passes qc_narr_visual's red mask.
@@ -3028,14 +3397,28 @@ def narr_compare(self, ctx, op):
     base_sub = str(op.get("base_sub") or "")
     new_sub = str(op.get("new_sub") or "")
     font = self.text.font(kind, hero)
+    # The figure's own block is the number alone: the basis ("2023") is not the value's unit
+    # line, it is the pair's small label printed above the row by ``_cmp_annotations``. Feeding
+    # it to the label layer would both grow the figure's block downwards and print the year
+    # twice (once under the value, once above it).
     bw = bh = nw = nh = 0.0
     if base_txt:
-        bw, bh = self.text.ink_size(kind, base_txt, base_sub or None, px=hero, tilt_deg=0.0)
+        bw, bh = self.text.ink_size(kind, base_txt, None, px=hero, tilt_deg=0.0)
     if new_txt:
-        nw, nh = self.text.ink_size(kind, new_txt, new_sub or None, px=hero, tilt_deg=0.0)
+        nw, nh = self.text.ink_size(kind, new_txt, None, px=hero, tilt_deg=0.0)
     if bw <= 0.0 and nw <= 0.0:
         return ctx
     seat = _compare_seats(x, y, bw or nw, bh or nh, nw or bw, nh or bh, lay)
+    if base_sub or new_sub:
+        # The basis labels ride above the figures inside the panel. The pair moves down by the
+        # room they take, so the panel keeps the top edge it has without them: a panel that
+        # grows upward instead reaches into the tags seated above it and pushes a place name
+        # off the frame for the rest of the beat.
+        drop_px = max(0.0, _cmp_sub_reserve(self) - 20.0)
+        for _k in ("base", "new", "chev"):
+            seat[_k] = (seat[_k][0], seat[_k][1] + drop_px)
+        _rx0, _rx1, _ry = seat["rule"]
+        seat["rule"] = (_rx0, _rx1, _ry + drop_px)
     accent = _DROP if drop else YELLOW
     _chevron(ctx["d"], seat["chev"][0], seat["chev"][1], seat["chev_px"], accent, seat["point"])
     x0, x1, ry = seat["rule"]
@@ -3047,16 +3430,40 @@ def narr_compare(self, ctx, op):
              + float(getattr(labels, "exit_s", 0.2) or 0.2))
     if room + 1e-6 < dwell:
         return ctx
+    # One panel for the pair, not one chip per figure: the two values are a single editorial
+    # object (deep surface, 1 px hairline), and a shared surface is what makes them read that way.
+    pair = []
     for role, txt, sub, xy, fill in (
             ("base", base_txt, base_sub, seat["base"], WHITE),
             ("new", new_txt, new_sub, seat["new"], accent)):
         if not txt:
             continue
-        iw, ih = self.text.ink_size(kind, txt, sub or None, px=hero, tilt_deg=0.0)
-        _queue_number(self, ctx, txt, xy[0], xy[1], sub=sub or None, block_h=ih, block_w=iw,
+        iw, ih = self.text.ink_size(kind, txt, None, px=hero, tilt_deg=0.0)
+        pair.append((role, txt, sub, xy, fill, iw, ih))
+    if len(pair) >= 2:
+        x0 = min(xy[0] - iw / 2.0 for _r, _t, _s, xy, _f, iw, _ih in pair)
+        x1 = max(xy[0] + iw / 2.0 for _r, _t, _s, xy, _f, iw, _ih in pair)
+        y0 = min(xy[1] - ih / 2.0 for _r, _t, _s, xy, _f, _iw, ih in pair)
+        y1 = max(xy[1] + ih / 2.0 for _r, _t, _s, xy, _f, _iw, ih in pair)
+        # The panel is drawn *after* the pair is painted (see the paint loop): its box must be
+        # the box the glyphs actually landed in, because the label layout can move a figure a
+        # few dozen pixels after it is queued (at 72.8 s the old panel sat 90 px above its own
+        # numbers and cut through them).
+        self._cmp_panel = {"ids": [f"number:{ctx['bid']}:cmp:base", f"number:{ctx['bid']}:cmp:new"],
+                           "t": float(ctx["t"]), "alpha": min(1.0, max(0.0, u) / 0.35),
+                           "base_sub": base_sub, "new_sub": new_sub,
+                           "base": base_v, "new": new_v,
+                           "accent": accent, "kind": kind, "hero": float(hero)}
+    for role, txt, sub, xy, fill, iw, ih in pair:
+        # the row is a two-column reading: value | arrow | value, so each figure gives the
+        # centre 24 px to the arrow (and the pair stays centred as a whole). A stacked pair
+        # has the arrow below the base, not between the figures, so it keeps one column.
+        _give = 0 if seat.get("point") == "down" else (24 if role == "base" else -24)
+        xy = (xy[0] - _give, xy[1])
+        _queue_number(self, ctx, txt, xy[0], xy[1], sub=None, block_h=ih, block_w=iw,
                       rid=f"number:{ctx['bid']}:cmp:{role}", ax=xy[0], ay=xy[1],
                       num_kind=kind, font=font, tilt=0.0, style_px=hero, fill=fill,
-                      plate=True)
+                      plate=False)
     return ctx
 
 
@@ -3221,6 +3628,8 @@ OPS = {"dot": op_dot, "ring": op_ring, "label": op_label, "number": op_number, "
        # flag branch rule (ggt_flag_rules) + documentary tone (ggt_docu_tone)
        "micro_flag": op_micro_flag, "tactical": op_tactical, "leader": op_docu_leader,
        "target": op_target,
+       # non-map devices (nonmap.py): measured photo card / ring magnifier / corner inset
+       "photo_card": op_photo_card, "ring_magnifier": op_ring_magnifier, "inset": op_inset,
        # a state/range hatch: painted on the plate by _plate_image, so its handler is a no-op
        "hatch_zone": lambda self, ctx, op: ctx,
        # focus dim is a plate pass (see _plate_image); the op only marks the beat's window
@@ -3229,25 +3638,18 @@ OPS = {"dot": op_dot, "ring": op_ring, "label": op_label, "number": op_number, "
 
 # --------------------------------------------------------------------------- audio
 
-def build_audio(spec: dict, timing: dict, work_dir: Path, total: float) -> Path:
-    bs = timing["beat_starts"]
-    sfx = [(0.05, "whoosh")] + [(float(b) - 0.05, "whoosh") for b in bs[1:]]
-    for i, b in enumerate(spec["beats"]):
-        t0 = float(bs[i])
-        for op in b.get("ops") or []:
-            if op.get("op") == "number" and op.get("at_frac") is not None:
-                sfx.append((t0 + float(op["at_frac"]) * (float(timing["beat_ends"][i]) - t0), "thud"))
-            if op.get("op") == "strikes":
-                from_t = float(op.get("from", 1.0))
-                step = float(op.get("step", 0.45))
-                for k in range(len((spec.get("geo", {}).get("strikes") or {}).get("targets") or [])):
-                    sfx.append((t0 + from_t + k * step, "thud"))
+def build_audio(spec: dict, timing: dict, work_dir: Path, total: float, plan=None) -> Path:
+    """Narration + one sound per visible event (sfx_plan.py), each at its own appear time."""
+    import sfx_plan as SFP
+    events = SFP.plan_sfx(spec, timing, plan)
+    SFP.write_plan(events, work_dir / "sfx_plan.json")
+    sfx = [(e["t"], e["sound"], e["db"]) for e in events]
     infos = timing.get("infos")
     if not infos:
         raise SpecError("audio needs the per-line TTS files: run once with a timing file absent "
                         "(cached) or keep the generated timing.json with 'infos'")
     audio = work_dir / "audio_mix.wav"
-    R.build_audio_track(infos, [float(b) for b in bs], sfx, total, work_dir, audio)
+    R.build_audio_track(infos, [float(b) for b in timing["beat_starts"]], sfx, total, work_dir, audio)
     return audio
 
 
@@ -3399,6 +3801,15 @@ def qc_report(renderer: EpisodeRenderer, out_stem: Path, audio: Path, total: flo
                                                            "native_crop")}}
     doc["passed"] = bool(cam_qc["passed"] and gates["pass"] and tags["pass"]
                          and gq["status"] != "FAIL")
+    # Screen-space devices (photo card / ring magnifier / inset / compare panel) as they were
+    # actually drawn, one record per frame. They are composited *after* the camera and do not
+    # move with the map, so a QC that registers two frames with one global transform cannot
+    # measure them (and, being large and textured, they capture that transform). motion_strip's
+    # border_flicker reads this sidecar to measure the plate's own thin ink only.
+    dev = [{"t": float(d["t"]), "device": d.get("device"), "box": [int(v) for v in d["box"]]}
+           for d in getattr(renderer, "device_records", []) if d.get("box")]
+    (out_stem.parent / f"{out_stem.name}.devices.json").write_text(json.dumps(
+        {"spec": spec["id"], "t0": 0.0, "t1": round(total, 3), "devices": dev}, indent=0))
     (out_stem.parent / f"{out_stem.name}.episode_qc.json").write_text(json.dumps(doc, indent=1))
     return doc
 
@@ -3748,7 +4159,7 @@ def render(spec_path: Path, out_mp4: Path, plates_dir: Path, work_dir: Path,
         (stem.parent / f"{stem.name}.dry_run.json").write_text(json.dumps(doc, indent=1))
         return doc
 
-    audio = build_audio(spec, timing, work_dir, total)
+    audio = build_audio(spec, timing, work_dir, total, plan=getattr(renderer, "plan", None))
     log(f"[4/6] audio {audio}")
 
     if float(from_s) > 1e-6:

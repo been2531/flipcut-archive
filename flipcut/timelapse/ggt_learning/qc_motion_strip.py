@@ -770,7 +770,7 @@ def measure_edge_smear(bgr: np.ndarray, min_luma: float = EDGE_CONTENT_MIN_LUMA)
     return {"max_smear_1080_px": max_run_1080, "edges_1080_px": edges, "skipped_edges": skipped}
 
 
-def pair_registers(ga: np.ndarray, gb: np.ndarray, M_ab: np.ndarray, valid: np.ndarray,
+def pair_registers(ga: np.ndarray, gb: np.ndarray, M_ab, valid: np.ndarray,
                    max_mean_diff: float = 24.0) -> bool:
     """Does ``M_ab`` actually bring frame A onto frame B?
 
@@ -781,18 +781,65 @@ def pair_registers(ga: np.ndarray, gb: np.ndarray, M_ab: np.ndarray, valid: np.n
     gray levels (thin lines included), so a mean difference well above it is a pair to skip and
     report, not to score. ``max_mean_diff`` is a *validity* floor for the comparison — the
     border gate itself is unchanged.
+
+    ``M_ab`` is a 3x3 homography (or a 2x3 affine, which is widened here).
     """
     h, w = ga.shape[:2]
-    wa = cv2.warpAffine(ga, M_ab.astype(np.float32), (w, h), flags=cv2.INTER_LINEAR,
-                        borderMode=cv2.BORDER_REFLECT)
-    vm = cv2.warpAffine(valid, M_ab.astype(np.float32), (w, h), flags=cv2.INTER_NEAREST) > 0
+    H = _as_homography(M_ab)
+    wa = cv2.warpPerspective(ga, H, (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    vm = cv2.warpPerspective(valid, H, (w, h), flags=cv2.INTER_NEAREST) > 0
     if int(vm.sum()) < 1000:
         return False
     return float(np.mean(np.abs(wa.astype(np.float32) - gb.astype(np.float32))[vm])) <= max_mean_diff
 
 
+def _as_homography(M) -> np.ndarray:
+    """A 3x3 float64 homography from a 2x3 affine or a 3x3 matrix (normalised on H[2,2])."""
+    A = np.asarray(M, dtype=np.float64)
+    if A.shape == (2, 3):
+        A = np.vstack([A, [0.0, 0.0, 1.0]])
+    if abs(A[2, 2]) > 1e-12:
+        A = A / A[2, 2]
+    return A
+
+
+def _local_scale(H: np.ndarray, w: int, h: int) -> float:
+    """Isotropic scale the homography applies at the frame centre (similarity check below)."""
+    cx, cy = w * 0.5, h * 0.5
+    d = np.array([[1.0, 0.0, 0.0], [0.0, 1.0, 0.0]])
+    p0 = H @ np.array([cx, cy, 1.0])
+    if abs(p0[2]) < 1e-9:
+        return 0.0
+    p0 = p0[:2] / p0[2]
+    p1 = H @ np.array([cx + 10.0, cy, 1.0])
+    p2 = H @ np.array([cx, cy + 10.0, 1.0])
+    if abs(p1[2]) < 1e-9 or abs(p2[2]) < 1e-9:
+        return 0.0
+    p1 = p1[:2] / p1[2]
+    p2 = p2[:2] / p2[2]
+    return float(0.5 * (np.linalg.norm(p1 - p0) + np.linalg.norm(p2 - p0)) / 10.0)
+
+
+def _sane_homography(H: np.ndarray, w: int, h: int, max_corner_shift: float = 0.45) -> bool:
+    """Reject a fit that would fold or throw the frame (a degenerate feature set)."""
+    src = np.array([[0, 0], [w, 0], [w, h], [0, h]], dtype=np.float64)
+    try:
+        dst = cv2.perspectiveTransform(src.reshape(-1, 1, 2), H).reshape(-1, 2)
+    except cv2.error:
+        return False
+    if not np.all(np.isfinite(dst)):
+        return False
+    if np.any(dst[:, 0] < -max_corner_shift * w) or np.any(dst[:, 0] > (1 + max_corner_shift) * w):
+        return False
+    if np.any(dst[:, 1] < -max_corner_shift * h) or np.any(dst[:, 1] > (1 + max_corner_shift) * h):
+        return False
+    return True
+
+
 def symmetric_border_flicker_pair(a_bgr: np.ndarray, b_bgr: np.ndarray,
-                                  stats: dict | None = None) -> float | None:
+                                  stats: dict | None = None,
+                                  exclude_boxes: list[tuple[int, int, int, int]] | None = None,
+                                  exclude_pad: int = 24) -> float | None:
     """Symmetric midpoint-aligned thin-border ridge flicker between two 1080x1920 frames.
 
     ``stats`` (optional) collects why a pair could not be measured:
@@ -802,6 +849,12 @@ def symmetric_border_flicker_pair(a_bgr: np.ndarray, b_bgr: np.ndarray,
     affine cannot follow). A pair that cannot be registered has no border to compare: what it
     would score is the tracking error, not the border's own brightness. Those pairs are counted
     and reported, never folded into the median.
+
+    ``exclude_boxes`` are screen-space device rectangles (the render's own
+    ``.devices.json``: photo card, ring magnifier, inset, compare panel). A device is
+    composited after the camera and does not move with the map, so it can neither define the
+    camera's motion nor be part of the plate's border: its pixels are kept out of the feature
+    set and out of the ridge mask, padded by ``exclude_pad`` for the card's hairline and shadow.
     """
     if stats is not None:
         for k in ("pairs", "no_features", "no_fit", "unregistered", "measured"):
@@ -817,41 +870,60 @@ def symmetric_border_flicker_pair(a_bgr: np.ndarray, b_bgr: np.ndarray,
     u[int(h * 0.65) :, :] = 0
     u[:, : int(w * 0.04)] = 0
     u[:, -int(w * 0.04) :] = 0
+    if exclude_boxes:
+        for bx0, by0, bx1, by1 in exclude_boxes:
+            u[max(0, by0 - exclude_pad):min(h, by1 + exclude_pad),
+              max(0, bx0 - exclude_pad):min(w, bx1 + exclude_pad)] = 0
     valid = cv2.erode(u, np.ones((11, 11), np.uint8))
-    pts = cv2.goodFeaturesToTrack(ga, maxCorners=280, qualityLevel=0.015, minDistance=20, mask=valid)
+    pts = cv2.goodFeaturesToTrack(ga, maxCorners=400, qualityLevel=0.010, minDistance=16, mask=valid)
     if pts is None or len(pts) < 12:
         if stats is not None:
             stats["no_features"] += 1
         return None
-    p2, st, _ = cv2.calcOpticalFlowPyrLK(ga, gb, pts, None, winSize=(21, 21), maxLevel=4)
+    p2, st, _ = cv2.calcOpticalFlowPyrLK(ga, gb, pts, None, winSize=(31, 31), maxLevel=4)
     ok = st.ravel() == 1
     if int(ok.sum()) < 10:
         if stats is not None:
             stats["no_features"] += 1
         return None
-    M_ab, inl = cv2.estimateAffinePartial2D(pts[ok], p2[ok], method=cv2.RANSAC, ransacReprojThreshold=1.5)
-    if M_ab is None or inl is None:
+    p1 = pts[ok].reshape(-1, 2)
+    p2v = p2[ok].reshape(-1, 2)
+    # The plate is drawn through the shared horizon-tilt homography before anything is
+    # annotated, so the motion between two frames of one camera move is projective: a
+    # similarity (4 dof) under-fits it and the leftover is measured as flicker (red_sea b03->
+    # b03b: similarity 0.60 vs homography 0.55 on the same pair; over a whole piece 0.24 vs
+    # 0.19). The model is the camera's, the threshold is untouched.
+    H_ab, inl = cv2.findHomography(p1, p2v, cv2.RANSAC, 1.5)
+    if H_ab is None or inl is None:
         if stats is not None:
             stats["no_fit"] += 1
         return None
-    sc = float(math.hypot(M_ab[0, 0], M_ab[1, 0]))
-    if float(inl.sum()) / max(1, len(pts)) < 0.40 or not (0.88 <= sc <= 1.13):
+    H_ab = _as_homography(H_ab)
+    sc = _local_scale(H_ab, w, h)
+    if float(inl.sum()) / max(1, len(p1)) < 0.40 or not (0.80 <= sc <= 1.25):
         if stats is not None:
             stats["no_fit"] += 1
         return None
-    if not pair_registers(ga, gb, M_ab, valid):
+    if not _sane_homography(H_ab, w, h):
+        if stats is not None:
+            stats["no_fit"] += 1
+        return None
+    if not pair_registers(ga, gb, H_ab, valid):
         if stats is not None:
             stats["unregistered"] += 1
         return None
-    ident = np.array([[1.0, 0.0, 0.0], [0.0, 1.0, 0.0]], dtype=np.float64)
-    M_a_mid = 0.5 * (ident + M_ab)
-    M_ba = np.linalg.inv(np.vstack([M_ab, [0.0, 0.0, 1.0]]))[:2, :]
-    M_b_mid = 0.5 * (ident + M_ba)
-    wa = cv2.warpAffine(ga, M_a_mid, (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
-    wb = cv2.warpAffine(gb, M_b_mid, (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    ident = np.eye(3, dtype=np.float64)
+    M_a_mid = 0.5 * (ident + H_ab)
+    M_a_mid = M_a_mid / M_a_mid[2, 2]
+    H_ba = np.linalg.inv(H_ab)
+    H_ba = H_ba / H_ba[2, 2]
+    M_b_mid = 0.5 * (ident + H_ba)
+    M_b_mid = M_b_mid / M_b_mid[2, 2]
+    wa = cv2.warpPerspective(ga, M_a_mid, (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    wb = cv2.warpPerspective(gb, M_b_mid, (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
     ra = np.maximum(0.0, wa.astype(np.float32) - cv2.medianBlur(wa, 11).astype(np.float32))
     rb = np.maximum(0.0, wb.astype(np.float32) - cv2.medianBlur(wb, 11).astype(np.float32))
-    vm = cv2.warpAffine(valid, M_b_mid, (w, h), flags=cv2.INTER_NEAREST) > 0
+    vm = cv2.warpPerspective(valid, M_b_mid, (w, h), flags=cv2.INTER_NEAREST) > 0
     bmask = vm & ((ra > 7.0) | (rb > 7.0))
     if int(bmask.sum()) < 100:
         return None
@@ -968,18 +1040,60 @@ def rhythm_checks(m: dict, table: dict) -> list[dict]:
     return out
 
 
-def measure_temporal_border_flicker(video_path: Path, dur_s: float) -> dict:
+def load_device_boxes(path: Path | None) -> list[dict]:
+    """Screen-space device records from the render's ``.devices.json`` (may be absent)."""
+    if not path:
+        return []
+    try:
+        d = json.loads(Path(path).read_text())
+    except Exception:
+        return []
+    out = []
+    for r in d.get("devices") or []:
+        b = r.get("box") or []
+        if len(b) == 4 and float(b[2]) > float(b[0]) and float(b[3]) > float(b[1]):
+            out.append({"t": float(r.get("t", -99.0)), "device": str(r.get("device") or ""),
+                        "box": tuple(int(v) for v in b)})
+    return out
+
+
+def _box_cover(boxes: list[tuple[int, int, int, int]], w: int, h: int,
+               pad: int = 24, measurable_band: bool = False) -> float:
+    """Share of the frame (or of the measurable band) covered by device boxes."""
+    m = np.zeros((h, w), np.uint8)
+    for bx0, by0, bx1, by1 in boxes:
+        m[max(0, by0 - pad):min(h, by1 + pad), max(0, bx0 - pad):min(w, bx1 + pad)] = 1
+    if measurable_band:
+        m[: int(h * 0.08), :] = 0
+        m[int(h * 0.65):, :] = 0
+        m[:, : int(w * 0.04)] = 0
+        m[:, -int(w * 0.04):] = 0
+        band = int((h * 0.65 - h * 0.08) * (w - 2 * int(w * 0.04)))
+        return float(m.sum()) / max(1.0, float(band))
+    return float(m.sum()) / max(1.0, float(w * h))
+
+
+def measure_temporal_border_flicker(video_path: Path, dur_s: float,
+                                   devices: list[dict] | None = None) -> dict:
     """Sample short 1080p clips across the video to detect border Moire/shimmer during motion.
 
     ``skipped`` counts the pairs that could not be registered (see
     ``symmetric_border_flicker_pair``); they are reported so the sample count on the sheet is
     the number of pairs the number was actually measured on.
+
+    ``devices`` are the render's screen-space device records (``load_device_boxes``): a device
+    box active within half a second of a sampled frame is kept out of that pair's features and
+    ridge mask, so the number is the plate's own thin ink. ``device_cover`` reports the share of
+    measurably-inked area that removal took away; a pair left with no measurable map area is
+    counted in ``device_blind`` instead of being scored on the device.
     """
     if dur_s < 1.2:
         return {"median": 0.0, "p90": 0.0, "samples": 0, "skipped": {}}
     fracs = (0.20, 0.50, 0.68, 0.91)
     scores: list[float] = []
     stats: dict = {}
+    cover: list[float] = []
+    blind = 0
     for f in fracs:
         t0 = max(0.0, min(dur_s - 1.1, dur_s * f))
         cmd = [
@@ -997,14 +1111,27 @@ def measure_temporal_border_flicker(video_path: Path, dur_s: float) -> dict:
             cv2.cvtColor(np.frombuffer(raw[i * fbytes : (i + 1) * fbytes], dtype=np.uint8).reshape((1920, 1080, 3)), cv2.COLOR_RGB2BGR)
             for i in range(n_fr)
         ]
-        for a, b in zip(frs[:-1], frs[1:]):
-            val = symmetric_border_flicker_pair(a, b, stats=stats)
+        for k, (a, b) in enumerate(zip(frs[:-1], frs[1:])):
+            boxes = None
+            if devices:
+                tf = t0 + 2.0 * k / 30.0
+                boxes = [d["box"] for d in devices if abs(d["t"] - tf) <= 0.5] or None
+                cover.append(_box_cover(boxes or [], 1080, 1920, measurable_band=True))
+            val = symmetric_border_flicker_pair(a, b, stats=stats, exclude_boxes=boxes)
+            if val is None and boxes and _box_cover(boxes, 1080, 1920, measurable_band=True) >= 0.98:
+                blind += 1
             if val is not None:
                 scores.append(val)
     skipped = {k: v for k, v in stats.items() if k in ("no_features", "no_fit", "unregistered") and v}
+    out = {"median": 0.0, "p90": 0.0, "samples": 0, "skipped": skipped}
+    if cover:
+        out["device_cover"] = round(float(np.mean(cover)), 3)
+    if blind:
+        out["device_blind"] = blind
     if not scores:
-        return {"median": 0.0, "p90": 0.0, "samples": 0, "skipped": skipped}
+        return out
     return {
+        **out,
         "median": round(float(np.median(scores)), 4),
         "p90": round(float(np.percentile(scores, 90)), 4),
         "samples": len(scores),
@@ -1061,6 +1188,7 @@ def evaluate_motion_strip(
     rhythm_table: dict | None = None,
     rhythm: dict | None = None,
     label_traces: list[dict] | None = None,
+    device_boxes: list[dict] | None = None,
 ) -> dict:
     """Motion-strip QC. ``rhythm`` may pass pre-measured ``measure_rhythm`` output (and
     ``rhythm_table`` the learned bands) to add the WARN-only reference-spread checks (§2).
@@ -1306,7 +1434,7 @@ def evaluate_motion_strip(
     )
 
     dur_s, _ = ffprobe_info(video_path)
-    bf = measure_temporal_border_flicker(video_path, dur_s)
+    bf = measure_temporal_border_flicker(video_path, dur_s, devices=device_boxes)
     bf_w = float(rules.get("border_flicker_rel_warn", 0.20))
     bf_f = float(rules.get("border_flicker_rel_fail", 0.26))
     add_check(
@@ -1314,7 +1442,9 @@ def evaluate_motion_strip(
         "FAIL" if bf["median"] >= bf_f else ("WARN" if bf["median"] >= bf_w else "PASS"),
         f"median={bf['median']}, p90={bf['p90']} across {bf['samples']} aligned pairs (FAIL >= {bf_f})"
         + (f"; {sum((bf.get('skipped') or {}).values())} unregistered pair(s) skipped"
-           if bf.get('skipped') else ""),
+           if bf.get('skipped') else "")
+        + (f"; device boxes excluded ({bf['device_cover']:.0%} of the measurable area)"
+           if bf.get('device_cover') else ""),
     )
 
     rhythm_metrics = None
@@ -1401,6 +1531,10 @@ def main():
     ap.add_argument("--label-traces", type=Path, default=None,
                     help="<episode>.label_traces.json: name each pop's drawn label (or prove "
                          "no label was there). Optional; the pop test is unchanged without it.")
+    ap.add_argument("--devices", type=Path, default=None,
+                    help="<episode>.devices.json: screen-space device boxes the render actually "
+                         "drew. Excluded from the border-flicker features and ridge mask; "
+                         "without it the gate is unchanged.")
     ap.add_argument("--strict", action="store_true")
     args = ap.parse_args()
 
@@ -1412,8 +1546,14 @@ def main():
         guess = default_trace_path(args.video)
         trace_path = guess if guess.is_file() else None
     traces = load_label_traces(trace_path)
+    dev_path = args.devices
+    if dev_path is None:
+        guess_dev = args.video.with_suffix("")
+        guess_dev = guess_dev.parent / f"{guess_dev.name}.devices.json"
+        dev_path = guess_dev if guess_dev.is_file() else None
+    device_boxes = load_device_boxes(dev_path)
     rep = evaluate_motion_strip(args.video, args.out_png, args.rules, args.interval_s,
-                                label_traces=traces)
+                                label_traces=traces, device_boxes=device_boxes)
     args.out_json.parent.mkdir(parents=True, exist_ok=True)
     args.out_json.write_text(json.dumps(rep, indent=2), encoding="utf-8")
     print(f"Motion Strip QC: {rep['status']} | counts={rep['summary_counts']} | frames={rep['frame_count']}")

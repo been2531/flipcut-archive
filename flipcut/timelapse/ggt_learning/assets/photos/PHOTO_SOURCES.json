@@ -1,0 +1,50 @@
+{
+ "schema": "flipcut.photo_sources/1.0",
+ "photos": [
+  {
+   "title": "File:Bab-el-Mandeb Seen From Midchannel (cropped).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Bab-el-Mandeb_Seen_From_Midchannel_(cropped).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Bab-el-Mandeb_Seen_From_Midchannel_%28cropped%29.jpg/1920px-Bab-el-Mandeb_Seen_From_Midchannel_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "width": 2783,
+   "height": 1818,
+   "license": "CC0",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "artist": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:Richard_Weil&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:Richard Weil (page does not exist)\">Richard Weil</a>",
+   "credit": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+   "usage_terms": "Creative Commons Zero, Public Domain Dedication",
+   "file": "red_sea_Bab-el-Mandeb_Seen_From_Midchannel__cropped_.jpg",
+   "episode": "red_sea",
+   "bytes": 226944
+  },
+  {
+   "title": "File:Ever Given in Suez Canal viewed from ISS.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Ever_Given_in_Suez_Canal_viewed_from_ISS.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Ever_Given_in_Suez_Canal_viewed_from_ISS.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "width": 1674,
+   "height": 1159,
+   "license": "Public domain",
+   "license_url": null,
+   "artist": "NASA JSC ISS image library",
+   "credit": "<a rel=\"nofollow\" class=\"external free\" href=\"https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=ISS064&amp;roll=E&amp;frame=48480\">https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=ISS064&amp;roll=E&amp;frame=48480</a>",
+   "usage_terms": "Public domain",
+   "file": "red_sea_Ever_Given_in_Suez_Canal_viewed_from_ISS.jpg",
+   "episode": "red_sea",
+   "bytes": 580178
+  },
+  {
+   "title": "File:RMS Franconia, entering Panama Canal locks.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:RMS_Franconia,_entering_Panama_Canal_locks.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/c/cd/RMS_Franconia%2C_entering_Panama_Canal_locks.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "width": 1560,
+   "height": 960,
+   "license": "Public domain",
+   "license_url": null,
+   "artist": "Unknown author<span style=\"display: none;\">Unknown author</span>",
+   "credit": "State Library of New South Wales, <a rel=\"nofollow\" class=\"external text\" href=\"http://archival.sl.nsw.gov.au/Details/archive/110328686\">PXE 722/1492-1497</a>",
+   "usage_terms": "Public domain",
+   "file": "panama_RMS_Franconia__entering_Panama_Canal_locks.jpg",
+   "episode": "panama",
+   "bytes": 742738
+  }
+ ]
+}

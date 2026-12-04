@@ -230,7 +230,13 @@ def _fast_bridge_s(ratio: float, cap_s: float) -> float:
     for the detector floor with a margin, and never plan slower than the learned cap.
     """
     floor = 1.0 + _ZOOM_THROUGH_DETECT_PCT_S * _DETECT_MARGIN / (100.0 * _DETECT_FPS)
-    return max(0.10, min(float(cap_s), math.log(max(1.0001, ratio)) / (math.log(floor) * _DETECT_FPS)))
+    # The reference's transition is a *snap*: two to three frames, read as one gesture. A bridge
+    # long enough to be tracked frame by frame (the old 0.27 s solve) is a whip instead: the map
+    # smears for eight frames and every 1 px ridge in it changes brightness between frames, which
+    # is exactly what motion_strip's border_flicker then measures (0.28-0.36 vs 0.26 on a
+    # shipped episode).
+    # Three frames still clear the detector floor by a wide margin (1.5x in 0.1 s = 500 %/s).
+    return max(3.0 / 30.0, min(float(cap_s), math.log(max(1.0001, ratio)) / (math.log(floor) * _DETECT_FPS)))
 
 
 def _scaled(state: tuple[float, float, float], mult: float) -> tuple[float, float, float]:

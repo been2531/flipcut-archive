@@ -821,7 +821,11 @@ def range_rings(ov: Image.Image, glow: Image.Image, x: float, y: float, px_per_k
     a = clamp(alpha)
     if a <= 0 or px_per_km <= 0:
         return {"drawn": False}
-    rgba = tuple(cfg.get("rgba") or (240, 191, 100, 150))
+    # The grammar's gold, carried at its own width but a touch more saturated than the measured
+    # 150-alpha stroke: (240,191,100) blends to a hue that is no longer the format's gold on a
+    # blue sea (the coverage metric that reads gold ink could not see our own rings), and a phone
+    # reads the crisper gold better on a desert plate.
+    rgba = tuple(cfg.get("rgba") or (247, 190, 74, 205))
     width = float(cfg.get("width_px") or 1.2)
     dash = cfg.get("dash") or [6, 6]
     pulse = cfg.get("pulse") or {}

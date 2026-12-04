@@ -125,6 +125,22 @@ def _is_year(tok: str) -> bool:
     return bool(re.fullmatch(r"(1[89]\d\d|20\d\d|21\d\d)", tok))
 
 
+def _year_in_token(tok: str) -> str:
+    """The year a token carries when the token is *only* that year ("By 2024", "In 2023,").
+
+    The TTS aligner glues a preposition to the year it introduces, so the year never arrives
+    as its own token: "By 2024, Suez Canal traffic..." is one word. Read as a bare token it
+    was neither a year nor a quantity, and every figure in the sentence lost the basis the
+    narration had just given it (the pair printed 26,434 -> 13,213 with no 2023/2024 label).
+    """
+    bare = str(tok).replace(",", "").strip(".;:'\"")
+    m = re.search(r"(?<!\d)(1[89]\d\d|20\d\d|21\d\d)(?!\d)", bare)
+    if not m:
+        return ""
+    rest = (bare[:m.start()] + bare[m.end():])
+    return m.group(1) if not re.search(r"\d", rest) else ""
+
+
 def parse_numbers(words: list[dict]) -> list[Number]:
     """Numbers the narration *says*, with the time of the word that says them."""
     out: list[Number] = []
@@ -163,6 +179,7 @@ def parse_numbers(words: list[dict]) -> list[Number]:
             j = k - 1
             raw = " ".join(str(words[x].get("text", "")) for x in range(i, k))
         if val is None:
+            year_ctx = _year_in_token(low) or year_ctx
             i += 1
             continue
         # unit noun right after the number (skipping "of", a scale word already eaten)
@@ -200,6 +217,11 @@ def _fmt(v: float, unit: str, family: str) -> str:
         return f"{v:g}%"
     if v == int(v):
         return f"{int(v):,}{unit}" if unit not in ("%",) else f"{int(v)}{unit}"
+    if abs(v) < 10:
+        # A derived comparison figure (12,000 ships / "a third") must not print as 0.333333×:
+        # two decimals is what a viewer can read, and the trailing zeros go.
+        txt = f"{v:.2f}".rstrip("0").rstrip(".")
+        return f"{txt}{unit}"
     return f"{v:,.1f}{unit}"
 
 
@@ -321,8 +343,17 @@ def _find_compare(words: list[dict], numbers: list[Number],
         near = next((n for n in numbers if n.word_index > i), None) or \
             next((n for n in reversed(numbers) if n.word_index < i), None)
         if near is None:
+            # "a third" with no figure to divide: the pair is 1x -> the factor, and the factor
+            # prints as a fraction a viewer reads at a glance (1/3x), never as the raw 0.333333x
+            # it used to. Anything else takes two decimals, the same read _fmt gives a derived
+            # figure.
+            inv = round(1.0 / factor) if factor > 0 else 0
+            if factor < 1.0 and inv in (2, 3, 4) and abs(1.0 / inv - factor) < 1e-6:
+                fac_txt = f"1/{inv}"
+            else:
+                fac_txt = f"{factor:.2f}".rstrip("0").rstrip(".")
             out.append({"kind": "factor", "base": 1.0, "new": factor,
-                        "base_text": "1×", "new_text": f"{factor:g}×",
+                        "base_text": "1×", "new_text": f"{fac_txt}×",
                         "family": "count", "unit": "", "t0": float(words[i].get("t0", 0.0)),
                         "consumes": []})
             continue
@@ -512,7 +543,10 @@ def plan(spec: dict, scene: dict, timing: dict, tokens: dict | None = None) -> d
                     drawn_assets.add(a)
         staged_ship = any(op.get("op") in ("route", "ship") for op in ops)
         washed = {str(op.get("country") or "").lower() for op in ops if op.get("op") == "wash"}
-        subject = _beat_subject(scene_by_id.get(bid) or {})
+        # A beat may name the point its narration visuals sit on (``narr_anchor``): the
+        # narration's own subject can sit where the beat already draws a device (panama p04:
+        # the Gatun Lake magnifier chip) and the figure then lands on top of it.
+        subject = b.get("narr_anchor") or _beat_subject(scene_by_id.get(bid) or {})
         out_ops: list[dict] = []
         retime: list[dict] = []
         acts = {a["kind"]: a for a in seg.actions}
@@ -522,9 +556,18 @@ def plan(spec: dict, scene: dict, timing: dict, tokens: dict | None = None) -> d
         # 1) comparisons first: the pair carries both values, so those values are not
         #    also drawn as free-standing figures (the screen would show each number twice).
         for cmp_ in seg.compares:
+            if cmp_.get("figure_only"):
+                # (kept for plans written before the fraction text moved into _find_compare)
+                continue
             out_ops.append({"op": "compare", "t0": round(cmp_["t0"], 3),
                             "base": round(float(cmp_["base"]), 3), "new": round(float(cmp_["new"]), 3),
                             "base_text": cmp_["base_text"], "new_text": cmp_["new_text"],
+                            # The basis each figure was spoken under ("26,434 (2023) ->
+                            # 13,213 (2024)"). The renderer prints it as the pair's small
+                            # top label; when the sentence gives no year the key is empty
+                            # and the panel simply has no label - nothing is invented here.
+                            "base_sub": cmp_.get("base_sub") or "",
+                            "new_sub": cmp_.get("new_sub") or "",
                             "unit": cmp_.get("unit") or "", "family": cmp_["family"],
                             "ramp_s": round(max(0.4, 0.55 * max(0.1, t1 - cmp_["t0"])), 3),
                             "at": subject, "why": "comparison spoken; editorial pair (R-NARR-VIS-3)"})
