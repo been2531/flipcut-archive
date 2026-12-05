@@ -24,6 +24,8 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -60,26 +62,19 @@ def load(path):
 
 
 def elements(spec, keys=None, holds=None):
-    """Elements for the episode; sizes each logo from its own unit.
+    """Elements for the episode; every mark geo-locked to its own unit.
 
-    A deck logo is set from the unit it sits on, not from a global constant: Tokyo
-    is 1/5 the screen width of Aichi, and a fixed 205 px mark swallowed Kanagawa
-    whole on the Honda beat. Rule: 0.78 × the unit's on-screen width, clamped to
-    150–215 px (the reference deck sits at 15–20 % of the frame).
+    `modules.brandmap.seat_region` owns the geometry: the anchor is the pole of
+    inaccessibility of the unit's polygon and the size is solved in map degrees
+    against the unit's own clearances, with the spec's `logo_w` as the ceiling at
+    the beat scale. Nothing is laid out here — the old per-scale offset deck
+    (`deck_layouts`/`solve_layout`) is gone, because a screen-space offset is
+    exactly what let a mark drift off its prefecture when the camera moved.
     """
     if keys:
-        lo, hi = int(spec.get('logo_min', 165)), int(spec.get('logo_max', 215))
         for r in spec['regions']:
             lon, lat, hd, rot = pose_at(r['t_on'] + 0.45, keys, holds or set())
-            cam = Cam(lon, lat, hd, rot)
             r['beat_hd'] = float(hd)
-            ring = BM.widest_ring(r['rings']) if r.get('rings') else None
-            if ring is None:
-                g = BM.admin1(spec['country'], r['iso'])
-                ring = BM.widest_ring(g['rings'])
-            xs = [cam(lo, la)[0] for lo, la in ring]
-            uw = max(xs) - min(xs)
-            r['logo_w'] = int(min(hi, max(lo, 0.78 * uw)))
     return BM.from_spec(spec)
 
 
@@ -141,6 +136,11 @@ def targets(spec):
         out.append(dict(t=hold_to, lon=spec['hook']['lon'], lat=spec['hook']['lat'],
                         hd=spec['hook']['hd']))
     cam = dict(lon=spec['hook']['lon'], lat=spec['hook']['lat'], hd=spec['hook']['hd'])
+    # How long before a beat the camera is already parked on it. The house value
+    # is 0.55 s; a country whose belt doubles back (Japan: Tokyo -> Osaka is 4.2°
+    # back west) cannot spend that much of the beat on the arrival, or the beat's
+    # own mark pops while the camera is already leaving it.
+    lead = float(spec.get('arrive_lead', 0.55))
     for r in spec['regions']:
         cam = dict(r.get('cam') or cam)
         if r.get('cut'):
@@ -150,12 +150,16 @@ def targets(spec):
             out.append(dict(t=round(r['t_on'] + 1.0, 3), lon=cam['lon'], lat=cam['lat'],
                             hd=cam['hd']))
             continue
-        out.append(dict(t=round(r['t_on'] - 0.55, 3), lon=cam['lon'], lat=cam['lat'],
+        out.append(dict(t=round(r['t_on'] - lead, 3), lon=cam['lon'], lat=cam['lat'],
                         hd=cam['hd'], snap=bool(r.get('snap'))))
         # a same-pose target keeps the camera on the beat instead of drifting
-        # toward the next one the moment the fill lands
-        out.append(dict(t=round(r['t_on'] + 1.35, 3), lon=cam['lon'], lat=cam['lat'],
-                        hd=cam['hd']))
+        # toward the next one the moment the fill lands. It is not a fixed
+        # 1.35 s: on a country whose belt doubles back, a hold that long leaves
+        # the next hop only ~1 s and the planner takes it out of the PREVIOUS
+        # beat (the mark pops while the camera is already leaving). `hold_beat`
+        # trades a shorter hold for an unhurried hop.
+        out.append(dict(t=round(r['t_on'] + float(spec.get('hold_beat', 1.35)), 3),
+                        lon=cam['lon'], lat=cam['lat'], hd=cam['hd']))
     for s in outro_shots(spec):
         out.append(dict(t=s['arrive'], lon=s['lon'], lat=s['lat'], hd=s['hd']))
         out.append(dict(t=round(s['arrive'] + 0.9, 3), lon=s['lon'], lat=s['lat'],
@@ -231,22 +235,54 @@ def captions(spec):
                 return sprs
             size -= 2
 
-    for i, r in enumerate(spec['regions']):
-        t0 = r['t_on'] - 0.12
-        t1 = r['t_on'] + 1.58
-        out.append((t0, t1, cap(r['caption'])))
+    # One line per beat, in the house caption band (CAP_Y = 1400, over the sea,
+    # clear of the belt and of the logos). It opens 0.1 s BEFORE the voice line
+    # and holds until the next beat's arrival, so a silent scroll reads
+    # "Toyota — Aichi" at exactly the moment the mark pops and the voice names
+    # it, and the line never blinks between beats.
+    if spec.get('beat_captions', True):
+        for i, r in enumerate(spec['regions']):
+            t0 = r['t_on'] - 0.10
+            nxt = spec['regions'][i + 1]['t_on'] if i + 1 < len(spec['regions']) \
+                else outro_shots(spec)[0]['arrive']
+            out.append((t0, min(r['t_on'] + 1.58, nxt - 0.06), cap(r['caption'])))
+    # End card caption, then the CTA line as its own caption (same band, no
+    # extra banner): the closing question is what a silent viewer needs to take
+    # the comment prompt with them.
+    cta = spec.get('cta_caption')
+    cta_t = None
+    if cta:
+        for ln in (spec.get('narration') or {}).get('lines') or []:
+            if ln.get('role') == 'cta':
+                cta_t = float(ln['t'])
     for o in outro_shots(spec):
         if o.get('caption'):
             t0, t1 = o.get('caption_t') or [o['arrive'] + 0.3, spec['total']]
+            if cta_t is not None:
+                t1 = min(t1, cta_t - 0.10)
             out.append((t0, t1, cap(o['caption'])))
+    if cta and cta_t is not None:
+        out.append((cta_t - 0.10, float(spec['total']), cap(cta)))
     return out
 
 
 def title_sprites(spec):
+    """Hook title, auto-fitted to the 920 px safe width like the captions.
+
+    At the fixed 84 px the authored lines measured 942 px (Japan), 1 058 (US)
+    and 1 100 (Germany) — Germany was clipped by the frame edge and the other
+    two sat inside the 80 px margin. The size now walks down until the widest
+    line fits 920 px ("KEEP AMERICA ALIVE" lands at 74 px).
+    """
     h = spec['hook']
     kick = text_sprite(h.get('kicker', ''), 40, (234, 179, 8), stroke=4) if h.get('kicker') else None
-    lines = [text_sprite(t, 84, WHITE, stroke=7) for t in h.get('title') or []]
-    return kick, lines
+    size = 84
+    while True:
+        lines = [text_sprite(t, size, WHITE, stroke=max(4, size // 12))
+                 for t in h.get('title') or []]
+        if max((s.width for s in lines), default=0) <= 920 or size <= 56:
+            return kick, lines
+        size -= 2
 
 
 def draw_text(fr, sprites, t, spec):
@@ -325,9 +361,38 @@ def sheet(spec, times, out, merc=None):
 # --------------------------------------------------------------------------- #
 # self-check
 # --------------------------------------------------------------------------- #
+def _poly_hit(pts, x, y):
+    """Ray cast in screen space (same even-odd rule as modules.brandmap.inside)."""
+    hit = False
+    n = len(pts)
+    j = n - 1
+    for i in range(n):
+        xi, yi = pts[i]
+        xj, yj = pts[j]
+        if (yi > y) != (yj > y) and x < (xj - xi) * (y - yi) / (yj - yi) + xi:
+            hit = not hit
+        j = i
+    return hit
+
+
 def qc(spec, keys, holds, els, step=0.25):
+    """Geo-lock QC: pin, scale, containment, overlap — no layout heuristics.
+
+    The old check accepted a mark as long as it stayed within 0.16 H of its
+    hometown, which is exactly how Toyota/Nissan/Suzuki could be reported "ok"
+    while sitting over Saitama or in Sagami Bay. A geo-locked mark has three
+    testable properties and this checks all of them on the planned camera:
+
+      PIN     ink centre == camera(seat), within 1.5 px, on every sample
+      SCALE   ink width · hd / H == the region's geo_w, within 3 %
+      INSIDE  all four corners of the ink inside the unit's own polygon
+              (checked at every beat settle, mid-glide, and the outro)
+
+    plus no two marks overlap and no mark runs into the caption band.
+    """
     regions = els[0]['regions']
     cap = captions(spec)
+    lead = float(spec.get('logo_lead', 0.0))
     bad = []
     prev = None
     moved = 0
@@ -339,16 +404,31 @@ def qc(spec, keys, holds, els, step=0.25):
             if abs(math.log(hd / prev[2])) > 1e-4 or math.hypot(lon - prev[0], lat - prev[1]) > 1e-4:
                 moved += 1
         prev = (lon, lat, hd)
-        boxes = BM.logo_boxes(regions, cam, float(t), spec.get('logo_lead', 0.22),
-                              spec.get('logo_w', 230))
-        for i, (k1, b1) in enumerate(boxes):
-            if b1[0] < 24 or b1[1] < 24 or b1[2] > W - 24 or b1[3] > H - 24:
-                bad.append((round(float(t), 2), 'EDGE', k1, [round(v) for v in b1]))
+        d = BM.deck(regions, cam, float(t), lead)
+        live = [q for q in d if q['edge'] >= 0.999]
+        want = [r['key'] for r in regions if r['t_on'] + lead <= t]
+        if len(d) != len(want):
+            bad.append((round(float(t), 2), 'MISSING', ','.join(want) + ' vs ' + ','.join(x['key'] for x in d), None))
+        by = {r['key']: r for r in regions}
+        for q in d:
+            r = by[q['key']]
+            ax, ay = cam(*r['anchor'])
+            sx, sy = q['seat']
+            drift = math.hypot(sx - ax, sy - ay)
+            if drift > 1.5:
+                bad.append((round(float(t), 2), 'PIN', q['key'], round(drift, 2)))
+            wmap = q['ink'][2] - q['ink'][0]
+            geo = wmap * hd / H
+            if r.get('geo_w') and abs(geo - r['geo_w']) > max(0.02 * r['geo_w'], 2.0 * hd / H):
+                bad.append((round(float(t), 2), 'SCALE', q['key'], round(geo, 4)))
+        for i, q1 in enumerate(live):
+            b1 = q1['ink']
             if b1[3] > SAFE_BOTTOM:
-                bad.append((round(float(t), 2), 'UI', k1, [round(v) for v in b1]))
-            for k2, b2 in boxes[i + 1:]:
+                bad.append((round(float(t), 2), 'UI', q1['key'], [round(v) for v in b1]))
+            for q2 in live[i + 1:]:
+                b2 = q2['ink']
                 if not (b1[2] <= b2[0] or b2[2] <= b1[0] or b1[3] <= b2[1] or b2[3] <= b1[1]):
-                    bad.append((round(float(t), 2), 'OVERLAP', f'{k1}/{k2}', None))
+                    bad.append((round(float(t), 2), 'OVERLAP', f"{q1['key']}/{q2['key']}", None))
             for t0, t1, sprs in cap:
                 if not (t0 <= t < t1):
                     continue
@@ -358,49 +438,197 @@ def qc(spec, keys, holds, els, step=0.25):
                     cb = (W / 2 - spr.width / 2, cy - spr.height / 2,
                           W / 2 + spr.width / 2, cy + spr.height / 2)
                     if not (b1[2] <= cb[0] or cb[2] <= b1[0] or b1[3] <= cb[1] or cb[3] <= b1[1]):
-                        bad.append((round(float(t), 2), 'CAPTION_HIT', k1, None))
-                    if cb[0] < 80 or cb[2] > W - 80:
-                        bad.append((round(float(t), 2), 'CAPTION_EDGE', spr.width, None))
-    # every unit is on screen and big enough on its own beat
+                        bad.append((round(float(t), 2), 'CAPTION_HIT', q1['key'], None))
+
+    # Containment: the four corners of every live mark inside its own polygon.
+    checks = []
+    for r in regions:
+        checks += [r['t_on'] + 0.9, r['t_on'] + 1.7]
+    for s in outro_shots(spec):
+        base = float(s['arrive'])
+        checks += [base + 0.9, base + 2.0, min(spec['total'] - 0.15, base + 4.2)]
+    checks = sorted({round(t, 3) for t in checks if 0.0 < t < spec['total']})
     sizes = {}
+    for t in checks:
+        lon, lat, hd, rot = pose_at(t, keys, holds)
+        cam = Cam(lon, lat, hd, rot)
+        d = {q['key']: q for q in BM.deck(regions, cam, t, lead)}
+        for r in regions:
+            q = d.get(r['key'])
+            if q is None:
+                continue
+            ring = BM.widest_ring(r['rings'])
+            poly = [cam(lo, la) for lo, la in ring[::2]]
+            x0, y0, x1, y1 = q['ink']
+            for cx, cy in ((x0, y0), (x1, y0), (x0, y1), (x1, y1)):
+                if not _poly_hit(poly, cx, cy):
+                    bad.append((round(t, 2), 'OUTSIDE_UNIT', r['key'],
+                                [round(cx), round(cy)]))
+                    break
     for r in regions:
         lon, lat, hd, rot = pose_at(r['t_on'] + 0.9, keys, holds)
         cam = Cam(lon, lat, hd, rot)
-        ring = BM.widest_ring(r['rings'])
-        pts = [cam(lo, la) for lo, la in ring]
-        a2 = 0.0
-        for (x0, y0), (x1, y1) in zip(pts, pts[1:] + pts[:1]):
-            a2 += x0 * y1 - x1 * y0
-        area = abs(a2) / 2
-        sizes[r['key']] = round(area / (W * H) * 100, 2)
-        if area < 0.0012 * W * H:
-            bad.append((round(r['t_on'], 2), 'UNIT_SMALL', r['key'], sizes[r['key']]))
-        if not BM.inside(r['rings'], r['lon'], r['lat']):
-            bad.append((round(r['t_on'], 2), 'ANCHOR_OUTSIDE', r['key'], None))
-    return dict(ok=not bad, findings=bad, motion_share=round(moved / max(1, len(samples) - 1), 3),
-                unit_area_pct=sizes, frames=len(samples))
+        q = {x['key']: x for x in BM.deck(regions, cam, r['t_on'] + 0.9, lead)}.get(r['key'])
+        if q is None:
+            bad.append((round(r['t_on'], 2), 'OWN_MARK_MISSING', r['key'], None))
+            continue
+        sizes[r['key']] = round(q['ink'][2] - q['ink'][0], 1)
+        if q['edge'] < 0.999:
+            bad.append((round(r['t_on'], 2), 'OWN_MARK_OFFFRAME', r['key'], round(q['edge'], 2)))
+    # every earlier mark whose seat is inside the frame must be drawn on every
+    # later beat: the accumulation is the format, so a mark may leave only with
+    # its land, never by a rule of the deck.
+    for r in regions[1:]:
+        t = r['t_on'] + 0.9
+        lon, lat, hd, rot = pose_at(t, keys, holds)
+        cam = Cam(lon, lat, hd, rot)
+        have = {q['key'] for q in BM.deck(regions, cam, t, lead)}
+        for q0 in regions:
+            if q0['t_on'] + lead > t:
+                continue
+            ax, ay = cam(*q0['anchor'])
+            if 20 <= ax <= W - 20 and 20 <= ay <= H - 20 and q0['key'] not in have:
+                bad.append((round(t, 2), 'MARK_LOST', q0['key'], None))
+    return dict(ok=not bad, findings=bad[:40],
+                motion_share=round(moved / max(1, len(samples) - 1), 3),
+                logo_px=sizes, frames=len(samples))
 
 
 # --------------------------------------------------------------------------- #
 # clip
 # --------------------------------------------------------------------------- #
-def clip(spec, out, fps=None, merc=None):
+def clip(spec, out, fps=None, merc=None, t0=0.0, t1=None):
+    """Encode [t0, t1) — a chunk of the cut, default the whole of it.
+
+    Each call opens its own encoder, so a render that does not fit in one
+    process's budget can be split on frame boundaries and joined with the
+    concat demuxer (`render_chunks.py`); identical encoder settings keep the
+    join a stream copy. The camera plan is always built from the FULL spec:
+    planning a truncated episode would change the glide timing and leave a
+    seam at the join.
+    """
     fps = fps or int(spec.get('fps', 30))
     keys, holds = camera(spec)
     els = elements(spec, keys, holds)
     merc = merc or build_mercator()
-    n = int(round(spec['total'] * fps))
+    i0 = int(round(float(t0) * fps))
+    n = int(round((float(t1) if t1 is not None else spec['total']) * fps))
     cmd = ['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y',
            '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(fps),
            '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18',
            '-pix_fmt', 'yuv420p', out]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
-    for i in range(n):
+    for i in range(i0, n):
         im, _cam = still(spec, i / fps, merc=merc, keys=keys, holds=holds, els=els)
         p.stdin.write(np.asarray(im).tobytes())
     p.stdin.close()
     if p.wait() != 0:
         raise SystemExit('ffmpeg failed')
+    return out
+
+
+# --------------------------------------------------------------------------- #
+# audio (TTS narration + bed + SFX) and the muxed cut
+# --------------------------------------------------------------------------- #
+def _audio_mod():
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import audio as _a
+    return _a
+
+
+def audio_workdir(spec, work=None):
+    d = Path(work) if work else Path('/workspace/work_brandmap_audio') / spec['slug']
+    d.mkdir(parents=True, exist_ok=True)
+    return d
+
+
+def build_audio(spec, work=None, wav=None, quiet=True):
+    """Narrate the spec onto the cut's own beat grid and master it to spec."""
+    A = _audio_mod()
+    errs = A.validate(spec)
+    if errs:
+        raise SystemExit('narration spec: ' + '; '.join(errs))
+    work = audio_workdir(spec, work)
+    wav = Path(wav) if wav else work / 'mix.wav'
+    timings = A.synthesize(spec, work / 'tts', quiet=quiet)
+    mix_info, loud = A.mix(spec, timings, wav, quiet=quiet)
+    rep = A.report(spec, timings, wav, mix_info, loud)
+    (work / 'audio_report.json').write_text(json.dumps(rep, indent=1, ensure_ascii=False) + '\n')
+    if rep['overruns']:
+        raise SystemExit(f"narration overruns: {rep['overruns']}")
+    if not loud['ok']:
+        raise SystemExit(f"loudness off spec: {loud}")
+    return rep
+
+
+def streams(path):
+    """The `ffmpeg -i` read-out: one entry per stream, for the report."""
+    p = subprocess.run(['ffmpeg', '-hide_banner', '-i', str(path)],
+                       capture_output=True, text=True)
+    out = []
+    for line in p.stderr.splitlines():
+        s = line.strip()
+        if s.startswith('Stream #'):
+            out.append(s.split('Stream #')[1].split(':')[0].strip() + ': ' + s.split(': ', 1)[-1])
+    dur = None
+    for line in p.stderr.splitlines():
+        if 'Duration:' in line:
+            dur = line.split('Duration:')[1].split(',')[0].strip()
+    return {'duration': dur, 'streams': out, 'has_video': any('Video:' in s for s in out),
+            'has_audio': any('Audio:' in s for s in out)}
+
+
+def sheet_from_video(spec, video, out, step=0.4, cols=6, w=240):
+    """0.4 s inspection sheet taken from the DELIVERED mp4, not from stills.
+
+    A still-based sheet can differ from the encode; this one samples the real
+    file (`fps=1/step`) so what is labelled 12.0 s is the frame at 12.0 s.
+    """
+    from modules.core import font as _font
+    work = Path(out).parent / ('_frames_' + Path(out).stem)
+    if work.exists():
+        shutil.rmtree(work)
+    work.mkdir(parents=True)
+    # `showinfo` gives the real PTS of every sampled frame: the fps filter picks
+    # the nearest source frame, so a label computed from the index alone can sit
+    # one frame off the thing it claims to show.
+    import math as _m
+    fps = float(spec.get('fps', 30))
+    every = max(1, int(round(fps * step)))
+    r = subprocess.run(['ffmpeg', '-hide_banner', '-y', '-i', str(video),
+                        '-vf', f'select=not(mod(n\\,{every})),showinfo',
+                        '-fps_mode', 'passthrough',
+                        '-q:v', '2', str(work / 'f_%04d.jpg')],
+                       capture_output=True, text=True)
+    pts = [float(x) for x in re.findall(r'pts_time:([\d.]+)', r.stderr)]
+    files = sorted(work.glob('f_*.jpg'))
+    if len(pts) != len(files):
+        pts = [i * step for i in range(len(files))]
+    h = int(round(w * H / W))
+    pad, head = 30, 96
+    rows = (len(files) + cols - 1) // cols
+    S = Image.new('RGB', (cols * w, head + rows * (h + pad)), (14, 16, 20))
+    d = ImageDraw.Draw(S)
+    d.text((26, 26), f'{spec.get("title", spec["slug"])}  ·  {step}s sheet  ·  '
+                     f'{len(files)} frames from {Path(video).name}',
+           fill=(255, 255, 255), font=_font(30))
+    labels = [(1.3, 'HOOK')]
+    for r in spec['regions']:
+        labels.append((r['t_on'] + 0.9, r['caption']))
+    shots = outro_shots(spec)
+    for i, s in enumerate(shots):
+        labels.append((float(s['arrive']) + 0.35,
+                       'OUTRO' if len(shots) == 1 else 'OUTRO ' + str(s.get('name') or i + 1)))
+    for i, f in enumerate(files):
+        t = round(pts[i], 2)
+        im = Image.open(f).resize((w, h), Image.LANCZOS)
+        x, y = (i % cols) * w, head + (i // cols) * (h + pad)
+        S.paste(im, (x, y + pad))
+        near = min(labels, key=lambda q: abs(q[0] - t))[1]
+        d.text((x + 8, y + 8), f'{i + 1}. {near}  {t:.1f}s',
+               fill=(236, 240, 246), font=_font(16))
+    S.save(out, quality=90)
+    shutil.rmtree(work, ignore_errors=True)
     return out
 
 
@@ -448,6 +676,10 @@ def main(argv=None):
     ap.add_argument('--qc')
     ap.add_argument('--description', help='write the YouTube description (credits + '
                                           'trademark notice) for this episode')
+    ap.add_argument('--audio', help='narration + bed + SFX mix (mastered wav) for this spec')
+    ap.add_argument('--mp4', help='render the clip and mux the mastered narration into it')
+    ap.add_argument('--sheet04', help='0.4s inspection sheet taken from the delivered mp4')
+    ap.add_argument('--work', help='working dir for tts/video/mix (default /workspace/work_brandmap_audio/<slug>)')
     a = ap.parse_args(argv)
     spec = load(a.spec)
     set_ocean_merc(None) if False else None
@@ -455,6 +687,35 @@ def main(argv=None):
     set_ocean_merc(merc)
     keys, holds = camera(spec)
     els = elements(spec, keys, holds)
+    arep = None
+    if a.audio or a.mp4:
+        work = audio_workdir(spec, a.work)
+        wav = Path(a.audio) if a.audio else work / 'mix.wav'
+        arep = build_audio(spec, work=work, wav=wav, quiet=False)
+        if a.audio:
+            print('audio', wav)
+    if a.mp4:
+        work = audio_workdir(spec, a.work)
+        video = work / 'video.mp4'
+        if not video.is_file():
+            # a killed render must not leave a file the next run would trust
+            part = work / 'video.part.mp4'
+            clip(spec, part, merc=merc)
+            part.replace(video)
+        _audio_mod().N.mux(video, work / 'mix.wav', Path(a.mp4))
+        st = streams(a.mp4)
+        print('mp4', a.mp4, json.dumps(st, ensure_ascii=False))
+        if not (st['has_video'] and st['has_audio']):
+            raise SystemExit(f'{a.mp4} is missing a stream: {st}')
+        if arep:
+            arep['format'] = st
+            (audio_workdir(spec, a.work) / 'audio_report.json').write_text(
+                json.dumps(arep, indent=1, ensure_ascii=False) + '\n')
+    if a.sheet04:
+        if not a.mp4:
+            raise SystemExit('--sheet04 needs --mp4 (the sheet is taken from the delivered file)')
+        sheet_from_video(spec, Path(a.mp4), a.sheet04)
+        print('sheet04', a.sheet04)
     if a.stills:
         ts = [float(x) for x in a.stills.split(',')]
         for t in ts:
