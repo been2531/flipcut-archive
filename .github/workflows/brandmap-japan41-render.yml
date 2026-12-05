@@ -47,8 +47,8 @@ jobs:
       TZ: Asia/Tokyo
       FLIPCUT_ST_BIN: python
       SOURCE_SPEC: ggt_template/brandmap/spec/japan_brands_41_national_coverage.json
-      OUT: ${{ runner.temp }}/brandmap-japan41
-      WORK: ${{ runner.temp }}/brandmap-japan41-work
+      OUT: ${{ github.workspace }}/ci_out/brandmap-japan41
+      WORK: ${{ github.workspace }}/ci_work/brandmap-japan41-work
     steps:
       - uses: actions/checkout@v4
 
@@ -203,14 +203,14 @@ jobs:
         with:
           name: japan-brandmap-41-${{ github.run_number }}
           path: |
-            ${{ runner.temp }}/brandmap-japan41/japan_brands_41_brandmap.mp4
-            ${{ runner.temp }}/brandmap-japan41/inspection_sheet.jpg
-            ${{ runner.temp }}/brandmap-japan41/visual_qc.json
-            ${{ runner.temp }}/brandmap-japan41/audio_report.json
-            ${{ runner.temp }}/brandmap-japan41/audio_plan.json
-            ${{ runner.temp }}/brandmap-japan41/final_episode.json
-            ${{ runner.temp }}/brandmap-japan41/asset_manifest.json
-            ${{ runner.temp }}/brandmap-japan41/description.md
-            ${{ runner.temp }}/brandmap-japan41/render.log
+            ci_out/brandmap-japan41/japan_brands_41_brandmap.mp4
+            ci_out/brandmap-japan41/inspection_sheet.jpg
+            ci_out/brandmap-japan41/visual_qc.json
+            ci_out/brandmap-japan41/audio_report.json
+            ci_out/brandmap-japan41/audio_plan.json
+            ci_out/brandmap-japan41/final_episode.json
+            ci_out/brandmap-japan41/asset_manifest.json
+            ci_out/brandmap-japan41/description.md
+            ci_out/brandmap-japan41/render.log
           if-no-files-found: warn
           retention-days: 14
