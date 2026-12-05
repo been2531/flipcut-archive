@@ -11,6 +11,7 @@
   "logo_off": 59.654,
   "wordmark_policy": "active",
   "wordmark_min_px": 112,
+  "in_region_wordmarks": true,
   "wordmark_font_size": 112,
   "cut_push": 1.1,
   "cta_caption": "Which region surprised you most?",
@@ -297,18 +298,18 @@
       "cam": {
         "lon": 142.77464,
         "lat": 43.41276,
-        "hd": 5.6
+        "hd": 9.848
       },
       "cut": true,
-      "cut_lead": 0.32,
-      "cut_settle": 0.15,
+      "cut_lead": 0.0,
+      "cut_settle": 0.0,
       "brand": {
         "key": "jp01",
-        "wordmark": "六花亭",
+        "wordmark": "Rokkatei",
         "voice_name": "Rokkatei"
       },
       "caption": "Rokkatei — Hokkaido",
-      "display_mode": "auto",
+      "display_mode": "pinned",
       "source_order": 1
     },
     {
@@ -319,18 +320,18 @@
       "cam": {
         "lon": 140.92076,
         "lat": 38.59149,
-        "hd": 5.6
+        "hd": 2.615
       },
       "cut": true,
-      "cut_lead": 0.32,
-      "cut_settle": 0.15,
+      "cut_lead": 0.0,
+      "cut_settle": 0.0,
       "brand": {
         "key": "jp04",
-        "wordmark": "アイリスオーヤマ（IRIS OHYAMA）",
+        "wordmark": "Iris Ohyama",
         "voice_name": "Iris Ohyama"
       },
       "caption": "Iris Ohyama — Miyagi",
-      "display_mode": "auto",
+      "display_mode": "pinned",
       "source_order": 2
     },
     {
@@ -341,18 +342,18 @@
       "cam": {
         "lon": 140.10678,
         "lat": 38.59541,
-        "hd": 5.6
+        "hd": 2.424
       },
       "cut": true,
-      "cut_lead": 0.32,
-      "cut_settle": 0.15,
+      "cut_lead": 0.0,
+      "cut_settle": 0.0,
       "brand": {
         "key": "jp06",
-        "wordmark": "出羽桜酒造",
+        "wordmark": "Dewazakura",
         "voice_name": "Dewazakura"
       },
       "caption": "Dewazakura — Yamagata",
-      "display_mode": "auto",
+      "display_mode": "pinned",
       "source_order": 3
     },
     {
@@ -363,18 +364,18 @@
       "cam": {
         "lon": 140.50291,
         "lat": 37.38614,
-        "hd": 5.6
+        "hd": 4.758
       },
       "cut": true,
-      "cut_lead": 0.32,
-      "cut_settle": 0.15,
+      "cut_lead": 0.0,
+      "cut_settle": 0.0,
       "brand": {
         "key": "jp07",
-        "wordmark": "スーパースポーツゼビオ (Super Sports Xebio)",
+        "wordmark": "Super Sports Xebio",
         "voice_name": "Super Sports Xebio"
       },
       "caption": "Super Sports Xebio — Fukushima Prefecture",
-      "display_mode": "auto",
+      "display_mode": "pinned",
       "source_order": 4
     },
     {
@@ -385,18 +386,18 @@
       "cam": {
         "lon": 140.21805,
         "lat": 36.12272,
-        "hd": 5.6
+        "hd": 2.303
       },
       "cut": true,
-      "cut_lead": 0.32,
-      "cut_settle": 0.15,
+      "cut_lead": 0.0,
+      "cut_settle": 0.0,
       "brand": {
         "key": "jp08",
-        "wordmark": "CYBERDYNE",
+        "wordmark": "Cyberdyne",
         "voice_name": "Cyberdyne"
       },
       "caption": "Cyberdyne — Ibaraki",
-      "display_mode": "auto",
+      "display_mode": "pinned",
       "source_order": 5
     },
     {
@@ -407,18 +408,18 @@
       "cam": {
         "lon": 139.8135,
         "lat": 36.73115,
-        "hd": 5.6
+        "hd": 1.808
       },
       "cut": true,
-      "cut_lead": 0.32,
-      "cut_settle": 0.15,
+      "cut_lead": 0.0,
+      "cut_settle": 0.0,
       "brand": {
         "key": "jp09",
-        "wordmark": "コジマ（Kojima）",
+        "wordmark": "Kojima",
         "voice_name": "Kojima"
       },
       "caption": "Kojima — Tochigi",
-      "display_mode": "auto",
+      "display_mode": "pinned",
       "source_order": 6
     },
     {
@@ -429,18 +430,18 @@
       "cam": {
         "lon": 138.99,
         "lat": 36.52922,
-        "hd": 5.6
+        "hd": 2.443
       },
       "cut": true,
-      "cut_lead": 0.32,
-      "cut_settle": 0.15,
+      "cut_lead": 0.0,
+      "cut_settle": 0.0,
       "brand": {
         "key": "jp10",
-        "wordmark": "ベイシア",
+        "wordmark": "Beisia",
         "voice_name": "Beisia"
       },
       "caption": "Beisia — Gunma",
-      "display_mode": "auto",
+      "display_mode": "pinned",
       "source_order": 7
     },
     {
@@ -451,18 +452,18 @@
       "cam": {
         "lon": 139.30605,
         "lat": 36.01651,
-        "hd": 5.6
+        "hd": 2.18
       },
       "cut": true,
-      "cut_lead": 0.32,
-      "cut_settle": 0.15,
+      "cut_lead": 0.0,
+      "cut_settle": 0.0,
       "brand": {
         "key": "jp11",
-        "wordmark": "サイゼリヤ",
+        "wordmark": "Saizeriya",
         "voice_name": "Saizeriya"
       },
       "caption": "Saizeriya — Saitama",
-      "display_mode": "auto",
+      "display_mode": "pinned",
       "source_order": 8
     },
     {
@@ -473,18 +474,18 @@
       "cam": {
         "lon": 140.15578,
         "lat": 35.31721,
-        "hd": 5.6
+        "hd": 2.624
       },
       "cut": true,
-      "cut_lead": 0.32,
-      "cut_settle": 0.15,
+      "cut_lead": 0.0,
+      "cut_settle": 0.0,
       "brand": {
         "key": "jp12",
-        "wordmark": "オリエンタルランド",
+        "wordmark": "Oriental Land",
         "voice_name": "Oriental Land"
       },
       "caption": "Oriental Land — Chiba",
-      "display_mode": "auto",
+      "display_mode": "pinned",
       "source_order": 9
     },
     {
@@ -495,18 +496,18 @@
       "cam": {
         "lon": 139.31668,
         "lat": 35.67199,
-        "hd": 5.6
+        "hd": 2.055
       },
       "cut": true,
-      "cut_lead": 0.32,
-      "cut_settle": 0.15,
+      "cut_lead": 0.0,
+      "cut_settle": 0.0,
       "brand": {
         "key": "jp13",
         "wordmark": "Yamazaki Baking",
         "voice_name": "Yamazaki Baking"
       },
       "caption": "Yamazaki Baking — Tokyo",
-      "display_mode": "auto",
+      "display_mode": "pinned",
       "source_order": 10
     },
     {
@@ -517,18 +518,18 @@
       "cam": {
         "lon": 139.24061,
         "lat": 35.4362,
-        "hd": 5.6
+        "hd": 1.977
       },
       "cut": true,
-      "cut_lead": 0.32,
-      "cut_settle": 0.15,
+      "cut_lead": 0.0,
+      "cut_settle": 0.0,
       "brand": {
         "key": "jp14",
         "wordmark": "Nissan",
         "voice_name": "Nissan"
       },
       "caption": "Nissan — Kanagawa",
-      "display_mode": "auto",
+      "display_mode": "pinned",
       "source_order": 11
     },
     {
@@ -539,18 +540,18 @@
       "cam": {
         "lon": 138.81317,
         "lat": 37.20692,
-        "hd": 5.6
+        "hd": 4.243
       },
       "cut": true,
-      "cut_lead": 0.32,
-      "cut_settle": 0.15,
+      "cut_lead": 0.0,
+      "cut_settle": 0.0,
       "brand": {
         "key": "jp15",
-        "wordmark": "亀田製菓",
+        "wordmark": "Kameda Seika",
         "voice_name": "Kameda Seika"
       },
       "caption": "Kameda Seika — Niigata",
-      "display_mode": "auto",
+      "display_mode": "pinned",
       "source_order": 12
     },
     {
@@ -561,18 +562,18 @@
       "cam": {
         "lon": 136.561,
         "lat": 36.30199,
-        "hd": 5.6
+        "hd": 3.415
       },
       "cut": true,
-      "cut_lead": 0.32,
-      "cut_settle": 0.15,
+      "cut_lead": 0.0,
+      "cut_settle": 0.0,
       "brand": {
         "key": "jp17",
-        "wordmark": "アミング (Aming)",
+        "wordmark": "Aming",
         "voice_name": "Aming"
       },
       "caption": "Aming — Ishikawa",
-      "display_mode": "auto",
+      "display_mode": "pinned",
       "source_order": 13
     },
     {
@@ -583,18 +584,18 @@
       "cam": {
         "lon": 136.25999,
         "lat": 35.96304,
-        "hd": 5.6
+        "hd": 2.952
       },
       "cut": true,
-      "cut_lead": 0.32,
-      "cut_settle": 0.15,
+      "cut_lead": 0.0,
+      "cut_settle": 0.0,
       "brand": {
         "key": "jp18",
-        "wordmark": "セーレン",
+        "wordmark": "Seiren",
         "voice_name": "Seiren"
       },
       "caption": "Seiren — Fukui Prefecture",
-      "display_mode": "auto",
+      "display_mode": "pinned",
       "source_order": 14
     },
     {
@@ -605,18 +606,18 @@
       "cam": {
         "lon": 138.72587,
         "lat": 35.61602,
-        "hd": 5.6
+        "hd": 2.014
       },
       "cut": true,
-      "cut_lead": 0.32,
-      "cut_settle": 0.15,
+      "cut_lead": 0.0,
+      "cut_settle": 0.0,
       "brand": {
         "key": "jp19",
-        "wordmark": "シャトレーゼ",
+        "wordmark": "Chateraise",
         "voice_name": "Chateraise"
       },
       "caption": "Chateraise — Yamanashi Prefecture",
-      "display_mode": "auto",
+      "display_mode": "pinned",
       "source_order": 15
     },
     {
@@ -627,18 +628,18 @@
       "cam": {
         "lon": 138.04649,
         "lat": 36.20619,
-        "hd": 5.6
+        "hd": 2.828
       },
       "cut": true,
-      "cut_lead": 0.32,
-      "cut_settle": 0.15,
+      "cut_lead": 0.0,
+      "cut_settle": 0.0,
       "brand": {
         "key": "jp20",
-        "wordmark": "根元 八幡屋礒五郎",
+        "wordmark": "Yawataya Isogoro",
         "voice_name": "Yawataya Isogoro"
       },
       "caption": "Yawataya Isogoro — Nagano Prefecture",
-      "display_mode": "auto",
+      "display_mode": "pinned",
       "source_order": 16
     },
     {
@@ -649,18 +650,18 @@
       "cam": {
         "lon": 137.0815,
         "lat": 36.01365,
-        "hd": 5.6
+        "hd": 2.963
       },
       "cut": true,
-      "cut_lead": 0.32,
-      "cut_settle": 0.15,
+      "cut_lead": 0.0,
+      "cut_settle": 0.0,
       "brand": {
         "key": "jp21",
-        "wordmark": "HIDA",
+        "wordmark": "Hida",
         "voice_name": "Hida"
       },
       "caption": "Hida — Gifu",
-      "display_mode": "auto",
+      "display_mode": "pinned",
       "source_order": 17
     },
     {
@@ -671,18 +672,18 @@
       "cam": {
         "lon": 138.02293,
         "lat": 34.92459,
-        "hd": 5.6
+        "hd": 4.101
       },
       "cut": true,
-      "cut_lead": 0.32,
-      "cut_settle": 0.15,
+      "cut_lead": 0.0,
+      "cut_settle": 0.0,
       "brand": {
         "key": "jp22",
-        "wordmark": "スズキ",
+        "wordmark": "Suzuki",
         "voice_name": "Suzuki"
       },
       "caption": "Suzuki — Shizuoka",
-      "display_mode": "auto",
+      "display_mode": "pinned",
       "source_order": 18
     },
     {
@@ -693,18 +694,18 @@
       "cam": {
         "lon": 137.26377,
         "lat": 35.02944,
-        "hd": 5.6
+        "hd": 2.148
       },
       "cut": true,
-      "cut_lead": 0.32,
-      "cut_settle": 0.15,
+      "cut_lead": 0.0,
+      "cut_settle": 0.0,
       "brand": {
         "key": "jp23",
         "wordmark": "Toyota",
         "voice_name": "Toyota"
       },
       "caption": "Toyota — Aichi Prefecture",
-      "display_mode": "auto",
+      "display_mode": "pinned",
       "source_order": 19
     },
     {
@@ -715,18 +716,18 @@
       "cam": {
         "lon": 136.29475,
         "lat": 34.67713,
-        "hd": 5.6
+        "hd": 2.752
       },
       "cut": true,
-      "cut_lead": 0.32,
-      "cut_settle": 0.15,
+      "cut_lead": 0.0,
+      "cut_settle": 0.0,
       "brand": {
         "key": "jp24",
-        "wordmark": "おやつカンパニー (The OYATSU COMPANY)",
+        "wordmark": "Oyatsu Company",
         "voice_name": "Oyatsu Company"
       },
       "caption": "Oyatsu Company — Mie",
-      "display_mode": "auto",
+      "display_mode": "pinned",
       "source_order": 20
     },
     {
@@ -737,18 +738,18 @@
       "cam": {
         "lon": 136.12518,
         "lat": 35.11008,
-        "hd": 5.6
+        "hd": 1.569
       },
       "cut": true,
-      "cut_lead": 0.32,
-      "cut_settle": 0.15,
+      "cut_lead": 0.0,
+      "cut_settle": 0.0,
       "brand": {
         "key": "jp25",
-        "wordmark": "NANGA",
+        "wordmark": "Nanga",
         "voice_name": "Nanga"
       },
       "caption": "Nanga — Shiga",
-      "display_mode": "auto",
+      "display_mode": "pinned",
       "source_order": 21
     },
     {
@@ -759,18 +760,18 @@
       "cam": {
         "lon": 135.60025,
         "lat": 35.15916,
-        "hd": 5.6
+        "hd": 2.678
       },
       "cut": true,
-      "cut_lead": 0.32,
-      "cut_settle": 0.15,
+      "cut_lead": 0.0,
+      "cut_settle": 0.0,
       "brand": {
         "key": "jp26",
-        "wordmark": "任天堂 (Nintendo)",
+        "wordmark": "Nintendo",
         "voice_name": "Nintendo"
       },
       "caption": "Nintendo — Kyoto",
-      "display_mode": "auto",
+      "display_mode": "pinned",
       "source_order": 22
     },
     {
@@ -781,18 +782,18 @@
       "cam": {
         "lon": 135.5154,
         "lat": 34.46413,
-        "hd": 5.6
+        "hd": 1.576
       },
       "cut": true,
-      "cut_lead": 0.32,
-      "cut_settle": 0.15,
+      "cut_lead": 0.0,
+      "cut_settle": 0.0,
       "brand": {
         "key": "jp27",
         "wordmark": "Glico",
         "voice_name": "Glico"
       },
       "caption": "Glico — Osaka",
-      "display_mode": "auto",
+      "display_mode": "pinned",
       "source_order": 23
     },
     {
@@ -803,18 +804,18 @@
       "cam": {
         "lon": 134.74812,
         "lat": 35.05508,
-        "hd": 5.6
+        "hd": 2.548
       },
       "cut": true,
-      "cut_lead": 0.32,
-      "cut_settle": 0.15,
+      "cut_lead": 0.0,
+      "cut_settle": 0.0,
       "brand": {
         "key": "jp28",
-        "wordmark": "業務スーパー (Gyomu Super)",
+        "wordmark": "Gyomu Super",
         "voice_name": "Gyomu Super"
       },
       "caption": "Gyomu Super — Hyogo",
-      "display_mode": "auto",
+      "display_mode": "pinned",
       "source_order": 24
     },
     {
@@ -825,18 +826,18 @@
       "cam": {
         "lon": 135.80199,
         "lat": 34.05204,
-        "hd": 5.6
+        "hd": 1.965
       },
       "cut": true,
-      "cut_lead": 0.32,
-      "cut_settle": 0.15,
+      "cut_lead": 0.0,
+      "cut_settle": 0.0,
       "brand": {
         "key": "jp29",
-        "wordmark": "中川政七商店",
+        "wordmark": "Nakagawa Masashichi Shoten",
         "voice_name": "Nakagawa Masashichi Shoten"
       },
       "caption": "Nakagawa Masashichi Shoten — Nara",
-      "display_mode": "auto",
+      "display_mode": "pinned",
       "source_order": 25
     },
     {
@@ -847,18 +848,18 @@
       "cam": {
         "lon": 135.68528,
         "lat": 33.67632,
-        "hd": 5.6
+        "hd": 2.322
       },
       "cut": true,
-      "cut_lead": 0.32,
-      "cut_settle": 0.15,
+      "cut_lead": 0.0,
+      "cut_settle": 0.0,
       "brand": {
         "key": "jp30",
-        "wordmark": "オークワ",
+        "wordmark": "Okuwa",
         "voice_name": "Okuwa"
       },
       "caption": "Okuwa — Wakayama Prefecture",
-      "display_mode": "callout",
+      "display_mode": "pinned",
       "source_order": 26
     },
     {
@@ -869,18 +870,18 @@
       "cam": {
         "lon": 134.25389,
         "lat": 35.379,
-        "hd": 5.6
+        "hd": 4.08
       },
       "cut": true,
-      "cut_lead": 0.32,
-      "cut_settle": 0.15,
+      "cut_lead": 0.0,
+      "cut_settle": 0.0,
       "brand": {
         "key": "jp31",
-        "wordmark": "寿スピリッツ",
+        "wordmark": "Kotobuki Spirits",
         "voice_name": "Kotobuki Spirits"
       },
       "caption": "Kotobuki Spirits — Tottori Prefecture",
-      "display_mode": "auto",
+      "display_mode": "pinned",
       "source_order": 27
     },
     {
@@ -891,18 +892,18 @@
       "cam": {
         "lon": 133.7599,
         "lat": 34.8987,
-        "hd": 5.6
+        "hd": 2.323
       },
       "cut": true,
-      "cut_lead": 0.32,
-      "cut_settle": 0.15,
+      "cut_lead": 0.0,
+      "cut_settle": 0.0,
       "brand": {
         "key": "jp33",
-        "wordmark": "ベネッセ (Benesse)",
+        "wordmark": "Benesse",
         "voice_name": "Benesse"
       },
       "caption": "Benesse — Okayama Prefecture",
-      "display_mode": "auto",
+      "display_mode": "pinned",
       "source_order": 28
     },
     {
@@ -913,18 +914,18 @@
       "cam": {
         "lon": 132.9941,
         "lat": 34.68486,
-        "hd": 5.6
+        "hd": 3.482
       },
       "cut": true,
-      "cut_lead": 0.32,
-      "cut_settle": 0.15,
+      "cut_lead": 0.0,
+      "cut_settle": 0.0,
       "brand": {
         "key": "jp34",
-        "wordmark": "マツダ (MAZDA)",
+        "wordmark": "Mazda",
         "voice_name": "Mazda"
       },
       "caption": "Mazda — Hiroshima",
-      "display_mode": "auto",
+      "display_mode": "pinned",
       "source_order": 29
     },
     {
@@ -935,18 +936,18 @@
       "cam": {
         "lon": 131.53041,
         "lat": 34.23762,
-        "hd": 5.6
+        "hd": 2.621
       },
       "cut": true,
-      "cut_lead": 0.32,
-      "cut_settle": 0.15,
+      "cut_lead": 0.0,
+      "cut_settle": 0.0,
       "brand": {
         "key": "jp35",
-        "wordmark": "UNIQLO",
+        "wordmark": "Uniqlo",
         "voice_name": "Uniqlo"
       },
       "caption": "Uniqlo — Yamaguchi",
-      "display_mode": "callout",
+      "display_mode": "pinned",
       "source_order": 30
     },
     {
@@ -957,18 +958,18 @@
       "cam": {
         "lon": 134.31187,
         "lat": 33.90306,
-        "hd": 5.6
+        "hd": 2.449
       },
       "cut": true,
-      "cut_lead": 0.32,
-      "cut_settle": 0.15,
+      "cut_lead": 0.0,
+      "cut_settle": 0.0,
       "brand": {
         "key": "jp36",
-        "wordmark": "大塚製薬工場",
+        "wordmark": "Otsuka Pharmaceutical Factory",
         "voice_name": "Otsuka Pharmaceutical Factory"
       },
       "caption": "Otsuka Pharmaceutical Factory — Tokushima",
-      "display_mode": "auto",
+      "display_mode": "pinned",
       "source_order": 31
     },
     {
@@ -979,18 +980,18 @@
       "cam": {
         "lon": 133.97514,
         "lat": 34.21849,
-        "hd": 5.6
+        "hd": 1.717
       },
       "cut": true,
-      "cut_lead": 0.32,
-      "cut_settle": 0.15,
+      "cut_lead": 0.0,
+      "cut_settle": 0.0,
       "brand": {
         "key": "jp37",
-        "wordmark": "あなぶき興産",
+        "wordmark": "Anabuki Kosan",
         "voice_name": "Anabuki Kosan"
       },
       "caption": "Anabuki Kosan — Kagawa",
-      "display_mode": "auto",
+      "display_mode": "pinned",
       "source_order": 32
     },
     {
@@ -1001,18 +1002,18 @@
       "cam": {
         "lon": 132.92262,
         "lat": 33.78125,
-        "hd": 5.6
+        "hd": 3.369
       },
       "cut": true,
-      "cut_lead": 0.32,
-      "cut_settle": 0.15,
+      "cut_lead": 0.0,
+      "cut_settle": 0.0,
       "brand": {
         "key": "jp38",
-        "wordmark": "今治造船",
+        "wordmark": "Imabari Shipbuilding",
         "voice_name": "Imabari Shipbuilding"
       },
       "caption": "Imabari Shipbuilding — Ehime",
-      "display_mode": "auto",
+      "display_mode": "pinned",
       "source_order": 33
     },
     {
@@ -1023,18 +1024,18 @@
       "cam": {
         "lon": 130.73713,
         "lat": 33.6528,
-        "hd": 5.6
+        "hd": 2.593
       },
       "cut": true,
-      "cut_lead": 0.32,
-      "cut_settle": 0.15,
+      "cut_lead": 0.0,
+      "cut_settle": 0.0,
       "brand": {
         "key": "jp40",
         "wordmark": "TOTO",
         "voice_name": "TOTO"
       },
       "caption": "TOTO — Fukuoka Prefecture",
-      "display_mode": "auto",
+      "display_mode": "pinned",
       "source_order": 34
     },
     {
@@ -1045,18 +1046,18 @@
       "cam": {
         "lon": 130.0543,
         "lat": 33.27818,
-        "hd": 5.6
+        "hd": 1.792
       },
       "cut": true,
-      "cut_lead": 0.32,
-      "cut_settle": 0.15,
+      "cut_lead": 0.0,
+      "cut_settle": 0.0,
       "brand": {
         "key": "jp41",
-        "wordmark": "久光製薬（Hisamitsu Pharmaceutical）",
+        "wordmark": "Hisamitsu Pharmaceutical",
         "voice_name": "Hisamitsu Pharmaceutical"
       },
       "caption": "Hisamitsu Pharmaceutical — Saga Prefecture",
-      "display_mode": "callout",
+      "display_mode": "pinned",
       "source_order": 35
     },
     {
@@ -1067,18 +1068,18 @@
       "cam": {
         "lon": 130.27447,
         "lat": 32.79672,
-        "hd": 5.6
+        "hd": 2.699
       },
       "cut": true,
-      "cut_lead": 0.32,
-      "cut_settle": 0.15,
+      "cut_lead": 0.0,
+      "cut_settle": 0.0,
       "brand": {
         "key": "jp42",
-        "wordmark": "ジャパネットたかた",
+        "wordmark": "Japanet Takata",
         "voice_name": "Japanet Takata"
       },
       "caption": "Japanet Takata — Nagasaki Prefecture",
-      "display_mode": "auto",
+      "display_mode": "pinned",
       "source_order": 36
     },
     {
@@ -1089,18 +1090,18 @@
       "cam": {
         "lon": 130.89701,
         "lat": 32.7937,
-        "hd": 5.6
+        "hd": 2.064
       },
       "cut": true,
-      "cut_lead": 0.32,
-      "cut_settle": 0.15,
+      "cut_lead": 0.0,
+      "cut_settle": 0.0,
       "brand": {
         "key": "jp43",
-        "wordmark": "再春館製薬所",
+        "wordmark": "Saishunkan Pharmaceutical",
         "voice_name": "Saishunkan Pharmaceutical"
       },
       "caption": "Saishunkan Pharmaceutical — Kumamoto Prefecture",
-      "display_mode": "auto",
+      "display_mode": "pinned",
       "source_order": 37
     },
     {
@@ -1111,18 +1112,18 @@
       "cam": {
         "lon": 131.56749,
         "lat": 33.02691,
-        "hd": 5.6
+        "hd": 2.762
       },
       "cut": true,
-      "cut_lead": 0.32,
-      "cut_settle": 0.15,
+      "cut_lead": 0.0,
+      "cut_settle": 0.0,
       "brand": {
         "key": "jp44",
-        "wordmark": "ジョイフル",
+        "wordmark": "Joyfull",
         "voice_name": "Joyfull"
       },
       "caption": "Joyfull — Oita",
-      "display_mode": "auto",
+      "display_mode": "pinned",
       "source_order": 38
     },
     {
@@ -1133,18 +1134,18 @@
       "cam": {
         "lon": 131.34197,
         "lat": 32.441,
-        "hd": 5.6
+        "hd": 2.981
       },
       "cut": true,
-      "cut_lead": 0.32,
-      "cut_settle": 0.15,
+      "cut_lead": 0.0,
+      "cut_settle": 0.0,
       "brand": {
         "key": "jp45",
-        "wordmark": "ソラシドエア (Solaseed Air)",
+        "wordmark": "Solaseed Air",
         "voice_name": "Solaseed Air"
       },
       "caption": "Solaseed Air — Miyazaki",
-      "display_mode": "auto",
+      "display_mode": "pinned",
       "source_order": 39
     },
     {
@@ -1155,18 +1156,18 @@
       "cam": {
         "lon": 130.48129,
         "lat": 31.89204,
-        "hd": 5.6
+        "hd": 2.681
       },
       "cut": true,
-      "cut_lead": 0.32,
-      "cut_settle": 0.15,
+      "cut_lead": 0.0,
+      "cut_settle": 0.0,
       "brand": {
         "key": "jp46",
-        "wordmark": "新日本科学 (SHIN NIPPON BIOMEDICAL LABORATORIES, LTD.; SNBL)",
+        "wordmark": "Shin Nippon Biomedical Laboratories",
         "voice_name": "Shin Nippon Biomedical Laboratories"
       },
       "caption": "Shin Nippon Biomedical Laboratories — Kagoshima",
-      "display_mode": "auto",
+      "display_mode": "pinned",
       "source_order": 40
     },
     {
@@ -1177,18 +1178,18 @@
       "cam": {
         "lon": 128.22164,
         "lat": 26.71303,
-        "hd": 5.6
+        "hd": 2.325
       },
       "cut": true,
-      "cut_lead": 0.32,
-      "cut_settle": 0.15,
+      "cut_lead": 0.0,
+      "cut_settle": 0.0,
       "brand": {
         "key": "jp47",
-        "wordmark": "オリオンビール",
+        "wordmark": "Orion Beer",
         "voice_name": "Orion Beer"
       },
       "caption": "Orion Beer — Okinawa",
-      "display_mode": "auto",
+      "display_mode": "pinned",
       "source_order": 41
     }
   ],

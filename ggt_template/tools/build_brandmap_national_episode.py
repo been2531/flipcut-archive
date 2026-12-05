@@ -8,12 +8,27 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from modules import brandmap as BM  # noqa: E402
+from modules.core import H, W  # noqa: E402
+
+
+def prefecture_camera_hd(rings: list[list[tuple[float, float]]]) -> float:
+    """Frame the dominant prefecture polygon while leaving a readable margin."""
+    ring = BM.widest_ring(rings)
+    x0, y0, x1, y1 = BM.extent([ring])
+    seat = BM.unit_seat(ring)
+    lat0 = float(seat['lat'])
+    cs = abs(math.cos(math.radians(lat0)))
+    dx = max(abs(x0 - seat['lon']), abs(x1 - seat['lon'])) * cs
+    dy = max(abs(y0 - lat0), abs(y1 - lat0))
+    # The camera is centred on the interior label seat, not the bbox midpoint.
+    return round(max(dy / 0.36, dx * H / (0.40 * W), 0.12), 3)
 
 
 def build(data_path: Path, out_path: Path, plan_path: Path | None = None) -> dict:
@@ -42,15 +57,17 @@ def build(data_path: Path, out_path: Path, plan_path: Path | None = None) -> dic
             'iso': x['iso_3166_2'],
             'name': x['prefecture_en'],
             't_on': t_on,
-            'cam': {'lon': round(seat['lon'], 5), 'lat': round(seat['lat'], 5), 'hd': 5.6},
+            'cam': {'lon': round(seat['lon'], 5), 'lat': round(seat['lat'], 5),
+                    'hd': prefecture_camera_hd(geom['rings'])},
             'cut': True,
-            'cut_lead': 0.32,
-            'cut_settle': 0.15,
-            'brand': {'key': key, 'wordmark': x['display_name'], 'voice_name': spoken},
+            'cut_lead': 0.0,
+            'cut_settle': 0.0,
+            # Global-facing wordmarks use the vetted spoken/Latin name, not
+            # Japanese-only display text; this remains exact typography, not a
+            # fabricated or imitated logo.
+            'brand': {'key': key, 'wordmark': spoken, 'voice_name': spoken},
             'caption': f'{spoken} — {x["prefecture_en"]}',
-            # The official multi-word wordmarks do not fit inside these narrow,
-            # tapering prefectures; use a leader to the true geometry seat.
-            'display_mode': 'callout' if x['iso_3166_2'] in {'JP-30', 'JP-35', 'JP-41'} else 'auto',
+            'display_mode': 'pinned',
             'source_order': int(x['route_order']),
         })
 
@@ -72,6 +89,7 @@ def build(data_path: Path, out_path: Path, plan_path: Path | None = None) -> dic
         'col': '#EAB308', 'alpha': 0.94, 'outline': 4,
         'logo_w': 230, 'logo_lead': 0.0, 'logo_off': 41.8,
         'wordmark_policy': 'active', 'wordmark_min_px': 112,
+        'in_region_wordmarks': True,
         'wordmark_font_size': 112, 'cut_push': 1.10,
         'cta_caption': 'Which region surprised you most?',
         'sfx_pop_lead': 0.12, 'beat_captions': True, 'deck': 'rigid',

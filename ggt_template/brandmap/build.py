@@ -114,7 +114,8 @@ def cut_points(spec):
     for r in spec['regions']:
         cam = r.get('cam') or {}
         if r.get('cut'):
-            t = round(float(r['t_on']) - float(r.get('cut_lead', 0.62)), 3)
+            lead = 0.0 if spec.get('in_region_wordmarks') else float(r.get('cut_lead', 0.62))
+            t = round(float(r['t_on']) - lead, 3)
             out.append(dict(t=t, kind='beat',
                             pose=(float(cam['lon']), float(cam['lat']), float(cam['hd']))))
     for s in outro_shots(spec)[1:]:
@@ -206,6 +207,18 @@ def camera(spec):
         if i > 0:
             lo, la, hd = cuts[i - 1]['pose']
             if cuts[i - 1]['kind'] == 'beat':
+                if spec.get('in_region_wordmarks'):
+                    # Keep the active brand on its own prefecture for the full
+                    # voice/caption beat; do not pre-pan away while its wordmark
+                    # is still the active one.
+                    keys.append((round(t0, 4), lo, la, hd))
+                    # Freeze through the final display frame; the next camera
+                    # pose must not interpolate into the outgoing wordmark.
+                    pre = round(t1 - 0.0001, 4)
+                    if pre > t0 + 1e-6:
+                        keys.append((pre, lo, la, hd))
+                        holds.add(pre)
+                    continue
                 # enter 16 % wide and ~2 % off-axis: the push-in plus the drift
                 # keeps a single-state beat alive without a continental pan
                 push = float(spec.get('cut_push', PUSH))

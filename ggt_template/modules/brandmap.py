@@ -312,6 +312,7 @@ def BrandMap(regions, units=None, a=0.0, b=10.0, col=(234, 179, 8),
 def from_spec(spec, country=None, host=None):
     """Build both elements from a loaded spec dict (see brandmap/spec/*.json)."""
     country = country or spec['country']
+    in_region = bool(spec.get('in_region_wordmarks'))
     units = country_units(country)
     regions = []
     for i, r in enumerate(spec['regions']):
@@ -327,7 +328,7 @@ def from_spec(spec, country=None, host=None):
                             rings=g['rings'], lon=float(lon), lat=float(lat),
                             t_on=float(r['t_on']), brand=r['brand'],
                             logo_w=r.get('logo_w'), caption=r.get('caption', ''),
-                            display_mode=r.get('display_mode', 'pinned'),
+                            display_mode=('pinned' if in_region else r.get('display_mode', 'pinned')),
                             beat_hd=r.get('beat_hd'), off=r.get('off'),
                             off_out=r.get('off_out'), hd_beat=r.get('hd_beat'),
                             hd_out=r.get('hd_out')))
@@ -347,7 +348,7 @@ def from_spec(spec, country=None, host=None):
         iso_count[r_['iso']] = iso_count.get(r_['iso'], 0) + 1
     iso_seen = {}
     for r_ in regions:
-        if r_['display_mode'] == 'callout':
+        if r_['display_mode'] == 'callout' and not in_region:
             # The wordmark is rendered in a screen-space card by the episode
             # builder; it is not a geographic pin and must not be squeezed into
             # a tiny or false position inside a crowded prefecture.
@@ -364,7 +365,7 @@ def from_spec(spec, country=None, host=None):
         if r_['display_mode'] == 'auto':
             beat_hd = max(0.01, float(r_.get('beat_hd') or hd_ref))
             min_px = float(spec.get('wordmark_min_px', 96))
-            if float(r_.get('geo_w') or 0.0) * H / beat_hd < min_px:
+            if float(r_.get('geo_w') or 0.0) * H / beat_hd < min_px and not in_region:
                 r_['display_mode'] = 'callout'
                 r_['geo_w'] = 0.0
                 r_['spr_scale'] = 1.0
@@ -664,11 +665,29 @@ def seat_region(r, hd_ref=10.2, base_px=205.0, margin=0.82, rows=1, row=0):
     cs = math.cos(math.radians(seat['lat']))
     e = min(aspect, LOGO_MAX_H)
     hw, hh = (1.0 + 2 * KEYLINE) / 2.0, (e + 2 * KEYLINE) / 2.0
-    while fit > 0.02:
-        if all(inside([ring], seat['lon'] + sx * fit * hw / cs,
-                      seat['lat'] + sy * fit * hh)
-               for sx in (-1, 1) for sy in (-1, 1)):
-            break
+    def footprint_inside(width):
+        # Corner-only tests miss concave coasts: both corners can be land while
+        # the long edge between them crosses a bay or a narrow peninsula neck.
+        # Probe each edge densely and shrink until the whole rectangular ink
+        # footprint stays in the same prefecture.
+        steps = 48
+        for i in range(steps + 1):
+            f = i / steps
+            points = (
+                (seat['lon'] + (-hw + 2 * hw * f) * width / cs,
+                 seat['lat'] - hh * width),
+                (seat['lon'] + (-hw + 2 * hw * f) * width / cs,
+                 seat['lat'] + hh * width),
+                (seat['lon'] - hw * width / cs,
+                 seat['lat'] + (-hh + 2 * hh * f) * width),
+                (seat['lon'] + hw * width / cs,
+                 seat['lat'] + (-hh + 2 * hh * f) * width),
+            )
+            if any(not inside([ring], lo, la) for lo, la in points):
+                return False
+        return True
+
+    while fit > 0.02 and not footprint_inside(fit):
         fit *= 0.96
     base = float(base_px) * float(hd_ref) / float(H)      # same unit as `fit`
     geo = min(fit, base)
