@@ -8,7 +8,7 @@
   "logo_w": 205,
   "logo_lead": 0.0,
   "sfx_pop_lead": 0.22,
-  "beat_captions": false,
+  "beat_captions": true,
   "deck": "rigid",
   "fps": 30,
   "total": 29.8,
@@ -30,10 +30,10 @@
     {
       "name": "JAPAN",
       "arrive": 25.42,
-      "lon": 135.45,
-      "lat": 35.05,
-      "hd": 19.2,
-      "hd1": 18.7,
+      "lon": 134.9,
+      "lat": 35.0,
+      "hd": 15.2,
+      "hd1": 14.8,
       "caption": "8 brands,\n8 prefectures",
       "caption_t": [
         25.52,
@@ -224,7 +224,7 @@
       "cam": {
         "lon": 137.156,
         "lat": 35.082,
-        "hd": 10.2
+        "hd": 6.0
       }
     },
     {
@@ -242,7 +242,7 @@
       "cam": {
         "lon": 137.726,
         "lat": 34.711,
-        "hd": 10.2
+        "hd": 6.0
       }
     },
     {
@@ -260,7 +260,7 @@
       "cam": {
         "lon": 139.638,
         "lat": 35.444,
-        "hd": 10.2
+        "hd": 6.0
       }
     },
     {
@@ -284,7 +284,7 @@
       "cam": {
         "lon": 139.746,
         "lat": 35.667,
-        "hd": 10.2
+        "hd": 6.0
       }
     },
     {
@@ -302,7 +302,7 @@
       "cam": {
         "lon": 135.574,
         "lat": 34.739,
-        "hd": 10.2
+        "hd": 6.0
       }
     },
     {
@@ -320,7 +320,7 @@
       "cam": {
         "lon": 135.757,
         "lat": 34.968,
-        "hd": 10.2
+        "hd": 6.0
       }
     },
     {
@@ -338,7 +338,7 @@
       "cam": {
         "lon": 132.566,
         "lat": 34.568,
-        "hd": 10.2
+        "hd": 6.0
       }
     },
     {
@@ -356,7 +356,7 @@
       "cam": {
         "lon": 130.879,
         "lat": 33.883,
-        "hd": 10.2
+        "hd": 6.0
       }
     }
   ],
@@ -413,5 +413,6 @@
       "hq": "2-1-1 Nakashima, Kokurakita-ku, Kitakyushu, Fukuoka 802-8601",
       "url": "https://jp.toto.com/company/profile/"
     }
-  ]
+  ],
+  "cta_caption": "Which brand did I miss?"
 }
