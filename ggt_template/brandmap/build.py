@@ -56,8 +56,14 @@ def load(path):
     spec = json.loads(Path(path).read_text())
     base = Path(path).resolve().parents[2]          # ggt_template/
     for r in spec['regions']:
-        f = r['brand']['file']
-        r['brand']['file'] = str((base / f).resolve())
+        br = r.setdefault('brand', {})
+        f = br.get('file')
+        if f:
+            br['file'] = str((base / f).resolve())
+        elif not br.get('wordmark'):
+            raise ValueError(f"{r.get('key')}: brand needs a logo file or exact wordmark")
+        if br.get('wordmark'):
+            br['wordmark_font_size'] = int(spec.get('wordmark_font_size', 112))
     return spec
 
 
@@ -108,7 +114,7 @@ def cut_points(spec):
     for r in spec['regions']:
         cam = r.get('cam') or {}
         if r.get('cut'):
-            t = round(float(r['t_on']) - 0.62, 3)
+            t = round(float(r['t_on']) - float(r.get('cut_lead', 0.62)), 3)
             out.append(dict(t=t, kind='beat',
                             pose=(float(cam['lon']), float(cam['lat']), float(cam['hd']))))
     for s in outro_shots(spec)[1:]:
@@ -147,7 +153,8 @@ def targets(spec):
             # A cut beat starts its own segment: one target, the pose it settles
             # on after the push-in (camera() opens it 16 % wider and a little
             # off-axis, so the beat still moves without travelling the continent).
-            out.append(dict(t=round(r['t_on'] + 1.0, 3), lon=cam['lon'], lat=cam['lat'],
+            out.append(dict(t=round(r['t_on'] + float(r.get('cut_settle', 1.0)), 3),
+                            lon=cam['lon'], lat=cam['lat'],
                             hd=cam['hd']))
             continue
         out.append(dict(t=round(r['t_on'] - lead, 3), lon=cam['lon'], lat=cam['lat'],
@@ -201,8 +208,9 @@ def camera(spec):
             if cuts[i - 1]['kind'] == 'beat':
                 # enter 16 % wide and ~2 % off-axis: the push-in plus the drift
                 # keeps a single-state beat alive without a continental pan
+                push = float(spec.get('cut_push', PUSH))
                 seg = [dict(t=0.02, lon=lo + 0.02 * hd, lat=la + 0.015 * hd,
-                            hd=hd * PUSH)] + seg
+                            hd=hd * push)] + seg
             else:
                 seg = [dict(t=0.0, lon=lo, lat=la, hd=hd)] + seg
         k, h = plan_glides(seg, t1 - t0, hook_k=(1.6 if i == 0 else 1.0),
@@ -320,8 +328,49 @@ def still(spec, t, merc=None, keys=None, holds=None, els=None, text=True):
     rgb, cam = render_still(keys, holds, els, t, merc=merc)
     fr = rgb.convert('RGBA')
     if text:
+        draw_active_callout(fr, cam, els, t, spec)
         draw_text(fr, title_sprites(spec), t, spec)
     return fr.convert('RGB'), cam
+
+
+def draw_active_callout(fr, cam, els, t, spec):
+    """Render one active small-region wordmark, connected to its true polygon seat."""
+    if spec.get('wordmark_policy') != 'active' or not els:
+        return
+    regions = els[0].get('regions') or []
+    lead = float(spec.get('logo_lead', 0.0))
+    r = BM.active_region(regions, t, lead)
+    if not r or r.get('display_mode') != 'callout':
+        return
+    off = spec.get('logo_off')
+    if off is not None and t >= float(off) + 0.35:
+        return
+    alpha = 1.0 if off is None or t <= float(off) else \
+        max(0.0, 1.0 - (float(t) - float(off)) / 0.35)
+    if alpha <= 0:
+        return
+    br = r.get('brand') or {}
+    label = br.get('wordmark')
+    if not label:
+        return
+    ax, ay = cam(*r['anchor'])
+    x0, x1, y0, y1 = 70, W - 70, 870, 1060
+    d = ImageDraw.Draw(fr)
+    join_x = min(x1 - 24, max(x0 + 24, ax))
+    join_y = y0 if ay < y0 else y1
+    d.line([(ax, ay), (join_x, join_y)], fill=(255, 255, 255, int(230 * alpha)),
+           width=5)
+    rr = 10
+    d.ellipse((ax - rr, ay - rr, ax + rr, ay + rr),
+              fill=(234, 179, 8, int(255 * alpha)),
+              outline=(255, 255, 255, int(255 * alpha)), width=3)
+    d.rounded_rectangle((x0, y0, x1, y1), radius=28,
+                        fill=(8, 12, 18, int(230 * alpha)),
+                        outline=(234, 179, 8, int(245 * alpha)), width=4)
+    spr = BM.wordmark_sprite(label, width=x1 - x0 - 72,
+                             font_size=int(br.get('wordmark_font_size', 112)),
+                             max_height=y1 - y0 - 48)
+    paste(fr, spr, W / 2, (y0 + y1) / 2, al=alpha)
 
 
 def sheet(spec, times, out, merc=None):
@@ -393,6 +442,8 @@ def qc(spec, keys, holds, els, step=0.25):
     regions = els[0]['regions']
     cap = captions(spec)
     lead = float(spec.get('logo_lead', 0.0))
+    policy = spec.get('wordmark_policy', 'cumulative')
+    logo_off = spec.get('logo_off')
     bad = []
     prev = None
     moved = 0
@@ -404,9 +455,15 @@ def qc(spec, keys, holds, els, step=0.25):
             if abs(math.log(hd / prev[2])) > 1e-4 or math.hypot(lon - prev[0], lat - prev[1]) > 1e-4:
                 moved += 1
         prev = (lon, lat, hd)
-        d = BM.deck(regions, cam, float(t), lead)
+        d = BM.deck(regions, cam, float(t), lead, policy=policy, t_off=logo_off)
         live = [q for q in d if q['edge'] >= 0.999]
-        want = [r['key'] for r in regions if r['t_on'] + lead <= t]
+        if policy == 'active':
+            active = BM.active_region(regions, float(t), lead)
+            want = [active['key']] if active and active.get('display_mode') != 'callout' \
+                and (logo_off is None or float(t) < float(logo_off) + 0.35) else []
+        else:
+            want = [r['key'] for r in regions
+                    if r['t_on'] + lead <= t and r.get('display_mode') != 'callout']
         if len(d) != len(want):
             bad.append((round(float(t), 2), 'MISSING', ','.join(want) + ' vs ' + ','.join(x['key'] for x in d), None))
         by = {r['key']: r for r in regions}
@@ -442,8 +499,18 @@ def qc(spec, keys, holds, els, step=0.25):
 
     # Containment: the four corners of every live mark inside its own polygon.
     checks = []
-    for r in regions:
-        checks += [r['t_on'] + 0.9, r['t_on'] + 1.7]
+    own_samples = {}
+    for i, r in enumerate(regions):
+        if policy == 'active':
+            beat_end = regions[i + 1]['t_on'] if i + 1 < len(regions) \
+                else float(outro_shots(spec)[0]['arrive'])
+            gap = max(0.05, beat_end - r['t_on'])
+            own_samples[r['key']] = r['t_on'] + min(0.30, gap * 0.40)
+            checks += [r['t_on'] + min(0.30, gap * 0.40),
+                       r['t_on'] + min(0.55, gap * 0.70)]
+        else:
+            own_samples[r['key']] = r['t_on'] + 0.9
+            checks += [r['t_on'] + 0.9, r['t_on'] + 1.7]
     for s in outro_shots(spec):
         base = float(s['arrive'])
         checks += [base + 0.9, base + 2.0, min(spec['total'] - 0.15, base + 4.2)]
@@ -452,13 +519,14 @@ def qc(spec, keys, holds, els, step=0.25):
     for t in checks:
         lon, lat, hd, rot = pose_at(t, keys, holds)
         cam = Cam(lon, lat, hd, rot)
-        d = {q['key']: q for q in BM.deck(regions, cam, t, lead)}
+        d = {q['key']: q for q in BM.deck(regions, cam, t, lead,
+                                            policy=policy, t_off=logo_off)}
         for r in regions:
             q = d.get(r['key'])
             if q is None:
                 continue
             ring = BM.widest_ring(r['rings'])
-            poly = [cam(lo, la) for lo, la in ring[::2]]
+            poly = [cam(lo, la) for lo, la in ring]
             x0, y0, x1, y1 = q['ink']
             for cx, cy in ((x0, y0), (x1, y0), (x0, y1), (x1, y1)):
                 if not _poly_hit(poly, cx, cy):
@@ -466,11 +534,17 @@ def qc(spec, keys, holds, els, step=0.25):
                                 [round(cx), round(cy)]))
                     break
     for r in regions:
-        lon, lat, hd, rot = pose_at(r['t_on'] + 0.9, keys, holds)
+        if r.get('display_mode') == 'callout':
+            if not BM.inside(r['rings'], *r['anchor']):
+                bad.append((round(r['t_on'], 2), 'CALLOUT_ANCHOR_OUTSIDE', r['key'], None))
+            continue
+        t = own_samples[r['key']]
+        lon, lat, hd, rot = pose_at(t, keys, holds)
         cam = Cam(lon, lat, hd, rot)
-        q = {x['key']: x for x in BM.deck(regions, cam, r['t_on'] + 0.9, lead)}.get(r['key'])
+        q = {x['key']: x for x in BM.deck(regions, cam, t, lead,
+                                           policy=policy, t_off=logo_off)}.get(r['key'])
         if q is None:
-            bad.append((round(r['t_on'], 2), 'OWN_MARK_MISSING', r['key'], None))
+            bad.append((round(t, 2), 'OWN_MARK_MISSING', r['key'], None))
             continue
         sizes[r['key']] = round(q['ink'][2] - q['ink'][0], 1)
         if q['edge'] < 0.999:
@@ -478,17 +552,18 @@ def qc(spec, keys, holds, els, step=0.25):
     # every earlier mark whose seat is inside the frame must be drawn on every
     # later beat: the accumulation is the format, so a mark may leave only with
     # its land, never by a rule of the deck.
-    for r in regions[1:]:
-        t = r['t_on'] + 0.9
-        lon, lat, hd, rot = pose_at(t, keys, holds)
-        cam = Cam(lon, lat, hd, rot)
-        have = {q['key'] for q in BM.deck(regions, cam, t, lead)}
-        for q0 in regions:
-            if q0['t_on'] + lead > t:
-                continue
-            ax, ay = cam(*q0['anchor'])
-            if 20 <= ax <= W - 20 and 20 <= ay <= H - 20 and q0['key'] not in have:
-                bad.append((round(t, 2), 'MARK_LOST', q0['key'], None))
+    if policy != 'active':
+        for r in regions[1:]:
+            t = r['t_on'] + 0.9
+            lon, lat, hd, rot = pose_at(t, keys, holds)
+            cam = Cam(lon, lat, hd, rot)
+            have = {q['key'] for q in BM.deck(regions, cam, t, lead)}
+            for q0 in regions:
+                if q0['t_on'] + lead > t or q0.get('display_mode') == 'callout':
+                    continue
+                ax, ay = cam(*q0['anchor'])
+                if 20 <= ax <= W - 20 and 20 <= ay <= H - 20 and q0['key'] not in have:
+                    bad.append((round(t, 2), 'MARK_LOST', q0['key'], None))
     return dict(ok=not bad, findings=bad[:40],
                 motion_share=round(moved / max(1, len(samples) - 1), 3),
                 logo_px=sizes, frames=len(samples))
@@ -633,36 +708,37 @@ def sheet_from_video(spec, video, out, step=0.4, cols=6, w=240):
 
 
 def description(spec):
-    """The YouTube description for one episode: credits + trademark notice.
-
-    The deck is made of real company marks, so the upload needs two things the
-    licence manifest cannot carry on its own: the map/source credits the factory
-    rules ask for, and the statement that every logo is its owner's trademark,
-    reproduced to show where that company is headquartered. HQ sources come from
-    the spec so the description can be checked line by line against it.
-    """
+    """Credits and per-entity location evidence for this BrandMap episode."""
     regions = spec['regions']
     brands = ', '.join(r['caption'].split(' — ')[0] for r in regions)
     src = spec.get('sources') or []
+    unit_name = spec.get('unit_name', 'region')
+    unit_plural = {'prefecture': 'prefectures', 'state': 'states'}.get(
+        unit_name, unit_name + 's')
     out = [
         spec.get('title', spec['slug']),
         '',
-        f"{len(regions)} brands, {len(regions)} places. Every mark sits on the "
-        f"{spec.get('unit_name', 'region')} its company is headquartered in.",
+        f"{len(regions)} entries across {len({r['iso'] for r in regions})} distinct "
+        f"{unit_plural}. Locations use the official "
+        'company-location/head-office evidence in each source record; screen framing anchors '
+        'come from prefecture geometry and are not company-address coordinates.',
         '',
         'Brands: ' + brands,
         '',
-        'Sources (company headquarters):',
+        'Official location sources and basis:',
     ]
     for s in src:
-        out.append(f"- {s['brand']}: {s['hq']} ({s['url']})")
+        out.append(f"- {s['brand']} — {s['prefecture']} ({s['iso']}): {s['hq']} "
+                   f"— Basis: {s.get('basis', 'official company location')} ({s['url']})")
+        if s.get('caveats'):
+            out.append(f"  Note: {s['caveats']}")
     out += [
         '',
         'Map: NASA Blue Marble Next Generation via NASA GIBS (public domain). '
         'Borders: Natural Earth (public domain).',
-        'Logos: each logo is the trademark of its owner and is shown here to '
-        'identify the company behind a location; they are not affiliated with or '
-        'endorsing this video.',
+        'Brand names are shown as exact text wordmarks unless a separately cleared '
+        'logo asset is supplied. This editorial location mapping is not affiliated '
+        'with or endorsed by the named companies.',
     ]
     return '\n'.join(out) + '\n'
 

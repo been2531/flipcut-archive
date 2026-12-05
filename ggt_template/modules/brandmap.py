@@ -38,14 +38,22 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
-from .core import W, H, env, paste
+from .core import W, H, env, paste, text_sprite
 from . import boundary
 
 KIND_FILL = 'factory_brandmap_fill'
 KIND_LOGO = 'factory_brandmap_logo'
 
-NE_ADMIN1 = Path('/workspace/research/ne/admin1/ne_10m_admin_1_states_provinces.shp')
-NE_ADMIN0 = Path('/workspace/research/ne/admin0/ne_10m_admin_0_countries.shp')
+REPO_ROOT = Path(__file__).resolve().parents[2]
+_RUNTIME_ADMIN1 = Path('/workspace/research/ne/admin1/ne_10m_admin_1_states_provinces.shp')
+_BUNDLED_ADMIN1 = (REPO_ROOT / 'ggt_template/data/boundaries/'
+                   'natural_earth_10m_admin1_japan_v5.1.1/'
+                   'ne_10m_admin_1_states_provinces.shp')
+_RUNTIME_ADMIN0 = Path('/workspace/research/ne/admin0/ne_10m_admin_0_countries.shp')
+_BUNDLED_ADMIN0 = (REPO_ROOT / 'flipcut/timelapse/data/ne_admin0/'
+                   'ne_10m_admin_0_countries.shp')
+NE_ADMIN1 = _RUNTIME_ADMIN1 if _RUNTIME_ADMIN1.is_file() else _BUNDLED_ADMIN1
+NE_ADMIN0 = _RUNTIME_ADMIN0 if _RUNTIME_ADMIN0.is_file() else _BUNDLED_ADMIN0
 
 _GEOM = {}
 _GEOM0 = {}
@@ -235,6 +243,27 @@ def logo_sprite(path, width, shadow=True, ink=None, height=None, crop=None):
     return o
 
 
+def wordmark_sprite(text, width, font_size=112, max_height=None):
+    """Exact text treatment for a brand with no cleared logo asset.
+
+    This is deliberately neutral typography, not a generated or imitated logo.
+    """
+    text = str(text or '').strip()
+    if not text:
+        raise ValueError('a text wordmark needs a non-empty exact brand name')
+    base = text_sprite(text, int(font_size), (255, 255, 255),
+                       stroke=max(3, int(font_size) // 16), sc=(8, 10, 14))
+    scale = float(width) / max(1, base.width)
+    if max_height:
+        scale = min(scale, float(max_height) / max(1, base.height))
+    size = (max(1, int(round(base.width * scale))),
+            max(1, int(round(base.height * scale))))
+    out = base.resize(size, Image.LANCZOS) if size != base.size else base
+    out.info['ink'] = (0, 0, out.width, out.height)
+    out.info['box'] = (0, 0, out.width, out.height)
+    return out
+
+
 # --------------------------------------------------------------------------- #
 # elements
 # --------------------------------------------------------------------------- #
@@ -252,7 +281,8 @@ def _emit(e, host):
 def BrandMap(regions, units=None, a=0.0, b=10.0, col=(234, 179, 8),
              alpha=0.90, outline=4, mesh=(255, 255, 255, 108), mesh_w=2,
              logo_w=230, logo_lead=0.22, logo_off=None, host=None, txt='brandmap',
-             country=None, lift=0.0, border=None, rigid=True):
+             country=None, lift=0.0, border=None, rigid=True,
+             wordmark_policy='cumulative'):
     """Emit the fill element and the logo element for one episode.
 
     regions: [{iso, name, t_on, lon, lat, brand:{key,file}, logo_w?, label?}]
@@ -269,7 +299,8 @@ def BrandMap(regions, units=None, a=0.0, b=10.0, col=(234, 179, 8),
                   country=country, lift=lift, border=border)
     e_logo = dict(kind=KIND_LOGO, regions=list(regions), a=a, b=b,
                   logo_w=logo_w, lead=logo_lead, t_off=logo_off,
-                  rigid=rigid, txt=txt + ':logos', layer='over')
+                  rigid=rigid, policy=wordmark_policy,
+                  txt=txt + ':logos', layer='over')
     out = [_emit(e_fill, host)]
     if host is not None:
         _emit(e_logo, host)
@@ -287,13 +318,16 @@ def from_spec(spec, country=None, host=None):
         g = admin1(country, r['iso'])
         lon, lat = (r.get('lon'), r.get('lat'))
         if lon is None or lat is None:
-            lon, lat = centroid(g['rings'])
+            seat = unit_seat(widest_ring(g['rings']))
+            lon, lat = seat['lon'], seat['lat']
         if not inside(g['rings'], lon, lat):
-            raise ValueError(f"{r['key']}: ({lon},{lat}) is outside {r['iso']}")
+            seat = unit_seat(widest_ring(g['rings']))
+            lon, lat = seat['lon'], seat['lat']
         regions.append(dict(key=r['key'], iso=r['iso'], name=r.get('name') or g['name'],
                             rings=g['rings'], lon=float(lon), lat=float(lat),
                             t_on=float(r['t_on']), brand=r['brand'],
                             logo_w=r.get('logo_w'), caption=r.get('caption', ''),
+                            display_mode=r.get('display_mode', 'pinned'),
                             beat_hd=r.get('beat_hd'), off=r.get('off'),
                             off_out=r.get('off_out'), hd_beat=r.get('hd_beat'),
                             hd_out=r.get('hd_out')))
@@ -308,14 +342,34 @@ def from_spec(spec, country=None, host=None):
     base_px = float(spec.get('logo_w', 230))
     iso_count = {}
     for r_ in regions:
+        if r_['display_mode'] == 'callout':
+            continue
         iso_count[r_['iso']] = iso_count.get(r_['iso'], 0) + 1
     iso_seen = {}
     for r_ in regions:
+        if r_['display_mode'] == 'callout':
+            # The wordmark is rendered in a screen-space card by the episode
+            # builder; it is not a geographic pin and must not be squeezed into
+            # a tiny or false position inside a crowded prefecture.
+            seat = unit_seat(widest_ring(r_['rings']))
+            r_['anchor'] = (float(seat['lon']), float(seat['lat']))
+            r_['geo_w'] = 0.0
+            r_['spr_scale'] = 1.0
+            continue
         k = iso_seen.get(r_['iso'], 0)
         iso_seen[r_['iso']] = k + 1
         seat_region(r_, hd_ref=hd_ref, base_px=base_px,
                     margin=float(spec.get('logo_fit_margin', 0.82)),
                     rows=iso_count[r_['iso']], row=k)
+        if r_['display_mode'] == 'auto':
+            beat_hd = max(0.01, float(r_.get('beat_hd') or hd_ref))
+            min_px = float(spec.get('wordmark_min_px', 96))
+            if float(r_.get('geo_w') or 0.0) * H / beat_hd < min_px:
+                r_['display_mode'] = 'callout'
+                r_['geo_w'] = 0.0
+                r_['spr_scale'] = 1.0
+            else:
+                r_['display_mode'] = 'pinned'
     # b = end of the ELEMENT lifetime. It must be the episode length, not a
     # default: at `b` the fills and the deck fade out (env()), so a 20 s default
     # deleted the whole accumulated belt during a 27 s outro — the map went empty
@@ -333,7 +387,8 @@ def from_spec(spec, country=None, host=None):
                     border=spec.get('border'),
                     mesh=tuple(spec.get('mesh') or (255, 255, 255, 108)),
                     mesh_w=int(spec.get('mesh_w', 2)),
-                    rigid=(spec.get('deck', 'flow') == 'rigid'))
+                    rigid=(spec.get('deck', 'flow') == 'rigid'),
+                    wordmark_policy=spec.get('wordmark_policy', 'cumulative'))
 
 
 def _rgb(v):
@@ -428,9 +483,13 @@ def draw_fill(fr, view, e, t):
                            width=int(e.get('mesh_w') or 2), joint='curve')
         fr.alpha_composite(ov)
 
+    drawn_units = set()
     for r in e['regions']:
         if t < r['t_on']:
             continue
+        if r['iso'] in drawn_units:
+            continue
+        drawn_units.add(r['iso'])
         u = min(1.0, (t - r['t_on']) / 0.42)
         a = float(e.get('alpha') or 0.9) * (0.35 + 0.65 * u)
         # Rings that project to a few pixels are the prefecture's outlying
@@ -482,10 +541,14 @@ def _outline(fr, view, rings, col, u, al):
 _ASPECT = {}
 
 
-def logo_aspect(path, crop=None):
-    """Height / width of the mark's own ink (after trim and `crop`)."""
-    key = (str(path), tuple(crop or ()))
+def logo_aspect(path=None, crop=None, wordmark=None, font_size=112):
+    """Height / width of a cleared logo or the exact text fallback."""
+    key = (str(path or ''), tuple(crop or ()), str(wordmark or ''), int(font_size))
     if key in _ASPECT:
+        return _ASPECT[key]
+    if not path:
+        im = wordmark_sprite(wordmark, 1200, font_size=font_size)
+        _ASPECT[key] = im.height / max(1.0, float(im.width))
         return _ASPECT[key]
     im = Image.open(path).convert('RGBA')
     bb = im.getchannel('A').point(lambda v: 255 if v > 12 else 0).getbbox()
@@ -588,7 +651,10 @@ def seat_region(r, hd_ref=10.2, base_px=205.0, margin=0.82, rows=1, row=0):
         dy = (row - (rows - 1) / 2.0) * span
         seat = dict(seat, lat=seat['lat'] + dy,
                     clr=(seat['clr'][0], seat['clr'][1], span / 2.0, span / 2.0))
-    aspect = logo_aspect(r['brand']['file'], r.get('brand', {}).get('crop'))
+    br = r.get('brand') or {}
+    aspect = logo_aspect(br.get('file'), br.get('crop'),
+                         wordmark=br.get('wordmark'),
+                         font_size=br.get('wordmark_font_size', 112))
     fit = mark_fit(seat, aspect, margin)
     # The four cardinal clearances bound the rectangle only at the anchor's own
     # latitude/longitude: on a unit that tapers away from its seat (Kanagawa's
@@ -670,7 +736,13 @@ def draw_logo(fr, view, e, t):
         deck = 1.0 - min(1.0, (t - off) / 0.35)
         if deck <= 0:
             return
-    for r in e['regions']:
+    regions = e['regions']
+    if e.get('policy') == 'active':
+        r = active_region(regions, t, lead)
+        regions = [r] if r and r.get('display_mode') != 'callout' else []
+    for r in regions:
+        if r.get('display_mode') == 'callout':
+            continue
         _emit_mark(fr, r, view, t, lead, b, deck)
 
 
@@ -682,13 +754,19 @@ def _sprite(r, w):
     step = 1 if w < 64 else 2 if w < 150 else 4
     w = max(8, int(round(float(w) / step)) * step)
     br = r.get('brand') or {}
-    key = (br['file'], int(w), tuple(br.get('crop') or ()))
+    key = (br.get('file'), br.get('wordmark'), int(w), tuple(br.get('crop') or ()),
+           int(br.get('wordmark_font_size', 112)))
     if key in _SPRITES:
         return _SPRITES[key]
     if len(_SPRITES) > 240:
         _SPRITES.clear()
-    s = logo_sprite(br['file'], int(w), height=int(w * LOGO_MAX_H),
-                    crop=br.get('crop'))
+    if br.get('file'):
+        s = logo_sprite(br['file'], int(w), height=int(w * LOGO_MAX_H),
+                        crop=br.get('crop'))
+    else:
+        s = wordmark_sprite(br.get('wordmark'), int(w),
+                             font_size=br.get('wordmark_font_size', 112),
+                             max_height=int(w * LOGO_MAX_H))
     _SPRITES[key] = s
     return s
 
@@ -700,7 +778,14 @@ LOGO_MAX_H = 0.74          # tallest mark = 74 % of the deck width (Honda/H)
 # --------------------------------------------------------------------------- #
 # QC helpers used by the builder
 # --------------------------------------------------------------------------- #
-def deck(regions, view, t, lead=0.0, logo_w=None, rigid=None):
+def active_region(regions, t, lead=0.0):
+    """Return the newest arrived entry; this is the single visible beat."""
+    live = [r for r in regions if float(t) >= float(r['t_on']) + float(lead)]
+    return max(live, key=lambda r: (float(r['t_on']), str(r['key']))) if live else None
+
+
+def deck(regions, view, t, lead=0.0, logo_w=None, rigid=None,
+         policy='cumulative', t_off=None):
     """Public: the deck at `t` — one entry per mark that has arrived.
 
     `box` is the drawn footprint (keyline and shadow included) and `ink` the
@@ -712,7 +797,15 @@ def deck(regions, view, t, lead=0.0, logo_w=None, rigid=None):
     """
     hd = float(getattr(view, 'hd', 0) or 0)
     out = []
+    if policy == 'active':
+        current = active_region(regions, t, lead)
+        if current is None or current.get('display_mode') == 'callout' or \
+                (t_off is not None and float(t) >= float(t_off) + 0.35):
+            return out
+        regions = [current]
     for r in regions:
+        if r.get('display_mode') == 'callout':
+            continue
         t0 = r['t_on'] + lead
         if t < t0 or hd <= 0:
             continue

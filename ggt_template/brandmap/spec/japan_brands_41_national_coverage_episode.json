@@ -1,0 +1,2032 @@
+{
+  "slug": "japan_brands_41_national_coverage",
+  "title": "41 Brands, 41 Prefectures — Japan",
+  "country": "Japan",
+  "unit_name": "prefecture",
+  "col": "#EAB308",
+  "alpha": 0.94,
+  "outline": 4,
+  "logo_w": 230,
+  "logo_lead": 0.0,
+  "logo_off": 59.654,
+  "wordmark_policy": "active",
+  "wordmark_min_px": 112,
+  "wordmark_font_size": 112,
+  "cut_push": 1.1,
+  "cta_caption": "Which region surprised you most?",
+  "sfx_pop_lead": 0.12,
+  "beat_captions": true,
+  "deck": "rigid",
+  "fps": 30,
+  "total": 64.3,
+  "arrive_lead": 0.18,
+  "hold_beat": 0.62,
+  "hook": {
+    "lon": 137.2,
+    "lat": 37.2,
+    "hd": 16.4,
+    "kicker": "JAPAN",
+    "title": [
+      "41 BRANDS",
+      "41 PREFECTURES"
+    ],
+    "t0": 0.28,
+    "t1": 4.678,
+    "hold_to": 3.848
+  },
+  "outro": {
+    "name": "JAPAN",
+    "arrive": 60.004,
+    "lon": 138.4,
+    "lat": 37.2,
+    "hd": 16.3,
+    "hd1": 16.0,
+    "caption": "41 brands.\n41 prefectures.",
+    "caption_t": [
+      60.104,
+      64.3
+    ]
+  },
+  "narration": {
+    "voice": "M1",
+    "speed": 1.1,
+    "bgm": "assets/audio/bgm_docu_suspense_loop_01.wav",
+    "bed_db": -22.0,
+    "lift_db": 8.0,
+    "target_lufs": -14.5,
+    "max_tp": -2.0,
+    "timeline": "audio-first",
+    "hook_t": 0.28,
+    "hook_gap": 0.45,
+    "beat_min": 0.9,
+    "beat_gap": 0.12,
+    "outro_gap": 0.55,
+    "outro_lead": 1.55,
+    "cta_gap": 0.4,
+    "cta_lead": 1.35,
+    "tail": 0.7,
+    "lines": [
+      {
+        "role": "hook",
+        "t": 0.28,
+        "text": "Forty-one brands. Forty-one prefectures. One from each selected region."
+      },
+      {
+        "role": "beat",
+        "t": 4.878,
+        "text": "Rokkatei, Hokkaido."
+      },
+      {
+        "role": "beat",
+        "t": 5.778,
+        "text": "Iris Ohyama, Miyagi."
+      },
+      {
+        "role": "beat",
+        "t": 6.906,
+        "text": "Dewazakura, Yamagata."
+      },
+      {
+        "role": "beat",
+        "t": 7.806,
+        "text": "Super Sports Xebio, Fukushima Prefecture."
+      },
+      {
+        "role": "beat",
+        "t": 10.101,
+        "text": "Cyberdyne, Ibaraki."
+      },
+      {
+        "role": "beat",
+        "t": 11.167,
+        "text": "Kojima, Tochigi."
+      },
+      {
+        "role": "beat",
+        "t": 12.088,
+        "text": "Beisia, Gunma."
+      },
+      {
+        "role": "beat",
+        "t": 12.988,
+        "text": "Saizeriya, Saitama."
+      },
+      {
+        "role": "beat",
+        "t": 14.08,
+        "text": "Oriental Land, Chiba."
+      },
+      {
+        "role": "beat",
+        "t": 15.168,
+        "text": "Yamazaki Baking, Tokyo."
+      },
+      {
+        "role": "beat",
+        "t": 16.214,
+        "text": "Nissan, Kanagawa."
+      },
+      {
+        "role": "beat",
+        "t": 17.171,
+        "text": "Kameda Seika, Niigata."
+      },
+      {
+        "role": "beat",
+        "t": 18.351,
+        "text": "Aming, Ishikawa."
+      },
+      {
+        "role": "beat",
+        "t": 19.251,
+        "text": "Seiren, Fukui Prefecture."
+      },
+      {
+        "role": "beat",
+        "t": 20.65,
+        "text": "Chateraise, Yamanashi Prefecture."
+      },
+      {
+        "role": "beat",
+        "t": 22.3,
+        "text": "Yawataya Isogoro, Nagano Prefecture."
+      },
+      {
+        "role": "beat",
+        "t": 24.29,
+        "text": "Hida, Gifu."
+      },
+      {
+        "role": "beat",
+        "t": 25.19,
+        "text": "Suzuki, Shizuoka."
+      },
+      {
+        "role": "beat",
+        "t": 26.217,
+        "text": "Toyota, Aichi Prefecture."
+      },
+      {
+        "role": "beat",
+        "t": 27.479,
+        "text": "Oyatsu Company, Mie."
+      },
+      {
+        "role": "beat",
+        "t": 28.583,
+        "text": "Nanga, Shiga."
+      },
+      {
+        "role": "beat",
+        "t": 29.483,
+        "text": "Nintendo, Kyoto."
+      },
+      {
+        "role": "beat",
+        "t": 30.383,
+        "text": "Glico, Osaka."
+      },
+      {
+        "role": "beat",
+        "t": 31.307,
+        "text": "Gyomu Super, Hyogo."
+      },
+      {
+        "role": "beat",
+        "t": 32.269,
+        "text": "Nakagawa Masashichi Shoten, Nara."
+      },
+      {
+        "role": "beat",
+        "t": 34.086,
+        "text": "Okuwa, Wakayama Prefecture."
+      },
+      {
+        "role": "beat",
+        "t": 35.512,
+        "text": "Kotobuki Spirits, Tottori Prefecture."
+      },
+      {
+        "role": "beat",
+        "t": 37.668,
+        "text": "Benesse, Okayama Prefecture."
+      },
+      {
+        "role": "beat",
+        "t": 39.055,
+        "text": "Mazda, Hiroshima."
+      },
+      {
+        "role": "beat",
+        "t": 40.086,
+        "text": "Uniqlo, Yamaguchi."
+      },
+      {
+        "role": "beat",
+        "t": 40.993,
+        "text": "Otsuka Pharmaceutical Factory, Tokushima."
+      },
+      {
+        "role": "beat",
+        "t": 43.307,
+        "text": "Anabuki Kosan, Kagawa."
+      },
+      {
+        "role": "beat",
+        "t": 44.217,
+        "text": "Imabari Shipbuilding, Ehime."
+      },
+      {
+        "role": "beat",
+        "t": 45.742,
+        "text": "TOTO, Fukuoka Prefecture."
+      },
+      {
+        "role": "beat",
+        "t": 47.162,
+        "text": "Hisamitsu Pharmaceutical, Saga Prefecture."
+      },
+      {
+        "role": "beat",
+        "t": 49.491,
+        "text": "Japanet Takata, Nagasaki Prefecture."
+      },
+      {
+        "role": "beat",
+        "t": 51.345,
+        "text": "Saishunkan Pharmaceutical, Kumamoto Prefecture."
+      },
+      {
+        "role": "beat",
+        "t": 53.869,
+        "text": "Joyfull, Oita."
+      },
+      {
+        "role": "beat",
+        "t": 54.769,
+        "text": "Solaseed Air, Miyazaki."
+      },
+      {
+        "role": "beat",
+        "t": 56.112,
+        "text": "Shin Nippon Biomedical Laboratories, Kagoshima."
+      },
+      {
+        "role": "beat",
+        "t": 58.554,
+        "text": "Orion Beer, Okinawa."
+      },
+      {
+        "role": "outro",
+        "t": 60.104,
+        "text": "Forty-one mapped brands across Japan."
+      },
+      {
+        "role": "cta",
+        "t": 62.284,
+        "text": "Which region surprised you most?"
+      }
+    ]
+  },
+  "regions": [
+    {
+      "key": "jp01",
+      "iso": "JP-01",
+      "name": "Hokkaido",
+      "t_on": 4.878,
+      "cam": {
+        "lon": 142.77464,
+        "lat": 43.41276,
+        "hd": 5.6
+      },
+      "cut": true,
+      "cut_lead": 0.32,
+      "cut_settle": 0.15,
+      "brand": {
+        "key": "jp01",
+        "wordmark": "六花亭",
+        "voice_name": "Rokkatei"
+      },
+      "caption": "Rokkatei — Hokkaido",
+      "display_mode": "auto",
+      "source_order": 1
+    },
+    {
+      "key": "jp04",
+      "iso": "JP-04",
+      "name": "Miyagi",
+      "t_on": 5.778,
+      "cam": {
+        "lon": 140.92076,
+        "lat": 38.59149,
+        "hd": 5.6
+      },
+      "cut": true,
+      "cut_lead": 0.32,
+      "cut_settle": 0.15,
+      "brand": {
+        "key": "jp04",
+        "wordmark": "アイリスオーヤマ（IRIS OHYAMA）",
+        "voice_name": "Iris Ohyama"
+      },
+      "caption": "Iris Ohyama — Miyagi",
+      "display_mode": "auto",
+      "source_order": 2
+    },
+    {
+      "key": "jp06",
+      "iso": "JP-06",
+      "name": "Yamagata",
+      "t_on": 6.906,
+      "cam": {
+        "lon": 140.10678,
+        "lat": 38.59541,
+        "hd": 5.6
+      },
+      "cut": true,
+      "cut_lead": 0.32,
+      "cut_settle": 0.15,
+      "brand": {
+        "key": "jp06",
+        "wordmark": "出羽桜酒造",
+        "voice_name": "Dewazakura"
+      },
+      "caption": "Dewazakura — Yamagata",
+      "display_mode": "auto",
+      "source_order": 3
+    },
+    {
+      "key": "jp07",
+      "iso": "JP-07",
+      "name": "Fukushima Prefecture",
+      "t_on": 7.806,
+      "cam": {
+        "lon": 140.50291,
+        "lat": 37.38614,
+        "hd": 5.6
+      },
+      "cut": true,
+      "cut_lead": 0.32,
+      "cut_settle": 0.15,
+      "brand": {
+        "key": "jp07",
+        "wordmark": "スーパースポーツゼビオ (Super Sports Xebio)",
+        "voice_name": "Super Sports Xebio"
+      },
+      "caption": "Super Sports Xebio — Fukushima Prefecture",
+      "display_mode": "auto",
+      "source_order": 4
+    },
+    {
+      "key": "jp08",
+      "iso": "JP-08",
+      "name": "Ibaraki",
+      "t_on": 10.101,
+      "cam": {
+        "lon": 140.21805,
+        "lat": 36.12272,
+        "hd": 5.6
+      },
+      "cut": true,
+      "cut_lead": 0.32,
+      "cut_settle": 0.15,
+      "brand": {
+        "key": "jp08",
+        "wordmark": "CYBERDYNE",
+        "voice_name": "Cyberdyne"
+      },
+      "caption": "Cyberdyne — Ibaraki",
+      "display_mode": "auto",
+      "source_order": 5
+    },
+    {
+      "key": "jp09",
+      "iso": "JP-09",
+      "name": "Tochigi",
+      "t_on": 11.167,
+      "cam": {
+        "lon": 139.8135,
+        "lat": 36.73115,
+        "hd": 5.6
+      },
+      "cut": true,
+      "cut_lead": 0.32,
+      "cut_settle": 0.15,
+      "brand": {
+        "key": "jp09",
+        "wordmark": "コジマ（Kojima）",
+        "voice_name": "Kojima"
+      },
+      "caption": "Kojima — Tochigi",
+      "display_mode": "auto",
+      "source_order": 6
+    },
+    {
+      "key": "jp10",
+      "iso": "JP-10",
+      "name": "Gunma",
+      "t_on": 12.088,
+      "cam": {
+        "lon": 138.99,
+        "lat": 36.52922,
+        "hd": 5.6
+      },
+      "cut": true,
+      "cut_lead": 0.32,
+      "cut_settle": 0.15,
+      "brand": {
+        "key": "jp10",
+        "wordmark": "ベイシア",
+        "voice_name": "Beisia"
+      },
+      "caption": "Beisia — Gunma",
+      "display_mode": "auto",
+      "source_order": 7
+    },
+    {
+      "key": "jp11",
+      "iso": "JP-11",
+      "name": "Saitama",
+      "t_on": 12.988,
+      "cam": {
+        "lon": 139.30605,
+        "lat": 36.01651,
+        "hd": 5.6
+      },
+      "cut": true,
+      "cut_lead": 0.32,
+      "cut_settle": 0.15,
+      "brand": {
+        "key": "jp11",
+        "wordmark": "サイゼリヤ",
+        "voice_name": "Saizeriya"
+      },
+      "caption": "Saizeriya — Saitama",
+      "display_mode": "auto",
+      "source_order": 8
+    },
+    {
+      "key": "jp12",
+      "iso": "JP-12",
+      "name": "Chiba",
+      "t_on": 14.08,
+      "cam": {
+        "lon": 140.15578,
+        "lat": 35.31721,
+        "hd": 5.6
+      },
+      "cut": true,
+      "cut_lead": 0.32,
+      "cut_settle": 0.15,
+      "brand": {
+        "key": "jp12",
+        "wordmark": "オリエンタルランド",
+        "voice_name": "Oriental Land"
+      },
+      "caption": "Oriental Land — Chiba",
+      "display_mode": "auto",
+      "source_order": 9
+    },
+    {
+      "key": "jp13",
+      "iso": "JP-13",
+      "name": "Tokyo",
+      "t_on": 15.168,
+      "cam": {
+        "lon": 139.31668,
+        "lat": 35.67199,
+        "hd": 5.6
+      },
+      "cut": true,
+      "cut_lead": 0.32,
+      "cut_settle": 0.15,
+      "brand": {
+        "key": "jp13",
+        "wordmark": "Yamazaki Baking",
+        "voice_name": "Yamazaki Baking"
+      },
+      "caption": "Yamazaki Baking — Tokyo",
+      "display_mode": "auto",
+      "source_order": 10
+    },
+    {
+      "key": "jp14",
+      "iso": "JP-14",
+      "name": "Kanagawa",
+      "t_on": 16.214,
+      "cam": {
+        "lon": 139.24061,
+        "lat": 35.4362,
+        "hd": 5.6
+      },
+      "cut": true,
+      "cut_lead": 0.32,
+      "cut_settle": 0.15,
+      "brand": {
+        "key": "jp14",
+        "wordmark": "Nissan",
+        "voice_name": "Nissan"
+      },
+      "caption": "Nissan — Kanagawa",
+      "display_mode": "auto",
+      "source_order": 11
+    },
+    {
+      "key": "jp15",
+      "iso": "JP-15",
+      "name": "Niigata",
+      "t_on": 17.171,
+      "cam": {
+        "lon": 138.81317,
+        "lat": 37.20692,
+        "hd": 5.6
+      },
+      "cut": true,
+      "cut_lead": 0.32,
+      "cut_settle": 0.15,
+      "brand": {
+        "key": "jp15",
+        "wordmark": "亀田製菓",
+        "voice_name": "Kameda Seika"
+      },
+      "caption": "Kameda Seika — Niigata",
+      "display_mode": "auto",
+      "source_order": 12
+    },
+    {
+      "key": "jp17",
+      "iso": "JP-17",
+      "name": "Ishikawa",
+      "t_on": 18.351,
+      "cam": {
+        "lon": 136.561,
+        "lat": 36.30199,
+        "hd": 5.6
+      },
+      "cut": true,
+      "cut_lead": 0.32,
+      "cut_settle": 0.15,
+      "brand": {
+        "key": "jp17",
+        "wordmark": "アミング (Aming)",
+        "voice_name": "Aming"
+      },
+      "caption": "Aming — Ishikawa",
+      "display_mode": "auto",
+      "source_order": 13
+    },
+    {
+      "key": "jp18",
+      "iso": "JP-18",
+      "name": "Fukui Prefecture",
+      "t_on": 19.251,
+      "cam": {
+        "lon": 136.25999,
+        "lat": 35.96304,
+        "hd": 5.6
+      },
+      "cut": true,
+      "cut_lead": 0.32,
+      "cut_settle": 0.15,
+      "brand": {
+        "key": "jp18",
+        "wordmark": "セーレン",
+        "voice_name": "Seiren"
+      },
+      "caption": "Seiren — Fukui Prefecture",
+      "display_mode": "auto",
+      "source_order": 14
+    },
+    {
+      "key": "jp19",
+      "iso": "JP-19",
+      "name": "Yamanashi Prefecture",
+      "t_on": 20.65,
+      "cam": {
+        "lon": 138.72587,
+        "lat": 35.61602,
+        "hd": 5.6
+      },
+      "cut": true,
+      "cut_lead": 0.32,
+      "cut_settle": 0.15,
+      "brand": {
+        "key": "jp19",
+        "wordmark": "シャトレーゼ",
+        "voice_name": "Chateraise"
+      },
+      "caption": "Chateraise — Yamanashi Prefecture",
+      "display_mode": "auto",
+      "source_order": 15
+    },
+    {
+      "key": "jp20",
+      "iso": "JP-20",
+      "name": "Nagano Prefecture",
+      "t_on": 22.3,
+      "cam": {
+        "lon": 138.04649,
+        "lat": 36.20619,
+        "hd": 5.6
+      },
+      "cut": true,
+      "cut_lead": 0.32,
+      "cut_settle": 0.15,
+      "brand": {
+        "key": "jp20",
+        "wordmark": "根元 八幡屋礒五郎",
+        "voice_name": "Yawataya Isogoro"
+      },
+      "caption": "Yawataya Isogoro — Nagano Prefecture",
+      "display_mode": "auto",
+      "source_order": 16
+    },
+    {
+      "key": "jp21",
+      "iso": "JP-21",
+      "name": "Gifu",
+      "t_on": 24.29,
+      "cam": {
+        "lon": 137.0815,
+        "lat": 36.01365,
+        "hd": 5.6
+      },
+      "cut": true,
+      "cut_lead": 0.32,
+      "cut_settle": 0.15,
+      "brand": {
+        "key": "jp21",
+        "wordmark": "HIDA",
+        "voice_name": "Hida"
+      },
+      "caption": "Hida — Gifu",
+      "display_mode": "auto",
+      "source_order": 17
+    },
+    {
+      "key": "jp22",
+      "iso": "JP-22",
+      "name": "Shizuoka",
+      "t_on": 25.19,
+      "cam": {
+        "lon": 138.02293,
+        "lat": 34.92459,
+        "hd": 5.6
+      },
+      "cut": true,
+      "cut_lead": 0.32,
+      "cut_settle": 0.15,
+      "brand": {
+        "key": "jp22",
+        "wordmark": "スズキ",
+        "voice_name": "Suzuki"
+      },
+      "caption": "Suzuki — Shizuoka",
+      "display_mode": "auto",
+      "source_order": 18
+    },
+    {
+      "key": "jp23",
+      "iso": "JP-23",
+      "name": "Aichi Prefecture",
+      "t_on": 26.217,
+      "cam": {
+        "lon": 137.26377,
+        "lat": 35.02944,
+        "hd": 5.6
+      },
+      "cut": true,
+      "cut_lead": 0.32,
+      "cut_settle": 0.15,
+      "brand": {
+        "key": "jp23",
+        "wordmark": "Toyota",
+        "voice_name": "Toyota"
+      },
+      "caption": "Toyota — Aichi Prefecture",
+      "display_mode": "auto",
+      "source_order": 19
+    },
+    {
+      "key": "jp24",
+      "iso": "JP-24",
+      "name": "Mie",
+      "t_on": 27.479,
+      "cam": {
+        "lon": 136.29475,
+        "lat": 34.67713,
+        "hd": 5.6
+      },
+      "cut": true,
+      "cut_lead": 0.32,
+      "cut_settle": 0.15,
+      "brand": {
+        "key": "jp24",
+        "wordmark": "おやつカンパニー (The OYATSU COMPANY)",
+        "voice_name": "Oyatsu Company"
+      },
+      "caption": "Oyatsu Company — Mie",
+      "display_mode": "auto",
+      "source_order": 20
+    },
+    {
+      "key": "jp25",
+      "iso": "JP-25",
+      "name": "Shiga",
+      "t_on": 28.583,
+      "cam": {
+        "lon": 136.12518,
+        "lat": 35.11008,
+        "hd": 5.6
+      },
+      "cut": true,
+      "cut_lead": 0.32,
+      "cut_settle": 0.15,
+      "brand": {
+        "key": "jp25",
+        "wordmark": "NANGA",
+        "voice_name": "Nanga"
+      },
+      "caption": "Nanga — Shiga",
+      "display_mode": "auto",
+      "source_order": 21
+    },
+    {
+      "key": "jp26",
+      "iso": "JP-26",
+      "name": "Kyoto",
+      "t_on": 29.483,
+      "cam": {
+        "lon": 135.60025,
+        "lat": 35.15916,
+        "hd": 5.6
+      },
+      "cut": true,
+      "cut_lead": 0.32,
+      "cut_settle": 0.15,
+      "brand": {
+        "key": "jp26",
+        "wordmark": "任天堂 (Nintendo)",
+        "voice_name": "Nintendo"
+      },
+      "caption": "Nintendo — Kyoto",
+      "display_mode": "auto",
+      "source_order": 22
+    },
+    {
+      "key": "jp27",
+      "iso": "JP-27",
+      "name": "Osaka",
+      "t_on": 30.383,
+      "cam": {
+        "lon": 135.5154,
+        "lat": 34.46413,
+        "hd": 5.6
+      },
+      "cut": true,
+      "cut_lead": 0.32,
+      "cut_settle": 0.15,
+      "brand": {
+        "key": "jp27",
+        "wordmark": "Glico",
+        "voice_name": "Glico"
+      },
+      "caption": "Glico — Osaka",
+      "display_mode": "auto",
+      "source_order": 23
+    },
+    {
+      "key": "jp28",
+      "iso": "JP-28",
+      "name": "Hyogo",
+      "t_on": 31.307,
+      "cam": {
+        "lon": 134.74812,
+        "lat": 35.05508,
+        "hd": 5.6
+      },
+      "cut": true,
+      "cut_lead": 0.32,
+      "cut_settle": 0.15,
+      "brand": {
+        "key": "jp28",
+        "wordmark": "業務スーパー (Gyomu Super)",
+        "voice_name": "Gyomu Super"
+      },
+      "caption": "Gyomu Super — Hyogo",
+      "display_mode": "auto",
+      "source_order": 24
+    },
+    {
+      "key": "jp29",
+      "iso": "JP-29",
+      "name": "Nara",
+      "t_on": 32.269,
+      "cam": {
+        "lon": 135.80199,
+        "lat": 34.05204,
+        "hd": 5.6
+      },
+      "cut": true,
+      "cut_lead": 0.32,
+      "cut_settle": 0.15,
+      "brand": {
+        "key": "jp29",
+        "wordmark": "中川政七商店",
+        "voice_name": "Nakagawa Masashichi Shoten"
+      },
+      "caption": "Nakagawa Masashichi Shoten — Nara",
+      "display_mode": "auto",
+      "source_order": 25
+    },
+    {
+      "key": "jp30",
+      "iso": "JP-30",
+      "name": "Wakayama Prefecture",
+      "t_on": 34.086,
+      "cam": {
+        "lon": 135.68528,
+        "lat": 33.67632,
+        "hd": 5.6
+      },
+      "cut": true,
+      "cut_lead": 0.32,
+      "cut_settle": 0.15,
+      "brand": {
+        "key": "jp30",
+        "wordmark": "オークワ",
+        "voice_name": "Okuwa"
+      },
+      "caption": "Okuwa — Wakayama Prefecture",
+      "display_mode": "callout",
+      "source_order": 26
+    },
+    {
+      "key": "jp31",
+      "iso": "JP-31",
+      "name": "Tottori Prefecture",
+      "t_on": 35.512,
+      "cam": {
+        "lon": 134.25389,
+        "lat": 35.379,
+        "hd": 5.6
+      },
+      "cut": true,
+      "cut_lead": 0.32,
+      "cut_settle": 0.15,
+      "brand": {
+        "key": "jp31",
+        "wordmark": "寿スピリッツ",
+        "voice_name": "Kotobuki Spirits"
+      },
+      "caption": "Kotobuki Spirits — Tottori Prefecture",
+      "display_mode": "auto",
+      "source_order": 27
+    },
+    {
+      "key": "jp33",
+      "iso": "JP-33",
+      "name": "Okayama Prefecture",
+      "t_on": 37.668,
+      "cam": {
+        "lon": 133.7599,
+        "lat": 34.8987,
+        "hd": 5.6
+      },
+      "cut": true,
+      "cut_lead": 0.32,
+      "cut_settle": 0.15,
+      "brand": {
+        "key": "jp33",
+        "wordmark": "ベネッセ (Benesse)",
+        "voice_name": "Benesse"
+      },
+      "caption": "Benesse — Okayama Prefecture",
+      "display_mode": "auto",
+      "source_order": 28
+    },
+    {
+      "key": "jp34",
+      "iso": "JP-34",
+      "name": "Hiroshima",
+      "t_on": 39.055,
+      "cam": {
+        "lon": 132.9941,
+        "lat": 34.68486,
+        "hd": 5.6
+      },
+      "cut": true,
+      "cut_lead": 0.32,
+      "cut_settle": 0.15,
+      "brand": {
+        "key": "jp34",
+        "wordmark": "マツダ (MAZDA)",
+        "voice_name": "Mazda"
+      },
+      "caption": "Mazda — Hiroshima",
+      "display_mode": "auto",
+      "source_order": 29
+    },
+    {
+      "key": "jp35",
+      "iso": "JP-35",
+      "name": "Yamaguchi",
+      "t_on": 40.086,
+      "cam": {
+        "lon": 131.53041,
+        "lat": 34.23762,
+        "hd": 5.6
+      },
+      "cut": true,
+      "cut_lead": 0.32,
+      "cut_settle": 0.15,
+      "brand": {
+        "key": "jp35",
+        "wordmark": "UNIQLO",
+        "voice_name": "Uniqlo"
+      },
+      "caption": "Uniqlo — Yamaguchi",
+      "display_mode": "callout",
+      "source_order": 30
+    },
+    {
+      "key": "jp36",
+      "iso": "JP-36",
+      "name": "Tokushima",
+      "t_on": 40.993,
+      "cam": {
+        "lon": 134.31187,
+        "lat": 33.90306,
+        "hd": 5.6
+      },
+      "cut": true,
+      "cut_lead": 0.32,
+      "cut_settle": 0.15,
+      "brand": {
+        "key": "jp36",
+        "wordmark": "大塚製薬工場",
+        "voice_name": "Otsuka Pharmaceutical Factory"
+      },
+      "caption": "Otsuka Pharmaceutical Factory — Tokushima",
+      "display_mode": "auto",
+      "source_order": 31
+    },
+    {
+      "key": "jp37",
+      "iso": "JP-37",
+      "name": "Kagawa",
+      "t_on": 43.307,
+      "cam": {
+        "lon": 133.97514,
+        "lat": 34.21849,
+        "hd": 5.6
+      },
+      "cut": true,
+      "cut_lead": 0.32,
+      "cut_settle": 0.15,
+      "brand": {
+        "key": "jp37",
+        "wordmark": "あなぶき興産",
+        "voice_name": "Anabuki Kosan"
+      },
+      "caption": "Anabuki Kosan — Kagawa",
+      "display_mode": "auto",
+      "source_order": 32
+    },
+    {
+      "key": "jp38",
+      "iso": "JP-38",
+      "name": "Ehime",
+      "t_on": 44.217,
+      "cam": {
+        "lon": 132.92262,
+        "lat": 33.78125,
+        "hd": 5.6
+      },
+      "cut": true,
+      "cut_lead": 0.32,
+      "cut_settle": 0.15,
+      "brand": {
+        "key": "jp38",
+        "wordmark": "今治造船",
+        "voice_name": "Imabari Shipbuilding"
+      },
+      "caption": "Imabari Shipbuilding — Ehime",
+      "display_mode": "auto",
+      "source_order": 33
+    },
+    {
+      "key": "jp40",
+      "iso": "JP-40",
+      "name": "Fukuoka Prefecture",
+      "t_on": 45.742,
+      "cam": {
+        "lon": 130.73713,
+        "lat": 33.6528,
+        "hd": 5.6
+      },
+      "cut": true,
+      "cut_lead": 0.32,
+      "cut_settle": 0.15,
+      "brand": {
+        "key": "jp40",
+        "wordmark": "TOTO",
+        "voice_name": "TOTO"
+      },
+      "caption": "TOTO — Fukuoka Prefecture",
+      "display_mode": "auto",
+      "source_order": 34
+    },
+    {
+      "key": "jp41",
+      "iso": "JP-41",
+      "name": "Saga Prefecture",
+      "t_on": 47.162,
+      "cam": {
+        "lon": 130.0543,
+        "lat": 33.27818,
+        "hd": 5.6
+      },
+      "cut": true,
+      "cut_lead": 0.32,
+      "cut_settle": 0.15,
+      "brand": {
+        "key": "jp41",
+        "wordmark": "久光製薬（Hisamitsu Pharmaceutical）",
+        "voice_name": "Hisamitsu Pharmaceutical"
+      },
+      "caption": "Hisamitsu Pharmaceutical — Saga Prefecture",
+      "display_mode": "callout",
+      "source_order": 35
+    },
+    {
+      "key": "jp42",
+      "iso": "JP-42",
+      "name": "Nagasaki Prefecture",
+      "t_on": 49.491,
+      "cam": {
+        "lon": 130.27447,
+        "lat": 32.79672,
+        "hd": 5.6
+      },
+      "cut": true,
+      "cut_lead": 0.32,
+      "cut_settle": 0.15,
+      "brand": {
+        "key": "jp42",
+        "wordmark": "ジャパネットたかた",
+        "voice_name": "Japanet Takata"
+      },
+      "caption": "Japanet Takata — Nagasaki Prefecture",
+      "display_mode": "auto",
+      "source_order": 36
+    },
+    {
+      "key": "jp43",
+      "iso": "JP-43",
+      "name": "Kumamoto Prefecture",
+      "t_on": 51.345,
+      "cam": {
+        "lon": 130.89701,
+        "lat": 32.7937,
+        "hd": 5.6
+      },
+      "cut": true,
+      "cut_lead": 0.32,
+      "cut_settle": 0.15,
+      "brand": {
+        "key": "jp43",
+        "wordmark": "再春館製薬所",
+        "voice_name": "Saishunkan Pharmaceutical"
+      },
+      "caption": "Saishunkan Pharmaceutical — Kumamoto Prefecture",
+      "display_mode": "auto",
+      "source_order": 37
+    },
+    {
+      "key": "jp44",
+      "iso": "JP-44",
+      "name": "Oita",
+      "t_on": 53.869,
+      "cam": {
+        "lon": 131.56749,
+        "lat": 33.02691,
+        "hd": 5.6
+      },
+      "cut": true,
+      "cut_lead": 0.32,
+      "cut_settle": 0.15,
+      "brand": {
+        "key": "jp44",
+        "wordmark": "ジョイフル",
+        "voice_name": "Joyfull"
+      },
+      "caption": "Joyfull — Oita",
+      "display_mode": "auto",
+      "source_order": 38
+    },
+    {
+      "key": "jp45",
+      "iso": "JP-45",
+      "name": "Miyazaki",
+      "t_on": 54.769,
+      "cam": {
+        "lon": 131.34197,
+        "lat": 32.441,
+        "hd": 5.6
+      },
+      "cut": true,
+      "cut_lead": 0.32,
+      "cut_settle": 0.15,
+      "brand": {
+        "key": "jp45",
+        "wordmark": "ソラシドエア (Solaseed Air)",
+        "voice_name": "Solaseed Air"
+      },
+      "caption": "Solaseed Air — Miyazaki",
+      "display_mode": "auto",
+      "source_order": 39
+    },
+    {
+      "key": "jp46",
+      "iso": "JP-46",
+      "name": "Kagoshima",
+      "t_on": 56.112,
+      "cam": {
+        "lon": 130.48129,
+        "lat": 31.89204,
+        "hd": 5.6
+      },
+      "cut": true,
+      "cut_lead": 0.32,
+      "cut_settle": 0.15,
+      "brand": {
+        "key": "jp46",
+        "wordmark": "新日本科学 (SHIN NIPPON BIOMEDICAL LABORATORIES, LTD.; SNBL)",
+        "voice_name": "Shin Nippon Biomedical Laboratories"
+      },
+      "caption": "Shin Nippon Biomedical Laboratories — Kagoshima",
+      "display_mode": "auto",
+      "source_order": 40
+    },
+    {
+      "key": "jp47",
+      "iso": "JP-47",
+      "name": "Okinawa",
+      "t_on": 58.554,
+      "cam": {
+        "lon": 128.22164,
+        "lat": 26.71303,
+        "hd": 5.6
+      },
+      "cut": true,
+      "cut_lead": 0.32,
+      "cut_settle": 0.15,
+      "brand": {
+        "key": "jp47",
+        "wordmark": "オリオンビール",
+        "voice_name": "Orion Beer"
+      },
+      "caption": "Orion Beer — Okinawa",
+      "display_mode": "auto",
+      "source_order": 41
+    }
+  ],
+  "sheet_times": [
+    4.228,
+    5.328,
+    10.551,
+    14.53,
+    18.801,
+    24.74,
+    29.033,
+    32.719,
+    39.505,
+    44.667,
+    51.795,
+    59.004,
+    62.004,
+    63.3
+  ],
+  "sources": [
+    {
+      "brand": "Rokkatei",
+      "hq": "〒080-2496 北海道帯広市西24条北1丁目3-19",
+      "url": "https://www.rokkatei.co.jp/recruitment/outline/",
+      "corroborating_url": "https://www.rokkatei.co.jp/",
+      "prefecture": "北海道",
+      "iso": "JP-01",
+      "basis": "公式会社概要で「本社工場」と明記。公式サイトのブランド紹介でも「十勝・帯広に私どもの本社工場はあります」と確認。",
+      "caveats": "会社概要では所在地の項目名が「本社工場」。同ページには「売上高226億円（六花亭主要3社）」とあり、主要3社の合算値であって株式会社六花亭単体の売上ではない。関連会社を列記しているが、株式会社六花亭自体を候補の法人として採用。",
+      "asset_hint": "公式サイトにブランド名「六花亭」のワードマークが表示され、公式オンラインショップや商品画像からブランド表現を確認可能。ロゴ利用権・ダウンロード可否は別途確認が必要。"
+    },
+    {
+      "brand": "Iris Ohyama",
+      "hq": "〒980-8510 宮城県仙台市青葉区五橋2-12-1",
+      "url": "https://www.irisohyama.co.jp/company/outline/",
+      "corroborating_url": "https://job.mynavi.jp/28/pc/search/corp58905/outline.html",
+      "prefecture": "宮城県",
+      "iso": "JP-04",
+      "basis": "The company's official locations page explicitly labels this address 本社 (head office).",
+      "caveats": "Headquarters claim applies to アイリスオーヤマ株式会社 specifically. The official site separately lists group affiliates and numerous factories, so do not confuse those entities or locations with this company's head office. The official English company page identifies legal name but address evidence was confirmed from the official Japanese location page.",
+      "asset_hint": "Official brand spelling/logo may be available from the company's corporate site and product packaging; use the official アイリスオーヤマ/IRIS OHYAMA wordmark rather than a subsidiary mark."
+    },
+    {
+      "brand": "Dewazakura",
+      "hq": "〒994-0044 山形県天童市一日町一丁目4番6号",
+      "url": "https://www.dewazakura.co.jp/about/",
+      "corroborating_url": "https://yamagata-sake.or.jp/pages/36/",
+      "prefecture": "山形県",
+      "iso": "JP-06",
+      "basis": "The official company profile lists this as the company’s 所在地 and identifies the named entity as 出羽桜酒造株式会社. The address is in Tendo, Yamagata Prefecture; profile distinguishes other brewery/storage sites separately.",
+      "caveats": "The company profile labels the address 所在地 rather than explicitly 本社; it is the official company address and main contact, but avoid claiming the page uses the literal term 本社. Separate listed brewery/storage locations are not the corporate address. No parent-company relationship is indicated by the reviewed sources.",
+      "asset_hint": "The official site visibly uses the 出羽桜 wordmark/brand name and provides company social links; logo/wordmark likely obtainable from the official site’s branding or product imagery. Verify usage rights before reuse."
+    },
+    {
+      "brand": "Super Sports Xebio",
+      "hq": "〒963-8024 福島県郡山市朝日3-7-35",
+      "url": "https://www.supersports.com/ja-jp/xebio/company-information/",
+      "corroborating_url": "https://www.xebio.co.jp/ja/company/group-companies.html",
+      "prefecture": "福島県",
+      "iso": "JP-07",
+      "basis": "The official Super Sports Xebio company information page names ゼビオ株式会社 and explicitly labels this address 本社所在地 (head office).",
+      "caveats": "Distinguish the consumer-facing Super Sports Xebio banner and its operating legal entity ゼビオ株式会社 from parent ゼビオホールディングス株式会社. The parent also lists its own head office at the same address, but this candidate is the retailer/operator rather than the holding company.",
+      "asset_hint": "Official Xebio Group website exposes a group logo; the Super Sports Xebio official retail site uses the brand wordmark/logo, suitable as an asset source subject to usage rights."
+    },
+    {
+      "brand": "Cyberdyne",
+      "hq": "〒305-0818 茨城県つくば市学園南二丁目2番地1",
+      "url": "https://www.cyberdyne.jp/company/outline",
+      "corroborating_url": "https://www.nikkei.com/nkd/company/gaiyo/?scode=7779",
+      "prefecture": "茨城県",
+      "iso": "JP-08",
+      "basis": "Official company profile explicitly labels this address 本社所在地 and separately lists it under 本社. Company was founded 2004-06-24.",
+      "caveats": "Use CYBERDYNE株式会社 as the legal entity and CYBERDYNE as the public display name. HAL is a product/technology brand, not the corporate entity. The company has separate operating bases and group companies outside Ibaraki, but the company profile explicitly identifies the Tsukuba address as headquarters. Nikkei profile corroborates legal identity and address.",
+      "asset_hint": "Official site branding/wordmark is available through the company site header; the HAL product/family branding is likely a separate trademark/visual asset, so distinguish the corporate wordmark from product marks."
+    },
+    {
+      "brand": "Kojima",
+      "hq": "栃木県宇都宮市星が丘2-1-8",
+      "url": "https://www.kojima.net/corporation/corporation/general.html",
+      "corroborating_url": "https://job.mynavi.jp/27/pc/search/corp3366/outline.html",
+      "prefecture": "栃木県",
+      "iso": "JP-09",
+      "basis": "公式会社概要に「本社所在地」と明記。東京・池袋の所在地は「池袋本部所在地」と区別されている。",
+      "caveats": "公式ページでは本社と東京都の池袋本部を別記。法人としての本社は宇都宮市。ビックカメラグループとの関係があり、マイナビ会社データも関連会社欄に株式会社ビックカメラを記載するが、コジマの法人名および本社所在地は独立して明記されている。",
+      "asset_hint": "公式コーポレートサイトでコジマのブランド表記・ロゴを確認可能。ブランド名は「コジマ」。"
+    },
+    {
+      "brand": "Beisia",
+      "hq": "〒379-2187 群馬県前橋市亀里町900",
+      "url": "https://www.beisia.co.jp/%E4%BC%81%E6%A5%AD%E6%83%85%E5%A0%B1/%E4%BC%9A%E7%A4%BE%E6%A6%82%E8%A6%81",
+      "corroborating_url": "https://job.mynavi.jp/28/pc/search/corp455/outline.html",
+      "prefecture": "群馬県",
+      "iso": "JP-10",
+      "basis": "Official company overview identifies the legal company as 株式会社ベイシア and its 本部 at 群馬県前橋市亀里町900; a second company profile explicitly lists that same address as 本社所在地 and identifies ベイシアビジネスセンター as 本社.",
+      "caveats": "The official profile labels the Gunma site 本部, while the corroborating company profile calls it 本社; both provide the same Maebashi address. Beisia is the canonical operating company, not an alias for its wider Beisia Group; the group includes separate companies such as Cainz and Workman.",
+      "asset_hint": "A public brand wordmark/logo is used on the official Beisia website; check the official site header or its corporate brand assets for a clean logo file and usage guidance."
+    },
+    {
+      "brand": "Saizeriya",
+      "hq": "〒342-0008 埼玉県吉川市旭2番地5",
+      "url": "https://www.saizeriya.co.jp/corporate/information/outline/",
+      "corroborating_url": "https://www.nikkei.com/nkd/company/gaiyo/?scode=7581",
+      "prefecture": "埼玉県",
+      "iso": "JP-11",
+      "basis": "The official corporate profile explicitly lists this as 本社 (head office), not a branch or facility.",
+      "caveats": "The listed entity is 株式会社サイゼリヤ, the operating company. The official profile also lists overseas subsidiaries; this candidate is not a subsidiary brand or a mere Saitama branch. HQ municipality is Yoshikawa, Saitama.",
+      "asset_hint": "Official corporate site links to the Saizeriya brand site; logo/wordmark is publicly available there and across official brand materials."
+    },
+    {
+      "brand": "Oriental Land",
+      "hq": "〒279-8511 千葉県浦安市舞浜1番地1（舞浜オフィス）",
+      "url": "https://www.olc.co.jp/ja/company/profile.html",
+      "corroborating_url": "https://www.olc.co.jp/en/company/profile.html",
+      "prefecture": "千葉県",
+      "iso": "JP-12",
+      "basis": "The official company profile identifies this address as 本社; the company's English profile separately labels it Corporate Headquarters (Maihama office).",
+      "caveats": "The legal entity is 株式会社オリエンタルランド (Oriental Land Co., Ltd.), not Tokyo Disney Resort or The Walt Disney Company. It lists two offices in Urayasu; the Japanese profile specifically designates Maihama 1-1 as 本社. It reports a business partnership with Disney Enterprises, Inc.; do not imply that OLC is Disney's Japanese subsidiary.",
+      "asset_hint": "Official corporate site header and Tokyo Disney Resort brand materials likely provide downloadable logo/wordmark assets; distinguish the corporate Oriental Land wordmark from Disney character and park branding, which may be separately controlled."
+    },
+    {
+      "brand": "Yamazaki Baking",
+      "hq": "10-1, Iwamotocho 3-chome, Chiyoda-ku, Tokyo 101-8585, Japan (東京都千代田区岩本町三丁目10番1号)",
+      "url": "https://www.yamazakipan.co.jp/english/c_profile/index.html",
+      "corroborating_url": "https://lawplayer.com/jp/company/4010001008806",
+      "prefecture": "東京都",
+      "iso": "JP-13",
+      "basis": "Official company profile explicitly lists this as the Head office. The legal entity's registered address is corroborated as 東京都千代田区岩本町３丁目１０番１号.",
+      "caveats": "The candidate is the operating company/brand owner Yamazaki Baking Co., Ltd., not a distinct subsidiary or retailer. The corroborating LawPlayer page summarizes National Tax Agency corporate-number data; its source notes the listed address is the registered head office, so the company profile is the direct evidence of actual corporate head office.",
+      "asset_hint": "Official corporate website uses the Yamazaki Baking/Yamazaki identity; logo or wordmark likely available in the site header and official brand assets. Verify permissions and use an official downloadable asset if required."
+    },
+    {
+      "brand": "Nissan",
+      "hq": "Headquarters: 1-1, Takashima 1-chome, Nishi-ku, Yokohama, Kanagawa, 220-8686, Japan. Registered Head Office: 2, Takara-cho, Kanagawa-ku, Yokohama, Kanagawa, 220-8623, Japan.",
+      "url": "https://www.nissan-global.com/EN/COMPANY/PROFILE/",
+      "corroborating_url": "https://www.nissan-global.com/EN/COMPANY/PROFILE/ESTABLISHMENT/",
+      "prefecture": "神奈川県",
+      "iso": "JP-14",
+      "basis": "Nissan's official Company Outline explicitly distinguishes its registered head office from its headquarters; the separately labeled headquarters address is in Yokohama, Kanagawa Prefecture.",
+      "caveats": "The registered head office and the company's operational headquarters are at different Yokohama addresses; both are in Kanagawa Prefecture. Nissan Motor Co., Ltd. is the legal entity; Nissan is the consumer-facing brand. Do not conflate this with local Nissan dealerships or group affiliates.",
+      "asset_hint": "The official Our Brands page prominently identifies the Nissan brand; its official corporate and consumer sites provide a strong likely source for the Nissan wordmark/logo. Use official brand assets where permitted."
+    },
+    {
+      "brand": "Kameda Seika",
+      "hq": "〒950-0198 新潟県新潟市江南区亀田工業団地3丁目1番1号",
+      "url": "https://www.kamedaseika.co.jp/company/outline/",
+      "corroborating_url": "https://www.kamedaseika.co.jp/company/",
+      "prefecture": "新潟県",
+      "iso": "JP-15",
+      "basis": "Official company profile labels this address 本社 (head office); company legal/trade name is 亀田製菓株式会社.",
+      "caveats": "The candidate is the named operating/legal entity 亀田製菓株式会社, not its wider group; the company also lists a Tokyo office, but explicitly identifies the Niigata address as 本社. HQ municipality is Niigata City, Niigata Prefecture.",
+      "asset_hint": "Official corporate site has a visible 亀田製菓 wordmark/logo; official product and corporate brand imagery is readily available on company pages. Use official assets and observe usage terms."
+    },
+    {
+      "brand": "Aming",
+      "hq": "〒920-0333 石川県金沢市無量寺5-54-3",
+      "url": "https://corp.aming.co.jp/about/company/",
+      "corroborating_url": "https://recruit.aming.co.jp/about/",
+      "prefecture": "石川県",
+      "iso": "JP-17",
+      "basis": "The company's official profile identifies this address under its company information and explicitly labels the section 本社アクセスマップ (head-office access map).",
+      "caveats": "Use 株式会社アミング as the legal entity and アミング / Aming as the consumer-facing display brand. Store counts and headcount on the recruitment page are dated 2026; it does not indicate a parent company or subsidiary relationship.",
+      "asset_hint": "Official site uses the Aming / アミング wordmark and provides brand and store imagery; check the corporate site or official store assets for permitted logo use."
+    },
+    {
+      "brand": "Seiren",
+      "hq": "〒918-8560 福井県福井市毛矢1丁目10-1",
+      "url": "https://www.seiren.com/company/profile/",
+      "corroborating_url": "https://www.seiren.com/company/office/",
+      "prefecture": "福井県",
+      "iso": "JP-18",
+      "basis": "Official corporate profile identifies the company’s headquarters as two offices: Tokyo Head Office and Fukui Head Office. The Fukui Head Office is in Fukui Prefecture; this is a genuine designated head office, not a branch or factory.",
+      "caveats": "The company has both Tokyo and Fukui designated head offices, so Fukui is one of its official headquarters, not the sole HQ. Do not conflate the listed parent セーレン株式会社 with subsidiaries such as セーレン商事株式会社.",
+      "asset_hint": "Official site uses the SEIREN/セーレン wordmark; logo likely available in official corporate materials and site header. Verify usage/rights before reuse."
+    },
+    {
+      "brand": "Chateraise",
+      "hq": "〒400-1593 山梨県甲府市下曽根町3440-1",
+      "url": "https://www.chateraise.co.jp/company/information/",
+      "corroborating_url": "https://www.pref.yamanashi.jp/smartphone/rosei-koy/kigyo-navi/company/company-643.html",
+      "prefecture": "山梨県",
+      "iso": "JP-19",
+      "basis": "公式会社概要で株式会社シャトレーゼの本社所在地として掲載。公式サイトは同一住所に本社・中道工場を掲載している。",
+      "caveats": "シャトレーゼブランドの運営会社としての株式会社シャトレーゼと、同じ公式会社概要に記載される持株会社・グループ企画管理主体の株式会社シャトレーゼホールディングスは別法人。両社とも公式掲載本社所在地は同住所。候補の法人はブランド事業を行う株式会社シャトレーゼ。",
+      "asset_hint": "公式サイトにブランドのロゴ／ワードマークおよび商品・店舗画像が掲載されており、公式サイトのブランド表記を参照可能。"
+    },
+    {
+      "brand": "Yawataya Isogoro",
+      "hq": "〒380-0805 長野県長野市柳町102-1",
+      "url": "https://www.yawataya.co.jp/company/outline.php",
+      "corroborating_url": "https://www.yawataya.co.jp/en/company/",
+      "prefecture": "長野県",
+      "iso": "JP-20",
+      "basis": "公式会社概要で「本社」と明記。事業内容は七味唐辛子の製造・販売。",
+      "caveats": "公式ページには株式会社と有限会社の両法人が併記され、設立年と資本金も別々に掲載。英語版は両者を異なる英語名称で表記する。ブランド名を主表示にし、法人は株式会社 八幡屋礒五郎を代表的な掲載主体として扱うのが適切。",
+      "asset_hint": "公式サイトにブランドロゴ／ワードマーク、商品缶画像、店舗・ブランドビジュアルが掲載されており、ロゴ素材の調達先として公式サイトを確認可能。"
+    },
+    {
+      "brand": "Hida",
+      "hq": "〒506-8686 岐阜県高山市漆垣内町3180",
+      "url": "https://hidasangyo.com/company/outline/",
+      "corroborating_url": "https://gifush.pref.gifu.lg.jp/companies/265",
+      "prefecture": "岐阜県",
+      "iso": "JP-21",
+      "basis": "公式会社概要の「所在地」欄に同住所を記載。岐阜県公式の企業紹介も同住所を「本社所在地」として掲載。",
+      "caveats": "会社の正式名称は飛騨産業株式会社。HIDAは公式サイトで用いるブランド／表示名で、別法人ではない。公式プロフィールの所在地欄を会社所在地として採用。",
+      "asset_hint": "公式サイトのHIDAブランド表記およびキツツキマーク（公式サイトのブランド・商品画像）をロゴ候補として確認可能。"
+    },
+    {
+      "brand": "Suzuki",
+      "hq": "〒432-8611 静岡県浜松市中央区高塚町300",
+      "url": "https://www.suzuki.co.jp/corporate/outline/",
+      "corroborating_url": "https://www.globalsuzuki.com/corporate/outline/",
+      "prefecture": "静岡県",
+      "iso": "JP-22",
+      "basis": "The official company profile explicitly labels this address 本社 (Head Office); this is the company’s head office, not a branch or production site.",
+      "caveats": "Display name is the consumer-facing corporate brand スズキ; canonical legal entity is スズキ株式会社. The profile identifies Suzuki Motor Corporation as the entity, with group subsidiaries listed separately; do not conflate affiliates with the parent. HQ is in Hamamatsu, Shizuoka Prefecture.",
+      "asset_hint": "Official corporate site provides Suzuki brand identity and links to official car, motorcycle, and marine product sites; logo/wordmark likely available in corporate materials or site assets. Confirm permitted usage before publication."
+    },
+    {
+      "brand": "Toyota",
+      "hq": "〒471-8571 愛知県豊田市トヨタ町1番地",
+      "url": "https://global.toyota/jp/company/profile/overview/",
+      "corroborating_url": "http://www.toyota-global.com/company/history_of_toyota/75years/data/conditions/company/toyota/index.html",
+      "prefecture": "愛知県",
+      "iso": "JP-23",
+      "basis": "Toyota's official Japanese company profile identifies this address under 本社 (head office), separately listing Tokyo headquarters and a Nagoya office.",
+      "caveats": "The official profile lists both an Aichi 本社 (head office) and a Tokyo 本社 (Tokyo head office), plus a Nagoya office. Use the specifically listed Aichi head office as the prefecture basis; do not mistake the Nagoya office for the headquarters. Toyota Motor Corporation is the canonical corporate entity, distinct from the wider Toyota Group and its affiliates.",
+      "asset_hint": "Toyota's distinctive oval emblem and TOYOTA wordmark are highly recognizable; official Toyota corporate and brand websites provide logo/brand imagery. Check usage terms before reuse."
+    },
+    {
+      "brand": "Oyatsu Company",
+      "hq": "〒515-2592 三重県津市一志町田尻428-1",
+      "url": "https://www.oyatsu.co.jp/company/profile/",
+      "corroborating_url": "https://recruit.oyatsu.co.jp/company/profile/",
+      "prefecture": "三重県",
+      "iso": "JP-24",
+      "basis": "The company’s official profile labels the address 本社 (head office); the official recruitment profile independently repeats the legal company name and same head-office address.",
+      "caveats": "The candidate is the operating company 株式会社おやつカンパニー, not a prefectural association or a plant-only location. This research did not establish a current ultimate parent or ownership status; do not infer one. Product brand Baby Star Ramen is distinct from the legal entity.",
+      "asset_hint": "The official site uses the おやつカンパニー wordmark and prominent Baby Star branding; the corporate site’s header/logo and media or company-profile materials are likely sources for brand assets. Confirm usage rights before reuse."
+    },
+    {
+      "brand": "Nanga",
+      "hq": "〒521-0223 滋賀県米原市本市場182-1",
+      "url": "https://www.nanga.co.jp/company",
+      "corroborating_url": "https://store.nanga.jp/pages/company",
+      "prefecture": "滋賀県",
+      "iso": "JP-25",
+      "basis": "The company's official Japanese profile identifies this address under 本社所在地 and separately lists the 本社 office at the same address.",
+      "caveats": "Use the brand display name NANGA and the legal entity 株式会社ナンガ. The corporate profile lists 1941 as founding history, while the official shop page describes corporate establishment/renaming milestones; do not treat founding date as the current legal entity's incorporation date. Tokyo is a separate office, not headquarters.",
+      "asset_hint": "Official site footer links a NANGA logo; brand wordmark/logo is available at https://www.nanga.co.jp/ and product imagery appears on the official profile."
+    },
+    {
+      "brand": "Nintendo",
+      "hq": "〒601-8501 京都市南区上鳥羽鉾立町11番地1, Kyoto, Japan",
+      "url": "https://www.nintendo.co.jp/corporate/en/outline/index.html",
+      "corroborating_url": "https://www.nintendo.co.jp/corporate/offices/map_kyoto.html",
+      "prefecture": "京都府",
+      "iso": "JP-26",
+      "basis": "Nintendo’s official Corporate Information page explicitly labels this as its Corporate Headquarters; the official Japanese offices page labels this address 本社 (head office).",
+      "caveats": "The verified entity is Nintendo Co., Ltd., not an affiliated subsidiary or The Pokémon Company, which the profile lists among principal affiliated companies. HQ address is provided as text; no map-pin coordinates supplied.",
+      "asset_hint": "Official Nintendo corporate and consumer sites use a distinctive red Nintendo wordmark; logo/wordmark should be readily available from official brand assets or company media resources."
+    },
+    {
+      "brand": "Glico",
+      "hq": "〒555-8502 大阪府大阪市西淀川区歌島4丁目6番5号",
+      "url": "https://www.glico.com/jp/company/about/outline/",
+      "corroborating_url": "https://www.glico.com/jp/company/about/access/detail/honsha/",
+      "prefecture": "大阪府",
+      "iso": "JP-27",
+      "basis": "Official corporate profile explicitly labels this as 本社所在地; official access page names the location 江崎グリコ 本社.",
+      "caveats": "The verified entity is 江崎グリコ株式会社, not its parent/group-level businesses or subsidiaries. The profile distinguishes this head office from separate Osaka Umeda and Shinagawa offices.",
+      "asset_hint": "Official site branding and company logo are available on glico.com; use the corporate Glico wordmark/logo from official brand or corporate materials, distinguishing it from individual product logos."
+    },
+    {
+      "brand": "Gyomu Super",
+      "hq": "兵庫県加古川市加古川町平野125番1",
+      "url": "https://www.kobebussan.co.jp/company/company.php",
+      "corroborating_url": "https://www.kobebussan.co.jp/english/company/company.php",
+      "prefecture": "兵庫県",
+      "iso": "JP-28",
+      "basis": "The company's official Japanese profile separately lists both 本店所在地 (registered office) and 本社 (head office) at this address in Kakogawa, Hyogo.",
+      "caveats": "The selected public-facing brand is 業務スーパー, while the legal entity is 株式会社神戸物産. Store network includes franchise operations; the brand and company are not interchangeable. No parent company indicated in the reviewed company profile.",
+      "asset_hint": "The official corporate site uses the Kobe Bussan/業務スーパー brand identity; official logo and brand assets should be available on company and store pages. Use 業務スーパー as consumer-facing display name, not as the legal entity name."
+    },
+    {
+      "brand": "Nakagawa Masashichi Shoten",
+      "hq": "〒630-8144 奈良県奈良市東九条町1112-1",
+      "url": "https://www.nakagawa-masashichi.jp/company/about/outline.html",
+      "corroborating_url": "https://job.mynavi.jp/28/pc/search/corp77184/outline.html",
+      "prefecture": "奈良県",
+      "iso": "JP-29",
+      "basis": "The company’s official profile identifies the legal company name as 株式会社中川政七商店 and explicitly labels the Nara address 本社 (head office).",
+      "caveats": "The current canonical legal entity is 株式会社中川政七商店 (established in 1983); the 1716 date refers to the historical founding of the merchant business, not the age of the current incorporated entity. The company operates multiple retail labels, but 中川政七商店 is also the named flagship consumer brand. Tokyo satellite office is separately listed; the official profile explicitly designates the Nara address as 本社.",
+      "asset_hint": "The official website prominently uses the 中川政七商店 wordmark/brand identity; a logo or wordmark can likely be obtained from official site assets or brand pages. Verify reuse rights before publication."
+    },
+    {
+      "brand": "Okuwa",
+      "hq": "和歌山市中島185番地の3, Wakayama Prefecture, Japan",
+      "url": "https://www.okuwa.net/corpo/016.html",
+      "corroborating_url": "https://www.pref.wakayama.lg.jp/prefg/060600/d00215686.html",
+      "prefecture": "和歌山県",
+      "iso": "JP-30",
+      "basis": "The company’s official profile explicitly labels the address 本社 (head office): 和歌山市中島185番地の3. Wakayama Prefecture’s company listing independently identifies the same address as （本社）.",
+      "caveats": "The candidate is 株式会社オークワ itself, not one of its listed group subsidiaries. Its business is regional supermarket retail rather than a single packaged-consumer brand. The official profile's 151-store figure is dated 2026-05-21; the prefectural corroborating profile gives different older snapshot data, so the company profile is used for the current footprint.",
+      "asset_hint": "The official site uses オークワ branding/wordmark in its corporate-site header; downloadable logo-file availability and reuse terms were not verified."
+    },
+    {
+      "brand": "Kotobuki Spirits",
+      "hq": "〒683-0845 鳥取県米子市旗ケ崎2028番地",
+      "url": "https://www.kotobukispirits.co.jp/ja/about/detail.html",
+      "corroborating_url": "https://www.nikkei.com/nkd/company/gaiyo/?scode=2222",
+      "prefecture": "鳥取県",
+      "iso": "JP-31",
+      "basis": "The official company profile labels this address 本社 (head office), distinctly listing a Tokyo office separately.",
+      "caveats": "This is the listed group holding company, not an individual sweets product brand. Group subsidiaries operate consumer brands; use 寿スピリッツ as the canonical entity and avoid presenting LeTAO as headquartered in Tottori. The official profile lists consolidated group figures and separately lists Tokyo office.",
+      "asset_hint": "Official corporate site is branded KOTOBUKI SPIRITS and has a corporate logo/wordmark; a distinct consumer-facing option is its LeTAO brand logo, available through the official group brand listings."
+    },
+    {
+      "brand": "Benesse",
+      "hq": "〒700-8686 岡山県岡山市北区南方3-7-17",
+      "url": "https://www.benesse.co.jp/benesseinfo/data.html",
+      "corroborating_url": "https://www.benesse.co.jp/benesseinfo/map.html",
+      "prefecture": "岡山県",
+      "iso": "JP-33",
+      "basis": "The company's official company profile identifies 株式会社ベネッセコーポレーション and lists its head office in Okayama City, Okayama Prefecture. Its official locations page separately labels this address 本社 (head office), while listing Tokyo as 東京本部.",
+      "caveats": "Use the operating company 株式会社ベネッセコーポレーション as the Okayama entity, not a parent or group-level entity. The official page distinguishes its Okayama 本社 from a Tokyo 本部; the latter is not identified as head office.",
+      "asset_hint": "Official Benesse corporate website is branded and likely provides an authorized wordmark/logo asset; use its own logo rather than a third-party recreation."
+    },
+    {
+      "brand": "Mazda",
+      "hq": "〒730-8670 広島県安芸郡府中町新地3番1号",
+      "url": "https://www.mazda.com/ja/about/outline/",
+      "corroborating_url": "https://www.mazda.com/en/about/outline/",
+      "prefecture": "広島県",
+      "iso": "JP-34",
+      "basis": "The official Japanese company outline explicitly labels this address 本社; the English corporate outline independently labels the same address Head Office.",
+      "caveats": "Head office is in Fuchu-cho, Aki-gun, Hiroshima Prefecture—not Hiroshima City. Entity is the listed parent corporation Mazda Motor Corporation; do not conflate it with local Mazda dealers or subsidiaries.",
+      "asset_hint": "Official corporate site and product pages use a recognizable MAZDA wordmark/emblem; official logo assets may be available in corporate media or brand materials. Prefer approved official artwork over recreations."
+    },
+    {
+      "brand": "Uniqlo",
+      "hq": "〒754-0894 山口県山口市佐山10717番地1",
+      "url": "https://www.uniqlo.com/jp/ja/information/corp-about",
+      "corroborating_url": "https://www.fastretailing.com/jp/about/company/",
+      "prefecture": "山口県",
+      "iso": "JP-35",
+      "basis": "株式会社ユニクロ official company profile labels the address 本社（Head Office）.",
+      "caveats": "Do not conflate the operating company 株式会社ユニクロ with parent/holding company 株式会社ファーストリテイリング. Both official profiles identify the same Yamaguchi City address as their respective head office; Fast Retailing also lists separate Tokyo offices.",
+      "asset_hint": "Official UNIQLO site prominently uses the recognizable red UNIQLO wordmark; logo/brand asset availability is likely on official brand pages or media resources. Verify permitted use/licensing before reuse."
+    },
+    {
+      "brand": "Otsuka Pharmaceutical Factory",
+      "hq": "〒772-8601 徳島県鳴門市撫養町立岩字芥原115",
+      "url": "https://www.otsukakj.jp/about_us/outline/",
+      "corroborating_url": "https://www.otsuka.com/jp/company/corebusiness/",
+      "prefecture": "徳島県",
+      "iso": "JP-36",
+      "basis": "The company’s official Company Profile explicitly labels this address 本社 (head office).",
+      "caveats": "Distinct legal subsidiary within Otsuka Holdings, not Otsuka Pharmaceutical Co., Ltd. (whose head office is in Tokyo). Use the subsidiary’s exact name and Tokushima headquarters; group-level brand association alone would be insufficient.",
+      "asset_hint": "Official site uses the 大塚製薬工場 / Otsuka Pharmaceutical Factory wordmark; logo/company mark appears in official site branding and should be available from the official website’s header or media assets."
+    },
+    {
+      "brand": "Anabuki Kosan",
+      "hq": "〒760-0028 香川県高松市鍛冶屋町7-12",
+      "url": "https://www.anabuki.ne.jp/company/outline/",
+      "corroborating_url": "https://recruit.anabuki-kosan.co.jp/shinsotsu/company/info.html",
+      "prefecture": "香川県",
+      "iso": "JP-37",
+      "basis": "Official company profile explicitly lists this address as 本社 (head office); it separately lists a Tokyo 本社, so use the specifically designated 高松本社 as the Kagawa head office basis.",
+      "caveats": "The candidate is the listed parent operating company 穴吹興産株式会社, not the broader あなぶきグループ or a subsidiary. Official materials list both a Takamatsu 本社 and Tokyo 本社; the Kagawa address is independently stated as 高松本社. Do not infer that the group's many affiliates share this HQ.",
+      "asset_hint": "The official site uses the あなぶき興産 wordmark/name in its header and brand materials; logo/wordmark appears available from official site assets. Confirm usage permissions before republication."
+    },
+    {
+      "brand": "Imabari Shipbuilding",
+      "hq": "〒799-2195 愛媛県今治市小浦町1丁目4番52号",
+      "url": "https://www.imazo.co.jp/company/profile/",
+      "corroborating_url": "https://www.imazo.co.jp/company/",
+      "prefecture": "愛媛県",
+      "iso": "JP-38",
+      "basis": "Official corporate profile labels this location 本社・今治工場 (Head Office and Imabari Works).",
+      "caveats": "The exact display name is 今治造船; the legal entity is 今治造船株式会社. The company profile also lists multiple affiliate/partner companies and facilities outside Ehime, but the designated head office is explicitly in Imabari, Ehime. This entry represents the company, not the prefecture’s broader Imabari towel brand.",
+      "asset_hint": "Official corporate materials at imazo.co.jp provide an IMAZO/今治造船 wordmark or logo asset. Check usage permission before republication."
+    },
+    {
+      "brand": "TOTO",
+      "hq": "〒802-8601 福岡県北九州市小倉北区中島2-1-1",
+      "url": "https://jp.toto.com/company/profile/information/",
+      "corroborating_url": "https://jp.toto.com/company/profile/office/",
+      "prefecture": "福岡県",
+      "iso": "JP-40",
+      "basis": "The official company profile identifies this address as 本社所在地 (head office location); the official domestic locations page separately lists it under 本社 (head office).",
+      "caveats": "This entry is the parent listed company TOTO株式会社, not a local plant or a TOTO group subsidiary; the official locations page distinguishes the parent company headquarters from group-company sites. Current profile states facts as of 2026-06-23.",
+      "asset_hint": "Official corporate site uses the distinctive TOTO wordmark and provides official brand/company materials; logo is likely available in corporate, investor-relations or press assets. Confirm permitted usage before reproducing."
+    },
+    {
+      "brand": "Hisamitsu Pharmaceutical",
+      "hq": "〒841-0017 佐賀県鳥栖市田代大官町408番地",
+      "url": "https://www.hisamitsu.co.jp/company/data.html",
+      "corroborating_url": "https://global.hisamitsu/company/corporate/overseas_net.html",
+      "prefecture": "佐賀県",
+      "iso": "JP-41",
+      "basis": "Company profile labels its headquarters as 九州本社（本店） and official locations page lists that Kyushu Head Office at the Saga address; official English page explicitly calls it 'Kyushu Head Office (Registered head office)'. It also has a Tokyo Head Office.",
+      "caveats": "The company identifies two head offices: Saga is the Kyushu Head Office and registered head office, while Tokyo is also designated a head office. Keep the Saga registration/HQ basis explicit. SAGA久光スプリングス is a separate domestic subsidiary, not the canonical company entity selected here.",
+      "asset_hint": "Official corporate site and global site use the Hisamitsu wordmark/logo; downloadable official brand or logo asset availability was not confirmed on the inspected profile pages."
+    },
+    {
+      "brand": "Japanet Takata",
+      "hq": "〒857-1197 長崎県佐世保市日宇町2781 ジャパネットたかた本棟",
+      "url": "https://corporate.japanet.co.jp/company/outline/japanettakata/",
+      "corroborating_url": "https://corporate.japanet.co.jp/company/outline/",
+      "prefecture": "長崎県",
+      "iso": "JP-42",
+      "basis": "The official company profile identifies the Nagasaki Prefecture, Sasebo City location as [本社] (head office); the group locations page independently lists the Sasebo address and Japanet Takata site among Nagasaki Prefecture locations.",
+      "caveats": "This is the operating subsidiary 株式会社ジャパネットたかた, distinct from parent/group company 株式会社ジャパネットホールディングス. The official profile lists additional Tokyo and Fukuoka locations, but explicitly labels Sasebo as its head office. Address number is corroborated by the group's official locations/footer listing.",
+      "asset_hint": "Official corporate site uses the ジャパネットたかた wordmark/name; logo is likely available in the site's header/brand assets. Official usage restrictions may apply; use an authorized asset rather than recreating it."
+    },
+    {
+      "brand": "Saishunkan Pharmaceutical",
+      "hq": "〒861-2201 熊本県上益城郡益城町寺中1363-1",
+      "url": "https://www.saishunkan.co.jp/company/",
+      "corroborating_url": "https://www.domohornwrinkle.com/ja/pages/about",
+      "prefecture": "熊本県",
+      "iso": "JP-43",
+      "basis": "The official corporate profile identifies the company and address, and lists 再春館ヒルトップ at that same address as 本社. The brand's official about page also labels the address 本社・薬彩工園.",
+      "caveats": "Display name is commonly styled 再春館製薬所; the canonical legal entity is 株式会社 再春館製薬所. Domohorn Wrinkle is a product brand, not a separate company. The international brand site repeats company/HQ information but is not wholly independent corroboration.",
+      "asset_hint": "Official brand website uses a recognizable Domohorn Wrinkle wordmark; company profile also provides company identity. Logo/wordmark can be sourced from the official corporate and brand sites, subject to asset-use rights."
+    },
+    {
+      "brand": "Joyfull",
+      "hq": "〒870-0141 大分県大分市三川新町一丁目1番45号",
+      "url": "https://corporate.joyfull.co.jp/profile",
+      "corroborating_url": "https://www.pref.oita.jp/site/joseiouen/jo0001.html",
+      "prefecture": "大分県",
+      "iso": "JP-44",
+      "basis": "The official corporate profile identifies the company as 株式会社 ジョイフル and its location as 大分本社 at this address; its business is the chain operation of the Joyfull family restaurant brand.",
+      "caveats": "The verified headquarters is that of the parent legal entity 株式会社ジョイフル. The company operates through numerous affiliated regional companies; a store or group subsidiary is not the canonical entity. The official Japanese profile labels this location 大分本社.",
+      "asset_hint": "Official brand website at https://www.joyfull.co.jp/ and corporate site are likely sources for a Joyfull wordmark/logo; confirm permitted use and download from official media/brand assets if available."
+    },
+    {
+      "brand": "Solaseed Air",
+      "hq": "〒880-0912 宮崎県宮崎市大字赤江 宮崎空港内（宮崎空港ビル2階）",
+      "url": "https://www.solaseedair.jp/corporate/guide.html",
+      "corroborating_url": "https://job.mynavi.jp/28/pc/search/corp82639/outline.html",
+      "prefecture": "宮崎県",
+      "iso": "JP-45",
+      "basis": "Company's own corporate profile explicitly identifies this location as 本社; not merely a branch or operating base.",
+      "caveats": "Official profile lists 株式会社リージョナルプラスウイングス as shareholder. Solaseed Air remains the exact operating company/brand and its own profile identifies the Miyazaki address as its head office; do not conflate it with its holding company or AIRDO.",
+      "asset_hint": "Official site uses a distinctive Solaseed Air wordmark/logo; likely available in the site header and corporate/brand materials. Use official brand assets or obtain permission before reuse."
+    },
+    {
+      "brand": "Shin Nippon Biomedical Laboratories",
+      "hq": "鹿児島県鹿児島市宮之浦町2438",
+      "url": "https://snbl.com/about/company-profile/",
+      "corroborating_url": "https://en.snbl.com/about/company-profile/",
+      "prefecture": "鹿児島県",
+      "iso": "JP-46",
+      "basis": "Official company profile identifies the location as '鹿児島本社' (Kagoshima Head Office). The company also lists a Tokyo Head Office; Kagoshima is nevertheless explicitly an official head office, not merely a branch or plant.",
+      "caveats": "The official profile lists both Kagoshima Head Office and Tokyo Head Office, so describe it as having a Kagoshima head office rather than claiming Kagoshima is its sole HQ. The canonical Japanese legal entity is 株式会社新日本科学; the English trade-name styling is SHIN NIPPON BIOMEDICAL LABORATORIES, LTD. No map-pin coordinates supplied.",
+      "asset_hint": "Official corporate site has a consistent SNBL wordmark/logo in its page branding; use the official site’s logo asset or corporate materials and verify permitted use."
+    },
+    {
+      "brand": "Orion Beer",
+      "hq": "〒901-0225 沖縄県豊見城市字豊崎1番地411 オリオン美らSUNオフィス",
+      "url": "https://www.orionbeer.co.jp/company/outline.html",
+      "corroborating_url": "https://job.mynavi.jp/28/pc/search/corp112835/outline.html",
+      "prefecture": "沖縄県",
+      "iso": "JP-47",
+      "basis": "The official corporate profile states that the company is headquartered in Tomigusuku City, Okinawa Prefecture; its official locations page lists Orion ChuraSUN Office at this address. This is the corporate office, distinct from the Nago factory also listed.",
+      "caveats": "The corporate profile distinguishes the legal company オリオンビール株式会社 from the consumer brand オリオンビール. The official site separately lists the Nago factory, which is not HQ. Mynavi reports the company became a subsidiary of Ocean Holdings in 2019; the candidate is the operating company/brand, not the parent. Financial/profile figures differ by reporting date, so omitted.",
+      "asset_hint": "Official site prominently uses the Orion Beer wordmark and product branding; logo/wordmark likely obtainable from official corporate/brand pages or press materials. Verify brand asset and usage permissions before reuse."
+    }
+  ],
+  "selection_dataset": "brandmap/spec/japan_brands_41_national_coverage.json",
+  "camera_basis": "Natural Earth prefecture polygon representative seats; framing anchors are not company headquarters coordinates.",
+  "timing_status": "Measured from Supertonic 3 M1 takes; see timing_measurement.",
+  "fill_policy": "A verified prefecture fills on first arrival and remains filled; only the active brand wordmark is shown during each beat; all wordmarks fade before the final whole-Japan hold.",
+  "timing_measurement": {
+    "durations": [
+      4.148,
+      0.527,
+      1.008,
+      0.73,
+      2.175,
+      0.946,
+      0.801,
+      0.707,
+      0.972,
+      0.968,
+      0.926,
+      0.837,
+      1.06,
+      0.773,
+      1.279,
+      1.53,
+      1.87,
+      0.56,
+      0.907,
+      1.142,
+      0.984,
+      0.574,
+      0.487,
+      0.804,
+      0.842,
+      1.697,
+      1.306,
+      2.036,
+      1.267,
+      0.911,
+      0.787,
+      2.194,
+      0.79,
+      1.405,
+      1.3,
+      2.209,
+      1.734,
+      2.404,
+      0.65,
+      1.223,
+      2.322,
+      0.979,
+      1.78,
+      1.314
+    ],
+    "candidates": [
+      [
+        4.109,
+        4.148,
+        4.321
+      ],
+      [
+        0.515,
+        0.527,
+        0.877
+      ],
+      [
+        1.008,
+        1.008,
+        1.118
+      ],
+      [
+        0.599,
+        0.73,
+        0.766
+      ],
+      [
+        2.06,
+        2.175,
+        2.203
+      ],
+      [
+        0.795,
+        0.946,
+        0.966
+      ],
+      [
+        0.674,
+        0.801,
+        0.808
+      ],
+      [
+        0.677,
+        0.707,
+        0.721
+      ],
+      [
+        0.849,
+        0.972,
+        1.023
+      ],
+      [
+        0.911,
+        0.968,
+        1.064
+      ],
+      [
+        0.855,
+        0.926,
+        1.202
+      ],
+      [
+        0.654,
+        0.837,
+        0.988
+      ],
+      [
+        0.996,
+        1.06,
+        1.07
+      ],
+      [
+        0.763,
+        0.773,
+        0.841
+      ],
+      [
+        1.181,
+        1.279,
+        1.334
+      ],
+      [
+        1.516,
+        1.53,
+        1.544
+      ],
+      [
+        1.779,
+        1.87,
+        1.899
+      ],
+      [
+        0.491,
+        0.56,
+        0.577
+      ],
+      [
+        0.84,
+        0.907,
+        0.96
+      ],
+      [
+        1.14,
+        1.142,
+        1.403
+      ],
+      [
+        0.96,
+        0.984,
+        1.098
+      ],
+      [
+        0.498,
+        0.574,
+        0.631
+      ],
+      [
+        0.468,
+        0.487,
+        0.561
+      ],
+      [
+        0.728,
+        0.804,
+        0.939
+      ],
+      [
+        0.816,
+        0.842,
+        0.864
+      ],
+      [
+        1.515,
+        1.697,
+        1.74
+      ],
+      [
+        1.266,
+        1.306,
+        1.33
+      ],
+      [
+        1.997,
+        2.036,
+        2.064
+      ],
+      [
+        1.212,
+        1.267,
+        1.402
+      ],
+      [
+        0.857,
+        0.911,
+        0.996
+      ],
+      [
+        0.787,
+        0.787,
+        0.789
+      ],
+      [
+        2.079,
+        2.194,
+        2.262
+      ],
+      [
+        0.771,
+        0.79,
+        0.828
+      ],
+      [
+        1.298,
+        1.405,
+        1.406
+      ],
+      [
+        1.267,
+        1.3,
+        1.42
+      ],
+      [
+        2.107,
+        2.209,
+        2.216
+      ],
+      [
+        1.718,
+        1.734,
+        1.789
+      ],
+      [
+        2.3,
+        2.404,
+        2.439
+      ],
+      [
+        0.591,
+        0.65,
+        0.67
+      ],
+      [
+        1.166,
+        1.223,
+        1.234
+      ],
+      [
+        2.318,
+        2.322,
+        2.382
+      ],
+      [
+        0.946,
+        0.979,
+        1.026
+      ],
+      [
+        1.694,
+        1.78,
+        1.781
+      ],
+      [
+        1.274,
+        1.314,
+        1.383
+      ]
+    ],
+    "speed": 1.1,
+    "syllables": [
+      22,
+      6,
+      7,
+      9,
+      13,
+      8,
+      6,
+      4,
+      6,
+      6,
+      8,
+      6,
+      8,
+      6,
+      8,
+      12,
+      14,
+      4,
+      6,
+      8,
+      6,
+      4,
+      5,
+      5,
+      6,
+      12,
+      10,
+      13,
+      10,
+      6,
+      7,
+      15,
+      9,
+      10,
+      9,
+      15,
+      14,
+      16,
+      4,
+      7,
+      16,
+      7,
+      11,
+      8
+    ],
+    "s_per_syllable": [
+      0.189,
+      0.088,
+      0.144,
+      0.081,
+      0.167,
+      0.118,
+      0.134,
+      0.177,
+      0.162,
+      0.161,
+      0.116,
+      0.139,
+      0.133,
+      0.129,
+      0.16,
+      0.128,
+      0.134,
+      0.14,
+      0.151,
+      0.143,
+      0.164,
+      0.143,
+      0.097,
+      0.161,
+      0.14,
+      0.141,
+      0.131,
+      0.157,
+      0.127,
+      0.152,
+      0.112,
+      0.146,
+      0.088,
+      0.141,
+      0.144,
+      0.147,
+      0.124,
+      0.15,
+      0.163,
+      0.175,
+      0.145,
+      0.14,
+      0.162,
+      0.164
+    ],
+    "speech_s": 55.865
+  }
+}

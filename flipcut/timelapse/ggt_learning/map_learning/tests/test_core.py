@@ -77,6 +77,45 @@ def test_cue_annotations_measure_observed_sync_without_scoring_it():
     assert result["suggested_profile"]["caption_relation_counts"] == {"faithful_paraphrase": 1}
 
 
+def test_brandmap_groups_multiple_entities_by_normalized_location_key():
+    data = brand_manifest()
+    items = data["references"][0]["items"]
+    items[0].update(location_key="JP-27", display_mode="sequence")
+    items[1].update(location="Osaka", location_key="jp-27", display_mode="hero_plus_count")
+    video = analyze_manifest(data)["videos"][0]
+    assert video["unit_density"]["location_unit_count"] == 1
+    assert video["unit_density"]["multi_entity_unit_count"] == 1
+    assert video["unit_density"]["max_items_in_unit"] == 2
+    assert video["location_units"][0]["labels"] == ["A Player", "B Player"]
+    assert video["location_units"][0]["display_mode_counts"] == {
+        "hero_plus_count": 1, "sequence": 1}
+
+
+def test_camera_zoom_factor_keeps_model_estimate_evidence_labeled():
+    data = brand_manifest()
+    data["references"][0]["camera_segments"] = [{
+        "start_s": 1, "end_s": 2, "movement": "zoom_in",
+        "from_scale": 1, "to_scale": 3,
+        "from_center": [137.0, 36.0], "to_center": [137.1, 35.7],
+        "evidence_quality": "model_estimate",
+    }]
+    result = analyze_manifest(data)
+    video = result["videos"][0]
+    assert video["camera_segments"][0]["zoom_factor"] == 3.0
+    assert video["camera_segments"][0]["evidence_quality"] == "model_estimate"
+    assert result["suggested_profile"]["camera_zoom_factor_by_quality"]["model_estimate"]["median"] == 3.0
+
+
+def test_rejects_camera_segment_with_unpaired_scale_values():
+    data = brand_manifest()
+    data["references"][0]["camera_segments"] = [{
+        "start_s": 1, "end_s": 2, "movement": "zoom_in",
+        "from_scale": 1, "evidence_quality": "frame_estimated",
+    }]
+    with pytest.raises(ManifestError, match="from_scale and to_scale"):
+        validate_manifest(data)
+
+
 def test_rejects_invalid_caption_relation():
     data = brand_manifest()
     data["references"][0]["items"][0]["cues"] = {"caption_relation": "looks-good"}

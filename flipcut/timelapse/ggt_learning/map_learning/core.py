@@ -21,6 +21,9 @@ CUE_TIME_FIELDS = (
     "caption_start_s", "caption_end_s",
 )
 CAPTION_RELATIONS = {"verbatim", "faithful_paraphrase", "partial", "mismatch", "none", "unknown"}
+CAMERA_MOVEMENTS = {"pan", "zoom_in", "zoom_out", "pan_zoom", "cut", "hold", "other"}
+CAMERA_EVIDENCE = {"pixel_measured", "frame_estimated", "model_estimate", "unknown"}
+DISPLAY_MODES = {"single", "sequence", "cluster", "hero_plus_count", "callout", "unknown"}
 
 
 class ManifestError(ValueError):
@@ -62,6 +65,47 @@ def _validate_cues(cues: Any, where: str, duration: float) -> None:
         count = cues["caption_line_count"]
         if not isinstance(count, int) or not 1 <= count <= 3:
             raise ManifestError(f"{where}.cues.caption_line_count must be an integer from 1 to 3")
+
+
+def _validate_camera_segments(segments: Any, where: str, duration: float) -> None:
+    """Validate optional, reviewer-annotated camera observations."""
+    if segments is None:
+        return
+    if not isinstance(segments, list):
+        raise ManifestError(f"{where}.camera_segments must be a list")
+    previous_start = -1.0
+    for index, segment in enumerate(segments):
+        at = f"{where}.camera_segments[{index}]"
+        if not isinstance(segment, dict):
+            raise ManifestError(f"{at} must be an object")
+        start = _number(segment.get("start_s"), f"{at}.start_s")
+        end = _number(segment.get("end_s"), f"{at}.end_s", minimum=0.001)
+        if end <= start or end > duration + 0.05:
+            raise ManifestError(f"{at} must have end_s > start_s and fit the video duration")
+        if start < previous_start:
+            raise ManifestError(f"{where}.camera_segments must be ordered by start_s")
+        previous_start = start
+        if segment.get("movement") not in CAMERA_MOVEMENTS:
+            raise ManifestError(f"{at}.movement must be one of {', '.join(sorted(CAMERA_MOVEMENTS))}")
+        if segment.get("evidence_quality") not in CAMERA_EVIDENCE:
+            raise ManifestError(f"{at}.evidence_quality must be one of {', '.join(sorted(CAMERA_EVIDENCE))}")
+        for first, second in (("from_scale", "to_scale"), ("from_center", "to_center")):
+            if (first in segment) != (second in segment):
+                raise ManifestError(f"{at}.{first} and {second} must be provided together")
+        for field in ("from_scale", "to_scale"):
+            if field in segment:
+                _number(segment[field], f"{at}.{field}", minimum=0.001)
+        for field in ("from_center", "to_center"):
+            if field in segment:
+                point = segment[field]
+                if not isinstance(point, list) or len(point) != 2:
+                    raise ManifestError(f"{at}.{field} must be [longitude, latitude]")
+                lon = _number(point[0], f"{at}.{field}[0]", minimum=-180)
+                lat = _number(point[1], f"{at}.{field}[1]", minimum=-90)
+                if lon > 180 or lat > 90:
+                    raise ManifestError(f"{at}.{field} coordinates are out of range")
+        if "subject_key" in segment and not isinstance(segment["subject_key"], str):
+            raise ManifestError(f"{at}.subject_key must be a string")
 
 
 def _cue_offsets(cues: dict[str, Any]) -> dict[str, float]:
@@ -122,6 +166,10 @@ def validate_manifest(data: dict[str, Any]) -> dict[str, Any]:
             if profile == "brandmap":
                 if not str(item.get("location", "")).strip():
                     raise ManifestError(f"{item_where}.location is required for brandmap")
+                if "location_key" in item and not str(item["location_key"]).strip():
+                    raise ManifestError(f"{item_where}.location_key must be non-empty")
+                if item.get("display_mode") is not None and item["display_mode"] not in DISPLAY_MODES:
+                    raise ManifestError(f"{item_where}.display_mode must be one of {', '.join(sorted(DISPLAY_MODES))}")
             else:
                 rank = item.get("rank")
                 if not isinstance(rank, int) or rank < 1:
@@ -133,6 +181,7 @@ def validate_manifest(data: dict[str, Any]) -> dict[str, Any]:
                     raise ManifestError(f"{item_where}.value is required for rankingmap")
                 if not str(item.get("location", "")).strip():
                     raise ManifestError(f"{item_where}.location is required for rankingmap")
+        _validate_camera_segments(ref.get("camera_segments"), where, duration)
         overview = ref.get("overview")
         if overview is not None:
             if not isinstance(overview, dict):
@@ -170,6 +219,10 @@ def analyze_manifest(data: dict[str, Any]) -> dict[str, Any]:
     all_gaps: list[float] = []
     item_counts: list[int] = []
     overview_shares: list[float] = []
+    camera_zoom_factors: list[float] = []
+    camera_zoom_by_quality: dict[str, list[float]] = {}
+    location_unit_sizes: list[int] = []
+    camera_segment_count = 0
     cue_offsets: dict[str, list[float]] = {}
     cue_item_count = 0
     caption_relations: Counter[str] = Counter()
@@ -188,6 +241,46 @@ def analyze_manifest(data: dict[str, Any]) -> dict[str, Any]:
         overview = ref.get("overview")
         overview_s = (float(overview["end_s"]) - float(overview["start_s"])) if overview else 0.0
         overview_shares.append(overview_s / duration)
+        camera_rows = []
+        for segment in ref.get("camera_segments", []):
+            start_s = float(segment["start_s"])
+            end_s = float(segment["end_s"])
+            camera_segment_count += 1
+            camera_row = {
+                "start_s": round(start_s, 3), "end_s": round(end_s, 3),
+                "duration_s": round(end_s - start_s, 3),
+                "movement": segment["movement"],
+                "evidence_quality": segment["evidence_quality"],
+            }
+            if "from_scale" in segment:
+                factor = float(segment["to_scale"]) / float(segment["from_scale"])
+                camera_row.update({
+                    "from_scale": float(segment["from_scale"]),
+                    "to_scale": float(segment["to_scale"]),
+                    "zoom_factor": round(factor, 3),
+                })
+                camera_zoom_factors.append(factor)
+                camera_zoom_by_quality.setdefault(segment["evidence_quality"], []).append(factor)
+            if "from_center" in segment:
+                camera_row["from_center"] = segment["from_center"]
+                camera_row["to_center"] = segment["to_center"]
+            if segment.get("subject_key"):
+                camera_row["subject_key"] = segment["subject_key"]
+            camera_rows.append(camera_row)
+        location_groups: dict[str, dict[str, Any]] = {}
+        if profile == "brandmap":
+            for item in items:
+                key = str(item.get("location_key") or item["location"]).strip().casefold()
+                group = location_groups.setdefault(key, {
+                    "unit_key": str(item.get("location_key") or item["location"]).strip(),
+                    "name": item["location"], "item_count": 0, "labels": [],
+                    "display_mode_counts": Counter(),
+                })
+                group["item_count"] += 1
+                group["labels"].append(item["label"])
+                if item.get("display_mode"):
+                    group["display_mode_counts"][item["display_mode"]] += 1
+            location_unit_sizes.extend(group["item_count"] for group in location_groups.values())
         ref_offsets: dict[str, list[float]] = {}
         for item in items:
             cues = item.get("cues")
@@ -212,8 +305,22 @@ def analyze_manifest(data: dict[str, Any]) -> dict[str, Any]:
             "overview_share": round(overview_s / duration, 4),
             "cue_annotated_items": sum(bool(x.get("cues")) for x in items),
             "cue_sync_offsets_s": {k: _quantiles(v) for k, v in sorted(ref_offsets.items())},
+            "camera_segment_count": len(camera_rows),
+            "camera_zoom_factor": _quantiles([x["zoom_factor"] for x in camera_rows if "zoom_factor" in x]),
+            "camera_segments": camera_rows,
         }
         if profile == "brandmap":
+            row["location_units"] = [
+                {"unit_key": group["unit_key"], "name": group["name"],
+                 "item_count": group["item_count"], "labels": group["labels"],
+                 "display_mode_counts": dict(sorted(group["display_mode_counts"].items()))}
+                for _, group in sorted(location_groups.items())]
+            row["unit_density"] = {
+                "location_unit_count": len(location_groups),
+                "multi_entity_unit_count": sum(size > 1 for size in (g["item_count"] for g in location_groups.values())),
+                "items_per_unit": _quantiles([g["item_count"] for g in location_groups.values()]),
+                "max_items_in_unit": max((g["item_count"] for g in location_groups.values()), default=0),
+            }
             row["ordered_entities"] = [
                 {"label": x["label"], "location": x["location"],
                  "start_s": round(float(x["start_s"]), 3),
@@ -251,9 +358,15 @@ def analyze_manifest(data: dict[str, Any]) -> dict[str, Any]:
             "caption_relation_counts": dict(sorted(caption_relations.items())),
             "caption_position_counts": dict(sorted(caption_positions.items())),
             "caption_treatment_counts": dict(sorted(caption_treatments.items())),
+            "camera_segment_count": camera_segment_count,
+            "camera_zoom_factor": _quantiles(camera_zoom_factors),
+            "camera_zoom_factor_by_quality": {
+                quality: _quantiles(values) for quality, values in sorted(camera_zoom_by_quality.items())},
             "evidence_policy": "advisory only; requires review before renderer spec changes",
         },
     }
+    if profile == "brandmap":
+        result["suggested_profile"]["items_per_location_unit"] = _quantiles(location_unit_sizes)
     if profile == "rankingmap":
         result["suggested_profile"]["metric"] = data.get("metric", "")
         result["suggested_profile"]["direction"] = data.get("direction", "")
@@ -266,18 +379,36 @@ def report_markdown(result: dict[str, Any]) -> str:
     lines = [f"# {label} 레퍼런스 분석", "",
              f"- 주제군: {result.get('topic_family') or '미지정'}",
              f"- 분석 표본: {result['references_analyzed']}편",
-             "- 수치는 검토된 수동 타임스탬프 주석에서 계산했습니다. 렌더 스펙 자동 변경은 하지 않습니다.", "",
+             "- 수치는 검토된 시간 주석과 선택 카메라 관찰에서 계산합니다. 렌더 스펙 자동 변경은 하지 않습니다.", "",
              "## 영상별 측정", "",
              "| 영상 | 항목 수 | 길이 | 항목/분 | 이름 노출 중앙값 | 전체 지도 비중 |",
              "|---|---:|---:|---:|---:|---:|"]
     for v in result["videos"]:
         lines.append(f"| [{v['title']}]({v['url']}) | {v['item_count']} | {v['duration_s']:.1f}s | "
                      f"{v['items_per_minute']:.1f} | {v['item_dwell_s']['median']:.2f}s | {v['overview_share']:.1%} |")
+    camera_rows = [(v, segment) for v in result["videos"] for segment in v.get("camera_segments", [])]
+    if camera_rows:
+        lines += ["", "## 카메라 이동·줌 관찰", "",
+                  "줌 배율은 overview 기준의 상대 배율입니다. `model_estimate`와 `frame_estimated`는 픽셀 계측값으로 취급하지 않습니다.", ""]
+        for video, segment in camera_rows:
+            zoom = f", {segment['zoom_factor']:.2f}×" if "zoom_factor" in segment else ""
+            subject = f", {segment['subject_key']}" if segment.get("subject_key") else ""
+            lines.append(f"- {video['title']} {segment['start_s']:.2f}–{segment['end_s']:.2f}s: "
+                         f"{segment['movement']}{zoom}, 근거 `{segment['evidence_quality']}`{subject}")
+    if result["profile"] == "brandmap":
+        lines += ["", "## 행정구역별 후보 밀도", "",
+                  "후보 개수 요약이며, 화면에서 동시에 배치 가능한 개수는 아닙니다. 표시 용량은 폴리곤의 실제 화면 면적과 로고 충돌 검사로 별도 산정해야 합니다.", ""]
+        for video in result["videos"]:
+            units = ", ".join(f"{unit['name']} {unit['item_count']}개" for unit in video.get("location_units", []))
+            density = video["unit_density"]
+            lines.append(f"- {video['title']}: {density['location_unit_count']}개 지역, "
+                         f"복수 후보 지역 {density['multi_entity_unit_count']}개, 최대 {density['max_items_in_unit']}개/지역 — {units}")
     p = result["suggested_profile"]
     lines += ["", "## 제안 프로필", "",
               f"- 기준 항목 수(중앙값): {p['target_item_count']}",
               f"- 항목 노출시간 p10 / 중앙값 / p90: {p['item_dwell_s']['p10']} / {p['item_dwell_s']['median']} / {p['item_dwell_s']['p90']}초",
               f"- 전체 지도 노출 비중 중앙값: {p['overview_share']['median']}",
+              f"- 주석된 카메라 구간: {p['camera_segment_count']}개; 상대 줌 배율 중앙값: {p['camera_zoom_factor']['median']}",
               f"- 음성·로고·자막 큐 주석 커버리지: {p['cue_annotated_item_coverage']:.1%}",
               "- 이 프로필은 제작 실험용 초기값입니다. 표본 범위와 작은 표본 수를 함께 고려해 검토 후 적용하세요.",
               "- 큐 오프셋과 자막 표현은 검토자가 표기한 관찰값의 요약이며, 권장 타이밍이나 자연스러움 점수가 아닙니다.",

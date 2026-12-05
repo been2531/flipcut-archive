@@ -22,7 +22,7 @@ from pathlib import Path
 
 import numpy as np
 
-ST_BIN = '/workspace/venv-supertonic/bin/python'
+ST_BIN = os.environ.get('FLIPCUT_ST_BIN', '/workspace/venv-supertonic/bin/python')
 ST_SPEED = 1.10          # 2026-11-16: was 0.90 (too slow for the 80 s format)
 ST_SPEED_LEGACY = 0.90   # frozen proofs / A-B only
 ST_VOICE = 'M1'
