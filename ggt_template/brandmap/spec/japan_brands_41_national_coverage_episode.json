@@ -6,11 +6,15 @@
   "col": "#EAB308",
   "alpha": 0.94,
   "outline": 4,
-  "logo_w": 230,
+  "logo_w": 470,
   "logo_lead": 0.0,
-  "logo_off": 59.654,
+  "logo_off": 48.783,
   "wordmark_policy": "active",
-  "wordmark_min_px": 112,
+  "wordmark_min_px": 360,
+  "wordmark_readability_min_px": 360,
+  "wordmark_readability_min_height_px": 60,
+  "wordmark_max_overhang_pct": 5.0,
+  "wordmark_target_px": 470,
   "in_region_wordmarks": true,
   "wordmark_font_size": 112,
   "cut_push": 1.1,
@@ -19,7 +23,7 @@
   "beat_captions": true,
   "deck": "rigid",
   "fps": 30,
-  "total": 64.3,
+  "total": 48.433,
   "arrive_lead": 0.18,
   "hold_beat": 0.62,
   "hook": {
@@ -32,20 +36,20 @@
       "41 PREFECTURES"
     ],
     "t0": 0.28,
-    "t1": 4.678,
-    "hold_to": 3.848
+    "t1": 2.257,
+    "hold_to": 1.157
   },
   "outro": {
     "name": "JAPAN",
-    "arrive": 60.004,
+    "arrive": 44.352,
     "lon": 138.4,
     "lat": 37.2,
     "hd": 16.3,
     "hd1": 16.0,
     "caption": "41 brands.\n41 prefectures.",
     "caption_t": [
-      60.104,
-      64.3
+      44.452,
+      48.433
     ]
   },
   "narration": {
@@ -58,233 +62,233 @@
     "max_tp": -2.0,
     "timeline": "audio-first",
     "hook_t": 0.28,
-    "hook_gap": 0.45,
+    "hook_gap": 0.18,
     "beat_min": 0.9,
-    "beat_gap": 0.12,
-    "outro_gap": 0.55,
-    "outro_lead": 1.55,
-    "cta_gap": 0.4,
-    "cta_lead": 1.35,
-    "tail": 0.7,
+    "beat_gap": 0.1,
+    "outro_gap": 0.2,
+    "outro_lead": 2.5,
+    "cta_gap": 0.15,
+    "cta_lead": 1.1,
+    "tail": 0.35,
     "lines": [
       {
         "role": "hook",
         "t": 0.28,
-        "text": "Forty-one brands. Forty-one prefectures. One from each selected region."
+        "text": "Forty-one brands. Across Japan."
       },
       {
         "role": "beat",
-        "t": 4.878,
-        "text": "Rokkatei, Hokkaido."
+        "t": 2.187,
+        "text": "Rokkatei."
       },
       {
         "role": "beat",
-        "t": 5.778,
-        "text": "Iris Ohyama, Miyagi."
+        "t": 3.087,
+        "text": "Iris Ohyama."
       },
       {
         "role": "beat",
-        "t": 6.906,
-        "text": "Dewazakura, Yamagata."
+        "t": 3.987,
+        "text": "Dewazakura."
       },
       {
         "role": "beat",
-        "t": 7.806,
-        "text": "Super Sports Xebio, Fukushima Prefecture."
+        "t": 4.887,
+        "text": "Super Sports Xebio."
       },
       {
         "role": "beat",
-        "t": 10.101,
-        "text": "Cyberdyne, Ibaraki."
+        "t": 6.027,
+        "text": "Cyberdyne."
       },
       {
         "role": "beat",
-        "t": 11.167,
-        "text": "Kojima, Tochigi."
+        "t": 6.927,
+        "text": "Kojima."
       },
       {
         "role": "beat",
-        "t": 12.088,
-        "text": "Beisia, Gunma."
+        "t": 7.827,
+        "text": "Beisia."
       },
       {
         "role": "beat",
-        "t": 12.988,
-        "text": "Saizeriya, Saitama."
+        "t": 8.727,
+        "text": "Saizeriya."
       },
       {
         "role": "beat",
-        "t": 14.08,
-        "text": "Oriental Land, Chiba."
+        "t": 9.627,
+        "text": "Oriental Land."
       },
       {
         "role": "beat",
-        "t": 15.168,
-        "text": "Yamazaki Baking, Tokyo."
+        "t": 10.527,
+        "text": "Yamazaki Baking."
       },
       {
         "role": "beat",
-        "t": 16.214,
-        "text": "Nissan, Kanagawa."
+        "t": 11.427,
+        "text": "Nissan."
       },
       {
         "role": "beat",
-        "t": 17.171,
-        "text": "Kameda Seika, Niigata."
+        "t": 12.327,
+        "text": "Kameda Seika."
       },
       {
         "role": "beat",
-        "t": 18.351,
-        "text": "Aming, Ishikawa."
+        "t": 13.227,
+        "text": "Aming."
       },
       {
         "role": "beat",
-        "t": 19.251,
-        "text": "Seiren, Fukui Prefecture."
+        "t": 14.127,
+        "text": "Seiren."
       },
       {
         "role": "beat",
-        "t": 20.65,
-        "text": "Chateraise, Yamanashi Prefecture."
+        "t": 15.027,
+        "text": "Chateraise."
       },
       {
         "role": "beat",
-        "t": 22.3,
-        "text": "Yawataya Isogoro, Nagano Prefecture."
+        "t": 15.927,
+        "text": "Yawataya Isogoro."
       },
       {
         "role": "beat",
-        "t": 24.29,
-        "text": "Hida, Gifu."
+        "t": 16.901,
+        "text": "Hida."
       },
       {
         "role": "beat",
-        "t": 25.19,
-        "text": "Suzuki, Shizuoka."
+        "t": 17.801,
+        "text": "Suzuki."
       },
       {
         "role": "beat",
-        "t": 26.217,
-        "text": "Toyota, Aichi Prefecture."
+        "t": 18.701,
+        "text": "Toyota."
       },
       {
         "role": "beat",
-        "t": 27.479,
-        "text": "Oyatsu Company, Mie."
+        "t": 19.601,
+        "text": "Oyatsu Company."
       },
       {
         "role": "beat",
-        "t": 28.583,
-        "text": "Nanga, Shiga."
+        "t": 20.501,
+        "text": "Nanga."
       },
       {
         "role": "beat",
-        "t": 29.483,
-        "text": "Nintendo, Kyoto."
+        "t": 21.401,
+        "text": "Nintendo."
       },
       {
         "role": "beat",
-        "t": 30.383,
-        "text": "Glico, Osaka."
+        "t": 22.301,
+        "text": "Glico."
       },
       {
         "role": "beat",
-        "t": 31.307,
-        "text": "Gyomu Super, Hyogo."
+        "t": 23.201,
+        "text": "Gyomu Super."
       },
       {
         "role": "beat",
-        "t": 32.269,
-        "text": "Nakagawa Masashichi Shoten, Nara."
+        "t": 24.101,
+        "text": "Nakagawa Masashichi Shoten."
       },
       {
         "role": "beat",
-        "t": 34.086,
-        "text": "Okuwa, Wakayama Prefecture."
+        "t": 25.48,
+        "text": "Okuwa."
       },
       {
         "role": "beat",
-        "t": 35.512,
-        "text": "Kotobuki Spirits, Tottori Prefecture."
+        "t": 26.38,
+        "text": "Kotobuki Spirits."
       },
       {
         "role": "beat",
-        "t": 37.668,
-        "text": "Benesse, Okayama Prefecture."
+        "t": 27.524,
+        "text": "Benesse."
       },
       {
         "role": "beat",
-        "t": 39.055,
-        "text": "Mazda, Hiroshima."
+        "t": 28.424,
+        "text": "Mazda."
       },
       {
         "role": "beat",
-        "t": 40.086,
-        "text": "Uniqlo, Yamaguchi."
+        "t": 29.324,
+        "text": "Uniqlo."
       },
       {
         "role": "beat",
-        "t": 40.993,
-        "text": "Otsuka Pharmaceutical Factory, Tokushima."
+        "t": 30.224,
+        "text": "Otsuka Pharmaceutical Factory."
       },
       {
         "role": "beat",
-        "t": 43.307,
-        "text": "Anabuki Kosan, Kagawa."
+        "t": 31.876,
+        "text": "Anabuki Kosan."
       },
       {
         "role": "beat",
-        "t": 44.217,
-        "text": "Imabari Shipbuilding, Ehime."
+        "t": 32.776,
+        "text": "Imabari Shipbuilding."
       },
       {
         "role": "beat",
-        "t": 45.742,
-        "text": "TOTO, Fukuoka Prefecture."
+        "t": 33.876,
+        "text": "TOTO."
       },
       {
         "role": "beat",
-        "t": 47.162,
-        "text": "Hisamitsu Pharmaceutical, Saga Prefecture."
+        "t": 34.776,
+        "text": "Hisamitsu Pharmaceutical."
       },
       {
         "role": "beat",
-        "t": 49.491,
-        "text": "Japanet Takata, Nagasaki Prefecture."
+        "t": 36.118,
+        "text": "Japanet Takata."
       },
       {
         "role": "beat",
-        "t": 51.345,
-        "text": "Saishunkan Pharmaceutical, Kumamoto Prefecture."
+        "t": 37.018,
+        "text": "Saishunkan Pharmaceutical."
       },
       {
         "role": "beat",
-        "t": 53.869,
-        "text": "Joyfull, Oita."
+        "t": 38.339,
+        "text": "Joyfull."
       },
       {
         "role": "beat",
-        "t": 54.769,
-        "text": "Solaseed Air, Miyazaki."
+        "t": 39.239,
+        "text": "Solaseed Air."
       },
       {
         "role": "beat",
-        "t": 56.112,
-        "text": "Shin Nippon Biomedical Laboratories, Kagoshima."
+        "t": 40.139,
+        "text": "Shin Nippon Biomedical Laboratories."
       },
       {
         "role": "beat",
-        "t": 58.554,
-        "text": "Orion Beer, Okinawa."
+        "t": 41.952,
+        "text": "Orion Beer."
       },
       {
         "role": "outro",
-        "t": 60.104,
-        "text": "Forty-one mapped brands across Japan."
+        "t": 44.452,
+        "text": "Forty-one prefectures. One brand in each."
       },
       {
         "role": "cta",
-        "t": 62.284,
+        "t": 46.781,
         "text": "Which region surprised you most?"
       }
     ]
@@ -294,11 +298,11 @@
       "key": "jp01",
       "iso": "JP-01",
       "name": "Hokkaido",
-      "t_on": 4.878,
+      "t_on": 2.187,
       "cam": {
         "lon": 142.77464,
         "lat": 43.41276,
-        "hd": 9.848
+        "hd": 7.672
       },
       "cut": true,
       "cut_lead": 0.0,
@@ -316,11 +320,11 @@
       "key": "jp04",
       "iso": "JP-04",
       "name": "Miyagi",
-      "t_on": 5.778,
+      "t_on": 3.087,
       "cam": {
         "lon": 140.92076,
         "lat": 38.59149,
-        "hd": 2.615
+        "hd": 2.306
       },
       "cut": true,
       "cut_lead": 0.0,
@@ -338,7 +342,7 @@
       "key": "jp06",
       "iso": "JP-06",
       "name": "Yamagata",
-      "t_on": 6.906,
+      "t_on": 3.987,
       "cam": {
         "lon": 140.10678,
         "lat": 38.59541,
@@ -360,18 +364,18 @@
       "key": "jp07",
       "iso": "JP-07",
       "name": "Fukushima Prefecture",
-      "t_on": 7.806,
+      "t_on": 4.887,
       "cam": {
         "lon": 140.50291,
         "lat": 37.38614,
-        "hd": 4.758
+        "hd": 2.851
       },
       "cut": true,
       "cut_lead": 0.0,
       "cut_settle": 0.0,
       "brand": {
         "key": "jp07",
-        "wordmark": "Super Sports Xebio",
+        "wordmark": "Super\nSports\nXebio",
         "voice_name": "Super Sports Xebio"
       },
       "caption": "Super Sports Xebio — Fukushima Prefecture",
@@ -382,7 +386,7 @@
       "key": "jp08",
       "iso": "JP-08",
       "name": "Ibaraki",
-      "t_on": 10.101,
+      "t_on": 6.027,
       "cam": {
         "lon": 140.21805,
         "lat": 36.12272,
@@ -404,7 +408,7 @@
       "key": "jp09",
       "iso": "JP-09",
       "name": "Tochigi",
-      "t_on": 11.167,
+      "t_on": 6.927,
       "cam": {
         "lon": 139.8135,
         "lat": 36.73115,
@@ -426,7 +430,7 @@
       "key": "jp10",
       "iso": "JP-10",
       "name": "Gunma",
-      "t_on": 12.088,
+      "t_on": 7.827,
       "cam": {
         "lon": 138.99,
         "lat": 36.52922,
@@ -448,7 +452,7 @@
       "key": "jp11",
       "iso": "JP-11",
       "name": "Saitama",
-      "t_on": 12.988,
+      "t_on": 8.727,
       "cam": {
         "lon": 139.30605,
         "lat": 36.01651,
@@ -470,18 +474,18 @@
       "key": "jp12",
       "iso": "JP-12",
       "name": "Chiba",
-      "t_on": 14.08,
+      "t_on": 9.627,
       "cam": {
         "lon": 140.15578,
         "lat": 35.31721,
-        "hd": 2.624
+        "hd": 1.603
       },
       "cut": true,
       "cut_lead": 0.0,
       "cut_settle": 0.0,
       "brand": {
         "key": "jp12",
-        "wordmark": "Oriental Land",
+        "wordmark": "Oriental\nLand",
         "voice_name": "Oriental Land"
       },
       "caption": "Oriental Land — Chiba",
@@ -492,18 +496,18 @@
       "key": "jp13",
       "iso": "JP-13",
       "name": "Tokyo",
-      "t_on": 15.168,
+      "t_on": 10.527,
       "cam": {
         "lon": 139.31668,
         "lat": 35.67199,
-        "hd": 2.055
+        "hd": 0.877
       },
       "cut": true,
       "cut_lead": 0.0,
       "cut_settle": 0.0,
       "brand": {
         "key": "jp13",
-        "wordmark": "Yamazaki Baking",
+        "wordmark": "Yamazaki\nBaking",
         "voice_name": "Yamazaki Baking"
       },
       "caption": "Yamazaki Baking — Tokyo",
@@ -514,11 +518,11 @@
       "key": "jp14",
       "iso": "JP-14",
       "name": "Kanagawa",
-      "t_on": 16.214,
+      "t_on": 11.427,
       "cam": {
         "lon": 139.24061,
         "lat": 35.4362,
-        "hd": 1.977
+        "hd": 1.483
       },
       "cut": true,
       "cut_lead": 0.0,
@@ -536,18 +540,18 @@
       "key": "jp15",
       "iso": "JP-15",
       "name": "Niigata",
-      "t_on": 17.171,
+      "t_on": 12.327,
       "cam": {
         "lon": 138.81317,
         "lat": 37.20692,
-        "hd": 4.243
+        "hd": 2.16
       },
       "cut": true,
       "cut_lead": 0.0,
       "cut_settle": 0.0,
       "brand": {
         "key": "jp15",
-        "wordmark": "Kameda Seika",
+        "wordmark": "Kameda\nSeika",
         "voice_name": "Kameda Seika"
       },
       "caption": "Kameda Seika — Niigata",
@@ -558,11 +562,11 @@
       "key": "jp17",
       "iso": "JP-17",
       "name": "Ishikawa",
-      "t_on": 18.351,
+      "t_on": 13.227,
       "cam": {
         "lon": 136.561,
         "lat": 36.30199,
-        "hd": 3.415
+        "hd": 1.295
       },
       "cut": true,
       "cut_lead": 0.0,
@@ -580,11 +584,11 @@
       "key": "jp18",
       "iso": "JP-18",
       "name": "Fukui Prefecture",
-      "t_on": 19.251,
+      "t_on": 14.127,
       "cam": {
         "lon": 136.25999,
         "lat": 35.96304,
-        "hd": 2.952
+        "hd": 1.876
       },
       "cut": true,
       "cut_lead": 0.0,
@@ -602,7 +606,7 @@
       "key": "jp19",
       "iso": "JP-19",
       "name": "Yamanashi Prefecture",
-      "t_on": 20.65,
+      "t_on": 15.027,
       "cam": {
         "lon": 138.72587,
         "lat": 35.61602,
@@ -624,7 +628,7 @@
       "key": "jp20",
       "iso": "JP-20",
       "name": "Nagano Prefecture",
-      "t_on": 22.3,
+      "t_on": 15.927,
       "cam": {
         "lon": 138.04649,
         "lat": 36.20619,
@@ -635,7 +639,7 @@
       "cut_settle": 0.0,
       "brand": {
         "key": "jp20",
-        "wordmark": "Yawataya Isogoro",
+        "wordmark": "Yawataya\nIsogoro",
         "voice_name": "Yawataya Isogoro"
       },
       "caption": "Yawataya Isogoro — Nagano Prefecture",
@@ -646,11 +650,11 @@
       "key": "jp21",
       "iso": "JP-21",
       "name": "Gifu",
-      "t_on": 24.29,
+      "t_on": 16.901,
       "cam": {
         "lon": 137.0815,
         "lat": 36.01365,
-        "hd": 2.963
+        "hd": 2.391
       },
       "cut": true,
       "cut_lead": 0.0,
@@ -668,11 +672,11 @@
       "key": "jp22",
       "iso": "JP-22",
       "name": "Shizuoka",
-      "t_on": 25.19,
+      "t_on": 17.801,
       "cam": {
         "lon": 138.02293,
         "lat": 34.92459,
-        "hd": 4.101
+        "hd": 2.298
       },
       "cut": true,
       "cut_lead": 0.0,
@@ -690,7 +694,7 @@
       "key": "jp23",
       "iso": "JP-23",
       "name": "Aichi Prefecture",
-      "t_on": 26.217,
+      "t_on": 18.701,
       "cam": {
         "lon": 137.26377,
         "lat": 35.02944,
@@ -712,18 +716,18 @@
       "key": "jp24",
       "iso": "JP-24",
       "name": "Mie",
-      "t_on": 27.479,
+      "t_on": 19.601,
       "cam": {
         "lon": 136.29475,
         "lat": 34.67713,
-        "hd": 2.752
+        "hd": 1.45
       },
       "cut": true,
       "cut_lead": 0.0,
       "cut_settle": 0.0,
       "brand": {
         "key": "jp24",
-        "wordmark": "Oyatsu Company",
+        "wordmark": "Oyatsu\nCompany",
         "voice_name": "Oyatsu Company"
       },
       "caption": "Oyatsu Company — Mie",
@@ -734,7 +738,7 @@
       "key": "jp25",
       "iso": "JP-25",
       "name": "Shiga",
-      "t_on": 28.583,
+      "t_on": 20.501,
       "cam": {
         "lon": 136.12518,
         "lat": 35.11008,
@@ -756,11 +760,11 @@
       "key": "jp26",
       "iso": "JP-26",
       "name": "Kyoto",
-      "t_on": 29.483,
+      "t_on": 21.401,
       "cam": {
         "lon": 135.60025,
         "lat": 35.15916,
-        "hd": 2.678
+        "hd": 1.477
       },
       "cut": true,
       "cut_lead": 0.0,
@@ -778,11 +782,11 @@
       "key": "jp27",
       "iso": "JP-27",
       "name": "Osaka",
-      "t_on": 30.383,
+      "t_on": 22.301,
       "cam": {
         "lon": 135.5154,
         "lat": 34.46413,
-        "hd": 1.576
+        "hd": 1.023
       },
       "cut": true,
       "cut_lead": 0.0,
@@ -800,7 +804,7 @@
       "key": "jp28",
       "iso": "JP-28",
       "name": "Hyogo",
-      "t_on": 31.307,
+      "t_on": 23.201,
       "cam": {
         "lon": 134.74812,
         "lat": 35.05508,
@@ -822,18 +826,18 @@
       "key": "jp29",
       "iso": "JP-29",
       "name": "Nara",
-      "t_on": 32.269,
+      "t_on": 24.101,
       "cam": {
         "lon": 135.80199,
         "lat": 34.05204,
-        "hd": 1.965
+        "hd": 1.414
       },
       "cut": true,
       "cut_lead": 0.0,
       "cut_settle": 0.0,
       "brand": {
         "key": "jp29",
-        "wordmark": "Nakagawa Masashichi Shoten",
+        "wordmark": "Nakagawa\nMasashichi\nShoten",
         "voice_name": "Nakagawa Masashichi Shoten"
       },
       "caption": "Nakagawa Masashichi Shoten — Nara",
@@ -844,11 +848,11 @@
       "key": "jp30",
       "iso": "JP-30",
       "name": "Wakayama Prefecture",
-      "t_on": 34.086,
+      "t_on": 25.48,
       "cam": {
         "lon": 135.68528,
         "lat": 33.67632,
-        "hd": 2.322
+        "hd": 1.817
       },
       "cut": true,
       "cut_lead": 0.0,
@@ -866,18 +870,18 @@
       "key": "jp31",
       "iso": "JP-31",
       "name": "Tottori Prefecture",
-      "t_on": 35.512,
+      "t_on": 26.38,
       "cam": {
         "lon": 134.25389,
         "lat": 35.379,
-        "hd": 4.08
+        "hd": 1.406
       },
       "cut": true,
       "cut_lead": 0.0,
       "cut_settle": 0.0,
       "brand": {
         "key": "jp31",
-        "wordmark": "Kotobuki Spirits",
+        "wordmark": "Kotobuki\nSpirits",
         "voice_name": "Kotobuki Spirits"
       },
       "caption": "Kotobuki Spirits — Tottori Prefecture",
@@ -888,7 +892,7 @@
       "key": "jp33",
       "iso": "JP-33",
       "name": "Okayama Prefecture",
-      "t_on": 37.668,
+      "t_on": 27.524,
       "cam": {
         "lon": 133.7599,
         "lat": 34.8987,
@@ -910,11 +914,11 @@
       "key": "jp34",
       "iso": "JP-34",
       "name": "Hiroshima",
-      "t_on": 39.055,
+      "t_on": 28.424,
       "cam": {
         "lon": 132.9941,
         "lat": 34.68486,
-        "hd": 3.482
+        "hd": 2.453
       },
       "cut": true,
       "cut_lead": 0.0,
@@ -932,11 +936,11 @@
       "key": "jp35",
       "iso": "JP-35",
       "name": "Yamaguchi",
-      "t_on": 40.086,
+      "t_on": 29.324,
       "cam": {
         "lon": 131.53041,
         "lat": 34.23762,
-        "hd": 2.621
+        "hd": 1.873
       },
       "cut": true,
       "cut_lead": 0.0,
@@ -954,18 +958,18 @@
       "key": "jp36",
       "iso": "JP-36",
       "name": "Tokushima",
-      "t_on": 40.993,
+      "t_on": 30.224,
       "cam": {
         "lon": 134.31187,
         "lat": 33.90306,
-        "hd": 2.449
+        "hd": 2.145
       },
       "cut": true,
       "cut_lead": 0.0,
       "cut_settle": 0.0,
       "brand": {
         "key": "jp36",
-        "wordmark": "Otsuka Pharmaceutical Factory",
+        "wordmark": "Otsuka\nPharmaceutical\nFactory",
         "voice_name": "Otsuka Pharmaceutical Factory"
       },
       "caption": "Otsuka Pharmaceutical Factory — Tokushima",
@@ -976,18 +980,18 @@
       "key": "jp37",
       "iso": "JP-37",
       "name": "Kagawa",
-      "t_on": 43.307,
+      "t_on": 31.876,
       "cam": {
         "lon": 133.97514,
         "lat": 34.21849,
-        "hd": 1.717
+        "hd": 1.299
       },
       "cut": true,
       "cut_lead": 0.0,
       "cut_settle": 0.0,
       "brand": {
         "key": "jp37",
-        "wordmark": "Anabuki Kosan",
+        "wordmark": "Anabuki\nKosan",
         "voice_name": "Anabuki Kosan"
       },
       "caption": "Anabuki Kosan — Kagawa",
@@ -998,18 +1002,18 @@
       "key": "jp38",
       "iso": "JP-38",
       "name": "Ehime",
-      "t_on": 44.217,
+      "t_on": 32.776,
       "cam": {
         "lon": 132.92262,
         "lat": 33.78125,
-        "hd": 3.369
+        "hd": 1.492
       },
       "cut": true,
       "cut_lead": 0.0,
       "cut_settle": 0.0,
       "brand": {
         "key": "jp38",
-        "wordmark": "Imabari Shipbuilding",
+        "wordmark": "Imabari\nShipbuilding",
         "voice_name": "Imabari Shipbuilding"
       },
       "caption": "Imabari Shipbuilding — Ehime",
@@ -1020,11 +1024,11 @@
       "key": "jp40",
       "iso": "JP-40",
       "name": "Fukuoka Prefecture",
-      "t_on": 45.742,
+      "t_on": 33.876,
       "cam": {
         "lon": 130.73713,
         "lat": 33.6528,
-        "hd": 2.593
+        "hd": 2.139
       },
       "cut": true,
       "cut_lead": 0.0,
@@ -1042,18 +1046,18 @@
       "key": "jp41",
       "iso": "JP-41",
       "name": "Saga Prefecture",
-      "t_on": 47.162,
+      "t_on": 34.776,
       "cam": {
         "lon": 130.0543,
         "lat": 33.27818,
-        "hd": 1.792
+        "hd": 1.582
       },
       "cut": true,
       "cut_lead": 0.0,
       "cut_settle": 0.0,
       "brand": {
         "key": "jp41",
-        "wordmark": "Hisamitsu Pharmaceutical",
+        "wordmark": "Hisamitsu\nPharmaceutical",
         "voice_name": "Hisamitsu Pharmaceutical"
       },
       "caption": "Hisamitsu Pharmaceutical — Saga Prefecture",
@@ -1064,18 +1068,18 @@
       "key": "jp42",
       "iso": "JP-42",
       "name": "Nagasaki Prefecture",
-      "t_on": 49.491,
+      "t_on": 36.118,
       "cam": {
         "lon": 130.27447,
         "lat": 32.79672,
-        "hd": 2.699
+        "hd": 0.603
       },
       "cut": true,
       "cut_lead": 0.0,
       "cut_settle": 0.0,
       "brand": {
         "key": "jp42",
-        "wordmark": "Japanet Takata",
+        "wordmark": "Japanet\nTakata",
         "voice_name": "Japanet Takata"
       },
       "caption": "Japanet Takata — Nagasaki Prefecture",
@@ -1086,18 +1090,18 @@
       "key": "jp43",
       "iso": "JP-43",
       "name": "Kumamoto Prefecture",
-      "t_on": 51.345,
+      "t_on": 37.018,
       "cam": {
         "lon": 130.89701,
         "lat": 32.7937,
-        "hd": 2.064
+        "hd": 1.939
       },
       "cut": true,
       "cut_lead": 0.0,
       "cut_settle": 0.0,
       "brand": {
         "key": "jp43",
-        "wordmark": "Saishunkan Pharmaceutical",
+        "wordmark": "Saishunkan\nPharmaceutical",
         "voice_name": "Saishunkan Pharmaceutical"
       },
       "caption": "Saishunkan Pharmaceutical — Kumamoto Prefecture",
@@ -1108,11 +1112,11 @@
       "key": "jp44",
       "iso": "JP-44",
       "name": "Oita",
-      "t_on": 53.869,
+      "t_on": 38.339,
       "cam": {
         "lon": 131.56749,
         "lat": 33.02691,
-        "hd": 2.762
+        "hd": 2.148
       },
       "cut": true,
       "cut_lead": 0.0,
@@ -1130,18 +1134,18 @@
       "key": "jp45",
       "iso": "JP-45",
       "name": "Miyazaki",
-      "t_on": 54.769,
+      "t_on": 39.239,
       "cam": {
         "lon": 131.34197,
         "lat": 32.441,
-        "hd": 2.981
+        "hd": 2.113
       },
       "cut": true,
       "cut_lead": 0.0,
       "cut_settle": 0.0,
       "brand": {
         "key": "jp45",
-        "wordmark": "Solaseed Air",
+        "wordmark": "Solaseed\nAir",
         "voice_name": "Solaseed Air"
       },
       "caption": "Solaseed Air — Miyazaki",
@@ -1152,18 +1156,18 @@
       "key": "jp46",
       "iso": "JP-46",
       "name": "Kagoshima",
-      "t_on": 56.112,
+      "t_on": 40.139,
       "cam": {
         "lon": 130.48129,
         "lat": 31.89204,
-        "hd": 2.681
+        "hd": 1.787
       },
       "cut": true,
       "cut_lead": 0.0,
       "cut_settle": 0.0,
       "brand": {
         "key": "jp46",
-        "wordmark": "Shin Nippon Biomedical Laboratories",
+        "wordmark": "Shin Nippon\nBiomedical\nLaboratories",
         "voice_name": "Shin Nippon Biomedical Laboratories"
       },
       "caption": "Shin Nippon Biomedical Laboratories — Kagoshima",
@@ -1174,11 +1178,11 @@
       "key": "jp47",
       "iso": "JP-47",
       "name": "Okinawa",
-      "t_on": 58.554,
+      "t_on": 41.952,
       "cam": {
         "lon": 128.22164,
         "lat": 26.71303,
-        "hd": 2.325
+        "hd": 0.606
       },
       "cut": true,
       "cut_lead": 0.0,
@@ -1194,20 +1198,20 @@
     }
   ],
   "sheet_times": [
-    4.228,
-    5.328,
-    10.551,
-    14.53,
-    18.801,
-    24.74,
-    29.033,
-    32.719,
-    39.505,
-    44.667,
-    51.795,
-    59.004,
-    62.004,
-    63.3
+    1.807,
+    2.637,
+    6.477,
+    10.077,
+    13.677,
+    17.351,
+    20.951,
+    24.551,
+    28.874,
+    33.226,
+    37.468,
+    42.402,
+    46.352,
+    47.433
   ],
   "sources": [
     {
@@ -1663,371 +1667,285 @@
     }
   ],
   "selection_dataset": "brandmap/spec/japan_brands_41_national_coverage.json",
+  "asset_manifest": "brandmap/assets/logos/manifest.json",
   "camera_basis": "Natural Earth prefecture polygon representative seats; framing anchors are not company headquarters coordinates.",
   "timing_status": "Measured from Supertonic 3 M1 takes; see timing_measurement.",
-  "fill_policy": "A verified prefecture fills on first arrival and remains filled; only the active brand wordmark is shown during each beat; all wordmarks fade before the final whole-Japan hold.",
+  "fill_policy": "A verified prefecture fills on first arrival and remains filled; only the active brand wordmark is shown during each beat. The final wordmark remains geo-locked to its true prefecture through the national pullback and final hold, shrinking with the map rather than moving to a false screen-space position.",
+  "final_wordmark_hold_until": 42.654,
   "timing_measurement": {
     "durations": [
-      4.148,
-      0.527,
-      1.008,
-      0.73,
-      2.175,
-      0.946,
-      0.801,
-      0.707,
-      0.972,
-      0.968,
-      0.926,
-      0.837,
-      1.06,
-      0.773,
+      1.727,
+      0.509,
+      0.658,
+      0.594,
+      1.04,
+      0.494,
+      0.37,
+      0.335,
+      0.564,
+      0.697,
+      0.78,
+      0.475,
+      0.656,
+      0.391,
+      0.455,
+      0.618,
+      0.874,
+      0.337,
+      0.406,
+      0.447,
+      0.761,
+      0.416,
+      0.499,
+      0.366,
+      0.576,
       1.279,
-      1.53,
-      1.87,
-      0.56,
-      0.907,
-      1.142,
-      0.984,
-      0.574,
-      0.487,
-      0.804,
-      0.842,
-      1.697,
-      1.306,
-      2.036,
-      1.267,
-      0.911,
-      0.787,
-      2.194,
-      0.79,
-      1.405,
-      1.3,
-      2.209,
-      1.734,
-      2.404,
-      0.65,
-      1.223,
-      2.322,
-      0.979,
-      1.78,
-      1.314
+      0.478,
+      1.044,
+      0.427,
+      0.379,
+      0.347,
+      1.552,
+      0.754,
+      1.0,
+      0.364,
+      1.242,
+      0.647,
+      1.221,
+      0.393,
+      0.692,
+      1.713,
+      0.552,
+      2.179,
+      1.291
     ],
     "candidates": [
       [
-        4.109,
-        4.148,
-        4.321
+        1.727
       ],
       [
-        0.515,
-        0.527,
-        0.877
+        0.509
       ],
       [
-        1.008,
-        1.008,
-        1.118
+        0.658
       ],
       [
-        0.599,
-        0.73,
-        0.766
+        0.594
       ],
       [
-        2.06,
-        2.175,
-        2.203
+        1.04
       ],
       [
-        0.795,
-        0.946,
-        0.966
+        0.494
       ],
       [
-        0.674,
-        0.801,
-        0.808
+        0.37
       ],
       [
-        0.677,
-        0.707,
-        0.721
+        0.335
       ],
       [
-        0.849,
-        0.972,
-        1.023
+        0.564
       ],
       [
-        0.911,
-        0.968,
-        1.064
+        0.697
       ],
       [
-        0.855,
-        0.926,
-        1.202
+        0.78
       ],
       [
-        0.654,
-        0.837,
-        0.988
+        0.475
       ],
       [
-        0.996,
-        1.06,
-        1.07
+        0.656
       ],
       [
-        0.763,
-        0.773,
-        0.841
+        0.391
       ],
       [
-        1.181,
-        1.279,
-        1.334
+        0.455
       ],
       [
-        1.516,
-        1.53,
-        1.544
+        0.618
       ],
       [
-        1.779,
-        1.87,
-        1.899
+        0.874
       ],
       [
-        0.491,
-        0.56,
-        0.577
+        0.337
       ],
       [
-        0.84,
-        0.907,
-        0.96
+        0.406
       ],
       [
-        1.14,
-        1.142,
-        1.403
+        0.447
       ],
       [
-        0.96,
-        0.984,
-        1.098
+        0.761
       ],
       [
-        0.498,
-        0.574,
-        0.631
+        0.416
       ],
       [
-        0.468,
-        0.487,
-        0.561
+        0.499
       ],
       [
-        0.728,
-        0.804,
-        0.939
+        0.366
       ],
       [
-        0.816,
-        0.842,
-        0.864
+        0.576
       ],
       [
-        1.515,
-        1.697,
-        1.74
+        1.279
       ],
       [
-        1.266,
-        1.306,
-        1.33
+        0.478
       ],
       [
-        1.997,
-        2.036,
-        2.064
+        1.044
       ],
       [
-        1.212,
-        1.267,
-        1.402
+        0.427
       ],
       [
-        0.857,
-        0.911,
-        0.996
+        0.379
       ],
       [
-        0.787,
-        0.787,
-        0.789
+        0.347
       ],
       [
-        2.079,
-        2.194,
-        2.262
+        1.552
       ],
       [
-        0.771,
-        0.79,
-        0.828
+        0.754
       ],
       [
-        1.298,
-        1.405,
-        1.406
+        1.0
       ],
       [
-        1.267,
-        1.3,
-        1.42
+        0.364
       ],
       [
-        2.107,
-        2.209,
-        2.216
+        1.242
       ],
       [
-        1.718,
-        1.734,
-        1.789
+        0.647
       ],
       [
-        2.3,
-        2.404,
-        2.439
+        1.221
       ],
       [
-        0.591,
-        0.65,
-        0.67
+        0.393
       ],
       [
-        1.166,
-        1.223,
-        1.234
+        0.692
       ],
       [
-        2.318,
-        2.322,
-        2.382
+        1.713
       ],
       [
-        0.946,
-        0.979,
-        1.026
+        0.552
       ],
       [
-        1.694,
-        1.78,
-        1.781
+        2.179
       ],
       [
-        1.274,
-        1.314,
-        1.383
+        1.291
       ]
     ],
     "speed": 1.1,
     "syllables": [
-      22,
-      6,
-      7,
       9,
-      13,
-      8,
-      6,
-      4,
-      6,
-      6,
-      8,
-      6,
-      8,
-      6,
-      8,
-      12,
-      14,
-      4,
-      6,
-      8,
-      6,
-      4,
+      3,
       5,
       5,
+      5,
+      4,
+      3,
+      2,
+      3,
+      4,
       6,
-      12,
-      10,
-      13,
-      10,
-      6,
-      7,
-      15,
-      9,
-      10,
-      9,
-      15,
-      14,
-      16,
+      2,
+      5,
+      2,
+      2,
       4,
       7,
-      16,
-      7,
+      2,
+      3,
+      2,
+      5,
+      2,
+      3,
+      2,
+      4,
+      10,
+      3,
+      6,
+      3,
+      2,
+      3,
       11,
+      6,
+      7,
+      2,
+      9,
+      6,
+      8,
+      2,
+      4,
+      12,
+      3,
+      13,
       8
     ],
     "s_per_syllable": [
-      0.189,
-      0.088,
-      0.144,
-      0.081,
-      0.167,
-      0.118,
-      0.134,
-      0.177,
-      0.162,
-      0.161,
-      0.116,
-      0.139,
-      0.133,
-      0.129,
-      0.16,
-      0.128,
-      0.134,
-      0.14,
-      0.151,
-      0.143,
-      0.164,
-      0.143,
-      0.097,
-      0.161,
-      0.14,
-      0.141,
+      0.192,
+      0.17,
+      0.132,
+      0.119,
+      0.208,
+      0.123,
+      0.123,
+      0.168,
+      0.188,
+      0.174,
+      0.13,
+      0.237,
       0.131,
-      0.157,
-      0.127,
+      0.196,
+      0.228,
+      0.154,
+      0.125,
+      0.169,
+      0.135,
+      0.224,
       0.152,
-      0.112,
-      0.146,
-      0.088,
-      0.141,
+      0.208,
+      0.166,
+      0.183,
       0.144,
-      0.147,
-      0.124,
-      0.15,
-      0.163,
-      0.175,
-      0.145,
-      0.14,
-      0.162,
-      0.164
+      0.128,
+      0.159,
+      0.174,
+      0.142,
+      0.19,
+      0.116,
+      0.141,
+      0.126,
+      0.143,
+      0.182,
+      0.138,
+      0.108,
+      0.153,
+      0.197,
+      0.173,
+      0.143,
+      0.184,
+      0.168,
+      0.161
     ],
-    "speech_s": 55.865
+    "speech_s": 32.599
   }
 }

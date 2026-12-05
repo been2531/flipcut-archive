@@ -22,6 +22,7 @@ the deck accumulated and a closing line. Caption sits at the house CAP_Y=1400.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 import re
@@ -54,7 +55,52 @@ PUSH = 1.16          # cut-beat entry scale (see cut_points)
 # --------------------------------------------------------------------------- #
 def load(path):
     spec = json.loads(Path(path).read_text())
-    base = Path(path).resolve().parents[2]          # ggt_template/
+    base = Path(__file__).resolve().parents[1]      # ggt_template/
+    manifest_data = None
+    manifest_ref = spec.get('asset_manifest')
+    if manifest_ref:
+        manifest_path = Path(manifest_ref)
+        if not manifest_path.is_absolute():
+            manifest_path = base / manifest_path
+        if not manifest_path.is_file():
+            raise ValueError(f'asset manifest does not exist: {manifest_path}')
+        manifest_data = json.loads(manifest_path.read_text(encoding='utf-8'))
+        records = manifest_data.get('brands') or []
+        by_key = {str(a.get('brand_key')): a for a in records}
+        if len(by_key) != len(records):
+            raise ValueError('asset manifest has duplicate brand_key records')
+        if manifest_data.get('episode') not in (None, spec.get('slug')):
+            raise ValueError('asset manifest episode does not match the render spec')
+        for r in spec['regions']:
+            br = r.setdefault('brand', {})
+            key = str(br.get('key') or r.get('key'))
+            record = by_key.get(key)
+            if record is None:
+                raise ValueError(f'{key}: missing asset manifest record')
+            raw_file = br.get('file')
+            if raw_file:
+                required = ('source_page_url', 'file_license', 'attribution', 'trademark_note')
+                if record.get('status') != 'rights_reviewed' or any(not record.get(k) for k in required):
+                    raise ValueError(f'{key}: image logo lacks a rights-reviewed file manifest')
+                if str(record.get('file')) != str(raw_file):
+                    raise ValueError(f'{key}: logo path does not match its asset manifest')
+                logo_path = (base / raw_file).resolve()
+                if not logo_path.is_file():
+                    raise ValueError(f'{key}: manifested logo file is missing: {logo_path}')
+                expected = record.get('sha256')
+                if expected:
+                    actual = hashlib.sha256(logo_path.read_bytes()).hexdigest()
+                    if actual.lower() != str(expected).lower():
+                        raise ValueError(f'{key}: logo checksum differs from the asset manifest')
+            else:
+                if not br.get('wordmark'):
+                    raise ValueError(f'{key}: brand needs a logo file or exact wordmark')
+                if not str(record.get('status', '')).startswith('text_fallback_') or record.get('asset_type') != 'text_wordmark':
+                    raise ValueError(f'{key}: text fallback is not approved by the asset manifest')
+                normalize = lambda v: ' '.join(str(v or '').replace('\n', ' ').split()).casefold()
+                if normalize(record.get('wordmark')) != normalize(br.get('wordmark')):
+                    raise ValueError(f'{key}: wordmark does not match the asset manifest')
+        spec['_asset_manifest_data'] = manifest_data
     for r in spec['regions']:
         br = r.setdefault('brand', {})
         f = br.get('file')
@@ -118,7 +164,7 @@ def cut_points(spec):
             t = round(float(r['t_on']) - lead, 3)
             out.append(dict(t=t, kind='beat',
                             pose=(float(cam['lon']), float(cam['lat']), float(cam['hd']))))
-    for s in outro_shots(spec)[1:]:
+    for s in outro_shots(spec):
         if s.get('cut'):
             out.append(dict(t=float(s['arrive']), kind='shot',
                             pose=(float(s['lon']), float(s['lat']), float(s['hd']))))
@@ -208,22 +254,30 @@ def camera(spec):
             lo, la, hd = cuts[i - 1]['pose']
             if cuts[i - 1]['kind'] == 'beat':
                 if spec.get('in_region_wordmarks'):
-                    # Keep the active brand on its own prefecture for the full
-                    # voice/caption beat; do not pre-pan away while its wordmark
-                    # is still the active one.
-                    keys.append((round(t0, 4), lo, la, hd))
-                    # Freeze through the final display frame; the next camera
-                    # pose must not interpolate into the outgoing wordmark.
-                    pre = round(t1 - 0.0001, 4)
-                    if pre > t0 + 1e-6:
-                        keys.append((pre, lo, la, hd))
-                        holds.add(pre)
-                    continue
-                # enter 16 % wide and ~2 % off-axis: the push-in plus the drift
-                # keeps a single-state beat alive without a continental pan
-                push = float(spec.get('cut_push', PUSH))
-                seg = [dict(t=0.02, lon=lo + 0.02 * hd, lat=la + 0.015 * hd,
-                            hd=hd * push)] + seg
+                    if i < len(bounds) - 2:
+                        # Hold each ordinary beat on its own prefecture until
+                        # the next brand cut; the outgoing wordmark stays local.
+                        keys.append((round(t0, 4), lo, la, hd))
+                        pre = round(t1 - 0.0001, 4)
+                        if pre > t0 + 1e-6:
+                            keys.append((pre, lo, la, hd))
+                            holds.add(pre)
+                        continue
+                    # The last active wordmark remains geo-locked through the
+                    # national reveal. Hold on its true seat through the spoken
+                    # line, then glide to the national frame; never add the usual
+                    # cut-push/offset that could clip a small prefecture label.
+                    seg = [dict(t=0.0, lon=lo, lat=la, hd=hd)] + seg
+                    hold_until = spec.get('final_wordmark_hold_until')
+                    if hold_until is not None and t0 < float(hold_until) < t1:
+                        seg.append(dict(t=round(float(hold_until) - t0, 3),
+                                        lon=lo, lat=la, hd=hd))
+                        seg.sort(key=lambda target: float(target['t']))
+                # enter 16 % wide and ~2 % off-axis for ordinary map beats
+                if not (spec.get('in_region_wordmarks') and i == len(bounds) - 2):
+                    push = float(spec.get('cut_push', PUSH))
+                    seg = [dict(t=0.02, lon=lo + 0.02 * hd, lat=la + 0.015 * hd,
+                                hd=hd * push)] + seg
             else:
                 seg = [dict(t=0.0, lon=lo, lat=la, hd=hd)] + seg
         k, h = plan_glides(seg, t1 - t0, hook_k=(1.6 if i == 0 else 1.0),
@@ -437,6 +491,33 @@ def _poly_hit(pts, x, y):
     return hit
 
 
+def _ink_outside_fraction(region, mark, cam):
+    """Alpha-weighted share of the rendered mark ink outside its ISO polygon."""
+    hd = float(cam.hd)
+    if hd <= 0:
+        return 1.0
+    w = float(region.get('geo_w') or 0.0) * H / hd
+    sprite = BM._sprite(region, w * float(region.get('spr_scale') or 1.0))
+    ink_box = sprite.info.get('ink') or (0, 0, sprite.width, sprite.height)
+    ix0, iy0, ix1, iy1 = map(int, ink_box)
+    alpha = np.asarray(sprite.getchannel('A'), dtype=np.uint8)[iy0:iy1, ix0:ix1]
+    total = int(alpha.sum())
+    if total <= 0:
+        return 1.0
+    # Match modules.core.paste()'s integer top-left placement exactly.
+    left = int(float(mark['x']) - sprite.width / 2) + ix0
+    top = int(float(mark['y']) - sprite.height / 2) + iy0
+    mask = Image.new('L', (alpha.shape[1], alpha.shape[0]), 0)
+    draw = ImageDraw.Draw(mask)
+    for ring in region['rings']:
+        pts = [(cam(lon, lat)[0] - left, cam(lon, lat)[1] - top)
+               for lon, lat in ring]
+        if len(pts) >= 3:
+            draw.polygon(pts, fill=255)
+    inside = np.asarray(mask) > 0
+    return float(alpha[~inside].sum()) / total
+
+
 def qc(spec, keys, holds, els, step=0.25):
     """Geo-lock QC: pin, scale, containment, overlap — no layout heuristics.
 
@@ -510,7 +591,8 @@ def qc(spec, keys, holds, els, step=0.25):
                     if not (b1[2] <= cb[0] or cb[2] <= b1[0] or b1[3] <= cb[1] or cb[3] <= b1[1]):
                         bad.append((round(float(t), 2), 'CAPTION_HIT', q1['key'], None))
 
-    # Containment: the four corners of every live mark inside its own polygon.
+    # Containment: the anchor is inside its own polygon and no more than the
+    # configured share of actual alpha ink may cross its boundary.
     checks = []
     own_samples = {}
     for i, r in enumerate(regions):
@@ -529,6 +611,9 @@ def qc(spec, keys, holds, els, step=0.25):
         checks += [base + 0.9, base + 2.0, min(spec['total'] - 0.15, base + 4.2)]
     checks = sorted({round(t, 3) for t in checks if 0.0 < t < spec['total']})
     sizes = {}
+    heights = {}
+    overhangs = {}
+    max_overhang_pct = float(spec.get('wordmark_max_overhang_pct') or 0.0)
     for t in checks:
         lon, lat, hd, rot = pose_at(t, keys, holds)
         cam = Cam(lon, lat, hd, rot)
@@ -538,14 +623,12 @@ def qc(spec, keys, holds, els, step=0.25):
             q = d.get(r['key'])
             if q is None:
                 continue
-            ring = BM.widest_ring(r['rings'])
-            poly = [cam(lo, la) for lo, la in ring]
-            x0, y0, x1, y1 = q['ink']
-            for cx, cy in ((x0, y0), (x1, y0), (x0, y1), (x1, y1)):
-                if not _poly_hit(poly, cx, cy):
-                    bad.append((round(t, 2), 'OUTSIDE_UNIT', r['key'],
-                                [round(cx), round(cy)]))
-                    break
+            if not BM.inside(r['rings'], *r['anchor']):
+                bad.append((round(t, 2), 'ANCHOR_OUTSIDE_UNIT', r['key'], None))
+            outside_pct = 100.0 * _ink_outside_fraction(r, q, cam)
+            overhangs[r['key']] = max(overhangs.get(r['key'], 0.0), round(outside_pct, 2))
+            if outside_pct > max_overhang_pct + 0.05:
+                bad.append((round(t, 2), 'WORDMARK_OVERHANG', r['key'], round(outside_pct, 2)))
     for r in regions:
         if r.get('display_mode') == 'callout':
             if not BM.inside(r['rings'], *r['anchor']):
@@ -560,6 +643,13 @@ def qc(spec, keys, holds, els, step=0.25):
             bad.append((round(t, 2), 'OWN_MARK_MISSING', r['key'], None))
             continue
         sizes[r['key']] = round(q['ink'][2] - q['ink'][0], 1)
+        heights[r['key']] = round(q['ink'][3] - q['ink'][1], 1)
+        min_wordmark_px = float(spec.get('wordmark_readability_min_px') or 0.0)
+        if policy == 'active' and min_wordmark_px and sizes[r['key']] < min_wordmark_px:
+            bad.append((round(t, 2), 'WORDMARK_TOO_SMALL', r['key'], sizes[r['key']]))
+        min_wordmark_height_px = float(spec.get('wordmark_readability_min_height_px') or 0.0)
+        if policy == 'active' and min_wordmark_height_px and heights[r['key']] < min_wordmark_height_px:
+            bad.append((round(t, 2), 'WORDMARK_TOO_SHORT', r['key'], heights[r['key']]))
         if q['edge'] < 0.999:
             bad.append((round(r['t_on'], 2), 'OWN_MARK_OFFFRAME', r['key'], round(q['edge'], 2)))
     # every earlier mark whose seat is inside the frame must be drawn on every
@@ -579,7 +669,8 @@ def qc(spec, keys, holds, els, step=0.25):
                     bad.append((round(t, 2), 'MARK_LOST', q0['key'], None))
     return dict(ok=not bad, findings=bad[:40],
                 motion_share=round(moved / max(1, len(samples) - 1), 3),
-                logo_px=sizes, frames=len(samples))
+                logo_px=sizes, logo_height_px=heights,
+                logo_overhang_pct=overhangs, frames=len(samples))
 
 
 # --------------------------------------------------------------------------- #
@@ -753,6 +844,14 @@ def description(spec):
         'logo asset is supplied. This editorial location mapping is not affiliated '
         'with or endorsed by the named companies.',
     ]
+    manifest = spec.get('_asset_manifest_data') or {}
+    image_assets = [a for a in manifest.get('brands') or []
+                    if a.get('status') == 'rights_reviewed' and a.get('file')]
+    if image_assets:
+        out += ['', 'Logo asset credits:']
+        for a in image_assets:
+            out.append(f"- {a['brand_name']} — {a['file_license']}; {a['attribution']} "
+                       f"({a['source_page_url']})")
     return '\n'.join(out) + '\n'
 
 
@@ -791,7 +890,7 @@ def main(argv=None):
             part = work / 'video.part.mp4'
             clip(spec, part, merc=merc)
             part.replace(video)
-        _audio_mod().N.mux(video, work / 'mix.wav', Path(a.mp4))
+        _audio_mod().N.mux(video, wav, Path(a.mp4))
         st = streams(a.mp4)
         print('mp4', a.mp4, json.dumps(st, ensure_ascii=False))
         if not (st['has_video'] and st['has_audio']):

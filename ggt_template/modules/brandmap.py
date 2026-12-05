@@ -251,8 +251,21 @@ def wordmark_sprite(text, width, font_size=112, max_height=None):
     text = str(text or '').strip()
     if not text:
         raise ValueError('a text wordmark needs a non-empty exact brand name')
-    base = text_sprite(text, int(font_size), (255, 255, 255),
-                       stroke=max(3, int(font_size) // 16), sc=(8, 10, 14))
+    # An explicit line break is a layout instruction only: the original words,
+    # spelling, and order are preserved. Rendering each line separately avoids
+    # Pillow's single-line text metrics treating ``\n`` as a glyph.
+    lines = [line.strip() for line in text.splitlines() if line.strip()]
+    stroke = max(3, int(font_size) // 16)
+    parts = [text_sprite(line, int(font_size), (255, 255, 255),
+                         stroke=stroke, sc=(8, 10, 14)) for line in lines]
+    gap = max(4, int(font_size * 0.10))
+    base_w = max(part.width for part in parts)
+    base_h = sum(part.height for part in parts) + gap * (len(parts) - 1)
+    base = Image.new('RGBA', (base_w, base_h), (0, 0, 0, 0))
+    y = 0
+    for part in parts:
+        base.alpha_composite(part, ((base_w - part.width) // 2, y))
+        y += part.height + gap
     scale = float(width) / max(1, base.width)
     if max_height:
         scale = min(scale, float(max_height) / max(1, base.height))
@@ -620,14 +633,15 @@ def mark_fit(seat, aspect, margin=0.82):
     """Largest ink width (in local degrees) that stays inside the unit.
 
     The footprint is ink + keyline (see `logo_sprite`), i.e. 1 + 2·KEYLINE wide
-    and min(aspect, LOGO_MAX_H) + 2·KEYLINE tall. Both terms scale with the mark,
+    and the complete ink aspect + 2·KEYLINE tall. Both terms scale with the mark,
     so the answer is a property of the polygon, not of the current zoom: the mark
-    covers the same share of its prefecture in every frame of the cut.
+    covers the same share of its prefecture in every frame of the cut. The full
+    aspect is required because the renderer restores the width of tall sprites.
     `margin` keeps the keyline off the border and absorbs the 6 % pop overshoot.
     """
     aw = 2.0 * min(seat['clr'][0], seat['clr'][1]) * margin
     ah = 2.0 * min(seat['clr'][2], seat['clr'][3]) * margin
-    e = min(aspect, LOGO_MAX_H)
+    e = float(aspect)
     return max(0.0, min(aw / (1.0 + 2 * KEYLINE), ah / (e + 2 * KEYLINE)))
 
 
@@ -663,7 +677,7 @@ def seat_region(r, hd_ref=10.2, base_px=205.0, margin=0.82, rows=1, row=0):
     # corner. Walk the width down until all four footprint corners are inside the
     # polygon — the analytic fit is the start, the polygon is the judge.
     cs = math.cos(math.radians(seat['lat']))
-    e = min(aspect, LOGO_MAX_H)
+    e = float(aspect)
     hw, hh = (1.0 + 2 * KEYLINE) / 2.0, (e + 2 * KEYLINE) / 2.0
     def footprint_inside(width):
         # Corner-only tests miss concave coasts: both corners can be land while
