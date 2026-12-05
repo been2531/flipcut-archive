@@ -20,7 +20,11 @@ on:
         default: 'v2'
         required: false
   pull_request:
-    paths: ['flipcut/timelapse/ggt_learning/**']
+    paths:
+      - 'flipcut/timelapse/ggt_learning/**'
+      - '!flipcut/timelapse/ggt_learning/map_learning/**'
+      - '!flipcut/timelapse/ggt_learning/*.md'
+      - '!flipcut/timelapse/ggt_learning/**/*.md'
 
 permissions:
   contents: read

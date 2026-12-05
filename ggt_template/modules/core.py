@@ -830,7 +830,13 @@ def text_sprite(text, size=48, col=WHITE, stroke=7, sc=INK, font_path=None,
                 weight=None, shadow=None):
     """Optional `shadow` dict (dx, dy, blur, col, alpha) matches module B's
     Montserrat Black captions ('invaded' / 'Manchuria')."""
-    f = ImageFont.truetype(font_path, size) if font_path else font(size)
+    if font_path:
+        f = ImageFont.truetype(font_path, size)
+    elif any('\u3040' <= c <= '\u30ff' or '\u3400' <= c <= '\u9fff' for c in str(text)):
+        jp_font = '/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc'
+        f = ImageFont.truetype(jp_font, size) if os.path.isfile(jp_font) else font(size)
+    else:
+        f = font(size)
     if weight is not None:
         for axes in ([int(weight)], [100, int(weight)], [14, int(weight)],
                      [14, 100, int(weight)]):

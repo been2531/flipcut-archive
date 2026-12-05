@@ -145,20 +145,44 @@ def measure_takes(spec, tts_dir, speed=None, tries=3, quiet=True):
             f.unlink()
         for f in ('voice.wav', 'timings.json'):
             (tts_dir / f).unlink(missing_ok=True)
-        man_path.write_text(json.dumps(man, ensure_ascii=False, indent=1) + '\n')
+    man_path.write_text(json.dumps(man, ensure_ascii=False, indent=1) + '\n')
     durs, cands = [], []
     for i, l in enumerate(ls):
         dest = tts_dir / f'sent_{i:02d}.wav'
         if dest.is_file() and dest.stat().st_size > 1000:
-            durs.append(round(N._duration(dest), 3))
-            cands.append([durs[-1]])
-            continue
+            try:
+                cached = round(N._duration(dest), 3)
+            except (ValueError, subprocess.CalledProcessError):
+                cached = 0.0
+            if math.isfinite(cached) and cached >= 0.12:
+                durs.append(cached)
+                cands.append([cached])
+                continue
+            dest.unlink(missing_ok=True)
         got = []
-        for k in range(max(1, int(tries))):
+        wanted = max(1, int(tries))
+        # Supertonic can occasionally emit an empty/silent take. Keep the valid
+        # median sample set intact and allow a few replacement attempts rather
+        # than letting one zero-duration WAV abort the whole episode.
+        max_attempts = wanted + 4
+        for k in range(max_attempts):
+            if len(got) >= wanted:
+                break
             p = cand_dir / f'take_{i:02d}_{k}.wav'
             if not (p.is_file() and p.stat().st_size > 1000):
                 N._synth_sentence(l['text'], p, speed=speed)
-            got.append((round(N._duration(p), 3), p))
+            try:
+                duration = round(N._duration(p), 3)
+            except (ValueError, subprocess.CalledProcessError):
+                duration = 0.0
+            if not math.isfinite(duration) or duration < 0.12:
+                p.unlink(missing_ok=True)
+                if not quiet:
+                    print(f"  skip invalid TTS take {i:02d}/{k}: {l['text']}")
+                continue
+            got.append((duration, p))
+        if not got:
+            raise RuntimeError(f"no valid TTS take after {max_attempts} attempts: {l['text']}")
         got.sort()
         pick = got[len(got) // 2]
         shutil.copyfile(pick[1], dest)
@@ -566,7 +590,6 @@ def main(argv=None):
     ap.add_argument('--tries', type=int, default=3, help='takes per line, median kept')
     a = ap.parse_args(argv)
     spec = json.loads(Path(a.spec).read_text())
-    base = Path(a.spec).resolve().parents[2]
     tts_dir = Path(a.tts_dir) if a.tts_dir else Path(a.wav).with_suffix('').parent / 'tts'
     if a.plan:
         m = measure_takes(spec, tts_dir, speed=a.speed, tries=a.tries)

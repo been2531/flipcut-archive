@@ -1,0 +1,2 @@
+Natural Earth 5.1.1 — 10m Admin-1 subset: Japan (47 prefectures)
+Source archive SHA-256: efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05

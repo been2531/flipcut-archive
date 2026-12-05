@@ -1,0 +1,416 @@
+{
+  "research_date": "2026-12-05",
+  "scope": "41 selected brands in japan_brands_41_national_coverage.json",
+  "results": [
+    {
+      "asset_url": "https://www.rokkatei.co.jp/assets/images/common/head_logo.png",
+      "brand": "Rokkatei",
+      "confidence": "high",
+      "format": "PNG",
+      "notes": "Homepage HTML references this image with alt=\"六花亭\". Black Japanese wordmark on transparency (75×40 px); small for a 1080×1920 overlay. Asset hosting does not grant reuse permission; trademarked.",
+      "official_page": "https://www.rokkatei.co.jp/",
+      "status": "verified",
+      "variant": "Official Japanese brand wordmark (六花亭)"
+    },
+    {
+      "asset_url": "",
+      "brand": "Iris Ohyama",
+      "confidence": "medium",
+      "format": "",
+      "notes": "The official English homepage identifies the brand as “IRIS OHYAMA Inc.” and its extracted content includes a “企業ロゴ” label, but searches and page inspection did not expose a separately retrievable SVG/PNG/WebP asset URL. HTML fetch was blocked (403). Fallback: use an official site page/brand capture only if suitable; do not assume it grants reuse permission. Trademarked asset; confirm permission before reuse.",
+      "official_page": "https://www.irisohyama.co.jp/english/",
+      "status": "not_found",
+      "variant": "Official English-language site branding; no standalone retrievable wordmark asset verified"
+    },
+    {
+      "asset_url": "https://www.dewazakura.co.jp/common/img/hd-logo01.png",
+      "brand": "Dewazakura",
+      "confidence": "high",
+      "format": "PNG",
+      "notes": "Official homepage HTML directly references this PNG as the header image with alt text ‘Dewazakura’; the retrieved asset is 156×156. It is the English-language brand mark, not a partner or product logo. Palette/transparency were not confirmed from image inspection; suitable overlay scaling depends on its actual visible composition. Trademarked asset; availability on the site does not grant reuse permission.",
+      "official_page": "https://www.dewazakura.co.jp/en/",
+      "status": "verified",
+      "variant": "Official English/Latin brand wordmark logo (header); standalone, compact square image"
+    },
+    {
+      "asset_url": "https://www.supersports.com/static/logos/logo_ssx.svg",
+      "brand": "Super Sports Xebio",
+      "confidence": "high",
+      "format": "SVG",
+      "notes": "The official storefront HTML references this standalone SVG as its Super Sports Xebio logo. It displays the Latin wordmark, primarily blue (#004097) with red (#E50020) accents; SVG background is transparent. Trademarked asset; hosting does not imply reuse permission.",
+      "official_page": "https://www.supersports.com/ja-jp/xebio/",
+      "status": "verified",
+      "variant": "Official SUPER SPORTS XEBIO Latin wordmark"
+    },
+    {
+      "asset_url": "https://www.cyberdyne.jp/media/19855/company-logo.svg?1796467376",
+      "brand": "Cyberdyne",
+      "confidence": "high",
+      "format": "SVG",
+      "notes": "The official homepage embeds this exact SVG as its header logo (alt text “CYBERDYNE”); the SVG loads independently and visibly shows the English CYBERDYNE wordmark. Trademarked asset; official hosting does not imply reuse permission.",
+      "official_page": "https://www.cyberdyne.jp/",
+      "status": "verified",
+      "variant": "Official English/Latin CYBERDYNE wordmark with circular emblem; black artwork, transparent background"
+    },
+    {
+      "asset_url": "",
+      "brand": "Kojima",
+      "confidence": "medium",
+      "format": "",
+      "notes": "公式ページ本文は確認できましたが、取得可能なHTMLにはロゴ画像参照が現れず、直接取得でのソース確認も403で遮断されました。独立した公式ロゴ画像を確信をもって検証できないため不採用。代替は公式サイト上のロゴをスクリーンショット等で切り出す方法ですが、商標の再利用許諾を示すものではありません。",
+      "official_page": "https://www.kojima.net/",
+      "status": "not_found",
+      "variant": ""
+    },
+    {
+      "asset_url": "https://www.beisia.co.jp/wp-content/themes/beisia_v1/img/common/title_logo_w.png",
+      "brand": "Beisia",
+      "confidence": "high",
+      "format": "PNG",
+      "notes": "The official homepage renders this directly as its header logo. Red wordmark with green leaf/mark and Japanese text; the PNG filename suggests a white-background variant, so transparency is not confirmed. Trademarked asset; availability does not imply reuse permission.",
+      "official_page": "https://www.beisia.co.jp/",
+      "status": "verified",
+      "variant": "Official header logo lockup; Japanese ベイシア with Latin-script Beisia wordmark"
+    },
+    {
+      "asset_url": "https://www.saizeriya.co.jp/wp-content/themes/saizeriya/assets/images/logo.webp",
+      "brand": "Saizeriya",
+      "confidence": "high",
+      "format": "WebP",
+      "notes": "Homepage HTML directly references this image as its logo. Verified asset is 280×178 RGBA; it visibly contains the Japanese サイゼリヤ wordmark in green with a red accent over a white center, on a transparent background. Trademarked asset; official hosting does not imply reuse permission.",
+      "official_page": "https://www.saizeriya.co.jp/",
+      "status": "verified",
+      "variant": "Official Japanese wordmark"
+    },
+    {
+      "asset_url": "https://www.olc.co.jp/dam/include-content/content01/en/PUBLIC/resources/assets/img/logo_olc_en_01.svg",
+      "brand": "Oriental Land",
+      "confidence": "high",
+      "format": "SVG",
+      "notes": "The official English homepage displays this standalone linked SVG as the Oriental Land Co., Ltd. logo; the wordmark is dark gray/black lettering with a small multicolor OLC mark. SVG supports transparent overlay use; confirm visual size/layout after rendering. Trademarked asset; official hosting does not imply reuse permission.",
+      "official_page": "https://www.olc.co.jp/en/index.html",
+      "status": "verified",
+      "variant": "English/Latin corporate wordmark"
+    },
+    {
+      "asset_url": "https://www.yamazakipan.co.jp/english/img/logo.gif",
+      "brand": "Yamazaki Baking",
+      "confidence": "high",
+      "format": "GIF",
+      "notes": "Official page HTML directly references this 137×30 GIF; retrieved image visibly shows the Japanese ヤマザキ wordmark and red sun emblem on red/white blocks. Not an English Latin wordmark. GIF has an opaque background. Trademarked asset; official hosting does not imply reuse permission.",
+      "official_page": "https://www.yamazakipan.co.jp/english/",
+      "status": "verified",
+      "variant": "Official Japanese wordmark/logo in header"
+    },
+    {
+      "asset_url": "https://usa.nissannews.com/photos/downloadSource?idWithExtraText=photo-1b13567500e2475587bac361eaf649a2-nissan-wordmark&dlid=17599d01663b710d08b1d566f9e1c0fe8339e698",
+      "brand": "Nissan",
+      "confidence": "high",
+      "format": "JPG",
+      "notes": "Official Nissan newsroom page explicitly labels the item “Nissan Wordmark” and links its low-resolution download. Latin/English wordmark; black lettering on white background (as depicted in the official brand-wordmark listing); transparency not established. Trademarked asset; hosting does not imply reuse permission.",
+      "official_page": "https://usa.nissannews.com/en-US/channels/us-united-states-nissan-company-logos",
+      "status": "verified",
+      "variant": "Standalone Nissan Latin-script wordmark; low-resolution official newsroom download"
+    },
+    {
+      "asset_url": "https://www.kamedaseika.co.jp/assets/img/logo.svg",
+      "brand": "Kameda Seika",
+      "confidence": "high",
+      "format": "SVG",
+      "notes": "Official English homepage HTML directly references this SVG as its header logo with alt text ‘KAMEDA SEIKA CO., LTD.’ The SVG is transparent (fill=none canvas), with white emblem artwork; asset is verified on the official domain. Trademarked artwork; availability does not imply reuse permission.",
+      "official_page": "https://www.kamedaseika.co.jp/en/",
+      "status": "verified",
+      "variant": "Official English/Latin corporate wordmark logo asset (site header; imagery includes Kameda's emblem and English name)"
+    },
+    {
+      "asset_url": "https://corp.aming.co.jp/img/common/logo-g.svg",
+      "brand": "Aming",
+      "confidence": "high",
+      "format": "SVG",
+      "notes": "The official homepage HTML directly references this standalone SVG as its header logo (alt=\"Aming\"); the asset responds as image/svg+xml and uses green #005d30 lettering with no background fill. The site also references a white SVG variant for its menu header. Trademarked asset; availability does not grant reuse permission.",
+      "official_page": "https://corp.aming.co.jp/",
+      "status": "verified",
+      "variant": "Green English/Latin Aming wordmark; transparent background"
+    },
+    {
+      "asset_url": "https://www.seiren.com/english/_src/44973638/logp.png?v=1759217830304",
+      "brand": "Seiren",
+      "confidence": "high",
+      "format": "PNG",
+      "notes": "The official homepage links this standalone PNG as its header logo. It visibly reads “SEIREN CO., LTD.” in dark blue on a white background; transparency is not confirmed. Trademarked asset; official hosting does not establish reuse permission.",
+      "official_page": "https://www.seiren.com/english/",
+      "status": "verified",
+      "variant": "Official English/Latin header wordmark: SEIREN CO., LTD."
+    },
+    {
+      "asset_url": "https://www.chateraise.co.jp/img/usr/common/logo_online.png",
+      "brand": "Chateraise",
+      "confidence": "high",
+      "format": "PNG",
+      "notes": "Official page links this standalone header logo; visible dark brown wordmark and roof on white background. Transparency not confirmed. Logo is trademarked; availability does not imply reuse permission.",
+      "official_page": "https://www.chateraise.co.jp/ec/default.aspx",
+      "status": "verified",
+      "variant": "Official Latin-letter wordmark with roof/device, CHÂTERAISÉ"
+    },
+    {
+      "asset_url": "https://www.yawataya.co.jp/en/common/img/common/logo.svg",
+      "brand": "Yawataya Isogoro",
+      "confidence": "high",
+      "format": "SVG",
+      "notes": "The official English page references this standalone SVG as its logo image (alt text: ‘YAWATAYA ISOGORO’). Wordmark is dark brown (#231815); SVG has no background fill (transparent). Trademarked asset; availability does not imply permission to reuse.",
+      "official_page": "https://www.yawataya.co.jp/en/",
+      "status": "verified",
+      "variant": "English/Latin wordmark with circular emblem"
+    },
+    {
+      "asset_url": "https://hidasangyo.com/cms/wp-content/themes/html5blank-stable/img/main-logo.svg",
+      "brand": "Hida",
+      "confidence": "high",
+      "format": "SVG",
+      "notes": "The official page directly references this standalone SVG as its header logo. It visibly reads HIDA in Latin capitals, in dark charcoal (#282828); SVG has no background fill, so it is transparent. Trademarked asset; hosting does not imply reuse permission.",
+      "official_page": "https://hidasangyo.com/en/",
+      "status": "verified",
+      "variant": "Official English-site header wordmark"
+    },
+    {
+      "asset_url": "https://www.globalsuzuki.com/img/common/suzukiLogo.svg",
+      "brand": "Suzuki",
+      "confidence": "high",
+      "format": "SVG",
+      "notes": "Homepage HTML directly references this SVG with alt text 'GLOBAL SUZUKI'; the inspected artwork visibly combines the red emblem and blue SUZUKI wordmark (#de0039 and #00368f). SVG has no background fill, so it is transparent/scalable. Trademarked asset; hosting does not imply reuse permission.",
+      "official_page": "https://www.globalsuzuki.com/",
+      "status": "verified",
+      "variant": "Official horizontal Suzuki logo: red S emblem with blue Latin/English SUZUKI wordmark"
+    },
+    {
+      "asset_url": "",
+      "brand": "Toyota",
+      "confidence": "high",
+      "format": "",
+      "notes": "Toyota's official Brand Hub confirms the Toyota logo (emblem, staging platform and typography) and horizontal/vertical versions, but instructs users to obtain logo artwork through its download system; no independently retrievable public image URL was exposed. Official guideline page demonstrates the red staging platform and dark/white wordmark treatments, but it is not a standalone English wordmark asset. Fallback: use the official Brand Hub download flow or request Toyota approval; brand materials are trademarked, and availability is not permission to reuse.",
+      "official_page": "https://brand.toyota.com/guidelines/visual/logos",
+      "status": "not_found",
+      "variant": ""
+    },
+    {
+      "asset_url": "https://www.oyatsu.co.jp/img/pc/default/logo.gif",
+      "brand": "Oyatsu Company",
+      "confidence": "high",
+      "format": "GIF",
+      "notes": "Official homepage HTML exposes this standalone logo image. Visible wordmark is Japanese, primarily red and white; GIF transparency cannot be confirmed from page extraction. Trademarked asset; official hosting does not imply permission to reuse.",
+      "official_page": "https://www.oyatsu.co.jp/",
+      "status": "verified",
+      "variant": "Official Japanese company wordmark/logo used in the homepage header; Japanese text おやつカンパニー"
+    },
+    {
+      "asset_url": "https://www.nanga.co.jp/images/common/sitename.svg",
+      "brand": "Nanga",
+      "confidence": "high",
+      "format": "SVG",
+      "notes": "Official page HTML identifies this SVG as the site logo and displays it as NANGA. Visible black handwritten-style wordmark on transparent background; asset is trademarked and official hosting does not imply reuse permission.",
+      "official_page": "https://www.nanga.co.jp/en",
+      "status": "verified",
+      "variant": "Standalone English/Latin NANGA wordmark (official corporate site header logo)"
+    },
+    {
+      "asset_url": "https://www.nintendo.com/region-selector/assets/img/section-hero-logo.svg",
+      "brand": "Nintendo",
+      "confidence": "high",
+      "format": "SVG",
+      "notes": "Official region-selector HTML references this exact SVG with alt text \"Welcome to Nintendo's official sites.\" SVG verified live (200 image/svg+xml); the visible wordmark reads NINTENDO in Latin letters, white fill, with transparent background. This is trademarked; availability does not imply reuse permission.",
+      "official_page": "https://www.nintendo.com/region-selector/",
+      "status": "verified",
+      "variant": "English/Latin Nintendo wordmark inside white outlined oval; all-white artwork, transparent background"
+    },
+    {
+      "asset_url": "https://www.glico.com/assets/materials/global_logo_header_01.png",
+      "brand": "Glico",
+      "confidence": "high",
+      "format": "PNG",
+      "notes": "The official global homepage HTML links this exact PNG in its header as the 'glico' logo. The image visibly spells 'glico' in Latin script in red with small green accent strokes; the background appears transparent. This is the Glico brand wordmark, not a product or partner logo. Trademarked asset; hosting does not imply permission to reuse.",
+      "official_page": "https://www.glico.com/global/",
+      "status": "verified",
+      "variant": "Official English/Latin-script header wordmark; red cursive 'glico' lettering with green accent strokes; standalone transparent-background logo asset"
+    },
+    {
+      "asset_url": "https://www.gyomusuper.jp/img/head_side_logo.png",
+      "brand": "Gyomu Super",
+      "confidence": "high",
+      "format": "PNG",
+      "notes": "Homepage HTML directly references this PNG with alt text 業務スーパー. The visible wordmark is Japanese, predominantly dark green with orange accent; opaque RGB (no transparency). Site policy states logos and other site content are protected by copyright/trademark rights; hosting is not reuse permission.",
+      "official_page": "https://www.gyomusuper.jp/",
+      "status": "verified",
+      "variant": "Official Japanese brand wordmark; standalone horizontal logo"
+    },
+    {
+      "asset_url": "https://images.nakagawa-masashichi.com/normal/public/web/ec/img/parts/copyright_logo_2025new.png",
+      "brand": "Nakagawa Masashichi Shoten",
+      "confidence": "high",
+      "format": "PNG",
+      "notes": "Official homepage HTML directly references this PNG as copyright_logo_2025new.png, and the 2025 company press release confirms the logo redesign. Visible mark is a multicolor, cream-background emblem containing 中川政七商店 with surrounding Japanese/Latin lettering; not transparent and only 112×72 px, so unsuitable as-is for a 1080×1920 overlay. The standalone current wordmark is verified, but this file is low resolution. Trademarked asset; availability does not grant reuse permission.",
+      "official_page": "https://www.nakagawa-masashichi.jp/company/press/2025/01/000252.html",
+      "status": "verified",
+      "variant": "Current 2025 redesigned official Japanese emblem/wordmark; compact horizontal lockup"
+    },
+    {
+      "asset_url": "https://www.okuwa.net/img/logo.gif",
+      "brand": "Okuwa",
+      "confidence": "high",
+      "format": "GIF",
+      "notes": "Official homepage HTML directly references this image as img/logo.gif with alt text for オークワ; the image was retrieved from the official domain. It visibly uses the Japanese wordmark with its brand mark in color; GIF palette mode, transparency not confirmed. Asset hosting does not grant reuse permission; treat as trademarked.",
+      "official_page": "https://www.okuwa.net/",
+      "status": "verified",
+      "variant": "Official Japanese wordmark (オークワ), header logo; 700×80 px"
+    },
+    {
+      "asset_url": "https://www.kotobukispirits.co.jp/ja/common/site-logo/main/0/teaserItems1/0/binaryNodeName/logo.svg",
+      "brand": "Kotobuki Spirits",
+      "confidence": "high",
+      "format": "SVG",
+      "notes": "The official homepage HTML directly references this standalone SVG in its header; the file returns HTTP 200 as image/svg+xml (218×61). It visibly uses the Japanese wordmark 寿スピリッツ with a symbol mark, rendered in dark brown (#231815) and with transparent background. This is the exact Kotobuki Spirits company identity, not a group-company or product logo. Trademarked asset; availability does not grant reuse permission.",
+      "official_page": "https://www.kotobukispirits.co.jp/ja/index.html",
+      "status": "verified",
+      "variant": "Official Japanese corporate wordmark/logo as used in the homepage header"
+    },
+    {
+      "asset_url": "https://www.benesse.co.jp/brand/assets/images/common/benesse-logo.svg",
+      "brand": "Benesse",
+      "confidence": "high",
+      "format": "SVG",
+      "notes": "Official page HTML references this asset as its Benesse logo; the SVG was opened directly and visibly shows the colored silhouettes with the Latin word “Benesse” in dark lettering on transparency. Company page describes the logo as combining three colored silhouettes and the word Benesse. Trademarked asset; availability does not grant reuse permission.",
+      "official_page": "https://www.benesse.co.jp/brand/en/about/philosophy/",
+      "status": "verified",
+      "variant": "Official Latin/English corporate wordmark with three colored human silhouettes; standalone transparent SVG"
+    },
+    {
+      "asset_url": "https://www.mazda.com/etc.clientlibs/mazda-com/clientlibs/clientlib-site/resources/images/icon/logo_mark_wh.svg",
+      "brand": "Mazda",
+      "confidence": "high",
+      "format": "SVG",
+      "notes": "Homepage CSS references this directly retrievable SVG (HTTP 200, image/svg+xml). The symbol is white on a transparent background; it is the Mazda brand emblem, not a partner or product mark. The official 2025 release says Mazda's updated wordmark is being adopted on the corporate site, but the standalone asset verified here is only the symbol, so use if an emblem-only overlay is suitable. Trademarked asset; hosting does not grant reuse permission.",
+      "official_page": "https://www.mazda.com/en/",
+      "status": "verified",
+      "variant": "Official white Mazda emblem/symbol only; no Latin or Japanese wordmark"
+    },
+    {
+      "asset_url": "",
+      "brand": "Uniqlo",
+      "confidence": "medium",
+      "format": "",
+      "notes": "The official site visibly uses the UNIQLO brand name, but its homepage source is blocked (403/CAPTCHA) and search did not surface an independently retrievable official wordmark file. Fallback: obtain the wordmark through UNIQLO’s official brand assets or capture it from an official page; no third-party logo is substituted. Do not assume hosting grants reuse permission.",
+      "official_page": "https://www.uniqlo.com/",
+      "status": "not_found",
+      "variant": ""
+    },
+    {
+      "asset_url": "https://www.otsukakj.jp/assets/img/share/logo-otsukakj_en.svg",
+      "brand": "Otsuka Pharmaceutical Factory",
+      "confidence": "high",
+      "format": "SVG",
+      "notes": "The official homepage directly references this SVG with the alt text ‘Otsuka Pharmaceutical Factory, Inc.’; direct asset retrieval succeeds (254×56). English/Latin lettering accompanies the Otsuka mark, using blue tones with a red accent and dark lettering; SVG canvas is transparent. Trademarked asset; availability does not grant reuse permission.",
+      "official_page": "https://www.otsukakj.jp/en/",
+      "status": "verified",
+      "variant": "English/Latin wordmark with company symbol"
+    },
+    {
+      "asset_url": "https://www.anabuki.ne.jp/common/img/216x42xhead_logo.png.pagespeed.ic.H3d036vQk0.png",
+      "brand": "Anabuki Kosan",
+      "confidence": "high",
+      "format": "PNG",
+      "notes": "Official homepage HTML directly references this PNG as the header logo with alt text あなぶき興産; Japanese wordmark with blue and dark lettering. Standalone raster asset suitable for overlay; transparency not confirmed. Trademarked asset; hosting does not grant reuse permission.",
+      "official_page": "https://www.anabuki.ne.jp/",
+      "status": "verified",
+      "variant": "Official Japanese corporate wordmark; header logo"
+    },
+    {
+      "asset_url": "https://www.imazo.co.jp/wp/wp-content/themes/imazo/assets/img/logo.png",
+      "brand": "Imabari Shipbuilding",
+      "confidence": "high",
+      "format": "PNG",
+      "notes": "The official homepage HTML directly references this logo.png as the header logo. Verified asset is 488×60 px, palette PNG with transparency; it displays IMABARI SHIPBUILDING in blue with Japanese company text. It is a wide horizontal wordmark; the asset is trademarked, and hosting does not imply permission to reuse.",
+      "official_page": "https://www.imazo.co.jp/",
+      "status": "verified",
+      "variant": "Official site header logo; English/Latin wordmark with Japanese company name"
+    },
+    {
+      "asset_url": "https://www.toto.com/global_common_2019/images/logo.svg",
+      "brand": "TOTO",
+      "confidence": "high",
+      "format": "SVG",
+      "notes": "The official homepage HTML references this SVG for images labeled “TOTO GLOBAL SITE” and “TOTO®”; the standalone 58×13 SVG responds successfully. It is white and transparency is preserved, so it is suited to a dark overlay background; scale up for 1080×1920 use. Trademarked asset—hosting does not imply permission to reuse.",
+      "official_page": "https://www.toto.com/",
+      "status": "verified",
+      "variant": "English/Latin TOTO wordmark; white paths (#FFFFFF), transparent background"
+    },
+    {
+      "asset_url": "https://global.hisamitsu/__assets/images/common/logo.png",
+      "brand": "Hisamitsu Pharmaceutical",
+      "confidence": "high",
+      "format": "PNG",
+      "notes": "Directly verified as the official homepage header logo (alt: Hisamitsu); 420×35 px. Blue wordmark with smaller blue ‘Hisamitsu Pharmaceutical Co., Inc.’ text on a transparent background. Trademarked asset; availability does not imply reuse permission.",
+      "official_page": "https://global.hisamitsu/",
+      "status": "verified",
+      "variant": "Official English/Latin corporate wordmark lockup"
+    },
+    {
+      "asset_url": "",
+      "brand": "Japanet Takata",
+      "confidence": "high",
+      "format": "",
+      "notes": "The official profile page identifies 株式会社ジャパネットたかた, but the accessible corporate homepage exposes a group-level ジャパネット logo, not a standalone Japanet Takata wordmark. The official shopping URL tested displayed an error page, so no brand-specific official asset could be confidently verified. Fallback: render the exact Japanese name ジャパネットたかた as text. Logo assets are trademarks; hosting alone does not grant reuse permission.",
+      "official_page": "https://corporate.japanet.co.jp/company/outline/japanettakata/",
+      "status": "not_found",
+      "variant": ""
+    },
+    {
+      "asset_url": "",
+      "brand": "Saishunkan Pharmaceutical",
+      "confidence": "low",
+      "format": "",
+      "notes": "The official English site was blocked by Imperva (HTTP 403 / browser Error 16), preventing inspection of page HTML/CSS or confirmation of an independently retrievable official wordmark asset. No candidate image could be confidently verified; fallback is not to use an unverified logo. Any logo found elsewhere remains trademarked, and hosting alone does not grant reuse permission.",
+      "official_page": "https://www.saishunkan.co.jp/english/",
+      "status": "inaccessible",
+      "variant": ""
+    },
+    {
+      "asset_url": "https://files.joyfull.co.jp/assets/front/img/joyfull-logo-cut.png?v=ecf50e3",
+      "brand": "Joyfull",
+      "confidence": "high",
+      "format": "PNG",
+      "notes": "Asset is directly referenced by an <img> on the official homepage and returns HTTP 200; 408×91 px. Visible wordmark reads JOYFULL in the brand's multicolor mark (green/yellow/red) with dark lettering; transparent background. Suitable as an overlay subject to resolution limits; trademarked asset—hosting does not grant reuse permission.",
+      "official_page": "https://www.joyfull.co.jp/",
+      "status": "verified",
+      "variant": "Official standalone Latin/English Joyfull wordmark, cutout logo"
+    },
+    {
+      "asset_url": "https://www.solaseedair.jp/assets/common/images/logo_s.svg",
+      "brand": "Solaseed Air",
+      "confidence": "high",
+      "format": "SVG",
+      "notes": "The official page references this standalone SVG directly as its header logo; the asset responds successfully. Visible wordmark reads “Solaseed Air” in gray with a green emblem/tagline; SVG has no explicit background fill, suitable for transparent overlay. Official brand page describes its two-color concept. Trademarked asset; hosting does not imply permission to reuse.",
+      "official_page": "https://www.solaseedair.jp/en/corporate/brand/",
+      "status": "verified",
+      "variant": "Official English/Latin wordmark with smiling emblem (site header logo)"
+    },
+    {
+      "asset_url": "https://snbl.com/wp-content/themes/snbl/assets/images/common/logo.webp",
+      "brand": "Shin Nippon Biomedical Laboratories",
+      "confidence": "high",
+      "format": "WebP",
+      "notes": "Official homepage HTML exposes this image as the header logo, labeled SNBL. The asset is visibly the blue SNBL Latin-letter wordmark on transparent background. Trademarked asset; site hosting does not imply reuse permission.",
+      "official_page": "https://en.snbl.com/",
+      "status": "verified",
+      "variant": "Official SNBL English-site header logo; English/Latin SNBL wordmark"
+    },
+    {
+      "asset_url": "https://www.orionbeer.co.jp/img/top/orion-logo2.svg",
+      "brand": "Orion Beer",
+      "confidence": "high",
+      "format": "SVG",
+      "notes": "The official homepage header links this SVG as its Orion Beer logo; the source returns HTTP 200 and contains the matching stylized Latin ‘Orion’ wordmark. Navy blue (#101E96) paths on a transparent background; scalable for a 1080×1920 overlay. Trademarked asset; availability does not imply reuse permission.",
+      "official_page": "https://www.orionbeer.co.jp/",
+      "status": "verified",
+      "variant": "Official English/Latin Orion wordmark"
+    }
+  ]
+}
